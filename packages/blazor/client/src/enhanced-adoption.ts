@@ -1,7 +1,7 @@
 import { restoreInteractionMarkers } from '@awc-ui/core/interaction-motion';
 import type { OwnershipWindow } from './ownership';
 
-const adoptedKinds = ['md-text-field', 'md-checkbox', 'md-select', 'md-button'];
+const adoptedKinds = ['awc-text-field', 'awc-checkbox', 'awc-select', 'awc-button'];
 const shellSelector = adoptedKinds.map(tag => `awc-shell[data-awc-mode="shell"][data-awc-kind="${tag}"]`).join(',');
 const motionReady = 'data-awc-motion-ready';
 

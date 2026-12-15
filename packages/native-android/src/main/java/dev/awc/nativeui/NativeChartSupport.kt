@@ -8,7 +8,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import dev.awc.nativeui.charts.ChartPaintMeasurer
 
-// Compose helpers of the dedicated chart views (also used by the md-slider / md-rating renderers): the Roboto paint
+// Compose helpers of the dedicated chart views (also used by the awc-slider / awc-rating renderers): the Roboto paint
 // measurer, physical placement in either layout direction and a view-local frame clock.
 
 @Composable internal fun rememberAWCPaintMeasurer(): ChartPaintMeasurer {

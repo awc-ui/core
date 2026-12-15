@@ -15,7 +15,7 @@
  *   with `basePath`, SvelteKit's `base`, Nuxt's `app.baseURL`, Angular's
  *   `APP_BASE_HREF`. Prefixing here as well would double the segment.
  * - `withBase(route.sector('energy'))` → `/showcase/credit-risk/react/sectors/energy/`.
- *   For anywhere nothing prefixes for us: a raw `href` on `md-breadcrumb-item`,
+ *   For anywhere nothing prefixes for us: a raw `href` on `awc-breadcrumb-item`,
  *   an `<a>` in an Astro page, `location.assign`.
  *
  * Every path ends in `/`. The static builds export directories with an

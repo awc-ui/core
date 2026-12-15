@@ -12,12 +12,12 @@ function watch(selector) {
     if (name !== 'data-awc-ready' || !String(value).split(/\s+/).includes('attached')) return;
     const control = document.querySelector(selector);
     if (control?.parentElement !== this) return;
-    attachment.push(control.localName === 'md-button' ? {
+    attachment.push(control.localName === 'awc-button' ? {
       role: control.getAttribute('role'), disabled: control.getAttribute('aria-disabled'),
       tabindex: control.getAttribute('tabindex'),
     } : {
       popup: control.getAttribute('aria-haspopup'),
-      input: Boolean(control.shadowRoot?.querySelector('md-text-field[part="field"]')?.shadowRoot?.querySelector('input')),
+      input: Boolean(control.shadowRoot?.querySelector('awc-text-field[part="field"]')?.shadowRoot?.querySelector('input')),
     });
   };
   const seen = new WeakSet();
@@ -47,7 +47,7 @@ function watch(selector) {
     if (stopped) return;
     const host = document.querySelector(selector);
     const root = host?.shadowRoot;
-    const trigger = root?.querySelector('md-text-field')?.shadowRoot;
+    const trigger = root?.querySelector('awc-text-field')?.shadowRoot;
     for (const shadow of [root, trigger]) {
       if (!shadow || roots.has(shadow)) continue;
       roots.add(shadow);
@@ -65,7 +65,7 @@ function watch(selector) {
     if (host && styles?.length && Array.from(styles).every(link => link.sheet)) {
       const bounds = host.getBoundingClientRect();
       const readout = host.querySelector('[data-awc-browser-placeholder]');
-      const button = host.localName === 'md-button';
+      const button = host.localName === 'awc-button';
       const rendered = button ? root?.querySelector('[part="label"]') : trigger?.querySelector('input');
       const visible = target => target && getComputedStyle(target).visibility === 'visible' &&
         target.getBoundingClientRect().height > 0;
@@ -88,8 +88,8 @@ function watch(selector) {
 }
 
 for (const [tag, name, label, value] of [
-  ['md-select', 'ordered-select', 'Region', 'Western region'],
-  ['md-button', 'button-command', 'Save', null],
+  ['awc-select', 'ordered-select', 'Region', 'Western region'],
+  ['awc-button', 'button-command', 'Save', null],
 ]) {
   for (const [mode, runtime, warm] of [
     ['server', 'Server', false], ['wasm', 'WebAssembly', false],
@@ -159,7 +159,7 @@ for (const [tag, name, label, value] of [
               const { frames, motion, attachment, stop } = window.awcFamilyFrames;
               return { frames, motion, attachment, layoutShift: stop() };
             });
-            expect(evidence.attachment[0]).toEqual(tag === 'md-button'
+            expect(evidence.attachment[0]).toEqual(tag === 'awc-button'
               ? { role: 'button', disabled: 'false', tabindex: '0' }
               : { popup: 'listbox', input: true });
             const first = evidence.frames[0];

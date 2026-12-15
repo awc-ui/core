@@ -61,9 +61,9 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// md-transfer-list Compose renderer: two columns (header with the select-all md-checkbox, title and count pill; the md-text-field
-// search; the listbox of option rows with a decorative md-checkbox, label and description, or the empty state) around the four
-// md-icon-button movers; the ≤ 640 dp stacked layout with rotated movers; RTL mirrored movers; density; the twenty hooks; row
+// awc-transfer-list Compose renderer: two columns (header with the select-all awc-checkbox, title and count pill; the awc-text-field
+// search; the listbox of option rows with a decorative awc-checkbox, label and description, or the empty state) around the four
+// awc-icon-button movers; the ≤ 640 dp stacked layout with rotated movers; RTL mirrored movers; density; the twenty hooks; row
 // hover/checked/focus layers (100 ms); the source's check and move rules and events.
 
 private val TLRoboto = FontFamily(Font(R.font.awc_roboto_regular, FontWeight.Normal), Font(R.font.awc_roboto_medium, FontWeight.Medium), Font(R.font.awc_roboto_bold, FontWeight.Bold))
@@ -90,11 +90,11 @@ private class TLBlockNode(var cap: Double?, var mode: TLBlock) : Modifier.Node()
 }
 
 internal val LocalAWCTransferListAppearance = staticCompositionLocalOf { AWCTransferListAppearance() }
-/** md-transfer-list hooks for this subtree; nested scopes merge field by field (inner wins). */
+/** awc-transfer-list hooks for this subtree; nested scopes merge field by field (inner wins). */
 @Composable fun AWCTransferListAppearanceScope(appearance: AWCTransferListAppearance, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCTransferListAppearance provides LocalAWCTransferListAppearance.current.merging(appearance.validated()), content = content)
 internal val LocalAWCTransferListPartAppearance = staticCompositionLocalOf { AWCTransferListPartAppearance() }
-/** md-transfer-list `::part()` values (typed) for this subtree; nested scopes merge part by part, field by field (inner wins). */
+/** awc-transfer-list `::part()` values (typed) for this subtree; nested scopes merge part by part, field by field (inner wins). */
 @Composable fun AWCTransferListPartAppearanceScope(parts: AWCTransferListPartAppearance, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCTransferListPartAppearance provides LocalAWCTransferListPartAppearance.current.merging(parts.validated()), content = content)
 internal val LocalAWCTransferListViewport = staticCompositionLocalOf<Double?> { null }
@@ -137,7 +137,7 @@ internal val LocalAWCTransferListInspector = staticCompositionLocalOf<((Transfer
 @Composable fun AWCTransferListInspectionScope(onProbe: (TransferListProbe) -> Unit, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCTransferListInspector provides onProbe, content = content)
 
-/** Native counterparts of md-transfer-list's methods (`moveSelectedRight`, `moveSelectedLeft`): the movers' moves with their
+/** Native counterparts of awc-transfer-list's methods (`moveSelectedRight`, `moveSelectedLeft`): the movers' moves with their
  *  events, nothing when disabled or when no visible, enabled item is checked. A controller addresses one list (by node id). */
 @Stable class AWCTransferListController {
     internal var mover: ((Boolean) -> Unit)? by mutableStateOf(null)
@@ -146,7 +146,7 @@ internal val LocalAWCTransferListInspector = staticCompositionLocalOf<((Transfer
     fun moveSelectedLeft() { mover?.invoke(false) }
 }
 internal val LocalAWCTransferListControllers = staticCompositionLocalOf { emptyMap<String, AWCTransferListController>() }
-/** Attach [controller] to the md-transfer-list with node id [id] rendered inside [content]. */
+/** Attach [controller] to the awc-transfer-list with node id [id] rendered inside [content]. */
 @Composable fun AWCTransferListControllerScope(controller: AWCTransferListController, id: String, content: @Composable () -> Unit) {
     val inherited = LocalAWCTransferListControllers.current
     CompositionLocalProvider(LocalAWCTransferListControllers provides inherited + (id to controller), content = content)
@@ -249,7 +249,7 @@ internal val LocalAWCTransferListControllers = staticCompositionLocalOf { emptyM
         Row(Modifier.fillMaxWidth().part("header-$side").background(color(parts.header.backgroundColor ?: appearance.headerColor, "surface-container", "#F3EDF7"))
             .drawWithContent { drawContent(); drawRect(headerDivider, topLeft = Offset(0f, size.height - density), size = Size(size.width, density)) }
             .padding(bottom = 1.dp).padding(horizontal = m.insetLg.dp, vertical = m.insetMd.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(m.gapMd.dp)) {
-            if(p.bool("showSelectAll", true)) Box(Modifier.focusPart("select-all-" + (if(target) "t" else "s"))) { AWCComponent("md-checkbox", mapOf("checked" to st.all, "indeterminate" to st.some, "disabled" to (disabled || st.total == 0), "density" to awcDensity,
+            if(p.bool("showSelectAll", true)) Box(Modifier.focusPart("select-all-" + (if(target) "t" else "s"))) { AWCComponent("awc-checkbox", mapOf("checked" to st.all, "indeterminate" to st.some, "disabled" to (disabled || st.total == 0), "density" to awcDensity,
                 "aria-label" to p.str("selectAllLabel", "Select all {title}").replace("{title}", title)), onEvent = { n, _ -> if(n == "mdChange") { val x = logic(); x.toggleSelectAll(target); commit(x) } }) }
             Column(Modifier.weight(1f).part("header-title-$side").then(partFill(parts.headerTitle.backgroundColor))) {
                 BasicText(title, Modifier.height(m.titleLine.dp), maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -267,7 +267,7 @@ internal val LocalAWCTransferListControllers = staticCompositionLocalOf { emptyM
         Box(Modifier.fillMaxWidth().part("search-" + (if(target) "target" else "source")).focusPart(key).focusRequester(req)
             .pointerInput(disabled) { if(!disabled) awaitEachGesture { awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
                 if(focusedPart != key) runCatching { req.requestFocus() } } }.then(partFill(parts.search.backgroundColor)).padding(start = m.insetMd.dp, end = m.insetMd.dp, top = m.searchTop.dp, bottom = m.insetSm.dp)) {
-            AWCComponent("md-text-field", mapOf("variant" to "outlined", "density" to awcDensity, "clearable" to "internal", "disabled" to disabled,
+            AWCComponent("awc-text-field", mapOf("variant" to "outlined", "density" to awcDensity, "clearable" to "internal", "disabled" to disabled,
                 "label" to (if(target) p.str("targetSearchPlaceholder", "Search chosen") else p.str("sourceSearchPlaceholder", "Search choices")),
                 "value" to (if(target) targetQuery else sourceQuery)), onEvent = { n, d -> if(n == "mdInput") { val q = d?.toString() ?: ""; if(target) targetQuery = q else sourceQuery = q } },
                 content = if(icon.isEmpty()) null else ({ slot -> if(slot == "leading-icon") AWCMaterialSymbol(icon) }))
@@ -293,7 +293,7 @@ internal val LocalAWCTransferListControllers = staticCompositionLocalOf { emptyM
         // `::part(item) { background-color }` replaces the state layers (the outer tree's declaration wins over the hover / checked / focus rules).
         val bg = parts.item.backgroundColor?.let { color(it, "", it) } ?: track.color(now); val corner = parts.item.shape ?: 8.0
         Row(Modifier.padding(horizontal = m.itemInset.dp).fillMaxWidth().part("item-$id").alpha(if(item.disabled) 0.38f else 1f)
-            // The md-ripple wave paints over the row's background and under its (positioned) md-checkbox, as in the source.
+            // The awc-ripple wave paints over the row's background and under its (positioned) awc-checkbox, as in the source.
             .clip(RoundedCornerShape(corner.dp)).drawBehind { drawRect(bg)
                 if(rippleOn) rippleCtl.wave?.let { w -> drawCircle(ink.copy(alpha = ink.alpha * w.opacity.toFloat()), (w.radius * w.scale * density).toFloat(), Offset((w.x * density).toFloat(), (w.y * density).toFloat())) } }
             .drawWithContent { drawContent(); if(ring) { val w = 3 * density; drawRoundRect(color(null, "secondary", "#625B71"), topLeft = Offset(w / 2, w / 2), size = Size(size.width - w, size.height - w), cornerRadius = CornerRadius((corner.toFloat() * density - w / 2).coerceAtLeast(0f)), style = Stroke(w)) } }
@@ -324,7 +324,7 @@ internal val LocalAWCTransferListControllers = staticCompositionLocalOf { emptyM
             .absolutePadding(left = m.itemPad.left.dp, top = m.itemPad.top.dp, right = m.itemPad.right.dp, bottom = m.itemPad.bottom.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(m.itemGap.dp)) {
             // `inert`: out of the focus order and of hit testing (an overlay takes the presses, unconsumed, for the row).
-            Box(Modifier.focusProperties { canFocus = false }.clearAndSetSemantics { }) { AWCComponent("md-checkbox", mapOf("checked" to checked, "disabled" to off, "density" to awcDensity, "inert" to true, "aria-hidden" to "true"))
+            Box(Modifier.focusProperties { canFocus = false }.clearAndSetSemantics { }) { AWCComponent("awc-checkbox", mapOf("checked" to checked, "disabled" to off, "density" to awcDensity, "inert" to true, "aria-hidden" to "true"))
                 Box(Modifier.matchParentSize().pointerInput(Unit) { awaitPointerEventScope { while(true) awaitPointerEvent() } }) }
             Column(Modifier.weight(1f)) {
                 BasicText(item.label, Modifier.height((m.labelSize * 1.4).dp), maxLines = 1, overflow = TextOverflow.Ellipsis, style = TextStyle(fontFamily = TLRoboto, textMotion = TextMotion.Animated, platformStyle = PlatformTextStyle(includeFontPadding = false), color = color(null, "on-surface", "#1C1B1F"), fontSize = m.labelSize.sp, lineHeight = (m.labelSize * 1.4).sp))
@@ -381,7 +381,7 @@ internal val LocalAWCTransferListControllers = staticCompositionLocalOf { emptyM
                     if(!offNow) runCatching { button.requestFocus() } } }
                 .rotate(if(row) 90f else 0f).scale(if(!row && rtl) -1f else 1f, 1f)) {
                 AWCIconButtonAppearanceScope(AWCIconButtonAppearance(iconSize = m.controlIconSize, width = m.controlSize, height = m.controlSize)) {
-                    AWCComponent("md-icon-button", mapOf("variant" to mv.variant, "icon" to mv.icon, "disabled" to (mv.off && !keep), "softDisabled" to keep, "aria-label" to mv.label, "density" to awcDensity),
+                    AWCComponent("awc-icon-button", mapOf("variant" to mv.variant, "icon" to mv.icon, "disabled" to (mv.off && !keep), "softDisabled" to keep, "aria-label" to mv.label, "density" to awcDensity),
                         Modifier.focusRequester(button), onEvent = { n, _ -> if(n == "mdClick" && !offNow) move(mv.right, mv.all) })
                 }
             }

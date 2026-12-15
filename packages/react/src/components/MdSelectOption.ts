@@ -10,17 +10,17 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdSelectOptionCustomEvent } from "@awc-ui/core";
+import type { AwcSelectOptionCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdSelectOption as MdSelectOptionElement, defineCustomElement as defineMdSelectOption } from "@awc-ui/core/dist/components/md-select-option.js";
+import { AwcSelectOption as AwcSelectOptionElement, defineCustomElement as defineAwcSelectOption } from "@awc-ui/core/dist/components/awc-select-option.js";
 
-export type MdSelectOptionEvents = { onMdSelectOptionChange: EventName<MdSelectOptionCustomEvent<void>> };
+export type MdSelectOptionEvents = { onMdSelectOptionChange: EventName<AwcSelectOptionCustomEvent<void>> };
 
-export const MdSelectOption: StencilReactComponent<MdSelectOptionElement, MdSelectOptionEvents, Components.MdSelectOption> = /*@__PURE__*/ createComponent<MdSelectOptionElement, MdSelectOptionEvents, Components.MdSelectOption>({
-    tagName: 'md-select-option',
-    elementClass: MdSelectOptionElement,
+export const MdSelectOption: StencilReactComponent<AwcSelectOptionElement, MdSelectOptionEvents, Components.AwcSelectOption> = /*@__PURE__*/ createComponent<AwcSelectOptionElement, MdSelectOptionEvents, Components.AwcSelectOption>({
+    tagName: 'awc-select-option',
+    elementClass: AwcSelectOptionElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: { onMdSelectOptionChange: 'mdSelectOptionChange' } as MdSelectOptionEvents,
-    defineCustomElement: defineMdSelectOption
+    defineCustomElement: defineAwcSelectOption
 });

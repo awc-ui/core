@@ -2,7 +2,7 @@
  * Row helpers shared by the two screens that sort a table in the browser.
  *
  * The holdings screen and the household's holdings tab render the same
- * `md-table-row`s from the same `getPositions()` records, and both let the
+ * `awc-table-row`s from the same `getPositions()` records, and both let the
  * reader re-sort them after load. Written twice, the two comparators would
  * agree until the first time one of them was corrected — so they are written
  * once, here, and a fix reaches both.

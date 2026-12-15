@@ -18,11 +18,11 @@ preset swatches. Renders inline (default) or as a popover behind **your own**
 trigger.
 
 <ComponentDemo
-  html={`<md-color-picker
+  html={`<awc-color-picker
   value="#6750A4"
   presets="#6750A4,#B3261E,#146C2E,#1B5E9F"
   aria-label="Accent colour"
-></md-color-picker>`}
+></awc-color-picker>`}
   label="Live preview"
   storyId="selection-color-picker--playground"
 />
@@ -34,14 +34,14 @@ from this component's behaviour and general form-control practice, not from
 :::
 
 :::danger[Not form-associated — you must submit the value yourself]
-`md-color-picker` does **not** participate in `FormData`. A `name` attribute
+`awc-color-picker` does **not** participate in `FormData`. A `name` attribute
 does nothing. Listen for `mdChange` and mirror the value into a hidden input (or
 your own state) — see [Forms](#forms).
 :::
 
 ## Install
 
-<ComponentSetup tag="md-color-picker" example="" />
+<ComponentSetup tag="awc-color-picker" example="" />
 
 ## When to use
 
@@ -53,11 +53,11 @@ your own state) — see [Forms](#forms).
 
 | Situation | Use instead |
 |---|---|
-| A small fixed palette (e.g. 8 label colours) | [`md-chip`](/components/chip/) or [`md-segmented-button`](/components/segmented-button/) swatches, or `presets` only |
-| Choosing a semantic status | [`md-select`](/components/select/) with named options |
+| A small fixed palette (e.g. 8 label colours) | [`awc-chip`](/components/chip/) or [`awc-segmented-button`](/components/segmented-button/) swatches, or `presets` only |
+| Choosing a semantic status | [`awc-select`](/components/select/) with named options |
 | A value that must submit with a form | Mirror it into a hidden field yourself |
-| A greyscale / intensity amount | [`md-slider`](/components/slider/) |
-| Only a hex string typed by hand | [`md-text-field`](/components/text-field/) with a pattern |
+| A greyscale / intensity amount | [`awc-slider`](/components/slider/) |
+| Only a hex string typed by hand | [`awc-text-field`](/components/text-field/) with a pattern |
 
 ### Decision cues
 
@@ -84,36 +84,36 @@ variant, a size and a label on every consumer. Slot your own into `trigger` and
 the component wires activation plus `aria-haspopup="dialog"` and
 `aria-expanded` onto it.
 
-Any element works: an [`md-button`](/components/button/) of whatever variant and
-size, an [`md-icon-button`](/components/icon-button/), or your own swatch. Omit
+Any element works: an [`awc-button`](/components/button/) of whatever variant and
+size, an [`awc-icon-button`](/components/icon-button/), or your own swatch. Omit
 it and the popover has nothing to open it — the component warns in dev.
 :::
 
 <ComponentDemo
   html={`<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
-  <md-color-picker variant="popover" dismiss-on-outside-click value="#B3261E" aria-label="Brand colour">
-    <md-button slot="trigger" variant="outlined" icon="palette">Brand colour</md-button>
-  </md-color-picker>
+  <awc-color-picker variant="popover" dismiss-on-outside-click value="#B3261E" aria-label="Brand colour">
+    <awc-button slot="trigger" variant="outlined" icon="palette">Brand colour</awc-button>
+  </awc-color-picker>
 
-  <md-color-picker variant="popover" dismiss-on-outside-click value="#146C2E" aria-label="Accent colour">
-    <md-icon-button slot="trigger" icon="format_color_fill" aria-label="Accent colour"></md-icon-button>
-  </md-color-picker>
+  <awc-color-picker variant="popover" dismiss-on-outside-click value="#146C2E" aria-label="Accent colour">
+    <awc-icon-button slot="trigger" icon="format_color_fill" aria-label="Accent colour"></awc-icon-button>
+  </awc-color-picker>
 
-  <md-color-picker variant="popover" dismiss-on-outside-click value="#1B5E9F" aria-label="Label colour">
-    <md-chip slot="trigger" appearance="assist" icon="label">Label colour</md-chip>
-  </md-color-picker>
+  <awc-color-picker variant="popover" dismiss-on-outside-click value="#1B5E9F" aria-label="Label colour">
+    <awc-chip slot="trigger" appearance="assist" icon="label">Label colour</awc-chip>
+  </awc-color-picker>
 </div>`}
-  htmlForCode={`<md-color-picker variant="popover" value="#B3261E" aria-label="Brand colour">
-  <md-button slot="trigger" variant="outlined" icon="palette">Brand colour</md-button>
-</md-color-picker>
+  htmlForCode={`<awc-color-picker variant="popover" value="#B3261E" aria-label="Brand colour">
+  <awc-button slot="trigger" variant="outlined" icon="palette">Brand colour</awc-button>
+</awc-color-picker>
 
-<md-color-picker variant="popover" value="#146C2E" aria-label="Accent colour">
-  <md-icon-button slot="trigger" icon="format_color_fill" aria-label="Accent colour"></md-icon-button>
-</md-color-picker>
+<awc-color-picker variant="popover" value="#146C2E" aria-label="Accent colour">
+  <awc-icon-button slot="trigger" icon="format_color_fill" aria-label="Accent colour"></awc-icon-button>
+</awc-color-picker>
 
-<md-color-picker variant="popover" value="#1B5E9F" aria-label="Label colour">
-  <md-chip slot="trigger" appearance="assist" icon="label">Label colour</md-chip>
-</md-color-picker>`}
+<awc-color-picker variant="popover" value="#1B5E9F" aria-label="Label colour">
+  <awc-chip slot="trigger" appearance="assist" icon="label">Label colour</awc-chip>
+</awc-color-picker>`}
   label="A button, an icon button and a chip — all valid triggers"
   storyId="selection-color-picker--popover"
 />
@@ -122,7 +122,7 @@ For `variant="popover"`, `open` reflects the panel state and `show()` /
 `close()` control it programmatically. `mdOpenChange` reports every transition.
 
 :::caution[`dismiss-on-outside-click` is **off** by default]
-This is the opposite of [`md-search`](/components/search/). Out of the box a
+This is the opposite of [`awc-search`](/components/search/). Out of the box a
 popover **stays open** until the trigger is clicked again, `close()` is called,
 or `open` is set to `false` — clicking elsewhere on the page will not dismiss
 it. Opt in explicitly, or provide your own close affordance.
@@ -150,8 +150,8 @@ and the `mdChange` detail all switch shape together.
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 24px; flex-wrap: wrap;">
-  <md-color-picker format="hex" value="#6750A4" show-inputs="false" aria-label="Hex output"></md-color-picker>
-  <md-color-picker format="rgb" alpha value="rgba(103,80,164,0.8)" aria-label="RGBA output"></md-color-picker>
+  <awc-color-picker format="hex" value="#6750A4" show-inputs="false" aria-label="Hex output"></awc-color-picker>
+  <awc-color-picker format="rgb" alpha value="rgba(103,80,164,0.8)" aria-label="RGBA output"></awc-color-picker>
 </div>`}
   label="Hex output, and RGB with alpha"
   storyId="selection-color-picker--formats"
@@ -171,23 +171,23 @@ Presets render as a `role="listbox"` of focusable swatches below the sliders,
 and clicking one commits immediately (it fires `mdInput` **and** `mdChange`).
 
 <ComponentDemo
-  html={`<md-color-picker
+  html={`<awc-color-picker
   id="preset-cp"
   value="#146C2E"
   aria-label="Brand colour"
-></md-color-picker>`}
+></awc-color-picker>`}
   script={`
   var el = root.querySelector('#preset-cp');
   el.presets = ['#6750A4', '#B3261E', '#146C2E', '#1B5E9F', '#000000', '#FFFFFF'];`}
   htmlForCode={`<!-- Attribute: comma-separated -->
-<md-color-picker
+<awc-color-picker
   value="#146C2E"
   presets="#6750A4,#B3261E,#146C2E,#1B5E9F,#000000,#FFFFFF"
   aria-label="Brand colour"
-></md-color-picker>
+></awc-color-picker>
 
 <!-- Property: an array -->
-<md-color-picker id="brand" value="#146C2E" aria-label="Brand colour"></md-color-picker>
+<awc-color-picker id="brand" value="#146C2E" aria-label="Brand colour"></awc-color-picker>
 
 <script type="module">
   const el = document.getElementById('brand');
@@ -206,9 +206,9 @@ and clicking one commits immediately (it fires `mdInput` **and** `mdChange`).
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 24px; flex-wrap: wrap;">
-  <md-color-picker show-inputs="false" aria-label="Plate only"></md-color-picker>
-  <md-color-picker show-hex="false" aria-label="No hex field"></md-color-picker>
-  <md-color-picker disabled value="#79747E" aria-label="Disabled picker"></md-color-picker>
+  <awc-color-picker show-inputs="false" aria-label="Plate only"></awc-color-picker>
+  <awc-color-picker show-hex="false" aria-label="No hex field"></awc-color-picker>
+  <awc-color-picker disabled value="#79747E" aria-label="Disabled picker"></awc-color-picker>
 </div>`}
   label="show-inputs=false, show-hex=false, and disabled"
   storyId="selection-color-picker--compact"
@@ -237,17 +237,17 @@ on `mdChange`.
 ## Forms
 
 There is **no** `ElementInternals` form participation here — unlike
-[`md-button`](/components/button/) or
-[`md-text-field`](/components/text-field/), this component contributes nothing
+[`awc-button`](/components/button/) or
+[`awc-text-field`](/components/text-field/), this component contributes nothing
 to `FormData`. Mirror the value into a hidden input on `mdChange`:
 
 <ComponentDemo
   html={`<form data-cp-form style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;inline-size:100%;">
-  <md-color-picker id="cp-accent" value="#6750A4" aria-label="Accent colour" style="inline-size: 260px;"></md-color-picker>
+  <awc-color-picker id="cp-accent" value="#6750A4" aria-label="Accent colour" style="inline-size: 260px;"></awc-color-picker>
 
   <input type="hidden" name="accent" value="#6750A4" />
 
-  <md-button variant="filled" type="submit">Save theme</md-button>
+  <awc-button variant="filled" type="submit">Save theme</awc-button>
   <div data-cp-out style="font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;opacity:.85;min-block-size:3em;white-space:pre-wrap;"></div>
 </form>`}
   script={`
@@ -273,10 +273,10 @@ to `FormData`. Mirror the value into a hidden input on `mdChange`:
   label="Not form-associated — the hidden input is what reaches FormData"
   storyId="selection-color-picker--playground"
   htmlForCode={`<form id="theme">
-  <md-color-picker id="picker" value="#6750A4" aria-label="Accent colour"></md-color-picker>
+  <awc-color-picker id="picker" value="#6750A4" aria-label="Accent colour"></awc-color-picker>
   <input type="hidden" name="accent" id="accent" value="#6750A4">
 
-  <md-button variant="filled" type="submit">Save theme</md-button>
+  <awc-button variant="filled" type="submit">Save theme</awc-button>
 </form>
 
 <script type="module">
@@ -321,15 +321,15 @@ export function ThemeForm() {
   selector: 'app-theme-form',
   template: \`
     <form (submit)="onSubmit($event)">
-      <md-color-picker
+      <awc-color-picker
         [attr.value]="accent"
         aria-label="Accent colour"
         (mdChange)="accent = $event.detail.value"
-      ></md-color-picker>
+      ></awc-color-picker>
 
       <input type="hidden" name="accent" [value]="accent" />
 
-      <md-button variant="filled" type="submit">Save theme</md-button>
+      <awc-button variant="filled" type="submit">Save theme</awc-button>
     </form>
   \`,
 })
@@ -353,7 +353,7 @@ function onSubmit(e: Event) {
 
 <template>
   <form @submit="onSubmit">
-    <md-color-picker
+    <awc-color-picker
       :value="accent"
       aria-label="Accent colour"
       @mdChange="accent = $event.detail.value"
@@ -361,7 +361,7 @@ function onSubmit(e: Event) {
 
     <input type="hidden" name="accent" :value="accent" />
 
-    <md-button variant="filled" type="submit">Save theme</md-button>
+    <awc-button variant="filled" type="submit">Save theme</awc-button>
   </form>
 </template>`}
   svelte={`<script lang="ts">
@@ -374,7 +374,7 @@ function onSubmit(e: Event) {
 </script>
 
 <form on:submit={onSubmit}>
-  <md-color-picker
+  <awc-color-picker
     value={accent}
     aria-label="Accent colour"
     on:mdChange={(e) => (accent = e.detail.value)}
@@ -382,7 +382,7 @@ function onSubmit(e: Event) {
 
   <input type="hidden" name="accent" value={accent} />
 
-  <md-button variant="filled" type="submit">Save theme</md-button>
+  <awc-button variant="filled" type="submit">Save theme</awc-button>
 </form>`}
 />
 
@@ -431,8 +431,8 @@ specifically about dragging.
 | `Escape` | Close the popover, returning focus to the trigger |
 
 <ComponentDemo
-  html={`<md-color-picker variant="inline" value="#6750A4" aria-label="Brand colour" style="inline-size: 280px;"></md-color-picker>`}
-  htmlForCode={`<md-color-picker variant="inline" value="#6750A4" aria-label="Brand colour"></md-color-picker>`}
+  html={`<awc-color-picker variant="inline" value="#6750A4" aria-label="Brand colour" style="inline-size: 280px;"></awc-color-picker>`}
+  htmlForCode={`<awc-color-picker variant="inline" value="#6750A4" aria-label="Brand colour"></awc-color-picker>`}
   label="Tab through plate, tracks and fields — the hex field is the exact route"
   storyId="selection-color-picker--inline"
 />
@@ -445,8 +445,8 @@ gradients keep their colour order; that ordering is not directional. See
 
 <ComponentDemo
   html={`<div style="display:flex;gap:24px;flex-wrap:wrap;">
-  <div dir="ltr"><md-color-picker variant="inline" value="#6750A4" aria-label="Brand colour" style="inline-size: 260px;"></md-color-picker></div>
-  <div dir="rtl"><md-color-picker variant="inline" value="#6750A4" aria-label="لون العلامة" style="inline-size: 260px;"></md-color-picker></div>
+  <div dir="ltr"><awc-color-picker variant="inline" value="#6750A4" aria-label="Brand colour" style="inline-size: 260px;"></awc-color-picker></div>
+  <div dir="rtl"><awc-color-picker variant="inline" value="#6750A4" aria-label="لون العلامة" style="inline-size: 260px;"></awc-color-picker></div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl — the gradients keep their order"
   storyId="selection-color-picker--rtl"
@@ -457,11 +457,11 @@ embedded text fields. See [Density](/behaviour/density/).
 
 <ComponentDemo
   html={`<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;">
-  <md-color-picker density="0" value="#6750A4" aria-label="Density 0"></md-color-picker>
-  <md-color-picker density="-1" value="#6750A4" aria-label="Density -1"></md-color-picker>
-  <md-color-picker density="-2" value="#6750A4" aria-label="Density -2"></md-color-picker>
-  <md-color-picker density="-3" value="#6750A4" aria-label="Density -3"></md-color-picker>
-  <md-color-picker density="-4" value="#6750A4" aria-label="Density -4"></md-color-picker>
+  <awc-color-picker density="0" value="#6750A4" aria-label="Density 0"></awc-color-picker>
+  <awc-color-picker density="-1" value="#6750A4" aria-label="Density -1"></awc-color-picker>
+  <awc-color-picker density="-2" value="#6750A4" aria-label="Density -2"></awc-color-picker>
+  <awc-color-picker density="-3" value="#6750A4" aria-label="Density -3"></awc-color-picker>
+  <awc-color-picker density="-4" value="#6750A4" aria-label="Density -4"></awc-color-picker>
 </div>`}
   label="Density 0 through -4 — the rung reaches the embedded fields"
   storyId="selection-color-picker--responsiveness"
@@ -485,9 +485,9 @@ abbreviations (R/G/B, H/S/L) are conventional and normally stay untranslated.
 
 <ComponentDemo
   html={`<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;">
-  <md-color-picker variant="inline" value="#6750A4" aria-label="Default" style="inline-size: 240px;"></md-color-picker>
-  <md-color-picker variant="inline" value="#00897B" aria-label="Squared, tall plate" style="inline-size: 240px; --md-color-picker-radius: 4px; --md-color-picker-plate-height: 200px; --md-color-picker-thumb-size: 22px;"></md-color-picker>
-  <md-color-picker variant="inline" value="#E65100" aria-label="Branded surface" style="inline-size: 240px; --md-color-picker-surface-color: var(--md-sys-color-secondary-container); --md-color-picker-on-surface: var(--md-sys-color-on-secondary-container); --md-color-picker-outline-color: var(--md-sys-color-primary);"></md-color-picker>
+  <awc-color-picker variant="inline" value="#6750A4" aria-label="Default" style="inline-size: 240px;"></awc-color-picker>
+  <awc-color-picker variant="inline" value="#00897B" aria-label="Squared, tall plate" style="inline-size: 240px; --md-color-picker-radius: 4px; --md-color-picker-plate-height: 200px; --md-color-picker-thumb-size: 22px;"></awc-color-picker>
+  <awc-color-picker variant="inline" value="#E65100" aria-label="Branded surface" style="inline-size: 240px; --md-color-picker-surface-color: var(--md-sys-color-secondary-container); --md-color-picker-on-surface: var(--md-sys-color-on-secondary-container); --md-color-picker-outline-color: var(--md-sys-color-primary);"></awc-color-picker>
 </div>`}
   label="Radius, plate height, thumb size and a branded surface"
   storyId="selection-color-picker--custom-css"
@@ -497,7 +497,7 @@ Every default resolves through an `md-sys-color` role, so a picker that sets no
 custom properties follows the theme on its own:
 
 <ComponentDemo
-  html={`<md-color-picker variant="inline" value="#6750A4" aria-label="Untouched defaults" style="inline-size: 280px;"></md-color-picker>`}
+  html={`<awc-color-picker variant="inline" value="#6750A4" aria-label="Untouched defaults" style="inline-size: 280px;"></awc-color-picker>`}
   label="Untouched defaults — follows the page theme"
   storyId="selection-color-picker--dark-theme"
 />
@@ -525,19 +525,19 @@ custom properties follows the theme on its own:
   .parts-cp::part(preview) { border-radius: 4px; outline: 2px solid var(--md-sys-color-primary); }
   .parts-cp::part(label) { text-transform: uppercase; letter-spacing: .08em; font-size: 10px; }
 </style>
-<md-color-picker class="parts-cp" variant="inline" value="#6750A4" aria-label="Styled parts" style="inline-size: 280px;"></md-color-picker>`}
+<awc-color-picker class="parts-cp" variant="inline" value="#6750A4" aria-label="Styled parts" style="inline-size: 280px;"></awc-color-picker>`}
   label="plate, thumb, preview and label"
 />
 
 
 ## Related
 
-[`md-slider`](/components/slider/) ·
-[`md-text-field`](/components/text-field/) ·
-[`md-select`](/components/select/) ·
-[`md-chip`](/components/chip/) ·
-[`md-button`](/components/button/)
+[`awc-slider`](/components/slider/) ·
+[`awc-text-field`](/components/text-field/) ·
+[`awc-select`](/components/select/) ·
+[`awc-chip`](/components/chip/) ·
+[`awc-button`](/components/button/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-color-picker" />
+<LLMContext tag="awc-color-picker" />

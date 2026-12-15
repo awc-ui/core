@@ -30,7 +30,7 @@
  * Use `appPath(route.household(id))` with `routerLink`: Angular prefixes the
  * base href itself, and passing an already-prefixed path would double the
  * segment. Use `withBase()` for raw `href` attributes on custom elements
- * (`md-breadcrumb-item`, `md-navigation-rail-tab`, `md-button`), where nothing
+ * (`awc-breadcrumb-item`, `awc-navigation-rail-tab`, `awc-button`), where nothing
  * prefixes anything for us.
  *
  * `FRAMEWORKS`, `DESTINATIONS` and `crumbsFor` are re-exported straight from

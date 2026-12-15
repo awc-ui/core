@@ -1,7 +1,7 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// Typed source hooks of the selection controls: md-switch (twelve), md-checkbox (fourteen), md-radio (seven) and
-// md-chip (twelve). Field order follows the native initializers (Swift requires labelled arguments in order).
+// Typed source hooks of the selection controls: awc-switch (twelve), awc-checkbox (fourteen), awc-radio (seven) and
+// awc-chip (twelve). Field order follows the native initializers (Swift requires labelled arguments in order).
 // Lengths are px (points on SwiftUI, dp on Android); colours #RRGGBB or #RRGGBBAA.
 const profileFor = (prefix, label, code, fields) => {
   const profile = appearanceProfile(fields, code, label);
@@ -52,10 +52,10 @@ export const CHIP_APPEARANCE_FIELDS = Object.freeze([
 ]);
 /** The source's ::part names; each has typed native part fields. */
 export const SELECTION_PARTS = Object.freeze({
-  'md-switch': ['track', 'state-layer', 'handle', 'icon'],
-  'md-checkbox': ['target', 'state-layer', 'container', 'icon', 'supporting-text'],
-  'md-radio': ['state-layer', 'container', 'outer-circle', 'inner-circle'],
-  'md-chip': ['state-layer', 'outline', 'primary', 'checkmark', 'icon', 'label', 'remove', 'trailing-icon'],
+  'awc-switch': ['track', 'state-layer', 'handle', 'icon'],
+  'awc-checkbox': ['target', 'state-layer', 'container', 'icon', 'supporting-text'],
+  'awc-radio': ['state-layer', 'container', 'outer-circle', 'inner-circle'],
+  'awc-chip': ['state-layer', 'outline', 'primary', 'checkmark', 'icon', 'label', 'remove', 'trailing-icon'],
 });
 export const switchAppearance = profileFor('switch', 'Switch', 'INVALID_SWITCH_APPEARANCE', SWITCH_APPEARANCE_FIELDS);
 export const checkboxAppearance = profileFor('checkbox', 'Checkbox', 'INVALID_CHECKBOX_APPEARANCE', CHECKBOX_APPEARANCE_FIELDS);

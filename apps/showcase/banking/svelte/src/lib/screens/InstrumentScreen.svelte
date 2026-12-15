@@ -52,7 +52,7 @@
 
     <Panel>
       <div class="instrument-head">
-        <md-avatar initials={instrument.initials} size="large"></md-avatar>
+        <awc-avatar initials={instrument.initials} size="large"></awc-avatar>
         <div class="stack">
           <span class="strong">{instrument.ticker}</span>
           <span class="muted">
@@ -87,7 +87,7 @@
 
     <Panel title={$t('banking.panel.performance')}>
       <Chart
-        tag="md-area-chart"
+        tag="awc-area-chart"
         class="chart-lg"
         series={[{ id: instrument.id, label: instrument.ticker, data: instrument.history.map((p) => p.price) }]}
         xAxis={{ data: instrument.history.map((p) => $t.formatDate(p.date, 'short')), scale: 'category' }}
@@ -134,9 +134,9 @@
       {#if trades.length === 0}
         <EmptyState message={$t('banking.empty.trades')} />
       {:else}
-        <md-list label={$t('banking.panel.tradeHistory')} interaction-mode="multi-action" list-style="segmented">
+        <awc-list label={$t('banking.panel.tradeHistory')} interaction-mode="multi-action" list-style="segmented">
           {#each trades as trade (trade.id)}
-            <md-list-item
+            <awc-list-item
               headline={$t.formatDate(trade.date, 'medium')}
               overline={trade.id}
               supporting-text={`${$t('banking.table.price')} ${$t.formatCurrency(trade.priceEur)}`}
@@ -147,9 +147,9 @@
                 <StateChip labelKey={trade.statusKey} color={tradeStatusColor[trade.status]} />
                 <Money value={trade.amountEur} />
               </span>
-            </md-list-item>
+            </awc-list-item>
           {/each}
-        </md-list>
+        </awc-list>
       {/if}
     </Panel>
   </Screen>

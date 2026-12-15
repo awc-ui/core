@@ -1,4 +1,4 @@
-<!-- An `md-select` bound to state. `mdChange`'s detail is the new value, a string. -->
+<!-- An `awc-select` bound to state. `mdChange`'s detail is the new value, a string. -->
 <script lang="ts">
   export let label: string;
   export let value: string;
@@ -10,7 +10,7 @@
   }
 </script>
 
-<md-select
+<awc-select
   variant="outlined"
   {label}
   {value}
@@ -18,4 +18,4 @@
   on:mdChange={handle}
 >
   <slot />
-</md-select>
+</awc-select>

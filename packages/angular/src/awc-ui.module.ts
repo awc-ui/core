@@ -36,7 +36,7 @@ export const VALUE_ACCESSORS = [
  * Since the proxies became standalone (each one statically imports and
  * registers its own element), this provider is NO LONGER REQUIRED — importing
  * a proxy is enough. It is kept for backwards compatibility and for apps that
- * use raw `md-*` tags without importing the corresponding proxy. Element
+ * use raw `awc-*` tags without importing the corresponding proxy. Element
  * definition is idempotent, so using both mechanisms together is harmless —
  * but adding this provider forces the whole lazy-loader registry into the
  * bundle, so prefer omitting it.

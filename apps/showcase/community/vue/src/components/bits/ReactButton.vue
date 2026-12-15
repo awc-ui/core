@@ -37,7 +37,7 @@ function choose(kind: ReactionKind) {
       unselected state emit nothing at all — and what keeps this build's DOM
       identical to React's, where the same rule applies for the same reason.
     -->
-    <md-button
+    <awc-button
       class="react__main"
       variant="text"
       :icon="reactionIcon[props.mine ?? 'like']"
@@ -47,7 +47,7 @@ function choose(kind: ReactionKind) {
       @click="emit('pick', props.mine ? null : 'like')"
     >
       {{ t(`community.reaction.${props.mine ?? 'like'}`) }}
-    </md-button>
+    </awc-button>
 
     <span
       class="react__picker"
@@ -74,7 +74,7 @@ function choose(kind: ReactionKind) {
     <!-- The touch path. `pointer: coarse` hides the hover affordance, so this
          is the only way in on a phone — and it is a real button with a name
          rather than a long-press nobody can discover. -->
-    <md-icon-button
+    <awc-icon-button
       class="react__toggle"
       icon="add_reaction"
       :aria-label="t('community.reaction.pick')"

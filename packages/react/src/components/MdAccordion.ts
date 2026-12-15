@@ -10,21 +10,21 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdAccordionCustomEvent, MdAccordionDragDetail } from "@awc-ui/core";
+import type { AwcAccordionCustomEvent, MdAccordionDragDetail } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdAccordion as MdAccordionElement, defineCustomElement as defineMdAccordion } from "@awc-ui/core/dist/components/md-accordion.js";
+import { AwcAccordion as AwcAccordionElement, defineCustomElement as defineAwcAccordion } from "@awc-ui/core/dist/components/awc-accordion.js";
 
 export type MdAccordionEvents = {
-    onMdToggle: EventName<MdAccordionCustomEvent<{ index: number; expanded: boolean; expandedIndices: number[]; }>>,
-    onMdReorder: EventName<MdAccordionCustomEvent<{ from: number; to: number; order: number[]; }>>,
-    onMdDragStart: EventName<MdAccordionCustomEvent<MdAccordionDragDetail>>,
-    onMdDragMove: EventName<MdAccordionCustomEvent<MdAccordionDragDetail>>,
-    onMdDragEnd: EventName<MdAccordionCustomEvent<MdAccordionDragDetail>>
+    onMdToggle: EventName<AwcAccordionCustomEvent<{ index: number; expanded: boolean; expandedIndices: number[]; }>>,
+    onMdReorder: EventName<AwcAccordionCustomEvent<{ from: number; to: number; order: number[]; }>>,
+    onMdDragStart: EventName<AwcAccordionCustomEvent<MdAccordionDragDetail>>,
+    onMdDragMove: EventName<AwcAccordionCustomEvent<MdAccordionDragDetail>>,
+    onMdDragEnd: EventName<AwcAccordionCustomEvent<MdAccordionDragDetail>>
 };
 
-export const MdAccordion: StencilReactComponent<MdAccordionElement, MdAccordionEvents, Components.MdAccordion> = /*@__PURE__*/ createComponent<MdAccordionElement, MdAccordionEvents, Components.MdAccordion>({
-    tagName: 'md-accordion',
-    elementClass: MdAccordionElement,
+export const MdAccordion: StencilReactComponent<AwcAccordionElement, MdAccordionEvents, Components.AwcAccordion> = /*@__PURE__*/ createComponent<AwcAccordionElement, MdAccordionEvents, Components.AwcAccordion>({
+    tagName: 'awc-accordion',
+    elementClass: AwcAccordionElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -34,5 +34,5 @@ export const MdAccordion: StencilReactComponent<MdAccordionElement, MdAccordionE
         onMdDragMove: 'mdDragMove',
         onMdDragEnd: 'mdDragEnd'
     } as MdAccordionEvents,
-    defineCustomElement: defineMdAccordion
+    defineCustomElement: defineAwcAccordion
 });

@@ -8,11 +8,11 @@ const { createBreadcrumbsLibrary, metadata } = await loadModules([
 ]);
 
 test("breadcrumbs safely retain keyed labels and intercept only ordinary in-base activations", async t => {
-  const { window } = new JSDOM('<awc-shell><md-breadcrumbs role="navigation"></md-breadcrumbs></awc-shell>', {
+  const { window } = new JSDOM('<awc-shell><awc-breadcrumbs role="navigation"></awc-breadcrumbs></awc-shell>', {
     url: "https://example.test/work/", pretendToBeVisual: true,
   });
   t.after(() => window.close());
-  const host = window.document.querySelector("md-breadcrumbs");
+  const host = window.document.querySelector("awc-breadcrumbs");
   let attached = false;
   const routes = [];
   const calls = [];
@@ -35,7 +35,7 @@ test("breadcrumbs safely retain keyed labels and intercept only ordinary in-base
       if (this.getAttribute("data-awc-child-key") === "current") link.setAttribute("aria-current", "page");
     }
   }
-  window.customElements.define("md-breadcrumb-item", Crumb);
+  window.customElements.define("awc-breadcrumb-item", Crumb);
   const library = createBreadcrumbsLibrary({
     scope: window,
     ownership: { claim() { return { host, markAttached() { attached = true; }, release() {} }; } },
@@ -43,7 +43,7 @@ test("breadcrumbs safely retain keyed labels and intercept only ordinary in-base
       host.setAttribute("data-awc-motion-ready", "");
       apply();
     } },
-  }, { tag: "md-breadcrumbs", ...metadata["md-breadcrumbs"] }, {
+  }, { tag: "awc-breadcrumbs", ...metadata["awc-breadcrumbs"] }, {
     URL: window.URL,
     getNavigate: () => href => routes.push(href),
   });

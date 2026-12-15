@@ -1,7 +1,7 @@
 /**
  * Typings for the raw custom elements.
  *
- * This app renders `md-*` tags directly rather than importing a wrapper
+ * This app renders `awc-*` tags directly rather than importing a wrapper
  * package. The wrappers are lovely, but every one of them imports
  * `@awc-ui/core`, which drags Stencil's lazy loader into the Vite bundle — and
  * a bundled loader looks for its entry chunks under `assets/`, where the build
@@ -35,45 +35,45 @@ declare global {
 
     interface IntrinsicElements {
       /* surfaces + indicators */
-      'md-card': CE;
-      'md-chip': CE;
-      'md-button': CE;
-      'md-badge': CE;
-      'md-divider': CE;
-      'md-status-dot': CE;
-      'md-meter': CE;
+      'awc-card': CE;
+      'awc-chip': CE;
+      'awc-button': CE;
+      'awc-badge': CE;
+      'awc-divider': CE;
+      'awc-status-dot': CE;
+      'awc-meter': CE;
 
       /* charts */
-      'md-sparkline': CE;
-      'md-bar-chart': CE;
-      'md-line-chart': CE;
-      'md-area-chart': CE;
-      'md-organization-chart': CE;
+      'awc-sparkline': CE;
+      'awc-bar-chart': CE;
+      'awc-line-chart': CE;
+      'awc-area-chart': CE;
+      'awc-organization-chart': CE;
 
       /* navigation */
-      'md-tabs': CE;
-      'md-tab': CE;
-      'md-tab-panels': CE;
-      'md-tab-panel': CE;
-      'md-breadcrumbs': CE;
-      'md-breadcrumb-item': CE;
+      'awc-tabs': CE;
+      'awc-tab': CE;
+      'awc-tab-panels': CE;
+      'awc-tab-panel': CE;
+      'awc-breadcrumbs': CE;
+      'awc-breadcrumb-item': CE;
 
       /* tables */
-      'md-table-container': CE;
-      'md-table': CE;
-      'md-table-head': CE;
-      'md-table-body': CE;
-      'md-table-foot': CE;
-      'md-table-row': CE;
-      'md-table-cell': CE;
-      'md-table-sort-label': CE;
-      'md-table-pagination': CE;
+      'awc-table-container': CE;
+      'awc-table': CE;
+      'awc-table-head': CE;
+      'awc-table-body': CE;
+      'awc-table-foot': CE;
+      'awc-table-row': CE;
+      'awc-table-cell': CE;
+      'awc-table-sort-label': CE;
+      'awc-table-pagination': CE;
 
       /* inputs */
-      'md-segmented-button-set': CE;
-      'md-segmented-button': CE;
-      'md-select': CE;
-      'md-select-option': CE;
+      'awc-segmented-button-set': CE;
+      'awc-segmented-button': CE;
+      'awc-select': CE;
+      'awc-select-option': CE;
 
       /* the showcase kit's own control bar */
       'awc-showcase-dock': CE;

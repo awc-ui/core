@@ -10,23 +10,23 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdMenuCustomEvent } from "@awc-ui/core";
+import type { AwcMenuCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdMenu as MdMenuElement, defineCustomElement as defineMdMenu } from "@awc-ui/core/dist/components/md-menu.js";
+import { AwcMenu as AwcMenuElement, defineCustomElement as defineAwcMenu } from "@awc-ui/core/dist/components/awc-menu.js";
 
 export type MdMenuEvents = {
-    onMdOpen: EventName<MdMenuCustomEvent<void>>,
-    onMdClose: EventName<MdMenuCustomEvent<void>>
+    onMdOpen: EventName<AwcMenuCustomEvent<void>>,
+    onMdClose: EventName<AwcMenuCustomEvent<void>>
 };
 
-export const MdMenu: StencilReactComponent<MdMenuElement, MdMenuEvents, Components.MdMenu> = /*@__PURE__*/ createComponent<MdMenuElement, MdMenuEvents, Components.MdMenu>({
-    tagName: 'md-menu',
-    elementClass: MdMenuElement,
+export const MdMenu: StencilReactComponent<AwcMenuElement, MdMenuEvents, Components.AwcMenu> = /*@__PURE__*/ createComponent<AwcMenuElement, MdMenuEvents, Components.AwcMenu>({
+    tagName: 'awc-menu',
+    elementClass: AwcMenuElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
         onMdOpen: 'mdOpen',
         onMdClose: 'mdClose'
     } as MdMenuEvents,
-    defineCustomElement: defineMdMenu
+    defineCustomElement: defineAwcMenu
 });

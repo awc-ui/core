@@ -3,7 +3,7 @@
  * The counterparty table — the overview's book, and every sector screen's.
  *
  * PAGED, exactly like the React build — same ten rows, same
- * `md-table-pagination`, same `row-offset` / `row-count`. The six builds are
+ * `awc-table-pagination`, same `row-offset` / `row-count`. The six builds are
  * meant to be one application, so a screen that renders twenty-four rows here
  * and ten there is a difference in the APP, not in the framework, and that is
  * the one kind of difference this showcase must not have.
@@ -81,8 +81,8 @@ const layout = TABLES.counterparties(showSector);
     </div>
   ) : (
     <Fragment>
-      <md-table-container variant="outlined">
-        <md-table
+      <awc-table-container variant="outlined">
+        <awc-table
           data-paged
           label={t('screen.counterparties.title')}
           column-template={layout.columns}
@@ -94,36 +94,36 @@ const layout = TABLES.counterparties(showSector);
           row-offset="0"
           row-count={rows.length}
         >
-          <md-table-head>
-            {/* The sort labels carry no active / order: md-table already
+          <awc-table-head>
+            {/* The sort labels carry no active / order: awc-table already
                 declares sort-by / sort-order above and pushes both down into
                 every label on sync, so anything written here could only ever
                 disagree with it. */}
-            <md-table-row rowgroup="head">
+            <awc-table-row rowgroup="head">
               {columns.map((column) => (
-                <md-table-cell head scope="col" numeric={column.numeric || undefined}>
+                <awc-table-cell head scope="col" numeric={column.numeric || undefined}>
                   {column.key ? (
-                    <md-table-sort-label
+                    <awc-table-sort-label
                       column={column.key}
                       default-order={NUMERIC_KEYS.includes(column.key) ? 'desc' : 'asc'}
                       icon-position={column.numeric ? 'start' : 'end'}
                     >
                       {column.label}
-                    </md-table-sort-label>
+                    </awc-table-sort-label>
                   ) : (
                     column.label
                   )}
-                </md-table-cell>
+                </awc-table-cell>
               ))}
-            </md-table-row>
-          </md-table-head>
-          <md-table-body>
+            </awc-table-row>
+          </awc-table-head>
+          <awc-table-body>
             {rows.slice(0, PAGE_SIZE).map((cp) => (
               <CounterpartyRow locale={locale} cp={cp} showSector={showSector} />
             ))}
-          </md-table-body>
-        </md-table>
-        <md-table-pagination
+          </awc-table-body>
+        </awc-table>
+        <awc-table-pagination
           slot="bottom"
           count={rows.length}
           page="0"
@@ -138,7 +138,7 @@ const layout = TABLES.counterparties(showSector);
           label-last-page={t('table.lastPage')}
           label-all={t('table.all')}
         />
-      </md-table-container>
+      </awc-table-container>
       {/* The whole book, parked where the document tree cannot see it. A
           template's content is inert — not rendered, not matched by
           querySelectorAll, no upgraded custom elements — so this page holds

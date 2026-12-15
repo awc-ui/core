@@ -3,7 +3,7 @@ import { engines, scenario } from './scenario.mjs';
 import { delayTabsWasmStartup } from './tabs-startup-regression.mjs';
 
 const path = '/md-tabs-experimental';
-const shell = 'awc-shell[data-awc-kind="md-tabs"]';
+const shell = 'awc-shell[data-awc-kind="awc-tabs"]';
 const framework = /\/_framework\/blazor\.web(?:\.[^/]+)?\.js(?:\?.*)?$/;
 const attached = `${shell}[data-awc-ready~="attached"]`;
 const labels = list => list.getByRole('tab').evaluateAll(tabs => tabs.map(tab => tab.getAttribute('label')));
@@ -26,11 +26,11 @@ scenario('Product Tabs retains prerendered tabs and text panels, with direct MdT
   try {
     await page.route(framework, async route => { await gate; await route.continue(); });
     await page.goto('/catalog-prerender/md-tabs-experimental', { waitUntil: 'commit' });
-    const initial = page.locator('md-tabs[aria-label="Project views"]');
-    await expect(initial.locator(':scope > md-tab')).toHaveCount(3);
-    await expect(initial.locator(':scope > md-tab').first()).toHaveAttribute('icon', 'home');
-    await expect(page.locator('md-tabs[aria-label="Direct declarations"] > md-tab')).toHaveCount(2);
-    await expect(page.locator('md-tabs[aria-label="Project views"] + div > div').first()).toHaveText('<b>Summary as text</b>');
+    const initial = page.locator('awc-tabs[aria-label="Project views"]');
+    await expect(initial.locator(':scope > awc-tab')).toHaveCount(3);
+    await expect(initial.locator(':scope > awc-tab').first()).toHaveAttribute('icon', 'home');
+    await expect(page.locator('awc-tabs[aria-label="Direct declarations"] > awc-tab')).toHaveCount(2);
+    await expect(page.locator('awc-tabs[aria-label="Project views"] + div > div').first()).toHaveText('<b>Summary as text</b>');
     await initial.evaluate(host => {
       host.originalTabs = [...host.children];
       host.originalPanels = [...host.nextElementSibling.children];
@@ -91,7 +91,7 @@ scenario('Product Tabs follows keyed active and focused nodes across reorder and
     await expect.poll(() => labels(list)).toEqual(['Blocked']);
     await expect(page.getByTestId('tabs-index')).toHaveText('-1');
     await expect(list.getByRole('tab', { name: 'Blocked' })).toHaveAttribute('aria-selected', 'false');
-    const disabledPanel = page.locator('md-tabs#product-tabs + div > [role="tabpanel"]');
+    const disabledPanel = page.locator('awc-tabs#product-tabs + div > [role="tabpanel"]');
     await expect(disabledPanel).toHaveCount(1);
     await expect(disabledPanel).toBeHidden();
     await expect(disabledPanel).toHaveAttribute('inert', '');

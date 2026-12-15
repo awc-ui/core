@@ -8,11 +8,11 @@
  *
  * FREEZE IS A SWITCH, BLOCK IS NOT. `frozen` is reversible and is a thing the
  * holder did; `blocked` is terminal and means the card was lost. That is why
- * the freeze control is an `md-switch` and a blocked card offers no thaw — its
+ * the freeze control is an `awc-switch` and a blocked card offers no thaw — its
  * controls are disabled outright and the reason is stated, rather than the
  * switch being present and secretly inert.
  *
- * `md-switch` EMITS `mdChange` AFTER IT HAS ALREADY FLIPPED ITSELF, so the
+ * `awc-switch` EMITS `mdChange` AFTER IT HAS ALREADY FLIPPED ITSELF, so the
  * element's own state is right and only this screen has to follow.
  */
 
@@ -73,7 +73,7 @@ export function CardsScreen() {
 
   const listRef = useRef<HTMLElement | null>(null);
   useCustomEvent<CustomEvent>(listRef, 'mdClick', (event) => {
-    const row = (event.target as HTMLElement | null)?.closest?.('md-list-item');
+    const row = (event.target as HTMLElement | null)?.closest?.('awc-list-item');
     const id = (row as HTMLElement | null)?.dataset?.card;
     if (id) setSelectedId(id);
   });
@@ -115,7 +115,7 @@ export function CardsScreen() {
     >
       <div className="grid-2">
         <Panel title={t('banking.panel.cards')} actions={<Count value={cards.length} />}>
-          <md-list
+          <awc-list
             ref={listRef}
             label={t('banking.panel.cards')}
             interaction-mode="navigation"
@@ -125,7 +125,7 @@ export function CardsScreen() {
             {cards.map((c) => {
               const s = states[c.id] ?? c.state;
               return (
-                <md-list-item
+                <awc-list-item
                   key={c.id}
                   data-card={c.id}
                   type="button"
@@ -139,10 +139,10 @@ export function CardsScreen() {
                   <span slot="trailing">
                     <CardStateChip state={s} />
                   </span>
-                </md-list-item>
+                </awc-list-item>
               );
             })}
-          </md-list>
+          </awc-list>
         </Panel>
 
         <Panel title={card.label} subtitle={account?.nickname}>
@@ -193,7 +193,7 @@ export function CardsScreen() {
 
       <div className="grid-2">
         <Panel title={t('banking.panel.controls')}>
-          <md-list
+          <awc-list
             ref={controlsRef}
             label={t('banking.panel.controls')}
             class="table-host"
@@ -201,24 +201,24 @@ export function CardsScreen() {
           >
             {/* Freeze first — it is the control someone opens this screen to
                 find, and it gates the meaning of the three below it. */}
-            <md-list-item headline={t('banking.action.freeze')} leading-icon="ac_unit" lines="1">
-              <md-switch
+            <awc-list-item headline={t('banking.action.freeze')} leading-icon="ac_unit" lines="1">
+              <awc-switch
                 ref={freezeRef}
                 slot="trailing"
                 selected={state === 'frozen' || undefined}
                 disabled={terminal || undefined}
                 aria-label={t('banking.action.freeze')}
               />
-            </md-list-item>
+            </awc-list-item>
 
             {CONTROLS.map((control) => (
-              <md-list-item
+              <awc-list-item
                 key={control.key}
                 headline={t(control.labelKey)}
                 leading-icon={control.icon}
                 lines="1"
               >
-                <md-switch
+                <awc-switch
                   slot="trailing"
                   data-control={control.key}
                   selected={controlOf(control.key) || undefined}
@@ -228,9 +228,9 @@ export function CardsScreen() {
                   disabled={terminal || state === 'frozen' || undefined}
                   aria-label={t(control.labelKey)}
                 />
-              </md-list-item>
+              </awc-list-item>
             ))}
-          </md-list>
+          </awc-list>
         </Panel>
 
         <Panel title={t('banking.panel.limits')}>
@@ -265,7 +265,7 @@ export function CardsScreen() {
         {rows.length === 0 ? (
           <EmptyState message={t('banking.empty.transactions')} />
         ) : (
-          <md-list
+          <awc-list
             label={t('banking.panel.recent')}
             interaction-mode="multi-action"
             list-style="segmented"
@@ -273,11 +273,11 @@ export function CardsScreen() {
             {rows.map((txn) => (
               <TransactionRow key={txn.id} txn={txn} />
             ))}
-          </md-list>
+          </awc-list>
         )}
       </Panel>
 
-      <md-snackbar
+      <awc-snackbar
         ref={snackbarRef}
         class="app-snackbar"
         position="bottom"

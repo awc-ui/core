@@ -25,7 +25,7 @@ the dependency tree suggests. The guidance below is house rules.
 :::
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="Live preview"
   storyId="charts-line-chart--playground"
   attrs={{ label: 'Revenue', legend: 'top-end' }}
@@ -41,7 +41,7 @@ the dependency tree suggests. The guidance below is house rules.
 
 ## Install
 
-<ComponentSetup tag="md-line-chart" example="" />
+<ComponentSetup tag="awc-line-chart" example="" />
 
 ## When to use
 
@@ -53,13 +53,13 @@ the dependency tree suggests. The guidance below is house rules.
 
 | Situation | Use instead |
 |---|---|
-| Comparing discrete categories | [`md-bar-chart`](/components/bar-chart/) |
-| Emphasising cumulative volume | [`md-area-chart`](/components/area-chart/) |
-| Parts of a whole | [`md-pie-chart`](/components/pie-chart/) |
-| An inline micro-trend in a cell | [`md-sparkline`](/components/sparkline/) |
-| Exact values users must read | [`md-table`](/components/table/) |
+| Comparing discrete categories | [`awc-bar-chart`](/components/bar-chart/) |
+| Emphasising cumulative volume | [`awc-area-chart`](/components/area-chart/) |
+| Parts of a whole | [`awc-pie-chart`](/components/pie-chart/) |
+| An inline micro-trend in a cell | [`awc-sparkline`](/components/sparkline/) |
+| Exact values users must read | [`awc-table`](/components/table/) |
 | Very few points (2–3) | Plain text, or a bar chart |
-| Unordered categories | [`md-bar-chart`](/components/bar-chart/) — lines imply continuity |
+| Unordered categories | [`awc-bar-chart`](/components/bar-chart/) — lines imply continuity |
 
 ### Decision cues
 
@@ -67,7 +67,7 @@ the dependency tree suggests. The guidance below is house rules.
 |---|---|
 | Curve style | `curve="linear \| smooth \| monotone \| step \| step-before \| step-middle"` |
 | Stack the series | `stack="normal \| percentage \| silhouette \| wiggle"` |
-| Fill under the line | `area` (or use [`md-area-chart`](/components/area-chart/)) |
+| Fill under the line | `area` (or use [`awc-area-chart`](/components/area-chart/)) |
 | Points visible | `show-marks` |
 | Bridge gaps in data | `connect-nulls` |
 | A second scale | `yAxes` (array **property**) |
@@ -93,7 +93,7 @@ dashboards usually mean.
 | `step-middle` | Step-middle (value jumps at the midpoint between points) |
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="Smooth curve"
   attrs={{ curve: 'smooth', 'show-marks': true }}
   fixture={{
@@ -103,7 +103,7 @@ dashboards usually mean.
 />
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="Step curve"
   attrs={{ curve: 'step', 'show-marks': true }}
   fixture={{
@@ -118,7 +118,7 @@ Keep the count to about five. Beyond that it becomes a plate of spaghetti —
 split the chart, or highlight one series and mute the rest.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="Sales by region"
   attrs={{ label: 'Sales by region', legend: 'top-end', grid: 'horizontal' }}
   fixture={{
@@ -134,11 +134,11 @@ split the chart, or highlight one series and mute the rest.
 ## Area fill and stacking
 
 `area` fills under the line for a one-off emphasis on volume. When the fill is
-the *point*, use [`md-area-chart`](/components/area-chart/) — the same family,
+the *point*, use [`awc-area-chart`](/components/area-chart/) — the same family,
 with stacking defaults tuned for it.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="Filled gradient"
   attrs={{ area: true, label: 'Server load' }}
   fixture={{
@@ -165,7 +165,7 @@ Stacking only reads as stacking when the bands are filled, so pair it with
 `area`.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="Stacked (percentage)"
   storyId="charts-line-chart--stacked"
   attrs={{ area: true, stack: 'percentage', label: 'Device share', legend: 'bottom' }}
@@ -186,7 +186,7 @@ the quoted string: `showLine` defaults to **true**, so the attribute has to be
 present and set to `"false"` to switch the line off.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="Marks only (scatter)"
   attrs={{ 'show-line': 'false', 'show-marks': true, grid: 'both', legend: 'top-end' }}
   fixture={{
@@ -207,7 +207,7 @@ date, "now", a policy change. Each entry is
 annotation text.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="A 'now' divider"
   attrs={{ curve: 'smooth', 'show-marks': true, legend: 'none' }}
   fixture={{
@@ -236,7 +236,7 @@ const series = [
 ```
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="Sessions against revenue"
   attrs={{ curve: 'smooth', legend: 'bottom', grid: 'horizontal' }}
   fixture={{
@@ -260,7 +260,7 @@ right for a dropped sensor reading, wrong for a period a series genuinely did
 not exist, where bridging fabricates data.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="connect-nulls"
   attrs={{ 'connect-nulls': true, 'show-marks': true, label: 'Bridged gaps' }}
   fixture={{
@@ -280,7 +280,7 @@ Zoom is a **view**. The window slices what the engine draws and leaves your
 the data you supplied.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="Drag the plot, or use the slider"
   storyId="charts-line-chart--with-zoom"
   attrs={{ zoom: 'both', label: 'Dense series' }}
@@ -304,7 +304,7 @@ is no data. An empty `series` shows `label-empty` instead. The two never stack:
 slotted content (`slot="loading"`, `slot="empty"`) when text is not enough.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="Empty state"
   attrs={{ 'label-empty': 'No sessions recorded yet' }}
   fixture={{ series: [] }}
@@ -318,7 +318,7 @@ own layout, a branded mark — slot your own into `loader` (the older name
 `loading` still works); it replaces the default entirely.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="Default — circular indicator + loading-label"
   storyId="charts-line-chart--async-loading"
   attrs={{ label: 'Monthly revenue', loading: true, 'loading-label': 'Fetching revenue…' }}
@@ -326,30 +326,30 @@ own layout, a branded mark — slot your own into `loader` (the older name
 />
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="Slotted — a linear indicator across the tile"
   attrs={{ label: 'Monthly revenue', loading: true }}
   fixture={{ series: [], xAxis: { data: [] }, yAxis: { label: 'EUR' } }}
   innerHtml={`<div slot="loading" style="inline-size: min(320px, 70%); display: grid; gap: 12px; justify-items: center;">
-  <md-progress-indicator variant="linear" indeterminate label="Fetching revenue" style="inline-size: 100%;"></md-progress-indicator>
+  <awc-progress-indicator variant="linear" indeterminate label="Fetching revenue" style="inline-size: 100%;"></awc-progress-indicator>
   <span>Fetching revenue…</span>
 </div>`}
 />
 
-A circular [`md-progress-indicator`](/components/progress-indicator/) in the
+A circular [`awc-progress-indicator`](/components/progress-indicator/) in the
 `loader` slot keeps the default's shape while letting you set its size and
 label.
 
 <ChartDemo
-  tag="md-line-chart"
-  label="A circular md-progress-indicator slotted over the default loader"
+  tag="awc-line-chart"
+  label="A circular awc-progress-indicator slotted over the default loader"
   attrs={{ label: 'Sessions', loading: true, 'loading-label': 'Fetching sessions…' }}
   fixture={{ series: [], xAxis: { data: [] } }}
-  innerHtml={`<md-progress-indicator slot="loader" variant="circular" indeterminate size="40" label="Loading"></md-progress-indicator>`}
+  innerHtml={`<awc-progress-indicator slot="loader" variant="circular" indeterminate size="40" label="Loading"></awc-progress-indicator>`}
 />
 
 :::caution[Use the indicator components, not your own spinner]
-`md-progress-indicator` (linear or circular) and `md-loading-indicator` already
+`awc-progress-indicator` (linear or circular) and `awc-loading-indicator` already
 carry the MD3 motion tokens, the reduced-motion fallback and the right ARIA. A
 hand-rolled spinner in a `loader` slot gets none of that.
 :::
@@ -363,7 +363,7 @@ above or below it. Pick the edge the reader arrives from, and drop it entirely
 when the series are labelled on the plot.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="legend=top-end"
   attrs={{ legend: 'top-end', label: 'Revenue' }}
   fixture={{
@@ -382,7 +382,7 @@ follows the theme and stays legible in dark mode, where a hardcoded hex will not
 On a filled chart the same colour drives the gradient under the line.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="Role names and explicit colours"
   attrs={{ legend: 'bottom', 'show-marks': true }}
   fixture={{
@@ -396,7 +396,7 @@ On a filled chart the same colour drives the gradient under the line.
 />
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="Area fills take the series colour"
   attrs={{ area: true, legend: 'bottom' }}
   fixture={{
@@ -420,7 +420,7 @@ const valueFormatter = (v) =>
 ```
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="Currency formatting"
   attrs={{ label: 'Revenue', legend: 'none', 'show-marks': true }}
   fixture={{
@@ -438,7 +438,7 @@ A label with no room above it flips below the point rather than overflowing the
 plot.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="show-labels"
   attrs={{ 'show-labels': true, 'show-marks': true, legend: 'none', label: 'Weekly signups' }}
   fixture={{
@@ -458,7 +458,7 @@ point. That is the emoji case below — but it also means a typo (`cross`, say)
 silently prints the word rather than falling back to a shape.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="Emoji markers"
   attrs={{ 'show-marks': true, curve: 'smooth', legend: 'bottom', grid: 'horizontal' }}
   fixture={{
@@ -483,7 +483,7 @@ from the extent. Don't reach for it to tidy up an outlier — that is what
 :::
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="scale: 'log'"
   attrs={{ curve: 'linear', legend: 'bottom', grid: 'horizontal', 'show-marks': true }}
   fixture={{
@@ -504,7 +504,7 @@ run across the bottom. Reach for it when the independent variable reads as depth
 a horizontal axis.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="inverted with a smooth curve"
   attrs={{ inverted: true, curve: 'smooth', grid: 'both', legend: 'bottom', 'show-marks': true }}
   fixture={{
@@ -520,7 +520,7 @@ outage window, a target zone. It reads as context behind the data rather than
 another series competing with it, so keep the fill faint.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="A shaded weekend"
   attrs={{ curve: 'smooth', grid: 'horizontal', legend: 'none', label: 'Daily active users' }}
   fixture={{
@@ -540,7 +540,7 @@ outlier stays honestly larger. The cut is **drawn** on the axis — the reader c
 see the scale was interrupted.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="breaks: 'auto'"
   attrs={{ curve: 'linear', legend: 'none', 'show-marks': true, label: 'Monthly active users' }}
   fixture={{
@@ -558,7 +558,7 @@ which is a measured gap. On a `time` scale the x positions come from the values
 themselves, so irregular intervals are spaced truthfully rather than evenly.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="A series that starts halfway"
   attrs={{ curve: 'smooth', grid: 'horizontal', legend: 'bottom', area: true }}
   fixture={{
@@ -589,7 +589,7 @@ measurement — a target, an average, a forecast — so it reads as a reference
 without needing a legend entry to explain it.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="A dotted average against solid actuals"
   attrs={{ curve: 'smooth', grid: 'horizontal', legend: 'bottom', 'show-marks': true, label: 'Response time' }}
   fixture={{
@@ -607,7 +607,7 @@ Dotted or dashed **gridlines** let the grid recede behind the data instead of
 competing with it.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="Dashed gridlines"
   attrs={{ curve: 'smooth', grid: 'both', legend: 'none', 'show-marks': true }}
   fixture={{
@@ -629,9 +629,9 @@ every variant honours `prefers-reduced-motion`.
   html={`<div style="inline-size:100%; display:grid; gap:24px;">
   <div id="anim-variants" style="display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
   </div>
-  <md-button id="anim-replay" variant="filled" trailing-icon="replay" style="justify-self:start;">
+  <awc-button id="anim-replay" variant="filled" trailing-icon="replay" style="justify-self:start;">
     Replay all
-  </md-button>
+  </awc-button>
 </div>
 <script type="module">
   const VARIANTS = ['expressive', 'grow', 'fade', 'draw', 'stagger', 'none'];
@@ -650,7 +650,7 @@ every variant honours `prefers-reduced-motion`.
       'font:600 13px/1.4 var(--md-sys-typescale-label-large-font, Roboto, sans-serif);' +
       'color:var(--md-sys-color-on-surface);margin-block-end:4px;';
 
-    const chart = document.createElement('md-line-chart');
+    const chart = document.createElement('awc-line-chart');
     chart.setAttribute('animation', variant);
     chart.setAttribute('curve', 'smooth');
     chart.setAttribute('grid', 'both');
@@ -668,7 +668,7 @@ every variant honours `prefers-reduced-motion`.
   // replay() re-runs the entry animation without touching the data — the only
   // way to see it a second time, since it plays once on first render.
   document.getElementById('anim-replay').addEventListener('click', () => {
-    grid.querySelectorAll('md-line-chart').forEach((c) => c.replay());
+    grid.querySelectorAll('awc-line-chart').forEach((c) => c.replay());
   });
 \x3C/script>`}
   label="Every variant — press Replay all to run them again"
@@ -679,8 +679,8 @@ Picking a variant is declarative — `animation` is a plain string attribute and
 `animation-duration` overrides the timing in milliseconds.
 
 <TechnologyTabs
-  html={`<md-line-chart id="trend" animation="draw" animation-duration="900"
-               curve="smooth" grid="both" legend="none"></md-line-chart>
+  html={`<awc-line-chart id="trend" animation="draw" animation-duration="900"
+               curve="smooth" grid="both" legend="none"></awc-line-chart>
 
 <script type="module">
 const chart = document.getElementById('trend');
@@ -711,7 +711,7 @@ export function Trend() {
   selector: 'app-trend',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: \`
-    <md-line-chart
+    <awc-line-chart
       animation="draw"
       animation-duration="900"
       curve="smooth"
@@ -719,7 +719,7 @@ export function Trend() {
       legend="none"
       [series]="series"
       [xAxis]="xAxis"
-    ></md-line-chart>
+    ></awc-line-chart>
   \`,
 })
 export class TrendComponent {
@@ -732,7 +732,7 @@ const xAxis = { data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', '
 \x3C/script>
 
 <template>
-  <md-line-chart
+  <awc-line-chart
     animation="draw"
     animation-duration="900"
     curve="smooth"
@@ -747,7 +747,7 @@ const series = [{ label: 'Users', color: 'primary', data: [40, 62, 55, 78, 70, 9
 const xAxis = { data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'] };
 \x3C/script>
 
-<md-line-chart
+<awc-line-chart
   animation="draw"
   animation-duration="900"
   curve="smooth"
@@ -769,14 +769,14 @@ arrives long after the reader has moved on.
 <ComponentDemo
   hideCode
   html={`<div style="inline-size:100%; display:grid; gap:24px;">
-  <md-line-chart id="stagger-demo" animation="stagger" animation-duration="700"
+  <awc-line-chart id="stagger-demo" animation="stagger" animation-duration="700"
                  curve="smooth" grid="horizontal" legend="bottom"
                  label="Units sold by region"
-                 style="inline-size:100%; min-inline-size:0; block-size:340px;"></md-line-chart>
+                 style="inline-size:100%; min-inline-size:0; block-size:340px;"></awc-line-chart>
   <!-- gap, not margin: the demo preview zeroes sibling margins with
        !important, so an inline margin here would silently do nothing. -->
-  <md-button id="stagger-replay" variant="filled" trailing-icon="replay"
-             style="justify-self:start;">Replay</md-button>
+  <awc-button id="stagger-replay" variant="filled" trailing-icon="replay"
+             style="justify-self:start;">Replay</awc-button>
 </div>
 <script type="module">
   const chart = document.getElementById('stagger-demo');
@@ -803,10 +803,10 @@ calling the `replay()` method — which needs a handle on the element rather tha
 a prop.
 
 <TechnologyTabs
-  html={`<md-line-chart id="stagger" animation="stagger" animation-duration="700"
+  html={`<awc-line-chart id="stagger" animation="stagger" animation-duration="700"
                curve="smooth" grid="horizontal" legend="bottom"
-               label="Units sold by region"></md-line-chart>
-<md-button id="replay" variant="filled" trailing-icon="replay">Replay</md-button>
+               label="Units sold by region"></awc-line-chart>
+<awc-button id="replay" variant="filled" trailing-icon="replay">Replay</awc-button>
 
 <script type="module">
 const chart = document.getElementById('stagger');
@@ -866,7 +866,7 @@ export function StaggeredChart() {
   selector: 'app-staggered-chart',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: \`
-    <md-line-chart
+    <awc-line-chart
       #chart
       animation="stagger"
       animation-duration="700"
@@ -877,8 +877,8 @@ export function StaggeredChart() {
       [series]="series"
       [xAxis]="xAxis"
       [yAxis]="yAxis"
-    ></md-line-chart>
-    <md-button variant="filled" trailing-icon="replay" (click)="replay()">Replay</md-button>
+    ></awc-line-chart>
+    <awc-button variant="filled" trailing-icon="replay" (click)="replay()">Replay</awc-button>
   \`,
 })
 export class StaggeredChartComponent {
@@ -911,7 +911,7 @@ const series = [
 \x3C/script>
 
 <template>
-  <md-line-chart
+  <awc-line-chart
     ref="chart"
     animation="stagger"
     animation-duration="700"
@@ -923,7 +923,7 @@ const series = [
     .xAxis="xAxis"
     .yAxis="yAxis"
   />
-  <md-button variant="filled" trailing-icon="replay" @click="chart.replay()">Replay</md-button>
+  <awc-button variant="filled" trailing-icon="replay" @click="chart.replay()">Replay</awc-button>
 </template>`}
   svelte={`<script lang="ts">
 let chart;
@@ -938,7 +938,7 @@ const series = [
 ];
 \x3C/script>
 
-<md-line-chart
+<awc-line-chart
   bind:this={chart}
   animation="stagger"
   animation-duration="700"
@@ -950,7 +950,7 @@ const series = [
   {xAxis}
   {yAxis}
 />
-<md-button variant="filled" trailing-icon="replay" on:click={() => chart.replay()}>Replay</md-button>`}
+<awc-button variant="filled" trailing-icon="replay" on:click={() => chart.replay()}>Replay</awc-button>`}
 />
 
 ## Large datasets
@@ -960,7 +960,7 @@ keeps the min and max of each column, so spikes survive but the path stays cheap
 You do not opt in — hand it the whole series.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="2,000 points"
   storyId="charts-line-chart--massive-dataset"
   attrs={{ curve: 'linear', legend: 'none', zoom: 'both', label: 'Sensor trace' }}
@@ -990,7 +990,7 @@ built-in card, or `null` to draw none. See
 field-by-field reference — the contract is identical across charts.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="tooltipRenderer — delta against the previous point"
   storyId="charts-line-chart--custom-tooltip"
   attrs={{ label: 'Sessions', curve: 'smooth', grid: 'horizontal', legend: 'bottom', 'show-marks': true }}
@@ -1055,14 +1055,14 @@ the animation.
 </style>
 <div style="inline-size:100%; min-inline-size:0; display:grid; gap:12px;">
   <div style="display:flex; align-items:center; gap:16px; min-inline-size:0;">
-    <md-icon-button id="race-play" class="race-play" variant="filled" shape="round"
-                    icon="play_arrow" aria-label="Play or pause"></md-icon-button>
-    <md-slider id="race-slider" min="0" max="10" step="0.01" value="3" style="flex:1; min-inline-size:0;"
-               aria-label="Race progress"></md-slider>
+    <awc-icon-button id="race-play" class="race-play" variant="filled" shape="round"
+                    icon="play_arrow" aria-label="Play or pause"></awc-icon-button>
+    <awc-slider id="race-slider" min="0" max="10" step="0.01" value="3" style="flex:1; min-inline-size:0;"
+               aria-label="Race progress"></awc-slider>
   </div>
-  <md-line-chart id="race-chart" label="F1 drivers' championship" curve="linear"
+  <awc-line-chart id="race-chart" label="F1 drivers' championship" curve="linear"
                  series-labels no-animation legend="bottom" grid="horizontal"
-                 style="inline-size:100%; min-inline-size:0; block-size:420px;"></md-line-chart>
+                 style="inline-size:100%; min-inline-size:0; block-size:420px;"></awc-line-chart>
 </div>
 <script type="module">
   const ROUNDS = 10;
@@ -1159,9 +1159,9 @@ Two rules carry over unchanged: keep the **whole** axis present from the start
 stop the loop when the element goes away.
 
 <TechnologyTabs
-  html={`<md-line-chart id="race" label="Championship" curve="linear" series-labels
-               no-animation legend="bottom" grid="horizontal"></md-line-chart>
-<md-button id="race-play" variant="filled">Play</md-button>
+  html={`<awc-line-chart id="race" label="Championship" curve="linear" series-labels
+               no-animation legend="bottom" grid="horizontal"></awc-line-chart>
+<awc-button id="race-play" variant="filled">Play</awc-button>
 
 <script type="module">
 const ROUNDS = 10;
@@ -1276,7 +1276,7 @@ const XS = Array.from({ length: ROUNDS + 1 }, (_, r) => r);
   selector: 'app-race',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: \`
-    <md-line-chart
+    <awc-line-chart
       label="Championship"
       curve="linear"
       series-labels
@@ -1285,8 +1285,8 @@ const XS = Array.from({ length: ROUNDS + 1 }, (_, r) => r);
       grid="horizontal"
       [xAxis]="xAxis"
       [series]="series"
-    ></md-line-chart>
-    <md-button variant="filled" (click)="play()">Play</md-button>
+    ></awc-line-chart>
+    <awc-button variant="filled" (click)="play()">Play</awc-button>
   \`,
 })
 export class RaceComponent implements OnDestroy {
@@ -1364,7 +1364,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
 \x3C/script>
 
 <template>
-  <md-line-chart
+  <awc-line-chart
     label="Championship"
     curve="linear"
     series-labels
@@ -1374,7 +1374,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
     .xAxis="xAxis"
     .series="series"
   />
-  <md-button variant="filled" @click="play">Play</md-button>
+  <awc-button variant="filled" @click="play">Play</awc-button>
 </template>`}
   svelte={`<script lang="ts">
 import { onDestroy } from 'svelte';
@@ -1413,7 +1413,7 @@ function play() {
 onDestroy(() => cancelAnimationFrame(raf));
 \x3C/script>
 
-<md-line-chart
+<awc-line-chart
   label="Championship"
   curve="linear"
   series-labels
@@ -1423,7 +1423,7 @@ onDestroy(() => cancelAnimationFrame(raf));
   {xAxis}
   {series}
 />
-<md-button variant="filled" on:click={play}>Play</md-button>`}
+<awc-button variant="filled" on:click={play}>Play</awc-button>`}
 />
 
 ## Events
@@ -1452,7 +1452,7 @@ you passed in, the index within it, the original axis value — so drill-down an
 selection need no re-mapping to chart internals.
 
 ```ts
-// `T` defaults to `unknown`; md-line-chart emits it as
+// `T` defaults to `unknown`; awc-line-chart emits it as
 // `MdChartClickDetail<MdChartXYSeries>`, so name the argument to get a typed
 // `series` back.
 interface MdChartClickDetail<T = unknown> {
@@ -1500,7 +1500,7 @@ background, toggle a legend chip or drag the zoom slider — each payload lands 
 the footer under the plot.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="Live preview — click, toggle and zoom to fire the events"
   storyId="charts-line-chart--click-handlers"
   hideCode
@@ -1569,8 +1569,8 @@ the footer under the plot.
 />
 
 <TechnologyTabs
-  html={`<md-line-chart id="sessions" label="Sessions" zoom="slider" grid="horizontal"
-               legend="top-end" show-marks></md-line-chart>
+  html={`<awc-line-chart id="sessions" label="Sessions" zoom="slider" grid="horizontal"
+               legend="top-end" show-marks></awc-line-chart>
 
 <script type="module">
 const chart = document.getElementById('sessions');
@@ -1643,11 +1643,11 @@ export function SessionsChart({ sessions, signups }) {
   selector: 'app-sessions-chart',
   // Without CUSTOM_ELEMENTS_SCHEMA the template compiler rejects every
   // property binding below: "Can't bind to 'xAxis' since it isn't a known
-  // property of 'md-line-chart'". Import the generated @awc-ui/angular module
+  // property of 'awc-line-chart'". Import the generated @awc-ui/angular module
   // instead if you prefer typed wrappers.
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: \`
-    <md-line-chart
+    <awc-line-chart
       label="Sessions"
       zoom="slider"
       grid="horizontal"
@@ -1662,7 +1662,7 @@ export function SessionsChart({ sessions, signups }) {
       (mdAxisClick)="onAxis($event)"
       (mdLegendClick)="onLegend($event)"
       (mdZoom)="onZoom($event)"
-    ></md-line-chart>
+    ></awc-line-chart>
   \`,
 })
 export class SessionsChartComponent implements OnChanges {
@@ -1707,7 +1707,7 @@ const valueFormatter = (v: number | null) => new Intl.NumberFormat('en-US').form
 \x3C/script>
 
 <template>
-  <md-line-chart
+  <awc-line-chart
     label="Sessions"
     zoom="slider"
     grid="horizontal"
@@ -1741,7 +1741,7 @@ $: series = [
 
 <!-- Svelte assigns these as PROPERTIES on an upgraded custom element, so the
      shorthand carries arrays and functions through unchanged — no bind:this. -->
-<md-line-chart
+<awc-line-chart
   label="Sessions"
   zoom="slider"
   grid="horizontal"
@@ -1795,7 +1795,7 @@ you do through it is outside the component's contract.
   Inherits Windows high-contrast colours via `forced-color-adjust: auto`.
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="Keyboard — tab into the plot, then arrow keys, Home / End, Enter, Escape"
   attrs={{ label: 'Sessions per week', summary: 'Sessions per week, line chart, 8 points from W1 to W8', legend: 'bottom', grid: 'horizontal', 'show-marks': true }}
   fixture={{
@@ -1815,7 +1815,7 @@ event payload are identical in both directions — only pixels move. See
 
 ```html
 <div dir="rtl">
-  <md-line-chart label="Sessions" legend="top-end"></md-line-chart>
+  <awc-line-chart label="Sessions" legend="top-end"></awc-line-chart>
 </div>
 ```
 
@@ -1823,13 +1823,13 @@ event payload are identical in both directions — only pixels move. See
   hideCode
   html={`<div style="inline-size:100%; display:grid; grid-template-columns:auto 1fr; gap:14px 16px; align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
-  <md-line-chart id="rtl-cmp-ltr" label="Sessions" legend="top-end" grid="horizontal" show-marks
-                 style="inline-size:100%; min-inline-size:0; block-size:220px;"></md-line-chart>
+  <awc-line-chart id="rtl-cmp-ltr" label="Sessions" legend="top-end" grid="horizontal" show-marks
+                 style="inline-size:100%; min-inline-size:0; block-size:220px;"></awc-line-chart>
 
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" style="min-inline-size:0;">
-    <md-line-chart id="rtl-cmp-rtl" label="Sessions" legend="top-end" grid="horizontal" show-marks
-                   style="inline-size:100%; min-inline-size:0; block-size:220px;"></md-line-chart>
+    <awc-line-chart id="rtl-cmp-rtl" label="Sessions" legend="top-end" grid="horizontal" show-marks
+                   style="inline-size:100%; min-inline-size:0; block-size:220px;"></awc-line-chart>
   </div>
 </div>
 <script type="module">
@@ -1851,8 +1851,8 @@ Direction, density and locale are all declarative, and none of them touches the
 data: the arrays stay in source order in every technology.
 
 <TechnologyTabs
-  html={`<md-line-chart id="sessions" dir="rtl" density="-2" locale="ar-EG"
-               label="الجلسات" legend="top-end" grid="horizontal" show-marks></md-line-chart>
+  html={`<awc-line-chart id="sessions" dir="rtl" density="-2" locale="ar-EG"
+               label="الجلسات" legend="top-end" grid="horizontal" show-marks></awc-line-chart>
 
 <script type="module">
 const chart = document.getElementById('sessions');
@@ -1887,7 +1887,7 @@ export function Sessions() {
   selector: 'app-sessions',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: \`
-    <md-line-chart
+    <awc-line-chart
       dir="rtl"
       density="-2"
       locale="ar-EG"
@@ -1897,7 +1897,7 @@ export function Sessions() {
       show-marks
       [xAxis]="xAxis"
       [series]="series"
-    ></md-line-chart>
+    ></awc-line-chart>
   \`,
 })
 export class SessionsComponent {
@@ -1910,7 +1910,7 @@ const series = [{ label: 'Sessions', color: 'primary', data: [400, 460, 520, 610
 \x3C/script>
 
 <template>
-  <md-line-chart
+  <awc-line-chart
     dir="rtl"
     density="-2"
     locale="ar-EG"
@@ -1927,7 +1927,7 @@ const xAxis = { data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] };
 const series = [{ label: 'Sessions', color: 'primary', data: [400, 460, 520, 610, 580, 700] }];
 \x3C/script>
 
-<md-line-chart
+<awc-line-chart
   dir="rtl"
   density="-2"
   locale="ar-EG"
@@ -1954,14 +1954,14 @@ wrong month.
   html={`<div style="inline-size:100%; display:grid; grid-template-columns:auto 1fr; gap:14px 16px; align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">correct</span>
   <div dir="rtl" style="min-inline-size:0;">
-    <md-line-chart id="rtl-order-good" label="Sessions" legend="none" grid="horizontal" show-marks
-                   style="inline-size:100%; min-inline-size:0; block-size:200px;"></md-line-chart>
+    <awc-line-chart id="rtl-order-good" label="Sessions" legend="none" grid="horizontal" show-marks
+                   style="inline-size:100%; min-inline-size:0; block-size:200px;"></awc-line-chart>
   </div>
 
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">wrong</span>
   <div dir="rtl" style="min-inline-size:0;">
-    <md-line-chart id="rtl-order-bad" label="Sessions" legend="none" grid="horizontal" show-marks
-                   style="inline-size:100%; min-inline-size:0; block-size:200px;"></md-line-chart>
+    <awc-line-chart id="rtl-order-bad" label="Sessions" legend="none" grid="horizontal" show-marks
+                   style="inline-size:100%; min-inline-size:0; block-size:200px;"></awc-line-chart>
   </div>
 </div>
 <script type="module">
@@ -2000,7 +2000,7 @@ wrong month.
     caption.style.cssText =
       'inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;';
 
-    const chart = document.createElement('md-line-chart');
+    const chart = document.createElement('awc-line-chart');
     chart.setAttribute('density', String(rung));
     chart.setAttribute('label', 'Sessions');
     chart.setAttribute('legend', 'top-end');
@@ -2021,7 +2021,7 @@ wrong month.
 ### Density and direction together
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="dir=rtl at density -2"
   attrs={{ dir: 'rtl', density: -2, label: 'Sessions', legend: 'top-end', grid: 'horizontal', 'show-marks': true }}
   fixture={{
@@ -2038,12 +2038,12 @@ document's `lang`: `Intl` with no locale resolves to the *browser's*, which is
 rarely what a localised page wants.
 
 ```html
-<md-line-chart locale="de-DE"></md-line-chart>
+<awc-line-chart locale="de-DE"></awc-line-chart>
 <!-- the axis reads 1.234,5 rather than 1,234.5 -->
 ```
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="locale=de-DE — the axis and tooltip switch separators"
   storyId="charts-line-chart--localized"
   attrs={{ locale: 'de-DE', label: 'Umsatz', subtitle: 'Erstes Halbjahr', legend: 'bottom', grid: 'horizontal', 'show-marks': true, 'label-point': '%x%: %values%' }}
@@ -2095,7 +2095,7 @@ touching each component.
 ```
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="Tinted axis and grid, set on the wrapper"
   wrapperStyle="--md-chart-axis-color: #7c6fd6; --md-chart-grid-color: rgba(124, 111, 214, 0.22);"
   attrs={{ label: 'Signups', grid: 'both', legend: 'none', 'show-marks': true }}
@@ -2137,7 +2137,7 @@ The rest are namespaced to the component:
 </div>
 
 ```css
-md-line-chart.dashboard {
+awc-line-chart.dashboard {
   --md-line-chart-background: var(--md-sys-color-surface-container);
   --md-line-chart-padding: 16px;
   --md-line-chart-shape: 16px;
@@ -2146,7 +2146,7 @@ md-line-chart.dashboard {
 ```
 
 <ChartDemo
-  tag="md-line-chart"
+  tag="awc-line-chart"
   label="A themed instance — surface, padding, corner and aspect ratio"
   style="--md-line-chart-background: var(--md-sys-color-surface-container); --md-line-chart-padding: 16px; --md-line-chart-shape: 16px; --md-line-chart-aspect-ratio: 16 / 6;"
   attrs={{ label: 'Sessions', legend: 'top-end', grid: 'horizontal', 'show-marks': true }}
@@ -2168,11 +2168,11 @@ slider: `zoom-track`, `zoom-window`, `zoom-handle`. **Slots** — `header`,
 `footer`, `empty`, `loader` (older alias `loading`).
 
 ```css
-md-line-chart.framed::part(canvas) {
+awc-line-chart.framed::part(canvas) {
   border: 1px dashed var(--md-sys-color-outline-variant);
   border-radius: 12px;
 }
-md-line-chart.framed::part(footer) {
+awc-line-chart.framed::part(footer) {
   border-block-start: 1px solid var(--md-sys-color-outline-variant);
   padding-block-start: 8px;
 }
@@ -2192,11 +2192,11 @@ md-line-chart.framed::part(footer) {
     color: var(--md-sys-color-on-surface-variant);
   }
 </style>
-<md-line-chart id="framed-chart" class="framed-chart" label="Sessions" legend="top-end"
+<awc-line-chart id="framed-chart" class="framed-chart" label="Sessions" legend="top-end"
                grid="horizontal" show-marks
                style="inline-size:100%; min-inline-size:0; block-size:280px;">
   <span slot="footer">Source: internal analytics, sampled hourly</span>
-</md-line-chart>
+</awc-line-chart>
 <script type="module">
   const chart = document.getElementById('framed-chart');
   chart.series = [{ label: 'Sessions', color: 'primary', data: [400, 460, 520, 610, 580, 700] }];
@@ -2222,10 +2222,10 @@ caption in the `footer` slot.
   }
 \x3C/style>
 
-<md-line-chart id="framed" class="framed" label="Sessions" legend="top-end"
+<awc-line-chart id="framed" class="framed" label="Sessions" legend="top-end"
                grid="horizontal" show-marks>
   <span slot="footer">Source: internal analytics, sampled hourly</span>
-</md-line-chart>
+</awc-line-chart>
 
 <script type="module">
 const chart = document.getElementById('framed');
@@ -2272,7 +2272,7 @@ export function FramedChart() {
     }
   \`],
   template: \`
-    <md-line-chart
+    <awc-line-chart
       class="framed"
       label="Sessions"
       legend="top-end"
@@ -2282,7 +2282,7 @@ export function FramedChart() {
       [series]="series"
     >
       <span slot="footer">Source: internal analytics, sampled hourly</span>
-    </md-line-chart>
+    </awc-line-chart>
   \`,
 })
 export class FramedChartComponent {
@@ -2295,7 +2295,7 @@ const series = [{ label: 'Sessions', color: 'primary', data: [400, 460, 520, 610
 \x3C/script>
 
 <template>
-  <md-line-chart
+  <awc-line-chart
     class="framed"
     label="Sessions"
     legend="top-end"
@@ -2305,7 +2305,7 @@ const series = [{ label: 'Sessions', color: 'primary', data: [400, 460, 520, 610
     .series="series"
   >
     <span slot="footer">Source: internal analytics, sampled hourly</span>
-  </md-line-chart>
+  </awc-line-chart>
 </template>
 
 <!-- Not scoped: a scoped block adds a data attribute the shadow part never
@@ -2325,7 +2325,7 @@ const xAxis = { data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] };
 const series = [{ label: 'Sessions', color: 'primary', data: [400, 460, 520, 610, 580, 700] }];
 \x3C/script>
 
-<md-line-chart
+<awc-line-chart
   class="framed"
   label="Sessions"
   legend="top-end"
@@ -2335,7 +2335,7 @@ const series = [{ label: 'Sessions', color: 'primary', data: [400, 460, 520, 610
   {series}
 >
   <span slot="footer">Source: internal analytics, sampled hourly</span>
-</md-line-chart>
+</awc-line-chart>
 
 <style>
   /* :global, because Svelte scopes styles per component and would otherwise
@@ -2354,13 +2354,13 @@ const series = [{ label: 'Sessions', color: 'primary', data: [400, 460, 520, 610
 
 ## Related
 
-[`md-area-chart`](/components/area-chart/) ·
-[`md-bar-chart`](/components/bar-chart/) ·
-[`md-pie-chart`](/components/pie-chart/) ·
-[`md-sparkline`](/components/sparkline/) ·
-[`md-slider`](/components/slider/) ·
-[`md-progress-indicator`](/components/progress-indicator/)
+[`awc-area-chart`](/components/area-chart/) ·
+[`awc-bar-chart`](/components/bar-chart/) ·
+[`awc-pie-chart`](/components/pie-chart/) ·
+[`awc-sparkline`](/components/sparkline/) ·
+[`awc-slider`](/components/slider/) ·
+[`awc-progress-indicator`](/components/progress-indicator/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-line-chart" />
+<LLMContext tag="awc-line-chart" />

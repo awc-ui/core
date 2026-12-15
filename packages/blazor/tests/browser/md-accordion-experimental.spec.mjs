@@ -2,15 +2,15 @@ import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
 const path = '/md-accordion-experimental';
-const host = page => page.locator('md-accordion');
-const shell = page => page.locator('awc-shell[data-awc-kind="md-accordion"]');
+const host = page => page.locator('awc-accordion');
+const shell = page => page.locator('awc-shell[data-awc-kind="awc-accordion"]');
 const header = (page, name) => host(page).getByRole('button', { name, exact: true });
 const model = page => page.getByTestId('expanded');
 
 async function ready(page) {
   await expect(page.getByTestId('runtime')).toHaveText('Server');
   await expect(shell(page)).toHaveAttribute('data-awc-ready', /\battached\b/);
-  await expect(host(page).locator(':scope > md-accordion-item')).toHaveCount(4);
+  await expect(host(page).locator(':scope > awc-accordion-item')).toHaveCount(4);
 }
 
 scenario('Experimental Accordion keeps Core keyboard semantics and one typed toggle per gesture', engines, async ({ browser }, testInfo) => {
@@ -41,7 +41,7 @@ scenario('Experimental Accordion keeps Core keyboard semantics and one typed tog
     await expect.poll(() => region.evaluate(panel =>
       panel.querySelector("slot").assignedNodes({ flatten: true }).map(node => node.textContent).join("")
     )).toBe('Keep <strong>this</strong> as text.');
-    await expect(host(page).locator('md-accordion-item strong')).toHaveCount(0);
+    await expect(host(page).locator('awc-accordion-item strong')).toHaveCount(0);
     const validLink = await details.evaluate(button => {
       const root = button.getRootNode();
       const panel = root.getElementById(button.getAttribute('aria-controls'));
@@ -74,7 +74,7 @@ scenario('Experimental Accordion retains keyed children through moves and handle
     await ready(page);
     await header(page, 'Details').click();
     await expect(model(page)).toHaveText('details');
-    const order = () => host(page).locator(':scope > md-accordion-item').evaluateAll(items => items.map(item => item.getAttribute('value')));
+    const order = () => host(page).locator(':scope > awc-accordion-item').evaluateAll(items => items.map(item => item.getAttribute('value')));
     await host(page).evaluate(element => { window.__accordionDetails = [...element.children].find(item => item.value === 'details'); });
     await page.getByRole('button', { name: 'Reverse items' }).click();
     await expect.poll(order).toEqual(['notes', 'details', 'unavailable', 'overview']);
@@ -101,7 +101,7 @@ scenario('Experimental Accordion retains keyed children through moves and handle
 scenario('Experimental Accordion exposes a retry after its Core module fails', engines, async ({ browser }, testInfo) => {
   const page = await browser.newPage({ baseURL: testInfo.project.use.baseURL, reducedMotion: 'reduce' });
   try {
-    const entry = url => /\/core\/components\/md-accordion(?:\.[^/.]+)?\.js$/.test(url.pathname);
+    const entry = url => /\/core\/components\/awc-accordion(?:\.[^/.]+)?\.js$/.test(url.pathname);
     await page.route(entry, route => route.fulfill({ status: 404, body: 'Unavailable' }));
     await page.goto(path);
     const retry = page.getByRole('button', { name: /retry/i });

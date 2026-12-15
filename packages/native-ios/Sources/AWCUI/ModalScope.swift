@@ -116,7 +116,7 @@ final class AWCModalOwner {
         _ = AWCModalHostView.active(in: window)?.becomeFirstResponder()
         #endif
     }
-    /// Focused content inside a modal that handles Escape itself (an open popup: md-color-picker's popover) gets it before the
+    /// Focused content inside a modal that handles Escape itself (an open popup: awc-color-picker's popover) gets it before the
     /// top owner, as Chrome dispatches keydown to the focused element before the dialog's handler. Each claim returns true
     /// when it consumed the key.
     @ObservationIgnored var escapeClaims: [ObjectIdentifier: () -> Bool] = [:]

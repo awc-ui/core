@@ -30,7 +30,7 @@ scenario('Experimental MdRating uses Core keyboard and pointer ratings with a nu
     await press(page, 'Save ratings');
     await expect(page.getByTestId('rating-saved')).toHaveText('2.5');
 
-    await page.locator('md-rating').first().evaluate(host => host.closest('form').reset());
+    await page.locator('awc-rating').first().evaluate(host => host.closest('form').reset());
     await expect(slider).toHaveAttribute('aria-valuenow', '2.5');
     await expect(page.getByTestId('rating-score')).toHaveText('2.5');
     await press(page, 'Reset first rating');
@@ -64,7 +64,7 @@ scenario('Experimental MdRating keeps soft-disabled focus and flushes an in-flig
     const before = transport.measure();
     await slider.evaluate(element => {
       element.dispatchEvent(new KeyboardEvent('keydown', { key: '2', bubbles: true, cancelable: true }));
-      document.querySelector('md-rating').closest('form').requestSubmit();
+      document.querySelector('awc-rating').closest('form').requestSubmit();
     });
     await expect(page.getByTestId('rating-saved')).toHaveText('2');
     transport.assertUsed(before);
@@ -83,11 +83,11 @@ scenario('Experimental MdRating keeps soft-disabled focus and flushes an in-flig
 
 scenario('Experimental MdRating retains its named initial value after a failed Core module', engines, async ({ browser }) => {
   const page = await browser.newPage();
-  const entry = /\/core\/components\/md-rating(?:[.][^/.]+)?[.]js$/;
+  const entry = /\/core\/components\/awc-rating(?:[.][^/.]+)?[.]js$/;
   try {
     await page.route(entry, route => route.fulfill({ status: 404, contentType: 'text/javascript', body: '' }));
     await page.goto(path, { waitUntil: 'domcontentloaded' });
-    const notices = page.locator('awc-shell[data-awc-kind="md-rating"] [data-awc-startup-failure]');
+    const notices = page.locator('awc-shell[data-awc-kind="awc-rating"] [data-awc-startup-failure]');
     await expect(notices).toHaveCount(2, { timeout: 30_000 });
     await expect(score(page)).toHaveCount(0);
     await page.unroute(entry);
@@ -104,7 +104,7 @@ scenario('Experimental MdRating releases a form after native reset discards a re
     const whole = score(page, 'Poetry rating');
     await whole.press('ArrowRight');
     await expect(page.locator('.validation-message')).toBeVisible();
-    await page.locator('md-rating').first().evaluate(host => host.closest('form').reset());
+    await page.locator('awc-rating').first().evaluate(host => host.closest('form').reset());
     await expect(whole).toHaveAttribute('aria-valuenow', '0');
     await expect(page.locator('.validation-message')).toHaveCount(0);
     await press(page, 'Save ratings');
@@ -122,7 +122,7 @@ scenario('Experimental MdRating applies the matching managed acknowledgement aft
     await slider.press('2');
     await expect(page.getByTestId('rating-pending')).toHaveText('true');
     await expect(slider).toHaveAttribute('aria-valuenow', '2');
-    await page.locator('md-rating').first().evaluate(host => host.closest('form').reset());
+    await page.locator('awc-rating').first().evaluate(host => host.closest('form').reset());
     await expect(slider).toHaveAttribute('aria-valuenow', '1');
     await press(page, 'Release rating');
     await expect(page.getByTestId('rating-score')).toHaveText('2');

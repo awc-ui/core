@@ -5,7 +5,7 @@
  * @example
  * import type {} from '@awc-ui/svelte';
  * import '@awc-ui/core/css/tokens.css';
- * import '@awc-ui/core/components/md-button';
+ * import '@awc-ui/core/components/awc-button';
  *
  * Under SvelteKit, use @awc-ui/core/ssr/sveltekit to preserve server-rendered
  * shadow roots, then dynamically import components after Svelte hydrates.

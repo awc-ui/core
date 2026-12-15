@@ -102,7 +102,7 @@ public sealed partial class MdTable : global::Awc.Blazor.Components.MdComponentB
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-table";
+    internal override string InteractiveOnlyTag => "awc-table";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {

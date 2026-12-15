@@ -15,7 +15,7 @@ scenario('Experimental MdSplitButton delivers separate Server commands and vetoe
     await page.evaluate(() => window.awcStartBlazor());
     await expect(page.getByTestId('runtime')).toHaveText('Server', { timeout: 120_000 });
     await expect(region.locator('awc-shell')).toHaveAttribute('data-awc-ready', /\battached\b/, { timeout: 120_000 });
-    const host = region.locator('md-split-button');
+    const host = region.locator('awc-split-button');
     const leading = region.getByRole('button', { name: 'Save', exact: true });
     const trailing = region.getByRole('button', { name: 'More save options', exact: true });
     const leadingCommands = page.getByTestId('leading-commands');

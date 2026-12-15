@@ -2,7 +2,7 @@ package dev.awc.nativeui
 
 import androidx.compose.runtime.*
 
-/** The four public md-divider style hooks. Lengths are density-independent pixels. */
+/** The four public awc-divider style hooks. Lengths are density-independent pixels. */
 @Immutable
 data class AWCDividerAppearance(
     val color: String? = null,

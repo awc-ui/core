@@ -5,7 +5,7 @@ public struct AWCPreviewSegmentedContext: Decodable, Equatable {
     /// A retained update of a mounted set (gate-7 R1-04): the set's own multiselect / density properties win over the
     /// configure-time context, so an in-place Laboratory edit reaches the rendered set.
     public func retaining(_ node: AWCNode) -> AWCPreviewSegmentedContext {
-        guard node.tag == "md-segmented-button-set" else { return self }
+        guard node.tag == "awc-segmented-button-set" else { return self }
         return .init(mode: mode, multiselect: node.properties["multiselect"]?.bool ?? multiselect, density: node.properties["density"]?.number ?? density, selection: selection)
     }
     public let mode: String
@@ -17,27 +17,27 @@ public struct AWCPreviewSegmentedContext: Decodable, Equatable {
     }
     public func validate(tag: String) throws {
         struct Invalid: LocalizedError {var errorDescription:String?{"Invalid segmented preview context."}}
-        guard ["md-segmented-button","md-segmented-button-set"].contains(tag),
+        guard ["awc-segmented-button","awc-segmented-button-set"].contains(tag),
               ["standalone","set"].contains(mode),[0.0,-1,-2,-3,-4].contains(density),
-              (mode=="standalone" ? tag=="md-segmented-button" && selection.isEmpty:selection.count==3) else {throw Invalid()}
+              (mode=="standalone" ? tag=="awc-segmented-button" && selection.isEmpty:selection.count==3) else {throw Invalid()}
     }
-    public static func selectionRootID(for node: AWCNode) -> String {node.tag=="md-segmented-button-set" ? node.id:"demo-segmented-set"}
+    public static func selectionRootID(for node: AWCNode) -> String {node.tag=="awc-segmented-button-set" ? node.id:"demo-segmented-set"}
     public static func defaults(for node: AWCNode) -> Self {
-        .init(multiselect:node.tag=="md-segmented-button-set" && node.properties["multiselect"]?.bool==true,
-              density:node.tag=="md-segmented-button-set" ? node.properties["density"]?.number ?? 0:0)
+        .init(multiselect:node.tag=="awc-segmented-button-set" && node.properties["multiselect"]?.bool==true,
+              density:node.tag=="awc-segmented-button-set" ? node.properties["density"]?.number ?? 0:0)
     }
     public func tree(_ selected: AWCNode) -> AWCNode {
         if mode=="standalone" {return selected}
         let labels=["Day","Week","Month"],ids=["segment-day","segment-week","segment-month"]
         var children=labels.enumerated().map {index,label in
-            AWCNode(id:ids[index],tag:"md-segmented-button",properties:["label":.string(label),"value":.string(label.lowercased()),"selected":.bool(selection.indices.contains(index) && selection[index])])
+            AWCNode(id:ids[index],tag:"awc-segmented-button",properties:["label":.string(label),"value":.string(label.lowercased()),"selected":.bool(selection.indices.contains(index) && selection[index])])
         }
-        var properties = selected.tag=="md-segmented-button-set" ? selected.properties:[:]
+        var properties = selected.tag=="awc-segmented-button-set" ? selected.properties:[:]
         properties.merge(["multiselect":.bool(multiselect),"density":.number(density)]){_,new in new}
-        if selected.tag=="md-segmented-button" {
+        if selected.tag=="awc-segmented-button" {
             var first=selected;first.id="segment-day";first.properties["selected"] = .bool(selection.first ?? false);children[0]=first
         }
-        return .init(id:Self.selectionRootID(for:selected),tag:"md-segmented-button-set",properties:properties,children:children)
+        return .init(id:Self.selectionRootID(for:selected),tag:"awc-segmented-button-set",properties:properties,children:children)
     }
 }
 public struct AWCPreviewSegmented: View {

@@ -1,9 +1,9 @@
 {
-  "tag": "md-tab",
+  "tag": "awc-tab",
   "title": "Tab",
   "slug": "tab",
   "category": "Navigation",
-  "subComponentOf": "md-tabs",
+  "subComponentOf": "awc-tabs",
   "storyId": null,
   "props": [
     {
@@ -169,7 +169,7 @@
     }
   ],
   "dependencies": [
-    "md-ripple"
+    "awc-ripple"
   ],
   "dataTypes": [],
   "callableProps": [],

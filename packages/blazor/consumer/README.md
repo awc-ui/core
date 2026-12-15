@@ -7,7 +7,7 @@ Story 1.21 exercises a Browser-only `AWCUI.Blazor` package with the .NET 10 Blaz
 Use Python 3.10 or newer, a .NET 10 SDK, and an existing `AWCUI.Blazor` package produced by `pack:dotnet`. From `packages/blazor`:
 
 ```sh
-python3 consumer/run.py --package artifacts/packages/AWCUI.Blazor.1.3.2.nupkg
+python3 consumer/run.py --package artifacts/packages/AWCUI.Blazor.2.0.0.nupkg
 ```
 
 Pass `--dotnet /path/to/dotnet` when the SDK is outside `PATH`. Repeat `--mode` to select a subset. The runner copies the package into a private local feed and maps `AWCUI.Blazor` exclusively to it. Framework dependencies come from NuGet.org by default. For offline verification, pass `--dependency-source /path/to/local/dependency-feed` with the template's framework and WebAssembly runtime packages. A NuGet global-packages directory with the dependency `.nupkg` files can serve as that read-only source.
@@ -36,7 +36,7 @@ The runner prints the evidence directory, SDK version, package version and SHA-2
 The command above records a pack snapshot and leaves browser qualification pending. To qualify an existing integrated pack, install the repository's Node dev dependencies and Playwright Chromium (`pnpm exec playwright install chromium` from the repository root), then run from `packages/blazor`:
 
 ```sh
-python3 consumer/run.py --package /absolute/path/to/integrated/AWCUI.Blazor.1.3.2.nupkg --qualify-browser
+python3 consumer/run.py --package /absolute/path/to/integrated/AWCUI.Blazor.2.0.0.nupkg --qualify-browser
 ```
 
 Use the pack with the integrated 1.17 binding and Core changes. The dev runner invokes the executable `consumer/browser-hook.mjs` once per selected mode. The hook uses the supplied published page URL for every visit and the page's `document.baseURI` for asset resolution. Playwright stays in the repo dev environment. The generated app uses the template's startup and a Razor-rendered runtime marker.

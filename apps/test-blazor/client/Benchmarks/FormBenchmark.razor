@@ -22,7 +22,7 @@
                 }
                 else if (Variant == "core")
                 {
-                    <md-text-field label="@label" value="@_values[index]" data-bench-native="@index"></md-text-field>
+                    <awc-text-field label="@label" value="@_values[index]" data-bench-native="@index"></awc-text-field>
                 }
                 else
                 {
@@ -38,12 +38,12 @@
                 }
                 else if (Variant == "core")
                 {
-                    <md-select label="@label" value="@_values[index]" data-bench-native="@index">
+                    <awc-select label="@label" value="@_values[index]" data-bench-native="@index">
                         @foreach (var option in _options)
                         {
-                            <md-select-option value="@option.Value" label="@option.Label"></md-select-option>
+                            <awc-select-option value="@option.Value" label="@option.Label"></awc-select-option>
                         }
-                    </md-select>
+                    </awc-select>
                 }
                 else
                 {

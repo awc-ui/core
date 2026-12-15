@@ -10,22 +10,22 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdMultiSelectCustomEvent } from "@awc-ui/core";
+import type { AwcMultiSelectCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdMultiSelect as MdMultiSelectElement, defineCustomElement as defineMdMultiSelect } from "@awc-ui/core/dist/components/md-multi-select.js";
+import { AwcMultiSelect as AwcMultiSelectElement, defineCustomElement as defineAwcMultiSelect } from "@awc-ui/core/dist/components/awc-multi-select.js";
 
 export type MdMultiSelectEvents = {
-    onMdChange: EventName<MdMultiSelectCustomEvent<string[]>>,
-    onMdOpen: EventName<MdMultiSelectCustomEvent<void>>,
-    onMdClose: EventName<MdMultiSelectCustomEvent<void>>,
-    onMdRemove: EventName<MdMultiSelectCustomEvent<string>>,
-    onMdClear: EventName<MdMultiSelectCustomEvent<void>>,
-    onMdValidityChange: EventName<MdMultiSelectCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
+    onMdChange: EventName<AwcMultiSelectCustomEvent<string[]>>,
+    onMdOpen: EventName<AwcMultiSelectCustomEvent<void>>,
+    onMdClose: EventName<AwcMultiSelectCustomEvent<void>>,
+    onMdRemove: EventName<AwcMultiSelectCustomEvent<string>>,
+    onMdClear: EventName<AwcMultiSelectCustomEvent<void>>,
+    onMdValidityChange: EventName<AwcMultiSelectCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
 };
 
-export const MdMultiSelect: StencilReactComponent<MdMultiSelectElement, MdMultiSelectEvents, Components.MdMultiSelect> = /*@__PURE__*/ createComponent<MdMultiSelectElement, MdMultiSelectEvents, Components.MdMultiSelect>({
-    tagName: 'md-multi-select',
-    elementClass: MdMultiSelectElement,
+export const MdMultiSelect: StencilReactComponent<AwcMultiSelectElement, MdMultiSelectEvents, Components.AwcMultiSelect> = /*@__PURE__*/ createComponent<AwcMultiSelectElement, MdMultiSelectEvents, Components.AwcMultiSelect>({
+    tagName: 'awc-multi-select',
+    elementClass: AwcMultiSelectElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -36,5 +36,5 @@ export const MdMultiSelect: StencilReactComponent<MdMultiSelectElement, MdMultiS
         onMdClear: 'mdClear',
         onMdValidityChange: 'mdValidityChange'
     } as MdMultiSelectEvents,
-    defineCustomElement: defineMdMultiSelect
+    defineCustomElement: defineAwcMultiSelect
 });

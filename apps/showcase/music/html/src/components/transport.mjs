@@ -61,24 +61,24 @@ export function transport(t, { queue }) {
 
     <div class="transport__controls">
       <div class="transport__buttons">
-        <md-icon-button${attrs({
+        <awc-icon-button${attrs({
           class: 'transport__button transport__shuffle',
           icon: 'shuffle',
           size: 'sm',
           'aria-pressed': 'false',
           'aria-label': t('music.action.shuffle'),
-        })}></md-icon-button>
-        <md-icon-button${attrs({
+        })}></awc-icon-button>
+        <awc-icon-button${attrs({
           class: 'transport__button transport__previous',
           icon: 'skip_previous',
           'aria-label': t('music.action.previous'),
-        })}></md-icon-button>
+        })}></awc-icon-button>
         <!--
           THE GLYPH IS THE ACTION, NOT THE STATE: a transport that is playing
           shows PAUSE, because pressing it pauses. Both spellings are written
           onto the element so the client can swap without a dictionary.
         -->
-        <md-icon-button${attrs({
+        <awc-icon-button${attrs({
           class: 'transport__button transport__play',
           icon: transportIcon.paused,
           variant: 'filled',
@@ -87,13 +87,13 @@ export function transport(t, { queue }) {
           'data-icon-pause': transportIcon.playing,
           'data-label-play': t(transportLabelKey.paused),
           'data-label-pause': t(transportLabelKey.playing),
-        })}></md-icon-button>
-        <md-icon-button${attrs({
+        })}></awc-icon-button>
+        <awc-icon-button${attrs({
           class: 'transport__button transport__next',
           icon: 'skip_next',
           'aria-label': t('music.action.next'),
-        })}></md-icon-button>
-        <md-icon-button${attrs({
+        })}></awc-icon-button>
+        <awc-icon-button${attrs({
           class: 'transport__button transport__repeat',
           icon: repeatIcon.off,
           size: 'sm',
@@ -108,19 +108,19 @@ export function transport(t, { queue }) {
           'data-one-icon': repeatIcon.one,
           'data-one-label': t(repeatLabelKey.one),
           'data-one-tone': repeatTone.one ?? '',
-        })}></md-icon-button>
+        })}></awc-icon-button>
       </div>
 
       <div class="transport__scrub">
         <span class="transport__time transport__elapsed">${clock(0)}</span>
-        <md-slider${attrs({
+        <awc-slider${attrs({
           class: 'transport__slider',
           min: 0,
           max: Math.max(1, duration),
           step: 1,
           value: 0,
           'aria-label': t('music.action.seek'),
-        })}></md-slider>
+        })}></awc-slider>
         <span class="transport__time transport__duration">${clock(duration)}</span>
       </div>
     </div>
@@ -151,7 +151,7 @@ export function transport(t, { queue }) {
     })}</template>
 
     <div class="transport__side">
-      <md-icon-button${attrs({
+      <awc-icon-button${attrs({
         class: 'transport__mute',
         icon: 'volume_up',
         size: 'sm',
@@ -159,15 +159,15 @@ export function transport(t, { queue }) {
         'aria-label': t('music.action.mute'),
         'data-label-mute': t('music.action.mute'),
         'data-label-unmute': t('music.action.unmute'),
-      })}></md-icon-button>
-      <md-slider${attrs({
+      })}></awc-icon-button>
+      <awc-slider${attrs({
         class: 'transport__volume',
         min: 0,
         max: 100,
         step: 1,
         value: 80,
         'aria-label': t('music.action.volume'),
-      })}></md-slider>
+      })}></awc-slider>
     </div>
   </div>`;
 }

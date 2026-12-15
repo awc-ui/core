@@ -44,7 +44,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-// md-menu, md-menu-item, md-sub-menu-item, md-menu-item-group: dedicated Compose renderers.
+// awc-menu, awc-menu-item, awc-sub-menu-item, awc-menu-item-group: dedicated Compose renderers.
 // Contract: docs/native-parity/md-menu-source-review.md; geometry and colours from the source CSS (NativeMenuSupport.kt).
 
 /** Where a row sits in its menu (the `::slotted` / `:first-child` / `data-*` inputs of the source CSS). */
@@ -57,13 +57,13 @@ internal data class NativeMenuItemContext(val variant:String="baseline",val dire
     val first get()=index==0
     val last get()=count>0 && index==count-1
 }
-/** A submenu row hosting a nested md-menu (`slot="submenu"`): its frame in the scope and open state. */
+/** A submenu row hosting a nested awc-menu (`slot="submenu"`): its frame in the scope and open state. */
 internal class NativeMenuFlyoutHost(val rowID:String,val frame:()->Rect?,val open:Boolean)
 internal val LocalNativeMenuController=staticCompositionLocalOf<NativeMenuController?> { null }
 internal val LocalNativeMenuItemContext=staticCompositionLocalOf<NativeMenuItemContext?> { null }
 internal val LocalNativeMenuSlot=staticCompositionLocalOf<NativeMenuSlot?> { null }
 internal val LocalNativeMenuFlyoutHost=staticCompositionLocalOf<NativeMenuFlyoutHost?> { null }
-/** The inspection collector of the outermost md-menu: rows and nested menus record under their source ids. */
+/** The inspection collector of the outermost awc-menu: rows and nested menus record under their source ids. */
 internal val LocalNativeMenuCollector=staticCompositionLocalOf<AWCInspectionCollector?> { null }
 private var nativeMenuRegistrations=0.0
 
@@ -82,7 +82,7 @@ internal object NativeMenuText {
     }
 }
 
-// MARK: - md-menu
+// MARK: - awc-menu
 
 @Composable internal fun NativeMenu(p:Props,onEvent:EventSink,content:Slot?) {
     val registry=LocalNativeMenuRegistry.current
@@ -267,7 +267,7 @@ private fun menuName(model:NativeMenuModel,registry:NativeMenuRegistry?,controll
             if(c.type!=PointerType.Mouse && e.type!=PointerEventType.Exit) continue
             val p=c.position;val inside=e.type!=PointerEventType.Exit && p.x>=0 && p.y>=0 && p.x<size.width && p.y<size.height
             if(pointerOver[0]!=inside) { pointerOver[0]=inside;hoverChanged(inside) } } } }
-        .then(if(inspect!=null) Modifier.inspectAWCNode(inspect,"","md-menu") else Modifier)
+        .then(if(inspect!=null) Modifier.inspectAWCNode(inspect,"","awc-menu") else Modifier)
         .semantics { isTraversalGroup=true;val name=menuName(model,registry,controller);if(name.isNotEmpty()) paneTitle=name }) {
         Box(Modifier
             .then(if(!cards && !fill) Modifier.accordionShadow(shape,NativeMenuPalette.surfaceShadow(model.variant),false) else Modifier)
@@ -399,14 +399,14 @@ internal val LocalNativeMenuSlots=staticCompositionLocalOf<NativeMenuSlots?> { n
     })
 }
 
-/** AWCComponent wraps md-menu-item / md-sub-menu-item / md-menu-item-group in this slot so the column can index it. */
+/** AWCComponent wraps awc-menu-item / awc-sub-menu-item / awc-menu-item-group in this slot so the column can index it. */
 @Composable internal fun rememberNativeMenuSlot(tag:String,p:Props):NativeMenuSlot? {
-    if(tag !in setOf("md-menu-item","md-sub-menu-item","md-menu-item-group")) return null
+    if(tag !in setOf("awc-menu-item","awc-sub-menu-item","awc-menu-item-group")) return null
     val slots=LocalNativeMenuSlots.current ?: return null
     val slot=remember { NativeMenuSlot() }
     slot.gap=p.bool("gap");slot.item=true
     val hidden=p.bool("hidden")
-    val info=Triple(!hidden,p.bool("gap"),tag=="md-sub-menu-item")
+    val info=Triple(!hidden,p.bool("gap"),tag=="awc-sub-menu-item")
     DisposableEffect(slots,slot) { onDispose { slots.entries.remove(slot) } }
     SideEffect { if(slots.entries[slot]!=info) slots.entries[slot]=info }
     return slot
@@ -419,10 +419,10 @@ private class NativeMenuSlotData(val slot:NativeMenuSlot):ParentDataModifier {
 }
 
 /**
- * md-ripple as Chrome runs it inside md-menu-item: the wave's Web Animation starts when it is ready, two frames after the
+ * awc-ripple as Chrome runs it inside awc-menu-item: the wave's Web Animation starts when it is ready, two frames after the
  * press (or the keyboard `trigger()`; Chrome 153 records the grow's startTime at press + 33 ms and the fade's at + 500 ms), grows 450 ms (cubic-bezier(0.2, 0, 0, 1), opacity 0.12), and the release fade
  * (150 ms, same easing) is created when the grow finishes or at the release, starting one frame later. Times are
- * frame-clock ms; md-ripple ignores reduced motion (Web Animations).
+ * frame-clock ms; awc-ripple ignores reduced motion (Web Animations).
  */
 @Stable internal class NativeMenuRipple(private val fm:Double) {
     var start by mutableDoubleStateOf(Double.NaN);var release by mutableDoubleStateOf(Double.NaN)
@@ -456,7 +456,7 @@ private class NativeMenuSlotData(val slot:NativeMenuSlot):ParentDataModifier {
 
 // MARK: - rows
 
-/** md-menu-item / md-sub-menu-item: the menu's persisted checkbox / radio state wins over the authored property. */
+/** awc-menu-item / awc-sub-menu-item: the menu's persisted checkbox / radio state wins over the authored property. */
 @Composable internal fun NativeMenuRowHost(tag:String,p:Props,onEvent:EventSink,content:Slot?) {
     val controller=LocalNativeMenuController.current
     var local by awcState(p["selected"]) { p.bool("selected") }
@@ -530,7 +530,7 @@ private data class NativeMenuRowTargets(val layer:Double,val corners:List<Double
         val ref=input[0];val fromInput=!ref.isNaN() && f-ref>=0 && f-ref<=4*fm
         val now=if(fromInput) ref else f-fm
         val standard=listOf(.2,0.0,0.0,1.0)
-        // State layer: 100 ms while :hover / :active match (md-menu-item) and always on submenu rows; leaving is instant on md-menu-item.
+        // State layer: 100 ms while :hover / :active match (awc-menu-item) and always on submenu rows; leaving is instant on awc-menu-item.
         val entering=targets.layer>tracks.layer.presented(now)
         tracks.layer.set(targets.layer,now,if(model.sub || entering) 100.0 else 0.0,standard)
         targets.corners.forEachIndexed { i,v-> tracks.corners[i].set(v,now,if(reduced) 0.0 else 300.0,listOf(.05,.7,.1,1.0)) }
@@ -643,7 +643,7 @@ private data class NativeMenuRowTargets(val layer:Double,val corners:List<Double
     }
     Box(Modifier
         .padding(bottom=bottomPad.dp)
-        .then(if(inspect!=null) Modifier.inspectAWCNode(inspect,"",if(model.sub) "md-sub-menu-item" else "md-menu-item") else Modifier)
+        .then(if(inspect!=null) Modifier.inspectAWCNode(inspect,"",if(model.sub) "awc-sub-menu-item" else "awc-menu-item") else Modifier)
         .onGloballyPositioned { co-> registry?.rect(co)?.let { r-> rowRect[0]=r;controller?.rowRects?.set(id,r) } }
         .graphicsLayer { alpha=if(model.disabled) .38f else 1f }
         .then(semantics)
@@ -724,7 +724,7 @@ private data class NativeMenuRowTargets(val layer:Double,val corners:List<Double
             if(!model.sub && model.type!="button" && model.checkPosition=="end") ListSymbol(model.checkGlyph,m.checkSize,ink,modifier=Modifier.layoutId(NativeMenuRowChild(8.0,m.checkSize)))
         }
     }
-    // The flyout (slot="submenu") is a nested md-menu presented in the scope's top layer.
+    // The flyout (slot="submenu") is a nested awc-menu presented in the scope's top layer.
     if(model.sub) CompositionLocalProvider(LocalNativeMenuFlyoutHost provides NativeMenuFlyoutHost(id,{ rowRect[0] },subOpen),LocalNativeMenuItemContext provides null,LocalNativeMenuSlot provides null,LocalNativeMenuSlots provides null) {
         Box(Modifier.size(0.dp)) { content?.invoke("submenu") }
     }
@@ -735,7 +735,7 @@ private fun nativeMenuEmit(onEvent:EventSink,inspection:AWCMenuInspection?,contr
 
 /** Layout data of a row child: margin-inline-start (null = the flexible content) and its exact max-content width (dp). */
 internal data class NativeMenuRowChild(val margin:Double?,val natural:Double,val optional:Boolean=false,val fallback:Boolean=false)
-/** Flex row of md-menu-item / md-sub-menu-item: fixed children keep their width (plus margin-inline-start), the content
+/** Flex row of awc-menu-item / awc-sub-menu-item: fixed children keep their width (plus margin-inline-start), the content
  *  column takes the rest (min-width 0, ellipsis). Laid out physically (RTL mirrors the order). */
 @Composable private fun NativeMenuRowLayout(padding:Double,gap:Double,minHeight:Double,bottomPad:Double,rtl:Boolean,content:@Composable ()->Unit) {
     val density=LocalDensity.current.density
@@ -778,7 +778,7 @@ internal data class NativeMenuRowChild(val margin:Double?,val natural:Double,val
     })
 }
 
-// MARK: - md-menu-item-group
+// MARK: - awc-menu-item-group
 
 @Composable internal fun NativeMenuGroup(p:Props,content:Slot?) {
     val c=LocalNativeMenuItemContext.current ?: NativeMenuItemContext()
@@ -798,7 +798,7 @@ internal data class NativeMenuRowChild(val margin:Double?,val natural:Double,val
     val inspection=LocalAWCMenuInspection.current
     SideEffect { if(id.isNotEmpty()) inspection?.rows?.set(id,mapOf("role" to "group","label" to label)) }
     CompositionLocalProvider(LocalAWCNativeDensity provides resolveAWCDensity(density,inheritedRung)) {
-    Column(Modifier.then(if(inspect!=null) Modifier.inspectAWCNode(inspect,"","md-menu-item-group") else Modifier)
+    Column(Modifier.then(if(inspect!=null) Modifier.inspectAWCNode(inspect,"","awc-menu-item-group") else Modifier)
         .semantics { isTraversalGroup=true;if(label.isNotEmpty()) contentDescription=label }) {
         Column(Modifier.then(if(card && slots.hasSub) Modifier.accordionShadow(shape,NativeMenuPalette.groupShadow,false) else if(card) Modifier.accordionShadow(shape,NativeMenuPalette.groupShadow,false) else Modifier)
             .then(if(card) Modifier.background(statusDotColor(palette.surface(c.variant)),shape) else Modifier)

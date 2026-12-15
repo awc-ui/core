@@ -5,7 +5,7 @@ func awcModalColor(_ value: String?) -> String? {
     return value.uppercased()
 }
 
-/// The ten public md-dialog hooks (`--md-dialog-*`). The z-index hooks become the modal scope's paint keys.
+/// The ten public awc-dialog hooks (`--md-dialog-*`). The z-index hooks become the modal scope's paint keys.
 public struct AWCDialogAppearance: Equatable, Sendable {
     public let containerColor: String?, containerShape: AWCCornerShape?, headlineColor: String?, contentColor: String?
     public let iconColor: String?, iconSize: Double?, scrimColor: String?, dividerColor: String?
@@ -34,7 +34,7 @@ public struct AWCDialogAppearance: Equatable, Sendable {
     }
 }
 
-/// The eleven md-dialog parts (`::part(...)`).
+/// The eleven awc-dialog parts (`::part(...)`).
 public enum AWCDialogPart: String, CaseIterable, Sendable {
     case scrim, container, header, icon, headline, content, divider, actions
     case cancelButton = "cancel-button", okButton = "ok-button", closeButton = "close-button"
@@ -87,9 +87,9 @@ private struct AWCDialogPartModifier: ViewModifier {
     func body(content: Content) -> some View { var p = parts; p[key] = (p[key] ?? .init()).merging(value); return content.environment(\.awcDialogParts, p) }
 }
 public extension View {
-    /// Apply md-dialog hooks to every dialog below, or only to `id`.
+    /// Apply awc-dialog hooks to every dialog below, or only to `id`.
     func awcDialogAppearance(_ value: AWCDialogAppearance, for id: String? = nil) -> some View { modifier(AWCDialogAppearanceModifier(value: value, id: id)) }
-    /// Style one md-dialog part (`::part(name)`), for every dialog below or only `id`.
+    /// Style one awc-dialog part (`::part(name)`), for every dialog below or only `id`.
     func awcDialogPartAppearance(_ value: AWCModalPartAppearance, part: AWCDialogPart, for id: String? = nil) -> some View {
         modifier(AWCDialogPartModifier(value: value, key: id.map { $0 + "|" + part.rawValue } ?? part.rawValue))
     }

@@ -1,18 +1,18 @@
 /**
- * The proposal builder — `md-stepper` driving a four-step advice document.
+ * The proposal builder — `awc-stepper` driving a four-step advice document.
  *
  * THE COMPOSITION RULE THIS FILE EXISTS TO OBEY (§7.3). A dialog opened from
- * inside a dialog is always wrong, so a multi-step flow is `md-stepper` inside
- * ONE `md-dialog` — at most. Here it is inside NONE, and that is forced by the
- * flow rather than by taste: step 1 opens `md-date-picker` and
- * `md-time-picker`, and each of those IS its own modal (§7.2: "the picker is
+ * inside a dialog is always wrong, so a multi-step flow is `awc-stepper` inside
+ * ONE `awc-dialog` — at most. Here it is inside NONE, and that is forced by the
+ * flow rather than by taste: step 1 opens `awc-date-picker` and
+ * `awc-time-picker`, and each of those IS its own modal (§7.2: "the picker is
  * its own dialog — don't nest it in another one"). Put the stepper in a dialog
  * and every meeting date the advisor picks becomes a dialog inside a dialog. So
- * the stepper lives on the page, and the single `md-dialog` on this screen is
+ * the stepper lives on the page, and the single `awc-dialog` on this screen is
  * the submit confirmation — opened from the page, with nothing above it.
  *
  * WHY EVERY CONTROL IS UNCONTROLLED. These components own their value and
- * treat a property write as a commit: `md-number-field`'s readme says a
+ * treat a property write as a commit: `awc-number-field`'s readme says a
  * programmatic write "reformats the display". Feeding React state back into
  * `value` on every keystroke therefore rewrites the box while the user is
  * inside it. So a field is authored with an INITIAL value that only moves when
@@ -20,7 +20,7 @@
  * own `md*` event, and a `key` remounts the subtree when the household changes
  * and the defaults genuinely have to change with it.
  *
- * VALIDATION IS REAL, and enforced where `md-stepper`'s readme says to enforce
+ * VALIDATION IS REAL, and enforced where `awc-stepper`'s readme says to enforce
  * it. `mdBeforeChange` is cancelable: an invalid step vetoes the forward move,
  * paints itself `error` with `error-text`, and turns on the inline error of
  * every field that failed. Finish is the one exception — it is gated
@@ -32,7 +32,7 @@
  * step's controls live behind a conditional (`submitted ? … : …`). Calling
  * those hooks in one function body would change the hook count the moment the
  * proposal is sent. React components create no DOM, so `<StepClient />` still
- * renders an `md-step` that is a DIRECT child of `md-stepper` — which is the
+ * renders an `awc-step` that is a DIRECT child of `awc-stepper` — which is the
  * only thing the stepper cares about (§7.1).
  *
  * ARITHMETIC. Rule zero says arithmetic belongs in the kit. What survives here
@@ -185,11 +185,11 @@ const draftMaths = {
 /**
  * An inline validation message for a control that has nowhere to put one.
  *
- * `md-text-field`, `md-select`, `md-number-field`, `md-otp-field` and
- * `md-date-picker` all carry `error` + `error-text`, and every one of them is
+ * `awc-text-field`, `awc-select`, `awc-number-field`, `awc-otp-field` and
+ * `awc-date-picker` all carry `error` + `error-text`, and every one of them is
  * used that way here — a message belongs next to the control, in the control,
- * wherever the control can hold it. `md-slider`, `md-rating`, `md-switch`,
- * `md-transfer-list` and a group of `md-checkbox`es have no such prop, so those
+ * wherever the control can hold it. `awc-slider`, `awc-rating`, `awc-switch`,
+ * `awc-transfer-list` and a group of `awc-checkbox`es have no such prop, so those
  * four messages are ours to render.
  *
  * The colour is the `error` ROLE, not a hex and not a borrowed class: `.pl-down`
@@ -211,8 +211,8 @@ function FieldError({ children }: { children: ReactNode }) {
  * own — the hint, or the error, never both.
  *
  * An error REPLACES the hint rather than appearing beneath it. That is the rule
- * `md-text-field` applies to its own two (and `md-date-picker` and now
- * `md-time-picker` forward it), and it is the reason nothing moves when a
+ * `awc-text-field` applies to its own two (and `awc-date-picker` and now
+ * `awc-time-picker` forward it), and it is the reason nothing moves when a
  * message appears: the line was already there, holding the hint. Rendering the
  * error as an extra paragraph — which is what this file used to do — meant every
  * failed validation grew the card and pushed whatever sat under it down the
@@ -357,7 +357,7 @@ function ProposalForm({ onRestart }: { onRestart: () => void }) {
   /*
    * The proposed set, pruned to what is still eligible.
    *
-   * `md-transfer-list` never moves a `disabled` item in EITHER direction, so an
+   * `awc-transfer-list` never moves a `disabled` item in EITHER direction, so an
    * instrument that becomes ineligible after it was added would be stranded in
    * the proposal with no way to take it out. Deriving the value instead of
    * storing it means the pruned ones are simply re-partitioned back to the
@@ -590,7 +590,7 @@ function ProposalForm({ onRestart }: { onRestart: () => void }) {
 
   useCustomEvent<CustomEvent<void>>(dialogRef, 'mdCancel', () => abandon());
 
-  // A slotted action never closes the dialog by itself — md-dialog's readme is
+  // A slotted action never closes the dialog by itself — awc-dialog's readme is
   // explicit, and M3 says a dismissive action is never disabled, so Cancel stays
   // live during the submit and abandons it.
   useCustomEvent<CustomEvent<unknown>>(cancelRef, 'mdClick', () => abandon());
@@ -666,7 +666,7 @@ function ProposalForm({ onRestart }: { onRestart: () => void }) {
         {submitted ? (
           <SubmittedNotice c={c} title={title} onRestart={onRestart} />
         ) : (
-          <md-stepper
+          <awc-stepper
             ref={stepperRef}
             active={active}
             mode="linear"
@@ -760,7 +760,7 @@ function ProposalForm({ onRestart }: { onRestart: () => void }) {
               fieldError={fieldError}
               inError={stepError(STEP_SIGN)}
             />
-          </md-stepper>
+          </awc-stepper>
         )}
       </Panel>
 
@@ -772,7 +772,7 @@ function ProposalForm({ onRestart }: { onRestart: () => void }) {
        * step 1 are modals too, which is exactly why the stepper is not wrapped
        * in a dialog: that would have made them dialogs inside a dialog (§7.3).
        */}
-      <md-dialog
+      <awc-dialog
         ref={dialogRef}
         open={confirmOpen}
         headline={c('wealth.proposal.confirm.headline')}
@@ -798,7 +798,7 @@ function ProposalForm({ onRestart }: { onRestart: () => void }) {
             it: the fact grid ends on a chip and the wave started immediately
             under it, reading as part of the last row. */}
         {submitting ? (
-          <md-progress-indicator
+          <awc-progress-indicator
             class="submit-progress"
             variant="linear"
             value={progress}
@@ -811,19 +811,19 @@ function ProposalForm({ onRestart }: { onRestart: () => void }) {
         {/* M3 puts the dismissive action on the LEADING side and the component
             does not reorder them. Neither slotted button closes the dialog on
             its own — that wiring is above. */}
-        <md-button ref={cancelRef} slot="actions" variant="text">
+        <awc-button ref={cancelRef} slot="actions" variant="text">
           {c('wealth.action.cancel')}
-        </md-button>
-        <md-button ref={sendRef} slot="actions" variant="filled" loading={submitting}>
+        </awc-button>
+        <awc-button ref={sendRef} slot="actions" variant="filled" loading={submitting}>
           {c('wealth.proposal.confirm.submit')}
-        </md-button>
-      </md-dialog>
+        </awc-button>
+      </awc-dialog>
 
       {/* Brief confirmation of something that already happened, with a single
           reversing action — the snackbar's whole remit (§5.5). Centred on the
           bottom edge like every other toast in the app, and lifted clear of the
           dock and the navigation bar by `.wealth-snackbar`. */}
-      <md-snackbar
+      <awc-snackbar
         ref={snackbarRef}
         class="wealth-snackbar"
         message={c('wealth.proposal.submitted')}
@@ -876,7 +876,7 @@ function StepClient(props: StepClientProps) {
   const err = (field: string) => fieldError(STEP_CLIENT, field);
 
   return (
-    <md-step
+    <awc-step
       label={c('wealth.proposal.step.client')}
       description={c('wealth.proposal.step.clientHint')}
       editable
@@ -887,7 +887,7 @@ function StepClient(props: StepClientProps) {
         <div className="grid-2">
           {/* No `value` prop at all: the field owns its text, and writing state
               back into it on every keystroke would reformat under the caret. */}
-          <md-text-field
+          <awc-text-field
             ref={titleRef}
             variant="outlined"
             name="proposalTitle"
@@ -900,7 +900,7 @@ function StepClient(props: StepClientProps) {
             required
           />
 
-          <md-select
+          <awc-select
             ref={householdRef}
             variant="outlined"
             name="householdId"
@@ -915,21 +915,21 @@ function StepClient(props: StepClientProps) {
             required
           >
             {props.households.map((option) => (
-              <md-select-option
+              <awc-select-option
                 key={option.id}
                 value={option.id}
                 label={option.name}
                 supporting-text={c(option.segmentKey)}
               />
             ))}
-          </md-select>
+          </awc-select>
         </div>
 
         <div className="grid-2">
           {/* Re-keyed on the household: the option list AND the default signer
               both move, and a remount is what lets the new default reach the
               element as an initial value rather than as a write. */}
-          <md-select
+          <awc-select
             key={`client-${props.householdId}`}
             ref={clientRef}
             variant="outlined"
@@ -946,16 +946,16 @@ function StepClient(props: StepClientProps) {
             required
           >
             {props.clients.map((member) => (
-              <md-select-option
+              <awc-select-option
                 key={member.id}
                 value={member.id}
                 label={member.name}
                 supporting-text={c(member.roleKey)}
               />
             ))}
-          </md-select>
+          </awc-select>
 
-          <md-select
+          <awc-select
             key={`goal-${props.householdId}`}
             ref={goalRef}
             variant="outlined"
@@ -970,7 +970,7 @@ function StepClient(props: StepClientProps) {
             full-width
           >
             {props.goals.map((goal) => (
-              <md-select-option
+              <awc-select-option
                 key={goal.id}
                 value={goal.id}
                 label={c(goal.typeKey)}
@@ -979,12 +979,12 @@ function StepClient(props: StepClientProps) {
                 })}
               />
             ))}
-          </md-select>
+          </awc-select>
         </div>
 
         {/*
          * Five mutually exclusive options, all visible — §5.3 puts that on
-         * `md-radio`, not on a select. `md-radio` has no slot, so each one is
+         * `awc-radio`, not on a select. `awc-radio` has no slot, so each one is
          * wrapped in a native `<label>` (which names it and enlarges the hit
          * target), and the GROUP's name comes from a wrapper, because the
          * component cannot supply it. One delegated listener is enough: the
@@ -1002,7 +1002,7 @@ function StepClient(props: StepClientProps) {
           <div className="row">
             {PROPOSAL_TYPES.map((option) => (
               <label key={option} className="row" style={{ cursor: 'pointer' }}>
-                <md-radio
+                <awc-radio
                   name="proposalType"
                   value={option}
                   checked={option === props.type}
@@ -1018,7 +1018,7 @@ function StepClient(props: StepClientProps) {
         {/* §7.2: a date picker and a time picker are a pair. Both are their own
             modal, which is exactly why the stepper is not inside one. */}
         <div className="grid-2">
-          <md-date-picker
+          <awc-date-picker
             key={`date-${props.householdId}`}
             ref={dateRef}
             name="reviewDate"
@@ -1042,7 +1042,7 @@ function StepClient(props: StepClientProps) {
               component had no way to hold one — which meant it also had no
               reserved line, so every appearance pushed the form below it down.
               The props exist now; the wrapper does not. */}
-          <md-time-picker
+          <awc-time-picker
             ref={timeRef}
             name="reviewTime"
             label={c('wealth.proposal.field.reviewTime')}
@@ -1061,7 +1061,7 @@ function StepClient(props: StepClientProps) {
           />
         </div>
       </div>
-    </md-step>
+    </awc-step>
   );
 }
 
@@ -1111,7 +1111,7 @@ function StepRisk(props: StepRiskProps) {
   const err = (field: string) => fieldError(STEP_RISK, field);
 
   return (
-    <md-step
+    <awc-step
       label={c('wealth.proposal.step.risk')}
       description={c('wealth.proposal.step.riskHint')}
       editable
@@ -1132,10 +1132,10 @@ function StepRisk(props: StepRiskProps) {
        *
        * `class`, not `className` — see the note in `Panel`: React passes an
        * unknown prop through verbatim on a custom element, so `className` on an
-       * `md-*` would emit a literal `className` attribute that matches nothing.
+       * `awc-*` would emit a literal `className` attribute that matches nothing.
        */}
       <div className="grid-2">
-        <md-card variant="outlined" full-width class="surface-card step-card">
+        <awc-card variant="outlined" full-width class="surface-card step-card">
           <div className="stack form-stack">
             <div className="stack">
               <p className="field-label">{c('wealth.proposal.field.horizon')}</p>
@@ -1144,7 +1144,7 @@ function StepRisk(props: StepRiskProps) {
                 conversion. A single-thumb slider is named by `aria-label`, and
                 `value-text` is what stops a screen reader announcing a bare
                 number. */}
-              <md-slider
+              <awc-slider
                 ref={sliderRef}
                 name="horizonMonths"
                 aria-label={c('wealth.proposal.field.horizon')}
@@ -1171,7 +1171,7 @@ function StepRisk(props: StepRiskProps) {
 
             {/*
              * Several of a few, all visible — checkboxes, not a multi-select
-             * (§5.3). `md-checkbox` has no slot either, so each is wrapped in a
+             * (§5.3). `awc-checkbox` has no slot either, so each is wrapped in a
              * `<label>`. One delegated `mdChange` on the group is enough because
              * the event bubbles and is composed, and a composed event retargets
              * to the checkbox host, so `event.target` is the element carrying
@@ -1181,7 +1181,7 @@ function StepRisk(props: StepRiskProps) {
               <p className="field-label">{c('wealth.proposal.field.constraints')}</p>
               {INSTRUMENT_TYPES.map((instrumentType) => (
                 <label key={instrumentType} className="row" style={{ cursor: 'pointer' }}>
-                  <md-checkbox
+                  <awc-checkbox
                     name="excludedTypes"
                     value={instrumentType}
                     checked={props.excluded.includes(instrumentType)}
@@ -1195,15 +1195,15 @@ function StepRisk(props: StepRiskProps) {
               />
             </div>
           </div>
-        </md-card>
+        </awc-card>
 
-        <md-card variant="outlined" full-width class="surface-card step-card">
+        <awc-card variant="outlined" full-width class="surface-card step-card">
           <div className="stack form-stack">
             <div className="stack">
               <p className="field-label">{c('wealth.proposal.field.conviction')}</p>
               {/* A subjective score on a small scale — §5.3 sends that to
-                  `md-rating` and away from a slider. */}
-              <md-rating
+                  `awc-rating` and away from a slider. */}
+              <awc-rating
                 ref={ratingRef}
                 name="conviction"
                 max={CONVICTION_MAX}
@@ -1224,7 +1224,7 @@ function StepRisk(props: StepRiskProps) {
                   checkbox (§5.3). It re-screens the universe the moment it
                   flips, which is what "immediate" has to mean here. */}
               <label className="row" style={{ cursor: 'pointer' }}>
-                <md-switch ref={switchRef} name="esgScreening" icons selected={props.esg} />
+                <awc-switch ref={switchRef} name="esgScreening" icons selected={props.esg} />
                 <span>{c('wealth.proposal.field.esgHint')}</span>
               </label>
 
@@ -1238,9 +1238,9 @@ function StepRisk(props: StepRiskProps) {
               </dl>
             </div>
           </div>
-        </md-card>
+        </awc-card>
       </div>
-    </md-step>
+    </awc-step>
   );
 }
 
@@ -1275,7 +1275,7 @@ function StepAllocation(props: StepAllocationProps) {
   const err = (field: string) => fieldError(STEP_ALLOCATION, field);
 
   return (
-    <md-step
+    <awc-step
       label={c('wealth.proposal.step.allocation')}
       description={c('wealth.proposal.step.allocationHint')}
       editable
@@ -1293,7 +1293,7 @@ function StepAllocation(props: StepAllocationProps) {
        * directly underneath, which is also the order you check it in.
        */}
       <div className="stack form-stack">
-        <md-card variant="outlined" full-width class="surface-card step-card">
+        <awc-card variant="outlined" full-width class="surface-card step-card">
           <div className="stack">
             <p className="field-label">{c('wealth.proposal.alloc.title')}</p>
             <p className="muted">{c('wealth.proposal.alloc.hint')}</p>
@@ -1313,13 +1313,13 @@ function StepAllocation(props: StepAllocationProps) {
               ))}
             </div>
           </div>
-        </md-card>
+        </awc-card>
 
-        <md-card variant="outlined" full-width class="surface-card step-card">
+        <awc-card variant="outlined" full-width class="surface-card step-card">
           <div className="stack">
             {/*
-             * A read-only value inside a known range — `md-meter`, not
-             * `md-progress-indicator`: nothing here is loading (§5.5). The
+             * A read-only value inside a known range — `awc-meter`, not
+             * `awc-progress-indicator`: nothing here is loading (§5.5). The
              * colour comes from the kit's `driftColor`, which is literally the
              * right map: the distance from a balanced book IS a drift, and it
              * uses the same 2% / 5% bands the fixture classifies an allocation
@@ -1342,19 +1342,19 @@ function StepAllocation(props: StepAllocationProps) {
               </Fact>
             </dl>
           </div>
-        </md-card>
+        </awc-card>
 
         <div className="stack">
           <p className="field-label">{c('wealth.proposal.instruments.title')}</p>
           {/*
            * Assigning a subset out of a bounded pool with both sides visible —
-           * §5.3's row for `md-transfer-list`. `items` and `value` are JS
+           * §5.3's row for `awc-transfer-list`. `items` and `value` are JS
            * properties (`value` has no attribute at all), so they go through
            * `useElementProps`. The four mover glyphs are left at their defaults
            * because the stylesheet mirrors them under `dir="rtl"` and passing
            * pre-mirrored names would flip them twice.
            */}
-          <md-transfer-list
+          <awc-transfer-list
             ref={transferRef}
             source-title={c('wealth.proposal.transfer.source')}
             target-title={c('wealth.proposal.transfer.target')}
@@ -1374,7 +1374,7 @@ function StepAllocation(props: StepAllocationProps) {
           <FieldNote hint={c('wealth.proposal.instruments.hint')} error={err('instruments')} />
         </div>
       </div>
-    </md-step>
+    </awc-step>
   );
 }
 
@@ -1405,10 +1405,10 @@ function WeightField({
     <div className="stack weight-field">
       <AssetClassChip assetClass={assetClass} />
       {/* A number with steppers and locale formatting — §5.2 rules out
-          `md-text-field type="number"` here. `style: percent` keeps the VALUE a
+          `awc-text-field type="number"` here. `style: percent` keeps the VALUE a
           fraction, which is the fixture's convention for every ratio, so 0.35
           in state renders as 35% on screen with no multiplication anywhere. */}
-      <md-number-field
+      <awc-number-field
         ref={ref}
         variant="outlined"
         name={`weight-${assetClass}`}
@@ -1463,7 +1463,7 @@ function StepSign(props: StepSignProps) {
   const codeError = fieldError(STEP_SIGN, 'code');
 
   return (
-    <md-step
+    <awc-step
       label={c('wealth.proposal.step.sign')}
       description={c('wealth.proposal.step.signHint')}
       error={props.inError}
@@ -1475,7 +1475,7 @@ function StepSign(props: StepSignProps) {
           is also what brings the two columns to within 70px of each other
           instead of 550. */}
       <div className="grid-wide">
-        <md-card variant="outlined" full-width class="surface-card step-card">
+        <awc-card variant="outlined" full-width class="surface-card step-card">
           <div className="stack">
             <p className="field-label">{c('wealth.proposal.summary.title')}</p>
             <p className="muted">{c('wealth.proposal.summary.hint')}</p>
@@ -1530,7 +1530,7 @@ function StepSign(props: StepSignProps) {
               <div className="row">
                 <span className="muted">{c('wealth.proposal.summary.excluded')}</span>
                 {props.excluded.map((entry) => (
-                  <md-chip
+                  <awc-chip
                     key={entry}
                     variant="assist"
                     appearance="outlined"
@@ -1559,7 +1559,7 @@ function StepSign(props: StepSignProps) {
              */}
             <div className="sign-block">
               {/*
-               * A one-time code goes in `md-otp-field`, never a row of text
+               * A one-time code goes in `awc-otp-field`, never a row of text
                * fields (§5.2). `incomplete-label` is what makes a half-typed
                * code invalid rather than merely empty.
                *
@@ -1573,7 +1573,7 @@ function StepSign(props: StepSignProps) {
                * actually enforces the rule is `next-disabled` on the stepper,
                * which is where a confirming action belongs.
                */}
-              <md-otp-field
+              <awc-otp-field
                 ref={otpRef}
                 name="confirmationCode"
                 length={CODE_LENGTH}
@@ -1589,9 +1589,9 @@ function StepSign(props: StepSignProps) {
               />
             </div>
           </div>
-        </md-card>
+        </awc-card>
 
-        <md-card variant="outlined" full-width class="surface-card step-card">
+        <awc-card variant="outlined" full-width class="surface-card step-card">
           <div className="stack">
             <div className="row row--between">
               <p className="field-label">{c('wealth.proposal.summary.instruments')}</p>
@@ -1599,9 +1599,9 @@ function StepSign(props: StepSignProps) {
             </div>
             {/* A vertical set of records, not a table (§5.5). `lines` matches what
               is actually passed — a headline and one supporting line. */}
-            <md-list aria-label={c('wealth.proposal.summary.instruments')}>
+            <awc-list aria-label={c('wealth.proposal.summary.instruments')}>
               {props.instruments.slice(0, SUMMARY_LIST_LIMIT).map((instrument) => (
-                <md-list-item
+                <awc-list-item
                   key={instrument.id}
                   lines={2}
                   headline={instrument.name}
@@ -1612,7 +1612,7 @@ function StepSign(props: StepSignProps) {
                   })}
                 />
               ))}
-            </md-list>
+            </awc-list>
             {props.instruments.length > SUMMARY_LIST_LIMIT ? (
               <p className="muted">
                 {c('wealth.common.more', {
@@ -1621,9 +1621,9 @@ function StepSign(props: StepSignProps) {
               </p>
             ) : null}
           </div>
-        </md-card>
+        </awc-card>
       </div>
-    </md-step>
+    </awc-step>
   );
 }
 
@@ -1635,7 +1635,7 @@ function SubmittedNotice({ c, title, onRestart }: { c: T; title: string; onResta
   return (
     <div className="stack">
       <div className="row">
-        <md-chip
+        <awc-chip
           variant="assist"
           appearance="filled"
           color="success"
@@ -1646,9 +1646,9 @@ function SubmittedNotice({ c, title, onRestart }: { c: T; title: string; onResta
       </div>
       <p className="muted">{c('wealth.proposal.builder.doneHint')}</p>
       <div className="row row--end">
-        <md-button ref={restartRef} variant="tonal" icon="note_add">
+        <awc-button ref={restartRef} variant="tonal" icon="note_add">
           {c('wealth.proposal.builder.restart')}
-        </md-button>
+        </awc-button>
       </div>
     </div>
   );
@@ -1679,7 +1679,7 @@ function useMdEvent<D>(
  * A radio group and a checkbox list are several elements answering one
  * question; their `mdChange` bubbles and is composed, so one listener on the
  * wrapper beats N refs. A composed event retargets to the shadow HOST, so
- * `event.target` is always the `md-radio` / `md-checkbox` itself and its
+ * `event.target` is always the `awc-radio` / `awc-checkbox` itself and its
  * `value` can be read straight off it.
  */
 function useMdDelegate<D>(
@@ -1696,7 +1696,7 @@ function useMdDelegate<D>(
 }
 
 /**
- * `md-rating`'s `getLabel` is a FUNCTION prop — no attribute form, so it is
+ * `awc-rating`'s `getLabel` is a FUNCTION prop — no attribute form, so it is
  * assigned to the instance. It drives both `aria-valuetext` and the visible
  * value label, which makes it the single most useful i18n hook the component
  * has.
@@ -1713,7 +1713,7 @@ function useRatingRef(c: T, onChange: (value: number) => void) {
   return ref;
 }
 
-/** `items` and `value` are JS properties on `md-transfer-list`. */
+/** `items` and `value` are JS properties on `awc-transfer-list`. */
 function useTransferList(
   items: TransferItem[],
   value: string[],

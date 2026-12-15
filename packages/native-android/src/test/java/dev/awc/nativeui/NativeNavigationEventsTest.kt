@@ -112,12 +112,12 @@ class NativeNavigationEventsTest {
         val capture = AWCActionDispatcher(null, "scope", listeners = { listOf(
             AWCActionListener(AWCEventPhase.CAPTURE) { captureCalls += "first"; it.stopPropagation() },
             AWCActionListener(AWCEventPhase.CAPTURE) { captureCalls += "second" }) }) { captureCalls += "bubble" }
-        capture.dispatch(AWCActionEvent("mdClick", "md-button", emptyMap()), listOf({ captureCalls += "target" }))
+        capture.dispatch(AWCActionEvent("mdClick", "awc-button", emptyMap()), listOf({ captureCalls += "target" }))
         assertEquals(listOf("first", "second"), captureCalls)
         for (immediate in listOf(false, true)) {
             val calls = mutableListOf<String>()
             val scope = AWCActionDispatcher(null, "scope") { calls += "bubble" }
-            scope.dispatch(AWCActionEvent("mdClick", "md-button", emptyMap()), listOf(
+            scope.dispatch(AWCActionEvent("mdClick", "awc-button", emptyMap()), listOf(
                 { calls += "first"; if (immediate) it.stopImmediatePropagation() else it.stopPropagation() },
                 { calls += "second" }))
             assertEquals(if (immediate) listOf("first") else listOf("first", "second"), calls)

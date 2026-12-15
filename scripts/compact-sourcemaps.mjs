@@ -5,6 +5,18 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// Stencil writes the builder's absolute path into local type references.
+// Keep the package-relative source name already used by the adjacent type ID.
+function relativeTypePaths(source, root) {
+  const prefix = resolve(root).replaceAll('\\', '/') + '/';
+  return source.replace(/("location"\s*:\s*"local",\s*"path"\s*:\s*)("(?:[^"\\]|\\.)*")(?=,\s*"id"\s*:\s*"([^"]+)::)/g,
+    (original, field, path, id) => {
+      const file = JSON.parse(path).replaceAll('\\', '/');
+      if (!id.startsWith('src/') || file !== prefix + id) return original;
+      return field + JSON.stringify(id);
+    });
+}
+
 export async function compactSourceMaps(packageRoot) {
   const sourcesDir = join(packageRoot, 'dist/sources');
   let maps = 0, embeddedBytes = 0;
@@ -13,6 +25,12 @@ export async function compactSourceMaps(packageRoot) {
     for (const item of await readdir(dir, {withFileTypes:true}).catch(e=>{if(e.code==='ENOENT')return [];throw e;})) {
       const file = join(dir, item.name);
       if (item.isDirectory()) { if (file !== sourcesDir) await walk(file); continue; }
+      if (item.name.endsWith('.js') && relative(packageRoot, file).replaceAll('\\', '/').startsWith('dist/collection/')) {
+        const source = await readFile(file, 'utf8');
+        const normalized = relativeTypePaths(source, packageRoot);
+        if (normalized !== source) await writeFile(file, normalized);
+        continue;
+      }
       if (!item.name.endsWith('.map')) continue;
       const map = JSON.parse(await readFile(file, 'utf8'));
       if (!Array.isArray(map.sourcesContent) || !Array.isArray(map.sources)) continue;

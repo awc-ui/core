@@ -5,7 +5,7 @@ import { ValueAccessor } from './ssr-value-accessor';
 
 @Directive({
   /* tslint:disable-next-line:directive-selector */
-  selector: 'md-text-field, md-autocomplete, md-otp-field',
+  selector: 'awc-text-field, awc-autocomplete, awc-otp-field',
   host: {
     '(mdInput)': 'handleChangeEvent($event.target.value)'
   },

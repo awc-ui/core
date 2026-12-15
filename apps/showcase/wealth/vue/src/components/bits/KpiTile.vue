@@ -8,7 +8,7 @@
   Svelte twin's KpiTile, because the React source passes nodes for both.
 
   `trailing` (a slot here) is a small node at the end of the foot row — a chip,
-  a dot, a `<Count>`. NOT a bare `md-badge`: a badge anchors absolutely against
+  a dot, a `<Count>`. NOT a bare `awc-badge`: a badge anchors absolutely against
   the nearest POSITIONED ancestor and translates itself past that ancestor's
   corner, so dropped in here it lands on the card's top-right corner and is
   sliced in half by the card's own `overflow: hidden`. A badge needs a host to
@@ -42,7 +42,7 @@ withDefaults(
 </script>
 
 <template>
-  <md-card variant="filled" full-width>
+  <awc-card variant="filled" full-width>
     <div class="kpi">
       <p class="kpi__label">{{ label }}</p>
       <p class="kpi__value"><slot name="value">{{ value }}</slot></p>
@@ -63,5 +63,5 @@ withDefaults(
         <slot name="trailing" />
       </div>
     </div>
-  </md-card>
+  </awc-card>
 </template>

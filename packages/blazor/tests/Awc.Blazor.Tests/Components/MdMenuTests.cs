@@ -38,8 +38,8 @@ public sealed class MdMenuTests : BunitContext
             .Add(component => component.Anchor, "trigger")
             .Add(component => component.ChildContent, content));
 
-        Assert.Single(menu.FindAll("awc-shell[data-awc-kind=md-menu]"));
-        Assert.Empty(menu.FindAll("md-menu-item,md-menu-item-group,md-sub-menu-item"));
+        Assert.Single(menu.FindAll("awc-shell[data-awc-kind=awc-menu]"));
+        Assert.Empty(menu.FindAll("awc-menu-item,awc-menu-item-group,awc-sub-menu-item"));
         menu.WaitForAssertion(() =>
         {
             Assert.Single(peer.Calls, call => call.Identifier == "connect");

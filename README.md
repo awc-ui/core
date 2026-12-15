@@ -34,6 +34,13 @@ Use **React**, **Angular**, **Vue**, **Svelte**, or **plain HTML** with optional
 
 Try the interactive web preview in the [Laboratory](https://awc-ui.dev/laboratory/) and copy code for your platform.
 
+## Web component tags in 2.0
+
+All 84 custom elements use `awc-*`, including `<awc-button>` and `<awc-text-field>`.
+When upgrading, update HTML, selectors and imports together. The [migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/)
+lists every tag and shows how to update an application. Event names such as
+`mdChange` and CSS tokens such as `--md-sys-color-primary` stay the same.
+
 ## Packages
 
 | Platform | Package | Setup |
@@ -60,7 +67,7 @@ In Xcode, choose **File → Add Package Dependencies**, enter `https://github.co
 For a Swift package, add this entry to the dependencies in `Package.swift`.
 
 ```swift
-.package(url: "https://github.com/awc-ui/swiftui.git", exact: "1.3.2")
+.package(url: "https://github.com/awc-ui/swiftui.git", exact: "2.0.0")
 ```
 
 [Link the target and render your first SwiftUI button](packages/native-ios/README.md#add-the-package-in-packageswift)
@@ -74,7 +81,7 @@ Enable Compose and include `google()` and `mavenCentral()` in the repositories i
 
 ```kotlin
 dependencies {
-    implementation("dev.awc-ui:compose:1.3.2")
+    implementation("dev.awc-ui:compose:2.0.0")
 }
 ```
 
@@ -86,7 +93,7 @@ dependencies {
 <summary><strong>Blazor · NuGet</strong></summary>
 
 ```sh
-dotnet add package AWCUI.Blazor --version 1.3.2
+dotnet add package AWCUI.Blazor --version 2.0.0
 ```
 
 1. Register `builder.Services.AddAwcBlazor();` in `Program.cs`.
@@ -101,7 +108,7 @@ dotnet add package AWCUI.Blazor --version 1.3.2
 }
 ```
 
-[Supported render modes](packages/blazor/README.md#supported-profiles-for-132) · [Server-side rendering](packages/blazor/src/Awc.Blazor.Ssr/README.md)
+[Supported render modes](packages/blazor/README.md#supported-profiles-for-200) · [Server-side rendering](packages/blazor/src/Awc.Blazor.Ssr/README.md)
 
 </details>
 
@@ -121,7 +128,7 @@ In an HTML entry point, import `@awc-ui/core/define` to register the custom elem
   import "@awc-ui/core/define";
 </script>
 
-<md-button variant="filled">Continue</md-button>
+<awc-button variant="filled">Continue</awc-button>
 ```
 
 [Create a new project](https://awc-ui.dev/getting-started/quick-start/) · [Icon and typography fonts](https://awc-ui.dev/getting-started/installation/#required-fonts) · [Server-side rendering](https://awc-ui.dev/frameworks/ssr/)
@@ -146,14 +153,14 @@ Each link opens the component in the Laboratory.
 
 | Category | Components |
 | --- | --- |
-| Actions | [Button](https://awc-ui.dev/laboratory/#md-button), [Button Group](https://awc-ui.dev/laboratory/#md-button-group), [FAB](https://awc-ui.dev/laboratory/#md-fab), [FAB Menu](https://awc-ui.dev/laboratory/#md-fab-menu), [Icon Button](https://awc-ui.dev/laboratory/#md-icon-button), [Segmented Button](https://awc-ui.dev/laboratory/#md-segmented-button), [Split Button](https://awc-ui.dev/laboratory/#md-split-button) |
-| Charts | [Area Chart](https://awc-ui.dev/laboratory/#md-area-chart), [Bar Chart](https://awc-ui.dev/laboratory/#md-bar-chart), [Line Chart](https://awc-ui.dev/laboratory/#md-line-chart), [Pie Chart](https://awc-ui.dev/laboratory/#md-pie-chart), [Sparkline](https://awc-ui.dev/laboratory/#md-sparkline) |
-| Communication | [Badge](https://awc-ui.dev/laboratory/#md-badge), [Loading Indicator](https://awc-ui.dev/laboratory/#md-loading-indicator), [Meter](https://awc-ui.dev/laboratory/#md-meter), [Progress Indicator](https://awc-ui.dev/laboratory/#md-progress-indicator), [Skeleton](https://awc-ui.dev/laboratory/#md-skeleton), [Snackbar](https://awc-ui.dev/laboratory/#md-snackbar), [Status Dot](https://awc-ui.dev/laboratory/#md-status-dot), [Tooltip](https://awc-ui.dev/laboratory/#md-tooltip) |
-| Containment | [Accordion](https://awc-ui.dev/laboratory/#md-accordion), [Bottom Sheet](https://awc-ui.dev/laboratory/#md-bottom-sheet), [Card](https://awc-ui.dev/laboratory/#md-card), [Dialog](https://awc-ui.dev/laboratory/#md-dialog), [Divider](https://awc-ui.dev/laboratory/#md-divider), [List](https://awc-ui.dev/laboratory/#md-list), [Ripple](https://awc-ui.dev/laboratory/#md-ripple), [Side Sheet](https://awc-ui.dev/laboratory/#md-side-sheet) |
-| Data Display | [Avatar](https://awc-ui.dev/laboratory/#md-avatar), [Organization Chart](https://awc-ui.dev/laboratory/#md-organization-chart), [Table](https://awc-ui.dev/laboratory/#md-table) |
-| Navigation | [App Bar](https://awc-ui.dev/laboratory/#md-app-bar), [Breadcrumbs](https://awc-ui.dev/laboratory/#md-breadcrumbs), [Menu](https://awc-ui.dev/laboratory/#md-menu), [Navigation Bar](https://awc-ui.dev/laboratory/#md-navigation-bar), [Navigation Rail](https://awc-ui.dev/laboratory/#md-navigation-rail), [Stepper](https://awc-ui.dev/laboratory/#md-stepper), [Tabs](https://awc-ui.dev/laboratory/#md-tabs), [Toolbar](https://awc-ui.dev/laboratory/#md-toolbar) |
-| Selection | [Checkbox](https://awc-ui.dev/laboratory/#md-checkbox), [Chip](https://awc-ui.dev/laboratory/#md-chip), [Color Picker](https://awc-ui.dev/laboratory/#md-color-picker), [Date Picker](https://awc-ui.dev/laboratory/#md-date-picker), [Multi Select](https://awc-ui.dev/laboratory/#md-multi-select), [Radio](https://awc-ui.dev/laboratory/#md-radio), [Rating](https://awc-ui.dev/laboratory/#md-rating), [Select](https://awc-ui.dev/laboratory/#md-select), [Slider](https://awc-ui.dev/laboratory/#md-slider), [Switch](https://awc-ui.dev/laboratory/#md-switch), [Time Picker](https://awc-ui.dev/laboratory/#md-time-picker), [Transfer List](https://awc-ui.dev/laboratory/#md-transfer-list) |
-| Text Inputs | [Autocomplete](https://awc-ui.dev/laboratory/#md-autocomplete), [Number Field](https://awc-ui.dev/laboratory/#md-number-field), [OTP Field](https://awc-ui.dev/laboratory/#md-otp-field), [Search](https://awc-ui.dev/laboratory/#md-search), [Text Field](https://awc-ui.dev/laboratory/#md-text-field) |
+| Actions | [Button](https://awc-ui.dev/laboratory/#awc-button), [Button Group](https://awc-ui.dev/laboratory/#awc-button-group), [FAB](https://awc-ui.dev/laboratory/#awc-fab), [FAB Menu](https://awc-ui.dev/laboratory/#awc-fab-menu), [Icon Button](https://awc-ui.dev/laboratory/#awc-icon-button), [Segmented Button](https://awc-ui.dev/laboratory/#awc-segmented-button), [Split Button](https://awc-ui.dev/laboratory/#awc-split-button) |
+| Charts | [Area Chart](https://awc-ui.dev/laboratory/#awc-area-chart), [Bar Chart](https://awc-ui.dev/laboratory/#awc-bar-chart), [Line Chart](https://awc-ui.dev/laboratory/#awc-line-chart), [Pie Chart](https://awc-ui.dev/laboratory/#awc-pie-chart), [Sparkline](https://awc-ui.dev/laboratory/#awc-sparkline) |
+| Communication | [Badge](https://awc-ui.dev/laboratory/#awc-badge), [Loading Indicator](https://awc-ui.dev/laboratory/#awc-loading-indicator), [Meter](https://awc-ui.dev/laboratory/#awc-meter), [Progress Indicator](https://awc-ui.dev/laboratory/#awc-progress-indicator), [Skeleton](https://awc-ui.dev/laboratory/#awc-skeleton), [Snackbar](https://awc-ui.dev/laboratory/#awc-snackbar), [Status Dot](https://awc-ui.dev/laboratory/#awc-status-dot), [Tooltip](https://awc-ui.dev/laboratory/#awc-tooltip) |
+| Containment | [Accordion](https://awc-ui.dev/laboratory/#awc-accordion), [Bottom Sheet](https://awc-ui.dev/laboratory/#awc-bottom-sheet), [Card](https://awc-ui.dev/laboratory/#awc-card), [Dialog](https://awc-ui.dev/laboratory/#awc-dialog), [Divider](https://awc-ui.dev/laboratory/#awc-divider), [List](https://awc-ui.dev/laboratory/#awc-list), [Ripple](https://awc-ui.dev/laboratory/#awc-ripple), [Side Sheet](https://awc-ui.dev/laboratory/#awc-side-sheet) |
+| Data Display | [Avatar](https://awc-ui.dev/laboratory/#awc-avatar), [Organization Chart](https://awc-ui.dev/laboratory/#awc-organization-chart), [Table](https://awc-ui.dev/laboratory/#awc-table) |
+| Navigation | [App Bar](https://awc-ui.dev/laboratory/#awc-app-bar), [Breadcrumbs](https://awc-ui.dev/laboratory/#awc-breadcrumbs), [Menu](https://awc-ui.dev/laboratory/#awc-menu), [Navigation Bar](https://awc-ui.dev/laboratory/#awc-navigation-bar), [Navigation Rail](https://awc-ui.dev/laboratory/#awc-navigation-rail), [Stepper](https://awc-ui.dev/laboratory/#awc-stepper), [Tabs](https://awc-ui.dev/laboratory/#awc-tabs), [Toolbar](https://awc-ui.dev/laboratory/#awc-toolbar) |
+| Selection | [Checkbox](https://awc-ui.dev/laboratory/#awc-checkbox), [Chip](https://awc-ui.dev/laboratory/#awc-chip), [Color Picker](https://awc-ui.dev/laboratory/#awc-color-picker), [Date Picker](https://awc-ui.dev/laboratory/#awc-date-picker), [Multi Select](https://awc-ui.dev/laboratory/#awc-multi-select), [Radio](https://awc-ui.dev/laboratory/#awc-radio), [Rating](https://awc-ui.dev/laboratory/#awc-rating), [Select](https://awc-ui.dev/laboratory/#awc-select), [Slider](https://awc-ui.dev/laboratory/#awc-slider), [Switch](https://awc-ui.dev/laboratory/#awc-switch), [Time Picker](https://awc-ui.dev/laboratory/#awc-time-picker), [Transfer List](https://awc-ui.dev/laboratory/#awc-transfer-list) |
+| Text Inputs | [Autocomplete](https://awc-ui.dev/laboratory/#awc-autocomplete), [Number Field](https://awc-ui.dev/laboratory/#awc-number-field), [OTP Field](https://awc-ui.dev/laboratory/#awc-otp-field), [Search](https://awc-ui.dev/laboratory/#awc-search), [Text Field](https://awc-ui.dev/laboratory/#awc-text-field) |
 
 </details>
 

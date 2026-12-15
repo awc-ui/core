@@ -1,5 +1,5 @@
 {
-  "tag": "md-card",
+  "tag": "awc-card",
   "title": "Card",
   "slug": "card",
   "category": "Containment",
@@ -173,7 +173,7 @@
     }
   ],
   "dependencies": [
-    "md-ripple"
+    "awc-ripple"
   ],
   "dataTypes": [],
   "callableProps": [],

@@ -1,7 +1,7 @@
 import Foundation
 import SwiftUI
 
-// MARK: Source model (md-text-field.tsx)
+// MARK: Source model (awc-text-field.tsx)
 
 /// `clearable` / `password-toggle` / `speech-to-text`: `true` (and the bare attribute) means `internal`.
 enum AWCFieldMode: String, Equatable, Sendable {
@@ -16,7 +16,7 @@ enum AWCFieldMode: String, Equatable, Sendable {
     var on: Bool { self != .off }
 }
 
-/// md-text-field's props, normalised the way the component normalises them.
+/// awc-text-field's props, normalised the way the component normalises them.
 struct AWCTextFieldModel: Equatable {
     var variant = "filled", label = "", value = "", placeholder = "", type = "text", name = ""
     var pattern = "", minLength: Int? = nil, maxLength: Int? = nil
@@ -112,7 +112,7 @@ public struct AWCConstraintValidity: Equatable, Sendable {
     var key: String { "\(valid)|\(validationMessage)" }
 }
 
-/// HTML constraint validation for the text-like input types md-text-field renders.
+/// HTML constraint validation for the text-like input types awc-text-field renders.
 struct AWCTextConstraints: Equatable {
     var type = "text", required = false, pattern = "", minLength: Int? = nil, maxLength: Int? = nil
     var min: String? = nil, max: String? = nil, step: String? = nil, mutable = true
@@ -269,7 +269,7 @@ private struct AWCTextFieldFormattingModifier: ViewModifier {
     func body(content: Content) -> some View { var f = inherited; f[id] = value; return content.environment(\.awcTextFieldFormatting, f) }
 }
 public extension View {
-    /// Attaches `formatter` / `parser` to the md-text-field with node id `id` (or every descendant field when nil).
+    /// Attaches `formatter` / `parser` to the awc-text-field with node id `id` (or every descendant field when nil).
     func awcTextFieldFormatting(_ value: AWCTextFieldFormatting, for id: String? = nil) -> some View {
         modifier(AWCTextFieldFormattingModifier(value: value, id: id ?? ""))
     }

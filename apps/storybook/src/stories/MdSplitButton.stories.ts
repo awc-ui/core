@@ -7,7 +7,7 @@ import { t } from '../i18n';
  *  shadow roots, so interactions address the real internals directly. */
 type SplitBtnEl = HTMLElement & { trailingChecked: boolean };
 const getSplit = async (canvasElement: HTMLElement): Promise<SplitBtnEl> => {
-  const sb = canvasElement.querySelector('md-split-button') as SplitBtnEl;
+  const sb = canvasElement.querySelector('awc-split-button') as SplitBtnEl;
   await waitFor(() => expect(sb.classList.contains('hydrated')).toBe(true));
   return sb;
 };
@@ -18,7 +18,7 @@ const trailingOf = (sb: SplitBtnEl) =>
 
 const meta: Meta = {
   title: 'Actions/Split Button',
-  component: 'md-split-button',
+  component: 'awc-split-button',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -76,7 +76,7 @@ const HEADING = 'color:#49454F; margin:20px 0 8px; font-size:13px; font-weight:5
    ========================================================== */
 export const Playground: Story = {
   render: (args) => html`
-    <md-split-button
+    <awc-split-button
       variant="${args.variant}"
       size="${args.size}"
       ?disabled="${args.disabled}"
@@ -88,11 +88,11 @@ export const Playground: Story = {
       label="Label"
       @mdLeadingClick="${() => console.log('mdLeadingClick')}"
       @mdTrailingClick="${(e: CustomEvent) => console.log('mdTrailingClick', e.detail)}"
-    ></md-split-button>
+    ></awc-split-button>
   `,
   /** The two segments fire independent events; the trailing segment is a toggle
    *  that advertises its open state via aria-expanded. (No menu is wired in the
-   *  Playground — the trailing "open" state is aria-expanded; the real md-menu
+   *  Playground — the trailing "open" state is aria-expanded; the real awc-menu
    *  with items lives in the Menu Pattern story.) */
   play: async ({ canvasElement, step }) => {
     const sb = await getSplit(canvasElement);
@@ -207,20 +207,20 @@ export const Configurations: Story = {
       <!-- Column 1: Color configurations -->
       <div style="display:flex; flex-direction:column; gap:12px; align-items:center;">
         <p style="font-size:12px; color:#49454F; margin:0 0 8px;">1</p>
-        <md-split-button variant="elevated" icon="edit" label="Label"></md-split-button>
-        <md-split-button variant="filled" icon="edit" label="Label"></md-split-button>
-        <md-split-button variant="tonal" icon="edit" label="Label"></md-split-button>
-        <md-split-button variant="outlined" icon="edit" label="Label"></md-split-button>
+        <awc-split-button variant="elevated" icon="edit" label="Label"></awc-split-button>
+        <awc-split-button variant="filled" icon="edit" label="Label"></awc-split-button>
+        <awc-split-button variant="tonal" icon="edit" label="Label"></awc-split-button>
+        <awc-split-button variant="outlined" icon="edit" label="Label"></awc-split-button>
       </div>
 
       <!-- Column 2: Size configurations -->
       <div style="display:flex; flex-direction:column; gap:12px; align-items:center;">
         <p style="font-size:12px; color:#49454F; margin:0 0 8px;">2</p>
-        <md-split-button variant="tonal" size="xs" icon="edit" label="Label"></md-split-button>
-        <md-split-button variant="tonal" size="sm" icon="edit" label="Label"></md-split-button>
-        <md-split-button variant="tonal" size="md" icon="edit" label="Label"></md-split-button>
-        <md-split-button variant="tonal" size="lg" icon="edit" label="Label"></md-split-button>
-        <md-split-button variant="tonal" size="xl" icon="edit" label="Label"></md-split-button>
+        <awc-split-button variant="tonal" size="xs" icon="edit" label="Label"></awc-split-button>
+        <awc-split-button variant="tonal" size="sm" icon="edit" label="Label"></awc-split-button>
+        <awc-split-button variant="tonal" size="md" icon="edit" label="Label"></awc-split-button>
+        <awc-split-button variant="tonal" size="lg" icon="edit" label="Label"></awc-split-button>
+        <awc-split-button variant="tonal" size="xl" icon="edit" label="Label"></awc-split-button>
       </div>
     </div>
 
@@ -243,26 +243,26 @@ export const Variants: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">Elevated</p>
       <div style="${ROW}">
-        <md-split-button variant="elevated" icon="edit" label="Label"></md-split-button>
-        <md-split-button variant="elevated" label="Label"></md-split-button>
+        <awc-split-button variant="elevated" icon="edit" label="Label"></awc-split-button>
+        <awc-split-button variant="elevated" label="Label"></awc-split-button>
       </div>
 
       <p style="${HEADING}">Filled (default)</p>
       <div style="${ROW}">
-        <md-split-button variant="filled" icon="edit" label="Label"></md-split-button>
-        <md-split-button variant="filled" label="Label"></md-split-button>
+        <awc-split-button variant="filled" icon="edit" label="Label"></awc-split-button>
+        <awc-split-button variant="filled" label="Label"></awc-split-button>
       </div>
 
       <p style="${HEADING}">Tonal</p>
       <div style="${ROW}">
-        <md-split-button variant="tonal" icon="edit" label="Label"></md-split-button>
-        <md-split-button variant="tonal" label="Label"></md-split-button>
+        <awc-split-button variant="tonal" icon="edit" label="Label"></awc-split-button>
+        <awc-split-button variant="tonal" label="Label"></awc-split-button>
       </div>
 
       <p style="${HEADING}">Outlined</p>
       <div style="${ROW}">
-        <md-split-button variant="outlined" icon="edit" label="Label"></md-split-button>
-        <md-split-button variant="outlined" label="Label"></md-split-button>
+        <awc-split-button variant="outlined" icon="edit" label="Label"></awc-split-button>
+        <awc-split-button variant="outlined" label="Label"></awc-split-button>
       </div>
 
       <p style="color:#49454F; font-size:12px; margin-top:16px;">
@@ -279,19 +279,19 @@ export const Sizes: Story = {
   render: () => html`
     <div style="${SECTION}">
       <p style="${HEADING}">Extra Small (32px)</p>
-      <md-split-button variant="tonal" size="xs" icon="edit" label="Label"></md-split-button>
+      <awc-split-button variant="tonal" size="xs" icon="edit" label="Label"></awc-split-button>
 
       <p style="${HEADING}">Small (40px) — default</p>
-      <md-split-button variant="tonal" size="sm" icon="edit" label="Label"></md-split-button>
+      <awc-split-button variant="tonal" size="sm" icon="edit" label="Label"></awc-split-button>
 
       <p style="${HEADING}">Medium (56px)</p>
-      <md-split-button variant="tonal" size="md" icon="edit" label="Label"></md-split-button>
+      <awc-split-button variant="tonal" size="md" icon="edit" label="Label"></awc-split-button>
 
       <p style="${HEADING}">Large (96px)</p>
-      <md-split-button variant="tonal" size="lg" icon="edit" label="Label"></md-split-button>
+      <awc-split-button variant="tonal" size="lg" icon="edit" label="Label"></awc-split-button>
 
       <p style="${HEADING}">Extra Large (136px)</p>
-      <md-split-button variant="tonal" size="xl" icon="edit" label="Label"></md-split-button>
+      <awc-split-button variant="tonal" size="xl" icon="edit" label="Label"></awc-split-button>
 
       <p style="color:#49454F; font-size:12px; margin-top:16px;">
         Each size step increases height, icon size, padding, and typography.
@@ -328,7 +328,7 @@ export const InnerCornerSizing: Story = {
             (s, i) => html`
               <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
                 <span style="${NOTE}">2</span>
-                <md-split-button variant="tonal" size="${s.size}" icon="edit" label="Label"></md-split-button>
+                <awc-split-button variant="tonal" size="${s.size}" icon="edit" label="Label"></awc-split-button>
                 <span style="${NOTE}">${s.innerRadius}</span>
                 <span style="${BADGE}">${i + 1}</span>
               </div>
@@ -386,7 +386,7 @@ export const OpticalCentering: Story = {
                 (s) => html`
                   <div style="display:flex; align-items:center; gap:12px;">
                     <span style="${NOTE}; width:44px; text-align:right;">${s.height}</span>
-                    <md-split-button variant="tonal" size="${s.size}" icon="edit" label="Label"></md-split-button>
+                    <awc-split-button variant="tonal" size="${s.size}" icon="edit" label="Label"></awc-split-button>
                     <span style="${NOTE}">L:${s.left} R:${s.right}</span>
                   </div>
                 `,
@@ -402,7 +402,7 @@ export const OpticalCentering: Story = {
                 (s) => html`
                   <div style="display:flex; align-items:center; gap:12px;">
                     <span style="${NOTE}; width:44px; text-align:right;">${s.height}</span>
-                    <md-split-button variant="tonal" size="${s.size}" icon="edit" label="Label" trailing-checked></md-split-button>
+                    <awc-split-button variant="tonal" size="${s.size}" icon="edit" label="Label" trailing-checked></awc-split-button>
                     <span style="${NOTE}">${s.center}dp</span>
                   </div>
                 `,
@@ -449,23 +449,23 @@ export const WithIcons: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">Icon + Label</p>
       <div style="${ROW}">
-        <md-split-button icon="edit" label="Label"></md-split-button>
-        <md-split-button icon="send" label="Label" variant="tonal"></md-split-button>
-        <md-split-button icon="share" label="Label" variant="outlined"></md-split-button>
+        <awc-split-button icon="edit" label="Label"></awc-split-button>
+        <awc-split-button icon="send" label="Label" variant="tonal"></awc-split-button>
+        <awc-split-button icon="share" label="Label" variant="outlined"></awc-split-button>
       </div>
 
       <p style="${HEADING}">Label only</p>
       <div style="${ROW}">
-        <md-split-button label="Label"></md-split-button>
-        <md-split-button label="Label" variant="tonal"></md-split-button>
-        <md-split-button label="Label" variant="outlined"></md-split-button>
+        <awc-split-button label="Label"></awc-split-button>
+        <awc-split-button label="Label" variant="tonal"></awc-split-button>
+        <awc-split-button label="Label" variant="outlined"></awc-split-button>
       </div>
 
       <p style="${HEADING}">Icon only (with aria-label)</p>
       <div style="${ROW}">
-        <md-split-button icon="edit" aria-label="Edit"></md-split-button>
-        <md-split-button icon="send" aria-label="Send" variant="tonal"></md-split-button>
-        <md-split-button icon="share" aria-label="Share" variant="outlined"></md-split-button>
+        <awc-split-button icon="edit" aria-label="Edit"></awc-split-button>
+        <awc-split-button icon="send" aria-label="Send" variant="tonal"></awc-split-button>
+        <awc-split-button icon="share" aria-label="Share" variant="outlined"></awc-split-button>
       </div>
     </div>
   `,
@@ -480,20 +480,20 @@ export const States: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">Enabled</p>
       <div style="${ROW}">
-        <md-split-button icon="edit" label="Label"></md-split-button>
-        <md-split-button icon="edit" label="Label" variant="outlined"></md-split-button>
+        <awc-split-button icon="edit" label="Label"></awc-split-button>
+        <awc-split-button icon="edit" label="Label" variant="outlined"></awc-split-button>
       </div>
 
       <p style="${HEADING}">Disabled</p>
       <div style="${ROW}">
-        <md-split-button icon="edit" label="Label" disabled></md-split-button>
-        <md-split-button icon="edit" label="Label" variant="outlined" disabled></md-split-button>
+        <awc-split-button icon="edit" label="Label" disabled></awc-split-button>
+        <awc-split-button icon="edit" label="Label" variant="outlined" disabled></awc-split-button>
       </div>
 
       <p style="${HEADING}">Soft-Disabled</p>
       <div style="${ROW}">
-        <md-split-button icon="edit" label="Label" soft-disabled></md-split-button>
-        <md-split-button icon="edit" label="Label" variant="outlined" soft-disabled></md-split-button>
+        <awc-split-button icon="edit" label="Label" soft-disabled></awc-split-button>
+        <awc-split-button icon="edit" label="Label" variant="outlined" soft-disabled></awc-split-button>
       </div>
 
       <p style="color:#49454F; font-size:12px; margin-top:16px;">
@@ -506,8 +506,8 @@ export const States: Story = {
    *  while soft-disabled stays focusable for AT but swallows every activation
    *  (pointer and keyboard) via the component's disabled guards. */
   play: async ({ canvasElement, step }) => {
-    const hard = canvasElement.querySelector('md-split-button[disabled]') as SplitBtnEl;
-    const soft = canvasElement.querySelector('md-split-button[soft-disabled]') as SplitBtnEl;
+    const hard = canvasElement.querySelector('awc-split-button[disabled]') as SplitBtnEl;
+    const soft = canvasElement.querySelector('awc-split-button[soft-disabled]') as SplitBtnEl;
     await waitFor(() => expect(hard.classList.contains('hydrated')).toBe(true));
     await waitFor(() => expect(soft.classList.contains('hydrated')).toBe(true));
 
@@ -563,10 +563,10 @@ export const TrailingToggle: Story = {
   render: () => html`
     <div style="${SECTION}">
       <p style="${HEADING}">Unchecked (default)</p>
-      <md-split-button icon="edit" label="Label"></md-split-button>
+      <awc-split-button icon="edit" label="Label"></awc-split-button>
 
       <p style="${HEADING}">Checked (trailing-checked)</p>
-      <md-split-button icon="edit" label="Label" trailing-checked></md-split-button>
+      <awc-split-button icon="edit" label="Label" trailing-checked></awc-split-button>
 
       <p style="color:#49454F; font-size:12px; margin-top:16px;">
         Click the trailing button to toggle. The arrow icon rotates 180° when checked.
@@ -589,12 +589,12 @@ export const AllCombinations: Story = {
           <div style="${ROW}">
             ${['xs', 'sm', 'md', 'lg', 'xl'].map(
               (size) => html`
-                <md-split-button
+                <awc-split-button
                   variant="${variant}"
                   size="${size}"
                   icon="edit"
                   label="Label"
-                ></md-split-button>
+                ></awc-split-button>
               `,
             )}
           </div>
@@ -611,7 +611,7 @@ export const CustomCSS: Story = {
   name: 'Custom CSS Properties',
   render: (_args, { globals }) => html`
     <style>
-      .custom-split md-split-button {
+      .custom-split awc-split-button {
         --md-split-button-container-color: var(--md-sys-color-tertiary-container, #FFD8E4);
         --md-split-button-label-color: var(--md-sys-color-on-tertiary-container, #31111D);
       }
@@ -619,7 +619,7 @@ export const CustomCSS: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">Custom colors (tertiary variant)</p>
       <div class="custom-split">
-        <md-split-button icon="favorite" label="${t(globals.locale, 'splitButton.like')}"></md-split-button>
+        <awc-split-button icon="favorite" label="${t(globals.locale, 'splitButton.like')}"></awc-split-button>
       </div>
     </div>
   `,
@@ -641,19 +641,19 @@ export const DarkTheme: Story = {
   render: () => html`
     <div style="${SECTION}">
       <p style="${HEADING}; color:#CAC4D0;">Elevated</p>
-      <md-split-button icon="edit" label="Label" variant="elevated"></md-split-button>
+      <awc-split-button icon="edit" label="Label" variant="elevated"></awc-split-button>
 
       <p style="${HEADING}; color:#CAC4D0;">Filled</p>
-      <md-split-button icon="edit" label="Label"></md-split-button>
+      <awc-split-button icon="edit" label="Label"></awc-split-button>
 
       <p style="${HEADING}; color:#CAC4D0;">Tonal</p>
-      <md-split-button icon="edit" label="Label" variant="tonal"></md-split-button>
+      <awc-split-button icon="edit" label="Label" variant="tonal"></awc-split-button>
 
       <p style="${HEADING}; color:#CAC4D0;">Outlined</p>
-      <md-split-button icon="edit" label="Label" variant="outlined"></md-split-button>
+      <awc-split-button icon="edit" label="Label" variant="outlined"></awc-split-button>
 
       <p style="${HEADING}; color:#CAC4D0;">Disabled</p>
-      <md-split-button icon="edit" label="Label" disabled></md-split-button>
+      <awc-split-button icon="edit" label="Label" disabled></awc-split-button>
     </div>
   `,
 };
@@ -669,9 +669,9 @@ export const MenuPattern: Story = {
   name: 'Menu Pattern (a11y)',
   render: (_args, { globals }) => html`
     <div style="${SECTION}">
-      <p style="${HEADING}">Trailing button opens a real md-menu — fully wired for screen readers</p>
+      <p style="${HEADING}">Trailing button opens a real awc-menu — fully wired for screen readers</p>
 
-      <md-split-button
+      <awc-split-button
         id="sb-create"
         icon="add"
         label="${t(globals.locale, 'splitButton.create')}"
@@ -684,12 +684,12 @@ export const MenuPattern: Story = {
           const menu = document.getElementById('sb-create-menu') as any;
           e.detail.checked ? menu.show() : menu.close();
         }}"
-      ></md-split-button>
+      ></awc-split-button>
 
       <!-- The same menu component used everywhere else, anchored to the split button.
            When it closes (item pick / outside click / Esc) we clear trailing-checked so
            the arrow rotates back and aria-expanded returns to false. -->
-      <md-menu
+      <awc-menu
         id="sb-create-menu"
         anchor="sb-create"
         placement="bottom-end"
@@ -698,22 +698,22 @@ export const MenuPattern: Story = {
           sb.trailingChecked = false;
         }}"
       >
-        <md-menu-item headline="${t(globals.locale, 'splitButton.newDocument')}">
+        <awc-menu-item headline="${t(globals.locale, 'splitButton.newDocument')}">
           <span slot="leading-icon" class="material-symbols-outlined">description</span>
-        </md-menu-item>
-        <md-menu-item headline="${t(globals.locale, 'splitButton.newFolder')}">
+        </awc-menu-item>
+        <awc-menu-item headline="${t(globals.locale, 'splitButton.newFolder')}">
           <span slot="leading-icon" class="material-symbols-outlined">create_new_folder</span>
-        </md-menu-item>
-        <md-menu-item headline="${t(globals.locale, 'splitButton.fromTemplate')}">
+        </awc-menu-item>
+        <awc-menu-item headline="${t(globals.locale, 'splitButton.fromTemplate')}">
           <span slot="leading-icon" class="material-symbols-outlined">dashboard_customize</span>
-        </md-menu-item>
-      </md-menu>
+        </awc-menu-item>
+      </awc-menu>
 
       <p style="color:#49454F; font-size:12px; margin-top:16px; max-width:540px;">
         <code>haspopup</code> → <code>aria-haspopup</code> (announces "opens a menu") ·
-        <code>controls</code> → <code>aria-controls</code> (links trigger to the <code>md-menu</code>) ·
+        <code>controls</code> → <code>aria-controls</code> (links trigger to the <code>awc-menu</code>) ·
         <code>trailing-checked</code> drives <code>aria-expanded</code> and is reset on
-        <code>md-menu</code>'s <code>mdClose</code>. Set <code>menu-label</code> to localize the
+        <code>awc-menu</code>'s <code>mdClose</code>. Set <code>menu-label</code> to localize the
         trailing button's name.
       </p>
     </div>
@@ -729,8 +729,8 @@ export const FullWidth: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">full-width fills its container — the trailing toggle keeps its width</p>
       <div style="max-width:420px; display:flex; flex-direction:column; gap:16px;">
-        <md-split-button full-width icon="cloud_upload" label="${t(globals.locale, 'splitButton.upload')}" variant="filled"></md-split-button>
-        <md-split-button full-width icon="save" label="${t(globals.locale, 'splitButton.saveChanges')}" variant="tonal"></md-split-button>
+        <awc-split-button full-width icon="cloud_upload" label="${t(globals.locale, 'splitButton.upload')}" variant="filled"></awc-split-button>
+        <awc-split-button full-width icon="save" label="${t(globals.locale, 'splitButton.saveChanges')}" variant="tonal"></awc-split-button>
 
         <p style="${HEADING}">Long label truncates with an ellipsis instead of overflowing</p>
         <!-- resize: horizontal + overflow gives the drag handle on the right edge;
@@ -747,12 +747,12 @@ export const FullWidth: Story = {
             border-radius: 12px;
           "
         >
-          <md-split-button
+          <awc-split-button
             full-width
             icon="description"
             label="${t(globals.locale, 'splitButton.saveAndContinue')}"
             variant="outlined"
-          ></md-split-button>
+          ></awc-split-button>
         </div>
       </div>
 
@@ -773,16 +773,16 @@ export const Localization: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">Localized leading + trailing (menu-label) names</p>
       <div style="${ROW}">
-        <md-split-button icon="edit" label="Edit" menu-label="Toggle menu" variant="tonal"></md-split-button>
-        <md-split-button icon="edit" label="Bearbeiten" menu-label="Menü umschalten" variant="tonal"></md-split-button>
-        <md-split-button icon="edit" label="編集" menu-label="メニューの切り替え" variant="tonal"></md-split-button>
+        <awc-split-button icon="edit" label="Edit" menu-label="Toggle menu" variant="tonal"></awc-split-button>
+        <awc-split-button icon="edit" label="Bearbeiten" menu-label="Menü umschalten" variant="tonal"></awc-split-button>
+        <awc-split-button icon="edit" label="編集" menu-label="メニューの切り替え" variant="tonal"></awc-split-button>
       </div>
 
       <p style="${HEADING}">RTL (Arabic) — corners & icon order mirror via logical properties</p>
       <div dir="rtl" style="${ROW}">
-        <md-split-button icon="edit" label="تعديل" menu-label="تبديل القائمة" variant="filled"></md-split-button>
-        <md-split-button icon="add" label="إنشاء" menu-label="خيارات الإنشاء" variant="outlined"></md-split-button>
-        <md-split-button icon="edit" label="تعديل" menu-label="تبديل القائمة" variant="elevated"></md-split-button>
+        <awc-split-button icon="edit" label="تعديل" menu-label="تبديل القائمة" variant="filled"></awc-split-button>
+        <awc-split-button icon="add" label="إنشاء" menu-label="خيارات الإنشاء" variant="outlined"></awc-split-button>
+        <awc-split-button icon="edit" label="تعديل" menu-label="تبديل القائمة" variant="elevated"></awc-split-button>
       </div>
 
       <p style="color:#49454F; font-size:12px; margin-top:16px;">
@@ -802,7 +802,7 @@ export const TrailingAriaConfig: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">The trailing button advertises the popup it controls</p>
       <div style="${ROW}">
-        <md-split-button
+        <awc-split-button
           id="sb-listbox"
           icon="sort"
           label="Sort"
@@ -810,15 +810,15 @@ export const TrailingAriaConfig: Story = {
           haspopup="listbox"
           controls="sb-listbox-menu"
           menu-label="Sort options"
-        ></md-split-button>
-        <md-split-button
+        ></awc-split-button>
+        <awc-split-button
           id="sb-nopopup"
           icon="favorite"
           label="Like"
           variant="outlined"
           haspopup="false"
           menu-label="Toggle like"
-        ></md-split-button>
+        ></awc-split-button>
       </div>
       <!-- Real (hidden) target so aria-controls resolves to an existing IDREF. -->
       <div id="sb-listbox-menu" hidden></div>
@@ -870,7 +870,7 @@ export const AccessibleName: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">Icon-only leading buttons take their name from the host aria-label</p>
       <div style="${ROW}">
-        <md-split-button id="sb-named" icon="edit" aria-label="Edit item" variant="tonal"></md-split-button>
+        <awc-split-button id="sb-named" icon="edit" aria-label="Edit item" variant="tonal"></awc-split-button>
       </div>
     </div>
   `,
@@ -893,7 +893,7 @@ export const AccessibleName: Story = {
       const warnCalls: unknown[][] = [];
       const originalWarn = console.warn;
       console.warn = (...args: unknown[]) => { warnCalls.push(args); };
-      const nameless = document.createElement('md-split-button') as SplitBtnEl;
+      const nameless = document.createElement('awc-split-button') as SplitBtnEl;
       nameless.setAttribute('icon', 'edit'); // icon only — no label, no aria-label
       canvasElement.appendChild(nameless);
       try {

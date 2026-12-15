@@ -11,7 +11,7 @@ export const catalogPending = "data-awc-catalog-pending";
 export const catalogInert = "awc-catalog";
 const statusAttribute = "data-awc-catalog-status";
 const key = Symbol.for("awc.blazor.catalog-startup.v1");
-const editors = new Set(["md-search", "md-autocomplete", "md-number-field", "md-date-picker", "md-otp-field"]);
+const editors = new Set(["awc-search", "awc-autocomplete", "awc-number-field", "awc-date-picker", "awc-otp-field"]);
 
 type Field = HTMLElement & { value: string; inputValue: string };
 function owner(source: HTMLElement): HTMLElement | undefined {
@@ -24,9 +24,9 @@ function owner(source: HTMLElement): HTMLElement | undefined {
 function nativeEditors(host: HTMLElement): Editor[] {
   const root = host.shadowRoot;
   if (!root) return [];
-  if (host.localName === "md-otp-field") return Array.from(root.querySelectorAll<HTMLInputElement>('input[part~="cell"]'));
-  if (host.localName === "md-search") return Array.from(root.querySelectorAll<HTMLInputElement>('input[part~="input"]'));
-  const field = root.querySelector('md-text-field[part~="field"]');
+  if (host.localName === "awc-otp-field") return Array.from(root.querySelectorAll<HTMLInputElement>('input[part~="cell"]'));
+  if (host.localName === "awc-search") return Array.from(root.querySelectorAll<HTMLInputElement>('input[part~="input"]'));
+  const field = root.querySelector('awc-text-field[part~="field"]');
   return Array.from(field?.shadowRoot?.querySelectorAll<Editor>('input[part~="input"],textarea[part~="input"]') ?? []);
 }
 function active(host: HTMLElement): boolean {
@@ -67,10 +67,10 @@ function state(scope: OwnershipWindow): Startup {
     text: host => text(host),
     baseline: host => nativeEditors(host).map(input => input.defaultValue).join(""),
     editorIndex: (host, input) => nativeEditors(host).indexOf(input),
-    editorValues: host => host.localName === "md-otp-field" ? nativeEditors(host).map(input => input.value) : undefined,
+    editorValues: host => host.localName === "awc-otp-field" ? nativeEditors(host).map(input => input.value) : undefined,
     committedValue(event, host) {
       if (event.type !== "mdChange" || event.composedPath()[0] !== host ||
-          !["md-number-field", "md-date-picker"].includes(host.localName)) return;
+          !["awc-number-field", "awc-date-picker"].includes(host.localName)) return;
       const value = (event as CustomEvent<{ value?: unknown }>).detail?.value;
       if (typeof value === "string" || value === null || (typeof value === "number" && Number.isFinite(value))) return value;
     },
@@ -79,10 +79,10 @@ function state(scope: OwnershipWindow): Startup {
       // A blur/rehome notification cannot complete or replace native composition.
       // Its raw text is recorded by the native composition/input lifecycle instead.
       if (capture.read(host)?.composing) return;
-      if (event.type === "mdChange" && !["md-number-field", "md-date-picker"].includes(host.localName)) return;
+      if (event.type === "mdChange" && !["awc-number-field", "awc-date-picker"].includes(host.localName)) return;
       const source = event.composedPath()[0] as HTMLElement;
       const detail: unknown = (event as CustomEvent).detail;
-      if (typeof detail === "string" && (source === host || source.localName === "md-text-field")) return detail;
+      if (typeof detail === "string" && (source === host || source.localName === "awc-text-field")) return detail;
       // Number/date details are committed values, not the literal native draft.
       if (source === host) return text(host);
     },
@@ -104,7 +104,7 @@ function state(scope: OwnershipWindow): Startup {
       // A pending OTP candidate can contain several characters in one cell.
       // Let the browser finish composition before Core distributes the code;
       // the final native input reaches Core normally, with no replay.
-      if (host.localName === "md-otp-field" && input && event.isTrusted && (event as InputEvent).isComposing) {
+      if (host.localName === "awc-otp-field" && input && event.isTrusted && (event as InputEvent).isComposing) {
         event.stopImmediatePropagation();
       }
       return;
@@ -226,7 +226,7 @@ export function readCatalogDraft(scope: object, host: HTMLElement): TextFieldDra
 export function hasNativeCatalogDraft(host: HTMLElement, draft: TextFieldDraft): boolean {
   const inputs = nativeEditors(host);
   return inputs.length > 0 && inputs.every((input, index) => input.value ===
-    (host.localName === "md-otp-field" ? (draft.composing && draft.editorValues ? draft.editorValues[index] ?? "" : draft.text.charAt(index)) : draft.text));
+    (host.localName === "awc-otp-field" ? (draft.composing && draft.editorValues ? draft.editorValues[index] ?? "" : draft.text.charAt(index)) : draft.text));
 }
 
 /** Restore raw native text; number/date keep their uncommitted formatting and invalid drafts. */
@@ -234,17 +234,17 @@ export function restoreCatalogDraft(host: HTMLElement, draft: TextFieldDraft, co
   const inputs = nativeEditors(host);
   if (!inputs.length) return;
   const loaded = coreReady || restoreInteractionMarkers(host);
-  const field = host.shadowRoot?.querySelector<Field>('md-text-field[part~="field"]');
-  const otp = host.localName === "md-otp-field";
+  const field = host.shadowRoot?.querySelector<Field>('awc-text-field[part~="field"]');
+  const otp = host.localName === "awc-otp-field";
   const normalized = loaded && otp && !draft.composing ? installed(host)?.otpDrafts.get(host) : undefined;
   let value = normalized?.text === draft.text ? normalized.value : draft.text;
-  const valueHost = host.localName === "md-search" || otp;
-  const draftMarker = host.localName === "md-number-field" ? "data-awc-number-draft" : "data-awc-date-draft";
+  const valueHost = host.localName === "awc-search" || otp;
+  const draftMarker = host.localName === "awc-number-field" ? "data-awc-number-draft" : "data-awc-date-draft";
   const rawCells = otp && draft.composing ? draft.editorValues : undefined;
   const cellValue = (index: number) => rawCells ? rawCells[index] ?? "" : otp ? value.charAt(index) : draft.text;
   const needsNative = inputs.some((input, index) => input.value !== cellValue(index));
   const needsCore = loaded && !(otp && draft.composing) && (!draft.composing || needsNative) && (valueHost ? (host as Field).value !== value
-    : field?.value !== draft.text || (host.localName === "md-autocomplete"
+    : field?.value !== draft.text || (host.localName === "awc-autocomplete"
       ? (host as Field).inputValue !== draft.text : !host.hasAttribute(draftMarker)));
   if (!needsNative && !needsCore) {
     if (rawCells) restoreCatalogDraftSelection(host, draft);
@@ -256,7 +256,7 @@ export function restoreCatalogDraft(host: HTMLElement, draft: TextFieldDraft, co
   restoring?.add(host);
   try {
     if (loaded && !(otp && draft.composing) && (!draft.composing || needsNative)) {
-      if (host.localName === "md-search" || host.localName === "md-otp-field") {
+      if (host.localName === "awc-search" || host.localName === "awc-otp-field") {
         if ((host as Field).value !== value) (host as Field).value = value;
         if (otp && !draft.composing) {
           // Remember Core's projection separately: the captured raw text/selection
@@ -265,9 +265,9 @@ export function restoreCatalogDraft(host: HTMLElement, draft: TextFieldDraft, co
           installed(host)?.otpDrafts.set(host, { text: draft.text, value });
         }
       } else {
-        if (host.localName === "md-autocomplete" && (host as Field).inputValue !== draft.text) (host as Field).inputValue = draft.text;
+        if (host.localName === "awc-autocomplete" && (host as Field).inputValue !== draft.text) (host as Field).inputValue = draft.text;
         if (field && (!draft.composing || inputs[0].value !== draft.text) && field.value !== draft.text) field.value = draft.text;
-        if (field && host.localName !== "md-autocomplete" && !host.hasAttribute(draftMarker)) {
+        if (field && host.localName !== "awc-autocomplete" && !host.hasAttribute(draftMarker)) {
           const Event = host.ownerDocument.defaultView!.CustomEvent;
           field.dispatchEvent(new Event("mdInput", { detail: draft.text, bubbles: true, composed: true }));
         }
@@ -285,7 +285,7 @@ export function restoreCatalogDraft(host: HTMLElement, draft: TextFieldDraft, co
 export function restoreCatalogDraftSelection(host: HTMLElement, draft: TextFieldDraft): void {
   const selected = nativeEditors(host)[draft.editorIndex ?? 0];
   const range = draft.selection;
-  const text = host.localName === "md-otp-field"
+  const text = host.localName === "awc-otp-field"
     ? (draft.composing && draft.editorValues ? draft.editorValues[draft.editorIndex ?? 0] ?? "" : draft.text.charAt(draft.editorIndex ?? 0))
     : draft.text;
   if (selected && range && selected.value === text &&

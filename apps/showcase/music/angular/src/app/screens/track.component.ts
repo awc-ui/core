@@ -46,19 +46,19 @@ import { appPath, route } from '../lib/routes';
               </div>
               <awc-peaks [peaks]="tr.peaks" />
               <div class="row">
-                <md-button class="track__play" variant="filled" [attr.icon]="playing ? 'pause' : 'play_arrow'" (click)="toggle()">
+                <awc-button class="track__play" variant="filled" [attr.icon]="playing ? 'pause' : 'play_arrow'" (click)="toggle()">
                   {{ t(playing ? 'music.action.pause' : 'music.action.play') }}
-                </md-button>
-                <md-button
+                </awc-button>
+                <awc-button
                   class="track__like"
                   [attr.variant]="liked ? 'tonal' : 'outlined'"
                   [attr.icon]="liked ? 'favorite' : 'favorite_border'"
                   [attr.data-liked]="liked ? '' : null"
                   (click)="like()"
-                >{{ t(liked ? 'music.action.unlike' : 'music.action.like') }}</md-button>
-                <md-button class="track__queue" variant="text" icon="queue_music" (click)="queue()">
+                >{{ t(liked ? 'music.action.unlike' : 'music.action.like') }}</awc-button>
+                <awc-button class="track__queue" variant="text" icon="queue_music" (click)="queue()">
                   {{ t('music.action.addToQueue') }}
-                </md-button>
+                </awc-button>
               </div>
             </div>
           </div>

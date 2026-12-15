@@ -102,7 +102,7 @@ export function MixerScreen() {
                  * THE METER IS HORIZONTAL, AND THAT IS THE COMPONENT'S DOING
                  * RATHER THAN A CHOICE. A hardware mixer puts a vertical meter
                  * beside the fader, and the first version asked for one with
-                 * `orientation="vertical"` — a prop `md-meter` does not have.
+                 * `orientation="vertical"` — a prop `awc-meter` does not have.
                  * It silently stayed linear and got squeezed into a ten-pixel
                  * column, which read as a coloured smudge. A full-width bar
                  * under the fader uses the component as designed and is
@@ -111,7 +111,7 @@ export function MixerScreen() {
                  *
                  * It is a STATIC reading: nothing plays, so nothing animates.
                  */}
-                <md-meter
+                <awc-meter
                   class="strip__meter"
                   value={Math.round(track.level * 100)}
                   min={0}
@@ -134,7 +134,7 @@ export function MixerScreen() {
                 <PanReadout pan={track.pan} />
 
                 <div className="strip__buttons">
-                  <md-icon-button
+                  <awc-icon-button
                     class="strip__mute"
                     icon={muteIcon(audible)}
                     size="sm"
@@ -149,7 +149,7 @@ export function MixerScreen() {
                       });
                     }}
                   />
-                  <md-icon-button
+                  <awc-icon-button
                     class="strip__solo"
                     icon="headphones"
                     size="sm"

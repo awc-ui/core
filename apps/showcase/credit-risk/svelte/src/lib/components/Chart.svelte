@@ -1,8 +1,8 @@
 <!--
   One wrapper for all three plot types.
 
-  `<svelte:element>` picks the tag, so `md-bar-chart`, `md-line-chart` and
-  `md-area-chart` share one implementation rather than three files that would
+  `<svelte:element>` picks the tag, so `awc-bar-chart`, `awc-line-chart` and
+  `awc-area-chart` share one implementation rather than three files that would
   drift. Everything structured — series, axes, the value formatter — goes
   through the `objectProps` action; everything else spreads as an attribute.
 
@@ -17,7 +17,7 @@
   import { t } from '$lib/showcase';
   import { objectProps, type ChartSeries } from '$lib/elements';
 
-  export let tag: 'md-bar-chart' | 'md-line-chart' | 'md-area-chart' = 'md-bar-chart';
+  export let tag: 'awc-bar-chart' | 'awc-line-chart' | 'awc-area-chart' = 'awc-bar-chart';
   export let series: ChartSeries[] = [];
   export let xAxis: Record<string, unknown> | undefined = undefined;
   export let yAxis: Record<string, unknown> | undefined = undefined;

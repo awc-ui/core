@@ -57,20 +57,20 @@ const next = { mdClick: () => { index.value = Math.min(total.value - 1, index.va
     </span>
 
     <template v-if="total > 1">
-      <md-icon-button
+      <awc-icon-button
         v-awc="{ on: prev }"
         class="post-media__nav post-media__nav--prev"
         icon="chevron_left"
         :aria-label="t('social.action.previous')"
         :soft-disabled="index === 0 || undefined"
-      ></md-icon-button>
-      <md-icon-button
+      ></awc-icon-button>
+      <awc-icon-button
         v-awc="{ on: next }"
         class="post-media__nav post-media__nav--next"
         icon="chevron_right"
         :aria-label="t('social.action.next')"
         :soft-disabled="index === total - 1 || undefined"
-      ></md-icon-button>
+      ></awc-icon-button>
       <div class="post-media__dots" role="status">
         <span class="visually-hidden">
           {{ t('social.postKind.carouselCount', { index: index + 1, total }) }}

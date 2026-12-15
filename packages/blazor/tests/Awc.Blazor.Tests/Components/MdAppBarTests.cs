@@ -23,9 +23,9 @@ public sealed class MdAppBarTests : BunitContext
         var bar = Render<MdAppBar>(p => p.Add(x => x.Headline, "Static"));
         bar.WaitForAssertion(() => Assert.Equal(new AwcUiStrings().Slow, bar.Find("[data-awc-catalog-status][role=status]").TextContent));
         var shell = bar.Find("awc-shell");
-        Assert.Equal("md-app-bar", shell.GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-app-bar", shell.GetAttribute("data-awc-kind"));
         Assert.False(shell.HasAttribute("data-awc-attach"));
-        Assert.NotNull(shell.QuerySelector("md-app-bar[data-awc-catalog-pending]"));
+        Assert.NotNull(shell.QuerySelector("awc-app-bar[data-awc-catalog-pending]"));
         Assert.Null(typeof(MdAppBar).GetCustomAttribute<ExperimentalAttribute>());
     }
 
@@ -73,7 +73,7 @@ public sealed class MdAppBarTests : BunitContext
         Assert.Equal("Open navigation", props.GetProperty("leadingIconLabel").GetString());
         Assert.True(props.GetProperty("scrolled").GetBoolean());
         Assert.False(props.TryGetProperty("searchValue", out _));
-        Assert.Equal("md-app-bar", bar.Find("awc-shell").GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-app-bar", bar.Find("awc-shell").GetAttribute("data-awc-kind"));
 
         var endpoint = Assert.IsType<DotNetObjectReference<JsControlChannel>>(peer.Calls[0].Args[2]).Value;
         var payload = JsonSerializer.SerializeToElement(new { detail = new { } });

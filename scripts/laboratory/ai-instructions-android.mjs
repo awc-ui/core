@@ -43,7 +43,7 @@ function verifiedWrapper(source, tag) {
 }
 
 function example(wrapper, tag, namespace) {
-  const label = tag === 'md-button';
+  const label = tag === 'awc-button';
   return `${label ? 'import androidx.compose.material3.Text\n' : ''}import androidx.compose.runtime.Composable
 import ${namespace}.AWCTheme
 import ${wrapper.namespace}.${wrapper.name}
@@ -92,7 +92,7 @@ fun ToggleExample() {
 
 /** Pure renderer: callers supply the bounded, repository-verified source strings. */
 export function androidGuide(component, sourcesByPath) {
-  if (!/^md-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(component?.tag || '')) throw new Error('Invalid Android component tag.');
+  if (!/^awc-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(component?.tag || '')) throw new Error('Invalid Android component tag.');
   const source = key => {
     const value = sourcesByPath[androidInstructionFiles[key]];
     if (typeof value !== 'string') throw new Error(`Missing Android instruction source: ${key}`);
@@ -123,7 +123,7 @@ export function androidGuide(component, sourcesByPath) {
     '## Android / Jetpack Compose AI instructions',
     `This section describes the native Android adapter for ${code(component.tag)} from the current Kotlin API and Android support policy. A generated property or wrapper is not proof of implemented behavior. Android and iOS have separate support policies; do not copy a support claim between platforms.`,
     '### Android integration and toolchain',
-    `The Compose library ${code('dev.awc-ui:compose:1.3.2')} declares minSdk ${minSdk}, compileSdk ${compileSdk}, Java/Kotlin JVM target ${java}, Compose enabled and Compose BOM ${code(bom)}. The reference Gradle root uses Android Gradle Plugin ${code(agp)}, Kotlin ${code(kotlin)} and the Compose compiler plugin ${code(composePlugin)}. These versions come from this checkout, not a recommendation for the latest releases.`,
+    `The Compose library ${code('dev.awc-ui:compose:2.0.0')} declares minSdk ${minSdk}, compileSdk ${compileSdk}, Java/Kotlin JVM target ${java}, Compose enabled and Compose BOM ${code(bom)}. The reference Gradle root uses Android Gradle Plugin ${code(agp)}, Kotlin ${code(kotlin)} and the Compose compiler plugin ${code(composePlugin)}. These versions come from this checkout, not a recommendation for the latest releases.`,
     'In settings.gradle.kts, include Google’s Maven repository and Maven Central in dependencyResolutionManagement.',
     fence(`dependencyResolutionManagement {
     repositories {
@@ -147,7 +147,7 @@ android {
     }
     kotlinOptions { jvmTarget = "${java}" }
 }
-dependencies { implementation("dev.awc-ui:compose:1.3.2") }`),
+dependencies { implementation("dev.awc-ui:compose:2.0.0") }`),
     '### Public Compose usage',
     nativeGuideOverview(component, policy, 'android'),
     wrapper ? `Use the verified ${code(wrapper.name)} composable and ${code(wrapper.propertyType)} class from ${code(wrapper.namespace)}. They accept properties, Modifier, onEvent and an optional composable slot callback. Place the component inside AWCTheme.`
@@ -168,20 +168,20 @@ dependencies { implementation("dev.awc-ui:compose:1.3.2") }`),
     names(component.events).length ? table(['Source event', 'Android adapter'], names(component.events).map(name => [code(name), events.has(name) ? 'Supported' : 'Unsupported / not listed in Android policy'])) : 'No source events are declared.',
     `Android policy event names: ${list([...events])}`,
     'onEvent has signature (String, AWCValue) -> Unit: it receives the event name and a nullable JSON-compatible payload, not a Swift AWCEvent or a DOM CustomEvent. Cast payload values safely according to the adapter notes; native details can differ from web detail types. DOM originalEvent, node objects, browser event bubbling and cancellation are not implied by the source declaration.',
-    'The observation callback does not expose preventDefault(). Where explicitly documented for md-button, AWCActionScope and AWCActionTargetScope provide synchronous native cancellation/propagation before default effects. Other adapters must not be assumed to implement those button action semantics.',
+    'The observation callback does not expose preventDefault(). Where explicitly documented for awc-button, AWCActionScope and AWCActionTargetScope provide synchronous native cancellation/propagation before default effects. Other adapters must not be assumed to implement those button action semantics.',
     '### Android content, slots and methods',
     `Supported Android slots: ${list([...slots])}`,
     `Unsupported source slots: ${list(missing('slots'))}`,
-    'The content callback is @Composable (String) -> Unit. It receives "" for the default slot and the exact source name for a named slot; emit content only for a matching supported name, for example if (slot == "") Text("Content"). Content is composed natively, not interpreted as HTML. A supplied slot can replace a native fallback; the md-button AWCSlotsScope/AWCSlotRegistry API also represents intentionally empty slots explicitly. Swift AWCNode children are not an Android API.',
+    'The content callback is @Composable (String) -> Unit. It receives "" for the default slot and the exact source name for a named slot; emit content only for a matching supported name, for example if (slot == "") Text("Content"). Content is composed natively, not interpreted as HTML. A supplied slot can replace a native fallback; the awc-button AWCSlotsScope/AWCSlotRegistry API also represents intentionally empty slots explicitly. Swift AWCNode children are not an Android API.',
     `Source methods: ${list(names(component.methods))}`,
     `Android policy methods: ${list([...methods])}`,
     `Unsupported source methods: ${list(missing('methods'))}`,
     'Drive supported properties declaratively rather than calling source HTMLElement methods. Explicit native forms, focus and navigation APIs have their own contracts in the Android README and do not recreate browser DOM machinery.',
     '### Android theme, rendering and limitations',
-    'AWCTheme() follows system dark mode; AWCTheme(darkTheme = true) selects the generated dark palette. The tokenOverrides overload accepts supported --md-sys-color-* roles as six-digit hex strings. Native Material3 color roles, source corner tokens and a subset of typography are mapped; CSS selectors, arbitrary component CSS variables and JavaScript are not executed. md-button bundles the source Roboto and Material Symbols fonts; platform font rasterization and elevation can still differ.',
+    'AWCTheme() follows system dark mode; AWCTheme(darkTheme = true) selects the generated dark palette. The tokenOverrides overload accepts supported --md-sys-color-* roles as six-digit hex strings. Native Material3 color roles, source corner tokens and a subset of typography are mapped; CSS selectors, arbitrary component CSS variables and JavaScript are not executed. awc-button bundles the source Roboto and Material Symbols fonts; platform font rasterization and elevation can still differ.',
     ...(policy.notes || []).map(note => `- ${note}`),
   ].filter(Boolean);
-  if (component.tag === 'md-button' && wrapper && props.has('toggle') && props.has('selected') && events.has('mdChange')) {
+  if (component.tag === 'awc-button' && wrapper && props.has('toggle') && props.has('selected') && events.has('mdChange')) {
     paragraphs.push('### Controlled Android button state',
       'mdClick describes the proposed selection before commit; mdChange follows an accepted toggle commit. Update hoisted state from mdChange. Cancel an action in the explicit native action scope, not the observation callback.',
       fence(buttonExample(wrapper, namespace)));

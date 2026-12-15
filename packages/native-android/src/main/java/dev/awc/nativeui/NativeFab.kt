@@ -60,7 +60,7 @@ internal fun performNativeFabAction(p: Props, emit: EventSink, actions: AWCActio
     if(!p.enabled()) return false
     // The existing scoped API has a nonnullable map; no fabricated DOM fields
     // are inserted. Callback/transport detail is null, with native input in activation.
-    dispatchNativeAction(AWCActionEvent("mdClick","md-fab",emptyMap(),targetID=targetID,activation=activation),actions,listeners)
+    dispatchNativeAction(AWCActionEvent("mdClick","awc-fab",emptyMap(),targetID=targetID,activation=activation),actions,listeners)
     emit("mdClick",null)
     return true
 }
@@ -131,7 +131,7 @@ private data class FabWave(val press: PressInteraction.Press, val start: Long?=n
     val scope=rememberCoroutineScope()
     var keyboardJob by remember { mutableStateOf<Job?>(null) }
     DisposableEffect(enabled) { onDispose { keyboardJob?.cancel();keyboardPressed=false } }
-    // md-ripple's wave ignores reduced motion (Chrome grows and fades it with reduce set): only the system animator setting.
+    // awc-ripple's wave ignores reduced motion (Chrome grows and fades it with reduce set): only the system animator setting.
     val rippleReduced=!ValueAnimator.areAnimatorsEnabled()
     val waves=remember { mutableStateListOf<FabWave>() }
     var now by remember { mutableLongStateOf(0) }
@@ -174,7 +174,7 @@ private data class FabWave(val press: PressInteraction.Press, val start: Long?=n
     val labelInk=color(appearance.labelColor,hostInk)
     val opacity by animateFloatAsState(if(!enabled) 0f else if(pressed) fabStateOpacity("pressed",.10f) else if(focused) fabStateOpacity("focus",.10f) else if(hovered) fabStateOpacity("hover",.08f) else 0f,
         tween(if(reduced) 0 else 280,easing=FabStandard),label="FAB state opacity")
-    // Source elevation levels (md-fab.css): 3, hover 4; lowered 1, hover 2; disabled 0.
+    // Source elevation levels (awc-fab.css): 3, hover 4; lowered 1, hover 2; disabled 0.
     val elevation by animateFloatAsState(if(!enabled || LocalAWCFabFlatElevation.current) 0f else if(hovered && !pressed && !focused) { if(p.bool("lowered")) 2f else 4f } else { if(p.bool("lowered")) 1f else 3f },
         tween(if(reduced) 0 else 280,easing=FabStandard),label="FAB elevation")
     val radius by animateFloatAsState(appearance.cornerRadius?.toFloat() ?: metrics.radius,tween(if(reduced) 0 else 200,easing=FabStandard),label="FAB radius")
@@ -283,7 +283,7 @@ private data class FabWave(val press: PressInteraction.Press, val start: Long?=n
             margin=AWCInspectionInsets(),border=AWCInspectionInsets(),gap=AWCInspectionGap(0.0,gap.toDouble()),
             typography=if(hasLabel) AWCInspectionTypography(metrics.font.toDouble(),20.0,500,.1,"Roboto") else null,display="Row",direction=direction)
         val markers=subcompose("root-markers") {
-            Box(Modifier.inspectAWCNode(inspection,"","md-fab",rootMetrics))
+            Box(Modifier.inspectAWCNode(inspection,"","awc-fab",rootMetrics))
             Box(Modifier.inspectAWCNode(inspection,"state-layer","State layer",AWCInspectionMetrics(display="Overlay",direction=direction)))
         }.map { it.measure(Constraints.fixed(width,height)) }
         val iconMarker=if(hasIcon) subcompose("icon-marker") {

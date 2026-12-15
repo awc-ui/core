@@ -121,7 +121,7 @@ public sealed class PrerenderPortTests
     {
         var request = new MdTextFieldPrerenderRequest { Value = "secret value", Label = "Name", Placeholder = "hint", LeadingIcon = "search" };
 
-        Assert.Equal("MdTextFieldPrerenderRequest { Tag = md-text-field }", request.ToString());
+        Assert.Equal("MdTextFieldPrerenderRequest { Tag = awc-text-field }", request.ToString());
         Assert.Equal($"{request}", request.ToString());
         Assert.Equal("ProbeRequest { Tag = md-probe }", new ProbeRequest("md-probe", "secret").ToString());
         // A child names its type and its request, never its key, which can be a child's value (NFR-6).
@@ -136,8 +136,8 @@ public sealed class PrerenderPortTests
     public void ChildrenCompareElementByElement()
     {
         AwcPrerenderChild Child(string key, string tone) => new(key, new ProbeRequest("md-probe", tone));
-        var first = new ProbeRequest("md-select", "x") { Children = new List<AwcPrerenderChild> { Child("k0", "a"), Child("k1", "b") } };
-        var second = new ProbeRequest("md-select", "x") { Children = [Child("k0", "a"), Child("k1", "b")] };
+        var first = new ProbeRequest("awc-select", "x") { Children = new List<AwcPrerenderChild> { Child("k0", "a"), Child("k1", "b") } };
+        var second = new ProbeRequest("awc-select", "x") { Children = [Child("k0", "a"), Child("k1", "b")] };
 
         Assert.NotSame(first.Children, second.Children);
         Assert.Equal(first, second);
@@ -155,7 +155,7 @@ public sealed class PrerenderPortTests
     {
         var data = new ProbeRequest("md-probe", "x");
 
-        Assert.Throws<ArgumentNullException>(() => new ProbeRequest("md-select", "x") { Children = null! });
+        Assert.Throws<ArgumentNullException>(() => new ProbeRequest("awc-select", "x") { Children = null! });
         Assert.Throws<ArgumentNullException>("Key", () => new AwcPrerenderChild(null!, data));
         Assert.Throws<ArgumentNullException>("Data", () => new AwcPrerenderChild("k0", null!));
         Assert.Throws<ArgumentNullException>(() => new AwcPrerenderChild("k0", data) with { Key = null! });
@@ -165,7 +165,7 @@ public sealed class PrerenderPortTests
     [Fact]
     public void ResultsCarryTheirHtmlAndFailuresCarryNone()
     {
-        const string Html = "<md-text-field></md-text-field>";
+        const string Html = "<awc-text-field></awc-text-field>";
         Assert.Equal((AwcPrerenderResultKind.Host, Html), (AwcPrerenderResult.Host(Html).Kind, AwcPrerenderResult.Host(Html).Html));
         Assert.Equal((AwcPrerenderResultKind.ShadowRoot, Html), (AwcPrerenderResult.ShadowRoot(Html).Kind, AwcPrerenderResult.ShadowRoot(Html).Html));
         Assert.Equal((AwcPrerenderResultKind.Placeholder, Html), (AwcPrerenderResult.Placeholder(Html).Kind, AwcPrerenderResult.Placeholder(Html).Html));
@@ -206,7 +206,7 @@ public sealed class PrerenderPortTests
         var result = await pending;
         Assert.Equal(AwcPrerenderResultKind.Placeholder, result.Kind);
         var document = new HtmlParser().ParseDocument(result.Html);
-        Assert.NotNull(document.QuerySelector("md-text-field[variant=outlined][data-awc-browser-pending]"));
+        Assert.NotNull(document.QuerySelector("awc-text-field[variant=outlined][data-awc-browser-pending]"));
         var host = document.QuerySelector("[data-awc-browser-early]");
         Assert.Equal(label, host?.GetAttribute("label"));
         Assert.Equal(value, host?.GetAttribute("value"));
@@ -257,7 +257,7 @@ public sealed class PrerenderPortTests
         var document = new HtmlParser().ParseDocument(result.Html);
         Assert.Equal("", document.QuerySelector("[data-awc-placeholder-value]")?.TextContent);
         Assert.Null(document.QuerySelector("[data-awc-browser-early]"));
-        Assert.Null(document.QuerySelector("md-text-field")?.GetAttribute("value"));
+        Assert.Null(document.QuerySelector("awc-text-field")?.GetAttribute("value"));
         Assert.Equal("0/75", document.QuerySelector("[data-awc-placeholder-support]")?.TextContent);
         Assert.NotNull(document.QuerySelector("[slot=awc-browser-placeholder][data-awc-placeholder-floating]"));
     }

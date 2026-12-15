@@ -20,7 +20,7 @@ const valueText = computed(() =>
 </script>
 
 <template>
-  <md-meter
+  <awc-meter
     :value="clamped"
     min="0"
     :max="max * 100"
@@ -30,5 +30,5 @@ const valueText = computed(() =>
     show-label
     show-value
     :value-text="valueText"
-  ></md-meter>
+  ></awc-meter>
 </template>

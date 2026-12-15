@@ -1,12 +1,12 @@
 <!--
   The same five destinations, docked at the bottom, below 900px.
 
-  FIVE IS THE CEILING. `md-navigation-bar` is specified for 3–5 and its manual
+  FIVE IS THE CEILING. `awc-navigation-bar` is specified for 3–5 and its manual
   says so twice; the kit's `DESTINATIONS` is sized for that, which is why the
   household drill is not a destination.
 
   The click is vetoed in the CAPTURE phase (`on:click|capture`), and that is
-  not a style choice: `md-navigation-tab` reads `event.defaultPrevented` before
+  not a style choice: `awc-navigation-tab` reads `event.defaultPrevented` before
   it acts, and with `href` set it navigates by `window.location.assign()` — a
   full page load of a single-page application. A bubbling listener would run
   after that has already been decided. The manual names this exact hook for SPA
@@ -31,7 +31,7 @@
       .composedPath()
       .find(
         (node): node is HTMLElement =>
-          node instanceof HTMLElement && node.tagName === 'MD-NAVIGATION-TAB',
+          node instanceof HTMLElement && node.tagName === 'AWC-NAVIGATION-TAB',
       );
     const value = tab?.dataset.value;
     const destination = DESTINATIONS.find((d) => d.value === value);
@@ -41,7 +41,7 @@
   }
 </script>
 
-<md-navigation-bar
+<awc-navigation-bar
   class="shell__bar"
   aria-label={$t('banking.nav.label')}
   active-index={activeIndex}
@@ -49,7 +49,7 @@
   on:click|capture={onClick}
 >
   {#each DESTINATIONS as destination (destination.value)}
-    <md-navigation-tab
+    <awc-navigation-tab
       data-value={destination.value}
       icon={destination.icon}
       active-icon={destination.activeIcon}
@@ -58,10 +58,10 @@
       badge-value={destination.value === 'transactions' && totals.pendingCount > 0
         ? String(totals.pendingCount)
         : undefined}
-    ></md-navigation-tab>
+    ></awc-navigation-tab>
   {/each}
-</md-navigation-bar>
+</awc-navigation-bar>
 
-<!-- `value` is not a prop on md-navigation-tab (the rail tab has one, this one
+<!-- `value` is not a prop on awc-navigation-tab (the rail tab has one, this one
      reports an index), so the routing key rides on a data attribute — which
      `dataset` reads back without any coupling to the component. -->

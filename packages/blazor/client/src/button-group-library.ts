@@ -6,7 +6,7 @@ import type { LibraryOptions } from "./library";
 import type { ChildEntry } from "./protocol/messages";
 import type { ReconcileKind } from "./reconcile";
 
-type MemberTag = "md-button" | "md-icon-button";
+type MemberTag = "awc-button" | "awc-icon-button";
 export type MemberElement = HTMLElement & {
   disabled: boolean;
   groupTabindex: number | null;
@@ -36,7 +36,7 @@ export function readButtonGroupMembers(entries: readonly ChildEntry[]): Member[]
       || typeof disabled !== "boolean" || typeof initiallySelected !== "boolean") {
       throw new TypeError("Invalid MdButtonGroup item");
     }
-    return { key, tag: iconOnly ? "md-icon-button" : "md-button", label, icon, disabled, initiallySelected };
+    return { key, tag: iconOnly ? "awc-icon-button" : "awc-button", label, icon, disabled, initiallySelected };
   });
 }
 
@@ -108,7 +108,7 @@ export function applyButtonGroupMembers(
     // Give icon-bearing buttons the same name as their visible text, even
     // when the Material Symbol ligature is exposed as text by the browser.
     if (node.getAttribute("aria-label") !== member.label) node.setAttribute("aria-label", member.label);
-    if (member.tag === "md-button" && node.textContent !== member.label) node.textContent = member.label;
+    if (member.tag === "awc-button" && node.textContent !== member.label) node.textContent = member.label;
 
     if (node !== cursor) {
       const movable = host as HTMLElement & { moveBefore?: (element: Element, before: Element | null) => void };

@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// CSS `@media (forced-colors: active)` for the components whose source declares forced-colors rules (md-divider, md-avatar,
-/// md-card, md-dialog, md-accordion(+item)). macOS and iOS have no forced-palette mode, so a host opts in, as it does for the
+/// CSS `@media (forced-colors: active)` for the components whose source declares forced-colors rules (awc-divider, awc-avatar,
+/// awc-card, awc-dialog, awc-accordion(+item)). macOS and iOS have no forced-palette mode, so a host opts in, as it does for the
 /// progress/skeleton/table forced-colors flags; increased contrast alone never replaces authored colours. The palette holds
 /// the CSS system colours the rules name; `.standard` is Chrome's forced palette (Chrome 153, `forced-colors: active`).
 public struct AWCForcedColorPalette: Equatable, Sendable {
@@ -26,13 +26,13 @@ public extension EnvironmentValues {
     var awcForcedColors: AWCForcedColorPalette? { get { self[AWCForcedColorsKey.self] } set { self[AWCForcedColorsKey.self] = newValue } }
 }
 public extension View {
-    /// Renders md-divider, md-avatar, md-card, md-dialog and md-accordion(+item) below with their forced-colors rules.
+    /// Renders awc-divider, awc-avatar, awc-card, awc-dialog and awc-accordion(+item) below with their forced-colors rules.
     func awcForcedColors(_ palette: AWCForcedColorPalette? = .standard) -> some View { environment(\.awcForcedColors, palette) }
 }
 
-/// A host `border: <width> solid <color>` that a forced-colors rule adds. With `box-sizing: border-box` (md-card,
-/// md-accordion-item, the floating md-accordion) the content box shrinks inside a fixed width and an auto height grows;
-/// with content-box sizing (the md-dialog container) the box grows around its fixed content width. `fill` covers the
+/// A host `border: <width> solid <color>` that a forced-colors rule adds. With `box-sizing: border-box` (awc-card,
+/// awc-accordion-item, the floating awc-accordion) the content box shrinks inside a fixed width and an auto height grows;
+/// with content-box sizing (the awc-dialog container) the box grows around its fixed content width. `fill` covers the
 /// corner seam between the inner shape and the border's inner edge.
 struct AWCForcedHostBorder: ViewModifier {
     let width: CGFloat, color: String?, fill: String?, corners: AWCCornerShape

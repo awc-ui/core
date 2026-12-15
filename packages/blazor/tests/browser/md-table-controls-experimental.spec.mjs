@@ -2,13 +2,13 @@ import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
 const path = '/md-table-controls-experimental';
-const shell = page => page.locator('awc-shell[data-awc-kind="md-table-container"]');
-const host = page => shell(page).locator(':scope > md-table-container');
-const table = page => host(page).locator(':scope > md-table');
-const rows = page => table(page).locator(':scope > md-table-body > md-table-row');
+const shell = page => page.locator('awc-shell[data-awc-kind="awc-table-container"]');
+const host = page => shell(page).locator(':scope > awc-table-container');
+const table = page => host(page).locator(':scope > awc-table');
+const rows = page => table(page).locator(':scope > awc-table-body > awc-table-row');
 const row = (page, key) => rows(page).and(page.locator(`[data-awc-child-key="${key}"]`));
-const pager = page => host(page).locator(':scope > md-table-pagination[slot=bottom]');
-const toolbar = page => host(page).locator(':scope > md-table-toolbar[slot=top]');
+const pager = page => host(page).locator(':scope > awc-table-pagination[slot=bottom]');
+const toolbar = page => host(page).locator(':scope > awc-table-toolbar[slot=top]');
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 const model = (page, value) => expect(page.getByTestId('events')).toHaveText(JSON.stringify(value));
 
@@ -33,13 +33,13 @@ scenario('Table controls use Core roles, retain selection and focus on keyed reo
       await expect(toolbar(page)).toHaveAccessibleName('Projects');
       await expect(pager(page)).toHaveRole('navigation');
       await expect(pager(page)).toHaveAccessibleName('Pagination');
-      const sort = table(page).locator(':scope > md-table-head > md-table-row > md-table-cell > md-table-sort-label[column=name]');
+      const sort = table(page).locator(':scope > awc-table-head > awc-table-row > awc-table-cell > awc-table-sort-label[column=name]');
       const header = table(page).getByRole('columnheader', { name: /^Project/ });
       await expect(sort).toHaveRole('button');
       await expect(sort).toHaveAccessibleName('Project');
       await expect(header).toHaveAttribute('aria-sort', 'none');
       await expect(button(page, 'Status')).toBeDisabled();
-      await expect(row(page, 'Beta').locator(':scope > md-table-cell')).toHaveCount(3);
+      await expect(row(page, 'Beta').locator(':scope > awc-table-cell')).toHaveCount(3);
       const toggle = row(page, 'Beta').getByRole('button', { name: 'Details for Beta' });
       await expect(toggle).toHaveAttribute('aria-expanded', 'false');
       await expect(row(page, 'Beta').locator('[part=expanded]')).toHaveAttribute('aria-hidden', 'true');
@@ -117,7 +117,7 @@ scenario('Table control proposals leave sort, disclosure, and paired pagination 
       const accept = button(page, 'Accept proposals');
       await accept.click();
       await expect(accept).toHaveAttribute('aria-pressed', 'false');
-      const sort = table(page).locator('md-table-sort-label[column=name]');
+      const sort = table(page).locator('awc-table-sort-label[column=name]');
       const toggle = row(page, 'Beta').getByRole('button', { name: 'Details for Beta' });
       const next = pager(page).getByRole('button', { name: 'Next page' });
       const pageSize = pager(page).getByRole('textbox', { name: 'Rows per page:' });
@@ -132,9 +132,9 @@ scenario('Table control proposals leave sort, disclosure, and paired pagination 
 
       await pageSize.press('Enter');
       await page.getByRole('option', { name: '3', exact: true }).click();
-      await expect(pager(page).locator('md-menu')).toHaveAttribute('aria-hidden', 'true');
+      await expect(pager(page).locator('awc-menu')).toHaveAttribute('aria-hidden', 'true');
       await model(page, ['sort:name:Ascending', 'expand:Beta:True', 'page:1:2', 'page:0:3']);
-      await expect(pager(page).locator('md-select')).toHaveJSProperty('value', '2');
+      await expect(pager(page).locator('awc-select')).toHaveJSProperty('value', '2');
       await expect(pager(page).getByText('1–2 of 6')).toBeVisible();
 
       await accept.click();
@@ -142,17 +142,17 @@ scenario('Table control proposals leave sort, disclosure, and paired pagination 
       await expect(pager(page).getByText('3–4 of 6')).toBeVisible();
       await pageSize.press('Enter');
       await page.getByRole('option', { name: '3', exact: true }).click();
-      await expect(pager(page).locator('md-menu')).toHaveAttribute('aria-hidden', 'true');
+      await expect(pager(page).locator('awc-menu')).toHaveAttribute('aria-hidden', 'true');
       await expect(pager(page).getByText('1–3 of 6')).toBeVisible();
       await expect(rows(page)).toHaveCount(3);
-      await expect(pager(page).locator('md-select')).toHaveJSProperty('value', '3');
+      await expect(pager(page).locator('awc-select')).toHaveJSProperty('value', '3');
       await model(page, ['sort:name:Ascending', 'expand:Beta:True', 'page:1:2', 'page:0:3', 'page:1:2', 'page:0:3']);
     } finally { await page.close(); }
   });
 
 scenario('Table controls retry safely when the pagination definition is missing', engines, async ({ browser }, info) => {
   const page = await browser.newPage({ baseURL: info.project.use.baseURL });
-  const asset = /\/core\/components\/md-table-pagination(?:[.][^/.]+)?[.]js$/;
+  const asset = /\/core\/components\/awc-table-pagination(?:[.][^/.]+)?[.]js$/;
   let failures = 0;
   try {
     await page.route(asset, route => {

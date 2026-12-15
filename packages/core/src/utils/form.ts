@@ -183,7 +183,7 @@ export function reportValidityOf(internals: ElementInternals): boolean {
  * exactly what an error-summary panel ("3 problems: …") needs, and what a form
  * library needs to map platform validity onto its own error model.
  *
- * Mirrors md-text-field's existing getValidity() shape so every control answers
+ * Mirrors awc-text-field's existing getValidity() shape so every control answers
  * the same question the same way.
  */
 export function getValidityOf(internals: ElementInternals): {
@@ -246,7 +246,7 @@ export function submitFormOnEnter(
     // Search the form's DOM tree, not just descendants: native form="id"
     // submitters can precede the form and are still its default button.
     const root = form.getRootNode() as ParentNode;
-    const defaultSubmitter = () => Array.from(root.querySelectorAll<HTMLElement>('button, input, md-button'))
+    const defaultSubmitter = () => Array.from(root.querySelectorAll<HTMLElement>('button, input, awc-button'))
       .find((element) => {
         const tag = element.localName;
         if (tag === 'button' || tag === 'input') {
@@ -274,10 +274,10 @@ export function submitFormOnEnter(
         event.preventDefault();
         if (button.matches(':disabled') || button.disabled || button.softDisabled || button.loading) return;
         // Native click preserves SubmitEvent.submitter, name/value and
-        // formnovalidate. md-button's HOST click preserves cancelable mdClick.
+        // formnovalidate. awc-button's HOST click preserves cancelable mdClick.
         withValidationReport(() => button.click());
       };
-      if (button.localName === 'md-button' && !button.classList.contains('hydrated') && typeof button.componentOnReady === 'function') {
+      if (button.localName === 'awc-button' && !button.classList.contains('hydrated') && typeof button.componentOnReady === 'function') {
         // The text field can hydrate before the default button's lazy chunk.
         // Wait for its click handler instead of losing Enter on an inert host.
         // Rejection leaves the original default in charge; no fallback submit.

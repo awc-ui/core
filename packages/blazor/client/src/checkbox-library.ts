@@ -16,7 +16,7 @@ import { type Reconciler } from "./reconcile";
 import { clearStartupFailure, showStartupFailure } from "./startup-failure";
 import { attachDiscreteSubmit } from "./submit-flush";
 
-const tag = "md-checkbox";
+const tag = "awc-checkbox";
 const kind = { tag, ...metadata[tag] };
 const toggleDelivery = kind.events.mdChange.frequency === "every" ? { coalesce: false as const } : undefined;
 
@@ -293,7 +293,7 @@ export function createCheckboxLibrary({ scope, ownership, core, console: output 
       // armed but defer attachment until the real checkbox role and state are present.
       setHostReadiness(host, "presentation-ready");
       host.removeAttribute("data-awc-browser-pending");
-      host.querySelector(":scope > [data-awc-browser-placeholder='md-checkbox']")?.remove();
+      host.querySelector(":scope > [data-awc-browser-placeholder='awc-checkbox']")?.remove();
     }
     if (hasHostReadiness(host, "presentation-ready")) {
       await waitForReadoutHandoff(scope, lifetime.signal, readAssetFailureMs(host.ownerDocument), () => {

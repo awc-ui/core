@@ -13,7 +13,7 @@ const { build } = core('esbuild');
 const { compile } = svelte('svelte/compiler');
 const { renderToString } = core('./hydrate/index.js');
 const options = { fullDocument: false, serializeShadowRoot: 'declarative-shadow-dom', removeScripts: false, removeHtmlComments: false };
-const source = '<script>let count = 0;</script><md-card variant="elevated">Revenue {count}</md-card><button onclick={() => count += 1}>{count}</button>';
+const source = '<script>let count = 0;</script><awc-card variant="elevated">Revenue {count}</awc-card><button onclick={() => count += 1}>{count}</button>';
 const bundle = async (contents, platform = 'browser', format = 'iife') => (await build({
   stdin: { contents, resolveDir: join(root, 'apps/example-sveltekit') },
   bundle: true, format, write: false, platform,
@@ -26,7 +26,7 @@ const { html } = await import(`data:text/javascript;base64,${Buffer.from(serverB
 const rendered = await renderToString(`<div id="app">${html}</div>`, options);
 const compiled = compile(source, { generate: 'client', css: 'external', name: 'Probe' }).js.code;
 const framework = await bundle(`${compiled}\nimport { hydrate, flushSync } from 'svelte';\nwindow.mountProbe=()=>{hydrate(Probe,{target:document.getElementById('app'),recover:false});flushSync();};\nwindow.flushProbe=flushSync;`);
-const components = await bundle("import '@awc-ui/core/components/md-card';");
+const components = await bundle("import '@awc-ui/core/components/awc-card';");
 
 async function hydrate(preserve) {
   const dom = new JSDOM(`<!doctype html><html><body>${rendered.html}</body></html>`, {
@@ -40,7 +40,7 @@ async function hydrate(preserve) {
       template.parentElement.attachShadow({ mode: 'open' }).append(template.content);
       template.remove();
     }
-    const serverCard = window.document.querySelector('md-card');
+    const serverCard = window.document.querySelector('awc-card');
     const serverShadow = serverCard.shadowRoot;
     const lifecycle = createSvelteHydration();
     const marker = serverCard.firstChild;
@@ -48,7 +48,7 @@ async function hydrate(preserve) {
     if (preserve) lifecycle.capture(window.document);
     window.eval(framework);
     window.mountProbe();
-    const card = window.document.querySelector('md-card');
+    const card = window.document.querySelector('awc-card');
     assert.equal(card, serverCard, 'Svelte must hydrate the existing custom-element host');
     assert.equal(card.shadowRoot, serverShadow, 'framework hydration must preserve server shadow DOM');
     lifecycle.restore();
@@ -77,9 +77,9 @@ test('Svelte 5 claims dynamic slotted text and Stencil adopts the same server ro
 });
 
 test('restoration keeps application changes and forgets the initial snapshot', () => {
-  const dom = new JSDOM('<md-card s-id="1" variant="elevated"></md-card>');
+  const dom = new JSDOM('<awc-card s-id="1" variant="elevated"></awc-card>');
   try {
-    const card = dom.window.document.querySelector('md-card');
+    const card = dom.window.document.querySelector('awc-card');
     const lifecycle = createSvelteHydration();
     lifecycle.capture(dom.window.document);
     card.removeAttribute('s-id');
@@ -96,7 +96,7 @@ test('restoration keeps application changes and forgets the initial snapshot', (
 });
 
 test('HTML split inside a component reaches the renderer as one document', async () => {
-  const chunks = ['<!doctype html><html><head></head><body><main><md-card>Split ', 'content</md-card></main></body></html>'];
+  const chunks = ['<!doctype html><html><head></head><body><main><awc-card>Split ', 'content</awc-card></main></body></html>'];
   let calls = 0;
   const transform = createPageTransform(async (html) => {
     calls++;
@@ -108,8 +108,8 @@ test('HTML split inside a component reaches the renderer as one document', async
   assert.equal(calls, 1);
   const dom = new JSDOM(result);
   try {
-    assert.equal(dom.window.document.querySelector('md-card').textContent, 'Split content');
-    assert.equal(dom.window.document.querySelectorAll('md-card').length, 1);
+    assert.equal(dom.window.document.querySelector('awc-card').textContent, 'Split content');
+    assert.equal(dom.window.document.querySelectorAll('awc-card').length, 1);
     assert.match(result, /shadowrootmode="open"/);
   } finally {
     dom.window.close();

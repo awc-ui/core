@@ -5,7 +5,7 @@ import Foundation
 
 enum NativeNavigationEventCases {
     static func run(_ check: @escaping (Bool, String) -> Void) {
-        let event = AWCEvent(name: "mdClick", tag: "md-button", nodeID: "button")
+        let event = AWCEvent(name: "mdClick", tag: "awc-button", nodeID: "button")
         var trace: [String] = []
         func mark(_ context: AWCEventContext, _ name: String) { trace.append("\(context.phase.rawValue):\(name)") }
         let outer = AWCEventDispatcher(id: "outer", onCapture: { mark($0, "outer") }) { mark($0, "outer") }
@@ -47,7 +47,7 @@ enum NativeNavigationEventCases {
         var selected = false, routed = 0
         let router = AWCURLRouter { _ in routed += 1; return true }
         let cancelCapture = AWCEventDispatcher(id: "capture", onCapture: { $0.preventDefault() }) { _ in }
-        let node = AWCNode(id: "button", tag: "md-button", properties: ["toggle": true, "href": "https://example.com"])
+        let node = AWCNode(id: "button", tag: "awc-button", properties: ["toggle": true, "href": "https://example.com"])
         let canceled = AWCButtonAction.perform(node: node, dispatcher: cancelCapture, router: router, commitSelected: { selected = $0 })
         check(canceled == .canceled && !selected && routed == 0, "Capture cancellation suppresses real button toggle and navigation")
         var observations: [AWCEvent] = []
@@ -95,7 +95,7 @@ enum NativeNavigationEventCases {
         check(!navigation.navigate(href: "next", target: "_invalid", from: "editor") && presentations.count == safePresentations, "Unsupported native reserved targets cause no presentation")
         check(!navigation.navigate(href: "next", from: "missing"), "Unknown source contexts cannot route")
         let form = AWCFormState(); var submitted = false; form.onSubmit = { _ in submitted = true }
-        let invalidLink = AWCNode(tag: "md-button", properties: ["type": "submit", "href": "javascript:x"])
+        let invalidLink = AWCNode(tag: "awc-button", properties: ["type": "submit", "href": "javascript:x"])
         check(AWCButtonAction.perform(node: invalidLink, form: form, router: retained, commitSelected: { _ in }) == .navigationRejected && !submitted, "Raw unsafe href still suppresses form action with native navigation coordinator")
         navigation.onPresent = { _ in }
     }

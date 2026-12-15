@@ -2,14 +2,14 @@
 #nullable enable
 namespace Awc.Blazor.Prerendering;
 
-/// <summary>The prerender request of <c>MdTabs</c> (<c>md-tabs</c>): its values when its prerender pass calls the port.</summary>
+/// <summary>The prerender request of <c>MdTabs</c> (<c>awc-tabs</c>): its values when its prerender pass calls the port.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
 public sealed record MdTabsPrerenderRequest : global::Awc.Blazor.Prerendering.AwcPrerenderRequest
 {
-    /// <summary>The Core tag, <c>md-tabs</c>.</summary>
-    public override string Tag => "md-tabs";
+    /// <summary>The Core tag, <c>awc-tabs</c>.</summary>
+    public override string Tag => "awc-tabs";
 
     /// <summary>The bound <c>Value</c> as <c>MdTabs</c> shows it.</summary>
     public int Value { get; init; }

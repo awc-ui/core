@@ -17,15 +17,15 @@ import railTabApi from "../../../data/components/navigation-rail-tab.json";
 destinations that can expand into a labelled drawer, host a FAB and a logo, and
 optionally behave modally. It owns the active index, the expansion state and
 roving focus across its
-[`md-navigation-rail-tab`](/components/navigation-rail/#md-navigation-rail-tab) children.
+[`awc-navigation-rail-tab`](/components/navigation-rail/#awc-navigation-rail-tab) children.
 
 <ComponentDemo
   html={`<div style="display: flex; block-size: 404px; inline-size: 100%; max-inline-size: 460px; border-radius: 16px; overflow: hidden;">
-  <md-navigation-rail expandable label="Main navigation" active-index="0">
-    <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-  </md-navigation-rail>
+  <awc-navigation-rail expandable label="Main navigation" active-index="0">
+    <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
   <main style="flex: 1; padding: 20px; background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface); font: 14px/1.6 system-ui;">
     Click the menu button to expand the rail.
   </main>
@@ -36,7 +36,7 @@ roving focus across its
 
 ## Install
 
-<ComponentSetup tag="md-navigation-rail" example="" />
+<ComponentSetup tag="awc-navigation-rail" example="" />
 
 ## When to use
 
@@ -48,16 +48,16 @@ roving focus across its
 
 | Situation | Use instead |
 |---|---|
-| Compact / mobile layouts, or bottom navigation | [`md-navigation-bar`](/components/navigation-bar/) — the rail's own [`orientation="horizontal"`](#horizontal-overflow-and-submenus) is a **top**-of-page bar for wide layouts, not a substitute |
-| Sibling views inside one screen | [`md-tabs`](/components/tabs/) |
-| A temporary set of actions | [`md-menu`](/components/menu/) |
-| Supplementary panel content | [`md-side-sheet`](/components/side-sheet/) |
-| A linear flow | [`md-stepper`](/components/stepper/) |
+| Compact / mobile layouts, or bottom navigation | [`awc-navigation-bar`](/components/navigation-bar/) — the rail's own [`orientation="horizontal"`](#horizontal-overflow-and-submenus) is a **top**-of-page bar for wide layouts, not a substitute |
+| Sibling views inside one screen | [`awc-tabs`](/components/tabs/) |
+| A temporary set of actions | [`awc-menu`](/components/menu/) |
+| Supplementary panel content | [`awc-side-sheet`](/components/side-sheet/) |
+| A linear flow | [`awc-stepper`](/components/stepper/) |
 
 :::caution[`active-index` defaults to `-1`]
 That means **nothing selected** — the rail will render with no current
 destination until you set it. This is the opposite of
-[`md-navigation-bar`](/components/navigation-bar/), whose `active-index`
+[`awc-navigation-bar`](/components/navigation-bar/), whose `active-index`
 defaults to `0`.
 :::
 
@@ -80,18 +80,18 @@ defaults to `0`.
 
 <ComponentDemo
   html={`<div style="display: flex; block-size: 364px; border-radius: 16px; overflow: hidden;">
-  <md-navigation-rail variant="standard" label="Standard rail" active-index="0">
-    <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-  </md-navigation-rail>
+  <awc-navigation-rail variant="standard" label="Standard rail" active-index="0">
+    <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
 </div>
 <div style="display: flex; block-size: 364px; border-radius: 16px; overflow: hidden;">
-  <md-navigation-rail variant="expanded" label="Expanded rail" active-index="0">
-    <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-  </md-navigation-rail>
+  <awc-navigation-rail variant="expanded" label="Expanded rail" active-index="0">
+    <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
 </div>`}
   label="standard (default) and expanded"
   storyId="navigation-navigation-rail--expanded-variant"
@@ -107,11 +107,11 @@ off and put a button in the `header` slot wired to `expand()` / `collapse()` /
 
 <ComponentDemo
   html={`<div style="display: flex; block-size: 384px; border-radius: 16px; overflow: hidden;">
-  <md-navigation-rail expandable toggle-label="Toggle navigation" label="Mail" active-index="0">
-    <md-navigation-rail-tab icon="inbox" label="Inbox" value="inbox" badge-value="3"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="send" label="Sent" value="sent"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="drafts" label="Drafts" value="drafts"></md-navigation-rail-tab>
-  </md-navigation-rail>
+  <awc-navigation-rail expandable toggle-label="Toggle navigation" label="Mail" active-index="0">
+    <awc-navigation-rail-tab icon="inbox" label="Inbox" value="inbox" badge-value="3"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="send" label="Sent" value="sent"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="drafts" label="Drafts" value="drafts"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
 </div>`}
   label="Click the toggle to expand and collapse"
   storyId="navigation-navigation-rail--expandable-toggle-and-modal-dismiss"
@@ -126,20 +126,20 @@ a leading control, `footer` holds utilities or an account destination.
 
 <ComponentDemo
   html={`<div style="display: flex; block-size: 584px; border-radius: 16px; overflow: hidden;">
-  <md-navigation-rail expandable label="Acme" active-index="0">
+  <awc-navigation-rail expandable label="Acme" active-index="0">
     <span slot="logo" class="material-symbols-outlined" style="font-size: 28px; color: var(--md-sys-color-primary);">hexagon</span>
     <span slot="logo-expanded" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 600;">
       <span class="material-symbols-outlined" style="font-size: 28px; color: var(--md-sys-color-primary);">hexagon</span>
       <span>Acme</span>
     </span>
-    <md-fab slot="fab" icon="edit" label="Compose" aria-label="Compose"></md-fab>
+    <awc-fab slot="fab" icon="edit" label="Compose" aria-label="Compose"></awc-fab>
 
-    <md-navigation-rail-tab icon="inbox" label="Inbox" value="inbox"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="send" label="Sent" value="sent"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="schedule" label="Scheduled" value="scheduled"></md-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="inbox" label="Inbox" value="inbox"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="send" label="Sent" value="sent"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="schedule" label="Scheduled" value="scheduled"></awc-navigation-rail-tab>
 
-    <md-icon-button slot="footer" icon="help" aria-label="Help"></md-icon-button>
-  </md-navigation-rail>
+    <awc-icon-button slot="footer" icon="help" aria-label="Help"></awc-icon-button>
+  </awc-navigation-rail>
 </div>`}
   label="Logo, FAB and footer slots"
   storyId="navigation-navigation-rail--with-header-and-footer"
@@ -157,22 +157,22 @@ pin `extended` yourself — you would fight the transition.
 
 <ComponentDemo
   html={`<div style="display: flex; block-size: 364px; border-radius: 16px; overflow: hidden;">
-  <md-navigation-rail alignment="top" label="Top aligned" active-index="0">
-    <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="search" label="Search" value="search"></md-navigation-rail-tab>
-  </md-navigation-rail>
+  <awc-navigation-rail alignment="top" label="Top aligned" active-index="0">
+    <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="search" label="Search" value="search"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
 </div>
 <div style="display: flex; block-size: 364px; border-radius: 16px; overflow: hidden;">
-  <md-navigation-rail alignment="middle" label="Middle aligned" active-index="0">
-    <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="search" label="Search" value="search"></md-navigation-rail-tab>
-  </md-navigation-rail>
+  <awc-navigation-rail alignment="middle" label="Middle aligned" active-index="0">
+    <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="search" label="Search" value="search"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
 </div>
 <div style="display: flex; block-size: 364px; border-radius: 16px; overflow: hidden;">
-  <md-navigation-rail alignment="bottom" label="Bottom aligned" active-index="0">
-    <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="search" label="Search" value="search"></md-navigation-rail-tab>
-  </md-navigation-rail>
+  <awc-navigation-rail alignment="bottom" label="Bottom aligned" active-index="0">
+    <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="search" label="Search" value="search"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
 </div>`}
   label="top · middle · bottom"
   storyId="navigation-navigation-rail--alignments"
@@ -186,25 +186,25 @@ every mode the tab's `label` prop remains the accessible name, so never drop it.
 
 <ComponentDemo
   html={`<div style="display: flex; block-size: 344px; border-radius: 16px; overflow: hidden;">
-  <md-navigation-rail label-visibility="all" label="Labels all" active-index="0">
-    <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="search" label="Search" value="search"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-  </md-navigation-rail>
+  <awc-navigation-rail label-visibility="all" label="Labels all" active-index="0">
+    <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="search" label="Search" value="search"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
 </div>
 <div style="display: flex; block-size: 344px; border-radius: 16px; overflow: hidden;">
-  <md-navigation-rail label-visibility="selected" label="Labels selected" active-index="0">
-    <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="search" label="Search" value="search"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-  </md-navigation-rail>
+  <awc-navigation-rail label-visibility="selected" label="Labels selected" active-index="0">
+    <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="search" label="Search" value="search"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
 </div>
 <div style="display: flex; block-size: 344px; border-radius: 16px; overflow: hidden;">
-  <md-navigation-rail label-visibility="none" label="Icons only" active-index="0">
-    <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="search" label="Search" value="search"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-  </md-navigation-rail>
+  <awc-navigation-rail label-visibility="none" label="Icons only" active-index="0">
+    <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="search" label="Search" value="search"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
 </div>`}
   label="all (default) · selected · none"
   storyId="navigation-navigation-rail--label-visibility"
@@ -217,12 +217,12 @@ the destination from the tab order.
 
 <ComponentDemo
   html={`<div style="display: flex; block-size: 384px; border-radius: 16px; overflow: hidden;">
-  <md-navigation-rail label="Badges and states" active-index="0">
-    <md-navigation-rail-tab icon="inbox" label="Inbox" value="inbox" badge-value="12"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="notifications" label="Alerts" value="alerts" badge></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="archive" label="Archive" value="archive"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="delete" label="Trash" value="trash" disabled></md-navigation-rail-tab>
-  </md-navigation-rail>
+  <awc-navigation-rail label="Badges and states" active-index="0">
+    <awc-navigation-rail-tab icon="inbox" label="Inbox" value="inbox" badge-value="12"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="notifications" label="Alerts" value="alerts" badge></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="archive" label="Archive" value="archive"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="delete" label="Trash" value="trash" disabled></awc-navigation-rail-tab>
+  </awc-navigation-rail>
 </div>`}
   label="Count badge, dot badge and a disabled destination"
   storyId="navigation-navigation-rail--badges"
@@ -236,15 +236,15 @@ express. Slot an `<svg>` (or an `<img>`) with `slot="icon"` in place of the
 
 <ComponentDemo
   html={`<div style="display: flex; block-size: 364px; border-radius: 16px; overflow: hidden;">
-  <md-navigation-rail label="Slotted icons" active-index="0">
-    <md-navigation-rail-tab label="Home" value="home">
+  <awc-navigation-rail label="Slotted icons" active-index="0">
+    <awc-navigation-rail-tab label="Home" value="home">
       <svg slot="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 3l9 8h-3v10h-5v-6h-2v6H6V11H3z"/></svg>
-    </md-navigation-rail-tab>
-    <md-navigation-rail-tab label="Starred" value="star">
+    </awc-navigation-rail-tab>
+    <awc-navigation-rail-tab label="Starred" value="star">
       <svg slot="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-    </md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-  </md-navigation-rail>
+    </awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
   <div style="flex:1;padding:16px;opacity:.6;font-size:.85rem;">content</div>
 </div>`}
   label="Slotted SVG glyphs"
@@ -271,37 +271,37 @@ width the content wants.
   inline axis, mirrored under `dir="rtl"`.
 
 **Reports** in the bar below is a menu trigger — and its dropdown nests one
-level further via [`md-sub-menu-item`](/components/menu/#md-sub-menu-item):
+level further via [`awc-sub-menu-item`](/components/menu/#awc-sub-menu-item):
 
 <ComponentDemo
-  html={`<md-navigation-rail orientation="horizontal" label="Main navigation" active-index="0">
-  <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="star" label="Starred" value="starred"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="groups" label="Team" value="team"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="bar_chart" label="Reports" value="reports">
-    <md-menu variant="vibrant" slot="submenu">
-      <md-menu-item headline="Usage"><span slot="leading-icon" class="material-symbols-outlined">insights</span></md-menu-item>
-      <md-menu-item headline="Revenue"><span slot="leading-icon" class="material-symbols-outlined">payments</span></md-menu-item>
-    </md-menu>
-  </md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="inbox" label="Inbox" value="inbox"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-</md-navigation-rail>`}
-  htmlCode={`<md-navigation-rail id="main-nav" orientation="horizontal" label="Main navigation" active-index="0">
-  <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="star" label="Starred" value="starred"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="groups" label="Team" value="team"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="bar_chart" label="Reports" value="reports">
-    <md-menu variant="vibrant" id="reports-menu" slot="submenu">
-      <md-menu-item headline="Usage"><span slot="leading-icon" class="material-symbols-outlined">insights</span></md-menu-item>
-      <md-menu-item headline="Revenue"><span slot="leading-icon" class="material-symbols-outlined">payments</span></md-menu-item>
-    </md-menu>
-  </md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="inbox" label="Inbox" value="inbox"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-</md-navigation-rail>
+  html={`<awc-navigation-rail orientation="horizontal" label="Main navigation" active-index="0">
+  <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="star" label="Starred" value="starred"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="groups" label="Team" value="team"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="bar_chart" label="Reports" value="reports">
+    <awc-menu variant="vibrant" slot="submenu">
+      <awc-menu-item headline="Usage"><span slot="leading-icon" class="material-symbols-outlined">insights</span></awc-menu-item>
+      <awc-menu-item headline="Revenue"><span slot="leading-icon" class="material-symbols-outlined">payments</span></awc-menu-item>
+    </awc-menu>
+  </awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="inbox" label="Inbox" value="inbox"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+</awc-navigation-rail>`}
+  htmlCode={`<awc-navigation-rail id="main-nav" orientation="horizontal" label="Main navigation" active-index="0">
+  <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="star" label="Starred" value="starred"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="groups" label="Team" value="team"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="bar_chart" label="Reports" value="reports">
+    <awc-menu variant="vibrant" id="reports-menu" slot="submenu">
+      <awc-menu-item headline="Usage"><span slot="leading-icon" class="material-symbols-outlined">insights</span></awc-menu-item>
+      <awc-menu-item headline="Revenue"><span slot="leading-icon" class="material-symbols-outlined">payments</span></awc-menu-item>
+    </awc-menu>
+  </awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="inbox" label="Inbox" value="inbox"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+</awc-navigation-rail>
 
 <script type="module">
   const nav = document.getElementById('main-nav');
@@ -313,10 +313,10 @@ level further via [`md-sub-menu-item`](/components/menu/#md-sub-menu-item):
     console.log('navigate to', value, '(index', index + ')');
   });
 
-  // Which dropdown row was picked. md-menu-item's mdClick bubbles, so one
+  // Which dropdown row was picked. awc-menu-item's mdClick bubbles, so one
   // listener on the menu covers every row.
   document.getElementById('reports-menu').addEventListener('mdClick', (event) => {
-    const row = event.target.closest('md-menu-item');
+    const row = event.target.closest('awc-menu-item');
     console.log('open report:', row.getAttribute('headline'));
   });
 </script>`}
@@ -366,29 +366,29 @@ export function TopBarNav() {
 @Component({
   selector: 'app-top-nav',
   template: \`
-    <md-navigation-rail
+    <awc-navigation-rail
       orientation="horizontal"
       label="Main navigation"
       [attr.active-index]="activeIndex"
       (mdTabChange)="onTabChange($event)"
     >
-      <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="star" label="Starred" value="starred"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="groups" label="Team" value="team"></md-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="star" label="Starred" value="starred"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="groups" label="Team" value="team"></awc-navigation-rail-tab>
 
       <!-- A destination with a submenu is a disclosure: clicking it opens the
            dropdown. Choosing a row is what activates the destination. -->
-      <md-navigation-rail-tab icon="bar_chart" label="Reports" value="reports">
-        <md-menu variant="vibrant" slot="submenu">
-          <md-menu-item headline="Usage" (mdClick)="report = 'usage'"><span slot="leading-icon" class="material-symbols-outlined">insights</span></md-menu-item>
-          <md-menu-item headline="Revenue" (mdClick)="report = 'revenue'"><span slot="leading-icon" class="material-symbols-outlined">payments</span></md-menu-item>
-        </md-menu>
-      </md-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="bar_chart" label="Reports" value="reports">
+        <awc-menu variant="vibrant" slot="submenu">
+          <awc-menu-item headline="Usage" (mdClick)="report = 'usage'"><span slot="leading-icon" class="material-symbols-outlined">insights</span></awc-menu-item>
+          <awc-menu-item headline="Revenue" (mdClick)="report = 'revenue'"><span slot="leading-icon" class="material-symbols-outlined">payments</span></awc-menu-item>
+        </awc-menu>
+      </awc-navigation-rail-tab>
 
-      <md-navigation-rail-tab icon="inbox" label="Inbox" value="inbox"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-    </md-navigation-rail>
+      <awc-navigation-rail-tab icon="inbox" label="Inbox" value="inbox"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+    </awc-navigation-rail>
   \`,
 })
 export class TopNavComponent {
@@ -417,29 +417,29 @@ const activeIndex = computed(() => DESTINATIONS.indexOf(current.value));
 </script>
 
 <template>
-  <md-navigation-rail
+  <awc-navigation-rail
     orientation="horizontal"
     label="Main navigation"
     :active-index="activeIndex"
     @mdTabChange="current = $event.detail.value"
   >
-    <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="star" label="Starred" value="starred"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="groups" label="Team" value="team"></md-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="star" label="Starred" value="starred"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="groups" label="Team" value="team"></awc-navigation-rail-tab>
 
     <!-- A destination with a submenu is a disclosure: clicking it opens the
          dropdown. Choosing a row is what activates the destination. -->
-    <md-navigation-rail-tab icon="bar_chart" label="Reports" value="reports">
-      <md-menu variant="vibrant" slot="submenu">
-        <md-menu-item headline="Usage" @mdClick="report = 'usage'"><span slot="leading-icon" class="material-symbols-outlined">insights</span></md-menu-item>
-        <md-menu-item headline="Revenue" @mdClick="report = 'revenue'"><span slot="leading-icon" class="material-symbols-outlined">payments</span></md-menu-item>
-      </md-menu>
-    </md-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="bar_chart" label="Reports" value="reports">
+      <awc-menu variant="vibrant" slot="submenu">
+        <awc-menu-item headline="Usage" @mdClick="report = 'usage'"><span slot="leading-icon" class="material-symbols-outlined">insights</span></awc-menu-item>
+        <awc-menu-item headline="Revenue" @mdClick="report = 'revenue'"><span slot="leading-icon" class="material-symbols-outlined">payments</span></awc-menu-item>
+      </awc-menu>
+    </awc-navigation-rail-tab>
 
-    <md-navigation-rail-tab icon="inbox" label="Inbox" value="inbox"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-  </md-navigation-rail>
+    <awc-navigation-rail-tab icon="inbox" label="Inbox" value="inbox"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
 </template>`}
   svelte={`<script>
   // Icons need the Material Symbols stylesheet in index.html — see Installation.
@@ -452,74 +452,74 @@ const activeIndex = computed(() => DESTINATIONS.indexOf(current.value));
   $: activeIndex = DESTINATIONS.indexOf(current);
 </script>
 
-<md-navigation-rail
+<awc-navigation-rail
   orientation="horizontal"
   label="Main navigation"
   active-index={activeIndex}
   on:mdTabChange={(event) => (current = event.detail.value)}
 >
-  <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="star" label="Starred" value="starred"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="groups" label="Team" value="team"></md-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="star" label="Starred" value="starred"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="groups" label="Team" value="team"></awc-navigation-rail-tab>
 
   <!-- A destination with a submenu is a disclosure: clicking it opens the
        dropdown. Choosing a row is what activates the destination. -->
-  <md-navigation-rail-tab icon="bar_chart" label="Reports" value="reports">
-    <md-menu variant="vibrant" slot="submenu">
-      <md-menu-item headline="Usage" on:mdClick={() => (report = 'usage')}><span slot="leading-icon" class="material-symbols-outlined">insights</span></md-menu-item>
-      <md-menu-item headline="Revenue" on:mdClick={() => (report = 'revenue')}><span slot="leading-icon" class="material-symbols-outlined">payments</span></md-menu-item>
-    </md-menu>
-  </md-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="bar_chart" label="Reports" value="reports">
+    <awc-menu variant="vibrant" slot="submenu">
+      <awc-menu-item headline="Usage" on:mdClick={() => (report = 'usage')}><span slot="leading-icon" class="material-symbols-outlined">insights</span></awc-menu-item>
+      <awc-menu-item headline="Revenue" on:mdClick={() => (report = 'revenue')}><span slot="leading-icon" class="material-symbols-outlined">payments</span></awc-menu-item>
+    </awc-menu>
+  </awc-navigation-rail-tab>
 
-  <md-navigation-rail-tab icon="inbox" label="Inbox" value="inbox"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-</md-navigation-rail>`}
+  <awc-navigation-rail-tab icon="inbox" label="Inbox" value="inbox"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+</awc-navigation-rail>`}
   label="A horizontal rail — a top-of-page bar"
   storyId="navigation-navigation-rail--horizontal-overflow-and-submenus"
 />
 
 A destination in the bar can own a dropdown too — and that dropdown can itself
-nest, using [`md-sub-menu-item`](/components/menu/#md-sub-menu-item) for a second
+nest, using [`awc-sub-menu-item`](/components/menu/#awc-sub-menu-item) for a second
 level:
 
 <ComponentDemo
-  html={`<md-navigation-rail orientation="horizontal" label="Product navigation" active-index="0">
-  <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="category" label="Products" value="products">
-    <md-menu variant="vibrant" slot="submenu">
-      <md-menu-item headline="Overview"><span slot="leading-icon" class="material-symbols-outlined">dashboard</span></md-menu-item>
-      <md-menu-item headline="Pricing"><span slot="leading-icon" class="material-symbols-outlined">sell</span></md-menu-item>
-      <md-sub-menu-item headline="Integrations" supporting-text="Browse by type"><span slot="leading-icon" class="material-symbols-outlined">extension</span>
-        <md-menu variant="vibrant" slot="submenu">
-          <md-menu-item headline="Analytics"><span slot="leading-icon" class="material-symbols-outlined">analytics</span></md-menu-item>
-          <md-menu-item headline="Payments"><span slot="leading-icon" class="material-symbols-outlined">payments</span></md-menu-item>
-          <md-menu-item headline="Messaging"><span slot="leading-icon" class="material-symbols-outlined">chat</span></md-menu-item>
-        </md-menu>
-      </md-sub-menu-item>
-    </md-menu>
-  </md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="description" label="Docs" value="docs"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="support" label="Support" value="support"></md-navigation-rail-tab>
-</md-navigation-rail>`}
-  htmlCode={`<md-navigation-rail id="product-nav" orientation="horizontal" label="Product navigation" active-index="0">
-  <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="category" label="Products" value="products">
-    <md-menu variant="vibrant" id="products-menu" slot="submenu">
-      <md-menu-item headline="Overview"><span slot="leading-icon" class="material-symbols-outlined">dashboard</span></md-menu-item>
-      <md-menu-item headline="Pricing"><span slot="leading-icon" class="material-symbols-outlined">sell</span></md-menu-item>
-      <md-sub-menu-item headline="Integrations" supporting-text="Browse by type"><span slot="leading-icon" class="material-symbols-outlined">extension</span>
-        <md-menu variant="vibrant" slot="submenu">
-          <md-menu-item headline="Analytics"><span slot="leading-icon" class="material-symbols-outlined">analytics</span></md-menu-item>
-          <md-menu-item headline="Payments"><span slot="leading-icon" class="material-symbols-outlined">payments</span></md-menu-item>
-          <md-menu-item headline="Messaging"><span slot="leading-icon" class="material-symbols-outlined">chat</span></md-menu-item>
-        </md-menu>
-      </md-sub-menu-item>
-    </md-menu>
-  </md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="description" label="Docs" value="docs"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="support" label="Support" value="support"></md-navigation-rail-tab>
-</md-navigation-rail>
+  html={`<awc-navigation-rail orientation="horizontal" label="Product navigation" active-index="0">
+  <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="category" label="Products" value="products">
+    <awc-menu variant="vibrant" slot="submenu">
+      <awc-menu-item headline="Overview"><span slot="leading-icon" class="material-symbols-outlined">dashboard</span></awc-menu-item>
+      <awc-menu-item headline="Pricing"><span slot="leading-icon" class="material-symbols-outlined">sell</span></awc-menu-item>
+      <awc-sub-menu-item headline="Integrations" supporting-text="Browse by type"><span slot="leading-icon" class="material-symbols-outlined">extension</span>
+        <awc-menu variant="vibrant" slot="submenu">
+          <awc-menu-item headline="Analytics"><span slot="leading-icon" class="material-symbols-outlined">analytics</span></awc-menu-item>
+          <awc-menu-item headline="Payments"><span slot="leading-icon" class="material-symbols-outlined">payments</span></awc-menu-item>
+          <awc-menu-item headline="Messaging"><span slot="leading-icon" class="material-symbols-outlined">chat</span></awc-menu-item>
+        </awc-menu>
+      </awc-sub-menu-item>
+    </awc-menu>
+  </awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="description" label="Docs" value="docs"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="support" label="Support" value="support"></awc-navigation-rail-tab>
+</awc-navigation-rail>`}
+  htmlCode={`<awc-navigation-rail id="product-nav" orientation="horizontal" label="Product navigation" active-index="0">
+  <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="category" label="Products" value="products">
+    <awc-menu variant="vibrant" id="products-menu" slot="submenu">
+      <awc-menu-item headline="Overview"><span slot="leading-icon" class="material-symbols-outlined">dashboard</span></awc-menu-item>
+      <awc-menu-item headline="Pricing"><span slot="leading-icon" class="material-symbols-outlined">sell</span></awc-menu-item>
+      <awc-sub-menu-item headline="Integrations" supporting-text="Browse by type"><span slot="leading-icon" class="material-symbols-outlined">extension</span>
+        <awc-menu variant="vibrant" slot="submenu">
+          <awc-menu-item headline="Analytics"><span slot="leading-icon" class="material-symbols-outlined">analytics</span></awc-menu-item>
+          <awc-menu-item headline="Payments"><span slot="leading-icon" class="material-symbols-outlined">payments</span></awc-menu-item>
+          <awc-menu-item headline="Messaging"><span slot="leading-icon" class="material-symbols-outlined">chat</span></awc-menu-item>
+        </awc-menu>
+      </awc-sub-menu-item>
+    </awc-menu>
+  </awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="description" label="Docs" value="docs"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="support" label="Support" value="support"></awc-navigation-rail-tab>
+</awc-navigation-rail>
 
 <script type="module">
   const nav = document.getElementById('product-nav');
@@ -531,11 +531,11 @@ level:
     console.log('navigate to', value, '(index', index + ')');
   });
 
-  // mdClick bubbles out of md-menu-item, so this one listener also catches the
+  // mdClick bubbles out of awc-menu-item, so this one listener also catches the
   // rows nested inside the Integrations sub-menu.
   document.getElementById('products-menu').addEventListener('mdClick', (event) => {
-    const row = event.target.closest('md-menu-item');
-    const parent = row.closest('md-sub-menu-item');
+    const row = event.target.closest('awc-menu-item');
+    const parent = row.closest('awc-sub-menu-item');
     console.log('open', parent ? parent.getAttribute('headline') + ' / ' : '', row.getAttribute('headline'));
   });
 </script>`}
@@ -603,35 +603,35 @@ export function ProductNav() {
 @Component({
   selector: 'app-product-nav',
   template: \`
-    <md-navigation-rail
+    <awc-navigation-rail
       orientation="horizontal"
       label="Product navigation"
       [attr.active-index]="activeIndex"
       (mdTabChange)="onTabChange($event)"
     >
-      <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
 
       <!-- Clicking Products opens its dropdown; choosing a row is what activates
            the destination and moves the rail highlight here. -->
-      <md-navigation-rail-tab icon="category" label="Products" value="products">
-        <md-menu variant="vibrant" slot="submenu">
-          <md-menu-item headline="Overview" (mdClick)="section = 'overview'"><span slot="leading-icon" class="material-symbols-outlined">dashboard</span></md-menu-item>
-          <md-menu-item headline="Pricing" (mdClick)="section = 'pricing'"><span slot="leading-icon" class="material-symbols-outlined">sell</span></md-menu-item>
+      <awc-navigation-rail-tab icon="category" label="Products" value="products">
+        <awc-menu variant="vibrant" slot="submenu">
+          <awc-menu-item headline="Overview" (mdClick)="section = 'overview'"><span slot="leading-icon" class="material-symbols-outlined">dashboard</span></awc-menu-item>
+          <awc-menu-item headline="Pricing" (mdClick)="section = 'pricing'"><span slot="leading-icon" class="material-symbols-outlined">sell</span></awc-menu-item>
 
           <!-- A branch row only discloses its own level — it never selects. -->
-          <md-sub-menu-item headline="Integrations" supporting-text="Browse by type"><span slot="leading-icon" class="material-symbols-outlined">extension</span>
-            <md-menu variant="vibrant" slot="submenu">
-              <md-menu-item headline="Analytics" (mdClick)="section = 'integrations/analytics'"><span slot="leading-icon" class="material-symbols-outlined">analytics</span></md-menu-item>
-              <md-menu-item headline="Payments" (mdClick)="section = 'integrations/payments'"><span slot="leading-icon" class="material-symbols-outlined">payments</span></md-menu-item>
-              <md-menu-item headline="Messaging" (mdClick)="section = 'integrations/messaging'"><span slot="leading-icon" class="material-symbols-outlined">chat</span></md-menu-item>
-            </md-menu>
-          </md-sub-menu-item>
-        </md-menu>
-      </md-navigation-rail-tab>
+          <awc-sub-menu-item headline="Integrations" supporting-text="Browse by type"><span slot="leading-icon" class="material-symbols-outlined">extension</span>
+            <awc-menu variant="vibrant" slot="submenu">
+              <awc-menu-item headline="Analytics" (mdClick)="section = 'integrations/analytics'"><span slot="leading-icon" class="material-symbols-outlined">analytics</span></awc-menu-item>
+              <awc-menu-item headline="Payments" (mdClick)="section = 'integrations/payments'"><span slot="leading-icon" class="material-symbols-outlined">payments</span></awc-menu-item>
+              <awc-menu-item headline="Messaging" (mdClick)="section = 'integrations/messaging'"><span slot="leading-icon" class="material-symbols-outlined">chat</span></awc-menu-item>
+            </awc-menu>
+          </awc-sub-menu-item>
+        </awc-menu>
+      </awc-navigation-rail-tab>
 
-      <md-navigation-rail-tab icon="description" label="Docs" value="docs"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="support" label="Support" value="support"></md-navigation-rail-tab>
-    </md-navigation-rail>
+      <awc-navigation-rail-tab icon="description" label="Docs" value="docs"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="support" label="Support" value="support"></awc-navigation-rail-tab>
+    </awc-navigation-rail>
   \`,
 })
 export class ProductNavComponent {
@@ -660,35 +660,35 @@ const activeIndex = computed(() => DESTINATIONS.indexOf(current.value));
 </script>
 
 <template>
-  <md-navigation-rail
+  <awc-navigation-rail
     orientation="horizontal"
     label="Product navigation"
     :active-index="activeIndex"
     @mdTabChange="current = $event.detail.value"
   >
-    <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
 
     <!-- Clicking Products opens its dropdown; choosing a row is what activates
          the destination and moves the rail highlight here. -->
-    <md-navigation-rail-tab icon="category" label="Products" value="products">
-      <md-menu variant="vibrant" slot="submenu">
-        <md-menu-item headline="Overview" @mdClick="section = 'overview'"><span slot="leading-icon" class="material-symbols-outlined">dashboard</span></md-menu-item>
-        <md-menu-item headline="Pricing" @mdClick="section = 'pricing'"><span slot="leading-icon" class="material-symbols-outlined">sell</span></md-menu-item>
+    <awc-navigation-rail-tab icon="category" label="Products" value="products">
+      <awc-menu variant="vibrant" slot="submenu">
+        <awc-menu-item headline="Overview" @mdClick="section = 'overview'"><span slot="leading-icon" class="material-symbols-outlined">dashboard</span></awc-menu-item>
+        <awc-menu-item headline="Pricing" @mdClick="section = 'pricing'"><span slot="leading-icon" class="material-symbols-outlined">sell</span></awc-menu-item>
 
         <!-- A branch row only discloses its own level — it never selects. -->
-        <md-sub-menu-item headline="Integrations" supporting-text="Browse by type"><span slot="leading-icon" class="material-symbols-outlined">extension</span>
-          <md-menu variant="vibrant" slot="submenu">
-            <md-menu-item headline="Analytics" @mdClick="section = 'integrations/analytics'"><span slot="leading-icon" class="material-symbols-outlined">analytics</span></md-menu-item>
-            <md-menu-item headline="Payments" @mdClick="section = 'integrations/payments'"><span slot="leading-icon" class="material-symbols-outlined">payments</span></md-menu-item>
-            <md-menu-item headline="Messaging" @mdClick="section = 'integrations/messaging'"><span slot="leading-icon" class="material-symbols-outlined">chat</span></md-menu-item>
-          </md-menu>
-        </md-sub-menu-item>
-      </md-menu>
-    </md-navigation-rail-tab>
+        <awc-sub-menu-item headline="Integrations" supporting-text="Browse by type"><span slot="leading-icon" class="material-symbols-outlined">extension</span>
+          <awc-menu variant="vibrant" slot="submenu">
+            <awc-menu-item headline="Analytics" @mdClick="section = 'integrations/analytics'"><span slot="leading-icon" class="material-symbols-outlined">analytics</span></awc-menu-item>
+            <awc-menu-item headline="Payments" @mdClick="section = 'integrations/payments'"><span slot="leading-icon" class="material-symbols-outlined">payments</span></awc-menu-item>
+            <awc-menu-item headline="Messaging" @mdClick="section = 'integrations/messaging'"><span slot="leading-icon" class="material-symbols-outlined">chat</span></awc-menu-item>
+          </awc-menu>
+        </awc-sub-menu-item>
+      </awc-menu>
+    </awc-navigation-rail-tab>
 
-    <md-navigation-rail-tab icon="description" label="Docs" value="docs"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="support" label="Support" value="support"></md-navigation-rail-tab>
-  </md-navigation-rail>
+    <awc-navigation-rail-tab icon="description" label="Docs" value="docs"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="support" label="Support" value="support"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
 </template>`}
   svelte={`<script>
   // Icons need the Material Symbols stylesheet in index.html — see Installation.
@@ -701,35 +701,35 @@ const activeIndex = computed(() => DESTINATIONS.indexOf(current.value));
   $: activeIndex = DESTINATIONS.indexOf(current);
 </script>
 
-<md-navigation-rail
+<awc-navigation-rail
   orientation="horizontal"
   label="Product navigation"
   active-index={activeIndex}
   on:mdTabChange={(event) => (current = event.detail.value)}
 >
-  <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
 
   <!-- Clicking Products opens its dropdown; choosing a row is what activates
        the destination and moves the rail highlight here. -->
-  <md-navigation-rail-tab icon="category" label="Products" value="products">
-    <md-menu variant="vibrant" slot="submenu">
-      <md-menu-item headline="Overview" on:mdClick={() => (section = 'overview')}><span slot="leading-icon" class="material-symbols-outlined">dashboard</span></md-menu-item>
-      <md-menu-item headline="Pricing" on:mdClick={() => (section = 'pricing')}><span slot="leading-icon" class="material-symbols-outlined">sell</span></md-menu-item>
+  <awc-navigation-rail-tab icon="category" label="Products" value="products">
+    <awc-menu variant="vibrant" slot="submenu">
+      <awc-menu-item headline="Overview" on:mdClick={() => (section = 'overview')}><span slot="leading-icon" class="material-symbols-outlined">dashboard</span></awc-menu-item>
+      <awc-menu-item headline="Pricing" on:mdClick={() => (section = 'pricing')}><span slot="leading-icon" class="material-symbols-outlined">sell</span></awc-menu-item>
 
       <!-- A branch row only discloses its own level — it never selects. -->
-      <md-sub-menu-item headline="Integrations" supporting-text="Browse by type"><span slot="leading-icon" class="material-symbols-outlined">extension</span>
-        <md-menu variant="vibrant" slot="submenu">
-          <md-menu-item headline="Analytics" on:mdClick={() => (section = 'integrations/analytics')}><span slot="leading-icon" class="material-symbols-outlined">analytics</span></md-menu-item>
-          <md-menu-item headline="Payments" on:mdClick={() => (section = 'integrations/payments')}><span slot="leading-icon" class="material-symbols-outlined">payments</span></md-menu-item>
-          <md-menu-item headline="Messaging" on:mdClick={() => (section = 'integrations/messaging')}><span slot="leading-icon" class="material-symbols-outlined">chat</span></md-menu-item>
-        </md-menu>
-      </md-sub-menu-item>
-    </md-menu>
-  </md-navigation-rail-tab>
+      <awc-sub-menu-item headline="Integrations" supporting-text="Browse by type"><span slot="leading-icon" class="material-symbols-outlined">extension</span>
+        <awc-menu variant="vibrant" slot="submenu">
+          <awc-menu-item headline="Analytics" on:mdClick={() => (section = 'integrations/analytics')}><span slot="leading-icon" class="material-symbols-outlined">analytics</span></awc-menu-item>
+          <awc-menu-item headline="Payments" on:mdClick={() => (section = 'integrations/payments')}><span slot="leading-icon" class="material-symbols-outlined">payments</span></awc-menu-item>
+          <awc-menu-item headline="Messaging" on:mdClick={() => (section = 'integrations/messaging')}><span slot="leading-icon" class="material-symbols-outlined">chat</span></awc-menu-item>
+        </awc-menu>
+      </awc-sub-menu-item>
+    </awc-menu>
+  </awc-navigation-rail-tab>
 
-  <md-navigation-rail-tab icon="description" label="Docs" value="docs"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="support" label="Support" value="support"></md-navigation-rail-tab>
-</md-navigation-rail>`}
+  <awc-navigation-rail-tab icon="description" label="Docs" value="docs"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="support" label="Support" value="support"></awc-navigation-rail-tab>
+</awc-navigation-rail>`}
   label="A bar destination with a nested dropdown"
   storyId="navigation-navigation-rail--horizontal-overflow-and-submenus"
 />
@@ -739,37 +739,37 @@ const activeIndex = computed(() => DESTINATIONS.indexOf(current.value));
 The bar's three slots give the classic web-app header in one component: the
 `logo` slot leads, the destinations take the space between, and the `footer`
 slot trails — put the signed-in user's avatar there and hang an
-[`md-menu`](/components/menu/) off it. The destinations region grows to fill
+[`awc-menu`](/components/menu/) off it. The destinations region grows to fill
 whatever the brand and account leave behind, so the items stay centred as the
 bar widens.
 
 <ComponentDemo
-  html={`<md-navigation-rail orientation="horizontal" label="Main navigation" active-index="0">
+  html={`<awc-navigation-rail orientation="horizontal" label="Main navigation" active-index="0">
   <span slot="logo" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 600;">
     <span class="material-symbols-outlined" style="font-size: 28px; color: var(--md-sys-color-primary);">hexagon</span>
     <span>Acme</span>
   </span>
 
-  <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="dashboard" label="Dashboard" value="dashboard"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="folder" label="Projects" value="projects"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="bar_chart" label="Reports" value="reports"></md-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="dashboard" label="Dashboard" value="dashboard"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="folder" label="Projects" value="projects"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="bar_chart" label="Reports" value="reports"></awc-navigation-rail-tab>
 
   <div slot="footer">
-    <md-icon-button id="account-trigger" size="md" aria-haspopup="menu" aria-label="Account — Ada Lovelace"
+    <awc-icon-button id="account-trigger" size="md" aria-haspopup="menu" aria-label="Account — Ada Lovelace"
       onclick="document.getElementById('account-menu').show()">
-      <md-avatar name="Ada Lovelace" initials="AL" size="40px"></md-avatar>
-    </md-icon-button>
-    <md-menu variant="vibrant" id="account-menu" anchor="account-trigger" placement="bottom-end">
-      <md-menu-item headline="Ada Lovelace" supporting-text="ada@acme.example"><span slot="leading-icon" class="material-symbols-outlined">account_circle</span></md-menu-item>
-      <md-divider></md-divider>
-      <md-menu-item headline="Profile"><span slot="leading-icon" class="material-symbols-outlined">person</span></md-menu-item>
-      <md-menu-item headline="Settings"><span slot="leading-icon" class="material-symbols-outlined">settings</span></md-menu-item>
-      <md-divider></md-divider>
-      <md-menu-item headline="Sign out"><span slot="leading-icon" class="material-symbols-outlined">logout</span></md-menu-item>
-    </md-menu>
+      <awc-avatar name="Ada Lovelace" initials="AL" size="40px"></awc-avatar>
+    </awc-icon-button>
+    <awc-menu variant="vibrant" id="account-menu" anchor="account-trigger" placement="bottom-end">
+      <awc-menu-item headline="Ada Lovelace" supporting-text="ada@acme.example"><span slot="leading-icon" class="material-symbols-outlined">account_circle</span></awc-menu-item>
+      <awc-divider></awc-divider>
+      <awc-menu-item headline="Profile"><span slot="leading-icon" class="material-symbols-outlined">person</span></awc-menu-item>
+      <awc-menu-item headline="Settings"><span slot="leading-icon" class="material-symbols-outlined">settings</span></awc-menu-item>
+      <awc-divider></awc-divider>
+      <awc-menu-item headline="Sign out"><span slot="leading-icon" class="material-symbols-outlined">logout</span></awc-menu-item>
+    </awc-menu>
   </div>
-</md-navigation-rail>`}
+</awc-navigation-rail>`}
   label="An application bar — brand, destinations, account menu"
   storyId="navigation-navigation-rail--horizontal-app-bar"
 />
@@ -782,13 +782,13 @@ items stay first-class.
 
 <ComponentDemo
   html={`<div style="display: flex; block-size: 380px;">
-  <md-navigation-rail label="With overflow" active-index="0" max-visible="3">
-    <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="star" label="Starred" value="starred"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="drafts" label="Drafts" value="drafts"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-  </md-navigation-rail>
+  <awc-navigation-rail label="With overflow" active-index="0" max-visible="3">
+    <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="star" label="Starred" value="starred"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="drafts" label="Drafts" value="drafts"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
 </div>`}
   label="max-visible=3 — the rest collapse into a menu"
   storyId="navigation-navigation-rail--horizontal-overflow-and-submenus"
@@ -804,24 +804,24 @@ on a destination nobody can see.
 
 ### A destination with its own dropdown
 
-Slot an `md-menu` into a destination's `submenu` slot and it becomes a
+Slot an `awc-menu` into a destination's `submenu` slot and it becomes a
 **disclosure**: activating it opens the dropdown rather than navigating, and the
 destination reports `aria-haspopup="menu"` / `aria-expanded`. The menu is
 anchored to the destination automatically.
 
 <ComponentDemo
   html={`<div style="display: flex; block-size: 320px;">
-  <md-navigation-rail label="With a dropdown" active-index="0">
-    <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="category" label="Products" value="products">
-      <md-menu variant="vibrant" slot="submenu">
-        <md-menu-item headline="Overview"><span slot="leading-icon" class="material-symbols-outlined">dashboard</span></md-menu-item>
-        <md-menu-item headline="Pricing"><span slot="leading-icon" class="material-symbols-outlined">sell</span></md-menu-item>
-        <md-menu-item headline="Changelog"><span slot="leading-icon" class="material-symbols-outlined">history</span></md-menu-item>
-      </md-menu>
-    </md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-  </md-navigation-rail>
+  <awc-navigation-rail label="With a dropdown" active-index="0">
+    <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="category" label="Products" value="products">
+      <awc-menu variant="vibrant" slot="submenu">
+        <awc-menu-item headline="Overview"><span slot="leading-icon" class="material-symbols-outlined">dashboard</span></awc-menu-item>
+        <awc-menu-item headline="Pricing"><span slot="leading-icon" class="material-symbols-outlined">sell</span></awc-menu-item>
+        <awc-menu-item headline="Changelog"><span slot="leading-icon" class="material-symbols-outlined">history</span></awc-menu-item>
+      </awc-menu>
+    </awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
 </div>`}
   label="Activating Products opens its menu instead of navigating"
   storyId="navigation-navigation-rail--horizontal-overflow-and-submenus"
@@ -838,11 +838,11 @@ top-level side navigation.
 
 <ComponentDemo
   html={`<div style="display: flex; block-size: 404px; inline-size: 100%; max-inline-size: 460px; border-radius: 16px; overflow: hidden; position: relative;">
-  <md-navigation-rail modal expandable label="Modal rail" toggle-label="Toggle navigation" active-index="0">
-    <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-  </md-navigation-rail>
+  <awc-navigation-rail modal expandable label="Modal rail" toggle-label="Toggle navigation" active-index="0">
+    <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
   <main style="flex: 1; padding: 20px; background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface); font: 14px/1.6 system-ui;">
     Expand the rail — it floats over this content behind a scrim instead of pushing it.
   </main>
@@ -881,11 +881,11 @@ re-picking the current destination logs nothing:
 <ComponentDemo
   html={`<div style="display:flex; gap:16px; block-size:344px; align-items:stretch;">
   <div style="display:flex; border-radius:16px; overflow:hidden;">
-    <md-navigation-rail expandable toggle-label="Toggle navigation" label="Main navigation" active-index="0">
-      <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-    </md-navigation-rail>
+    <awc-navigation-rail expandable toggle-label="Toggle navigation" label="Main navigation" active-index="0">
+      <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+    </awc-navigation-rail>
   </div>
   <output id="rail-ev-log" style="flex:1; align-self:center; white-space:pre-line; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Pick a destination, then toggle the rail.</output>
 </div>`}
@@ -915,11 +915,11 @@ re-picking the current destination logs nothing:
   `}
   label="All three events, caught by one delegated listener"
   storyId="navigation-navigation-rail--controlled"
-  htmlCode={`<md-navigation-rail id="rail" expandable toggle-label="Toggle navigation" label="Main navigation" active-index="0">
-  <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-</md-navigation-rail>
+  htmlCode={`<awc-navigation-rail id="rail" expandable toggle-label="Toggle navigation" label="Main navigation" active-index="0">
+  <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+</awc-navigation-rail>
 
 <script type="module">
   const rail = document.getElementById('rail');
@@ -962,7 +962,7 @@ export function SideNav() {
 @Component({
   selector: 'app-side-nav',
   template: \`
-    <md-navigation-rail
+    <awc-navigation-rail
       expandable
       toggle-label="Toggle navigation"
       label="Main navigation"
@@ -971,10 +971,10 @@ export function SideNav() {
       (mdExpand)="expanded = true"
       (mdCollapse)="expanded = false"
     >
-      <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-    </md-navigation-rail>
+      <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+    </awc-navigation-rail>
   \`,
 })
 export class SideNavComponent {
@@ -1001,7 +1001,7 @@ const activeIndex = computed(() => DESTINATIONS.indexOf(current.value));
 </script>
 
 <template>
-  <md-navigation-rail
+  <awc-navigation-rail
     expandable
     toggle-label="Toggle navigation"
     label="Main navigation"
@@ -1010,10 +1010,10 @@ const activeIndex = computed(() => DESTINATIONS.indexOf(current.value));
     @mdExpand="expanded = true"
     @mdCollapse="expanded = false"
   >
-    <md-navigation-rail-tab icon="home" label="Home" value="home" />
-    <md-navigation-rail-tab icon="folder" label="Files" value="files" />
-    <md-navigation-rail-tab icon="settings" label="Settings" value="settings" />
-  </md-navigation-rail>
+    <awc-navigation-rail-tab icon="home" label="Home" value="home" />
+    <awc-navigation-rail-tab icon="folder" label="Files" value="files" />
+    <awc-navigation-rail-tab icon="settings" label="Settings" value="settings" />
+  </awc-navigation-rail>
 </template>`}
   svelte={`<script lang="ts">
   const DESTINATIONS = ['home', 'files', 'settings'];
@@ -1023,7 +1023,7 @@ const activeIndex = computed(() => DESTINATIONS.indexOf(current.value));
   $: activeIndex = DESTINATIONS.indexOf(current);
 </script>
 
-<md-navigation-rail
+<awc-navigation-rail
   expandable
   toggle-label="Toggle navigation"
   label="Main navigation"
@@ -1032,23 +1032,23 @@ const activeIndex = computed(() => DESTINATIONS.indexOf(current.value));
   on:mdExpand={() => (expanded = true)}
   on:mdCollapse={() => (expanded = false)}
 >
-  <md-navigation-rail-tab icon="home" label="Home" value="home" />
-  <md-navigation-rail-tab icon="folder" label="Files" value="files" />
-  <md-navigation-rail-tab icon="settings" label="Settings" value="settings" />
-</md-navigation-rail>`}
+  <awc-navigation-rail-tab icon="home" label="Home" value="home" />
+  <awc-navigation-rail-tab icon="folder" label="Files" value="files" />
+  <awc-navigation-rail-tab icon="settings" label="Settings" value="settings" />
+</awc-navigation-rail>`}
 />
 
 One step further: hand `mdTabChange` to your router and persist the expansion
 state, so the rail comes back the way the user left it:
 
 <TechnologyTabs
-  html={`<md-navigation-rail id="rail" expandable full-height active-index="0" label="Main navigation">
-  <md-fab slot="fab" icon="add" label="Create"></md-fab>
+  html={`<awc-navigation-rail id="rail" expandable full-height active-index="0" label="Main navigation">
+  <awc-fab slot="fab" icon="add" label="Create"></awc-fab>
 
-  <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-  <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-</md-navigation-rail>
+  <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+  <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+</awc-navigation-rail>
 
 <script type="module">
   const rail = document.getElementById('rail');
@@ -1085,17 +1085,17 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-side-nav',
   template: \`
-    <md-navigation-rail
+    <awc-navigation-rail
       expandable
       full-height
       label="Main navigation"
       [attr.active-index]="index"
       (mdTabChange)="onChange($event)"
     >
-      <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-    </md-navigation-rail>
+      <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+    </awc-navigation-rail>
   \`,
 })
 export class SideNavComponent {
@@ -1121,17 +1121,17 @@ function onChange(e: CustomEvent) {
 </script>
 
 <template>
-  <md-navigation-rail
+  <awc-navigation-rail
     expandable
     full-height
     label="Main navigation"
     :active-index="index"
     @mdTabChange="onChange"
   >
-    <md-navigation-rail-tab icon="home" label="Home" value="home" />
-    <md-navigation-rail-tab icon="folder" label="Files" value="files" />
-    <md-navigation-rail-tab icon="settings" label="Settings" value="settings" />
-  </md-navigation-rail>
+    <awc-navigation-rail-tab icon="home" label="Home" value="home" />
+    <awc-navigation-rail-tab icon="folder" label="Files" value="files" />
+    <awc-navigation-rail-tab icon="settings" label="Settings" value="settings" />
+  </awc-navigation-rail>
 </template>`}
   svelte={`<script lang="ts">
   import { goto } from '$app/navigation';
@@ -1144,17 +1144,17 @@ function onChange(e: CustomEvent) {
   }
 </script>
 
-<md-navigation-rail
+<awc-navigation-rail
   expandable
   full-height
   label="Main navigation"
   active-index={index}
   on:mdTabChange={onChange}
 >
-  <md-navigation-rail-tab icon="home" label="Home" value="home" />
-  <md-navigation-rail-tab icon="folder" label="Files" value="files" />
-  <md-navigation-rail-tab icon="settings" label="Settings" value="settings" />
-</md-navigation-rail>`}
+  <awc-navigation-rail-tab icon="home" label="Home" value="home" />
+  <awc-navigation-rail-tab icon="folder" label="Files" value="files" />
+  <awc-navigation-rail-tab icon="settings" label="Settings" value="settings" />
+</awc-navigation-rail>`}
 />
 
 ## API Reference
@@ -1170,10 +1170,10 @@ keyboard-inaccessible rail.
 ## The sub-components
 
 The rail is composed from one sub-component, documented here rather than on its
-own page: it means nothing outside `md-navigation-rail`, which owns the active
+own page: it means nothing outside `awc-navigation-rail`, which owns the active
 state, the expand transition and label visibility.
 
-### `md-navigation-rail-tab`
+### `awc-navigation-rail-tab`
 
 **One destination in the rail** — an icon, a label, the MD3 active-indicator
 pill, an optional badge, and a stable `value` used for routing.
@@ -1183,7 +1183,7 @@ pill, an optional badge, and a stable `value` used for routing.
   during its expand/collapse transition.
 - **`value` is the routing key.** The rail's `mdTabChange` reports it, and it is
   stabler than an index when destinations are added, removed or reordered.
-- Unlike [`md-navigation-tab`](/components/navigation-bar/#md-navigation-tab)
+- Unlike [`awc-navigation-tab`](/components/navigation-bar/#awc-navigation-tab)
   there is **no `active-icon`** — the active state is conveyed by the indicator
   pill and colour, not a glyph swap.
 - `badge` is the boolean switch for the dot; `badge-value` renders the large
@@ -1226,11 +1226,11 @@ is its own separate stop.
 
 <ComponentDemo
   html={`<div style="display: flex; block-size: 384px; border-radius: 16px; overflow: hidden;">
-  <md-navigation-rail label="Main navigation" expandable toggle-label="Toggle navigation" active-index="0">
-    <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="folder" label="Files" value="files" badge-value="3"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-  </md-navigation-rail>
+  <awc-navigation-rail label="Main navigation" expandable toggle-label="Toggle navigation" active-index="0">
+    <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="folder" label="Files" value="files" badge-value="3"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
   <div style="flex:1;padding:16px;opacity:.6;font-size:.85rem;">Tab in, then arrow between destinations.</div>
 </div>`}
   label="Roving focus across destinations"
@@ -1246,9 +1246,9 @@ under `dir="rtl"`. Nothing is re-authored; only `dir` changes. See
 
 ```html
 <div dir="rtl">
-  <md-navigation-rail label="التنقل" active-index="0">
-    <md-navigation-rail-tab icon="home" label="الرئيسية" value="home"></md-navigation-rail-tab>
-  </md-navigation-rail>
+  <awc-navigation-rail label="التنقل" active-index="0">
+    <awc-navigation-rail-tab icon="home" label="الرئيسية" value="home"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
 </div>
 ```
 
@@ -1256,20 +1256,20 @@ under `dir="rtl"`. Nothing is re-authored; only `dir` changes. See
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr" style="display:flex;block-size:324px;border-radius:16px;overflow:hidden;">
-    <md-navigation-rail label="Main" active-index="0">
-      <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-    </md-navigation-rail>
+    <awc-navigation-rail label="Main" active-index="0">
+      <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+    </awc-navigation-rail>
     <div style="flex:1;padding:12px;opacity:.6;font-size:.8rem;">content</div>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" style="display:flex;block-size:324px;border-radius:16px;overflow:hidden;">
-    <md-navigation-rail label="التنقل" active-index="0">
-      <md-navigation-rail-tab icon="home" label="الرئيسية" value="home"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="folder" label="الملفات" value="files"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="settings" label="الإعدادات" value="settings"></md-navigation-rail-tab>
-    </md-navigation-rail>
+    <awc-navigation-rail label="التنقل" active-index="0">
+      <awc-navigation-rail-tab icon="home" label="الرئيسية" value="home"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="folder" label="الملفات" value="files"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="settings" label="الإعدادات" value="settings"></awc-navigation-rail-tab>
+    </awc-navigation-rail>
     <div style="flex:1;padding:12px;opacity:.6;font-size:.8rem;">المحتوى</div>
   </div>
 </div>`}
@@ -1289,19 +1289,19 @@ end. `aria-orientation` reports `horizontal` in both directions.
   html={`<div style="display:grid;gap:20px;">
   <div dir="ltr">
     <span style="display:block;margin-block-end:8px;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">dir=ltr</span>
-    <md-navigation-rail orientation="horizontal" label="Main navigation" active-index="0">
-      <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-    </md-navigation-rail>
+    <awc-navigation-rail orientation="horizontal" label="Main navigation" active-index="0">
+      <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+    </awc-navigation-rail>
   </div>
   <div dir="rtl">
     <span style="display:block;margin-block-end:8px;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">dir=rtl</span>
-    <md-navigation-rail orientation="horizontal" label="التنقل" active-index="0">
-      <md-navigation-rail-tab icon="home" label="الرئيسية" value="home"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="folder" label="الملفات" value="files"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="settings" label="الإعدادات" value="settings"></md-navigation-rail-tab>
-    </md-navigation-rail>
+    <awc-navigation-rail orientation="horizontal" label="التنقل" active-index="0">
+      <awc-navigation-rail-tab icon="home" label="الرئيسية" value="home"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="folder" label="الملفات" value="files"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="settings" label="الإعدادات" value="settings"></awc-navigation-rail-tab>
+    </awc-navigation-rail>
   </div>
 </div>`}
   label="A horizontal rail — tab in, then arrow along each bar"
@@ -1319,51 +1319,51 @@ destinations and the glyph size, all in one signal. All five rungs, same rail:
   <div style="display:flex;flex-direction:column;gap:8px;">
     <span style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
     <div style="display:flex;block-size:344px;border-radius:16px;overflow:hidden;">
-      <md-navigation-rail density="0" label="Density 0" active-index="0">
-        <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-      </md-navigation-rail>
+      <awc-navigation-rail density="0" label="Density 0" active-index="0">
+        <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+      </awc-navigation-rail>
     </div>
   </div>
   <div style="display:flex;flex-direction:column;gap:8px;">
     <span style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
     <div style="display:flex;block-size:344px;border-radius:16px;overflow:hidden;">
-      <md-navigation-rail density="-1" label="Density -1" active-index="0">
-        <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-      </md-navigation-rail>
+      <awc-navigation-rail density="-1" label="Density -1" active-index="0">
+        <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+      </awc-navigation-rail>
     </div>
   </div>
   <div style="display:flex;flex-direction:column;gap:8px;">
     <span style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
     <div style="display:flex;block-size:344px;border-radius:16px;overflow:hidden;">
-      <md-navigation-rail density="-2" label="Density -2" active-index="0">
-        <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-      </md-navigation-rail>
+      <awc-navigation-rail density="-2" label="Density -2" active-index="0">
+        <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+      </awc-navigation-rail>
     </div>
   </div>
   <div style="display:flex;flex-direction:column;gap:8px;">
     <span style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
     <div style="display:flex;block-size:344px;border-radius:16px;overflow:hidden;">
-      <md-navigation-rail density="-3" label="Density -3" active-index="0">
-        <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-      </md-navigation-rail>
+      <awc-navigation-rail density="-3" label="Density -3" active-index="0">
+        <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+      </awc-navigation-rail>
     </div>
   </div>
   <div style="display:flex;flex-direction:column;gap:8px;">
     <span style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
     <div style="display:flex;block-size:344px;border-radius:16px;overflow:hidden;">
-      <md-navigation-rail density="-4" label="Density -4" active-index="0">
-        <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-      </md-navigation-rail>
+      <awc-navigation-rail density="-4" label="Density -4" active-index="0">
+        <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+      </awc-navigation-rail>
     </div>
   </div>
 </div>`}
@@ -1386,11 +1386,11 @@ but forbids truncation, so check the widest locale you ship:
 
 <ComponentDemo
   html={`<div style="display:flex;block-size:364px;border-radius:16px;overflow:hidden;">
-  <md-navigation-rail variant="expanded" label="Hauptnavigation" toggle-label="Navigation umschalten" active-index="0">
-    <md-navigation-rail-tab icon="home" label="Startseite" value="home"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="folder" label="Dateiverwaltung" value="files"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="settings" label="Einstellungen" value="settings"></md-navigation-rail-tab>
-  </md-navigation-rail>
+  <awc-navigation-rail variant="expanded" label="Hauptnavigation" toggle-label="Navigation umschalten" active-index="0">
+    <awc-navigation-rail-tab icon="home" label="Startseite" value="home"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="folder" label="Dateiverwaltung" value="files"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="settings" label="Einstellungen" value="settings"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
   <div style="flex:1;padding:12px;opacity:.6;font-size:.8rem;">Inhalt</div>
 </div>`}
   label="German labels in the expanded variant — where width bites"
@@ -1428,15 +1428,15 @@ it's the routing key.
 
 Destination appearance is themed with the `--md-navigation-rail-tab-*`
 properties — see
-[`md-navigation-rail-tab`](/components/navigation-rail/#md-navigation-rail-tab).
+[`awc-navigation-rail-tab`](/components/navigation-rail/#awc-navigation-rail-tab).
 
 <ComponentDemo
   html={`<div style="display: flex; block-size: 364px; border-radius: 16px; overflow: hidden;">
-  <md-navigation-rail label="Themed rail" active-index="0" style="--md-navigation-rail-container-color: var(--md-sys-color-surface-container-highest); --md-navigation-rail-container-shape: 24px; --md-navigation-rail-destinations-gap: 16px;">
-    <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-  </md-navigation-rail>
+  <awc-navigation-rail label="Themed rail" active-index="0" style="--md-navigation-rail-container-color: var(--md-sys-color-surface-container-highest); --md-navigation-rail-container-shape: 24px; --md-navigation-rail-destinations-gap: 16px;">
+    <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
 </div>`}
   label="Themed instance"
   storyId="navigation-navigation-rail--custom-css"
@@ -1447,11 +1447,11 @@ custom properties follows the theme on its own:
 
 <ComponentDemo
   html={`<div style="display: flex; block-size: 364px; border-radius: 16px; overflow: hidden;">
-  <md-navigation-rail label="Untouched defaults" active-index="1">
-    <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="folder" label="Files" value="files" badge-value="3"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-  </md-navigation-rail>
+  <awc-navigation-rail label="Untouched defaults" active-index="1">
+    <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="folder" label="Files" value="files" badge-value="3"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
   <div style="flex:1;padding:16px;opacity:.6;font-size:.85rem;">content</div>
 </div>`}
   label="Untouched defaults — follows the page theme"
@@ -1476,18 +1476,18 @@ custom properties follows the theme on its own:
 <ComponentDemo
   html={`<div style="display:flex;gap:16px;block-size:384px;">
   <div style="display:flex;block-size:364px;border-radius:16px;overflow:hidden;">
-    <md-navigation-rail label="Tonal" active-index="1" style="--md-navigation-rail-tab-indicator-color: var(--md-sys-color-tertiary-container); --md-navigation-rail-tab-active-icon-color: var(--md-sys-color-on-tertiary-container); --md-navigation-rail-tab-active-label-color: var(--md-sys-color-on-tertiary-container); --md-navigation-rail-tab-indicator-shape: 8px;">
-      <md-navigation-rail-tab icon="home" label="Home" value="h"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="folder" label="Files" value="f"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="settings" label="Settings" value="s"></md-navigation-rail-tab>
-    </md-navigation-rail>
+    <awc-navigation-rail label="Tonal" active-index="1" style="--md-navigation-rail-tab-indicator-color: var(--md-sys-color-tertiary-container); --md-navigation-rail-tab-active-icon-color: var(--md-sys-color-on-tertiary-container); --md-navigation-rail-tab-active-label-color: var(--md-sys-color-on-tertiary-container); --md-navigation-rail-tab-indicator-shape: 8px;">
+      <awc-navigation-rail-tab icon="home" label="Home" value="h"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="folder" label="Files" value="f"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="settings" label="Settings" value="s"></awc-navigation-rail-tab>
+    </awc-navigation-rail>
   </div>
   <div style="display:flex;block-size:364px;border-radius:16px;overflow:hidden;">
-    <md-navigation-rail label="Branded" active-index="1" style="--md-navigation-rail-container-color: #f3e9ff; --md-navigation-rail-container-shape: 28px; --md-navigation-rail-tab-indicator-color: #7c4dff; --md-navigation-rail-tab-active-icon-color: #ffffff; --md-navigation-rail-tab-active-label-color: #311b92; --md-navigation-rail-tab-badge-color: #7c4dff;">
-      <md-navigation-rail-tab icon="home" label="Home" value="h"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="folder" label="Files" value="f" badge-value="5"></md-navigation-rail-tab>
-      <md-navigation-rail-tab icon="settings" label="Settings" value="s"></md-navigation-rail-tab>
-    </md-navigation-rail>
+    <awc-navigation-rail label="Branded" active-index="1" style="--md-navigation-rail-container-color: #f3e9ff; --md-navigation-rail-container-shape: 28px; --md-navigation-rail-tab-indicator-color: #7c4dff; --md-navigation-rail-tab-active-icon-color: #ffffff; --md-navigation-rail-tab-active-label-color: #311b92; --md-navigation-rail-tab-badge-color: #7c4dff;">
+      <awc-navigation-rail-tab icon="home" label="Home" value="h"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="folder" label="Files" value="f" badge-value="5"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab icon="settings" label="Settings" value="s"></awc-navigation-rail-tab>
+    </awc-navigation-rail>
   </div>
 </div>`}
   label="Tonal indicator and a branded rail"
@@ -1497,40 +1497,40 @@ custom properties follows the theme on its own:
 
 | Part | On | Element |
 |---|---|---|
-| `container` | `md-navigation-rail` | The rail surface |
-| `scrim` | `md-navigation-rail` | The `modal` backdrop |
-| `logo` / `logo-contracted` / `logo-expanded` | `md-navigation-rail` | Brand-mark wrappers per state |
-| `toggle` | `md-navigation-rail` | The expand / collapse control |
-| `header` / `fab` / `footer` | `md-navigation-rail` | Slot wrappers |
-| `destinations` | `md-navigation-rail` | The destination group |
-| `overflow` / `overflow-trigger` | `md-navigation-rail` | The `max-visible` trigger and its wrapper |
-| `anchor` | `md-navigation-rail-tab` | The `<a>` / button box |
-| `icon-wrapper` / `icon` | `md-navigation-rail-tab` | Glyph wrapper / glyph |
-| `indicator` | `md-navigation-rail-tab` | The active pill |
-| `label` | `md-navigation-rail-tab` | Label text |
-| `caret` | `md-navigation-rail-tab` | The disclosure chevron on a `submenu` destination |
-| `state-layer` | `md-navigation-rail-tab` | Hover / focus / press overlay |
+| `container` | `awc-navigation-rail` | The rail surface |
+| `scrim` | `awc-navigation-rail` | The `modal` backdrop |
+| `logo` / `logo-contracted` / `logo-expanded` | `awc-navigation-rail` | Brand-mark wrappers per state |
+| `toggle` | `awc-navigation-rail` | The expand / collapse control |
+| `header` / `fab` / `footer` | `awc-navigation-rail` | Slot wrappers |
+| `destinations` | `awc-navigation-rail` | The destination group |
+| `overflow` / `overflow-trigger` | `awc-navigation-rail` | The `max-visible` trigger and its wrapper |
+| `anchor` | `awc-navigation-rail-tab` | The `<a>` / button box |
+| `icon-wrapper` / `icon` | `awc-navigation-rail-tab` | Glyph wrapper / glyph |
+| `indicator` | `awc-navigation-rail-tab` | The active pill |
+| `label` | `awc-navigation-rail-tab` | Label text |
+| `caret` | `awc-navigation-rail-tab` | The disclosure chevron on a `submenu` destination |
+| `state-layer` | `awc-navigation-rail-tab` | Hover / focus / press overlay |
 
 <ComponentDemo
   html={`<style>
   .parts-rail::part(container) { border-inline-end: 2px solid var(--md-sys-color-primary); }
   .parts-rail::part(destinations) { gap: 18px; }
-  .parts-rail md-navigation-rail-tab::part(label) { text-transform: uppercase; letter-spacing: .08em; font-size: 10px; }
-  .parts-rail md-navigation-rail-tab::part(indicator) { border-radius: 6px; }
+  .parts-rail awc-navigation-rail-tab::part(label) { text-transform: uppercase; letter-spacing: .08em; font-size: 10px; }
+  .parts-rail awc-navigation-rail-tab::part(indicator) { border-radius: 6px; }
 </style>
 <div style="display: flex; block-size: 364px; border-radius: 16px; overflow: hidden;">
-  <md-navigation-rail class="parts-rail" label="Styled parts" active-index="1">
-    <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="folder" label="Files" value="files"></md-navigation-rail-tab>
-    <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-  </md-navigation-rail>
+  <awc-navigation-rail class="parts-rail" label="Styled parts" active-index="1">
+    <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="folder" label="Files" value="files"></awc-navigation-rail-tab>
+    <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+  </awc-navigation-rail>
   <div style="flex:1;padding:16px;opacity:.6;font-size:.85rem;">content</div>
 </div>`}
   label="container, destinations, label and indicator"
 />
 
 ```css
-md-navigation-rail::part(destinations) {
+awc-navigation-rail::part(destinations) {
   gap: 12px;
 }
 ```
@@ -1538,14 +1538,14 @@ md-navigation-rail::part(destinations) {
 
 ## Related
 
-[`md-navigation-rail-tab`](/components/navigation-rail/#md-navigation-rail-tab) ·
-[`md-navigation-bar`](/components/navigation-bar/) ·
-[`md-tabs`](/components/tabs/) ·
-[`md-fab`](/components/fab/) ·
-[`md-side-sheet`](/components/side-sheet/) ·
-[`md-app-bar`](/components/app-bar/) ·
-[`md-icon-button`](/components/icon-button/)
+[`awc-navigation-rail-tab`](/components/navigation-rail/#awc-navigation-rail-tab) ·
+[`awc-navigation-bar`](/components/navigation-bar/) ·
+[`awc-tabs`](/components/tabs/) ·
+[`awc-fab`](/components/fab/) ·
+[`awc-side-sheet`](/components/side-sheet/) ·
+[`awc-app-bar`](/components/app-bar/) ·
+[`awc-icon-button`](/components/icon-button/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-navigation-rail" />
+<LLMContext tag="awc-navigation-rail" />

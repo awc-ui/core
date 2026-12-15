@@ -1,6 +1,6 @@
 /** Lossless, typed C# projections for editable chart properties and declarations. */
-const categoryTags = new Set(['md-area-chart', 'md-bar-chart']);
-const chartTags = new Set([...categoryTags, 'md-line-chart', 'md-pie-chart', 'md-sparkline']);
+const categoryTags = new Set(['awc-area-chart', 'awc-bar-chart']);
+const chartTags = new Set([...categoryTags, 'awc-line-chart', 'awc-pie-chart', 'awc-sparkline']);
 const string = value => JSON.stringify(value).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const number = value => Object.is(value, -0) ? '-0d' : `${value}d`;
@@ -26,21 +26,21 @@ export function blazorChartValue(tag, parameter, value) {
   const property = parameter[0].toLowerCase() + parameter.slice(1);
   const owned = ['series', 'data', 'labels', ...chartProperties.keys()];
   if (!owned.includes(property)) return null;
-  if (property === 'series' && !categoryTags.has(tag) && tag !== 'md-line-chart') return null;
-  if (property === 'data' && tag !== 'md-pie-chart' && tag !== 'md-sparkline') return null;
-  if (chartProperties.has(property) && !(property === 'labels' && tag === 'md-sparkline') &&
-      !(property === 'referenceAreas' && tag === 'md-sparkline') &&
-      !(property === 'markLines' && tag === 'md-line-chart') &&
-      !(property === 'ringWidths' && tag === 'md-pie-chart') &&
-      !(property === 'barGap' && tag === 'md-bar-chart') &&
-      !(property === 'categoryGap' && tag === 'md-bar-chart') &&
-      !(property === 'innerRadius' && tag === 'md-pie-chart') &&
-      !(property === 'outerRadius' && tag === 'md-pie-chart') &&
-      !(property === 'tableLabels' && ['md-area-chart','md-line-chart','md-pie-chart'].includes(tag)) &&
-      !(property === 'xAxis' && ['md-area-chart','md-bar-chart','md-line-chart'].includes(tag)) &&
-      !(property === 'yAxis' && ['md-area-chart','md-bar-chart','md-line-chart'].includes(tag)) &&
-      !(property === 'yAxis2' && tag === 'md-bar-chart') &&
-      !(property === 'yAxes' && tag === 'md-line-chart')) return null;
+  if (property === 'series' && !categoryTags.has(tag) && tag !== 'awc-line-chart') return null;
+  if (property === 'data' && tag !== 'awc-pie-chart' && tag !== 'awc-sparkline') return null;
+  if (chartProperties.has(property) && !(property === 'labels' && tag === 'awc-sparkline') &&
+      !(property === 'referenceAreas' && tag === 'awc-sparkline') &&
+      !(property === 'markLines' && tag === 'awc-line-chart') &&
+      !(property === 'ringWidths' && tag === 'awc-pie-chart') &&
+      !(property === 'barGap' && tag === 'awc-bar-chart') &&
+      !(property === 'categoryGap' && tag === 'awc-bar-chart') &&
+      !(property === 'innerRadius' && tag === 'awc-pie-chart') &&
+      !(property === 'outerRadius' && tag === 'awc-pie-chart') &&
+      !(property === 'tableLabels' && ['awc-area-chart','awc-line-chart','awc-pie-chart'].includes(tag)) &&
+      !(property === 'xAxis' && ['awc-area-chart','awc-bar-chart','awc-line-chart'].includes(tag)) &&
+      !(property === 'yAxis' && ['awc-area-chart','awc-bar-chart','awc-line-chart'].includes(tag)) &&
+      !(property === 'yAxis2' && tag === 'awc-bar-chart') &&
+      !(property === 'yAxes' && tag === 'awc-line-chart')) return null;
 
   const diagnostics = [], fields = [];
   let pointCount = 0, fieldIndex = 0;
@@ -248,13 +248,13 @@ export function blazorChartValue(tag, parameter, value) {
   const result = (type, expression, extra={}) => ({ type, expression: diagnostics.length ? null : expression, diagnostics, sourceJSON, fields, ...extra });
   let type=null, expression=null, childContent=null;
   if(property==='series') {
-    const line=tag==='md-line-chart'; const built=seriesCollection(value,line); type=built.type; childContent=built.childContent; expression=built.expression;
-  } else if(property==='data'&&tag==='md-pie-chart') {
+    const line=tag==='awc-line-chart'; const built=seriesCollection(value,line); type=built.type; childContent=built.childContent; expression=built.expression;
+  } else if(property==='data'&&tag==='awc-pie-chart') {
     const items=sequence(value,'data',false); type='IReadOnlyList<MdPieDatum>'; expression=array('global::Awc.Blazor.Components.MdPieDatum',items.map((item,index)=>pieDatum(item,`data[${index}]`))); childContent=pieChildren(items);
-  } else if(property==='data'&&tag==='md-sparkline') {
+  } else if(property==='data'&&tag==='awc-sparkline') {
     const items=sequence(value,'data'); type='IReadOnlyList<double?>'; expression=array('double?',items.map((item,index)=>finite(item,`data[${index}]`,true)));
     childContent=items.map((item,index)=>`<MdSparklinePoint Value="@(${field('double?',finite(item,`data[${index}]`,true),`sparkValue`)})" />`).join('\n');
-  } else if(property==='labels'&&tag==='md-sparkline') {
+  } else if(property==='labels'&&tag==='awc-sparkline') {
     type=chartProperties.get(property); expression=value===null?'null':array('global::Awc.Blazor.Components.MdChartAxisValue?',sequence(value,'labels').map((item,index)=>axisValue(item,`labels[${index}]`,true)));
   } else if(property==='xAxis'||property==='yAxis'||property==='yAxis2') {
     type='MdChartAxis?'; expression=chartAxis(value,property);

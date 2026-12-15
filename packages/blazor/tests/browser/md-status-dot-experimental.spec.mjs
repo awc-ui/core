@@ -2,9 +2,9 @@ import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
 const path = '/md-status-dot-experimental';
-const entry = url => /\/core\/components\/md-status-dot(?:\.[^/.]+)?\.js$/.test(url.pathname);
+const entry = url => /\/core\/components\/awc-status-dot(?:\.[^/.]+)?\.js$/.test(url.pathname);
 const press = (page, name) => page.getByRole('button', { name, exact: true }).click();
-const inlineDot = page => page.getByTestId('inline-status').locator('md-status-dot');
+const inlineDot = page => page.getByTestId('inline-status').locator('awc-status-dot');
 
 scenario('Experimental MdStatusDot updates all states and sizes on the same host', engines, async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 320, height: 800 }, reducedMotion: 'reduce' });
@@ -94,13 +94,13 @@ scenario('Experimental MdStatusDot anchors to the avatar rim or corner and remai
   try {
     await page.goto(path);
     const anchor = page.getByTestId('status-anchor');
-    const pip = anchor.locator('md-status-dot');
+    const pip = anchor.locator('awc-status-dot');
     await expect(pip).toHaveAttribute('aria-hidden', 'true');
-    const avatar = anchor.locator('md-avatar');
+    const avatar = anchor.locator('awc-avatar');
     await expect(avatar).toHaveCSS('width', '48px');
     const point = () => pip.evaluate(dot => {
       const pipBox = dot.getBoundingClientRect();
-      const avatar = dot.closest('[data-testid="status-anchor"]').querySelector('md-avatar');
+      const avatar = dot.closest('[data-testid="status-anchor"]').querySelector('awc-avatar');
       const bounds = avatar.getBoundingClientRect();
       const centerX = pipBox.left + pipBox.width / 2 - bounds.left;
       const centerY = pipBox.top + pipBox.height / 2 - bounds.top;
@@ -179,7 +179,7 @@ scenario('Packaged Core updates the status pulse when the same host reconnects',
     await page.goto(path);
     await expect(inlineDot(page)).toBeVisible();
     const probe = await page.evaluateHandle(() => {
-      const host = document.createElement('md-status-dot');
+      const host = document.createElement('awc-status-dot');
       host.inline = true;
       host.state = 'online';
       host.live = true;
@@ -225,12 +225,12 @@ scenario('Experimental MdStatusDot recovers after the Core module fails to load'
 function recordDotFrames() {
   const frames = window.firstDotFrames = { inline: [], anchor: [], transitions: [] };
   document.addEventListener('transitionrun', event => {
-    if (event.target.localName === 'md-status-dot') frames.transitions.push(event.propertyName);
+    if (event.target.localName === 'awc-status-dot') frames.transitions.push(event.propertyName);
   }, true);
   const sample = () => {
     for (const [kind, testId] of [['inline', 'inline-status'], ['anchor', 'status-anchor']]) {
       if (frames[kind].length >= 5) continue;
-      const dot = document.querySelector(`[data-testid="${testId}"] md-status-dot`);
+      const dot = document.querySelector(`[data-testid="${testId}"] awc-status-dot`);
       const style = dot && getComputedStyle(dot);
       const width = dot?.getBoundingClientRect().width;
       if (!style || style.visibility !== 'visible' || !width) continue;

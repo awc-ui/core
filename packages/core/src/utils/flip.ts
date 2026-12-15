@@ -1,6 +1,6 @@
 /**
  * FLIP (First · Last · Invert · Play) engine for expressive MD3 table motion —
- * used by `md-table` (built-in `motion="expressive"` sort / page transitions)
+ * used by `awc-table` (built-in `motion="expressive"` sort / page transitions)
  * and exported from `@awc-ui/core` for consumers that mutate rows outside the
  * table's own events (async refetches, custom filters, …).
  *
@@ -11,7 +11,7 @@
  */
 
 export interface FlipOptions {
-  /** What to animate inside the container. Default: 'md-table-row'. */
+  /** What to animate inside the container. Default: 'awc-table-row'. */
   selector?: string;
   /**
    * Stable identity per element (movers persist, others enter). Default:
@@ -83,13 +83,13 @@ const identityKey = (el: HTMLElement): string => {
  * Snapshot the container's elements NOW (FIRST) and return a `play()` that —
  * called after the DOM has been mutated — animates every surviving element
  * from its old box to its new one (and, with `enter`, fades + rises elements
- * that appeared). This is the bracketing primitive `md-table` uses around its
+ * that appeared). This is the bracketing primitive `awc-table` uses around its
  * sort / page events; `flipRows` wraps it for synchronous mutations.
  *
  * Under `prefers-reduced-motion` the returned `play()` is a no-op.
  */
 export function captureFlip(container: HTMLElement, opts: FlipOptions = {}): () => void {
-  const selector = opts.selector ?? 'md-table-row';
+  const selector = opts.selector ?? 'awc-table-row';
   const key = opts.key ?? identityKey;
   const axis = opts.axis ?? 'both';
   const springVal = SPRING[opts.spring ?? 'fast'];

@@ -15,7 +15,7 @@ Set the `data-theme="dark"` attribute on any ancestor element. All AWC UI compon
 <!-- Global dark mode -->
 <html data-theme="dark">
   <body>
-    <md-button variant="filled">Dark Button</md-button>
+    <awc-button variant="filled">Dark Button</awc-button>
   </body>
 </html>
 ```
@@ -23,7 +23,7 @@ Set the `data-theme="dark"` attribute on any ancestor element. All AWC UI compon
 ```html
 <!-- Scoped dark mode (only affects children) -->
 <div data-theme="dark" style="padding: 24px; background: var(--md-sys-color-surface);">
-  <md-button variant="filled">Dark Section</md-button>
+  <awc-button variant="filled">Dark Section</awc-button>
 </div>
 ```
 
@@ -107,7 +107,7 @@ Override dark tokens by targeting the `[data-theme="dark"]` selector:
 
 ## Technology Examples
 
-A reusable dark-mode toggle using AWC UI's `<md-switch>` — same behaviour in
+A reusable dark-mode toggle using AWC UI's `<awc-switch>` — same behaviour in
 every technology: track an `isDark` state, mirror it onto
 `document.documentElement` as `data-theme="dark"`, and react to changes through
 the component's `mdChange` event.
@@ -118,7 +118,7 @@ the component's `mdChange` event.
   defineCustomElements(window);
 </script>
 
-<md-switch id="theme-toggle" icons aria-label="Toggle dark mode"></md-switch>
+<awc-switch id="theme-toggle" icons aria-label="Toggle dark mode"></awc-switch>
 
 <script>
   const toggle = document.getElementById('theme-toggle');
@@ -158,12 +158,12 @@ export function ThemeToggle() {
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: \`
-    <md-switch
+    <awc-switch
       [selected]="isDark()"
       icons
       aria-label="Toggle dark mode"
       (mdChange)="onChange(\$event)"
-    ></md-switch>
+    ></awc-switch>
   \`,
 })
 export class ThemeToggleComponent {
@@ -198,7 +198,7 @@ watchEffect(() => {
 </script>
 
 <template>
-  <md-switch
+  <awc-switch
     :selected="isDark"
     icons
     aria-label="Toggle dark mode"
@@ -220,7 +220,7 @@ watchEffect(() => {
   }
 </script>
 
-<md-switch
+<awc-switch
   selected={isDark}
   icons
   aria-label="Toggle dark mode"

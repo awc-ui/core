@@ -16,9 +16,9 @@ internal sealed partial class BrowserOnlyPrerenderer
         var leading = string.IsNullOrEmpty(button.Icon) ? "" : iconSpace;
         var trailing = string.IsNullOrEmpty(button.TrailingIcon) ? "" : iconSpace;
         return $"""
-            <md-button size="{size}" variant="{variant}" density="{density}"{fullWidth} data-awc-browser-pending="">
-              <span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-button" aria-busy="true">{leading}<span>{Encode(button.Text)}</span>{trailing}</span>
-            </md-button>
+            <awc-button size="{size}" variant="{variant}" density="{density}"{fullWidth} data-awc-browser-pending="">
+              <span slot="awc-browser-placeholder" data-awc-browser-placeholder="awc-button" aria-busy="true">{leading}<span>{Encode(button.Text)}</span>{trailing}</span>
+            </awc-button>
             """;
     }
 }

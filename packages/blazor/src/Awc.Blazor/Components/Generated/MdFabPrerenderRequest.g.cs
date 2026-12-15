@@ -2,14 +2,14 @@
 #nullable enable
 namespace Awc.Blazor.Prerendering;
 
-/// <summary>The prerender request of <c>MdFab</c> (<c>md-fab</c>): its values when its prerender pass calls the port.</summary>
+/// <summary>The prerender request of <c>MdFab</c> (<c>awc-fab</c>): its values when its prerender pass calls the port.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
 public sealed record MdFabPrerenderRequest : global::Awc.Blazor.Prerendering.AwcPrerenderRequest
 {
-    /// <summary>The Core tag, <c>md-fab</c>.</summary>
-    public override string Tag => "md-fab";
+    /// <summary>The Core tag, <c>awc-fab</c>.</summary>
+    public override string Tag => "awc-fab";
 
     /// <summary>The <see cref="global::Awc.Blazor.Components.MdFab.Density"/> parameter.</summary>
     public int Density { get; init; }

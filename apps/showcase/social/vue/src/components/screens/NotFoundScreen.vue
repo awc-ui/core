@@ -28,9 +28,9 @@ const backListeners = { mdClick: () => router.push(route.feed()) };
          matched nothing, so there is no parent to name — and a lone underlined
          hyperlink under an empty state reads as a stray. -->
     <div class="row">
-      <md-button v-awc="{ on: backListeners }" variant="tonal" icon="arrow_back">
+      <awc-button v-awc="{ on: backListeners }" variant="tonal" icon="arrow_back">
         {{ t('social.nav.feed') }}
-      </md-button>
+      </awc-button>
     </div>
   </Screen>
 </template>

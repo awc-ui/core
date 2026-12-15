@@ -1,7 +1,7 @@
 /**
  * THE NETLIFY TARGET'S SEAM. A Node route handler that does what `server.mjs`
  * does for the Node target: take a finished HTML document and expand every
- * `md-*` element into declarative shadow DOM before it reaches the browser.
+ * `awc-*` element into declarative shadow DOM before it reaches the browser.
  *
  * WHY A ROUTE HANDLER AND NOT THE OBVIOUS THINGS
  *

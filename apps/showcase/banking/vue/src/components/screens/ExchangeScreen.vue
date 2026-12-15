@@ -36,7 +36,7 @@ const pairs = getFxPairs();
 
 const from = ref<Currency>('EUR');
 const to = ref<Currency>('GBP');
-/* A NUMBER: `md-number-field` deals in numbers, emits one already parsed and
+/* A NUMBER: `awc-number-field` deals in numbers, emits one already parsed and
    renders its own steppers. `null` is empty — distinct from 0, which is a real
    amount a reader can type. */
 const amount = ref<number | null>(250);
@@ -126,39 +126,39 @@ const formatOptions = computed(() =>
           <!-- Both selects carry supporting text: only one having any made the
                row bottom-align two boxes of different heights. -->
           <div class="ticket">
-            <md-select
+            <awc-select
               v-awc="{ on: fromListeners }"
               :label="t('banking.table.send')"
               :value="from"
               :supporting-text="balanceIn(from)"
             >
-              <md-select-option v-for="code in sendOptions" :key="code" :value="code" :label="code" />
-            </md-select>
+              <awc-select-option v-for="code in sendOptions" :key="code" :value="code" :label="code" />
+            </awc-select>
 
-            <md-tooltip :text="t('banking.hint.cannotSwap')" :disabled="canSwap || undefined">
+            <awc-tooltip :text="t('banking.hint.cannotSwap')" :disabled="canSwap || undefined">
               <!-- `class`, not `className`: on a custom element React passes the
                    prop through verbatim; Vue is fine either way, but the two
                    ports stay written the same. -->
-              <md-icon-button
+              <awc-icon-button
                 class="ticket__swap"
                 icon="swap_horiz"
                 :aria-label="t('banking.action.swap')"
                 :soft-disabled="!canSwap || undefined"
                 @click="swap"
-              ></md-icon-button>
-            </md-tooltip>
+              ></awc-icon-button>
+            </awc-tooltip>
 
-            <md-select
+            <awc-select
               v-awc="{ on: toListeners }"
               :label="t('banking.table.receive')"
               :value="to"
               :supporting-text="balanceIn(to)"
             >
-              <md-select-option v-for="code in receiveOptions" :key="code" :value="code" :label="code" />
-            </md-select>
+              <awc-select-option v-for="code in receiveOptions" :key="code" :value="code" :label="code" />
+            </awc-select>
           </div>
 
-          <md-number-field
+          <awc-number-field
             v-awc="{ on: amountListeners }"
             :label="t('banking.table.amount')"
             :value="amount"
@@ -168,7 +168,7 @@ const formatOptions = computed(() =>
             large-step="100"
             :locale="state.locale"
             :format-options="formatOptions"
-          ></md-number-field>
+          ></awc-number-field>
 
           <div v-if="priced" class="stack">
             <div class="quote-line">
@@ -200,16 +200,16 @@ const formatOptions = computed(() =>
           <div class="row">
             <!-- The tooltip exists only while the gate does: once the ticket is
                  priced the button is live, and an explanation would be a lie. -->
-            <md-tooltip :text="reason ?? ''" :disabled="reason === null || undefined">
-              <md-button
+            <awc-tooltip :text="reason ?? ''" :disabled="reason === null || undefined">
+              <awc-button
                 variant="filled"
                 icon="check"
                 :soft-disabled="reason !== null || done || undefined"
                 @click="done = true"
               >
                 {{ t('banking.action.confirm') }}
-              </md-button>
-            </md-tooltip>
+              </awc-button>
+            </awc-tooltip>
             <span v-if="done" class="muted">{{ t('banking.msg.exchanged') }}</span>
           </div>
         </div>
@@ -224,7 +224,7 @@ const formatOptions = computed(() =>
         </template>
         <Chart
           v-if="history.length > 0"
-          tag="md-line-chart"
+          tag="awc-line-chart"
           class="chart-md"
           :series="[{ id: 'rate', label: `${charted?.base}/${charted?.quote}`, data: history.map((p) => p.rate) }]"
           :x-axis="{ data: history.map((p) => t.formatDate(p.date, 'short')), scale: 'category' }"
@@ -238,7 +238,7 @@ const formatOptions = computed(() =>
 
     <Panel :title="t('banking.panel.details')" :subtitle="t('banking.screen.exchange.subtitle')">
       <div class="grid-3">
-        <md-card v-for="pair in pairs" :key="pair.id" variant="outlined" full-width class="surface-card">
+        <awc-card v-for="pair in pairs" :key="pair.id" variant="outlined" full-width class="surface-card">
           <div class="row row--between">
             <span class="strong">{{ pair.base }}/{{ pair.quote }}</span>
             <Signed :value="pair.thirtyDayChangePct" kind="percent" />
@@ -260,14 +260,14 @@ const formatOptions = computed(() =>
               </dd>
             </div>
           </dl>
-        </md-card>
+        </awc-card>
       </div>
     </Panel>
 
     <Panel :title="t('banking.panel.accounts')">
       <div class="row">
         <span v-for="account in accounts" :key="account.id" class="row">
-          <md-chip variant="assist" appearance="outlined" color="secondary" :label="account.currency"></md-chip>
+          <awc-chip variant="assist" appearance="outlined" color="secondary" :label="account.currency"></awc-chip>
           <Money :value="account.balance" :currency="account.currency" />
         </span>
       </div>

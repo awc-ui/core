@@ -151,7 +151,7 @@ public sealed class SelectOptionCollectorTests : BunitContext
         Assert.Equal(1, completed);
         var request = Assert.IsType<MdSelectOptionPrerenderRequest>(
             host.FindComponents<MdSelectOption>()[0].Instance.CreatePrerenderRequest());
-        Assert.Equal("md-select-option", request.Tag);
+        Assert.Equal("awc-select-option", request.Tag);
         Assert.Equal(("one", "First", true, "one", "red", "Help"),
             (request.Value, request.Label, request.Disabled, request.Icon, request.IconColor, request.SupportingText));
 
@@ -222,7 +222,7 @@ public sealed class SelectOptionCollectorTests : BunitContext
     public async Task DeferredPrerenderPreparationRunsAfterIdentityAndBeforeThePort()
     {
         Services.AddAwcTestDiagnostics(development: false);
-        var port = new CapturingPrerenderer(AwcPrerenderResult.Host("<md-text-field></md-text-field>"));
+        var port = new CapturingPrerenderer(AwcPrerenderResult.Host("<awc-text-field></awc-text-field>"));
         Services.Replace(ServiceDescriptor.Scoped<IAwcPrerenderer>(_ => port));
         SetRendererInfo(new RendererInfo("Static", isInteractive: false));
         var input = Render<DeferredInput>();

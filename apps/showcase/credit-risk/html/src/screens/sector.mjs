@@ -28,13 +28,13 @@ export function sectorScreen(t, locale, sectorId) {
   const quarterLabels = quarters.map((q) => q.quarter);
   const share = sector.portfolioShare;
 
-  const aside = html`<md-chip${attrs({
+  const aside = html`<awc-chip${attrs({
     variant: 'assist',
     appearance: 'filled',
     color: share > CONCENTRATION_CAP ? 'error' : 'secondary',
     icon: 'donut_large',
     label: `${t('table.share')} ${t.formatPercent(share, { maximumFractionDigits: 1 })}`,
-  })}></md-chip>`;
+  })}></awc-chip>`;
 
   const children = html`<section class="grid-2">
       ${panel({

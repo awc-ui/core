@@ -61,7 +61,7 @@ fun AWCButtonNavigationDemo(properties: Map<String, AWCValue> = emptyMap(), onEv
                             if (immediate) it.stopImmediatePropagation()
                         }
                     }, listeners = listOf({ record(it, "button:second") })) {
-                        AWCComponent("md-button", appearance + mapOf("label" to "Navigate", "href" to "next", "target" to target), onEvent = onEvent)
+                        AWCComponent("awc-button", appearance + mapOf("label" to "Navigate", "href" to "next", "target" to target), onEvent = onEvent)
                     }
                 }
             }

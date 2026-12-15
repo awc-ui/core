@@ -7,7 +7,7 @@ import { t } from '../i18n';
  *  shadow roots, so interactions address the real internals directly. */
 type RatingEl = HTMLElement & { value: number; max: number };
 const getRating = async (canvasElement: HTMLElement): Promise<RatingEl> => {
-  const rating = canvasElement.querySelector('md-rating') as RatingEl;
+  const rating = canvasElement.querySelector('awc-rating') as RatingEl;
   await waitFor(() => expect(rating.classList.contains('hydrated')).toBe(true));
   return rating;
 };
@@ -20,7 +20,7 @@ const key = (target: Element, k: string) =>
 
 const meta: Meta = {
   title: 'Selection/Rating',
-  component: 'md-rating',
+  component: 'awc-rating',
   tags: ['autodocs'],
   parameters: { docs: { source: { language: 'html' } } },
   argTypes: {
@@ -57,7 +57,7 @@ type Story = StoryObj;
 
 export const Playground: Story = {
   render: (args) => html`
-    <md-rating
+    <awc-rating
       value=${args.value}
       max=${args.max}
       precision=${args.precision}
@@ -70,7 +70,7 @@ export const Playground: Story = {
       ?outline-empty=${args.outlineEmpty}
       ?show-value-label=${args.showValueLabel}
       hover=${args.hover}
-    ></md-rating>
+    ></awc-rating>
   `,
   /** Pointer + keyboard slider flow, scripted (see the Interactions panel). */
   play: async ({ canvasElement, step }) => {
@@ -190,11 +190,11 @@ export const Playground: Story = {
 export const Sizes: Story = {
   render: () => html`
     <div style="display:flex; gap:24px; align-items:center; flex-wrap:wrap;">
-      <md-rating value="3" size="xs"></md-rating>
-      <md-rating value="3" size="sm"></md-rating>
-      <md-rating value="3" size="md"></md-rating>
-      <md-rating value="3" size="lg"></md-rating>
-      <md-rating value="3" size="xl"></md-rating>
+      <awc-rating value="3" size="xs"></awc-rating>
+      <awc-rating value="3" size="sm"></awc-rating>
+      <awc-rating value="3" size="md"></awc-rating>
+      <awc-rating value="3" size="lg"></awc-rating>
+      <awc-rating value="3" size="xl"></awc-rating>
     </div>
   `,
 };
@@ -202,8 +202,8 @@ export const Sizes: Story = {
 export const Precision: Story = {
   render: () => html`
     <div style="display:flex; flex-direction:column; gap:16px;">
-      <md-rating value="3" precision="1" show-value-label></md-rating>
-      <md-rating value="3.5" precision="0.5" show-value-label></md-rating>
+      <awc-rating value="3" precision="1" show-value-label></awc-rating>
+      <awc-rating value="3.5" precision="0.5" show-value-label></awc-rating>
     </div>
   `,
 };
@@ -211,16 +211,16 @@ export const Precision: Story = {
 export const States: Story = {
   render: () => html`
     <div style="display:flex; flex-direction:column; gap:12px;">
-      <md-rating value="4"></md-rating>
-      <md-rating value="4" readonly></md-rating>
-      <md-rating value="4" disabled></md-rating>
-      <md-rating value="4" soft-disabled></md-rating>
+      <awc-rating value="4"></awc-rating>
+      <awc-rating value="4" readonly></awc-rating>
+      <awc-rating value="4" disabled></awc-rating>
+      <awc-rating value="4" soft-disabled></awc-rating>
     </div>
   `,
   /** Non-interactive modes (readonly / disabled / soft-disabled) swallow pointer
    *  and keyboard input while still exposing the correct ARIA surface. */
   play: async ({ canvasElement, step }) => {
-    const ratings = Array.from(canvasElement.querySelectorAll('md-rating')) as RatingEl[];
+    const ratings = Array.from(canvasElement.querySelectorAll('awc-rating')) as RatingEl[];
     for (const r of ratings) {
       await waitFor(() => expect(r.classList.contains('hydrated')).toBe(true));
     }
@@ -269,8 +269,8 @@ export const States: Story = {
 export const WithValueLabel: Story = {
   render: () => html`
     <div style="display:flex; flex-direction:column; gap:12px;">
-      <md-rating value="4" show-value-label></md-rating>
-      <md-rating value="2.5" precision="0.5" show-value-label></md-rating>
+      <awc-rating value="4" show-value-label></awc-rating>
+      <awc-rating value="2.5" precision="0.5" show-value-label></awc-rating>
     </div>
   `,
 };
@@ -278,15 +278,15 @@ export const WithValueLabel: Story = {
 export const CustomIcon: Story = {
   render: () => html`
     <div style="display:flex; flex-direction:column; gap:12px;">
-      <md-rating value="3" icon="favorite" empty-icon="favorite"></md-rating>
-      <md-rating value="3" icon="bolt" empty-icon="bolt"></md-rating>
-      <md-rating value="3" icon="local_fire_department" empty-icon="local_fire_department"></md-rating>
+      <awc-rating value="3" icon="favorite" empty-icon="favorite"></awc-rating>
+      <awc-rating value="3" icon="bolt" empty-icon="bolt"></awc-rating>
+      <awc-rating value="3" icon="local_fire_department" empty-icon="local_fire_department"></awc-rating>
     </div>
   `,
 };
 
 export const HoverOff: Story = {
-  render: () => html`<md-rating value="3" hover="off"></md-rating>`,
+  render: () => html`<awc-rating value="3" hover="off"></awc-rating>`,
   /** With hover="off" pointer movement emits no preview, but clicks still commit. */
   play: async ({ canvasElement, step }) => {
     const rating = await getRating(canvasElement);
@@ -334,7 +334,7 @@ export const HoverOff: Story = {
 export const FormParticipation: Story = {
   render: (_args, { globals }) => html`
     <form @submit=${(e: SubmitEvent) => { e.preventDefault(); alert([...new FormData(e.target as HTMLFormElement).entries()].map(([k, v]) => `${k}=${v}`).join(', ')); }}>
-      <md-rating name="quality" value="0"></md-rating>
+      <awc-rating name="quality" value="0"></awc-rating>
       <button type="submit" style="margin-inline-start: 16px;">${t(globals.locale, 'submit')}</button>
     </form>
   `,
@@ -354,7 +354,7 @@ export const FormParticipation: Story = {
 
 export const HalfPrecisionInteractions: Story = {
   render: () => html`
-    <md-rating value="0" precision="0.5" max="5" hover="preview" show-value-label></md-rating>
+    <awc-rating value="0" precision="0.5" max="5" hover="preview" show-value-label></awc-rating>
   `,
   play: async ({ canvasElement, step }) => {
     const rating = await getRating(canvasElement);
@@ -443,7 +443,7 @@ export const HalfPrecisionInteractions: Story = {
 export const LabelledByHost: Story = {
   render: () => html`
     <span id="rt-ext-label">Product quality</span>
-    <md-rating value="3" aria-labelledby="rt-ext-label"></md-rating>
+    <awc-rating value="3" aria-labelledby="rt-ext-label"></awc-rating>
   `,
   play: async ({ canvasElement }) => {
     const rating = await getRating(canvasElement);
@@ -456,7 +456,7 @@ export const LabelledByHost: Story = {
 export const AssociatedLabel: Story = {
   render: () => html`
     <label for="rt-labelled">Overall rating</label>
-    <md-rating id="rt-labelled" value="3"></md-rating>
+    <awc-rating id="rt-labelled" value="3"></awc-rating>
   `,
   play: async ({ canvasElement }) => {
     const rating = await getRating(canvasElement);
@@ -470,7 +470,7 @@ export const AssociatedLabel: Story = {
 export const RTL: Story = {
   render: () => html`
     <div dir="rtl">
-      <md-rating value="2.5" precision="0.5" show-value-label></md-rating>
+      <awc-rating value="2.5" precision="0.5" show-value-label></awc-rating>
     </div>
   `,
   /** In RTL the horizontal axis is mirrored for both keyboard and pointer. */
@@ -527,7 +527,7 @@ export const DarkTheme: Story = {
       </div>
     `,
   ],
-  render: () => html`<md-rating value="3.5" precision="0.5" show-value-label></md-rating>`,
+  render: () => html`<awc-rating value="3.5" precision="0.5" show-value-label></awc-rating>`,
 };
 
 export const CustomCSS: Story = {
@@ -538,9 +538,9 @@ export const CustomCSS: Story = {
       .dense { --md-rating-item-gap: 0px; --md-rating-active-color: var(--md-sys-color-primary); }
     </style>
     <div style="display:flex; flex-direction:column; gap:12px;">
-      <md-rating class="lava" value="3"></md-rating>
-      <md-rating class="glow" value="4"></md-rating>
-      <md-rating class="dense" value="5"></md-rating>
+      <awc-rating class="lava" value="3"></awc-rating>
+      <awc-rating class="glow" value="4"></awc-rating>
+      <awc-rating class="dense" value="5"></awc-rating>
     </div>
   `,
 };

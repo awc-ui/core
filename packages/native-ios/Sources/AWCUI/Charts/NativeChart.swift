@@ -1,7 +1,7 @@
 import SwiftUI
 
-// Dedicated SwiftUI renderer for md-line-chart, md-area-chart, md-bar-chart, md-pie-chart and
-// md-sparkline. The geometry is the ported engine's RenderScene drawn on a Canvas; overlay text,
+// Dedicated SwiftUI renderer for awc-line-chart, awc-area-chart, awc-bar-chart, awc-pie-chart and
+// awc-sparkline. The geometry is the ported engine's RenderScene drawn on a Canvas; overlay text,
 // glyphs, end labels and legend chips follow overlay.ts; the host box follows each component's CSS.
 
 private struct AWCChartFormattersKey: EnvironmentKey { static let defaultValue: [String: AWCChartFormatters] = [:] }
@@ -20,7 +20,7 @@ public extension View {
 }
 
 enum AWCChartKind: String {
-    case line = "md-line-chart", area = "md-area-chart", bar = "md-bar-chart", pie = "md-pie-chart", sparkline = "md-sparkline"
+    case line = "awc-line-chart", area = "awc-area-chart", bar = "awc-bar-chart", pie = "awc-pie-chart", sparkline = "awc-sparkline"
     var prefix: String { rawValue }
 }
 
@@ -228,7 +228,7 @@ func awcChartBuildSummary(title: String, chartType: String, seriesCount: Int, xM
     return parts.joined(separator: ", ") + "."
 }
 
-/// md-sparkline's aria-label.
+/// awc-sparkline's aria-label.
 func awcChartSparkSummary(_ props: AWCChartProps, formatters: AWCChartFormatters) -> String {
     let data = (props.obj("data")?.array ?? []).compactMap { v -> Double? in if case .number(let n) = v { return n }; return nil }
     func fmt(_ v: Double?) -> String { if let f = formatters.valueFormatter { return f(v) }; return v.map { AWCChartIntl.number($0, "") } ?? "—" }

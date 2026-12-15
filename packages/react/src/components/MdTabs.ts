@@ -10,17 +10,17 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdTabsCustomEvent } from "@awc-ui/core";
+import type { AwcTabsCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdTabs as MdTabsElement, defineCustomElement as defineMdTabs } from "@awc-ui/core/dist/components/md-tabs.js";
+import { AwcTabs as AwcTabsElement, defineCustomElement as defineAwcTabs } from "@awc-ui/core/dist/components/awc-tabs.js";
 
-export type MdTabsEvents = { onMdTabChange: EventName<MdTabsCustomEvent<{ index: number; previousIndex: number }>> };
+export type MdTabsEvents = { onMdTabChange: EventName<AwcTabsCustomEvent<{ index: number; previousIndex: number }>> };
 
-export const MdTabs: StencilReactComponent<MdTabsElement, MdTabsEvents, Components.MdTabs> = /*@__PURE__*/ createComponent<MdTabsElement, MdTabsEvents, Components.MdTabs>({
-    tagName: 'md-tabs',
-    elementClass: MdTabsElement,
+export const MdTabs: StencilReactComponent<AwcTabsElement, MdTabsEvents, Components.AwcTabs> = /*@__PURE__*/ createComponent<AwcTabsElement, MdTabsEvents, Components.AwcTabs>({
+    tagName: 'awc-tabs',
+    elementClass: AwcTabsElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: { onMdTabChange: 'mdTabChange' } as MdTabsEvents,
-    defineCustomElement: defineMdTabs
+    defineCustomElement: defineAwcTabs
 });

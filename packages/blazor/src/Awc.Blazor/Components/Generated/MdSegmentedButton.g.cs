@@ -3,7 +3,7 @@
 namespace Awc.Blazor.Components;
 
 /// <summary>
-/// **One segment inside a <c>md-segmented-button-set</c>.** Carries a value, an
+/// **One segment inside a <c>awc-segmented-button-set</c>.** Carries a value, an
 /// optional icon, a label, and the selected checkmark. The parent set owns
 /// selection and stamps each segment with its position.
 /// </summary>

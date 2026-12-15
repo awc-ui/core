@@ -65,13 +65,13 @@ const controlOf = (key: ControlKey) =>
 
 const listListeners = {
   mdClick: (event: Event) => {
-    const row = (event.target as HTMLElement | null)?.closest?.('md-list-item');
+    const row = (event.target as HTMLElement | null)?.closest?.('awc-list-item');
     const id = (row as HTMLElement | null)?.dataset?.card;
     if (id) selectedId.value = id;
   },
 };
 
-/* `md-switch` emits `mdChange` AFTER it has flipped itself, so the element's
+/* `awc-switch` emits `mdChange` AFTER it has flipped itself, so the element's
    own state is already right and only this screen has to follow. */
 const controlsListeners = {
   mdChange: (event: Event) => {
@@ -115,14 +115,14 @@ const snackbarListeners = { mdClose: () => (message.value = null) };
       <div class="grid-2">
         <Panel :title="t('banking.panel.cards')">
           <template #actions><Count :value="cards.length" /></template>
-          <md-list
+          <awc-list
             v-awc="{ on: listListeners }"
             :label="t('banking.panel.cards')"
             interaction-mode="navigation"
             selection-mode="single"
             list-style="segmented"
           >
-            <md-list-item
+            <awc-list-item
               v-for="c in cards"
               :key="c.id"
               :data-card="c.id"
@@ -140,8 +140,8 @@ const snackbarListeners = { mdClose: () => (message.value = null) };
                   :color="cardStateColor[stateOf(c.id)]"
                 />
               </span>
-            </md-list-item>
-          </md-list>
+            </awc-list-item>
+          </awc-list>
         </Panel>
 
         <Panel :title="card.label" :subtitle="account?.nickname">
@@ -189,7 +189,7 @@ const snackbarListeners = { mdClose: () => (message.value = null) };
 
       <div class="grid-2">
         <Panel :title="t('banking.panel.controls')">
-          <md-list
+          <awc-list
             v-awc="{ on: controlsListeners }"
             :label="t('banking.panel.controls')"
             class="table-host"
@@ -197,32 +197,32 @@ const snackbarListeners = { mdClose: () => (message.value = null) };
           >
             <!-- Freeze first: it is the control someone opens this screen to
                  find, and it gates the meaning of the three below it. -->
-            <md-list-item :headline="t('banking.action.freeze')" leading-icon="ac_unit" lines="1">
-              <md-switch
+            <awc-list-item :headline="t('banking.action.freeze')" leading-icon="ac_unit" lines="1">
+              <awc-switch
                 v-awc="{ on: freezeListeners }"
                 slot="trailing"
                 :selected="state === 'frozen' || undefined"
                 :disabled="terminal || undefined"
                 :aria-label="t('banking.action.freeze')"
-              ></md-switch>
-            </md-list-item>
+              ></awc-switch>
+            </awc-list-item>
 
-            <md-list-item
+            <awc-list-item
               v-for="control in CONTROLS"
               :key="control.key"
               :headline="t(control.labelKey)"
               :leading-icon="control.icon"
               lines="1"
             >
-              <md-switch
+              <awc-switch
                 slot="trailing"
                 :data-control="control.key"
                 :selected="controlOf(control.key) || undefined"
                 :disabled="terminal || state === 'frozen' || undefined"
                 :aria-label="t(control.labelKey)"
-              ></md-switch>
-            </md-list-item>
-          </md-list>
+              ></awc-switch>
+            </awc-list-item>
+          </awc-list>
         </Panel>
 
         <Panel :title="t('banking.panel.limits')">
@@ -250,12 +250,12 @@ const snackbarListeners = { mdClose: () => (message.value = null) };
 
       <Panel :title="t('banking.panel.recent')" :subtitle="card.label">
         <EmptyState v-if="rows.length === 0" :message="t('banking.empty.transactions')" />
-        <md-list v-else :label="t('banking.panel.recent')" interaction-mode="multi-action" list-style="segmented">
+        <awc-list v-else :label="t('banking.panel.recent')" interaction-mode="multi-action" list-style="segmented">
           <StatementRow v-for="txn in rows" :key="txn.id" :txn="txn" />
-        </md-list>
+        </awc-list>
       </Panel>
 
-      <md-snackbar
+      <awc-snackbar
         v-awc="{ on: snackbarListeners }"
         class="app-snackbar"
         position="bottom"
@@ -264,7 +264,7 @@ const snackbarListeners = { mdClose: () => (message.value = null) };
         :open="message !== null || undefined"
         :message="message ?? ''"
         :dismiss-label="t('banking.action.close')"
-      ></md-snackbar>
+      ></awc-snackbar>
     </template>
   </Screen>
 </template>

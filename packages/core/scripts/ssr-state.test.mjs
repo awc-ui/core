@@ -7,11 +7,11 @@ const { JSDOM } = createRequire(import.meta.url)('jsdom');
 
 test('loading controls render nested indicators without a browser registry on repeated SSR requests', async () => {
   for (let request = 0; request < 2; request++) {
-    for (const tag of ['md-button', 'md-select', 'md-multi-select', 'md-autocomplete', 'md-search']) {
-      const attributes = tag === 'md-search' ? 'loading trigger="bar"' : 'loading';
+    for (const tag of ['awc-button', 'awc-select', 'awc-multi-select', 'awc-autocomplete', 'awc-search']) {
+      const attributes = tag === 'awc-search' ? 'loading trigger="bar"' : 'loading';
       const doc = await render(`<${tag} ${attributes}></${tag}>`);
       const host = doc.querySelector(tag);
-      const indicators = deepAll(shadow(host), 'md-loading-indicator');
+      const indicators = deepAll(shadow(host), 'awc-loading-indicator');
       assert(indicators.length > 0, `${tag} must include its loading state in server HTML`);
       for (const indicator of indicators) assert(shadow(indicator).querySelector('.md-loading-indicator__shape'));
     }
@@ -31,8 +31,8 @@ async function render(html, beforeHydrate) {
 }
 
 test('a live status dot leaves motion preference to CSS until browser connection', async () => {
-  const doc = await render('<md-status-dot inline live state="online"></md-status-dot>');
-  const dot = doc.querySelector('md-status-dot');
+  const doc = await render('<awc-status-dot inline live state="online"></awc-status-dot>');
+  const dot = doc.querySelector('awc-status-dot');
   assert(dot.classList.contains('md-status-dot--live'));
   assert(!dot.classList.contains('md-status-dot--motion-managed'));
   assert(!dot.classList.contains('md-status-dot--pulse-active'));
@@ -40,10 +40,10 @@ test('a live status dot leaves motion preference to CSS until browser connection
 });
 
 test('a server formatter leaves the display formatted and the host value raw', async () => {
-  const doc = await render('<md-text-field value="12"></md-text-field>', (document) => {
-    document.querySelector('md-text-field').formatter = value => `[${value}]`;
+  const doc = await render('<awc-text-field value="12"></awc-text-field>', (document) => {
+    document.querySelector('awc-text-field').formatter = value => `[${value}]`;
   });
-  const field = doc.querySelector('md-text-field');
+  const field = doc.querySelector('awc-text-field');
   assert.equal(field.getAttribute('value'), '12');
   assert.equal(shadow(field).querySelector('input').value, '[12]');
 });
@@ -66,8 +66,8 @@ function deepAll(root, selector) {
 
 for (const active of [0, 1]) {
   test(`tabs serialize parent-selected indicator and ARIA before JavaScript (index ${active})`, async () => {
-    const doc = await render(`<md-tabs active-tab-index="${active}"><md-tab label="A"></md-tab><md-tab label="B"></md-tab></md-tabs>`);
-    const tabs = [...doc.querySelectorAll('md-tab')];
+    const doc = await render(`<awc-tabs active-tab-index="${active}"><awc-tab label="A"></awc-tab><awc-tab label="B"></awc-tab></awc-tabs>`);
+    const tabs = [...doc.querySelectorAll('awc-tab')];
     assert.equal(tabs.length, 2);
     tabs.forEach((tab, index) => {
       const selected = index === active;
@@ -81,17 +81,17 @@ for (const active of [0, 1]) {
 
 for (const family of ['bar', 'rail']) {
   test(`navigation ${family} serializes the selected child before JavaScript`, async () => {
-    const tag = family === 'bar' ? 'md-navigation-tab' : 'md-navigation-rail-tab';
-    const doc = await render(`<md-navigation-${family} active-index="1"><${tag} label="A"></${tag}><${tag} label="B"></${tag}></md-navigation-${family}>`);
+    const tag = family === 'bar' ? 'awc-navigation-tab' : 'awc-navigation-rail-tab';
+    const doc = await render(`<awc-navigation-${family} active-index="1"><${tag} label="A"></${tag}><${tag} label="B"></${tag}></awc-navigation-${family}>`);
     const tabs = [...doc.querySelectorAll(tag)];
     assert.equal(tabs.length, 2);
     tabs.forEach((tab, index) => {
       const selected = index === 1;
-      assert.equal(tab.classList.contains(`${tag}--active`), selected);
+      assert.equal(tab.classList.contains(`${tag.replace('awc-', 'md-')}--active`), selected);
       assert.equal(tab.getAttribute('aria-selected'), String(selected));
       assert.equal(tab.getAttribute('tabindex'), selected ? '0' : '-1');
       const content = shadow(tab);
-      if (family === 'bar') assert.equal(!!content.querySelector(`.${tag}__indicator--active`), selected);
+      if (family === 'bar') assert.equal(!!content.querySelector(`.${tag.replace('awc-', 'md-')}__indicator--active`), selected);
       else assert(content.querySelector('[part="indicator"]'));
     });
   });
@@ -99,11 +99,11 @@ for (const family of ['bar', 'rail']) {
 
 for (const sizing of ['stable', 'active']) {
   test(`tab panels serialize active content, focusability and ARIA links (${sizing})`, async () => {
-    const doc = await render(`<md-tabs id="tabs" active-tab-index="1"><md-tab label="A"></md-tab><md-tab label="B"></md-tab></md-tabs><md-tab-panels for="tabs" sizing="${sizing}"><md-tab-panel>A content</md-tab-panel><md-tab-panel>B content</md-tab-panel></md-tab-panels>`);
-    const tabs = [...doc.querySelectorAll('md-tab')];
-    const panels = [...doc.querySelectorAll('md-tab-panel')];
+    const doc = await render(`<awc-tabs id="tabs" active-tab-index="1"><awc-tab label="A"></awc-tab><awc-tab label="B"></awc-tab></awc-tabs><awc-tab-panels for="tabs" sizing="${sizing}"><awc-tab-panel>A content</awc-tab-panel><awc-tab-panel>B content</awc-tab-panel></awc-tab-panels>`);
+    const tabs = [...doc.querySelectorAll('awc-tab')];
+    const panels = [...doc.querySelectorAll('awc-tab-panel')];
     assert.equal(panels.length, 2);
-    assert(doc.querySelector('md-tab-panels').hasAttribute('data-active-resolved'));
+    assert(doc.querySelector('awc-tab-panels').hasAttribute('data-active-resolved'));
     panels.forEach((panel, index) => {
       const selected = index === 1;
       assert.equal(panel.hasAttribute('active'), selected);
@@ -119,13 +119,13 @@ for (const sizing of ['stable', 'active']) {
 }
 
 test('every disabled tab leaves its server-rendered panel inactive and unfocusable', async () => {
-  const doc = await render(`<md-tabs active-tab-index="1">
-    <md-tab disabled label="A"></md-tab><md-tab disabled label="B"></md-tab><md-tab disabled label="C"></md-tab>
-  </md-tabs><md-tab-panels sizing="active">
-    <md-tab-panel>A content</md-tab-panel><md-tab-panel active>B content</md-tab-panel><md-tab-panel>C content</md-tab-panel>
-  </md-tab-panels>`);
-  const tabs = [...doc.querySelectorAll('md-tab')];
-  const panels = [...doc.querySelectorAll('md-tab-panel')];
+  const doc = await render(`<awc-tabs active-tab-index="1">
+    <awc-tab disabled label="A"></awc-tab><awc-tab disabled label="B"></awc-tab><awc-tab disabled label="C"></awc-tab>
+  </awc-tabs><awc-tab-panels sizing="active">
+    <awc-tab-panel>A content</awc-tab-panel><awc-tab-panel active>B content</awc-tab-panel><awc-tab-panel>C content</awc-tab-panel>
+  </awc-tab-panels>`);
+  const tabs = [...doc.querySelectorAll('awc-tab')];
+  const panels = [...doc.querySelectorAll('awc-tab-panel')];
   assert.equal(tabs.length, 3);
   assert.equal(panels.length, 3);
   tabs.forEach((tab, i) => {
@@ -138,13 +138,13 @@ test('every disabled tab leaves its server-rendered panel inactive and unfocusab
 });
 
 test('panel ID links use the managed default slot and ignore other descendants', async () => {
-  const doc = await render(`<md-tabs id="tabs" active-tab-index="1">
-    <md-tab id="named" slot="unused" label="Named"></md-tab>
-    <div><md-tab id="nested" label="Nested"></md-tab></div>
-    <md-tab id="tab-a" label="A"></md-tab><md-tab id="tab-b" label="B"></md-tab>
-  </md-tabs><md-tab-panels for="tabs">
-    <md-tab-panel id="panel-a">A content</md-tab-panel><md-tab-panel id="panel-b">B content</md-tab-panel>
-  </md-tab-panels>`);
+  const doc = await render(`<awc-tabs id="tabs" active-tab-index="1">
+    <awc-tab id="named" slot="unused" label="Named"></awc-tab>
+    <div><awc-tab id="nested" label="Nested"></awc-tab></div>
+    <awc-tab id="tab-a" label="A"></awc-tab><awc-tab id="tab-b" label="B"></awc-tab>
+  </awc-tabs><awc-tab-panels for="tabs">
+    <awc-tab-panel id="panel-a">A content</awc-tab-panel><awc-tab-panel id="panel-b">B content</awc-tab-panel>
+  </awc-tab-panels>`);
   assert.equal(doc.getElementById('named').hasAttribute('aria-controls'), false);
   assert.equal(doc.getElementById('nested').hasAttribute('aria-controls'), false);
   assert.equal(doc.getElementById('tab-a').getAttribute('aria-controls'), 'panel-a');
@@ -155,8 +155,8 @@ test('panel ID links use the managed default slot and ignore other descendants',
 });
 
 test('connected button groups serialize shared shape, size, toggle selection and joined edges', async () => {
-  const doc = await render('<md-button-group variant="connected" size="lg" shape="square"><md-button selected>A</md-button><md-button>B</md-button></md-button-group>');
-  const buttons = [...doc.querySelectorAll('md-button')];
+  const doc = await render('<awc-button-group variant="connected" size="lg" shape="square"><awc-button selected>A</awc-button><awc-button>B</awc-button></awc-button-group>');
+  const buttons = [...doc.querySelectorAll('awc-button')];
   assert.equal(buttons.length, 2);
   buttons.forEach((button, index) => {
     for (const cls of ['md-button--lg', 'md-button--square', 'md-button--toggle']) assert(button.classList.contains(cls), cls);
@@ -171,8 +171,8 @@ test('connected button groups serialize shared shape, size, toggle selection and
 
 for (const multiselect of [false, true]) {
   test(`segmented sets serialize density, endpoint shape and selection roles (multi=${multiselect})`, async () => {
-    const doc = await render(`<md-segmented-button-set ${multiselect ? 'multiselect' : ''} density="-2"><md-segmented-button label="A" selected></md-segmented-button><md-segmented-button label="B"></md-segmented-button><md-segmented-button label="C"></md-segmented-button></md-segmented-button-set>`);
-    const segments = [...doc.querySelectorAll('md-segmented-button')];
+    const doc = await render(`<awc-segmented-button-set ${multiselect ? 'multiselect' : ''} density="-2"><awc-segmented-button label="A" selected></awc-segmented-button><awc-segmented-button label="B"></awc-segmented-button><awc-segmented-button label="C"></awc-segmented-button></awc-segmented-button-set>`);
+    const segments = [...doc.querySelectorAll('awc-segmented-button')];
     assert.equal(segments.length, 3);
     segments.forEach((segment, index) => {
       assert(segment.classList.contains('md-segmented-button--density-2'));
@@ -186,8 +186,8 @@ for (const multiselect of [false, true]) {
 }
 
 test('accordion default expansion and parent heading/region contracts are already rendered', async () => {
-  const doc = await render('<md-accordion default-expanded="1" heading-level="2" region="never"><md-accordion-item headline="A">A content</md-accordion-item><md-accordion-item headline="B">B content</md-accordion-item></md-accordion>');
-  const items = [...doc.querySelectorAll('md-accordion-item')];
+  const doc = await render('<awc-accordion default-expanded="1" heading-level="2" region="never"><awc-accordion-item headline="A">A content</awc-accordion-item><awc-accordion-item headline="B">B content</awc-accordion-item></awc-accordion>');
+  const items = [...doc.querySelectorAll('awc-accordion-item')];
   assert.equal(items.length, 2);
   items.forEach((item, index) => {
     const selected = index === 1;
@@ -204,8 +204,8 @@ test('accordion default expansion and parent heading/region contracts are alread
 });
 
 test('accordion keep-one-expanded skips disabled items and locks the initial open header', async () => {
-  const doc = await render('<md-accordion keep-one-expanded><md-accordion-item disabled>A</md-accordion-item><md-accordion-item>B</md-accordion-item></md-accordion>');
-  const [disabled, active] = doc.querySelectorAll('md-accordion-item');
+  const doc = await render('<awc-accordion keep-one-expanded><awc-accordion-item disabled>A</awc-accordion-item><awc-accordion-item>B</awc-accordion-item></awc-accordion>');
+  const [disabled, active] = doc.querySelectorAll('awc-accordion-item');
   assert(!disabled.hasAttribute('expanded'));
   assert(active.hasAttribute('expanded'));
   const content = shadow(active);
@@ -214,16 +214,16 @@ test('accordion keep-one-expanded skips disabled items and locks the initial ope
 });
 
 test('accordion exclusive initial state keeps the first requested expansion', async () => {
-  const doc = await render('<md-accordion exclusive default-expanded="0,1"><md-accordion-item>A</md-accordion-item><md-accordion-item>B</md-accordion-item></md-accordion>');
-  const items = [...doc.querySelectorAll('md-accordion-item')];
+  const doc = await render('<awc-accordion exclusive default-expanded="0,1"><awc-accordion-item>A</awc-accordion-item><awc-accordion-item>B</awc-accordion-item></awc-accordion>');
+  const items = [...doc.querySelectorAll('awc-accordion-item')];
   assert.deepEqual(items.map(item => item.hasAttribute('expanded')), [true, false]);
   assert.deepEqual(items.map(item => shadow(item).querySelector('[part="header"]').getAttribute('aria-expanded')), ['true', 'false']);
 });
 
 test('selectable lists serialize selection semantics, roving focus, handles and a static image check', async () => {
-  const doc = await render('<md-list selection-mode="single" reorderable><md-list-item headline="A" selected leading-image="a.png"></md-list-item><md-list-item headline="B"></md-list-item></md-list>');
-  assert.equal(doc.querySelector('md-list').getAttribute('role'), 'listbox');
-  const items = [...doc.querySelectorAll('md-list-item')];
+  const doc = await render('<awc-list selection-mode="single" reorderable><awc-list-item headline="A" selected leading-image="a.png"></awc-list-item><awc-list-item headline="B"></awc-list-item></awc-list>');
+  assert.equal(doc.querySelector('awc-list').getAttribute('role'), 'listbox');
+  const items = [...doc.querySelectorAll('awc-list-item')];
   assert.equal(items.length, 2);
   items.forEach((item, index) => {
     assert.equal(item.getAttribute('role'), 'option');
@@ -239,8 +239,8 @@ test('selectable lists serialize selection semantics, roving focus, handles and 
 });
 
 test('stepper serializes parent index, active panel, numbering and connector progress', async () => {
-  const doc = await render('<md-stepper active="1" orientation="vertical"><md-step label="A">A content</md-step><md-step label="B">B content</md-step><md-step label="C">C content</md-step></md-stepper>');
-  const steps = [...doc.querySelectorAll('md-step')];
+  const doc = await render('<awc-stepper active="1" orientation="vertical"><awc-step label="A">A content</awc-step><awc-step label="B">B content</awc-step><awc-step label="C">C content</awc-step></awc-stepper>');
+  const steps = [...doc.querySelectorAll('awc-step')];
   assert.equal(steps.length, 3);
   steps.forEach((step, index) => {
     assert.equal(step.getAttribute('data-index'), String(index));
@@ -259,12 +259,12 @@ test('stepper serializes parent index, active panel, numbering and connector pro
 });
 
 test('open FAB menus serialize placement, visibility and stagger indices without requiring focus', async () => {
-  const doc = await render('<md-fab-menu open placement="down"><md-fab-menu-item label="A"></md-fab-menu-item><md-fab-menu-item label="B"></md-fab-menu-item></md-fab-menu>');
-  const menu = doc.querySelector('md-fab-menu');
+  const doc = await render('<awc-fab-menu open placement="down"><awc-fab-menu-item label="A"></awc-fab-menu-item><awc-fab-menu-item label="B"></awc-fab-menu-item></awc-fab-menu>');
+  const menu = doc.querySelector('awc-fab-menu');
   assert(menu.classList.contains('md-fab-menu--open'));
   assert(menu.classList.contains('md-fab-menu--down'));
   assert.equal(menu.getAttribute('aria-hidden'), 'false');
-  const items = [...doc.querySelectorAll('md-fab-menu-item')];
+  const items = [...doc.querySelectorAll('awc-fab-menu-item')];
   assert.equal(items.length, 2);
   items.forEach((item, index) => {
     assert.equal(item.style.getPropertyValue('--_fab-menu-item-index'), String(index));
@@ -274,14 +274,14 @@ test('open FAB menus serialize placement, visibility and stagger indices without
 });
 
 test('grouped menus serialize inherited appearance and selected/mixed checkbox marks', async () => {
-  const doc = await render('<md-menu open variant="vibrant" layout="grouped"><md-menu-item-group label="Kinds"><md-menu-item type="checkbox" selected headline="A"></md-menu-item><md-menu-item type="checkbox" indeterminate headline="B"></md-menu-item></md-menu-item-group></md-menu>');
-  const menu = doc.querySelector('md-menu');
+  const doc = await render('<awc-menu open variant="vibrant" layout="grouped"><awc-menu-item-group label="Kinds"><awc-menu-item type="checkbox" selected headline="A"></awc-menu-item><awc-menu-item type="checkbox" indeterminate headline="B"></awc-menu-item></awc-menu-item-group></awc-menu>');
+  const menu = doc.querySelector('awc-menu');
   assert.equal(menu.getAttribute('aria-hidden'), 'false');
   assert(!menu.hasAttribute('inert'));
-  const group = doc.querySelector('md-menu-item-group');
+  const group = doc.querySelector('awc-menu-item-group');
   assert.equal(group.getAttribute('data-variant'), 'vibrant');
   assert.equal(group.getAttribute('aria-label'), 'Kinds');
-  const items = [...doc.querySelectorAll('md-menu-item')];
+  const items = [...doc.querySelectorAll('awc-menu-item')];
   assert.deepEqual(items.map(item => item.getAttribute('aria-checked')), ['true', 'mixed']);
   items.forEach((item, index) => {
     assert.equal(item.getAttribute('data-variant'), 'vibrant');
@@ -291,33 +291,33 @@ test('grouped menus serialize inherited appearance and selected/mixed checkbox m
 });
 
 test('breadcrumbs serialize collapsed middle and current page without changing documented entrances', async () => {
-  const doc = await render('<md-breadcrumbs max-items="3"><md-breadcrumb-item href="/a">A</md-breadcrumb-item><md-breadcrumb-item href="/b">B</md-breadcrumb-item><md-breadcrumb-item href="/c">C</md-breadcrumb-item><md-breadcrumb-item href="/d">D</md-breadcrumb-item></md-breadcrumbs>');
-  const crumbs = [...doc.querySelectorAll('md-breadcrumb-item')];
+  const doc = await render('<awc-breadcrumbs max-items="3"><awc-breadcrumb-item href="/a">A</awc-breadcrumb-item><awc-breadcrumb-item href="/b">B</awc-breadcrumb-item><awc-breadcrumb-item href="/c">C</awc-breadcrumb-item><awc-breadcrumb-item href="/d">D</awc-breadcrumb-item></awc-breadcrumbs>');
+  const crumbs = [...doc.querySelectorAll('awc-breadcrumb-item')];
   assert.equal(crumbs.length, 4);
   assert.deepEqual(crumbs.map(item => item.hasAttribute('collapsed')), [false, true, false, false]);
   assert.deepEqual(crumbs.map(item => item.hasAttribute('current')), [false, false, false, true]);
   assert.equal(crumbs[1].getAttribute('aria-hidden'), 'true');
   assert.equal(shadow(crumbs[3]).querySelector('[aria-current]').getAttribute('aria-current'), 'page');
-  assert.equal(shadow(doc.querySelector('md-breadcrumbs')).querySelector('[part="overflow-button"]').getAttribute('aria-expanded'), 'false');
+  assert.equal(shadow(doc.querySelector('awc-breadcrumbs')).querySelector('[part="overflow-button"]').getAttribute('aria-expanded'), 'false');
 });
 
 for (const source of ['value', 'option']) {
   test(`select serializes the initial ${source} selection into the visible field and menu`, async () => {
-    const doc = await render(`<md-select ${source === 'value' ? 'value="b"' : ''} label="Choice"><md-select-option value="a">Alpha</md-select-option><md-select-option value="b" ${source === 'option' ? 'selected' : ''}>Beta</md-select-option></md-select>`);
+    const doc = await render(`<awc-select ${source === 'value' ? 'value="b"' : ''} label="Choice"><awc-select-option value="a">Alpha</awc-select-option><awc-select-option value="b" ${source === 'option' ? 'selected' : ''}>Beta</awc-select-option></awc-select>`);
     assert.equal(deepAll(doc, 'input')[0].getAttribute('value'), 'Beta');
-    assert.deepEqual(deepAll(doc, 'md-menu-item').map(item => item.getAttribute('aria-selected')), ['false', 'true']);
+    assert.deepEqual(deepAll(doc, 'awc-menu-item').map(item => item.getAttribute('aria-selected')), ['false', 'true']);
   });
 }
 
 test('multi-select serializes preselected options into count, chips and menu state', async () => {
-  const doc = await render('<md-multi-select label="Choice"><md-select-option value="a" selected>Alpha</md-select-option><md-select-option value="b" selected>Beta</md-select-option><md-select-option value="c">Gamma</md-select-option></md-multi-select>');
+  const doc = await render('<awc-multi-select label="Choice"><awc-select-option value="a" selected>Alpha</awc-select-option><awc-select-option value="b" selected>Beta</awc-select-option><awc-select-option value="c">Gamma</awc-select-option></awc-multi-select>');
   assert.equal(deepAll(doc, 'input')[0].getAttribute('value'), '2 selected');
-  assert.deepEqual(deepAll(doc, 'md-chip').map(chip => chip.getAttribute('aria-label')), ['Alpha', 'Beta']);
-  assert.deepEqual(deepAll(doc, 'md-menu-item').map(item => item.getAttribute('aria-selected')), ['true', 'true', 'false']);
+  assert.deepEqual(deepAll(doc, 'awc-chip').map(chip => chip.getAttribute('aria-label')), ['Alpha', 'Beta']);
+  assert.deepEqual(deepAll(doc, 'awc-menu-item').map(item => item.getAttribute('aria-selected')), ['true', 'true', 'false']);
 });
 
 test('autocomplete serializes a value as its label before client option synchronization', async () => {
-  const doc = await render(`<md-autocomplete value="b" options='[{"value":"a","label":"Alpha"},{"value":"b","label":"Beta"}]'></md-autocomplete>`);
+  const doc = await render(`<awc-autocomplete value="b" options='[{"value":"a","label":"Alpha"},{"value":"b","label":"Beta"}]'></awc-autocomplete>`);
   assert.equal(deepAll(doc, 'input')[0].getAttribute('value'), 'Beta');
-  assert.deepEqual(deepAll(doc, 'md-menu-item').map(item => item.getAttribute('aria-selected')), ['false', 'true']);
+  assert.deepEqual(deepAll(doc, 'awc-menu-item').map(item => item.getAttribute('aria-selected')), ['false', 'true']);
 });

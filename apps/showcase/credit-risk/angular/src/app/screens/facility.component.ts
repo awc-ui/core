@@ -57,13 +57,13 @@ import {
       [crumbs]="crumbs"
     >
       <ng-container aside>
-        <md-chip awcChip kind="facility" [value]="facility.status"></md-chip>
-        <md-chip
+        <awc-chip awcChip kind="facility" [value]="facility.status"></awc-chip>
+        <awc-chip
           variant="assist"
           appearance="outlined"
           [attr.icon]="facility.secured ? 'lock' : 'lock_open'"
           [attr.label]="facility.secured ? t('common.secured') : t('common.unsecured')"
-        ></md-chip>
+        ></awc-chip>
       </ng-container>
 
       <section class="grid-2">
@@ -120,7 +120,7 @@ import {
 
       <awc-panel [title]="t('screen.collateral.title')" [subtitle]="t('screen.collateral.subtitle')">
         @if (collateral.length > 0) {
-          <md-chip
+          <awc-chip
             actions
             variant="assist"
             appearance="filled"
@@ -130,79 +130,79 @@ import {
               ' ' +
               t.formatPercent(coverage, { maximumFractionDigits: 0 })
             "
-          ></md-chip>
+          ></awc-chip>
         }
 
         @if (collateral.length === 0) {
           <awc-empty-state [message]="t('empty.collateral')" />
         } @else {
-          <md-table-container variant="outlined">
-            <md-table
+          <awc-table-container variant="outlined">
+            <awc-table
               [attr.label]="t('screen.collateral.title')"
               [attr.column-template]="collateralColumns"
               [attr.min-width]="collateralMinWidth"
               striped
             >
-              <md-table-head>
-                <md-table-row rowgroup="head">
-                  <md-table-cell head scope="col">{{ t('table.collateral') }}</md-table-cell>
-                  <md-table-cell head scope="col">{{ t('table.currency') }}</md-table-cell>
-                  <md-table-cell head scope="col" numeric>{{ t('table.valuation') }}</md-table-cell>
-                  <md-table-cell head scope="col" numeric>
+              <awc-table-head>
+                <awc-table-row rowgroup="head">
+                  <awc-table-cell head scope="col">{{ t('table.collateral') }}</awc-table-cell>
+                  <awc-table-cell head scope="col">{{ t('table.currency') }}</awc-table-cell>
+                  <awc-table-cell head scope="col" numeric>{{ t('table.valuation') }}</awc-table-cell>
+                  <awc-table-cell head scope="col" numeric>
                     {{ t('table.valuation') }} ({{ baseCurrency }})
-                  </md-table-cell>
-                  <md-table-cell head scope="col" numeric>{{ t('table.haircut') }}</md-table-cell>
-                  <md-table-cell head scope="col" numeric>{{ t('table.netValue') }}</md-table-cell>
-                  <md-table-cell head scope="col">{{ t('table.lastValuation') }}</md-table-cell>
-                  <md-table-cell head scope="col">{{ t('table.basis') }}</md-table-cell>
-                </md-table-row>
-              </md-table-head>
-              <md-table-body>
+                  </awc-table-cell>
+                  <awc-table-cell head scope="col" numeric>{{ t('table.haircut') }}</awc-table-cell>
+                  <awc-table-cell head scope="col" numeric>{{ t('table.netValue') }}</awc-table-cell>
+                  <awc-table-cell head scope="col">{{ t('table.lastValuation') }}</awc-table-cell>
+                  <awc-table-cell head scope="col">{{ t('table.basis') }}</awc-table-cell>
+                </awc-table-row>
+              </awc-table-head>
+              <awc-table-body>
                 @for (item of collateral; track item.id) {
-                  <md-table-row [attr.value]="item.id">
-                    <md-table-cell>{{ t(item.typeKey) }}</md-table-cell>
-                    <md-table-cell>{{ item.currency }}</md-table-cell>
-                    <md-table-cell numeric>
+                  <awc-table-row [attr.value]="item.id">
+                    <awc-table-cell>{{ t(item.typeKey) }}</awc-table-cell>
+                    <awc-table-cell>{{ item.currency }}</awc-table-cell>
+                    <awc-table-cell numeric>
                       {{
                         t.formatCurrency(item.valuation, {
                           currency: item.currency,
                           notation: 'compact'
                         })
                       }}
-                    </md-table-cell>
-                    <md-table-cell numeric>
+                    </awc-table-cell>
+                    <awc-table-cell numeric>
                       {{ t.formatCurrency(item.valuationEur, { notation: 'compact' }) }}
-                    </md-table-cell>
-                    <md-table-cell numeric>
+                    </awc-table-cell>
+                    <awc-table-cell numeric>
                       {{ t.formatPercent(item.haircutPct, { maximumFractionDigits: 0 }) }}
-                    </md-table-cell>
-                    <md-table-cell numeric>
+                    </awc-table-cell>
+                    <awc-table-cell numeric>
                       {{ t.formatCurrency(item.netValue, { notation: 'compact' }) }}
-                    </md-table-cell>
-                    <md-table-cell>{{ t.formatDate(item.lastValuationDate, 'medium') }}</md-table-cell>
-                    <md-table-cell>{{ t(item.valuationBasisKey) }}</md-table-cell>
-                  </md-table-row>
+                    </awc-table-cell>
+                    <awc-table-cell>{{ t.formatDate(item.lastValuationDate, 'medium') }}</awc-table-cell>
+                    <awc-table-cell>{{ t(item.valuationBasisKey) }}</awc-table-cell>
+                  </awc-table-row>
                 }
-              </md-table-body>
-              <md-table-foot>
-                <md-table-row rowgroup="foot">
+              </awc-table-body>
+              <awc-table-foot>
+                <awc-table-row rowgroup="foot">
                   <!-- head plus scope="row" makes this a rowheader, which is
                        what associates the net-collateral figure below with the
                        word Total. scope without head is inert. -->
-                  <md-table-cell head scope="row">{{ t('common.total') }}</md-table-cell>
-                  <md-table-cell></md-table-cell>
-                  <md-table-cell></md-table-cell>
-                  <md-table-cell></md-table-cell>
-                  <md-table-cell></md-table-cell>
-                  <md-table-cell numeric>
+                  <awc-table-cell head scope="row">{{ t('common.total') }}</awc-table-cell>
+                  <awc-table-cell></awc-table-cell>
+                  <awc-table-cell></awc-table-cell>
+                  <awc-table-cell></awc-table-cell>
+                  <awc-table-cell></awc-table-cell>
+                  <awc-table-cell numeric>
                     {{ t.formatCurrency(netCollateral, { notation: 'compact' }) }}
-                  </md-table-cell>
-                  <md-table-cell></md-table-cell>
-                  <md-table-cell></md-table-cell>
-                </md-table-row>
-              </md-table-foot>
-            </md-table>
-          </md-table-container>
+                  </awc-table-cell>
+                  <awc-table-cell></awc-table-cell>
+                  <awc-table-cell></awc-table-cell>
+                </awc-table-row>
+              </awc-table-foot>
+            </awc-table>
+          </awc-table-container>
         }
       </awc-panel>
 
@@ -210,34 +210,34 @@ import {
         [title]="t('table.tenor')"
         [subtitle]="t('unit.months', { value: t.formatNumber(facility.monthsToMaturity) })"
       >
-        <md-table-container variant="outlined">
-          <md-table
+        <awc-table-container variant="outlined">
+          <awc-table
             [attr.label]="t('table.tenor')"
             [attr.column-template]="scheduleColumns"
             [attr.min-width]="scheduleMinWidth"
             striped
           >
-            <md-table-head>
-              <md-table-row rowgroup="head">
-                <md-table-cell head scope="col">{{ t('table.quarter') }}</md-table-cell>
-                <md-table-cell head scope="col" numeric>{{ t('table.commitment') }}</md-table-cell>
-                <md-table-cell head scope="col" numeric>{{ t('table.drawn') }}</md-table-cell>
-                <md-table-cell head scope="col" numeric>{{ t('table.undrawn') }}</md-table-cell>
+            <awc-table-head>
+              <awc-table-row rowgroup="head">
+                <awc-table-cell head scope="col">{{ t('table.quarter') }}</awc-table-cell>
+                <awc-table-cell head scope="col" numeric>{{ t('table.commitment') }}</awc-table-cell>
+                <awc-table-cell head scope="col" numeric>{{ t('table.drawn') }}</awc-table-cell>
+                <awc-table-cell head scope="col" numeric>{{ t('table.undrawn') }}</awc-table-cell>
                 <!-- No dictionary key for "movement in the drawn balance"; the
                      delta sign is composed onto the translated noun the same way
                      table.elDelta composes it in the dictionary itself. -->
-                <md-table-cell head scope="col" numeric>Δ {{ t('table.drawn') }}</md-table-cell>
-                <md-table-cell head scope="col" numeric>{{ t('table.utilisation') }}</md-table-cell>
-              </md-table-row>
-            </md-table-head>
-            <md-table-body>
+                <awc-table-cell head scope="col" numeric>Δ {{ t('table.drawn') }}</awc-table-cell>
+                <awc-table-cell head scope="col" numeric>{{ t('table.utilisation') }}</awc-table-cell>
+              </awc-table-row>
+            </awc-table-head>
+            <awc-table-body>
               @for (row of schedule; track row.quarter; let index = $index) {
-                <md-table-row [attr.value]="row.quarter">
-                  <md-table-cell>{{ row.quarter }}</md-table-cell>
-                  <md-table-cell numeric>{{ t.formatCurrency(row.commitment, local) }}</md-table-cell>
-                  <md-table-cell numeric>{{ t.formatCurrency(row.drawn, local) }}</md-table-cell>
-                  <md-table-cell numeric>{{ t.formatCurrency(row.undrawn, local) }}</md-table-cell>
-                  <md-table-cell numeric>
+                <awc-table-row [attr.value]="row.quarter">
+                  <awc-table-cell>{{ row.quarter }}</awc-table-cell>
+                  <awc-table-cell numeric>{{ t.formatCurrency(row.commitment, local) }}</awc-table-cell>
+                  <awc-table-cell numeric>{{ t.formatCurrency(row.drawn, local) }}</awc-table-cell>
+                  <awc-table-cell numeric>{{ t.formatCurrency(row.undrawn, local) }}</awc-table-cell>
+                  <awc-table-cell numeric>
                     <span [style.color]="movementColor(row.movement)">
                       <!-- The opening row has nothing to move against, so it
                            reads n/a. A genuine zero movement in a later quarter
@@ -247,15 +247,15 @@ import {
                            euros. -->
                       {{ index === 0 ? t('common.na') : t.formatCurrency(row.movement, local) }}
                     </span>
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     {{ t.formatPercent(row.utilisation, { maximumFractionDigits: 0 }) }}
-                  </md-table-cell>
-                </md-table-row>
+                  </awc-table-cell>
+                </awc-table-row>
               }
-            </md-table-body>
-          </md-table>
-        </md-table-container>
+            </awc-table-body>
+          </awc-table>
+        </awc-table-container>
       </awc-panel>
     </awc-shell>
   `,

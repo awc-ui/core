@@ -37,7 +37,7 @@ const navigate = (event: MouseEvent, bar = false) => {
     .find(
       (node) =>
         node instanceof HTMLElement &&
-        node.tagName === (bar ? "MD-NAVIGATION-TAB" : "MD-NAVIGATION-RAIL-TAB"),
+        node.tagName === (bar ? "AWC-NAVIGATION-TAB" : "AWC-NAVIGATION-RAIL-TAB"),
     ) as HTMLElement | undefined;
   const value = bar
     ? tab?.getAttribute("data-value")
@@ -51,7 +51,7 @@ const navigate = (event: MouseEvent, bar = false) => {
 </script>
 <template>
   <div class="shell">
-    <md-app-bar
+    <awc-app-bar
       class="shell__appbar"
       variant="small"
       v-awc="{
@@ -89,29 +89,29 @@ const navigate = (event: MouseEvent, bar = false) => {
         >
           <span>{{ t("Quick actions") }}</span
           ><kbd>⌘ K</kbd></button
-        ><md-button
+        ><awc-button
           variant="text"
           icon="widgets"
           @click="emit('pictor:components')"
-          >{{ t("Components") }}</md-button
+          >{{ t("Components") }}</awc-button
         >
       </div>
-      <md-avatar
+      <awc-avatar
         slot="trailing"
         :src="viewer.art.src"
         :name="viewer.displayName"
         :label="t('design.app.viewer', { name: viewer.displayName })"
         size="small"
-    /></md-app-bar>
+    /></awc-app-bar>
     <div class="shell__body">
-      <md-navigation-rail
+      <awc-navigation-rail
         class="shell__rail"
         :aria-label="t('design.nav.label')"
         :variant="expanded ? 'expanded' : 'standard'"
         v-awc="{ props: { activeIndex } }"
         label-visibility="all"
         @click="navigate($event)"
-        ><md-navigation-rail-tab
+        ><awc-navigation-rail-tab
           v-for="destination in DESTINATIONS"
           :key="destination.value"
           :value="destination.value"
@@ -119,16 +119,16 @@ const navigate = (event: MouseEvent, bar = false) => {
           :active-icon="destination.activeIcon"
           :label="t(destination.labelKey)"
           :href="withBase(destination.path)"
-      /></md-navigation-rail>
+      /></awc-navigation-rail>
       <main class="shell__main"><slot /></main>
     </div>
-    <md-navigation-bar
+    <awc-navigation-bar
       class="shell__bar"
       :aria-label="t('design.nav.label')"
       v-awc="{ props: { activeIndex } }"
       label-behavior="always"
       @click.capture="navigate($event, true)"
-      ><md-navigation-tab
+      ><awc-navigation-tab
         v-for="destination in DESTINATIONS"
         :key="destination.value"
         :data-value="destination.value"
@@ -136,7 +136,7 @@ const navigate = (event: MouseEvent, bar = false) => {
         :active-icon="destination.activeIcon"
         :label="t(destination.labelKey)"
         :href="withBase(destination.path)"
-    /></md-navigation-bar>
+    /></awc-navigation-bar>
   </div>
   <awc-showcase-dock
     collapsed=""

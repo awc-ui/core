@@ -20,7 +20,9 @@ const { acquireInertGuard, createReconciler, checkPresentation, PresentationErro
   "./client/src/generated/diagnostics.ts",
 ]);
 
-const TAG = "md-text-field";
+const TAG = "awc-text-field";
+/** Core's internal host class keeps the md- spelling; the tag does not. */
+const HOST = "md-text-field";
 const KIND = { tag: TAG, ...metadata[TAG] };
 const IGNORED = diagnostics.consumerMetadataIgnored.id;
 const SOURCES = ["client/src/reconcile.ts", "client/src/protocol/presentation.ts"];
@@ -118,7 +120,7 @@ function classChanges(records, host) {
 // ---------------------------------------------------------------- matrix rows
 
 test("Re-render: after the first apply, the same presentation applied 100 times writes nothing and adds no listener", (t) => {
-  const p = page(t, { host: `<${TAG} id="field" class="${TAG} hydrated"></${TAG}>` });
+  const p = page(t, { host: `<${TAG} id="field" class="${HOST} hydrated"></${TAG}>` });
   const presentation = {
     class: "field wide", style: "color: red; margin-top: 1px",
     attributes: { title: "t", "data-testid": "email" },
@@ -136,16 +138,16 @@ test("Re-render: after the first apply, the same presentation applied 100 times 
 });
 
 test("Class change: applied \"a b\", next \"a c\" removes b and adds c, one token per write, and no other token changes", (t) => {
-  const p = page(t, { host: `<${TAG} class="${TAG} hydrated"></${TAG}>` });
+  const p = page(t, { host: `<${TAG} class="${HOST} hydrated"></${TAG}>` });
   p.apply({ class: "a b" });
   p.reset();
   p.apply({ class: "a c" });
   assert.deepEqual(classChanges(p.take(), p.host), [{ removed: ["b"], added: [] }, { removed: [], added: ["c"] }]);
-  assert.deepEqual(classes(p.host), [TAG, "hydrated", "a", "c"]);
+  assert.deepEqual(classes(p.host), [HOST, "hydrated", "a", "c"]);
 });
 
 test("Classes after the first apply: a token another writer placed is not owned, and one another writer removed is not the reconciler's", (t) => {
-  const p = page(t, { host: `<${TAG} class="${TAG} hydrated"></${TAG}>` });
+  const p = page(t, { host: `<${TAG} class="${HOST} hydrated"></${TAG}>` });
   p.apply({ class: "a c" });
   // Another writer's d survives when the consumer drops d.
   p.host.classList.add("d");
@@ -153,7 +155,7 @@ test("Classes after the first apply: a token another writer placed is not owned,
   p.apply({ class: "a c d" });
   assert.deepEqual(p.take(), [], "a token already on the host is not written again");
   p.apply({ class: "a c" });
-  assert.deepEqual(classes(p.host), [TAG, "hydrated", "a", "c", "d"]);
+  assert.deepEqual(classes(p.host), [HOST, "hydrated", "a", "c", "d"]);
   // Another writer removes owned a, then the snapshot drops a: no class record.
   p.host.classList.remove("a");
   p.reset();
@@ -164,51 +166,51 @@ test("Classes after the first apply: a token another writer placed is not owned,
   p.reset();
   p.apply({ class: "c" });
   assert.deepEqual(p.take(), []);
-  assert.deepEqual(classes(p.host), [TAG, "hydrated", "d"]);
+  assert.deepEqual(classes(p.host), [HOST, "hydrated", "d"]);
   // Another writer then puts c back: it is theirs, so it survives when the consumer drops c.
   p.host.classList.add("c");
   p.apply({ class: "c" });
   p.apply({});
-  assert.deepEqual(classes(p.host), [TAG, "hydrated", "d", "c"]);
+  assert.deepEqual(classes(p.host), [HOST, "hydrated", "d", "c"]);
 });
 
 test("No class: an absent, null, or empty class removes every token the reconciler owns and nothing else", (t) => {
   for (const next of [{}, { class: null }, { class: "" }]) {
-    const p = page(t, { host: `<${TAG} class="${TAG} hydrated sc-md-text-field-h"></${TAG}>` });
+    const p = page(t, { host: `<${TAG} class="${HOST} hydrated sc-awc-text-field-h"></${TAG}>` });
     p.apply({ class: "a  b\tc" });
-    p.host.classList.add(`${TAG}--focused`); // Core
+    p.host.classList.add(`${HOST}--focused`); // Core
     p.reset();
     p.apply(next);
     assert.deepEqual(classChanges(p.take(), p.host).map((change) => change.removed), [["a"], ["b"], ["c"]], JSON.stringify(next));
-    assert.deepEqual(classes(p.host), [TAG, "hydrated", "sc-md-text-field-h", `${TAG}--focused`]);
+    assert.deepEqual(classes(p.host), [HOST, "hydrated", "sc-awc-text-field-h", `${HOST}--focused`]);
   }
 });
 
 test("First apply on an adopted host: its non-reserved tokens are the baseline, so b is removed and Core's tokens are kept", (t) => {
-  const p = page(t, { host: `<${TAG} class="${TAG} hydrated sc-md-text-field-h a b"></${TAG}>` });
+  const p = page(t, { host: `<${TAG} class="${HOST} hydrated sc-awc-text-field-h a b"></${TAG}>` });
   p.apply({ class: "a" });
   assert.deepEqual(classChanges(p.take(), p.host), [{ removed: ["b"], added: [] }]);
-  assert.deepEqual(classes(p.host), [TAG, "hydrated", "sc-md-text-field-h", "a"]);
+  assert.deepEqual(classes(p.host), [HOST, "hydrated", "sc-awc-text-field-h", "a"]);
   assert.deepEqual(p.reports, []);
 });
 
 test("Reserved class: x is added, md-text-field--error is not written, and the class member is reported once", (t) => {
-  const p = page(t, { host: `<${TAG} class="${TAG} hydrated"></${TAG}>` });
-  p.apply({ class: `${TAG}--error x` });
-  assert.deepEqual(classes(p.host), [TAG, "hydrated", "x"]);
+  const p = page(t, { host: `<${TAG} class="${HOST} hydrated"></${TAG}>` });
+  p.apply({ class: `${HOST}--error x` });
+  assert.deepEqual(classes(p.host), [HOST, "hydrated", "x"]);
   assert.deepEqual(p.reports, [ignored("class", "reserved")]);
   // Once per control per (member, name): a returning token is not reported again...
   p.apply({ class: "x" });
-  p.apply({ class: `${TAG}--error x` });
+  p.apply({ class: `${HOST}--error x` });
   assert.equal(p.reports.length, 1);
   // ...and a new reserved token is.
-  p.apply({ class: `${TAG}--error sc-md-x x` });
+  p.apply({ class: `${HOST}--error sc-awc-x x` });
   assert.equal(p.reports.length, 2);
   assert.ok(p.reports.every(([id, args]) => id === IGNORED && args[1] === "class" && args[2] === "reserved"));
   // A reserved token Core holds is never removed.
-  p.host.classList.add(`${TAG}--error`);
+  p.host.classList.add(`${HOST}--error`);
   p.apply({ class: "" });
-  assert.deepEqual(classes(p.host), [TAG, "hydrated", `${TAG}--error`]);
+  assert.deepEqual(classes(p.host), [HOST, "hydrated", `${HOST}--error`]);
 });
 
 test("Attributes: {id: e, title: t}, then {id: f}, sets id to f and removes title", (t) => {
@@ -435,7 +437,7 @@ test("Malformed: every fixture cause throws TypeError naming its member, and not
       continue;
     }
     for (const primed of [false, true]) {
-      const p = page(t, { host: `<${TAG} class="${TAG} hydrated b"></${TAG}>` });
+      const p = page(t, { host: `<${TAG} class="${HOST} hydrated b"></${TAG}>` });
       if (primed) p.apply({ class: "a", attributes: { title: "t" }, style: "color: red", properties: { label: "L" }, events: ["focus"] });
       p.reset();
       assert.throws(() => p.reconciler.apply(entry.presentation),
@@ -512,11 +514,11 @@ test("VG4: an !important declaration keeps its priority, on the first apply and 
 });
 
 test("Exception safety: a throwing setter leaves the other writes and the bookkeeping done, then apply rethrows it", (t) => {
-  const p = page(t, { host: `<${TAG} class="${TAG} hydrated"></${TAG}>`, throws: ["label"] });
-  const snapshot = { class: `a ${TAG}--error`, attributes: { title: "t" }, properties: { label: "L", error: true }, events: ["focus"] };
+  const p = page(t, { host: `<${TAG} class="${HOST} hydrated"></${TAG}>`, throws: ["label"] });
+  const snapshot = { class: `a ${HOST}--error`, attributes: { title: "t" }, properties: { label: "L", error: true }, events: ["focus"] };
   assert.throws(() => p.apply(snapshot), /setter label/);
   assert.deepEqual(p.sets, [["label", "L"], ["error", true]], "the other setters still run");
-  assert.deepEqual(classes(p.host), [TAG, "hydrated", "a"]);
+  assert.deepEqual(classes(p.host), [HOST, "hydrated", "a"]);
   assert.equal(p.host.getAttribute("title"), "t");
   assert.deepEqual(p.reports, [ignored("class", "reserved")]);
   p.host.dispatchEvent(new p.window.FocusEvent("focus"));
@@ -558,7 +560,7 @@ test("Exception safety: a throwing onEvent is reported as EventNotForwarded, and
     onDiagnostic: () => { throw new Error("diagnostic handler"); },
   });
   p.window.addEventListener("error", (event) => errors.push(event.message));
-  p.apply({ class: `${TAG}--error`, events: ["focus"] });
+  p.apply({ class: `${HOST}--error`, events: ["focus"] });
   assert.deepEqual(p.reports, [ignored("class", "reserved")], "apply did not throw although onDiagnostic did");
   p.host.dispatchEvent(new p.window.FocusEvent("focus"));
   assert.deepEqual(p.reports.at(-1), [diagnostics.eventNotForwarded.id, ["focus", TAG]]);
@@ -566,7 +568,7 @@ test("Exception safety: a throwing onEvent is reported as EventNotForwarded, and
 });
 
 test("One writer per host: a second live reconciler throws; after release() the next one resumes the ownership record", (t) => {
-  const p = page(t, { host: `<${TAG} class="${TAG} hydrated"></${TAG}>` });
+  const p = page(t, { host: `<${TAG} class="${HOST} hydrated"></${TAG}>` });
   const options = { scope: p.scope, host: p.host, kind: KIND, onEvent() {}, onDiagnostic() {} };
   p.apply({ class: "a", attributes: { title: "old" }, style: "color: red", events: ["focus"] });
   assert.throws(() => createReconciler(options), (error) => error instanceof TypeError && /another reconciler is live/.test(error.message));
@@ -574,7 +576,7 @@ test("One writer per host: a second live reconciler throws; after release() the 
   p.host.classList.add("foreign"); // another writer, after the release
   const next = createReconciler(options);
   next.apply({});
-  assert.deepEqual(classes(p.host), [TAG, "hydrated", "foreign"], "a resumed first apply takes no baseline");
+  assert.deepEqual(classes(p.host), [HOST, "hydrated", "foreign"], "a resumed first apply takes no baseline");
   assert.equal(p.host.hasAttribute("title"), false, "the new reconciler removes what the old one wrote");
   assert.equal(p.host.style.getPropertyValue("color"), "");
   assert.throws(() => createReconciler(options), TypeError);
@@ -667,7 +669,7 @@ test("the built stylesheet equals its source and keeps the Shell layout and stag
   assert.equal(readFileSync(join(packageRoot, "src/Awc.Blazor/wwwroot/dist/awc-blazor.css"), "utf8"), source);
   const rules = source.replace(/\/\*[\s\S]*?\*\//g, "").trim();
   assert.match(rules, /^awc-shell\s*\{\s*display:\s*contents;\s*\}/);
-  assert.match(rules, /awc-shell\[data-awc-ready~="mounting"\]:not\(\[data-awc-ready~="capture-ready"\], \[data-awc-ready~="presentation-ready"\]\) > \:is\(md-area-chart, md-bar-chart, md-line-chart, md-pie-chart, md-dialog, md-bottom-sheet, md-side-sheet, md-sparkline, md-snackbar, md-app-bar, md-tooltip, md-tabs, md-stepper, md-navigation-bar, md-breadcrumbs, md-text-field, md-checkbox, md-radio, md-time-picker, md-color-picker, md-transfer-list, md-avatar, md-card, md-accordion, md-list, md-organization-chart, md-table, md-table-container, md-badge, md-chip, md-date-picker, md-divider, md-loading-indicator, md-meter, md-progress-indicator, md-skeleton, md-status-dot, md-select, md-autocomplete, md-search, md-otp-field, md-rating, md-number-field, md-slider, md-switch, md-button, md-fab, md-icon-button, md-split-button, md-button-group, md-segmented-button-set, md-multi-select\):not\(\[data-awc-browser-pending\]\)\s*\{\s*visibility:\s*hidden;\s*\}/);
+  assert.match(rules, /awc-shell\[data-awc-ready~="mounting"\]:not\(\[data-awc-ready~="capture-ready"\], \[data-awc-ready~="presentation-ready"\]\) > \:is\(awc-area-chart, awc-bar-chart, awc-line-chart, awc-pie-chart, awc-dialog, awc-bottom-sheet, awc-side-sheet, awc-sparkline, awc-snackbar, awc-app-bar, awc-tooltip, awc-tabs, awc-stepper, awc-navigation-bar, awc-breadcrumbs, awc-text-field, awc-checkbox, awc-radio, awc-time-picker, awc-color-picker, awc-transfer-list, awc-avatar, awc-card, awc-accordion, awc-list, awc-organization-chart, awc-table, awc-table-container, awc-badge, awc-chip, awc-date-picker, awc-divider, awc-loading-indicator, awc-meter, awc-progress-indicator, awc-skeleton, awc-status-dot, awc-select, awc-autocomplete, awc-search, awc-otp-field, awc-rating, awc-number-field, awc-slider, awc-switch, awc-button, awc-fab, awc-icon-button, awc-split-button, awc-button-group, awc-segmented-button-set, awc-multi-select\):not\(\[data-awc-browser-pending\]\)\s*\{\s*visibility:\s*hidden;\s*\}/);
 });
 
 test("findTextHooks finds nothing in the reconciler bundle", async () => {
@@ -697,7 +699,7 @@ test("a source scan finds none of the Never sinks, no node operation, and no who
 });
 
 test("the Shell and the document never get a listener, and no write reaches the Shell", (t) => {
-  const p = page(t, { host: `<${TAG} class="${TAG} hydrated"></${TAG}>` });
+  const p = page(t, { host: `<${TAG} class="${HOST} hydrated"></${TAG}>` });
   const shellAttributes = () => [...p.shell.attributes].map((attribute) => [attribute.name, attribute.value]);
   const before = shellAttributes();
   for (const events of [["focus", "blur", "keydown", "click"], ["focus"], []]) {

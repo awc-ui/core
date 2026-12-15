@@ -1,4 +1,4 @@
-import { createSsrClassHandoff, mergeSsrClasses } from './classes-internal.mjs';
+import { createSsrClassHandoff, hostClass, isCoreHost, mergeSsrClasses } from './classes-internal.mjs';
 
 /** Preserve Stencil's annotations while Svelte claims the server's light DOM. */
 export function createSvelteHydration() {
@@ -15,7 +15,7 @@ export function createSvelteHydration() {
       const elements = [...root.querySelectorAll('[s-id]')];
       if (root.nodeType === 1 && root.hasAttribute('s-id')) elements.unshift(root);
       for (const element of elements) {
-        if (captured.has(element)) continue;
+        if (!isCoreHost(element.localName) || captured.has(element)) continue;
         // Svelte 5 claims children by position. An extra Stencil render marker
         // before a dynamic label or block can make it discard the entire SSR tree.
         const markerText = 'r.' + element.getAttribute('s-id');
@@ -44,7 +44,7 @@ export function createSvelteHydration() {
         if (element['s-id'] != null) continue;
         for (const [name, value] of attributes) {
           if (name === 'class') {
-            if (!element.classList.contains(element.localName)) mergeSsrClasses(element, value);
+            if (!element.classList.contains(hostClass(element.localName))) mergeSsrClasses(element, value);
           } else if (!element.hasAttribute(name)) element.setAttribute(name, value);
         }
         if (marker) {

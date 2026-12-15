@@ -1,11 +1,11 @@
 // AWC draws the placeholders. Only real content readiness removes them.
-export const imageSkeleton = () => '<md-skeleton class="image-skeleton" variant="rectangular" animation="wave" full-width full-height announce="false"></md-skeleton>';
+export const imageSkeleton = () => '<awc-skeleton class="image-skeleton" variant="rectangular" animation="wave" full-width full-height announce="false"></awc-skeleton>';
 
 export function startupMarkup() {
   return `<div id="startup-loading" class="startup-loading" role="status" aria-label="Loading Encore" aria-busy="true">
-    <md-skeleton variant="text" width="10rem" height="3rem" announce="false"></md-skeleton>
-    <div class="startup-hero"><md-skeleton variant="rounded" full-width height="26rem" announce="false"></md-skeleton></div>
-    <div class="show-grid">${Array.from({length:3},()=>'<md-skeleton variant="rounded" full-width height="20rem" announce="false"></md-skeleton>').join('')}</div>
+    <awc-skeleton variant="text" width="10rem" height="3rem" announce="false"></awc-skeleton>
+    <div class="startup-hero"><awc-skeleton variant="rounded" full-width height="26rem" announce="false"></awc-skeleton></div>
+    <div class="show-grid">${Array.from({length:3},()=>'<awc-skeleton variant="rounded" full-width height="20rem" announce="false"></awc-skeleton>').join('')}</div>
     <span class="sr-only">Loading shows and controls…</span></div>`;
 }
 

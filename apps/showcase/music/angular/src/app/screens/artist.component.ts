@@ -39,13 +39,13 @@ import { SnackbarService } from '../lib/snackbar.service';
               <p class="person-row__meta">{{ listeners }}</p>
               <p>{{ t(a.bioKey) }}</p>
               <div class="row">
-                <md-button
+                <awc-button
                   class="artist__follow"
                   [attr.variant]="followed ? 'outlined' : 'filled'"
                   [attr.icon]="followed ? 'check' : 'person_add'"
                   [attr.data-followed]="followed ? '' : null"
                   (click)="follow()"
-                >{{ t(followed ? 'music.action.unfollow' : 'music.action.follow') }}</md-button>
+                >{{ t(followed ? 'music.action.unfollow' : 'music.action.follow') }}</awc-button>
               </div>
             </div>
           </div>

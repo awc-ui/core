@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// md-avatar lengths (`--md-avatar-size`, label/icon sizes, letter spacing, outline width):
+/// awc-avatar lengths (`--md-avatar-size`, label/icon sizes, letter spacing, outline width):
 /// px, %, em, rem and ch with additive calc(). em and % resolve against the avatar's
 /// inherited font size (16 by default), as in the source's custom-property cascade.
 public typealias AWCAvatarLength = AWCSkeletonLength
 
-/// The public md-avatar hooks (`--md-avatar-*`), including the fourteen tonal palette
+/// The public awc-avatar hooks (`--md-avatar-*`), including the fourteen tonal palette
 /// hooks `--md-avatar-palette-{1…7}-container/label`. Unset fields keep the size,
 /// shape, palette and theme defaults. As in the source, a resolved name palette wins over
 /// `containerColor`/`labelColor`; those apply to neutral avatars (`colorFromName == false`
@@ -123,7 +123,7 @@ private struct AWCAvatarPartAppearanceModifier: ViewModifier {
     }
 }
 public extension View {
-    /// Applies md-avatar hook values to descendant avatars, or to the avatar with `id`.
+    /// Applies awc-avatar hook values to descendant avatars, or to the avatar with `id`.
     func awcAvatarAppearance(_ value: AWCAvatarAppearance, for id: String? = nil) -> some View { modifier(AWCAvatarAppearanceModifier(value: value, id: id)) }
     /// Applies `::part(image|initials|icon)` styling to descendant avatars, or to the avatar with `id`.
     func awcAvatarPartAppearance(_ value: AWCAvatarPartAppearance, for id: String? = nil) -> some View { modifier(AWCAvatarPartAppearanceModifier(value: value, id: id)) }

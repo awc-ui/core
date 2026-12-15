@@ -13,8 +13,8 @@
  * Use `route.*` with `navigate()` from `$lib/router` and with `<Drill href>`:
  * both prefix `BASE_PATH` themselves. Passing an already-prefixed path there
  * would double the segment. Use `withBase()` for raw `href` attributes on
- * custom elements (`md-breadcrumb-item`, `md-navigation-rail-tab`,
- * `md-button`), where nothing prefixes anything for us.
+ * custom elements (`awc-breadcrumb-item`, `awc-navigation-rail-tab`,
+ * `awc-button`), where nothing prefixes anything for us.
  *
  * `FRAMEWORKS`, `DESTINATIONS` and `crumbsFor` are re-exported straight from
  * the kit and never restated. The credit-risk build learned why: a local copy

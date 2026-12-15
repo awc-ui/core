@@ -20,15 +20,15 @@ rules derived from M3's slider and icon-button pages plus this component's own
 behaviour.
 
 <ComponentDemo
-  html={`<md-rating value="3" rating-label="Rate this product"></md-rating>
-<md-rating value="4.5" precision="0.5" show-value-label rating-label="Average rating" readonly></md-rating>`}
+  html={`<awc-rating value="3" rating-label="Rate this product"></awc-rating>
+<awc-rating value="4.5" precision="0.5" show-value-label rating-label="Average rating" readonly></awc-rating>`}
   label="Live preview"
   storyId="selection-rating--playground"
 />
 
 ## Install
 
-<ComponentSetup tag="md-rating" example="" />
+<ComponentSetup tag="awc-rating" example="" />
 
 ## When to use
 
@@ -40,13 +40,13 @@ behaviour.
 
 | Situation | Use instead |
 |---|---|
-| An objective value on a continuum | [`md-slider`](/components/slider/) |
-| A precise number | [`md-text-field`](/components/text-field/) with `type="number"` |
-| Binary like / dislike | [`md-icon-button`](/components/icon-button/) with `toggle` |
-| More than ~10 points of scale | [`md-slider`](/components/slider/) |
-| Progress toward completion | [`md-progress-indicator`](/components/progress-indicator/) |
-| A non-interactive status | [`md-badge`](/components/badge/) / [`md-status-dot`](/components/status-dot/) |
-| Choosing among labelled options | [`md-radio`](/components/radio/) / [`md-segmented-button`](/components/segmented-button/) |
+| An objective value on a continuum | [`awc-slider`](/components/slider/) |
+| A precise number | [`awc-text-field`](/components/text-field/) with `type="number"` |
+| Binary like / dislike | [`awc-icon-button`](/components/icon-button/) with `toggle` |
+| More than ~10 points of scale | [`awc-slider`](/components/slider/) |
+| Progress toward completion | [`awc-progress-indicator`](/components/progress-indicator/) |
+| A non-interactive status | [`awc-badge`](/components/badge/) / [`awc-status-dot`](/components/status-dot/) |
+| Choosing among labelled options | [`awc-radio`](/components/radio/) / [`awc-segmented-button`](/components/segmented-button/) |
 
 ### Decision cues
 
@@ -63,15 +63,15 @@ behaviour.
 
 ## Sizes
 
-Five sizes. The default is **`md`**, unlike [`md-button`](/components/button/)
+Five sizes. The default is **`md`**, unlike [`awc-button`](/components/button/)
 which defaults to `sm`.
 
 <ComponentDemo
-  html={`<md-rating value="3" size="xs" rating-label="Extra small"></md-rating>
-<md-rating value="3" size="sm" rating-label="Small"></md-rating>
-<md-rating value="3" size="md" rating-label="Medium"></md-rating>
-<md-rating value="3" size="lg" rating-label="Large"></md-rating>
-<md-rating value="3" size="xl" rating-label="Extra large"></md-rating>`}
+  html={`<awc-rating value="3" size="xs" rating-label="Extra small"></awc-rating>
+<awc-rating value="3" size="sm" rating-label="Small"></awc-rating>
+<awc-rating value="3" size="md" rating-label="Medium"></awc-rating>
+<awc-rating value="3" size="lg" rating-label="Large"></awc-rating>
+<awc-rating value="3" size="xl" rating-label="Extra large"></awc-rating>`}
   label="xs / sm / md (default) / lg / xl"
   storyId="selection-rating--sizes"
 />
@@ -85,12 +85,12 @@ at `xs` gives very small targets on touch.
 is **fractional** — don't assume an integer.
 
 `max` sets the number of items and defaults to `5`. Keep it small; a 20-star
-scale belongs in a [`md-slider`](/components/slider/).
+scale belongs in a [`awc-slider`](/components/slider/).
 
 <ComponentDemo
-  html={`<md-rating value="3" precision="1" show-value-label rating-label="Whole steps"></md-rating>
-<md-rating value="3.5" precision="0.5" show-value-label rating-label="Half steps"></md-rating>
-<md-rating value="7" max="10" show-value-label rating-label="Ten point scale"></md-rating>`}
+  html={`<awc-rating value="3" precision="1" show-value-label rating-label="Whole steps"></awc-rating>
+<awc-rating value="3.5" precision="0.5" show-value-label rating-label="Half steps"></awc-rating>
+<awc-rating value="7" max="10" show-value-label rating-label="Ten point scale"></awc-rating>`}
   label="Whole steps, half steps, and a wider max"
   storyId="selection-rating--precision"
 />
@@ -102,8 +102,8 @@ scale belongs in a [`md-slider`](/components/slider/).
 communicate an average.
 
 <ComponentDemo
-  html={`<md-rating value="4" show-value-label rating-label="With value label"></md-rating>
-<md-rating value="2.5" precision="0.5" show-value-label rating-label="Fractional value label"></md-rating>`}
+  html={`<awc-rating value="4" show-value-label rating-label="With value label"></awc-rating>
+<awc-rating value="2.5" precision="0.5" show-value-label rating-label="Fractional value label"></awc-rating>`}
   label="Numeric value label"
   storyId="selection-rating--with-value-label"
 />
@@ -116,10 +116,10 @@ from the tab order; `soft-disabled` stays focusable so keyboard users can
 discover it.
 
 <ComponentDemo
-  html={`<md-rating value="4" rating-label="Enabled"></md-rating>
-<md-rating value="4" readonly rating-label="Read-only"></md-rating>
-<md-rating value="4" disabled rating-label="Disabled"></md-rating>
-<md-rating value="4" soft-disabled rating-label="Soft-disabled"></md-rating>`}
+  html={`<awc-rating value="4" rating-label="Enabled"></awc-rating>
+<awc-rating value="4" readonly rating-label="Read-only"></awc-rating>
+<awc-rating value="4" disabled rating-label="Disabled"></awc-rating>
+<awc-rating value="4" soft-disabled rating-label="Soft-disabled"></awc-rating>`}
   label="Enabled / readonly / disabled / soft-disabled — try tabbing through"
   storyId="selection-rating--states"
 />
@@ -135,11 +135,11 @@ Users will think they are rating. Any score you are *showing* rather than
 **on**) draws unfilled items as outlines; turn it off for solid empties.
 
 <ComponentDemo
-  html={`<md-rating value="3" icon="star" empty-icon="star" rating-label="Stars"></md-rating>
-<md-rating value="3" icon="favorite" empty-icon="favorite" rating-label="Hearts"></md-rating>
-<md-rating value="3" icon="bolt" empty-icon="bolt" rating-label="Bolts"></md-rating>
-<md-rating value="3" icon="local_fire_department" empty-icon="local_fire_department" rating-label="Flames"></md-rating>
-<md-rating value="3" outline-empty="false" rating-label="Solid empties"></md-rating>`}
+  html={`<awc-rating value="3" icon="star" empty-icon="star" rating-label="Stars"></awc-rating>
+<awc-rating value="3" icon="favorite" empty-icon="favorite" rating-label="Hearts"></awc-rating>
+<awc-rating value="3" icon="bolt" empty-icon="bolt" rating-label="Bolts"></awc-rating>
+<awc-rating value="3" icon="local_fire_department" empty-icon="local_fire_department" rating-label="Flames"></awc-rating>
+<awc-rating value="3" outline-empty="false" rating-label="Solid empties"></awc-rating>`}
   label="Custom glyphs and solid empties"
   storyId="selection-rating--custom-icon"
 />
@@ -154,17 +154,17 @@ unreadable.
 touch-primary or very dense surfaces.
 
 <ComponentDemo
-  html={`<md-rating value="3" hover="preview" rating-label="Hover preview on"></md-rating>
-<md-rating value="3" hover="off" rating-label="Hover preview off"></md-rating>`}
+  html={`<awc-rating value="3" hover="preview" rating-label="Hover preview on"></awc-rating>
+<awc-rating value="3" hover="off" rating-label="Hover preview off"></awc-rating>`}
   label="Hover preview on and off"
   storyId="selection-rating--hover-off"
 />
 
 ## Forms
 
-`md-rating` is **form-associated** via `ElementInternals` — it submits `value`
+`awc-rating` is **form-associated** via `ElementInternals` — it submits `value`
 under `name` with no hidden input, exactly as
-[`md-slider`](/components/slider/) does. A value of `0` submits as *absent*
+[`awc-slider`](/components/slider/) does. A value of `0` submits as *absent*
 rather than `"0"`.
 
 :::note[`default-value` is the **clear** target, not the reset target]
@@ -181,16 +181,16 @@ and clicking the 4th star clears it to `0`.
 <ComponentDemo
   html={`<form style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;"
         onsubmit="event.preventDefault(); this.querySelector('[data-out]').textContent = 'Submitted: satisfaction=' + (new FormData(this).get('satisfaction') || '(empty)');">
-  <md-rating name="satisfaction" value="4" show-value-label rating-label="Satisfaction"></md-rating>
-  <md-button variant="filled" type="submit">Send feedback</md-button>
-  <md-button variant="text" type="reset">Reset</md-button>
+  <awc-rating name="satisfaction" value="4" show-value-label rating-label="Satisfaction"></awc-rating>
+  <awc-button variant="filled" type="submit">Send feedback</awc-button>
+  <awc-button variant="text" type="reset">Reset</awc-button>
   <span data-out style="opacity:.75;font-size:.85rem;"></span>
 </form>`}
   htmlForCode={`<form id="feedback">
-  <md-rating name="satisfaction" value="4" show-value-label rating-label="Satisfaction"></md-rating>
+  <awc-rating name="satisfaction" value="4" show-value-label rating-label="Satisfaction"></awc-rating>
 
-  <md-button variant="filled" type="submit">Send feedback</md-button>
-  <md-button variant="text" type="reset">Reset</md-button>
+  <awc-button variant="filled" type="submit">Send feedback</awc-button>
+  <awc-button variant="text" type="reset">Reset</awc-button>
 </form>`}
   label="Inside a form — submit and reset"
   storyId="selection-rating--form-participation"
@@ -200,10 +200,10 @@ Reading it back out is plain `FormData` — there is no wrapper API to learn:
 
 <TechnologyTabs
   html={`<form id="feedback">
-  <md-rating name="satisfaction" value="4" show-value-label rating-label="Satisfaction"></md-rating>
+  <awc-rating name="satisfaction" value="4" show-value-label rating-label="Satisfaction"></awc-rating>
 
-  <md-button variant="filled" type="submit">Send feedback</md-button>
-  <md-button variant="text" type="reset">Reset</md-button>
+  <awc-button variant="filled" type="submit">Send feedback</awc-button>
+  <awc-button variant="text" type="reset">Reset</awc-button>
 </form>
 
 <script type="module">
@@ -238,11 +238,11 @@ export function FeedbackForm() {
   selector: 'app-feedback-form',
   template: \`
     <form (submit)="onSubmit($event)">
-      <md-rating name="satisfaction" [value]="4" [showValueLabel]="true"
-                 ratingLabel="Satisfaction"></md-rating>
+      <awc-rating name="satisfaction" [value]="4" [showValueLabel]="true"
+                 ratingLabel="Satisfaction"></awc-rating>
 
-      <md-button variant="filled" type="submit">Send feedback</md-button>
-      <md-button variant="text" type="reset">Reset</md-button>
+      <awc-button variant="filled" type="submit">Send feedback</awc-button>
+      <awc-button variant="text" type="reset">Reset</awc-button>
     </form>
   \`,
 })
@@ -282,10 +282,10 @@ function onSubmit(e: Event) {
 <!-- Svelte assigns to the DOM property when one exists, so numeric props must
      be written as expressions: value="4" would set the STRING "4". -->
 <form on:submit={onSubmit}>
-  <md-rating name="satisfaction" value={4} showValueLabel={true} ratingLabel="Satisfaction"></md-rating>
+  <awc-rating name="satisfaction" value={4} showValueLabel={true} ratingLabel="Satisfaction"></awc-rating>
 
-  <md-button variant="filled" type="submit">Send feedback</md-button>
-  <md-button variant="text" type="reset">Reset</md-button>
+  <awc-button variant="filled" type="submit">Send feedback</awc-button>
+  <awc-button variant="text" type="reset">Reset</awc-button>
 </form>`}
 />
 
@@ -297,7 +297,7 @@ it in JS.
 
 <ComponentDemo
   html={`<div style="display:flex; flex-direction:column; gap:10px; align-items:flex-start;">
-  <md-rating id="label-rating" value="3" rating-label="Rate this product"></md-rating>
+  <awc-rating id="label-rating" value="3" rating-label="Rate this product"></awc-rating>
   <output data-label-out style="font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace; opacity:.85;"></output>
 </div>`}
   script={`
@@ -309,7 +309,7 @@ it in JS.
   };
   rating.addEventListener('mdChange', show);
   show();`}
-  htmlForCode={`<md-rating id="rating" value="3" rating-label="Rate this product"></md-rating>
+  htmlForCode={`<awc-rating id="rating" value="3" rating-label="Rate this product"></awc-rating>
 
 <script type="module">
   const rating = document.getElementById('rating');
@@ -333,7 +333,7 @@ export function ProductRating() {
 @Component({
   selector: 'app-product-rating',
   template: \`
-    <md-rating [getLabel]="labelFor" [value]="3" ratingLabel="Rate this product"></md-rating>
+    <awc-rating [getLabel]="labelFor" [value]="3" ratingLabel="Rate this product"></awc-rating>
   \`,
 })
 export class ProductRatingComponent {
@@ -354,7 +354,7 @@ const labelFor = (v: number) => v + ' out of 5 stars';
 
 <!-- Svelte assigns to the DOM property when one exists, so getLabel goes
      through as a plain prop — no bind:this, no onMount. -->
-<md-rating getLabel={labelFor} value={3} ratingLabel="Rate this product"></md-rating>`}
+<awc-rating getLabel={labelFor} value={3} ratingLabel="Rate this product"></awc-rating>`}
   label="Pick a value — the announcement string follows it"
   storyId="selection-rating--playground"
 />
@@ -386,7 +386,7 @@ Both events **bubble** and are **composed**, so one delegated listener on an
 ancestor catches every rating. Sweep the pointer across the stars, then click:
 
 <ComponentDemo
-  html={`<md-rating id="rating-ev" precision="0.5" show-value-label rating-label="Rate this product"></md-rating>
+  html={`<awc-rating id="rating-ev" precision="0.5" show-value-label rating-label="Rate this product"></awc-rating>
 <output id="rating-ev-log" style="display:block; margin-block-start:16px; min-block-size:3.2em; white-space:pre-line; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Hover across the stars, then click one.</output>`}
   script={`
     var log = root.querySelector('#rating-ev-log');
@@ -411,7 +411,7 @@ ancestor catches every rating. Sweep the pointer across the stars, then click:
       push('mdChange  ->  ' + e.detail + '   committed, value is now ' + rating.value);
     });`}
   label="mdHover previews, mdChange commits"
-  htmlCode={`<md-rating id="score" precision="0.5" show-value-label name="score" rating-label="Rate this product"></md-rating>
+  htmlCode={`<awc-rating id="score" precision="0.5" show-value-label name="score" rating-label="Rate this product"></awc-rating>
 
 <script type="module">
   const r = document.getElementById('score');
@@ -448,7 +448,7 @@ export function ProductRating() {
 @Component({
   selector: 'app-product-rating',
   template: \`
-    <md-rating
+    <awc-rating
       [getLabel]="labelFor"
       [precision]="0.5"
       [showValueLabel]="true"
@@ -456,7 +456,7 @@ export function ProductRating() {
       ratingLabel="Rate this product"
       (mdChange)="onChange($event)"
       (mdHover)="onHover($event)"
-    ></md-rating>
+    ></awc-rating>
   \`,
 })
 export class ProductRatingComponent {
@@ -494,7 +494,7 @@ function onHover(e: CustomEvent<number | null>) { preview(e.detail); }
 
 <!-- Svelte assigns to the DOM property when one exists, so getLabel goes
      through as a plain prop — no bind:this, no onMount. -->
-<md-rating
+<awc-rating
   getLabel={labelFor}
   precision={0.5}
   showValueLabel={true}
@@ -502,7 +502,7 @@ function onHover(e: CustomEvent<number | null>) { preview(e.detail); }
   ratingLabel="Rate this product"
   on:mdChange={onChange}
   on:mdHover={onHover}
-></md-rating>`}
+></awc-rating>`}
 />
 
 ## API Reference
@@ -534,20 +534,20 @@ focus, and the disabled one is skipped:
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:9rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">default label</span>
-  <md-rating value="3"></md-rating>
+  <awc-rating value="3"></awc-rating>
   <span style="inline-size:9rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rating-label</span>
-  <md-rating value="3" rating-label="Overall satisfaction"></md-rating>
+  <awc-rating value="3" rating-label="Overall satisfaction"></awc-rating>
   <span style="inline-size:9rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">aria-labelledby</span>
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
     <span id="rating-a11y-ext" style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Product quality</span>
-    <md-rating value="3" aria-labelledby="rating-a11y-ext"></md-rating>
+    <awc-rating value="3" aria-labelledby="rating-a11y-ext"></awc-rating>
   </div>
   <span style="inline-size:9rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">soft-disabled</span>
-  <md-rating value="3" soft-disabled rating-label="Soft-disabled — still focusable"></md-rating>
+  <awc-rating value="3" soft-disabled rating-label="Soft-disabled — still focusable"></awc-rating>
   <span style="inline-size:9rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">disabled</span>
-  <md-rating value="3" disabled rating-label="Disabled — skipped"></md-rating>
+  <awc-rating value="3" disabled rating-label="Disabled — skipped"></awc-rating>
   <span style="inline-size:9rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">readonly</span>
-  <md-rating value="3" readonly rating-label="Average rating"></md-rating>
+  <awc-rating value="3" readonly rating-label="Average rating"></awc-rating>
 </div>`}
   label="Naming sources, and who stays in the tab order"
 />
@@ -585,7 +585,7 @@ entirely. Set the attribute, not the property. See [RTL](/behaviour/rtl/).
 
 ```html
 <div dir="rtl">
-  <md-rating value="2.5" precision="0.5" show-value-label rating-label="التقييم"></md-rating>
+  <awc-rating value="2.5" precision="0.5" show-value-label rating-label="التقييم"></awc-rating>
 </div>
 ```
 
@@ -603,15 +603,15 @@ count *down*.
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr" style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
-    <md-rating value="3" rating-label="Rating"></md-rating>
-    <md-rating value="2.5" precision="0.5" show-value-label rating-label="Average"></md-rating>
-    <md-rating value="4" readonly show-value-label rating-label="Read-only"></md-rating>
+    <awc-rating value="3" rating-label="Rating"></awc-rating>
+    <awc-rating value="2.5" precision="0.5" show-value-label rating-label="Average"></awc-rating>
+    <awc-rating value="4" readonly show-value-label rating-label="Read-only"></awc-rating>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
-    <md-rating value="3" rating-label="التقييم"></md-rating>
-    <md-rating value="2.5" precision="0.5" show-value-label rating-label="المتوسط"></md-rating>
-    <md-rating value="4" readonly show-value-label rating-label="للقراءة فقط"></md-rating>
+    <awc-rating value="3" rating-label="التقييم"></awc-rating>
+    <awc-rating value="2.5" precision="0.5" show-value-label rating-label="المتوسط"></awc-rating>
+    <awc-rating value="4" readonly show-value-label rating-label="للقراءة فقط"></awc-rating>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl — the value label swaps sides, the glyph order does not"
@@ -637,13 +637,13 @@ both inside the same `dir="rtl"` container:
   html={`<div dir="rtl" style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">correct</span>
   <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
-    <md-rating value="2.5" precision="0.5" show-value-label rating-label="المتوسط"></md-rating>
-    <md-rating value="3" rating-label="التقييم"></md-rating>
+    <awc-rating value="2.5" precision="0.5" show-value-label rating-label="المتوسط"></awc-rating>
+    <awc-rating value="3" rating-label="التقييم"></awc-rating>
   </div>
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">wrong</span>
   <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
-    <md-rating dir="ltr" value="2.5" precision="0.5" show-value-label rating-label="المتوسط"></md-rating>
-    <md-rating dir="ltr" value="3" rating-label="التقييم"></md-rating>
+    <awc-rating dir="ltr" value="2.5" precision="0.5" show-value-label rating-label="المتوسط"></awc-rating>
+    <awc-rating dir="ltr" value="3" rating-label="التقييم"></awc-rating>
   </div>
 </div>`}
   label="Inherit dir, don't pin it — the wrong row is the reversed one, and its arrow keys disagree with it"
@@ -659,15 +659,15 @@ first row below is what you get with no attribute at all:
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
-  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;"><md-rating density="0" value="3" rating-label="Density 0"></md-rating><md-rating density="0" value="3.5" precision="0.5" show-value-label rating-label="Density 0 with label"></md-rating></div>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;"><awc-rating density="0" value="3" rating-label="Density 0"></awc-rating><awc-rating density="0" value="3.5" precision="0.5" show-value-label rating-label="Density 0 with label"></awc-rating></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
-  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;"><md-rating density="-1" value="3" rating-label="Density -1"></md-rating><md-rating density="-1" value="3.5" precision="0.5" show-value-label rating-label="Density -1 with label"></md-rating></div>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;"><awc-rating density="-1" value="3" rating-label="Density -1"></awc-rating><awc-rating density="-1" value="3.5" precision="0.5" show-value-label rating-label="Density -1 with label"></awc-rating></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;"><md-rating density="-2" value="3" rating-label="Density -2"></md-rating><md-rating density="-2" value="3.5" precision="0.5" show-value-label rating-label="Density -2 with label"></md-rating></div>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;"><awc-rating density="-2" value="3" rating-label="Density -2"></awc-rating><awc-rating density="-2" value="3.5" precision="0.5" show-value-label rating-label="Density -2 with label"></awc-rating></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
-  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;"><md-rating density="-3" value="3" rating-label="Density -3"></md-rating><md-rating density="-3" value="3.5" precision="0.5" show-value-label rating-label="Density -3 with label"></md-rating></div>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;"><awc-rating density="-3" value="3" rating-label="Density -3"></awc-rating><awc-rating density="-3" value="3.5" precision="0.5" show-value-label rating-label="Density -3 with label"></awc-rating></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;"><md-rating density="-4" value="3" rating-label="Density -4"></md-rating><md-rating density="-4" value="3.5" precision="0.5" show-value-label rating-label="Density -4 with label"></md-rating></div>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;"><awc-rating density="-4" value="3" rating-label="Density -4"></awc-rating><awc-rating density="-4" value="3.5" precision="0.5" show-value-label rating-label="Density -4 with label"></awc-rating></div>
 </div>`}
   label="Density 0 through -4 — glyph size and item gap both taper"
 />
@@ -699,11 +699,11 @@ reset the signal directly: `style="--md-sys-density-scale: 0"`.
 
 <ComponentDemo
   html={`<div dir="rtl" data-density="-2" style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
-  <md-rating value="3" rating-label="التقييم"></md-rating>
-  <md-rating value="2.5" precision="0.5" show-value-label rating-label="المتوسط"></md-rating>
-  <md-rating value="4" readonly show-value-label rating-label="للقراءة فقط"></md-rating>
-  <md-rating value="3" density="-4" rating-label="أكثر إحكاما"></md-rating>
-  <md-rating value="3" rating-label="افتراضي" style="--md-sys-density-scale: 0;"></md-rating>
+  <awc-rating value="3" rating-label="التقييم"></awc-rating>
+  <awc-rating value="2.5" precision="0.5" show-value-label rating-label="المتوسط"></awc-rating>
+  <awc-rating value="4" readonly show-value-label rating-label="للقراءة فقط"></awc-rating>
+  <awc-rating value="3" density="-4" rating-label="أكثر إحكاما"></awc-rating>
+  <awc-rating value="3" rating-label="افتراضي" style="--md-sys-density-scale: 0;"></awc-rating>
 </div>`}
   label="dir=rtl with data-density=-2: three inherit, one tightens to -4, one resets the signal to 0"
 />
@@ -731,8 +731,8 @@ rung; `0` is the default value, not an override. See
 | `--md-rating-icon-font-family` | Glyph font | Material Symbols |
 
 <ComponentDemo
-  html={`<md-rating value="4" icon="favorite" empty-icon="favorite" rating-label="Error toned" style="--md-rating-active-color: var(--md-sys-color-error); --md-rating-inactive-color: var(--md-sys-color-error-container);"></md-rating>
-<md-rating value="3" show-value-label rating-label="Wide gap" style="--md-rating-item-gap: 16px; --md-rating-item-size: 32px;"></md-rating>`}
+  html={`<awc-rating value="4" icon="favorite" empty-icon="favorite" rating-label="Error toned" style="--md-rating-active-color: var(--md-sys-color-error); --md-rating-inactive-color: var(--md-sys-color-error-container);"></awc-rating>
+<awc-rating value="3" show-value-label rating-label="Wide gap" style="--md-rating-item-gap: 16px; --md-rating-item-size: 32px;"></awc-rating>`}
   label="Themed instances"
   storyId="selection-rating--custom-css"
 />
@@ -742,9 +742,9 @@ custom properties follows the theme on its own:
 
 <ComponentDemo
   html={`<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;">
-  <md-rating value="4" rating-label="Untouched defaults"></md-rating>
-  <md-rating value="3.5" precision="0.5" show-value-label rating-label="Half steps"></md-rating>
-  <md-rating value="5" readonly rating-label="Read-only"></md-rating>
+  <awc-rating value="4" rating-label="Untouched defaults"></awc-rating>
+  <awc-rating value="3.5" precision="0.5" show-value-label rating-label="Half steps"></awc-rating>
+  <awc-rating value="5" readonly rating-label="Read-only"></awc-rating>
 </div>`}
   label="Untouched defaults — follows the page theme"
   storyId="selection-rating--dark-theme"
@@ -767,19 +767,19 @@ custom properties follows the theme on its own:
   .parts-rating::part(icon-filled) { filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
   .parts-rating::part(value-label) { font-variant-numeric: tabular-nums; font-weight: 700; }
 </style>
-<md-rating class="parts-rating" value="3" show-value-label rating-label="Styled parts"></md-rating>`}
+<awc-rating class="parts-rating" value="3" show-value-label rating-label="Styled parts"></awc-rating>`}
   label="items, icon-filled and value-label"
 />
 
 
 ## Related
 
-[`md-slider`](/components/slider/) ·
-[`md-icon-button`](/components/icon-button/) ·
-[`md-progress-indicator`](/components/progress-indicator/) ·
-[`md-badge`](/components/badge/) ·
-[`md-segmented-button`](/components/segmented-button/)
+[`awc-slider`](/components/slider/) ·
+[`awc-icon-button`](/components/icon-button/) ·
+[`awc-progress-indicator`](/components/progress-indicator/) ·
+[`awc-badge`](/components/badge/) ·
+[`awc-segmented-button`](/components/segmented-button/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-rating" />
+<LLMContext tag="awc-rating" />

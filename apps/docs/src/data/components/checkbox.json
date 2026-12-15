@@ -1,5 +1,5 @@
 {
-  "tag": "md-checkbox",
+  "tag": "awc-checkbox",
   "title": "Checkbox",
   "slug": "checkbox",
   "category": "Selection",
@@ -218,7 +218,7 @@
     }
   ],
   "dependencies": [
-    "md-ripple"
+    "awc-ripple"
   ],
   "dataTypes": [],
   "callableProps": [],

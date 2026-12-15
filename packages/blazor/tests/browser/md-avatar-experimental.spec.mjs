@@ -10,7 +10,7 @@ const missingImage = 'avatar-lab/missing.png';
 async function openAvatarLab(page, path = '/md-avatar-experimental') {
   await page.goto(path, { waitUntil: 'domcontentloaded' });
   await expect(page.getByTestId('runtime')).toHaveText('Server', { timeout: 120_000 });
-  await expect(page.locator('awc-shell[data-awc-kind="md-avatar"][data-awc-ready~="attached"]'))
+  await expect(page.locator('awc-shell[data-awc-kind="awc-avatar"][data-awc-ready~="attached"]'))
     .toHaveCount(3, { timeout: 120_000 });
 }
 
@@ -19,7 +19,7 @@ scenario('Experimental MdAvatar forwards initial and repeated image results and 
   try {
     const page = await context.newPage();
     await openAvatarLab(page);
-    const avatar = page.getByTestId('profile-avatar').locator('md-avatar');
+    const avatar = page.getByTestId('profile-avatar').locator('awc-avatar');
     const events = page.getByTestId('avatar-events');
     const image = avatar.locator('[part="image"]');
     const control = name => page.getByRole('button', { name, exact: true });
@@ -63,14 +63,14 @@ scenario('Experimental MdAvatar preserves accessibility, custom dimensions and C
     const page = await context.newPage();
     await openAvatarLab(page);
     const profile = page.getByTestId('profile-avatar');
-    const avatar = profile.locator('md-avatar');
+    const avatar = profile.locator('awc-avatar');
     const decorative = page.getByTestId('decorative-avatar');
     const control = name => page.getByRole('button', { name, exact: true });
 
     await expect(profile.getByRole('img', { name: 'Ada Lovelace' })).toBeVisible();
     await expect(avatar).toHaveAttribute('title', 'Profile avatar');
     await expect(page.getByRole('img', { name: 'Éva Marin' }).locator('[part="initials"]')).toHaveText('ÉVA');
-    await expect(decorative.locator('md-avatar')).toHaveAttribute('aria-hidden', 'true');
+    await expect(decorative.locator('awc-avatar')).toHaveAttribute('aria-hidden', 'true');
     await expect(decorative.locator('[part="icon"]')).toHaveText('person');
     await expect(decorative.getByRole('img')).toHaveCount(0);
 
@@ -135,7 +135,7 @@ scenario('Experimental MdAvatar ignores an obsolete response while a replacement
     });
     await openAvatarLab(page);
     await started.promise;
-    const avatar = page.getByTestId('profile-avatar').locator('md-avatar');
+    const avatar = page.getByTestId('profile-avatar').locator('awc-avatar');
     const previous = await avatar.locator('[part="image"]').elementHandle();
     await page.getByRole('button', { name: 'Load alternate image', exact: true }).click();
     await expect(page.getByTestId('avatar-events')).toHaveText('load: ' + graceImage);
@@ -185,7 +185,7 @@ scenario('Experimental MdAvatar retries the same source after a cross-origin ima
     const source = `http://127.0.0.1:${server.address().port}/photo.png`;
     await openAvatarLab(page, '/md-avatar-experimental?imageUrl=' + encodeURIComponent(source));
 
-    const avatar = page.getByTestId('profile-avatar').locator('md-avatar');
+    const avatar = page.getByTestId('profile-avatar').locator('awc-avatar');
     const events = page.getByTestId('avatar-events');
     const initial = 'load: ' + source;
     const toggle = page.getByRole('button', { name: 'Toggle anonymous image request' });

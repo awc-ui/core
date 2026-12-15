@@ -70,14 +70,14 @@ import {
         [title]="account()!.nickname"
         [subtitle]="t('banking.screen.account.subtitle')"
       >
-        <md-chip aside awcChip [labelKey]="account()!.kindKey" color="info"></md-chip>
-        <md-chip
+        <awc-chip aside awcChip [labelKey]="account()!.kindKey" color="info"></awc-chip>
+        <awc-chip
           aside
           variant="assist"
           appearance="outlined"
           color="secondary"
           [attr.label]="account()!.currency"
-        ></md-chip>
+        ></awc-chip>
 
         <div class="grid-2">
           <awc-panel [title]="t('banking.panel.details')">
@@ -151,13 +151,13 @@ import {
             @if (cards().length === 0) {
               <awc-empty-state [message]="t('banking.empty.cards')" />
             } @else {
-              <md-list
+              <awc-list
                 [attr.label]="t('banking.panel.cards')"
                 interaction-mode="navigation"
                 list-style="segmented"
               >
                 @for (card of cards(); track card.id) {
-                  <md-list-item
+                  <awc-list-item
                     type="link"
                     [attr.href]="withBase(route.cards())"
                     [attr.headline]="card.label"
@@ -166,21 +166,21 @@ import {
                     leading-icon="credit_card"
                   >
                     <span slot="trailing">
-                      <md-chip
+                      <awc-chip
                         awcChip
                         [labelKey]="card.stateKey"
                         [color]="cardColour(card.state)"
-                      ></md-chip>
+                      ></awc-chip>
                     </span>
-                  </md-list-item>
+                  </awc-list-item>
                 }
-              </md-list>
+              </awc-list>
             }
           </awc-panel>
         </div>
 
         <awc-panel [title]="t('banking.action.statement')">
-          <md-chip actions awcCount [value]="rows().length"></md-chip>
+          <awc-chip actions awcCount [value]="rows().length"></awc-chip>
           @if (days().length === 0) {
             <awc-empty-state [message]="t('banking.empty.transactions')" />
           } @else {
@@ -190,15 +190,15 @@ import {
                   <span><time awcDate [value]="day.date" format="long"></time></span>
                   <bdi awcFlow [value]="day.netEur"></bdi>
                 </div>
-                <md-list
+                <awc-list
                   [attr.label]="t.formatDate(day.date, 'long')"
                   interaction-mode="multi-action"
                   list-style="segmented"
                 >
                   @for (txn of day.rows; track txn.id) {
-                    <md-list-item awcStatementRow [txn]="txn" [showDate]="false"></md-list-item>
+                    <awc-list-item awcStatementRow [txn]="txn" [showDate]="false"></awc-list-item>
                   }
-                </md-list>
+                </awc-list>
               </div>
             }
           }

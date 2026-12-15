@@ -17,16 +17,16 @@ cover all four spec-canonical configurations, with debounced querying, a
 built-in voice affordance and an external trigger.
 
 <ComponentDemo
-  html={`<md-search placeholder="Search mail" style="max-inline-size: 480px;">
-  <md-avatar slot="trailing" initials="MV" size="small"></md-avatar>
-</md-search>`}
+  html={`<awc-search placeholder="Search mail" style="max-inline-size: 480px;">
+  <awc-avatar slot="trailing" initials="MV" size="small"></awc-avatar>
+</awc-search>`}
   label="Live preview"
   storyId="text-inputs-search--playground"
 />
 
 ## Install
 
-<ComponentSetup tag="md-search" example="" />
+<ComponentSetup tag="awc-search" example="" />
 
 ## When to use
 
@@ -40,10 +40,10 @@ built-in voice affordance and an external trigger.
 
 | Situation | Use instead |
 |---|---|
-| Filtering a list already on screen | [`md-text-field`](/components/text-field/) with a debounce |
-| Picking one known value | [`md-select`](/components/select/) / [`md-autocomplete`](/components/autocomplete/) |
-| Search as a secondary action in the header | [`md-app-bar`](/components/app-bar/)'s `search` variant |
-| A handful of preset filters | [`md-chip`](/components/chip/) |
+| Filtering a list already on screen | [`awc-text-field`](/components/text-field/) with a debounce |
+| Picking one known value | [`awc-select`](/components/select/) / [`awc-autocomplete`](/components/autocomplete/) |
+| Search as a secondary action in the header | [`awc-app-bar`](/components/app-bar/)'s `search` variant |
+| A handful of preset filters | [`awc-chip`](/components/chip/) |
 
 ## Variants
 
@@ -59,12 +59,12 @@ spec-canonical and all four are fully supported.
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">contained</span>
-  <md-search variant="contained" layout="docked" placeholder="Search mail" style="max-inline-size: 440px;"></md-search>
+  <awc-search variant="contained" layout="docked" placeholder="Search mail" style="max-inline-size: 440px;"></awc-search>
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">divided</span>
-  <md-search variant="divided" layout="docked" placeholder="Search mail" style="max-inline-size: 440px;"></md-search>
+  <awc-search variant="divided" layout="docked" placeholder="Search mail" style="max-inline-size: 440px;"></awc-search>
 </div>`}
-  htmlForCode={`<md-search variant="contained" placeholder="Search mail"></md-search>
-<md-search variant="divided" placeholder="Search mail"></md-search>`}
+  htmlForCode={`<awc-search variant="contained" placeholder="Search mail"></awc-search>
+<awc-search variant="divided" placeholder="Search mail"></awc-search>`}
   label="Contained and divided — click either to open it"
 />
 
@@ -76,7 +76,7 @@ spec-canonical and all four are fully supported.
 | `docked` | Anchored drawer under the bar, no scrim, no scroll lock | Desktop, and search beside other content |
 
 :::caution[`full-screen` is the default, not `docked`]
-A `md-search` with no `layout` renders a bare search **icon** at rest and takes
+A `awc-search` with no `layout` renders a bare search **icon** at rest and takes
 over the viewport when activated. If you want a resting bar with a drawer under
 it — the shape most desktop pages want — you must say `layout="docked"`.
 :::
@@ -92,7 +92,7 @@ you need the legacy resting bar entry point, or slot a custom control in
 When `open` is `true`, the results panel becomes an opaque surface that fills
 the **entire viewport** edge-to-edge (`inset: 0`,
 `--md-sys-color-surface-container-low`) and animates in. There is **no scrim** —
-the open/close transition matches `md-dialog`'s full-screen pattern: the surface
+the open/close transition matches `awc-dialog`'s full-screen pattern: the surface
 and the bar rise together from `translateY(30px)` to `0` while fading in (no
 dimmer, no scale, no container-grow, no gray bands). The bar floats on top of
 the surface. Behaviour differs by `variant`:
@@ -122,26 +122,26 @@ Tune contained full-screen spacing with `--md-search-fullscreen-bar-offset-block
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">contained</span>
-  <md-search variant="contained" layout="full-screen" placeholder="Search mail">
-    <md-list slot="results">
-      <md-list-item headline="Quarterly report.pdf" supporting-text="Shared folder"></md-list-item>
-      <md-list-item headline="Roadmap.key" supporting-text="Recent"></md-list-item>
-    </md-list>
-  </md-search>
+  <awc-search variant="contained" layout="full-screen" placeholder="Search mail">
+    <awc-list slot="results">
+      <awc-list-item headline="Quarterly report.pdf" supporting-text="Shared folder"></awc-list-item>
+      <awc-list-item headline="Roadmap.key" supporting-text="Recent"></awc-list-item>
+    </awc-list>
+  </awc-search>
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">divided</span>
-  <md-search variant="divided" layout="full-screen" placeholder="Search mail">
-    <md-list slot="results">
-      <md-list-item headline="Quarterly report.pdf" supporting-text="Shared folder"></md-list-item>
-      <md-list-item headline="Roadmap.key" supporting-text="Recent"></md-list-item>
-    </md-list>
-  </md-search>
+  <awc-search variant="divided" layout="full-screen" placeholder="Search mail">
+    <awc-list slot="results">
+      <awc-list-item headline="Quarterly report.pdf" supporting-text="Shared folder"></awc-list-item>
+      <awc-list-item headline="Roadmap.key" supporting-text="Recent"></awc-list-item>
+    </awc-list>
+  </awc-search>
 </div>`}
-  htmlForCode={`<md-search variant="contained" layout="full-screen" placeholder="Search mail">
-  <md-list slot="results">
-    <md-list-item headline="Quarterly report.pdf" supporting-text="Shared folder"></md-list-item>
-    <md-list-item headline="Roadmap.key" supporting-text="Recent"></md-list-item>
-  </md-list>
-</md-search>`}
+  htmlForCode={`<awc-search variant="contained" layout="full-screen" placeholder="Search mail">
+  <awc-list slot="results">
+    <awc-list-item headline="Quarterly report.pdf" supporting-text="Shared folder"></awc-list-item>
+    <awc-list-item headline="Roadmap.key" supporting-text="Recent"></awc-list-item>
+  </awc-list>
+</awc-search>`}
   label="Full-screen — click either icon to take over the viewport, Escape to close"
 />
 
@@ -166,26 +166,26 @@ component:
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">contained</span>
-  <md-search variant="contained" layout="docked" placeholder="Search mail" style="max-inline-size: 440px;">
-    <md-list slot="results">
-      <md-list-item headline="Quarterly report.pdf" supporting-text="Shared folder"></md-list-item>
-      <md-list-item headline="Roadmap.key" supporting-text="Recent"></md-list-item>
-    </md-list>
-  </md-search>
+  <awc-search variant="contained" layout="docked" placeholder="Search mail" style="max-inline-size: 440px;">
+    <awc-list slot="results">
+      <awc-list-item headline="Quarterly report.pdf" supporting-text="Shared folder"></awc-list-item>
+      <awc-list-item headline="Roadmap.key" supporting-text="Recent"></awc-list-item>
+    </awc-list>
+  </awc-search>
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">divided</span>
-  <md-search variant="divided" layout="docked" placeholder="Search mail" style="max-inline-size: 440px;">
-    <md-list slot="results">
-      <md-list-item headline="Quarterly report.pdf" supporting-text="Shared folder"></md-list-item>
-      <md-list-item headline="Roadmap.key" supporting-text="Recent"></md-list-item>
-    </md-list>
-  </md-search>
+  <awc-search variant="divided" layout="docked" placeholder="Search mail" style="max-inline-size: 440px;">
+    <awc-list slot="results">
+      <awc-list-item headline="Quarterly report.pdf" supporting-text="Shared folder"></awc-list-item>
+      <awc-list-item headline="Roadmap.key" supporting-text="Recent"></awc-list-item>
+    </awc-list>
+  </awc-search>
 </div>`}
-  htmlForCode={`<md-search layout="docked" placeholder="Search mail">
-  <md-list slot="results">
-    <md-list-item headline="Quarterly report.pdf" supporting-text="Shared folder"></md-list-item>
-    <md-list-item headline="Roadmap.key" supporting-text="Recent"></md-list-item>
-  </md-list>
-</md-search>`}
+  htmlForCode={`<awc-search layout="docked" placeholder="Search mail">
+  <awc-list slot="results">
+    <awc-list-item headline="Quarterly report.pdf" supporting-text="Shared folder"></awc-list-item>
+    <awc-list-item headline="Roadmap.key" supporting-text="Recent"></awc-list-item>
+  </awc-list>
+</awc-search>`}
   label="Docked — results drop under the bar, the page keeps scrolling"
 />
 
@@ -213,18 +213,18 @@ filling the trailing slot:
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">avatar</span>
-  <md-search layout="docked" placeholder="Search mail" style="max-inline-size:420px;"><md-avatar slot="trailing" name="Jane Doe" size="small"></md-avatar></md-search>
+  <awc-search layout="docked" placeholder="Search mail" style="max-inline-size:420px;"><awc-avatar slot="trailing" name="Jane Doe" size="small"></awc-avatar></awc-search>
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">one icon</span>
-  <md-search layout="docked" placeholder="Search mail" style="max-inline-size:420px;"><md-icon-button slot="trailing" icon="mic" aria-label="Voice search"></md-icon-button></md-search>
+  <awc-search layout="docked" placeholder="Search mail" style="max-inline-size:420px;"><awc-icon-button slot="trailing" icon="mic" aria-label="Voice search"></awc-icon-button></awc-search>
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">two icons</span>
-  <md-search layout="docked" placeholder="Search mail" style="max-inline-size:420px;"><md-icon-button slot="trailing" icon="mic" aria-label="Voice search"></md-icon-button><md-icon-button slot="trailing" icon="tune" aria-label="Filters"></md-icon-button></md-search>
+  <awc-search layout="docked" placeholder="Search mail" style="max-inline-size:420px;"><awc-icon-button slot="trailing" icon="mic" aria-label="Voice search"></awc-icon-button><awc-icon-button slot="trailing" icon="tune" aria-label="Filters"></awc-icon-button></awc-search>
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">icon + avatar</span>
-  <md-search layout="docked" placeholder="Search mail" style="max-inline-size:420px;"><md-icon-button slot="trailing" icon="mic" aria-label="Voice search"></md-icon-button><md-avatar slot="trailing" name="Jane Doe" size="small"></md-avatar></md-search>
+  <awc-search layout="docked" placeholder="Search mail" style="max-inline-size:420px;"><awc-icon-button slot="trailing" icon="mic" aria-label="Voice search"></awc-icon-button><awc-avatar slot="trailing" name="Jane Doe" size="small"></awc-avatar></awc-search>
 </div>`}
-  htmlForCode={`<md-search>
-  <md-icon-button slot="trailing" icon="mic" aria-label="Voice search"></md-icon-button>
-  <md-avatar slot="trailing" name="Jane Doe"></md-avatar>
-</md-search>`}
+  htmlForCode={`<awc-search>
+  <awc-icon-button slot="trailing" icon="mic" aria-label="Voice search"></awc-icon-button>
+  <awc-avatar slot="trailing" name="Jane Doe"></awc-avatar>
+</awc-search>`}
   label="The four canonical trailing clusters — all just slot content"
 />
 
@@ -244,14 +244,14 @@ while active. Recognition stops automatically on the final result, on
 `Escape`, or when the panel closes. Listen to the `mdVoice` event for the raw
 transcript stream, style the button via `::part(voice-button)`, or drive it
 programmatically with the `startVoice()` / `stopVoice()` methods. For a fully
-custom mic, slot your own `<md-icon-button slot="trailing">` instead.
+custom mic, slot your own `<awc-icon-button slot="trailing">` instead.
 
 <ComponentDemo
   html={`<div style="display:grid;gap:10px;inline-size:100%;max-inline-size:460px;">
-  <md-search data-voice layout="docked" voice-search placeholder="Search by voice"></md-search>
+  <awc-search data-voice layout="docked" voice-search placeholder="Search by voice"></awc-search>
   <output data-voice-log style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant); white-space: pre-line; min-block-size: 3.2em;">Click the mic and speak. Where the Web Speech API is unavailable the mic is not rendered at all.</output>
 </div>`}
-  htmlForCode={`<md-search layout="docked" voice-search placeholder="Search by voice"></md-search>`}
+  htmlForCode={`<awc-search layout="docked" voice-search placeholder="Search by voice"></awc-search>`}
   script={`
     var el = root.querySelector('[data-voice]');
     var log = root.querySelector('[data-voice-log]');
@@ -272,7 +272,7 @@ way to run a query.
 ## External trigger
 
 The built-in icon trigger and `slot="trigger"` both have to live **inside**
-`md-search`. When the opener belongs somewhere else on the page — an app-bar
+`awc-search`. When the opener belongs somewhere else on the page — an app-bar
 icon, an overflow menu item, a keyboard-shortcut hint — point `trigger-for` at
 it instead. The component **wires** that element rather than rendering it:
 
@@ -285,7 +285,7 @@ it instead. The component **wires** that element rather than rendering it:
   offers two ways in.
 
 Use a real button. Activation rides on `click`, which native buttons,
-`md-button` and `md-icon-button` already emit for `Enter` and `Space`.
+`awc-button` and `awc-icon-button` already emit for `Enter` and `Space`.
 
 :::tip[`triggerElement` wins over `trigger-for`]
 `trigger-for` is a selector resolved against the document, so it cannot reach a
@@ -295,31 +295,31 @@ precedence.
 :::
 
 ```html
-<md-icon-button id="app-bar-search" icon="search" aria-label="Search files"></md-icon-button>
-<md-search trigger-for="#app-bar-search"></md-search>
+<awc-icon-button id="app-bar-search" icon="search" aria-label="Search files"></awc-icon-button>
+<awc-search trigger-for="#app-bar-search"></awc-search>
 ```
 
 <ComponentDemo
   html={`<div style="display:flex;flex-direction:column;gap:12px;inline-size:100%;max-inline-size:480px;">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 4px 4px 16px;border-radius:16px;background:var(--md-sys-color-surface-container);">
     <span style="font:var(--md-sys-typescale-title-medium);color:var(--md-sys-color-on-surface);">Files</span>
-    <md-icon-button id="search-external-trigger" icon="search" aria-label="Search files"></md-icon-button>
+    <awc-icon-button id="search-external-trigger" icon="search" aria-label="Search files"></awc-icon-button>
   </div>
-  <md-search trigger-for="#search-external-trigger" layout="docked" placeholder="Search files">
-    <md-list slot="results">
-      <md-list-item headline="Quarterly report.pdf" supporting-text="Shared folder"></md-list-item>
-      <md-list-item headline="Roadmap.key" supporting-text="Recent"></md-list-item>
-    </md-list>
-  </md-search>
+  <awc-search trigger-for="#search-external-trigger" layout="docked" placeholder="Search files">
+    <awc-list slot="results">
+      <awc-list-item headline="Quarterly report.pdf" supporting-text="Shared folder"></awc-list-item>
+      <awc-list-item headline="Roadmap.key" supporting-text="Recent"></awc-list-item>
+    </awc-list>
+  </awc-search>
 </div>`}
-  htmlForCode={`<md-icon-button id="app-bar-search" icon="search" aria-label="Search files"></md-icon-button>
+  htmlForCode={`<awc-icon-button id="app-bar-search" icon="search" aria-label="Search files"></awc-icon-button>
 
-<md-search trigger-for="#app-bar-search" layout="docked" placeholder="Search files">
-  <md-list slot="results">
-    <md-list-item headline="Quarterly report.pdf"></md-list-item>
-    <md-list-item headline="Roadmap.key"></md-list-item>
-  </md-list>
-</md-search>`}
+<awc-search trigger-for="#app-bar-search" layout="docked" placeholder="Search files">
+  <awc-list slot="results">
+    <awc-list-item headline="Quarterly report.pdf"></awc-list-item>
+    <awc-list-item headline="Roadmap.key"></awc-list-item>
+  </awc-list>
+</awc-search>`}
   label="An app-bar icon button drives a search that renders nothing at rest"
   react={`import { useState } from 'react';
 import { MdSearch, MdIconButton, MdList, MdListItem } from '@awc-ui/react';
@@ -348,14 +348,14 @@ export function FileSearch() {
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: \`
-    <md-icon-button #trigger icon="search" aria-label="Search files"></md-icon-button>
+    <awc-icon-button #trigger icon="search" aria-label="Search files"></awc-icon-button>
 
-    <md-search [triggerElement]="trigger" layout="docked" placeholder="Search files">
-      <md-list slot="results">
-        <md-list-item headline="Quarterly report.pdf"></md-list-item>
-        <md-list-item headline="Roadmap.key"></md-list-item>
-      </md-list>
-    </md-search>
+    <awc-search [triggerElement]="trigger" layout="docked" placeholder="Search files">
+      <awc-list slot="results">
+        <awc-list-item headline="Quarterly report.pdf"></awc-list-item>
+        <awc-list-item headline="Roadmap.key"></awc-list-item>
+      </awc-list>
+    </awc-search>
   \`,
 })
 export class FileSearchComponent {}`}
@@ -366,29 +366,29 @@ const trigger = ref<HTMLElement | null>(null);
 </script>
 
 <template>
-  <md-icon-button ref="trigger" icon="search" aria-label="Search files" />
+  <awc-icon-button ref="trigger" icon="search" aria-label="Search files" />
 
   <!-- camelCase: triggerElement is a property with no attribute form, so a
        kebab binding would be written out as a useless string attribute. -->
-  <md-search :triggerElement="trigger" layout="docked" placeholder="Search files">
-    <md-list slot="results">
-      <md-list-item headline="Quarterly report.pdf" />
-      <md-list-item headline="Roadmap.key" />
-    </md-list>
-  </md-search>
+  <awc-search :triggerElement="trigger" layout="docked" placeholder="Search files">
+    <awc-list slot="results">
+      <awc-list-item headline="Quarterly report.pdf" />
+      <awc-list-item headline="Roadmap.key" />
+    </awc-list>
+  </awc-search>
 </template>`}
   svelte={`<script lang="ts">
   let trigger: HTMLElement;
 </script>
 
-<md-icon-button bind:this={trigger} icon="search" aria-label="Search files"></md-icon-button>
+<awc-icon-button bind:this={trigger} icon="search" aria-label="Search files"></awc-icon-button>
 
-<md-search triggerElement={trigger} layout="docked" placeholder="Search files">
-  <md-list slot="results">
-    <md-list-item headline="Quarterly report.pdf"></md-list-item>
-    <md-list-item headline="Roadmap.key"></md-list-item>
-  </md-list>
-</md-search>`}
+<awc-search triggerElement={trigger} layout="docked" placeholder="Search files">
+  <awc-list slot="results">
+    <awc-list-item headline="Quarterly report.pdf"></awc-list-item>
+    <awc-list-item headline="Roadmap.key"></awc-list-item>
+  </awc-list>
+</awc-search>`}
 />
 
 ## States
@@ -398,15 +398,15 @@ const trigger = ref<HTMLElement | null>(null);
 | Enabled | Container: `--md-sys-color-surface-container-high` |
 | Hover | State layer at `--md-sys-state-hover-state-layer-opacity` |
 | Focus | No state-layer wash — the layer is zeroed and a `--md-search-focus-indicator-color` ring is drawn instead (3px at 2px offset, keyboard-only). The bar's side inset springs from 24px → 12px (Expressive motion) |
-| Pressed | `md-ripple` plus state layer at `--md-search-pressed-state-layer-opacity` (literal `0.1`) |
+| Pressed | `awc-ripple` plus state layer at `--md-search-pressed-state-layer-opacity` (literal `0.1`) |
 | Disabled | Bar at 38% opacity, ripple disabled, input disabled |
 
 <ComponentDemo
   html={`<div style="display:grid; gap:20px; max-inline-size:420px;">
-  <md-search layout="docked" placeholder="Enabled"></md-search>
-  <md-search layout="docked" placeholder="With a value" value="material design"></md-search>
-  <md-search layout="docked" placeholder="Loading" value="design" loading></md-search>
-  <md-search layout="docked" placeholder="Disabled" disabled></md-search>
+  <awc-search layout="docked" placeholder="Enabled"></awc-search>
+  <awc-search layout="docked" placeholder="With a value" value="material design"></awc-search>
+  <awc-search layout="docked" placeholder="Loading" value="design" loading></awc-search>
+  <awc-search layout="docked" placeholder="Disabled" disabled></awc-search>
 </div>`}
   label="Enabled, populated, loading and disabled"
 />
@@ -428,7 +428,7 @@ const trigger = ref<HTMLElement | null>(null);
 
 <ComponentDemo
   html={`<div style="display:grid; gap:10px; max-inline-size:460px;">
-  <md-search data-ev layout="docked" placeholder="Search the docs…" debounce="300"></md-search>
+  <awc-search data-ev layout="docked" placeholder="Search the docs…" debounce="300"></awc-search>
   <output data-ev-log style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant); white-space: pre-line; min-block-size: 7em;">Type, press Enter, then clear — oldest first. Watch mdSearch lag mdInput by the 300ms debounce.</output>
 </div>`}
   script={`
@@ -450,7 +450,7 @@ const trigger = ref<HTMLElement | null>(null);
     root.addEventListener('mdClear', function () { push('mdClear'); });
   `}
   label="Every event, live — mdInput fires per keystroke, mdSearch after the debounce"
-  htmlCode={`<md-search id="docs-search" layout="docked" debounce="300" placeholder="Search the docs…"></md-search>
+  htmlCode={`<awc-search id="docs-search" layout="docked" debounce="300" placeholder="Search the docs…"></awc-search>
 
 <script type="module">
   const search = document.getElementById('docs-search');
@@ -495,7 +495,7 @@ export function DocsSearch() {
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: \`
-    <md-search
+    <awc-search
       layout="docked"
       debounce="300"
       placeholder="Search the docs…"
@@ -503,7 +503,7 @@ export function DocsSearch() {
       (mdSearch)="onSearch($event)"
       (mdSubmit)="onSubmit($event)"
       (mdClear)="onClear()"
-    ></md-search>
+    ></awc-search>
   \`,
 })
 export class DocsSearchComponent {
@@ -520,7 +520,7 @@ function onClear() { console.log('cleared'); }
 </script>
 
 <template>
-  <md-search
+  <awc-search
     layout="docked"
     debounce="300"
     placeholder="Search the docs…"
@@ -537,7 +537,7 @@ function onClear() { console.log('cleared'); }
   function onClear() { console.log('cleared'); }
 </script>
 
-<md-search
+<awc-search
   layout="docked"
   debounce="300"
   placeholder="Search the docs…"
@@ -586,9 +586,9 @@ box, so the trailing cluster never jumps.
 
 <ComponentDemo
   html={`<div style="display:grid; gap:10px; max-inline-size:460px;">
-  <md-search data-async layout="docked" placeholder="Search fruit…" debounce="300" results-label="{count} results available">
+  <awc-search data-async layout="docked" placeholder="Search fruit…" debounce="300" results-label="{count} results available">
     <div slot="results" data-async-results style="padding:8px 0;"></div>
-  </md-search>
+  </awc-search>
   <output data-async-log style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant); white-space: pre-line; min-block-size: 2.6em;">Type “a” — the fetch is faked with a 700ms delay so the loading indicator is visible.</output>
 </div>`}
   script={`
@@ -613,16 +613,16 @@ box, so the trailing cluster never jumps.
         var hits = FRUIT.filter(function (f) { return f.toLowerCase().indexOf(query.toLowerCase()) === 0; });
         el.loading = false;
         box.innerHTML = hits.length
-          ? hits.map(function (h) { return '<md-list-item headline="' + h + '"></md-list-item>'; }).join('')
+          ? hits.map(function (h) { return '<awc-list-item headline="' + h + '"></awc-list-item>'; }).join('')
           : '<div style="padding:12px 16px; opacity:.7;">No results</div>';
         log.textContent = 'Resolved ' + hits.length + ' result(s) for ' + JSON.stringify(query) + '.';
       }, 700);
     });
   `}
   label="Debounced fetch with a loading indicator and out-of-order guard"
-  htmlCode={`<md-search id="product-search" layout="docked" debounce="300" throttle="1000" placeholder="Search products">
-  <md-list slot="results" id="product-results"></md-list>
-</md-search>
+  htmlCode={`<awc-search id="product-search" layout="docked" debounce="300" throttle="1000" placeholder="Search products">
+  <awc-list slot="results" id="product-results"></awc-list>
+</awc-search>
 
 <script type="module">
   const search = document.getElementById('product-search');
@@ -689,7 +689,7 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
   imports: [CommonModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: \`
-    <md-search
+    <awc-search
       layout="docked"
       debounce="300"
       throttle="1000"
@@ -697,10 +697,10 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
       placeholder="Search products"
       (mdSearch)="onSearch($event)"
     >
-      <md-list slot="results">
-        <md-list-item *ngFor="let row of rows" [headline]="row"></md-list-item>
-      </md-list>
-    </md-search>
+      <awc-list slot="results">
+        <awc-list-item *ngFor="let row of rows" [headline]="row"></awc-list-item>
+      </awc-list>
+    </awc-search>
   \`,
 })
 export class ProductSearchComponent {
@@ -739,7 +739,7 @@ async function onSearch(e: CustomEvent) {
 </script>
 
 <template>
-  <md-search
+  <awc-search
     layout="docked"
     debounce="300"
     throttle="1000"
@@ -747,10 +747,10 @@ async function onSearch(e: CustomEvent) {
     placeholder="Search products"
     @mdSearch="onSearch"
   >
-    <md-list slot="results">
-      <md-list-item v-for="row in rows" :key="row" :headline="row" />
-    </md-list>
-  </md-search>
+    <awc-list slot="results">
+      <awc-list-item v-for="row in rows" :key="row" :headline="row" />
+    </awc-list>
+  </awc-search>
 </template>`}
   svelte={`<script lang="ts">
   let rows: string[] = [];
@@ -769,7 +769,7 @@ async function onSearch(e: CustomEvent) {
   }
 </script>
 
-<md-search
+<awc-search
   layout="docked"
   debounce="300"
   throttle="1000"
@@ -777,12 +777,12 @@ async function onSearch(e: CustomEvent) {
   placeholder="Search products"
   on:mdSearch={onSearch}
 >
-  <md-list slot="results">
+  <awc-list slot="results">
     {#each rows as row (row)}
-      <md-list-item headline={row}></md-list-item>
+      <awc-list-item headline={row}></awc-list-item>
     {/each}
-  </md-list>
-</md-search>`}
+  </awc-list>
+</awc-search>`}
 />
 
 ## API Reference
@@ -805,7 +805,7 @@ when a document selector can reach the opener.
   the visible hint and the accessible name should differ. `aria-expanded`
   mirrors `open` and `aria-controls` points to the results panel.
 - **Result announcements.** Render suggestions with
-  [`md-list`](/components/list/) + `md-list-item` so screen readers announce
+  [`awc-list`](/components/list/) + `awc-list-item` so screen readers announce
   them as a list. A visually-hidden polite live region (`role="status"`,
   `part="status"`) announces the count whenever the slotted list changes while
   the panel is open. Customize with `results-label` (`{count}` token) and
@@ -839,14 +839,14 @@ and `Escape` to close. A screen reader announces the row count from the hidden
 live region as the list changes.
 
 <ComponentDemo
-  html={`<md-search layout="docked" placeholder="Search contacts" input-aria-label="Search contacts" results-label="{count} contacts available" style="max-inline-size:460px;">
-  <md-icon-button slot="trailing" icon="tune" aria-label="Filters"></md-icon-button>
-  <md-list slot="results">
-    <md-list-item headline="Amelia Novak" supporting-text="amelia@example.com"></md-list-item>
-    <md-list-item headline="Bruno Sadiq" supporting-text="bruno@example.com"></md-list-item>
-    <md-list-item headline="Carmen Diaz" supporting-text="carmen@example.com"></md-list-item>
-  </md-list>
-</md-search>`}
+  html={`<awc-search layout="docked" placeholder="Search contacts" input-aria-label="Search contacts" results-label="{count} contacts available" style="max-inline-size:460px;">
+  <awc-icon-button slot="trailing" icon="tune" aria-label="Filters"></awc-icon-button>
+  <awc-list slot="results">
+    <awc-list-item headline="Amelia Novak" supporting-text="amelia@example.com"></awc-list-item>
+    <awc-list-item headline="Bruno Sadiq" supporting-text="bruno@example.com"></awc-list-item>
+    <awc-list-item headline="Carmen Diaz" supporting-text="carmen@example.com"></awc-list-item>
+  </awc-list>
+</awc-search>`}
   label="Keyboard and screen-reader behaviour"
 />
 
@@ -864,16 +864,16 @@ with no consumer-side adjustment. See [RTL](/behaviour/rtl/).
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
-  <div dir="ltr"><md-search layout="docked" placeholder="Search mail" style="max-inline-size: 440px;"><md-avatar slot="trailing" initials="AL" size="small"></md-avatar></md-search></div>
+  <div dir="ltr"><awc-search layout="docked" placeholder="Search mail" style="max-inline-size: 440px;"><awc-avatar slot="trailing" initials="AL" size="small"></awc-avatar></awc-search></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
-  <div dir="rtl"><md-search layout="docked" placeholder="بحث في البريد" style="max-inline-size: 440px;"><md-avatar slot="trailing" initials="AL" size="small"></md-avatar></md-search></div>
+  <div dir="rtl"><awc-search layout="docked" placeholder="بحث في البريد" style="max-inline-size: 440px;"><awc-avatar slot="trailing" initials="AL" size="small"></awc-avatar></awc-search></div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl — leading and trailing swap"
 />
 
 ### Every density rung
 
-`md-search` takes a local `density` rung (`-1` … `-4`) and also honours a global
+`awc-search` takes a local `density` rung (`-1` … `-4`) and also honours a global
 `data-density` ancestor; a local `-1` … `-4` rung wins over the inherited one.
 `0` is the undensified baseline you get when nothing sets a rung. Each rung
 takes 4px off the bar (`56px` at `0`, floor `40px`), 4px off the leading /
@@ -885,15 +885,15 @@ trailing tap targets (`48px` at `0`, floor `32px`), 1px off the icon glyphs
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
-  <md-search layout="docked" density="0" placeholder="Search mail" style="max-inline-size:420px;"></md-search>
+  <awc-search layout="docked" density="0" placeholder="Search mail" style="max-inline-size:420px;"></awc-search>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
-  <md-search layout="docked" density="-1" placeholder="Search mail" style="max-inline-size:420px;"></md-search>
+  <awc-search layout="docked" density="-1" placeholder="Search mail" style="max-inline-size:420px;"></awc-search>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-  <md-search layout="docked" density="-2" placeholder="Search mail" style="max-inline-size:420px;"></md-search>
+  <awc-search layout="docked" density="-2" placeholder="Search mail" style="max-inline-size:420px;"></awc-search>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
-  <md-search layout="docked" density="-3" placeholder="Search mail" style="max-inline-size:420px;"></md-search>
+  <awc-search layout="docked" density="-3" placeholder="Search mail" style="max-inline-size:420px;"></awc-search>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <md-search layout="docked" density="-4" placeholder="Search mail" style="max-inline-size:420px;"></md-search>
+  <awc-search layout="docked" density="-4" placeholder="Search mail" style="max-inline-size:420px;"></awc-search>
 </div>`}
   label="Density 0 through -4 — bar height, tap targets, glyphs and input type all taper"
 />
@@ -909,9 +909,9 @@ pointer-first, information-dense surfaces.
 
 <ComponentDemo
   html={`<div dir="rtl" data-density="-2" style="display:flex;flex-direction:column;gap:16px;inline-size:100%;max-inline-size:460px;">
-  <md-search layout="docked" placeholder="بحث في البريد"><md-avatar slot="trailing" initials="AL" size="small"></md-avatar></md-search>
-  <md-search layout="docked" density="-4" placeholder="بحث في الملفات"><md-avatar slot="trailing" initials="AL" size="small"></md-avatar></md-search>
-  <md-search layout="docked" style="--md-sys-density-scale: 0;" placeholder="بحث في الصور"><md-avatar slot="trailing" initials="AL" size="small"></md-avatar></md-search>
+  <awc-search layout="docked" placeholder="بحث في البريد"><awc-avatar slot="trailing" initials="AL" size="small"></awc-avatar></awc-search>
+  <awc-search layout="docked" density="-4" placeholder="بحث في الملفات"><awc-avatar slot="trailing" initials="AL" size="small"></awc-avatar></awc-search>
+  <awc-search layout="docked" style="--md-sys-density-scale: 0;" placeholder="بحث في الصور"><awc-avatar slot="trailing" initials="AL" size="small"></awc-avatar></awc-search>
 </div>`}
   label="dir=rtl with data-density=-2 — the second bar tightens further with density=-4, the third resets to the baseline with --md-sys-density-scale: 0"
 />
@@ -919,23 +919,23 @@ pointer-first, information-dense surfaces.
 :::caution[`density="0"` is not an opt-out]
 No component defines a `[density="0"]` rule — the token layer leaves it out on
 purpose, so `0` means "inherit whatever the ancestor says". A
-`<md-search density="0">` inside `data-density="-2"` still renders at `-2`. To
+`<awc-search density="0">` inside `data-density="-2"` still renders at `-2`. To
 reset a subtree, set `--md-sys-density-scale: 0` directly.
 :::
 
 <ComponentDemo
-  html={`<md-search layout="docked" placeholder="Rechercher dans les messages" input-aria-label="Rechercher" results-label="{count} résultats disponibles" no-results-label="Aucun résultat" loading-label="Recherche en cours" style="max-inline-size: 460px;">
-  <md-icon-button slot="trailing" icon="mic" aria-label="Recherche vocale"></md-icon-button>
-</md-search>`}
-  htmlForCode={`<md-search
+  html={`<awc-search layout="docked" placeholder="Rechercher dans les messages" input-aria-label="Rechercher" results-label="{count} résultats disponibles" no-results-label="Aucun résultat" loading-label="Recherche en cours" style="max-inline-size: 460px;">
+  <awc-icon-button slot="trailing" icon="mic" aria-label="Recherche vocale"></awc-icon-button>
+</awc-search>`}
+  htmlForCode={`<awc-search
   placeholder="Rechercher dans les messages"
   input-aria-label="Rechercher"
   results-label="{count} résultats disponibles"
   no-results-label="Aucun résultat"
   loading-label="Recherche en cours"
 >
-  <md-icon-button slot="trailing" icon="mic" aria-label="Recherche vocale"></md-icon-button>
-</md-search>`}
+  <awc-icon-button slot="trailing" icon="mic" aria-label="Recherche vocale"></awc-icon-button>
+</awc-search>`}
   label="Localized placeholder, announcement strings and affordance names"
 />
 
@@ -1028,9 +1028,9 @@ instead.
 
 <ComponentDemo
   html={`<div style="display:flex;flex-direction:column;gap:20px;inline-size:100%;">
-  <md-search layout="docked" placeholder="Default" style="max-inline-size: 440px;"></md-search>
-  <md-search layout="docked" placeholder="Squared and short" style="max-inline-size: 440px; --md-search-container-shape: 8px; --md-search-container-height: 44px; --md-search-icon-button-size: 40px;"></md-search>
-  <md-search layout="docked" placeholder="Branded" style="max-inline-size: 440px; --md-search-container-color: var(--md-sys-color-primary-container); --md-search-input-color: var(--md-sys-color-on-primary-container);"></md-search>
+  <awc-search layout="docked" placeholder="Default" style="max-inline-size: 440px;"></awc-search>
+  <awc-search layout="docked" placeholder="Squared and short" style="max-inline-size: 440px; --md-search-container-shape: 8px; --md-search-container-height: 44px; --md-search-icon-button-size: 40px;"></awc-search>
+  <awc-search layout="docked" placeholder="Branded" style="max-inline-size: 440px; --md-search-container-color: var(--md-sys-color-primary-container); --md-search-input-color: var(--md-sys-color-on-primary-container);"></awc-search>
 </div>`}
   label="Themed instances — shape, height, tap-target size and a branded bar"
 />
@@ -1039,9 +1039,9 @@ Every default resolves through an `md-sys-color` role, so a bar that sets no
 custom properties follows the theme on its own.
 
 <ComponentDemo
-  html={`<md-search layout="docked" placeholder="Untouched defaults" style="max-inline-size: 460px;">
-  <md-avatar slot="trailing" initials="AL" size="small"></md-avatar>
-</md-search>`}
+  html={`<awc-search layout="docked" placeholder="Untouched defaults" style="max-inline-size: 460px;">
+  <awc-avatar slot="trailing" initials="AL" size="small"></awc-avatar>
+</awc-search>`}
   label="Untouched defaults — follows the page theme"
 />
 
@@ -1070,11 +1070,11 @@ press response and the bar settle land at the same instant.
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:4.5rem;opacity:.7;font-size:.8rem;font-family:ui-monospace,monospace;">default</span>
-  <md-search layout="docked" placeholder="24 → 12px" style="max-inline-size:440px;"></md-search>
+  <awc-search layout="docked" placeholder="24 → 12px" style="max-inline-size:440px;"></awc-search>
   <span style="inline-size:4.5rem;opacity:.7;font-size:.8rem;font-family:ui-monospace,monospace;">theatrical</span>
-  <md-search layout="docked" placeholder="48 → 12px" style="max-inline-size:440px; --md-search-expand-inset: 48px; --md-search-expand-focused-inset: 12px; --md-search-expand-duration: 350ms;"></md-search>
+  <awc-search layout="docked" placeholder="48 → 12px" style="max-inline-size:440px; --md-search-expand-inset: 48px; --md-search-expand-focused-inset: 12px; --md-search-expand-duration: 350ms;"></awc-search>
   <span style="inline-size:4.5rem;opacity:.7;font-size:.8rem;font-family:ui-monospace,monospace;">no expand</span>
-  <md-search layout="docked" placeholder="Fixed margin" style="max-inline-size:440px; --md-search-expand-inset: 12px; --md-search-expand-focused-inset: 12px;"></md-search>
+  <awc-search layout="docked" placeholder="Fixed margin" style="max-inline-size:440px; --md-search-expand-inset: 12px; --md-search-expand-focused-inset: 12px;"></awc-search>
 </div>`}
   label="Expansion — focus each bar and watch the side margins spring"
   storyId="text-inputs-search--expressive-expansion"
@@ -1082,7 +1082,7 @@ press response and the bar settle land at the same instant.
 
 ```css
 /* Calmer, no overshoot — falls back to the standard M3 emphasized curve. */
-md-search.calm {
+awc-search.calm {
   --md-search-expand-easing: var(--md-sys-motion-easing-emphasized);
   --md-search-expand-duration: 400ms;
 }
@@ -1099,11 +1099,11 @@ effect on `full-screen` (already edge-to-edge).
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:4.5rem;opacity:.7;font-size:.8rem;font-family:ui-monospace,monospace;">default</span>
-  <md-search layout="docked" placeholder="Search"></md-search>
+  <awc-search layout="docked" placeholder="Search"></awc-search>
   <span style="inline-size:4.5rem;opacity:.7;font-size:.8rem;font-family:ui-monospace,monospace;">full-width</span>
-  <md-search layout="docked" full-width placeholder="Search"></md-search>
+  <awc-search layout="docked" full-width placeholder="Search"></awc-search>
 </div>`}
-  htmlForCode={`<md-search layout="docked" full-width placeholder="Search"></md-search>`}
+  htmlForCode={`<awc-search layout="docked" full-width placeholder="Search"></awc-search>`}
   label="full-width — zeroes both expand insets, so the bar and drawer bleed to the container edges"
 />
 
@@ -1111,7 +1111,7 @@ effect on `full-screen` (already edge-to-edge).
 available by zeroing both insets directly:
 
 ```css
-md-search.bleed {
+awc-search.bleed {
   --md-search-expand-inset: 0;
   --md-search-expand-focused-inset: 0;
 }
@@ -1120,9 +1120,9 @@ md-search.bleed {
 ### Scrollable results
 
 :::caution[The panel has no surface of its own]
-No background, no rounded corners, no elevation — `md-search` is a positioning
+No background, no rounded corners, no elevation — `awc-search` is a positioning
 and dialog wrapper. Style the element you put in `slot="results"` (usually
-[`md-list`](/components/list/)) to provide the visible surface.
+[`awc-list`](/components/list/)) to provide the visible surface.
 :::
 
 Long lists scroll inside an inner viewport (`part="results-viewport"`) so the
@@ -1132,16 +1132,16 @@ scrollbar stays aligned with the slotted surface. Cap the scroll area with
 `--md-search-container-height`.
 
 <ComponentDemo
-  html={`<md-search layout="docked" open value="Eli" placeholder="Search contacts" style="max-inline-size:440px; --md-search-panel-max-block-size: 220px;">
-  <md-list slot="results">
-    <md-list-item headline="Eli Bassi"></md-list-item>
-    <md-list-item headline="Elias Fournier"></md-list-item>
-    <md-list-item headline="Elif Demir"></md-list-item>
-    <md-list-item headline="Elijah Mensah"></md-list-item>
-    <md-list-item headline="Elisa Moretti"></md-list-item>
-    <md-list-item headline="Ellis Ward"></md-list-item>
-  </md-list>
-</md-search>`}
+  html={`<awc-search layout="docked" open value="Eli" placeholder="Search contacts" style="max-inline-size:440px; --md-search-panel-max-block-size: 220px;">
+  <awc-list slot="results">
+    <awc-list-item headline="Eli Bassi"></awc-list-item>
+    <awc-list-item headline="Elias Fournier"></awc-list-item>
+    <awc-list-item headline="Elif Demir"></awc-list-item>
+    <awc-list-item headline="Elijah Mensah"></awc-list-item>
+    <awc-list-item headline="Elisa Moretti"></awc-list-item>
+    <awc-list-item headline="Ellis Ward"></awc-list-item>
+  </awc-list>
+</awc-search>`}
   label="Capped drawer — results scroll inside the panel"
 />
 
@@ -1158,16 +1158,16 @@ fades to turn off.
 
 <ComponentDemo
   html={`<style>
-  md-search.branded::part(bar) { border: 2px solid var(--md-sys-color-primary); }
-  md-search.branded::part(input) { font-weight: 600; }
-  md-search.branded::part(clear-button) { color: var(--md-sys-color-error); }
+  awc-search.branded::part(bar) { border: 2px solid var(--md-sys-color-primary); }
+  awc-search.branded::part(input) { font-weight: 600; }
+  awc-search.branded::part(clear-button) { color: var(--md-sys-color-error); }
 </style>
-<md-search class="branded" layout="docked" value="invoice" placeholder="Search files" style="max-inline-size:440px; --md-search-container-color: var(--md-sys-color-surface-container-low);"></md-search>`}
+<awc-search class="branded" layout="docked" value="invoice" placeholder="Search files" style="max-inline-size:440px; --md-search-container-color: var(--md-sys-color-surface-container-low);"></awc-search>`}
   label="CSS parts and custom-property overrides"
 />
 
 ```css
-md-search::part(bar) {
+awc-search::part(bar) {
   border: 2px solid var(--md-sys-color-primary);
 }
 ```
@@ -1175,14 +1175,14 @@ md-search::part(bar) {
 
 ## Related
 
-[`md-app-bar`](/components/app-bar/) ·
-[`md-autocomplete`](/components/autocomplete/) ·
-[`md-text-field`](/components/text-field/) ·
-[`md-select`](/components/select/) ·
-[`md-list`](/components/list/) ·
-[`md-chip`](/components/chip/) ·
-[`md-icon-button`](/components/icon-button/)
+[`awc-app-bar`](/components/app-bar/) ·
+[`awc-autocomplete`](/components/autocomplete/) ·
+[`awc-text-field`](/components/text-field/) ·
+[`awc-select`](/components/select/) ·
+[`awc-list`](/components/list/) ·
+[`awc-chip`](/components/chip/) ·
+[`awc-icon-button`](/components/icon-button/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-search" />
+<LLMContext tag="awc-search" />

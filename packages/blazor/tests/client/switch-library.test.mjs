@@ -15,14 +15,14 @@ const binding = { generation: 0, revision: 0 };
 test("Switch keeps native submission text independent through edit, submit, and history repair", async t => {
   const { window } = new JSDOM(
     `<form><span id="label">Send updates</span>
-      <awc-shell data-awc-kind="md-switch" data-awc-mode="shell" data-awc-ready="mounting"
-          data-awc-attach="yes" data-awc-id="${id}"><md-switch></md-switch></awc-shell>
+      <awc-shell data-awc-kind="awc-switch" data-awc-mode="shell" data-awc-ready="mounting"
+          data-awc-attach="yes" data-awc-id="${id}"><awc-switch></awc-switch></awc-shell>
     </form>`,
     { url: "https://example.test/", pretendToBeVisual: true },
   );
   t.after(() => window.close());
   const form = window.document.querySelector("form");
-  const host = form.querySelector("md-switch");
+  const host = form.querySelector("awc-switch");
   class NativeSwitch extends window.HTMLElement {
     value = "on";
     #selected = false;
@@ -35,7 +35,7 @@ test("Switch keeps native submission text independent through edit, submit, and 
 
     set checked(_value) { assert.fail("Switch must never write the checked property"); }
   }
-  window.customElements.define("md-switch", NativeSwitch);
+  window.customElements.define("awc-switch", NativeSwitch);
   host.setAttribute("role", "switch");
   host.setAttribute("aria-checked", "false");
   submitFlushFeature.install({ window });
@@ -50,7 +50,7 @@ test("Switch keeps native submission text independent through edit, submit, and 
       host.setAttribute("data-awc-motion-ready", "");
       apply();
     } },
-  }, { tag: "md-switch", ...metadata["md-switch"] });
+  }, { tag: "awc-switch", ...metadata["awc-switch"] });
   let stateVersion = 1;
   let finishEdit;
   const send = (type, fields) => library.receive(id, channel, { type, stateVersion: ++stateVersion, ...fields });

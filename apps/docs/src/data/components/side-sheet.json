@@ -1,5 +1,5 @@
 {
-  "tag": "md-side-sheet",
+  "tag": "awc-side-sheet",
   "title": "Side Sheet",
   "slug": "side-sheet",
   "category": "Containment",
@@ -234,7 +234,7 @@
     }
   ],
   "dependencies": [
-    "md-icon-button"
+    "awc-icon-button"
   ],
   "dataTypes": [],
   "callableProps": [],

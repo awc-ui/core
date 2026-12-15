@@ -48,7 +48,7 @@ const portfolio = computed(() =>
 </script>
 
 <template>
-  <md-card variant="outlined" full-width class="surface-card fact-card">
+  <awc-card variant="outlined" full-width class="surface-card fact-card">
     <div v-if="client" class="stack">
       <div class="row">
         <ClientRoleChip :role="client.role" />
@@ -135,5 +135,5 @@ const portfolio = computed(() =>
         </Fact>
       </dl>
     </div>
-  </md-card>
+  </awc-card>
 </template>

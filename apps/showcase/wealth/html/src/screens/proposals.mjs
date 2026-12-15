@@ -4,16 +4,16 @@
  * Three panels, in the order an advisor works in them — the same three the
  * React build renders, and in its DOM shape:
  *
- *   1. THE BUILDER — `md-stepper` driving a four-step advice document, on the
- *      PAGE and not in a dialog: step 1 opens `md-date-picker` and
- *      `md-time-picker`, and each of those IS its own modal, so wrapping the
- *      stepper in a dialog would nest dialogs. The single `md-dialog` on this
+ *   1. THE BUILDER — `awc-stepper` driving a four-step advice document, on the
+ *      PAGE and not in a dialog: step 1 opens `awc-date-picker` and
+ *      `awc-time-picker`, and each of those IS its own modal, so wrapping the
+ *      stepper in a dialog would nest dialogs. The single `awc-dialog` on this
  *      screen is the submit confirmation.
  *   2. THE BOOK — every proposal through the kit's selector, paged five to a
  *      page exactly like React; the other rows ride in a `<template>` so the
  *      live DOM holds the same five rows React's does.
  *   3. THE TRAIL — the picked proposal's five stages as a READ-ONLY
- *      `md-stepper` whose states come from the kit's `stepState` map. One trail
+ *      `awc-stepper` whose states come from the kit's `stepState` map. One trail
  *      per proposal waits in a `<template>`; the live panel starts as the
  *      empty state, which is what React renders before a row is clicked.
  *
@@ -24,7 +24,7 @@
  * enhancement in `src/client/proposals-book.mjs` and
  * `src/client/proposal-builder.mjs`: filtering, sorting, paging, row → trail,
  * and the entire stepper flow (validation, veto, submit ladder, undo,
- * restart). The md-* form controls render nothing without the runtime anyway,
+ * restart). The awc-* form controls render nothing without the runtime anyway,
  * so unlike the tables nothing readable is lost by leaving their wiring to the
  * script.
  *
@@ -138,7 +138,7 @@ const DEFAULT_ROWS_PER_PAGE = 5;
 /* ------------------------------------------------------------ picker labels */
 
 /**
- * Every localizable prop of `md-date-picker`, resolved — the port of the React
+ * Every localizable prop of `awc-date-picker`, resolved — the port of the React
  * build's `proposal-copy.ts` bundles. The picker ships an English default for
  * twenty-odd props; leaving any of them unset ships English into a translated
  * page. Bundling them keeps the call site readable and means the set cannot
@@ -170,7 +170,7 @@ function datePickerLabels(t) {
   };
 }
 
-/** The same for `md-time-picker`. `{min}` / `{max}` stay in the range messages. */
+/** The same for `awc-time-picker`. `{min}` / `{max}` stay in the range messages. */
 function timePickerLabels(t) {
   return {
     'headline-input-label': t('wealth.proposal.time.headlineInput'),
@@ -274,17 +274,17 @@ export function proposalsScreen(t, locale) {
       total: totals.proposalCount,
     }),
     crumbs: crumbsFor(path),
-    actions: html`<md-tooltip${attrs({
+    actions: html`<awc-tooltip${attrs({
       'data-book-clear-tooltip': true,
       text: t('wealth.proposal.filter.noneActive'),
       position: 'bottom',
-    })}><md-button${attrs({
+    })}><awc-button${attrs({
       'data-book-clear': true,
       variant: 'text',
       size: 'sm',
       icon: 'filter_alt_off',
       'soft-disabled': true,
-    })}>${t('wealth.action.clearFilters')}</md-button></md-tooltip>`,
+    })}>${t('wealth.action.clearFilters')}</awc-button></awc-tooltip>`,
     children,
   });
 }
@@ -327,7 +327,7 @@ function bookPanel(t, everyProposal) {
    * make the same filter behave differently in each of the three languages.
    * The facet flags are stamped from the kit's own thresholds at build time.
    */
-  const row = (proposal) => html`<md-table-row${attrs({
+  const row = (proposal) => html`<awc-table-row${attrs({
     value: proposal.id,
     clickable: true,
     'data-status': proposal.status,
@@ -340,11 +340,11 @@ function bookPanel(t, everyProposal) {
     'data-sort-createddate': proposal.createdDate,
     'data-sort-daysopen': proposal.daysOpen,
   })}>
-    <md-table-cell>${proposal.id}</md-table-cell>
-    <md-table-cell ellipsis>${proposal.householdName}</md-table-cell>
-    <md-table-cell>${proposalTypeChip(t, proposal.type)}</md-table-cell>
-    <md-table-cell>${proposalStatusChip(t, proposal.status)}</md-table-cell>
-    <md-table-cell>
+    <awc-table-cell>${proposal.id}</awc-table-cell>
+    <awc-table-cell ellipsis>${proposal.householdName}</awc-table-cell>
+    <awc-table-cell>${proposalTypeChip(t, proposal.type)}</awc-table-cell>
+    <awc-table-cell>${proposalStatusChip(t, proposal.status)}</awc-table-cell>
+    <awc-table-cell>
       <!-- Two facts, no arithmetic: how many stages are done, and the name of
            the one it is sitting in. -->
       <span class="with-dot">
@@ -356,38 +356,38 @@ function bookPanel(t, everyProposal) {
           name: t(proposal.steps[proposal.currentStepIndex].nameKey),
         })}</span>
       </span>
-    </md-table-cell>
-    <md-table-cell numeric>${money(t, proposal.estimatedValue)}</md-table-cell>
-    <md-table-cell>${dateText(t, proposal.createdDate)}</md-table-cell>
-    <md-table-cell numeric>${num(t, proposal.daysOpen)}</md-table-cell>
-    <md-table-cell ellipsis>${proposal.advisorName}</md-table-cell>
-  </md-table-row>`;
+    </awc-table-cell>
+    <awc-table-cell numeric>${money(t, proposal.estimatedValue)}</awc-table-cell>
+    <awc-table-cell>${dateText(t, proposal.createdDate)}</awc-table-cell>
+    <awc-table-cell numeric>${num(t, proposal.daysOpen)}</awc-table-cell>
+    <awc-table-cell ellipsis>${proposal.advisorName}</awc-table-cell>
+  </awc-table-row>`;
 
   return panel({
     title: t('wealth.proposal.table.title'),
     subtitle: t('wealth.proposal.table.hint'),
-    actions: html`<md-chip${attrs({
+    actions: html`<awc-chip${attrs({
       'data-book-count': true,
       variant: 'assist',
       appearance: 'outlined',
       color: 'primary',
       label: t.formatNumber(everyProposal.length, { maximumFractionDigits: 0 }),
-    })}></md-chip>`,
+    })}></awc-chip>`,
     children: html`<div class="table-host">
-      <!-- md-table-container WRAPS md-table — the toolbar goes in its top slot
+      <!-- awc-table-container WRAPS awc-table — the toolbar goes in its top slot
            and the pagination in its bottom slot, both OUTSIDE the scroll
            region. The facet set is a SECOND top child, not one more thing in
            the toolbar's actions slot: the toolbar is a single non-wrapping
            flex row and four chips do not survive it; the container's top part
            is a flex column, so this stacks under the toolbar and wraps on its
            own line when the panel is narrow. -->
-      <md-table-container variant="outlined" max-height="60vh">
-        <md-table-toolbar${attrs({
+      <awc-table-container variant="outlined" max-height="60vh">
+        <awc-table-toolbar${attrs({
           slot: 'top',
           headline: t('wealth.proposal.table.title'),
           'supporting-text': t('wealth.proposal.table.hint'),
         })}>
-          <md-select${attrs({
+          <awc-select${attrs({
             'data-book-status': true,
             slot: 'actions',
             variant: 'outlined',
@@ -399,13 +399,13 @@ function bookPanel(t, everyProposal) {
             'no-options-text': t('wealth.empty.proposals'),
           })}>
             ${STATUS_FILTERS.map(
-              (option) => html`<md-select-option${attrs({
+              (option) => html`<awc-select-option${attrs({
                 value: option,
                 label: t(`wealth.proposalStatus.${option}`),
-              })}></md-select-option>`,
+              })}></awc-select-option>`,
             )}
-          </md-select>
-        </md-table-toolbar>
+          </awc-select>
+        </awc-table-toolbar>
 
         <div${attrs({
           slot: 'top',
@@ -415,16 +415,16 @@ function bookPanel(t, everyProposal) {
           'aria-label': t('wealth.proposal.filter.group'),
         })}>
           ${FACETS.map(
-            (facet) => html`<md-chip${attrs({
+            (facet) => html`<awc-chip${attrs({
               'data-facet': facet.id,
               variant: 'filter',
               appearance: 'outlined',
               label: t(facet.labelKey),
-            })}></md-chip>`,
+            })}></awc-chip>`,
           )}
         </div>
 
-        <md-table${attrs({
+        <awc-table${attrs({
           'data-book-table': true,
           'column-template': layout.columns,
           'min-width': layout.minWidth,
@@ -437,29 +437,29 @@ function bookPanel(t, everyProposal) {
           'row-offset': 0,
           'row-count': everyProposal.length,
         })}>
-          <md-table-head>
-            <md-table-row rowgroup="head">
+          <awc-table-head>
+            <awc-table-row rowgroup="head">
               ${sortableHead.map(
-                (column) => html`<md-table-cell head scope="col"${attrs({ numeric: column.numeric || undefined })}>${
+                (column) => html`<awc-table-cell head scope="col"${attrs({ numeric: column.numeric || undefined })}>${
                   column.key
-                    ? html`<md-table-sort-label${attrs({
+                    ? html`<awc-table-sort-label${attrs({
                         column: column.key,
                         'default-order': column.order,
-                      })}>${column.label}</md-table-sort-label>`
+                      })}>${column.label}</awc-table-sort-label>`
                     : column.label
-                }</md-table-cell>`,
+                }</awc-table-cell>`,
               )}
-            </md-table-row>
-          </md-table-head>
+            </awc-table-row>
+          </awc-table-head>
 
-          <md-table-body>${everyProposal.slice(0, DEFAULT_ROWS_PER_PAGE).map(row)}</md-table-body>
+          <awc-table-body>${everyProposal.slice(0, DEFAULT_ROWS_PER_PAGE).map(row)}</awc-table-body>
 
           <div slot="empty">${emptyState(t, t('wealth.empty.proposals'), {
             attributes: { 'data-book-empty': true },
           })}</div>
-        </md-table>
+        </awc-table>
 
-        <md-table-pagination${attrs({
+        <awc-table-pagination${attrs({
           slot: 'bottom',
           count: everyProposal.length,
           page: 0,
@@ -473,8 +473,8 @@ function bookPanel(t, everyProposal) {
           'label-next-page': t('wealth.table.nextPage'),
           'label-last-page': t('wealth.table.lastPage'),
           'label-all': t('wealth.table.all'),
-        })}></md-table-pagination>
-      </md-table-container>
+        })}></awc-table-pagination>
+      </awc-table-container>
       <!-- The whole book, parked where the document tree cannot see it. A
            template's content is inert, so this page holds exactly the five
            live rows React's does while the client script has all seven to
@@ -509,9 +509,9 @@ function trailPanel(t, proposals) {
     children: html`<div class="stack">
       <!-- readonly — this trail REPORTS where the proposal is; it does not
            move it. nav="false" removes the Back / Continue bar, and the
-           fixture's own StepState vocabulary maps onto md-step's through the
+           fixture's own StepState vocabulary maps onto awc-step's through the
            kit's stepState, never a ternary here. -->
-      <md-stepper${attrs({
+      <awc-stepper${attrs({
         active: proposal.currentStepIndex,
         nav: 'false',
         readonly: true,
@@ -526,15 +526,15 @@ function trailPanel(t, proposals) {
       })}>
         ${proposal.steps.map((step) => {
           const state = stepState[step.state];
-          return html`<md-step${attrs({
+          return html`<awc-step${attrs({
             label: t(step.nameKey),
             description: t(step.stateKey),
             completed: state === 'complete',
             error: state === 'error',
             'error-text': state === 'error' ? t(step.stateKey) : undefined,
-          })}></md-step>`;
+          })}></awc-step>`;
         })}
-      </md-stepper>
+      </awc-stepper>
 
       <dl class="dl">
         ${fact(t('wealth.table.id'), proposal.id)}
@@ -630,7 +630,7 @@ function builderPanel(t) {
   return html`${panel({
     title: t('wealth.proposal.builder.title'),
     subtitle: t('wealth.proposal.builder.hint'),
-    children: html`<md-stepper${attrs({
+    children: html`<awc-stepper${attrs({
         'data-builder': true,
         'data-config': JSON.stringify(config),
         active: 0,
@@ -648,7 +648,7 @@ function builderPanel(t) {
           proposed,
           byId,
         })}
-      </md-stepper>
+      </awc-stepper>
 
       ${householdTemplates(t, households)}
       ${submittedTemplate(t)}
@@ -660,7 +660,7 @@ function builderPanel(t) {
 
   ${progressTemplate(t)}
 
-  <md-snackbar${attrs({
+  <awc-snackbar${attrs({
     'data-builder-snackbar': true,
     class: 'wealth-snackbar',
     message: t('wealth.proposal.submitted'),
@@ -668,14 +668,14 @@ function builderPanel(t) {
     position: 'bottom',
     'auto-hide-duration': 6000,
     'dismiss-label': t('wealth.action.close'),
-  })}></md-snackbar>`;
+  })}></awc-snackbar>`;
 }
 
 /* ------------------------------------------------------------------ step 1 */
 
 /** The four re-keyed fragments, rendered for one household. */
 function clientSelect(t, household, clients) {
-  return html`<md-select${attrs({
+  return html`<awc-select${attrs({
     'data-field': 'client',
     variant: 'outlined',
     name: 'clientId',
@@ -689,17 +689,17 @@ function clientSelect(t, household, clients) {
     required: true,
   })}>
     ${clients.map(
-      (member) => html`<md-select-option${attrs({
+      (member) => html`<awc-select-option${attrs({
         value: member.id,
         label: member.name,
         'supporting-text': t(member.roleKey),
-      })}></md-select-option>`,
+      })}></awc-select-option>`,
     )}
-  </md-select>`;
+  </awc-select>`;
 }
 
 function goalSelect(t, household, goals) {
-  return html`<md-select${attrs({
+  return html`<awc-select${attrs({
     'data-field': 'goal',
     variant: 'outlined',
     name: 'goalId',
@@ -712,18 +712,18 @@ function goalSelect(t, household, goals) {
     'full-width': true,
   })}>
     ${goals.map(
-      (goal) => html`<md-select-option${attrs({
+      (goal) => html`<awc-select-option${attrs({
         value: goal.id,
         label: t(goal.typeKey),
         'data-months': goal.monthsRemaining,
         'supporting-text': t('wealth.goal.monthsRemaining', { count: goal.monthsRemaining }),
-      })}></md-select-option>`,
+      })}></awc-select-option>`,
     )}
-  </md-select>`;
+  </awc-select>`;
 }
 
 function reviewDatePicker(t, household) {
-  return html`<md-date-picker${attrs({
+  return html`<awc-date-picker${attrs({
     'data-field': 'date',
     name: 'reviewDate',
     label: t('wealth.proposal.field.reviewDate'),
@@ -736,11 +736,11 @@ function reviewDatePicker(t, household) {
     clearable: true,
     required: true,
     ...datePickerLabels(t),
-  })}></md-date-picker>`;
+  })}></awc-date-picker>`;
 }
 
 function stepClient(t, { households, first, firstClients, firstGoals }) {
-  return html`<md-step${attrs({
+  return html`<awc-step${attrs({
     label: t('wealth.proposal.step.client'),
     description: t('wealth.proposal.step.clientHint'),
     editable: true,
@@ -749,7 +749,7 @@ function stepClient(t, { households, first, firstClients, firstGoals }) {
       <div class="grid-2">
         <!-- No value attribute at all: the field owns its text, exactly as the
              React build renders no value prop. -->
-        <md-text-field${attrs({
+        <awc-text-field${attrs({
           'data-field': 'title',
           variant: 'outlined',
           name: 'proposalTitle',
@@ -758,9 +758,9 @@ function stepClient(t, { households, first, firstClients, firstGoals }) {
           'reserve-supporting-space': true,
           'max-length': 80,
           required: true,
-        })}></md-text-field>
+        })}></awc-text-field>
 
-        <md-select${attrs({
+        <awc-select${attrs({
           'data-field': 'household',
           variant: 'outlined',
           name: 'householdId',
@@ -773,13 +773,13 @@ function stepClient(t, { households, first, firstClients, firstGoals }) {
           required: true,
         })}>
           ${households.map(
-            (option) => html`<md-select-option${attrs({
+            (option) => html`<awc-select-option${attrs({
               value: option.id,
               label: option.name,
               'supporting-text': t(option.segmentKey),
-            })}></md-select-option>`,
+            })}></awc-select-option>`,
           )}
-        </md-select>
+        </awc-select>
       </div>
 
       <div class="grid-2">
@@ -787,8 +787,8 @@ function stepClient(t, { households, first, firstClients, firstGoals }) {
         ${goalSelect(t, first, firstGoals)}
       </div>
 
-      <!-- Five mutually exclusive options, all visible — md-radio, not a
-           select. md-radio has no slot, so each one is wrapped in a native
+      <!-- Five mutually exclusive options, all visible — awc-radio, not a
+           select. awc-radio has no slot, so each one is wrapped in a native
            label, and the GROUP's name comes from the wrapper. One delegated
            listener serves the set: mdChange bubbles and is composed, and a
            composed event retargets to the shadow host carrying the value. -->
@@ -802,13 +802,13 @@ function stepClient(t, { households, first, firstClients, firstGoals }) {
         <div class="row">
           ${PROPOSAL_TYPES.map(
             (option, index) => html`<label class="row" style="cursor: pointer">
-              <md-radio${attrs({
+              <awc-radio${attrs({
                 name: 'proposalType',
                 value: option,
                 checked: index === 0,
                 required: true,
                 'value-missing-label': t('wealth.proposal.error.step1'),
-              })}></md-radio>
+              })}></awc-radio>
               <span>${t(`wealth.proposalType.${option}`)}</span>
             </label>`,
           )}
@@ -820,7 +820,7 @@ function stepClient(t, { households, first, firstClients, firstGoals }) {
       <div class="grid-2">
         ${reviewDatePicker(t, first)}
 
-        <md-time-picker${attrs({
+        <awc-time-picker${attrs({
           'data-field': 'time',
           name: 'reviewTime',
           label: t('wealth.proposal.field.reviewTime'),
@@ -833,10 +833,10 @@ function stepClient(t, { households, first, firstClients, firstGoals }) {
           responsive: true,
           required: true,
           ...timePickerLabels(t),
-        })}></md-time-picker>
+        })}></awc-time-picker>
       </div>
     </div>
-  </md-step>`;
+  </awc-step>`;
 }
 
 /* ------------------------------------------------------------------ step 2 */
@@ -850,7 +850,7 @@ function riskFacts(t, household) {
 }
 
 function stepRisk(t, { first }) {
-  return html`<md-step${attrs({
+  return html`<awc-step${attrs({
     label: t('wealth.proposal.step.risk'),
     description: t('wealth.proposal.step.riskHint'),
     editable: true,
@@ -859,11 +859,11 @@ function stepRisk(t, { first }) {
          left, what the advisor thinks of it on the right — the React build's
          reading order, kept exactly. -->
     <div class="grid-2">
-      <md-card variant="outlined" full-width class="surface-card step-card">
+      <awc-card variant="outlined" full-width class="surface-card step-card">
         <div class="stack form-stack">
           <div class="stack">
             <p class="field-label">${t('wealth.proposal.field.horizon')}</p>
-            <md-slider${attrs({
+            <awc-slider${attrs({
               'data-field': 'horizon',
               name: 'horizonMonths',
               'aria-label': t('wealth.proposal.field.horizon'),
@@ -874,7 +874,7 @@ function stepRisk(t, { first }) {
               size: 'md',
               'value-indicator': true,
               'value-text': t('wealth.unit.months', { value: HORIZON_DEFAULT }),
-            })}></md-slider>
+            })}></awc-slider>
             ${fieldNote(t('wealth.proposal.field.horizonHint'), 'horizon')}
           </div>
 
@@ -885,23 +885,23 @@ function stepRisk(t, { first }) {
             <p class="field-label">${t('wealth.proposal.field.constraints')}</p>
             ${INSTRUMENT_TYPES.map(
               (instrumentType) => html`<label class="row" style="cursor: pointer">
-                <md-checkbox${attrs({ name: 'excludedTypes', value: instrumentType })}></md-checkbox>
+                <awc-checkbox${attrs({ name: 'excludedTypes', value: instrumentType })}></awc-checkbox>
                 <span>${t(`wealth.instrumentType.${instrumentType}`)}</span>
               </label>`,
             )}
             ${fieldNote(t('wealth.proposal.field.constraintsHint'), 'constraints')}
           </div>
         </div>
-      </md-card>
+      </awc-card>
 
-      <md-card variant="outlined" full-width class="surface-card step-card">
+      <awc-card variant="outlined" full-width class="surface-card step-card">
         <div class="stack form-stack">
           <div class="stack">
             <p class="field-label">${t('wealth.proposal.field.conviction')}</p>
-            <!-- A subjective score on a small scale — md-rating, away from a
+            <!-- A subjective score on a small scale — awc-rating, away from a
                  slider. Its getLabel is a FUNCTION prop; the client script
                  assigns it, which is this build's useElementProps. -->
-            <md-rating${attrs({
+            <awc-rating${attrs({
               'data-field': 'conviction',
               name: 'conviction',
               max: CONVICTION_MAX,
@@ -909,7 +909,7 @@ function stepRisk(t, { first }) {
               size: 'lg',
               'show-value-label': true,
               'rating-label': t('wealth.proposal.field.conviction'),
-            })}></md-rating>
+            })}></awc-rating>
             ${fieldNote(t('wealth.proposal.field.convictionHint'), 'conviction')}
           </div>
 
@@ -918,16 +918,16 @@ function stepRisk(t, { first }) {
             <!-- An immediate setting with no save step — a switch. It
                  re-screens the universe the moment it flips. -->
             <label class="row" style="cursor: pointer">
-              <md-switch${attrs({ 'data-field': 'esg', name: 'esgScreening', icons: true })}></md-switch>
+              <awc-switch${attrs({ 'data-field': 'esg', name: 'esgScreening', icons: true })}></awc-switch>
               <span>${t('wealth.proposal.field.esgHint')}</span>
             </label>
 
             ${riskFacts(t, first)}
           </div>
         </div>
-      </md-card>
+      </awc-card>
     </div>
-  </md-step>`;
+  </awc-step>`;
 }
 
 /* ------------------------------------------------------------------ step 3 */
@@ -938,7 +938,7 @@ function weightField(t, { assetClass, target, actual }) {
     ${assetClassChip(t, assetClass)}
     <!-- style: percent keeps the VALUE a fraction, the fixture's convention
          for every ratio, so 0.35 renders as 35% with no multiplication. -->
-    <md-number-field${attrs({
+    <awc-number-field${attrs({
       'data-class': assetClass,
       variant: 'outlined',
       name: `weight-${assetClass}`,
@@ -954,7 +954,7 @@ function weightField(t, { assetClass, target, actual }) {
       'format-options': '{"style":"percent","maximumFractionDigits":1}',
       'increment-label': t('wealth.proposal.field.weight'),
       'decrement-label': t('wealth.proposal.field.weight'),
-    })}></md-number-field>
+    })}></awc-number-field>
     <p class="muted">
       ${t('wealth.table.actual')} ${percent(t, actual, { digits: 1 })}
       · ${t('wealth.proposal.alloc.mandateTarget')} ${percent(t, target, { digits: 1 })}
@@ -977,7 +977,7 @@ function weightsGrid(t, household, allocation, targets) {
 function stepAllocation(t, { first, firstAllocation, firstTargets, firstPortfolio, proposedCount }) {
   const total = draftMathsTotal(firstTargets);
 
-  return html`<md-step${attrs({
+  return html`<awc-step${attrs({
     label: t('wealth.proposal.step.allocation'),
     description: t('wealth.proposal.step.allocationHint'),
     editable: true,
@@ -986,17 +986,17 @@ function stepAllocation(t, { first, firstAllocation, firstTargets, firstPortfoli
          on one line, the row a reader actually wants, and the total that
          judges them sits directly underneath. -->
     <div class="stack form-stack">
-      <md-card variant="outlined" full-width class="surface-card step-card">
+      <awc-card variant="outlined" full-width class="surface-card step-card">
         <div class="stack">
           <p class="field-label">${t('wealth.proposal.alloc.title')}</p>
           <p class="muted">${t('wealth.proposal.alloc.hint')}</p>
           ${weightsGrid(t, first, firstAllocation, firstTargets)}
         </div>
-      </md-card>
+      </awc-card>
 
-      <md-card variant="outlined" full-width class="surface-card step-card">
+      <awc-card variant="outlined" full-width class="surface-card step-card">
         <div class="stack">
-          <!-- A read-only value inside a known range — md-meter, nothing here
+          <!-- A read-only value inside a known range — awc-meter, nothing here
                is loading. driftColor is literally the right map: the distance
                from a balanced book IS a drift. The client script re-derives
                value, colour and value-text as the weights move. -->
@@ -1010,13 +1010,13 @@ function stepAllocation(t, { first, firstAllocation, firstTargets, firstPortfoli
           <dl class="dl">
             ${fact(
               t('wealth.proposal.summary.instruments'),
-              html`<md-chip${attrs({
+              html`<awc-chip${attrs({
                 'data-sum': 'instrument-count',
                 variant: 'assist',
                 appearance: 'outlined',
                 color: 'primary',
                 label: t.formatNumber(proposedCount, { maximumFractionDigits: 0 }),
-              })}></md-chip>`,
+              })}></awc-chip>`,
             )}
             ${fact(
               t('wealth.kpi.aum.short'),
@@ -1026,7 +1026,7 @@ function stepAllocation(t, { first, firstAllocation, firstTargets, firstPortfoli
             )}
           </dl>
         </div>
-      </md-card>
+      </awc-card>
 
       <div class="stack">
         <p class="field-label">${t('wealth.proposal.instruments.title')}</p>
@@ -1034,7 +1034,7 @@ function stepAllocation(t, { first, firstAllocation, firstTargets, firstPortfoli
              so they arrive from the client script — this build's
              useElementProps. The four mover glyphs stay at their defaults
              because the stylesheet mirrors them under dir="rtl". -->
-        <md-transfer-list${attrs({
+        <awc-transfer-list${attrs({
           'data-field': 'transfer',
           'source-title': t('wealth.proposal.transfer.source'),
           'target-title': t('wealth.proposal.transfer.target'),
@@ -1050,11 +1050,11 @@ function stepAllocation(t, { first, firstAllocation, firstTargets, firstPortfoli
           density: '-1',
           'full-width': true,
           style: '--md-transfer-list-height: 360px',
-        })}></md-transfer-list>
+        })}></awc-transfer-list>
         ${fieldNote(t('wealth.proposal.instruments.hint'), 'instruments')}
       </div>
     </div>
-  </md-step>`;
+  </awc-step>`;
 }
 
 /* ------------------------------------------------------------------ step 4 */
@@ -1065,7 +1065,7 @@ function stepSign(t, { first, firstClients, firstTargets, firstPortfolio, propos
     .map((id) => byId.get(id))
     .filter((instrument) => instrument !== undefined);
 
-  return html`<md-step${attrs({
+  return html`<awc-step${attrs({
     label: t('wealth.proposal.step.sign'),
     description: t('wealth.proposal.step.signHint'),
   })}>
@@ -1073,7 +1073,7 @@ function stepSign(t, { first, firstClients, firstTargets, firstPortfolio, propos
          right. The code stays at the foot of the summary card — it belongs to
          the thing it signs. -->
     <div class="grid-wide">
-      <md-card variant="outlined" full-width class="surface-card step-card">
+      <awc-card variant="outlined" full-width class="surface-card step-card">
         <div class="stack">
           <p class="field-label">${t('wealth.proposal.summary.title')}</p>
           <p class="muted">${t('wealth.proposal.summary.hint')}</p>
@@ -1084,13 +1084,13 @@ function stepSign(t, { first, firstClients, firstTargets, firstPortfolio, propos
             ${fact(t('wealth.proposal.field.client'), html`<span${attrs({ 'data-sum': 'client' })}>${clientName || '—'}</span>`)}
             ${fact(
               t('wealth.proposal.field.type'),
-              html`<md-chip${attrs({
+              html`<awc-chip${attrs({
                 'data-sum': 'type',
                 variant: 'assist',
                 appearance: 'outlined',
                 color: 'secondary',
                 label: t(`wealth.proposalType.${PROPOSAL_TYPES[0]}`),
-              })}></md-chip>`,
+              })}></awc-chip>`,
             )}
             ${fact(t('wealth.proposal.field.objective'), html`<span${attrs({ 'data-sum': 'objective' })}>${t('wealth.common.none')}</span>`)}
             ${fact(t('wealth.proposal.summary.meeting'), html`<span${attrs({ 'data-sum': 'meeting' })}>${dateText(t, first.nextReviewDate)}</span>`)}
@@ -1116,12 +1116,12 @@ function stepSign(t, { first, firstClients, firstTargets, firstPortfolio, propos
           </div>
 
           <div class="sign-block">
-            <!-- A one-time code goes in md-otp-field, never a row of text
+            <!-- A one-time code goes in awc-otp-field, never a row of text
                  fields. NO error attribute, deliberately: a partly-typed code
                  is not a mistake, so the message arrives as supporting text in
                  the line the hint already occupies. What actually enforces the
                  rule is next-disabled on the stepper. -->
-            <md-otp-field${attrs({
+            <awc-otp-field${attrs({
               'data-field': 'otp',
               name: 'confirmationCode',
               length: CODE_LENGTH,
@@ -1135,27 +1135,27 @@ function stepSign(t, { first, firstClients, firstTargets, firstPortfolio, propos
               'incomplete-label': t('wealth.proposal.error.code'),
               'reserve-supporting-space': true,
               required: true,
-            })}></md-otp-field>
+            })}></awc-otp-field>
           </div>
         </div>
-      </md-card>
+      </awc-card>
 
-      <md-card variant="outlined" full-width class="surface-card step-card">
+      <awc-card variant="outlined" full-width class="surface-card step-card">
         <div class="stack">
           <div class="row row--between">
             <p class="field-label">${t('wealth.proposal.summary.instruments')}</p>
-            <md-chip${attrs({
+            <awc-chip${attrs({
               'data-sum': 'instrument-count',
               variant: 'assist',
               appearance: 'outlined',
               color: 'primary',
               label: t.formatNumber(proposed.length, { maximumFractionDigits: 0 }),
-            })}></md-chip>
+            })}></awc-chip>
           </div>
           <!-- A vertical set of records, not a table. -->
-          <md-list${attrs({ 'data-sum-instruments': true, 'aria-label': t('wealth.proposal.summary.instruments') })}>
+          <awc-list${attrs({ 'data-sum-instruments': true, 'aria-label': t('wealth.proposal.summary.instruments') })}>
             ${instruments.slice(0, SUMMARY_LIST_LIMIT).map(
-              (instrument) => html`<md-list-item${attrs({
+              (instrument) => html`<awc-list-item${attrs({
                 lines: 2,
                 headline: instrument.name,
                 'supporting-text': t('wealth.proposal.instruments.meta', {
@@ -1163,18 +1163,18 @@ function stepSign(t, { first, firstClients, firstTargets, firstPortfolio, propos
                   assetClass: t(instrument.assetClassKey),
                   currency: instrument.currency,
                 }),
-              })}></md-list-item>`,
+              })}></awc-list-item>`,
             )}
-          </md-list>
+          </awc-list>
           ${instruments.length > SUMMARY_LIST_LIMIT
             ? html`<p class="muted"${attrs({ 'data-sum-more': true })}>${t('wealth.common.more', {
                 count: instruments.length - SUMMARY_LIST_LIMIT,
               })}</p>`
             : null}
         </div>
-      </md-card>
+      </awc-card>
     </div>
-  </md-step>`;
+  </awc-step>`;
 }
 
 /* ------------------------------------------------- templates and side pieces */
@@ -1217,18 +1217,18 @@ function submittedTemplate(t) {
   return html`<template data-tpl-submitted>
     <div class="stack">
       <div class="row">
-        <md-chip${attrs({
+        <awc-chip${attrs({
           variant: 'assist',
           appearance: 'filled',
           color: 'success',
           icon: 'check',
           label: t('wealth.proposal.builder.done'),
-        })}></md-chip>
+        })}></awc-chip>
         <span class="strong" data-notice-title></span>
       </div>
       <p class="muted">${t('wealth.proposal.builder.doneHint')}</p>
       <div class="row row--end">
-        <md-button${attrs({ 'data-builder-restart': true, variant: 'tonal', icon: 'note_add' })}>${t('wealth.proposal.builder.restart')}</md-button>
+        <awc-button${attrs({ 'data-builder-restart': true, variant: 'tonal', icon: 'note_add' })}>${t('wealth.proposal.builder.restart')}</awc-button>
       </div>
     </div>
   </template>`;
@@ -1244,14 +1244,14 @@ function excludedTemplate(t) {
     <div class="row"${attrs({ 'data-sum-excluded': true })}>
       <span class="muted">${t('wealth.proposal.summary.excluded')}</span>
       ${INSTRUMENT_TYPES.map(
-        (entry) => html`<md-chip${attrs({
+        (entry) => html`<awc-chip${attrs({
           'data-type': entry,
           variant: 'assist',
           appearance: 'outlined',
           color: 'warning',
           icon: 'block',
           label: t(`wealth.instrumentType.${entry}`),
-        })}></md-chip>`,
+        })}></awc-chip>`,
       )}
     </div>
   </template>`;
@@ -1265,7 +1265,7 @@ function excludedTemplate(t) {
 function instrumentTemplates(t, universe) {
   return html`${universe.map(
     (instrument) => html`<template${attrs({ 'data-tpl-instrument': instrument.id })}>
-      <md-list-item${attrs({
+      <awc-list-item${attrs({
         lines: 2,
         headline: instrument.name,
         'supporting-text': t('wealth.proposal.instruments.meta', {
@@ -1273,7 +1273,7 @@ function instrumentTemplates(t, universe) {
           assetClass: t(instrument.assetClassKey),
           currency: instrument.currency,
         }),
-      })}></md-list-item>
+      })}></awc-list-item>
     </template>`,
   )}`;
 }
@@ -1285,7 +1285,7 @@ function instrumentTemplates(t, universe) {
  * mounts it only while submitting, so it waits in `progressTemplate`.
  */
 function confirmDialog(t, { first, firstClients, proposedCount }) {
-  return html`<md-dialog${attrs({
+  return html`<awc-dialog${attrs({
     'data-builder-dialog': true,
     headline: t('wealth.proposal.confirm.headline'),
     icon: 'fact_check',
@@ -1299,43 +1299,43 @@ function confirmDialog(t, { first, firstClients, proposedCount }) {
       ${fact(t('wealth.table.household'), html`<span${attrs({ 'data-sum': 'household' })}>${first.name}</span>`)}
       ${fact(
         t('wealth.proposal.field.type'),
-        html`<md-chip${attrs({
+        html`<awc-chip${attrs({
           'data-sum': 'type',
           variant: 'assist',
           appearance: 'outlined',
           color: 'secondary',
           label: t(`wealth.proposalType.${PROPOSAL_TYPES[0]}`),
-        })}></md-chip>`,
+        })}></awc-chip>`,
       )}
       ${fact(
         t('wealth.proposal.summary.instruments'),
-        html`<md-chip${attrs({
+        html`<awc-chip${attrs({
           'data-sum': 'instrument-count',
           variant: 'assist',
           appearance: 'outlined',
           color: 'primary',
           label: t.formatNumber(proposedCount, { maximumFractionDigits: 0 }),
-        })}></md-chip>`,
+        })}></awc-chip>`,
       )}
     </dl>
 
     <!-- M3 puts the dismissive action on the LEADING side. Neither slotted
          button closes the dialog on its own — that wiring is the script's. -->
-    <md-button${attrs({ 'data-dialog-cancel': true, slot: 'actions', variant: 'text' })}>${t('wealth.action.cancel')}</md-button>
-    <md-button${attrs({ 'data-dialog-send': true, slot: 'actions', variant: 'filled' })}>${t('wealth.proposal.confirm.submit')}</md-button>
-  </md-dialog>`;
+    <awc-button${attrs({ 'data-dialog-cancel': true, slot: 'actions', variant: 'text' })}>${t('wealth.action.cancel')}</awc-button>
+    <awc-button${attrs({ 'data-dialog-send': true, slot: 'actions', variant: 'filled' })}>${t('wealth.proposal.confirm.submit')}</awc-button>
+  </awc-dialog>`;
 }
 
 /** The submit bar React mounts mid-flow; `class`, not `className`, obviously. */
 function progressTemplate(t) {
   return html`<template data-tpl-progress>
-    <md-progress-indicator${attrs({
+    <awc-progress-indicator${attrs({
       class: 'submit-progress',
       variant: 'linear',
       value: 0,
       max: 100,
       wave: true,
       label: t('wealth.proposal.submitting'),
-    })}></md-progress-indicator>
+    })}></awc-progress-indicator>
   </template>`;
 }

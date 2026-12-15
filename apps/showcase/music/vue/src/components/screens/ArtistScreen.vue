@@ -45,7 +45,7 @@ const followed = computed(() =>
             }}</p>
             <p>{{ t(artist.bioKey) }}</p>
             <div class="row">
-              <md-button
+              <awc-button
                 class="artist__follow"
                 :variant="followed ? 'outlined' : 'filled'"
                 :icon="followed ? 'check' : 'person_add'"
@@ -54,7 +54,7 @@ const followed = computed(() =>
                   player.toggleFollow(artist.handle, artist.followed);
                   say(followed ? 'music.msg.unfollowed' : 'music.msg.followed', { name: artist.name });
                 "
-              >{{ t(followed ? 'music.action.unfollow' : 'music.action.follow') }}</md-button>
+              >{{ t(followed ? 'music.action.unfollow' : 'music.action.follow') }}</awc-button>
             </div>
           </div>
         </div>

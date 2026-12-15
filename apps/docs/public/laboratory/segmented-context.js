@@ -5,7 +5,7 @@ export const SEGMENTED_CHILDREN = Object.freeze([
 ]);
 export const SEGMENTED_PARENT_PROPERTIES = Object.freeze(['segmentIndex', 'segmentTotal', 'segmentDensity', 'segmentMultiselect']);
 const invalid = message => Object.assign(new Error(message), { code: 'INVALID_SEGMENTED_CONTEXT' });
-const allowedTag = tag => ['md-segmented-button', 'md-segmented-button-set'].includes(tag);
+const allowedTag = tag => ['awc-segmented-button', 'awc-segmented-button-set'].includes(tag);
 
 function selection(value, lengths) {
   if (!Array.isArray(value) || !lengths.includes(value.length) || Reflect.ownKeys(value).length !== value.length + 1) throw invalid('Segment selection must match the authored segment count.');
@@ -27,13 +27,13 @@ export function segmentedContextOptions(value, tag) {
   if (value === undefined) return {};
   if (!allowedTag(tag)) throw invalid('Segmented context applies to segmented buttons only.');
   const normalized = normalizeSegmentedContext(value);
-  if (tag === 'md-segmented-button-set' && normalized.mode === 'standalone') throw invalid('A segmented set requires set mode.');
+  if (tag === 'awc-segmented-button-set' && normalized.mode === 'standalone') throw invalid('A segmented set requires set mode.');
   return { segmentedContext: normalized };
 }
 export function segmentedSelectionOptions(value, tag, context) {
   if (value === undefined) return {};
   if (!allowedTag(tag)) throw invalid('Segmented selection applies to segmented buttons only.');
-  const lengths = context === undefined ? (tag === 'md-segmented-button-set' ? [SEGMENTED_CHILDREN.length] : [0, SEGMENTED_CHILDREN.length]) : [normalizeSegmentedContext(context).mode === 'set' ? SEGMENTED_CHILDREN.length : 0];
+  const lengths = context === undefined ? (tag === 'awc-segmented-button-set' ? [SEGMENTED_CHILDREN.length] : [0, SEGMENTED_CHILDREN.length]) : [normalizeSegmentedContext(context).mode === 'set' ? SEGMENTED_CHILDREN.length : 0];
   return { segmentedSelection: selection(value, lengths) };
 }
 export function segmentedParentProperties(context) {
@@ -46,7 +46,7 @@ export function updateSegmentedSelection(state, value) {
   if (next.length !== state.segmentedContext.selection.length) return false;
   if (next.every((selected, index) => selected === state.segmentedContext.selection[index])) return false;
   state.segmentedContext = { ...state.segmentedContext, selection: next };
-  if (state.selected.tag === 'md-segmented-button') {
+  if (state.selected.tag === 'awc-segmented-button') {
     state.props.selected = next[0];
     state.editedProps ||= {};
     state.editedProps.selected = next[0];
@@ -57,9 +57,9 @@ export function applySegmentedContext(target, value) {
   if (!target || !allowedTag(target.localName) || value === undefined) return;
   const context = normalizeSegmentedContext(value);
   if (context.mode !== 'set') return;
-  const set = target.localName === 'md-segmented-button-set' ? target : target.closest('md-segmented-button-set');
+  const set = target.localName === 'awc-segmented-button-set' ? target : target.closest('awc-segmented-button-set');
   if (!set) return;
-  const children = [...set.querySelectorAll('md-segmented-button')];
+  const children = [...set.querySelectorAll('awc-segmented-button')];
   if (children.length !== context.selection.length) return;
   set.multiselect = context.multiselect; set.density = context.density;
   children.forEach((child, index) => {

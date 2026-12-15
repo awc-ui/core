@@ -3,8 +3,8 @@
 namespace Awc.Blazor.Components;
 
 /// <summary>
-/// **A set of related buttons that behave as one control.** Wraps <c>md-button</c> /
-/// <c>md-icon-button</c> children, forces them into toggle mode, and manages selection,
+/// **A set of related buttons that behave as one control.** Wraps <c>awc-button</c> /
+/// <c>awc-icon-button</c> children, forces them into toggle mode, and manages selection,
 /// roving tabindex, arrow-key navigation, and — in <c>connected</c> mode — the fused
 /// container shape.
 /// </summary>
@@ -120,7 +120,7 @@ public sealed partial class MdButtonGroup : global::Awc.Blazor.Components.MdComp
     };
 }
 
-/// <summary>The values Core accepts for the property <c>selectionMode</c> of <c>md-button-group</c>.</summary>
+/// <summary>The values Core accepts for the property <c>selectionMode</c> of <c>awc-button-group</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -133,7 +133,7 @@ public enum MdButtonGroupSelectionMode
     SingleSelect,
 }
 
-/// <summary>The values Core accepts for the property <c>shape</c> of <c>md-button-group</c>.</summary>
+/// <summary>The values Core accepts for the property <c>shape</c> of <c>awc-button-group</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -146,7 +146,7 @@ public enum MdButtonGroupShape
     Square,
 }
 
-/// <summary>The values Core accepts for the property <c>size</c> of <c>md-button-group</c>.</summary>
+/// <summary>The values Core accepts for the property <c>size</c> of <c>awc-button-group</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -168,7 +168,7 @@ public enum MdButtonGroupSize
     Xs,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-button-group</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-button-group</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -181,7 +181,7 @@ public enum MdButtonGroupVariant
     Standard,
 }
 
-/// <summary>The detail of the Core event <c>mdSelectionChange</c> of <c>md-button-group</c>.</summary>
+/// <summary>The detail of the Core event <c>mdSelectionChange</c> of <c>awc-button-group</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

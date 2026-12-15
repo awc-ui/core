@@ -27,8 +27,8 @@ let importing = false;
 let actions;
 const $ = selector => app.querySelector(selector);
 const icon = name => `<span class="symbol" aria-hidden="true">${name}</span>`;
-const iconButton = (glyph, label, action, attrs = '') => `<md-tooltip text="${e(label)}" position="bottom"><md-icon-button icon="${glyph}" aria-label="${e(label)}" data-action="${action}" ${attrs}></md-icon-button></md-tooltip>`;
-const avatar = (channel, size = 'medium') => `<md-avatar initials="${e(channel.initials)}" size="${size}"></md-avatar>`;
+const iconButton = (glyph, label, action, attrs = '') => `<awc-tooltip text="${e(label)}" position="bottom"><awc-icon-button icon="${glyph}" aria-label="${e(label)}" data-action="${action}" ${attrs}></awc-icon-button></awc-tooltip>`;
+const avatar = (channel, size = 'medium') => `<awc-avatar initials="${e(channel.initials)}" size="${size}"></awc-avatar>`;
 const ready = async el => { if (el?.componentOnReady) await el.componentOnReady(); return el; };
 
 function persist() {
@@ -67,28 +67,28 @@ function applyPreferences() {
   document.querySelector('meta[name="theme-color"]').content = dark ? '#111214' : '#ffffff';
   for (const control of document.querySelectorAll('[data-theme-choice]')) control.selected = control.dataset.themeChoice === theme;
   for (const control of document.querySelectorAll('[data-accent-choice]')) control.selected = control.dataset.accentChoice === accent;
-  for (const control of document.querySelectorAll('md-switch[data-pref]')) control.selected = state.preferences[control.dataset.pref];
+  for (const control of document.querySelectorAll('awc-switch[data-pref]')) control.selected = state.preferences[control.dataset.pref];
 }
 
 
 function updateSidebar() {
   const subscribed = channels.filter(c => state.subscriptions.includes(c.id));
   $('#subscription-count').textContent = subscribed.length;
-  $('#sidebar-channels').innerHTML = subscribed.length ? `<md-list class="channel-list" label="Subscribed creators">${subscribed.slice(0, 5).map(channel => `<md-list-item type="link" href="#/channel/${channel.id}" headline="${e(channel.name)}" leading-avatar-label="${e(channel.initials)}"></md-list-item>`).join('')}</md-list>` : '<p class="muted sidebar-empty">Your creators will appear here.</p>';
+  $('#sidebar-channels').innerHTML = subscribed.length ? `<awc-list class="channel-list" label="Subscribed creators">${subscribed.slice(0, 5).map(channel => `<awc-list-item type="link" href="#/channel/${channel.id}" headline="${e(channel.name)}" leading-avatar-label="${e(channel.initials)}"></awc-list-item>`).join('')}</awc-list>` : '<p class="muted sidebar-empty">Your creators will appear here.</p>';
 }
 
 function filters() {
-  return `<div class="category-bar" role="group" aria-label="Video categories">${categories.map(name => `<md-chip variant="filter" appearance="filled" label="${name}" data-category="${name}" ${name === category ? 'selected' : ''}></md-chip>`).join('')}</div>`;
+  return `<div class="category-bar" role="group" aria-label="Video categories">${categories.map(name => `<awc-chip variant="filter" appearance="filled" label="${name}" data-category="${name}" ${name === category ? 'selected' : ''}></awc-chip>`).join('')}</div>`;
 }
 
 function card(video, compact = false) {
   const channel = getChannel(video.channel);
   return `<article class="video-card ${compact ? 'compact-video' : ''}" data-video="${e(video.id)}">
-    <md-card variant="filled" interactive class="thumbnail" data-action="watch" data-id="${e(video.id)}" aria-label="Watch ${e(video.title)}">
+    <awc-card variant="filled" interactive class="thumbnail" data-action="watch" data-id="${e(video.id)}" aria-label="Watch ${e(video.title)}">
       ${video.image ? `${imageSkeleton()}<img src="${e(video.image)}" alt="" loading="lazy" decoding="async" width="640" height="360">` : `<div class="local-thumbnail">${icon('movie')}<span>Your perspective</span></div>`}
       <span class="thumbnail-play">${icon('play_arrow')}</span><span class="duration">${e(video.duration)}</span>
       ${state.history.includes(video.id) ? '<span class="watched-label">Watched</span>' : ''}
-    </md-card>
+    </awc-card>
     <div class="video-info">${compact ? '' : avatar(channel)}<div class="video-copy"><h3><a href="#/watch/${e(video.id)}" data-route="watch/${e(video.id)}">${e(video.title)}</a></h3><a class="creator" href="#/channel/${e(channel.id)}" data-route="channel/${e(channel.id)}">${e(channel.name)} ${video.local ? '' : icon('check_circle')}</a><p class="video-meta">${formatViews(video.views)} views <span>·</span> ${e(video.age)}</p></div>
       ${iconButton('more_vert', `Options for ${video.title}`, 'video-menu', `id="options-${e(video.id)}" data-id="${e(video.id)}" class="video-options"`)}
     </div>
@@ -97,17 +97,17 @@ function card(video, compact = false) {
 
 function featured() {
   const video = allVideos(state).find(v => v.id === 'v1');
-  return `<md-card variant="filled" class="featured">
+  return `<awc-card variant="filled" class="featured">
     ${imageSkeleton()}<img class="featured-image" src="${e(video.image)}" alt="Clouds drifting around a rugged mountain peak" fetchpriority="high" width="1400" height="650">
     <div class="featured-shade"></div>
-    <div class="featured-content"><span class="featured-kicker">${icon('north_east')} The weekend watch</span><h2>Somewhere with<br>no signal.</h2><p>A little less scrolling. A little more wonder.</p><div class="featured-actions"><md-button icon="play_arrow" data-action="watch" data-id="v1" class="watch-feature">Watch film</md-button><span>North of ordinary <span class="dot">·</span> 12 min</span></div></div>
+    <div class="featured-content"><span class="featured-kicker">${icon('north_east')} The weekend watch</span><h2>Somewhere with<br>no signal.</h2><p>A little less scrolling. A little more wonder.</p><div class="featured-actions"><awc-button icon="play_arrow" data-action="watch" data-id="v1" class="watch-feature">Watch film</awc-button><span>North of ordinary <span class="dot">·</span> 12 min</span></div></div>
     <span class="featured-badge">Handpicked for you</span>
     ${iconButton(state.saved.includes('v1') ? 'bookmark_added' : 'bookmark_add', 'Save featured video', 'save', 'data-id="v1" class="featured-save"')}
-  </md-card>`;
+  </awc-card>`;
 }
 
 function emptyState(title, description, glyph = 'video_library') {
-  return `<div class="empty-state">${icon(glyph)}<h2>${e(title)}</h2><p>${e(description)}</p><md-button variant="tonal" data-action="discover">Find something good</md-button></div>`;
+  return `<div class="empty-state">${icon(glyph)}<h2>${e(title)}</h2><p>${e(description)}</p><awc-button variant="tonal" data-action="discover">Find something good</awc-button></div>`;
 }
 
 function renderBrowse() {
@@ -131,11 +131,11 @@ function renderBrowse() {
   document.title = `${channel ? channel.name : page === 'home' ? 'Find your next favorite' : destinations.find(d => d[0] === page)?.[2] || 'Search'} — Frame`;
   $('#main').innerHTML = `${filters()}<div class="page-content">
     <div class="page-heading ${channel ? 'creator-heading' : ''}"><div class="heading-identity">${channel ? `<span class="channel-heading-avatar">${avatar(channel, 'large')}</span>` : ''}<div class="heading-text"><span class="eyebrow">${page === 'home' ? 'Curated for the curious' : channel ? 'Creator channel' : 'Your Frame'}</span><h1>${e(heading[0])}</h1><p>${e(heading[1])}</p></div></div>
-      ${channel ? `<md-button data-action="subscribe" data-channel="${e(id)}" variant="${state.subscriptions.includes(id) ? 'tonal' : 'filled'}" icon="${state.subscriptions.includes(id) ? 'notifications_active' : 'add'}">${state.subscriptions.includes(id) ? 'Subscribed' : 'Subscribe'}</md-button>` : page === 'history' && state.history.length ? '<md-button variant="text" icon="delete_outline" data-action="clear-history">Clear history</md-button>' : '<span class="edition">Find something that moves you.</span>'}
+      ${channel ? `<awc-button data-action="subscribe" data-channel="${e(id)}" variant="${state.subscriptions.includes(id) ? 'tonal' : 'filled'}" icon="${state.subscriptions.includes(id) ? 'notifications_active' : 'add'}">${state.subscriptions.includes(id) ? 'Subscribed' : 'Subscribe'}</awc-button>` : page === 'history' && state.history.length ? '<awc-button variant="text" icon="delete_outline" data-action="clear-history">Clear history</awc-button>' : '<span class="edition">Find something that moves you.</span>'}
     </div>
-    ${page === 'library' ? `<div class="library-shortcuts"><md-button variant="tonal" icon="schedule" data-action="open-saved">Watch later · ${state.saved.length}</md-button><md-button variant="tonal" icon="thumb_up" data-action="open-liked">Liked · ${state.liked.length}</md-button><md-button variant="tonal" icon="history" data-action="open-history">History · ${state.history.length}</md-button><md-button variant="text" icon="add" data-action="upload">Add video</md-button></div>` : ''}
+    ${page === 'library' ? `<div class="library-shortcuts"><awc-button variant="tonal" icon="schedule" data-action="open-saved">Watch later · ${state.saved.length}</awc-button><awc-button variant="tonal" icon="thumb_up" data-action="open-liked">Liked · ${state.liked.length}</awc-button><awc-button variant="tonal" icon="history" data-action="open-history">History · ${state.history.length}</awc-button><awc-button variant="text" icon="add" data-action="upload">Add video</awc-button></div>` : ''}
     <div id="featured-area"></div>
-    <div class="section-heading"><h2 id="grid-heading">${page === 'home' ? 'Made for your curiosity' : channel ? 'Videos' : 'Your discoveries'}<span id="result-count"></span></h2><md-button id="sort-button" variant="text" icon="sort" data-action="sort-menu">${sort === 'popular' ? 'Most viewed' : 'Recommended'}</md-button></div>
+    <div class="section-heading"><h2 id="grid-heading">${page === 'home' ? 'Made for your curiosity' : channel ? 'Videos' : 'Your discoveries'}<span id="result-count"></span></h2><awc-button id="sort-button" variant="text" icon="sort" data-action="sort-menu">${sort === 'popular' ? 'Most viewed' : 'Recommended'}</awc-button></div>
     <div id="video-results"></div>
     <footer class="feed-footer"><span class="brand-mark small">${icon('play_arrow')}</span><span>You’ve reached the end. Curiosity never does.</span><a href="https://awc-ui.dev" target="_blank" rel="noreferrer">Made with AWC UI ↗</a></footer>
   </div>`;
@@ -159,15 +159,15 @@ async function renderWatch(id, generation) {
   const channel = getChannel(video.channel);
   document.title = `${video.title} — Frame`;
   const recommended = allVideos(state).filter(v => v.id !== id).slice(0, 7);
-  $('#main').innerHTML = `<div class="watch-page"><md-button class="back-link" variant="text" icon="arrow_back" href="#/home">Back to discovering</md-button><div class="watch-layout"><section class="watch-primary">
+  $('#main').innerHTML = `<div class="watch-page"><awc-button class="back-link" variant="text" icon="arrow_back" href="#/home">Back to discovering</awc-button><div class="watch-layout"><section class="watch-primary">
     ${playerMarkup(video)}
     <div class="footage-credit">${icon('movie')} ${video.local ? 'Your local video' : `Demo footage: ${e(video.footage)}`} ${video.local ? '' : '<span>Editorial feed is a fictional showcase.</span>'}</div>
     <h1>${e(video.title)}</h1>
-    <div class="watch-channel"><a href="#/channel/${channel.id}" data-route="channel/${channel.id}" class="channel-identity">${avatar(channel)}<div><strong>${e(channel.name)}</strong><span>${channel.subscribers} subscribers</span></div></a><md-button variant="${state.subscriptions.includes(channel.id) ? 'tonal' : 'filled'}" data-action="subscribe" data-channel="${channel.id}" ${video.local ? 'hidden' : ''}>${state.subscriptions.includes(channel.id) ? 'Subscribed' : 'Subscribe'}</md-button><div class="watch-actions"><md-button variant="tonal" toggle ${state.liked.includes(id) ? 'selected' : ''} icon="thumb_up" data-action="like" data-id="${e(id)}">${state.liked.includes(id) ? 'Liked' : 'Like'}</md-button><md-button variant="tonal" icon="${state.saved.includes(id) ? 'bookmark_added' : 'bookmark_add'}" data-action="save" data-id="${e(id)}">${state.saved.includes(id) ? 'Saved' : 'Save'}</md-button>${iconButton('share', 'Share video', 'share', `data-id="${e(id)}"`)}</div></div>
-    <md-card variant="filled" class="description-card"><strong>${formatViews(video.views)} views <span>·</span> ${e(video.age)}</strong><p>${e(video.description)}</p>${video.local ? '' : `<p class="muted">Playback: ${e(video.footage)}. ${video.footage.includes('Blender') ? '<a href="https://www.blender.org/about/projects/" target="_blank" rel="noreferrer">About Blender’s open movies ↗</a>' : 'Sample video provided for demonstration.'}</p>`}</md-card>
+    <div class="watch-channel"><a href="#/channel/${channel.id}" data-route="channel/${channel.id}" class="channel-identity">${avatar(channel)}<div><strong>${e(channel.name)}</strong><span>${channel.subscribers} subscribers</span></div></a><awc-button variant="${state.subscriptions.includes(channel.id) ? 'tonal' : 'filled'}" data-action="subscribe" data-channel="${channel.id}" ${video.local ? 'hidden' : ''}>${state.subscriptions.includes(channel.id) ? 'Subscribed' : 'Subscribe'}</awc-button><div class="watch-actions"><awc-button variant="tonal" toggle ${state.liked.includes(id) ? 'selected' : ''} icon="thumb_up" data-action="like" data-id="${e(id)}">${state.liked.includes(id) ? 'Liked' : 'Like'}</awc-button><awc-button variant="tonal" icon="${state.saved.includes(id) ? 'bookmark_added' : 'bookmark_add'}" data-action="save" data-id="${e(id)}">${state.saved.includes(id) ? 'Saved' : 'Save'}</awc-button>${iconButton('share', 'Share video', 'share', `data-id="${e(id)}"`)}</div></div>
+    <awc-card variant="filled" class="description-card"><strong>${formatViews(video.views)} views <span>·</span> ${e(video.age)}</strong><p>${e(video.description)}</p>${video.local ? '' : `<p class="muted">Playback: ${e(video.footage)}. ${video.footage.includes('Blender') ? '<a href="https://www.blender.org/about/projects/" target="_blank" rel="noreferrer">About Blender’s open movies ↗</a>' : 'Sample video provided for demonstration.'}</p>`}</awc-card>
     <div class="comments-heading"><h2>Join the conversation <span id="comment-count"></span></h2></div>
-    <form id="comment-form" class="comment-form">${avatar({ initials: 'YO' })}<md-text-field label="Add a thoughtful comment" name="comment" variant="outlined" required max-length="1000" id="comment-field"></md-text-field><md-button type="submit" variant="tonal">Comment</md-button></form><md-list id="comments" label="Comments"></md-list>
-  </section><aside class="up-next"><div class="section-heading"><h2>Up next</h2><label class="autoplay-label">Autoplay <md-switch data-pref="autoplay" aria-label="Autoplay next video" ${state.preferences.autoplay ? 'selected' : ''}></md-switch></label></div>${recommended.map(v => card(v, true)).join('')}</aside></div></div>`;
+    <form id="comment-form" class="comment-form">${avatar({ initials: 'YO' })}<awc-text-field label="Add a thoughtful comment" name="comment" variant="outlined" required max-length="1000" id="comment-field"></awc-text-field><awc-button type="submit" variant="tonal">Comment</awc-button></form><awc-list id="comments" label="Comments"></awc-list>
+  </section><aside class="up-next"><div class="section-heading"><h2>Up next</h2><label class="autoplay-label">Autoplay <awc-switch data-pref="autoplay" aria-label="Autoplay next video" ${state.preferences.autoplay ? 'selected' : ''}></awc-switch></label></div>${recommended.map(v => card(v, true)).join('')}</aside></div></div>`;
   renderComments(video);
   installImageFallbacks();
   const player = $('#player');
@@ -209,7 +209,7 @@ async function renderWatch(id, generation) {
 function renderComments(video) {
   const comments = [...(state.comments[video.id] || []), ...(video.local ? [] : sampleComments)];
   $('#comment-count').textContent = comments.length;
-  $('#comments').innerHTML = comments.map(c => `<md-list-item headline="${e(c.name)}" leading-avatar-label="${e(c.initials)}" trailing-supporting-text="${e(c.age)}" lines="3"><p slot="supporting-text">${e(c.text)}</p></md-list-item>`).join('');
+  $('#comments').innerHTML = comments.map(c => `<awc-list-item headline="${e(c.name)}" leading-avatar-label="${e(c.initials)}" trailing-supporting-text="${e(c.age)}" lines="3"><p slot="supporting-text">${e(c.text)}</p></awc-list-item>`).join('');
 }
 
 async function renderRoute({ focus = true } = {}) {
@@ -234,7 +234,7 @@ async function renderRoute({ focus = true } = {}) {
 
 function updateSuggestions(query) {
   const results = selectVideos(state, { query }).slice(0, 5);
-  $('#search-results').innerHTML = `<div class="search-heading">${query.trim() ? 'A few good matches' : 'Try a new rabbit hole'}</div><md-list label="Search suggestions">${results.map(v => `<md-list-item type="button" headline="${e(v.title)}" supporting-text="${e(getChannel(v.channel).name)} · ${e(v.category)}" leading-icon="${query ? 'play_circle' : 'trending_up'}" data-action="search-watch" data-id="${e(v.id)}"></md-list-item>`).join('')}</md-list>${!results.length ? '<p class="search-empty">No matches. Try “design”, “nature”, or “music”.</p>' : ''}<md-button variant="text" data-action="search-all" icon="search">See all results</md-button>`;
+  $('#search-results').innerHTML = `<div class="search-heading">${query.trim() ? 'A few good matches' : 'Try a new rabbit hole'}</div><awc-list label="Search suggestions">${results.map(v => `<awc-list-item type="button" headline="${e(v.title)}" supporting-text="${e(getChannel(v.channel).name)} · ${e(v.category)}" leading-icon="${query ? 'play_circle' : 'trending_up'}" data-action="search-watch" data-id="${e(v.id)}"></awc-list-item>`).join('')}</awc-list>${!results.length ? '<p class="search-empty">No matches. Try “design”, “nature”, or “music”.</p>' : ''}<awc-button variant="text" data-action="search-all" icon="search">See all results</awc-button>`;
 }
 
 function installImageFallbacks() {
@@ -266,7 +266,7 @@ function updateVideoActions() {
   for (const control of document.querySelectorAll('[data-action="save"]')) {
     const saved = state.saved.includes(control.dataset.id);
     control.icon = saved ? 'bookmark_added' : 'bookmark_add';
-    if (control.tagName === 'MD-BUTTON') control.textContent = saved ? 'Saved' : 'Save';
+    if (control.tagName === 'AWC-BUTTON') control.textContent = saved ? 'Saved' : 'Save';
     else control.setAttribute('aria-label', saved ? 'Remove from Watch later' : 'Save to Watch later');
   }
 }
@@ -299,7 +299,7 @@ on(app, 'mdClick', async event => {
     case 'discover': navigate('home'); break;
     case 'navigation': document.body.classList.toggle('rail-collapsed'); syncRail(); break;
     case 'appearance': {
-      const tags = [...new Set([...document.querySelectorAll('*')].filter(el => el.localName.startsWith('md-')).map(el => el.localName))].sort();
+      const tags = [...new Set([...document.querySelectorAll('*')].filter(el => el.localName.startsWith('awc-')).map(el => el.localName))].sort();
       $('#component-census').innerHTML = `<strong>${tags.length} AWC UI component types on this screen</strong><div class="component-tags">${tags.map(tag => `<code>${tag}</code>`).join('')}</div>`;
       applyPreferences(); await (await ready($('#appearance'))).show(); break;
     }
@@ -353,14 +353,14 @@ on(app, 'mdClick', async event => {
   }
 });
 on(app, 'mdSelect', event => {
-  const chip = event.target.closest?.('md-chip[data-category]');
+  const chip = event.target.closest?.('awc-chip[data-category]');
   if (!chip) return;
   category = event.detail.selected ? chip.dataset.category : 'All';
   for (const option of document.querySelectorAll('[data-category]')) option.selected = option.dataset.category === category;
   renderResults();
 });
 on(app, 'mdChange', event => {
-  if (event.target.matches?.('md-switch[data-pref]')) setPreferences({ [event.target.dataset.pref]: event.detail.selected });
+  if (event.target.matches?.('awc-switch[data-pref]')) setPreferences({ [event.target.dataset.pref]: event.detail.selected });
   if (event.target.id === 'theme-choices') setPreferences({ theme: event.detail[0] });
   if (event.target.id === 'accent-choices') setPreferences({ accent: event.detail[0] });
 });
@@ -379,7 +379,7 @@ on(document.querySelector('.skip-link'), 'click', event => {
 });
 // The component's closed surface uses opacity; inert keeps its slotted fields
 // out of the tab order and accessibility tree until the dialog opens.
-for (const dialog of document.querySelectorAll('md-dialog')) {
+for (const dialog of document.querySelectorAll('awc-dialog')) {
   dialog.inert = true;
   on(dialog, 'mdOpen', () => { dialog.inert = false; });
   on(dialog, 'mdClose', () => { dialog.inert = true; });
@@ -399,7 +399,7 @@ function syncRail() {
   $('#rail').variant = collapsed ? 'standard' : 'expanded';
   $('#nav-toggle').setAttribute('aria-expanded', String(!collapsed));
   const shortLabels = ['Home', 'Explore', 'Following', 'Library', 'History', 'Watch later', 'Liked'];
-  for (const [index, destination] of [...$('#rail').querySelectorAll('md-navigation-rail-tab')].entries()) {
+  for (const [index, destination] of [...$('#rail').querySelectorAll('awc-navigation-rail-tab')].entries()) {
     destination.label = collapsed ? shortLabels[index] : destinations[index][2];
   }
 }
@@ -469,8 +469,8 @@ on(window, 'scroll', () => { $('#topbar').scrolled = window.scrollY > 12; }, { p
 on(matchMedia('(prefers-color-scheme: dark)'), 'change', () => { if (state.preferences.theme === 'system') applyPreferences(); });
 on(document, 'keydown', async event => {
   if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
-  if (event.composedPath().some(el => el instanceof HTMLElement && (['INPUT', 'TEXTAREA', 'MD-TEXT-FIELD'].includes(el.tagName) || el.isContentEditable))) return;
-  if (document.querySelector('md-dialog[open], md-side-sheet[open]')) return;
+  if (event.composedPath().some(el => el instanceof HTMLElement && (['INPUT', 'TEXTAREA', 'AWC-TEXT-FIELD'].includes(el.tagName) || el.isContentEditable))) return;
+  if (document.querySelector('awc-dialog[open], awc-side-sheet[open]')) return;
   event.preventDefault(); await (await ready($('#search'))).show(); await $('#search').focusInput();
 });
 renderRoute({ focus: false });

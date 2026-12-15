@@ -29,7 +29,7 @@ public sealed class CatalogRoundTripTests
                 ("Key", key), ("SubmissionValue", "wire-value"),
                 ("AdditionalAttributes", new Dictionary<string, object> { ["aria-label"] = key }))).ToArray());
             var html = await Render<MdRadioGroup>(services, ("Name", "choice[\"]"), ("Value", selected), ("ChildContent", children));
-            var radios = Elements(html, "md-radio");
+            var radios = Elements(html, "awc-radio");
             Assert.Equal(2, radios.Length);
             for (var index = 0; index < radios.Length; index++)
                 AssertRadio(radios[index], keys[index], selected == keys[index], "choice[\"]", "wire-value");
@@ -38,7 +38,7 @@ public sealed class CatalogRoundTripTests
         foreach (var selected in new[] { false, true })
         {
             var html = await Render<MdRadio>(services, ("Name", "receipt"), ("Value", selected), ("SubmissionValue", ""));
-            AssertRadio(Assert.Single(Elements(html, "md-radio")), "radio", selected, "receipt", "");
+            AssertRadio(Assert.Single(Elements(html, "awc-radio")), "radio", selected, "receipt", "");
             Assert.DoesNotContain("data-awc-catalog-unrendered", html);
         }
     });
@@ -51,10 +51,10 @@ public sealed class CatalogRoundTripTests
             Child<MdNavigationTab>(("Key", "reports"), ("Label", "Reports"), ("Href", "reports?view=new")));
         var html = await Render<MdNavigationBar>(services, ("ActiveIndex", 0), ("ChildContent", children),
             ("AdditionalAttributes", new Dictionary<string, object> { ["data-awc-navigation-location"] = "https://untrusted.test/home" }));
-        var host = Assert.Single(Elements(html, "md-navigation-bar"));
+        var host = Assert.Single(Elements(html, "awc-navigation-bar"));
         AssertShadow(host);
         Assert.Equal("1", Attribute(host.Attributes, "active-index"));
-        var tabs = Elements(host.Content, "md-navigation-tab");
+        var tabs = Elements(host.Content, "awc-navigation-tab");
         Assert.Equal(2, tabs.Length);
         Assert.All(tabs, AssertShadow);
         Assert.DoesNotContain("aria-current=\"page\"", tabs[0].Content);
@@ -68,9 +68,9 @@ public sealed class CatalogRoundTripTests
         var html = await Render<MdStepper>(services, ("Value", "one"), ("ChildContent", Siblings(
             Child<MdStep>(("Key", "one"), ("Label", "One"), ("ContentText", "Step <content>"), ("Completed", true)),
             Child<MdStep>(("Key", "two"), ("Label", "Two"), ("ContentText", (object?)null)))));
-        var host = Assert.Single(Elements(html, "md-stepper"));
+        var host = Assert.Single(Elements(html, "awc-stepper"));
         AssertShadow(host);
-        var steps = Elements(host.Content, "md-step");
+        var steps = Elements(host.Content, "awc-step");
         Assert.Equal(2, steps.Length);
         Assert.All(steps, AssertShadow);
         Assert.Equal("one", Attribute(steps[0].Attributes, "data-awc-child-key"));
@@ -86,7 +86,7 @@ public sealed class CatalogRoundTripTests
     public Task ActualSearchHasItsSupportedEditableShapeBeforeAttachment() => WithWorker(async services =>
     {
         var html = await Render<MdSearch>(services, ("Value", "book"), ("Placeholder", "Find a book"));
-        var host = Assert.Single(Elements(html, "md-search"));
+        var host = Assert.Single(Elements(html, "awc-search"));
         AssertShadow(host);
         Assert.Equal("docked", Attribute(host.Attributes, "layout"));
         Assert.Equal("bar", Attribute(host.Attributes, "trigger"));
@@ -98,33 +98,33 @@ public sealed class CatalogRoundTripTests
     });
 
     [Theory]
-    [InlineData("md-multi-select", "md-select-option")]
-    [InlineData("md-accordion", "md-accordion-item")]
-    [InlineData("md-stepper", "md-step")]
-    [InlineData("md-segmented-button-set", "md-segmented-button")]
-    [InlineData("md-list", "md-list-item")]
-    [InlineData("md-breadcrumbs", "md-breadcrumb-item")]
-    [InlineData("md-transfer-list", "")]
+    [InlineData("awc-multi-select", "awc-select-option")]
+    [InlineData("awc-accordion", "awc-accordion-item")]
+    [InlineData("awc-stepper", "awc-step")]
+    [InlineData("awc-segmented-button-set", "awc-segmented-button")]
+    [InlineData("awc-list", "awc-list-item")]
+    [InlineData("awc-breadcrumbs", "awc-breadcrumb-item")]
+    [InlineData("awc-transfer-list", "")]
     public Task ActualOpaqueKeysRenderThroughThePrivateWorker(string tag, string childTag) => WithWorker(async services =>
     {
         var keys = new[] { " ", "\r\n\t" };
         var selected = new[] { keys[1] };
         var html = tag switch
         {
-            "md-multi-select" => await Render<MdMultiSelect>(services, ("Value", selected), ("ChildContent", Siblings(keys.Select(key => Child<MdSelectOption>(("Value", key), ("Label", "Option"))).ToArray()))),
-            "md-accordion" => await Render<MdAccordion>(services, ("Value", selected), ("ChildContent", Siblings(keys.Select(key => Child<MdAccordionItem>(("Key", key), ("Headline", "Item"))).ToArray()))),
-            "md-stepper" => await Render<MdStepper>(services, ("Value", keys[1]), ("ChildContent", Siblings(keys.Select(key => Child<MdStep>(("Key", key), ("Label", "Step"))).ToArray()))),
-            "md-segmented-button-set" => await Render<MdSegmentedButtonSet>(services, ("Value", selected), ("ChildContent", Siblings(keys.Select(key => Child<MdSegmentedButton>(("Value", key), ("Label", "Segment"))).ToArray()))),
-            "md-list" => await Render<MdList>(services, ("ChildContent", Siblings(keys.Select(key => Child<MdListItem>(("Key", key), ("Headline", "Row"))).ToArray()))),
-            "md-breadcrumbs" => await Render<MdBreadcrumbs>(services, ("ChildContent", Siblings(keys.Select(key => Child<MdBreadcrumbItem>(("Key", key), ("Label", "Crumb"))).ToArray()))),
-            "md-transfer-list" => await Render<MdTransferList>(services, ("Value", selected), ("Items", keys.Select(key => new MdTransferListItem(key, "Item")).ToArray())),
+            "awc-multi-select" => await Render<MdMultiSelect>(services, ("Value", selected), ("ChildContent", Siblings(keys.Select(key => Child<MdSelectOption>(("Value", key), ("Label", "Option"))).ToArray()))),
+            "awc-accordion" => await Render<MdAccordion>(services, ("Value", selected), ("ChildContent", Siblings(keys.Select(key => Child<MdAccordionItem>(("Key", key), ("Headline", "Item"))).ToArray()))),
+            "awc-stepper" => await Render<MdStepper>(services, ("Value", keys[1]), ("ChildContent", Siblings(keys.Select(key => Child<MdStep>(("Key", key), ("Label", "Step"))).ToArray()))),
+            "awc-segmented-button-set" => await Render<MdSegmentedButtonSet>(services, ("Value", selected), ("ChildContent", Siblings(keys.Select(key => Child<MdSegmentedButton>(("Value", key), ("Label", "Segment"))).ToArray()))),
+            "awc-list" => await Render<MdList>(services, ("ChildContent", Siblings(keys.Select(key => Child<MdListItem>(("Key", key), ("Headline", "Row"))).ToArray()))),
+            "awc-breadcrumbs" => await Render<MdBreadcrumbs>(services, ("ChildContent", Siblings(keys.Select(key => Child<MdBreadcrumbItem>(("Key", key), ("Label", "Crumb"))).ToArray()))),
+            "awc-transfer-list" => await Render<MdTransferList>(services, ("Value", selected), ("Items", keys.Select(key => new MdTransferListItem(key, "Item")).ToArray())),
             _ => throw new ArgumentOutOfRangeException(nameof(tag)),
         };
         Assert.DoesNotContain("data-awc-catalog-unrendered", html);
         var host = Assert.Single(Elements(html, tag));
         AssertShadow(host);
         using var props = JsonDocument.Parse(Attribute(host.Attributes, "data-awc-catalog-props")!);
-        if (tag == "md-transfer-list")
+        if (tag == "awc-transfer-list")
             Assert.Equal(keys, props.RootElement.GetProperty("items").EnumerateArray().Select(item => item.GetProperty("value").GetString()).ToArray());
         else
         {
@@ -132,8 +132,8 @@ public sealed class CatalogRoundTripTests
             Assert.Equal(keys, children.Select(child => Attribute(child.Attributes, "data-awc-child-key")).ToArray());
             Assert.All(children, AssertShadow);
         }
-        if (tag == "md-stepper") Assert.Equal(keys[1], props.RootElement.GetProperty("activeKey").GetString());
-        else if (tag is not ("md-list" or "md-breadcrumbs"))
+        if (tag == "awc-stepper") Assert.Equal(keys[1], props.RootElement.GetProperty("activeKey").GetString());
+        else if (tag is not ("awc-list" or "awc-breadcrumbs"))
             Assert.Equal(selected, props.RootElement.GetProperty("value").EnumerateArray().Select(item => item.GetString()).ToArray());
         Assert.Equal(keys[1], Assert.Single(selected));
     });
@@ -162,13 +162,13 @@ public sealed class CatalogRoundTripTests
                 Child<MdSelectOption>(("Value", "one"), ("Label", "One")),
                 Child<MdSelectOption>(("Value", "disabled"), ("Label", "Disabled choice"), ("Disabled", true)),
                 Child<MdSelectOption>(("Value", " "), ("Label", "Space choice")))));
-        var host = Assert.Single(Elements(html, "md-multi-select"));
+        var host = Assert.Single(Elements(html, "awc-multi-select"));
         AssertShadow(host);
         using var props = JsonDocument.Parse(Attribute(host.Attributes, "data-awc-catalog-props")!);
         Assert.Equal(expected, props.RootElement.GetProperty("value").EnumerateArray().Select(item => item.GetString()).ToArray());
         Assert.Equal(message.Length > 0, props.RootElement.GetProperty("error").GetBoolean());
         Assert.Equal(message, props.RootElement.GetProperty("errorText").GetString());
-        var field = Assert.Single(Elements(host.Content, "md-text-field"));
+        var field = Assert.Single(Elements(host.Content, "awc-text-field"));
         AssertShadow(field);
         Assert.Equal(message.Length > 0, (Attribute(field.Attributes, "class") ?? "").Split(' ').Contains("md-text-field--error"));
         var content = Regex.Replace(field.Content, "<style\\b[^>]*>[\\s\\S]*?</style>", "", RegexOptions.None, TimeSpan.FromSeconds(1));
@@ -183,14 +183,14 @@ public sealed class CatalogRoundTripTests
     });
 
     [Theory]
-    [InlineData("md-rating", "max", 64, 5)]
-    [InlineData("md-otp-field", "length", 64, 6)]
+    [InlineData("awc-rating", "max", 64, 5)]
+    [InlineData("awc-otp-field", "length", 64, 6)]
     public Task ActualNumericWorkLimitsFallbackAndKeepTheWorkerUsable(string tag, string property, int ceiling, int ordinary) => WithWorker(async services =>
     {
         Task<string> RenderCount(int count) => tag switch
         {
-            "md-rating" => Render<MdRating<int>>(services, ("Max", count), ("Value", 0)),
-            "md-otp-field" => Render<MdOtpField>(services, ("Length", count), ("Value", "")),
+            "awc-rating" => Render<MdRating<int>>(services, ("Max", count), ("Value", 0)),
+            "awc-otp-field" => Render<MdOtpField>(services, ("Length", count), ("Value", "")),
             _ => throw new ArgumentOutOfRangeException(nameof(tag)),
         };
         var boundary = await RenderCount(ceiling);
@@ -215,7 +215,7 @@ public sealed class CatalogRoundTripTests
         // The public managed component already restricts Lines to 1..100.
         // The private Node ceiling also protects requests made without that API.
         var html = await Render<MdSkeleton>(services, ("Lines", 100));
-        var host = Assert.Single(Elements(html, "md-skeleton"));
+        var host = Assert.Single(Elements(html, "awc-skeleton"));
         AssertShadow(host);
         using var props = JsonDocument.Parse(Attribute(host.Attributes, "data-awc-catalog-props")!);
         Assert.Equal(100, props.RootElement.GetProperty("lines").GetInt32());
@@ -228,7 +228,7 @@ public sealed class CatalogRoundTripTests
     public Task ActualWorkerUsesConfiguredSlowAsEscapedStatus(string slow) => WithWorker(async services =>
     {
         var html = await Render<MdMeter>(services, ("Label", "Storage"), ("Value", 42d));
-        var host = Assert.Single(Elements(html, "md-meter"));
+        var host = Assert.Single(Elements(html, "awc-meter"));
         AssertShadow(host);
         Assert.True(HasAttribute(host.Attributes, "data-awc-catalog-readable"));
         Assert.False(HasAttribute(host.Attributes, "inert"));
@@ -249,7 +249,7 @@ public sealed class CatalogRoundTripTests
         Assert.DoesNotContain("shadowrootmode", rejected);
         services.GetRequiredService<IOptions<AwcBlazorOptions>>().Value.Strings.Slow = "Încă se încarcă";
         var followup = await Render<MdMeter>(services);
-        AssertShadow(Assert.Single(Elements(followup, "md-meter")));
+        AssertShadow(Assert.Single(Elements(followup, "awc-meter")));
         var status = Assert.Single(Elements(followup, "span"), element => HasAttribute(element.Attributes, "data-awc-catalog-status"));
         Assert.Equal("Încă se încarcă", WebUtility.HtmlDecode(status.Content));
     }, configure: options => options.Strings.Slow = scenario switch

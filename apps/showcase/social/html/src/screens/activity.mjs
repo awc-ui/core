@@ -41,12 +41,12 @@ export function activityScreen(t, locale) {
     aside: unread > 0 ? count(t, unread) : undefined,
     actions:
       unread > 0
-        ? html`<md-button${attrs({
+        ? html`<awc-button${attrs({
             class: 'activity-mark-all',
             variant: 'text',
             size: 'sm',
             icon: 'done_all',
-          })}>${t('social.action.markAllRead')}</md-button>`
+          })}>${t('social.action.markAllRead')}</awc-button>`
         : undefined,
     children: html`${groups.length === 0
         ? emptyState(t('social.empty.activity'))
@@ -54,15 +54,15 @@ export function activityScreen(t, locale) {
             panel({
               title: t(group.labelKey),
               actions: count(t, group.rows.length),
-              children: html`<md-list${attrs({
+              children: html`<awc-list${attrs({
                 label: t(group.labelKey),
                 'interaction-mode': 'multi-action',
                 'list-style': 'segmented',
               })}>
                 ${group.rows.map(
-                  ({ activity, actor, post }) => html`<md-list-item${attrs({
+                  ({ activity, actor, post }) => html`<awc-list-item${attrs({
                     /* The unread mark is a data attribute driving a rule in
-                       app.css, not a colour prop: md-list-item has no "unread"
+                       app.css, not a colour prop: awc-list-item has no "unread"
                        state, and a bolder row is a better carrier than a tint a
                        reader has to compare against its neighbours. */
                     'data-unread': !activity.read,
@@ -82,9 +82,9 @@ export function activityScreen(t, locale) {
                           })}>${media(t, post.media[0], { className: 'activity-thumb__img' })}</a>`
                         : null}
                     </span>
-                  </md-list-item>`,
+                  </awc-list-item>`,
                 )}
-              </md-list>`,
+              </awc-list>`,
             }),
           )}`,
   });

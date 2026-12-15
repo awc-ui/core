@@ -39,11 +39,11 @@ import { FEED_PAGE, feedItems, getViewer } from '@awc-ui/showcase-kit/community'
   <div class="columns">
     <div class="columns__main">
       <div class="discovery-tools">
-        <md-text-field label={copy.search} value={search} on:mdInput={onSearch}><span slot="leading-icon" class="material-symbols-outlined" aria-hidden="true">search</span></md-text-field>
-        <div class="discovery-tools__filters" role="group" aria-label={copy.eyebrow}><md-button variant={filter === 'all' ? 'tonal' : 'text'} size="sm" icon="auto_awesome" aria-pressed={filter === 'all'} on:mdClick={() => setFilter('all')}>{copy.all}</md-button>
-<md-button variant={filter === 'friends' ? 'tonal' : 'text'} size="sm" icon="people" aria-pressed={filter === 'friends'} on:mdClick={() => setFilter('friends')}>{copy.second}</md-button>
-<md-button variant={filter === 'groups' ? 'tonal' : 'text'} size="sm" icon="groups" aria-pressed={filter === 'groups'} on:mdClick={() => setFilter('groups')}>{copy.third}</md-button></div>
-        <div class="discovery-tools__row"><p class="discovery-tools__count" role="status">{discoveryCount(items.length, $t.locale)}</p><md-button class="discovery-tools__reset" size="sm" variant="text" icon="restart_alt" disabled={!search && filter === 'all'} on:mdClick={() => {search = ''; setFilter('all');}}>{copy.clear}</md-button></div>
+        <awc-text-field label={copy.search} value={search} on:mdInput={onSearch}><span slot="leading-icon" class="material-symbols-outlined" aria-hidden="true">search</span></awc-text-field>
+        <div class="discovery-tools__filters" role="group" aria-label={copy.eyebrow}><awc-button variant={filter === 'all' ? 'tonal' : 'text'} size="sm" icon="auto_awesome" aria-pressed={filter === 'all'} on:mdClick={() => setFilter('all')}>{copy.all}</awc-button>
+<awc-button variant={filter === 'friends' ? 'tonal' : 'text'} size="sm" icon="people" aria-pressed={filter === 'friends'} on:mdClick={() => setFilter('friends')}>{copy.second}</awc-button>
+<awc-button variant={filter === 'groups' ? 'tonal' : 'text'} size="sm" icon="groups" aria-pressed={filter === 'groups'} on:mdClick={() => setFilter('groups')}>{copy.third}</awc-button></div>
+        <div class="discovery-tools__row"><p class="discovery-tools__count" role="status">{discoveryCount(items.length, $t.locale)}</p><awc-button class="discovery-tools__reset" size="sm" variant="text" icon="restart_alt" disabled={!search && filter === 'all'} on:mdClick={() => {search = ''; setFilter('all');}}>{copy.clear}</awc-button></div>
       </div>
       <Panel>
         <Composer {viewer} on:message={(e) => say(e.detail.key, e.detail.params)} />
@@ -62,9 +62,9 @@ import { FEED_PAGE, feedItems, getViewer } from '@awc-ui/showcase-kit/community'
 
       {#if shown < items.length}
         <div class="feed__more">
-          <md-button variant="tonal" icon="expand_more" on:mdClick={() => (shown = items.length)}>
+          <awc-button variant="tonal" icon="expand_more" on:mdClick={() => (shown = items.length)}>
             {$t('community.action.viewAll')}
-          </md-button>
+          </awc-button>
         </div>
       {:else}
         <div class="feed__end" hidden={items.length === 0}>

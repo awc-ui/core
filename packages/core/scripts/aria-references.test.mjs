@@ -14,13 +14,13 @@ const fixture = `<!doctype html><meta charset="utf-8">
   <span id="description">External help</span>
   <span id="error">External error</span>
   <span id="check-label">Checkbox label</span>
-  <md-text-field id="field" label="Core field" supporting-text="Field help" error></md-text-field>
-  <md-checkbox id="checkbox" aria-labelledby="check-label" supporting-text="Checkbox help" error></md-checkbox>
-  <md-select id="select" label="Core select" supporting-text="Select help" error></md-select>
-  <md-button id="button">Core button</md-button>
-  <md-button id="link" href="/details">Core link</md-button>
+  <awc-text-field id="field" label="Core field" supporting-text="Field help" error></awc-text-field>
+  <awc-checkbox id="checkbox" aria-labelledby="check-label" supporting-text="Checkbox help" error></awc-checkbox>
+  <awc-select id="select" label="Core select" supporting-text="Select help" error></awc-select>
+  <awc-button id="button">Core button</awc-button>
+  <awc-button id="link" href="/details">Core link</awc-button>
 </main>`;
-const tags = ['md-text-field', 'md-checkbox', 'md-select', 'md-button'];
+const tags = ['awc-text-field', 'awc-checkbox', 'awc-select', 'awc-button'];
 let server;
 let origin;
 
@@ -92,8 +92,8 @@ for (const { name, engine, entry, nativeTree } of builds) {
     assert.deepEqual(boot, { early: false, definedBeforeImport: false });
 
     await page.waitForFunction(() => {
-      const hosts = [...document.querySelectorAll('main > :is(md-text-field,md-checkbox,md-select,md-button)')];
-      const input = document.querySelector('#select').shadowRoot?.querySelector('md-text-field')?.shadowRoot?.querySelector('input');
+      const hosts = [...document.querySelectorAll('main > :is(awc-text-field,awc-checkbox,awc-select,awc-button)')];
+      const input = document.querySelector('#select').shadowRoot?.querySelector('awc-text-field')?.shadowRoot?.querySelector('input');
       return hosts.every(host => host.classList.contains('hydrated') && host.shadowRoot) && !!input;
     });
     const actual = await page.evaluate(() => {
@@ -101,7 +101,7 @@ for (const { name, engine, entry, nativeTree } of builds) {
       const targets = () => ({
         field: get('field').shadowRoot.querySelector('[part="input"]'),
         checkbox: get('checkbox'),
-        select: get('select').shadowRoot.querySelector('md-text-field').shadowRoot.querySelector('[part="input"]'),
+        select: get('select').shadowRoot.querySelector('awc-text-field').shadowRoot.querySelector('[part="input"]'),
         button: get('button').shadowRoot.querySelector('[part="anchor"]') ?? get('button'),
         link: get('link').shadowRoot.querySelector('[part="anchor"]'),
       });

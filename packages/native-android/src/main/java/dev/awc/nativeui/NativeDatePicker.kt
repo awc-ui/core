@@ -58,11 +58,11 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-// md-date-picker (packages/core/src/components/md-date-picker): dedicated Compose renderer, a port of AWCUI's
-// NativeDatePicker.swift with the Web anatomy (decision 1). modal-input: an md-text-field trigger (typed entry, clear and
+// awc-date-picker (packages/core/src/components/awc-date-picker): dedicated Compose renderer, a port of AWCUI's
+// NativeDatePicker.swift with the Web anatomy (decision 1). modal-input: an awc-text-field trigger (typed entry, clear and
 // calendar buttons) and a modal dialog; modal: the dialog alone (`open` / show()); docked: the trigger and a panel anchored
 // under it with month / year menus. The dialog is hosted by the nearest AWCModalScope (viewport, scrim, Escape / back / Tab
-// routing), as md-dialog and md-time-picker are; the panel's parts are md-button / md-icon-button / md-text-field children.
+// routing), as awc-dialog and awc-time-picker are; the panel's parts are awc-button / awc-icon-button / awc-text-field children.
 
 private val DPStandard = listOf(.2, 0.0, 0.0, 1.0)
 private val DPEmphasized = listOf(.2, 0.0, 0.0, 1.0)
@@ -134,7 +134,7 @@ private class DPLabels(val p: Props) {
     val valueMissing get() = s("valueMissingLabel", "Please choose a date.")
 }
 
-/** md-date-picker. */
+/** awc-date-picker. */
 @Composable
 internal fun NativeDatePicker(p: Props, onEvent: EventSink, slot: Slot?) {
     val emitLatest by rememberUpdatedState(onEvent)
@@ -208,7 +208,7 @@ internal fun NativeDatePicker(p: Props, onEvent: EventSink, slot: Slot?) {
             return min(m.panelMax, vh - 32)
         }
 
-        // MARK: Behaviour (md-date-picker.tsx)
+        // MARK: Behaviour (awc-date-picker.tsx)
         fun isDisabled(d: AWCDay): Boolean = AWCDatePickerModel.outOfRange(d, s("min"), s("max")) || (controller?.isDateDisabled?.invoke(d) ?: false)
         fun syncValidity(v: String) {
             val missing = b("required") && v.isEmpty(); val custom = rt.customValidity
@@ -560,7 +560,7 @@ internal fun NativeDatePicker(p: Props, onEvent: EventSink, slot: Slot?) {
         AWCModalTicker(rt.clock, { now -> rt.animating(now) }) { ms -> rt.startPending(ms) }
 
         // MARK: Parts
-        /** A picker-owned md-button / md-icon-button with a focus handle; its focus moves `focusedControl`. */
+        /** A picker-owned awc-button / awc-icon-button with a focus handle; its focus moves `focusedControl`. */
         @Composable fun Control(part: String, tag: String, props: Props, modifier: Modifier = Modifier, keys: Boolean = true,
                                 onClick: (AWCValue) -> Unit, content: (@Composable (String) -> Unit)? = null) {
             Box(modifier
@@ -573,13 +573,13 @@ internal fun NativeDatePicker(p: Props, onEvent: EventSink, slot: Slot?) {
             }
         }
         val densityProps: Map<String, AWCValue> = if (scale != 0.0) mapOf("density" to scale) else emptyMap()
-        /** The menu toggle (md-button, text, toggle): label + the fixed 20px caret slot (`.md-date-picker__menu-caret`). */
+        /** The menu toggle (awc-button, text, toggle): label + the fixed 20px caret slot (`.md-date-picker__menu-caret`). */
         @Composable fun MonthToggle(part: String, text: String, expanded: Boolean, aria: String, action: () -> Unit) {
             val ink = if (expanded) token("on-secondary-container", "#1D192B") else token("on-surface-variant", "#49454F")
             AWCButtonAppearanceScope(AWCButtonAppearance(containerColor = if (expanded) token("secondary-container", "#E8DEF8") else null, labelColor = ink,
                 iconColor = ink, trailingIconColor = ink, stateLayerColor = ink, iconSize = 20.0, trailingIconSize = 20.0, fontSize = m.menuFont, fontWeight = 500.0,
                 lineHeight = m.menuLine, letterSpacing = .1, gap = 2.0)) {
-                Control(part, "md-button", mapOf("variant" to "text", "size" to "sm", "toggle" to true, "selected" to expanded, "label" to text,
+                Control(part, "awc-button", mapOf("variant" to "text", "size" to "sm", "toggle" to true, "selected" to expanded, "label" to text,
                     "suppressExpandIconFlip" to true, "mirrorIcon" to expanded, "aria-label" to aria, "aria-expanded" to if (expanded) "true" else "false", "exposeExpanded" to true) + densityProps,
                     onClick = { action() }) { name ->
                     if (name == "trailing-icon") Box(Modifier.size(20.dp), contentAlignment = Alignment.Center) {
@@ -589,7 +589,7 @@ internal fun NativeDatePicker(p: Props, onEvent: EventSink, slot: Slot?) {
             }
         }
         @Composable fun Chevron(side: String, part: String, aria: String, enabled: Boolean = true, action: () -> Unit) {
-            Control(part, "md-icon-button", mapOf("size" to "sm", "icon" to if (side == "prev") "chevron_left" else "chevron_right", "aria-label" to aria,
+            Control(part, "awc-icon-button", mapOf("size" to "sm", "icon" to if (side == "prev") "chevron_left" else "chevron_right", "aria-label" to aria,
                 "disabled" to !enabled) + densityProps, modifier = Modifier.graphicsLayer { scaleX = if (rtl) -1f else 1f }, onClick = { action() })
         }
 
@@ -616,7 +616,7 @@ internal fun NativeDatePicker(p: Props, onEvent: EventSink, slot: Slot?) {
                 AWCButtonAppearanceScope(AWCButtonAppearance(containerColor = if (selected) hook("day-selected-bg", "primary", "#6750A4") else "#00000000",
                     labelColor = labelHex, fontSize = m.dayFont, fontWeight = 400.0, lineHeight = 24.0, letterSpacing = .5, cornerRadius = radius, paddingInline = 0.0,
                     width = m.daySize, minWidth = m.daySize, height = m.daySize)) {
-                    Control(part, "md-button", mapOf("variant" to if (selected) "filled" else "text", "size" to "sm", "shape" to "square", "selected" to selected,
+                    Control(part, "awc-button", mapOf("variant" to if (selected) "filled" else "text", "size" to "sm", "shape" to "square", "selected" to selected,
                         "disabled" to dis, "roleOverride" to "gridcell", "groupTabindex" to if (d == rt.focused) 0 else -1,
                         "aria-label" to locale.format(d, "yMMMMEEEEd"), "label" to d.day.toString()) + densityProps,
                         onClick = { select(d) })
@@ -679,7 +679,7 @@ internal fun NativeDatePicker(p: Props, onEvent: EventSink, slot: Slot?) {
             AWCButtonAppearanceScope(AWCButtonAppearance(containerColor = if (selected) hook("day-selected-bg", "primary", "#6750A4") else "#00000000", labelColor = labelHex,
                 fontSize = m.dayFont, fontWeight = 400.0, lineHeight = 24.0, letterSpacing = .5, cornerRadius = if (selected) appearance.length("day-selected-shape") else null,
                 paddingInline = 0.0, width = m.yearWidth, minWidth = m.yearWidth, height = m.yearHeight)) {
-                Control("year-$y", "md-button", mapOf("variant" to if (selected) "filled" else "text", "size" to "sm", "shape" to "square", "selected" to selected,
+                Control("year-$y", "awc-button", mapOf("variant" to if (selected) "filled" else "text", "size" to "sm", "shape" to "square", "selected" to selected,
                     "disabled" to dis, "roleOverride" to "gridcell", "groupTabindex" to if (y == yearFocusTarget()) 0 else -1, "aria-label" to y.toString(),
                     "label" to y.toString()) + densityProps, modifier = Modifier.size(m.yearWidth.dp, m.yearHeight.dp), onClick = { selectYear(y) })
             }
@@ -783,7 +783,7 @@ internal fun NativeDatePicker(p: Props, onEvent: EventSink, slot: Slot?) {
                             Text(headline, maxLines = 1, softWrap = false, modifier = Modifier.wrapContentHeight(unbounded = true), style = dpText(m.headlineFont, 400.0, m.headlineLine, color(hook("headline-color", "on-surface", "#1C1B1F"))))
                         }
                         AWCIconButtonAppearanceScope(AWCIconButtonAppearance(width = 48.0, height = 48.0)) {
-                            Control("mode-toggle", "md-icon-button", mapOf("icon" to if (rt.inputMode) "calendar_today" else "edit",
+                            Control("mode-toggle", "awc-icon-button", mapOf("icon" to if (rt.inputMode) "calendar_today" else "edit",
                                 "aria-label" to if (rt.inputMode) labels.toggleCalendar else labels.toggleText) + densityProps, onClick = { toggleInputMode() })
                         }
                     }
@@ -850,8 +850,8 @@ internal fun NativeDatePicker(p: Props, onEvent: EventSink, slot: Slot?) {
                 horizontalArrangement = Arrangement.spacedBy(m.gapSm.dp, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
                 if (hasSlot("actions")) slots!!.Render("actions")
                 else AWCButtonAppearanceScope(AWCButtonAppearance(labelColor = hook("action-color", "primary", "#6750A4"))) {
-                    Control("cancel-button", "md-button", mapOf("variant" to "text", "size" to "sm", "label" to labels.cancel) + densityProps, keys = false, onClick = { cancel() })
-                    Control("ok-button", "md-button", mapOf("variant" to "text", "size" to "sm", "label" to labels.ok) + densityProps, keys = false, onClick = {
+                    Control("cancel-button", "awc-button", mapOf("variant" to "text", "size" to "sm", "label" to labels.cancel) + densityProps, keys = false, onClick = { cancel() })
+                    Control("ok-button", "awc-button", mapOf("variant" to "text", "size" to "sm", "label" to labels.ok) + densityProps, keys = false, onClick = {
                         if (rt.inputMode) { entryCommit(); if (rt.validationMessage.isNotEmpty()) return@Control }
                         commit()
                     })
@@ -909,7 +909,7 @@ internal fun NativeDatePicker(p: Props, onEvent: EventSink, slot: Slot?) {
             val bounds = yearBounds()
             val entries: List<Pair<Int, String>> = if (year) bounds.map { it to it.toString() } else (1..12).map { it to locale.format(AWCDay(2024, it, 1), "MMMM") }
             val current = if (year) rt.viewYear else rt.viewMonth
-            // Every entry is composed (the source's md-menu renders them all); the list scrolls inside the panel (decision 3) with
+            // Every entry is composed (the source's awc-menu renders them all); the list scrolls inside the panel (decision 3) with
             // the selected entry centred when it opens and the focused entry kept in view.
             val scroll = rememberScrollState()
             val rowPx = 48 * pxDensity
@@ -1054,9 +1054,9 @@ internal fun NativeDatePicker(p: Props, onEvent: EventSink, slot: Slot?) {
         @Composable fun TriggerButtons() {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (b("clearable") && value.isNotEmpty() && !disabled)
-                    Control("clear-button", "md-icon-button", mapOf("variant" to "standard", "icon" to "close", "aria-label" to labels.clear) + densityProps, keys = false,
+                    Control("clear-button", "awc-icon-button", mapOf("variant" to "standard", "icon" to "close", "aria-label" to labels.clear) + densityProps, keys = false,
                         onClick = { clearValue(); rt.focusLater("calendar-button") })
-                Control("calendar-button", "md-icon-button", mapOf("variant" to if (rt.isOpen) "tonal" else "standard",
+                Control("calendar-button", "awc-icon-button", mapOf("variant" to if (rt.isOpen) "tonal" else "standard",
                     "icon" to if (calendarSlot) "" else s("calendarIcon", "calendar_today"),
                     "aria-label" to if (rt.isOpen) labels.closeCalendar else labels.openCalendar, "aria-haspopup" to "dialog",
                     "aria-expanded" to if (rt.isOpen) "true" else "false", "disabled" to disabled) + densityProps, keys = false,
@@ -1069,7 +1069,7 @@ internal fun NativeDatePicker(p: Props, onEvent: EventSink, slot: Slot?) {
             val fieldProps: Props = mapOf("variant" to if (s("fieldVariant") == "filled") "filled" else "outlined", "label" to labels.label, "value" to display,
                 "supportingText" to supporting, "error" to showError, "errorText" to errorText, "reserveSupportingSpace" to b("reserveSupportingSpace"),
                 "disabled" to disabled, "required" to b("required"), "appearFocused" to rt.isOpen)
-            // An embedded md-text-field (as md-number-field's): its events stay inside the picker; the clear / calendar buttons
+            // An embedded awc-text-field (as awc-number-field's): its events stay inside the picker; the clear / calendar buttons
             // are the picker's own trailing controls.
             val hooks = AWCFieldHooks(
                 focus = { f -> rt.fieldHasFocus = f },
@@ -1100,7 +1100,7 @@ internal fun NativeDatePicker(p: Props, onEvent: EventSink, slot: Slot?) {
 
         // MARK: Composition
         val hostModifier = Modifier.graphicsLayer { alpha = if (disabled) .5f else 1f }
-        // The app's slots render only where the source places them: nested parts (md-button, md-text-field) never see them.
+        // The app's slots render only where the source places them: nested parts (awc-button, awc-text-field) never see them.
         CompositionLocalProvider(LocalAWCSlots provides null) {
         if (docked) {
             Layout(content = {
@@ -1133,7 +1133,7 @@ internal fun NativeDatePicker(p: Props, onEvent: EventSink, slot: Slot?) {
             }
         } else {
             // The modal variant's host is 0 × 0 (Chrome): it is recorded anyway so the dialog's parts have their root.
-            Box(hostModifier.then(if (variant == "modal") Modifier.inspectAWCNode(inspection, "", "md-date-picker", allowZeroSize = true) else Modifier)) {
+            Box(hostModifier.then(if (variant == "modal") Modifier.inspectAWCNode(inspection, "", "awc-date-picker", allowZeroSize = true) else Modifier)) {
                 if (variant == "modal") Box(Modifier.size(0.dp).semantics { hideFromAccessibility() }) else Trigger()
             }
         }

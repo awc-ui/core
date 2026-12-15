@@ -39,10 +39,10 @@ before bootstrapping the page.
 
 **Did the markup arrive without a browser?** The response is fetched with
 `fetch`, which runs no JavaScript. Angular's renderer emits
-`<md-card class="panel">…</md-card>` — a bare custom-element tag, because a
+`<awc-card class="panel">…</awc-card>` — a bare custom-element tag, because a
 custom element is only ever upgraded by a browser — so the server runs the
 finished HTML through `renderToString` from `@awc-ui/core/hydrate`, which gives
-every `md-*` element the declarative shadow root and the styles it would have
+every `awc-*` element the declarative shadow root and the styles it would have
 had in one. That is the same module and the same options
 `apps/showcase/credit-risk/astro/src/middleware.ts` uses, hung off Angular's
 response instead of Astro's.
@@ -226,7 +226,7 @@ the document along with the elements holding them, and Stencil builds all 206
 again in the browser. Nothing *looked* wrong — which is exactly why it lasted:
 the replacement render is correct, so no screenshot, no text assertion and no
 element count could see it. What it cost was the claim. Measured with the
-runtime request blocked, so only Angular's own hydration is observed, `md-badge`
+runtime request blocked, so only Angular's own hydration is observed, `awc-badge`
 came back carrying one attribute — `value`, the one Angular's template sets —
 with `class`, `role`, `aria-label`, `variant`, `density` and `s-id` gone and no
 shadow root at all. `s-id` is the marker Stencil writes on every host it
@@ -254,7 +254,7 @@ of them — `<!--r.N-->`, a content reference — lands as the first child of ev
 host, in the **light** DOM, which is the tree Angular hydrates:
 
 ```html
-<md-button … s-id="6133"><!--r.6133--> Overview </md-button>
+<awc-button … s-id="6133"><!--r.6133--> Overview </awc-button>
 ```
 
 Angular resolves a first child as `parent.firstChild` and validates what it

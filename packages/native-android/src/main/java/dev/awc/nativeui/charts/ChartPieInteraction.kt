@@ -11,7 +11,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 
-// The interaction half of md-pie-chart, platform-neutral: pie-chart.ts (PieChartEngine hover rim tween, tooltip,
+// The interaction half of awc-pie-chart, platform-neutral: pie-chart.ts (PieChartEngine hover rim tween, tooltip,
 // press ripple, click-to-pick with its slide, legend self-toggle, drill arming, the hover reset when the slices
 // change) plus the host (keyboard cursor over the drawn slices, activation, live region, cursor re-sync).
 
@@ -73,7 +73,7 @@ class ChartPieInteraction {
     var rtl = false
     var reducedMotion = false
     var onEvent: (ChartEvent) -> Unit = {}
-    /** md-pie-chart buildSpec from the current props, theme and `legendHidden`. */
+    /** awc-pie-chart buildSpec from the current props, theme and `legendHidden`. */
     var buildSpec: () -> ChartPieSpec = { error("buildSpec not set") }
     /** pie-layout computePieLayout for the current size. */
     var layout: (ChartPieSpec) -> ChartScene = { error("layout not set") }
@@ -135,7 +135,7 @@ class ChartPieInteraction {
 
     // ── spec lifecycle ──
 
-    /** Any property change (and the first mount): md-pie-chart applyEngine → engine.setSpec. */
+    /** Any property change (and the first mount): awc-pie-chart applyEngine → engine.setSpec. */
     fun applyEngine() {
         val next = buildSpec()
         val before = spec?.data
@@ -168,7 +168,7 @@ class ChartPieInteraction {
         onRender()
     }
 
-    /** md-pie-chart drill(): arm a drill out of (`down`) / back into (`up`) the wedge at `index`; the next data swap plays it. */
+    /** awc-pie-chart drill(): arm a drill out of (`down`) / back into (`up`) the wedge at `index`; the next data swap plays it. */
     fun drill(index: Int, direction: String = "down") { pendingDrill = scene?.let { Triple(index, direction == "up", it) } }
 
     /** The drill in flight at `now`, or null (then draw `drawnScene()`). */

@@ -30,7 +30,7 @@ rmSync(rawDir, { recursive: true, force: true });
 
 // Run the existing SSR smoke gate with V8 coverage recording. Reusing it rather
 // than writing a parallel harness means SSR coverage tracks whatever that gate
-// actually renders — every md-* component — and cannot drift away from it.
+// actually renders — every awc-* component — and cannot drift away from it.
 const res = spawnSync(process.execPath, [join(here, 'ssr-smoke.mjs')], {
   cwd: coreRoot,
   env: { ...process.env, NODE_V8_COVERAGE: rawDir },

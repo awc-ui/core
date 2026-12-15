@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The seven public md-button-group layout hooks, expressed in native points.
+/// The seven public awc-button-group layout hooks, expressed in native points.
 public struct AWCButtonGroupAppearance: Equatable, Sendable {
     public let gap: Double?
     public let width: Double?

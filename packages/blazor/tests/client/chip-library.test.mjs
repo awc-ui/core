@@ -7,13 +7,13 @@ import { loadModules } from "./support/bundle.mjs";
 const { createChipLibrary, metadata } = await loadModules([
   "./client/src/action-library.ts", "./client/src/generated/metadata.ts",
 ]);
-const tag = "md-chip";
+const tag = "awc-chip";
 const control = "a".repeat(32);
 const connection = "b".repeat(32);
 const connected = JSON.stringify({ type: "connected", stateVersion: 1, environment: "Production", verbosity: "none" });
 
 function fixture(t, { duringSnapshot, deliver } = {}) {
-  const { window } = new JSDOM('<awc-shell><md-chip></md-chip></awc-shell>', { url: "https://example.test/" });
+  const { window } = new JSDOM('<awc-shell><awc-chip></awc-chip></awc-shell>', { url: "https://example.test/" });
   t.after(() => window.close());
   class Chip extends window.HTMLElement {
     disabled = false;
@@ -102,7 +102,7 @@ test("Chip preserves ownership through ordered commands, nullable snapshots and 
   assert.equal(host.removable, undefined);
   assert.equal(host.selectable, undefined);
 
-  const nested = shadow.appendChild(host.ownerDocument.createElement("md-chip"));
+  const nested = shadow.appendChild(host.ownerDocument.createElement("awc-chip"));
   assert.equal(dispatch("mdRemove", undefined, nested), true);
   dispatch("mdClick", undefined, nested);
   dispatch("mdSelect", { selected: "true" });

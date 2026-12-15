@@ -113,7 +113,7 @@ private data class SegmentedShape(val first:Boolean,val last:Boolean,val radius:
     fun activate(activation:AWCActivationMetadata) {
         if(!enabled) return
         val detail=mapOf("value" to p.str("value"),"selected" to if(multi) !selected else true)
-        dispatchNativeAction(AWCActionEvent("mdSegmentClick","md-segmented-button",detail,targetID=targetID,activation=activation),
+        dispatchNativeAction(AWCActionEvent("mdSegmentClick","awc-segmented-button",detail,targetID=targetID,activation=activation),
             actions,target?.listeners?.invoke().orEmpty()+{ _:AWCActionEvent -> emit("mdSegmentClick",detail) })
     }
     val latestActivation=rememberUpdatedState<(AWCActivationMetadata)->Unit>(::activate)
@@ -255,7 +255,7 @@ private data class SegmentedShape(val first:Boolean,val last:Boolean,val radius:
         val width=max(2*insetPx,constraints.constrainWidth(contentWidth+2*insetPx))
         val height=constraints.constrainHeight(max(metrics.height.dp.roundToPx(),contentHeight))
         val markers=subcompose("markers") {
-            Box(Modifier.inspectAWCNode(inspection,"","md-segmented-button",AWCInspectionMetrics(
+            Box(Modifier.inspectAWCNode(inspection,"","awc-segmented-button",AWCInspectionMetrics(
                 padding=AWCInspectionInsets(0.0,insetPx/density.density.toDouble(),0.0,insetPx/density.density.toDouble()),border=AWCInspectionInsets(),
                 margin=if(last && !first) AWCInspectionInsets(0.0,if(rtl) -1.0 else 0.0,0.0,if(rtl) 0.0 else -1.0) else AWCInspectionInsets(),
                 gap=AWCInspectionGap(0.0,metrics.gap.toDouble()),typography=typography,display="Row",direction=direction)))

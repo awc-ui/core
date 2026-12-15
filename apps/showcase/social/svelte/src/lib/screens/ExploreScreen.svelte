@@ -36,8 +36,8 @@
   $: tiles = exploreTiles(topic ?? undefined, search || undefined);
   $: filtered = topic !== null || search !== '';
 
-  /* `md-search` carries `{ value }` on every one of its events — unlike
-     `md-text-field`, whose `mdInput` detail IS the bare string. Different
+  /* `awc-search` carries `{ value }` on every one of its events — unlike
+     `awc-text-field`, whose `mdInput` detail IS the bare string. Different
      components, different shapes. `mdSearch` rather than `mdInput` because it
      is debounced and distinct-until-changed. */
   function onSearch(event: CustomEvent<{ value: string }>) {
@@ -62,11 +62,11 @@
 
   <Panel title={$t('social.panel.topics')}>
     <div class="stack">
-      <!-- The wrapper is what makes it fill the panel: `md-search` carries a
+      <!-- The wrapper is what makes it fill the panel: `awc-search` carries a
            360px minimum and a 720px maximum and centres itself in a wider
            parent, so `full-width` alone left it marooned in the middle. -->
       <div class="explore-search">
-        <md-search
+        <awc-search
           on:mdSearch={onSearch}
           layout="docked"
           trigger="bar"
@@ -76,7 +76,7 @@
           label={$t('social.action.search')}
           placeholder={$t('social.count.people')}
           value={search}
-        ></md-search>
+        ></awc-search>
       </div>
 
       <div class="facet-row" on:mdSelect={onFacet}>
@@ -92,14 +92,14 @@
         <!-- The reset exists only while there is something to reset; a
              permanently-inert control in a filter bar is furniture. -->
         {#if filtered}
-          <md-button
+          <awc-button
             on:mdClick={() => { topic = null; search = ''; }}
             variant="text"
             size="sm"
             icon="restart_alt"
           >
             {$t('social.action.clearFilters')}
-          </md-button>
+          </awc-button>
         {/if}
       </div>
     </div>

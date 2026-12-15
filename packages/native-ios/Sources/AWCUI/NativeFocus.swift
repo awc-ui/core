@@ -18,7 +18,7 @@ public struct AWCButtonAccessibilityPolicy: Equatable, Sendable {
     public let ariaHidden: Bool
     private let allowsDisabledFocus:Bool
     /// Keeps first-responder status when the control becomes disabled while focused (Chrome keeps a focused button focused;
-    /// md-transfer-list's movers). It does not make a disabled control focusable.
+    /// awc-transfer-list's movers). It does not make a disabled control focusable.
     public let retainsFocusWhenDisabled: Bool
     public init(properties: [String: AWCValue]) {
         hardDisabled = properties["disabled"]?.bool == true
@@ -62,11 +62,11 @@ public struct AWCButtonFocusItem: Equatable, Sendable {
     }
     private var recentlyFocusedID: String?
     @ObservationIgnored private var focusRequests: [String: () -> Bool] = [:]
-    /// A vertical group (md-toolbar floating vertical) roves on ArrowUp/ArrowDown instead of ArrowLeft/ArrowRight.
+    /// A vertical group (awc-toolbar floating vertical) roves on ArrowUp/ArrowDown instead of ArrowLeft/ArrowRight.
     public var vertical = false
-    /// Arrows with a modifier key pass through untouched (md-toolbar ignores them).
+    /// Arrows with a modifier key pass through untouched (awc-toolbar ignores them).
     public var ignoresModifiedKeys = false
-    /// Focuses a registered member through its native responder (md-toolbar setFocus()).
+    /// Focuses a registered member through its native responder (awc-toolbar setFocus()).
     @discardableResult public func focus(_ id: String) -> Bool { focusRequests[id]?() == true }
     public init() {}
     public func configure(items: [AWCButtonFocusItem], singleSelection: Bool = true, rightToLeft: Bool = false) {

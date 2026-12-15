@@ -3,9 +3,9 @@ import SwiftUI
 extension AWCNativeView {
     @ViewBuilder var table: some View {
         switch node.tag {
-        case "md-table-container":
+        case "awc-table-container":
             ScrollView([.horizontal, .vertical]) { content().padding(12) }.frame(maxHeight: numericDimension(s("maxHeight")) ?? 420).background(surface, in: RoundedRectangle(cornerRadius: 16))
-        case "md-table":
+        case "awc-table":
             VStack(alignment: .leading, spacing: 0) {
                 if !s("caption").isEmpty { Text(s("caption")).font(.headline).padding(12) }
                 if b("loading") { ProgressView().padding() }
@@ -32,9 +32,9 @@ extension AWCNativeView {
                     }
                 }
             }.accessibilityLabel(label).overlay(Rectangle().stroke(theme.primary.opacity(0.12)))
-        case "md-table-head", "md-table-body", "md-table-foot":
-            VStack(spacing: 0) { ForEach(node.children) { child($0) } }.background(node.tag == "md-table-head" ? surface : .clear)
-        case "md-table-row":
+        case "awc-table-head", "awc-table-body", "awc-table-foot":
+            VStack(spacing: 0) { ForEach(node.children) { child($0) } }.background(node.tag == "awc-table-head" ? surface : .clear)
+        case "awc-table-row":
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 0) {
                     if b("selectable") { Button { set("selected", .bool(!b("selected"))); emit("mdRowSelectionChange", ["selected": .bool(b("selected")), "value": p("value")]) } label: { Image(systemName: b("selected") ? "checkmark.square.fill" : "square").padding(12) }.buttonStyle(.plain).accessibilityLabel("Select row") }
@@ -45,40 +45,40 @@ extension AWCNativeView {
                 if b("expanded") { content("expanded").padding(12) }
                 Divider()
             }
-        case "md-table-cell":
+        case "awc-table-cell":
             content().font(s("variant") == "meta" ? .caption : .body).fontWeight(b("head") ? .semibold : .regular)
                 .frame(minWidth: 96, maxWidth: .infinity, alignment: s("align") == "end" || b("numeric") ? .trailing : s("align") == "center" ? .center : .leading)
                 .padding(s("padding") == "none" ? 0 : 12).lineLimit(b("ellipsis") ? 1 : nil)
-        case "md-table-toolbar":
+        case "awc-table-toolbar":
             HStack { VStack(alignment: .leading) { Text(n("numSelected") > 0 ? "\(Int(n("numSelected"))) \(s("labelSelected", "selected"))" : label).font(.headline); support }; Spacer(); content() }.padding(16).background(surface)
-        case "md-table-sort-label":
+        case "awc-table-sort-label":
             Button { let order = s("order") == "asc" ? "desc" : "asc"; set("active", true); set("order", .string(order)); emit("mdSortRequest", ["column": p("column"), "defaultOrder": .string(s("defaultOrder", "asc"))]) } label: {
                 HStack { content(); if !label.isEmpty && node.children.isEmpty { Text(label) }; Image(systemName: s("order") == "desc" ? "arrow.down" : "arrow.up").opacity(b("active") ? 1 : 0.35) }
             }.buttonStyle(.plain)
-        case "md-table-pagination": pagination
-        case "md-table-expand-toggle":
+        case "awc-table-pagination": pagination
+        case "awc-table-expand-toggle":
             Button { set("_expanded", .bool(!b("_expanded"))); emit("awcExpand", ["expanded": .bool(b("_expanded"))]) } label: { symbol(s("icon", "expand_more")).rotationEffect(.degrees(b("_expanded") ? 180 : 0)) }.buttonStyle(.plain).accessibilityLabel(s("buttonLabel", "Expand row"))
         default: EmptyView()
         }
     }
-    var selectableTableRows: [AWCNode] { node.children.filter { $0.tag == "md-table-body" }.flatMap(\.children).filter { $0.properties["disabled"]?.bool != true && $0.properties["selectable"]?.bool != false } }
+    var selectableTableRows: [AWCNode] { node.children.filter { $0.tag == "awc-table-body" }.flatMap(\.children).filter { $0.properties["disabled"]?.bool != true && $0.properties["selectable"]?.bool != false } }
     var tableSelection: Set<String> {
         if local["_tableSelection"] != nil { return Set(a("_tableSelection").map(\.string)) }
         return Set(selectableTableRows.filter { $0.properties["selected"]?.bool == true }.map { $0.properties["value"]?.string.isEmpty == false ? $0.properties["value"]!.string : $0.id })
     }
     func preparedTableSection(_ section: AWCNode) -> AWCNode {
         var output = section
-        if output.tag == "md-table-head" || output.tag == "md-table-foot" {
+        if output.tag == "awc-table-head" || output.tag == "awc-table-foot" {
             output.children = output.children.map { item in
                 var row = item
-                row.properties["rowgroup"] = .string(output.tag == "md-table-head" ? "head" : "foot")
-                row.properties["selectable"] = .bool(s("selection") == "multiple" && output.tag == "md-table-head")
+                row.properties["rowgroup"] = .string(output.tag == "awc-table-head" ? "head" : "foot")
+                row.properties["selectable"] = .bool(s("selection") == "multiple" && output.tag == "awc-table-head")
                 row.properties["value"] = "__awc_native_select_all__"
                 row.properties["selected"] = .bool(!selectableTableRows.isEmpty && tableSelection.count == selectableTableRows.count)
                 return row
             }
         }
-        if output.tag == "md-table-body" {
+        if output.tag == "awc-table-body" {
             output.children = output.children.map { item in
                 var row = item
                 let value = item.properties["value"]?.string.isEmpty == false ? item.properties["value"]!.string : item.id
@@ -88,7 +88,7 @@ extension AWCNativeView {
                 return row
             }
             if !s("sortBy").isEmpty {
-                let headers = node.children.first(where: { $0.tag == "md-table-head" })?.children.first?.children ?? []
+                let headers = node.children.first(where: { $0.tag == "awc-table-head" })?.children.first?.children ?? []
                 let position = headers.firstIndex { cell in cell.children.contains { $0.properties["column"]?.string == s("sortBy") } }
                 if let index = position {
                     output.children.sort { lhs, rhs in
@@ -190,7 +190,7 @@ extension AWCNativeView {
                     set("selectedIds", .array(ids.sorted().map(AWCValue.string))); emit("mdSelectionChange", ["node": item, "selectedIds": p("selectedIds")])
                 } label: {
                     HStack {
-                        child(AWCNode(id: id + "-avatar", tag: "md-avatar", properties: ["src": item["avatar"], "name": item["name"], "initials": item["avatarInitials"]]))
+                        child(AWCNode(id: id + "-avatar", tag: "awc-avatar", properties: ["src": item["avatar"], "name": item["name"], "initials": item["avatarInitials"]]))
                         VStack(alignment: .leading) { Text(item["name"].string).fontWeight(.semibold); Text(item["title"].string).font(.caption).foregroundStyle(.secondary) }
                     }.padding(12).background(selected ? theme.primary.opacity(0.22) : surface, in: RoundedRectangle(cornerRadius: 12))
                 }.buttonStyle(.plain)

@@ -69,7 +69,7 @@ struct AWCNativeAccordionGroup: View {
         let panel = VStack(spacing: outlined ? 0 : appearance.gap ?? (compact ? 4 : 8)) {
             ForEach(Array(children.enumerated()), id: \.element.id) { index, child in
                 VStack(spacing: 0) {
-                    if let item = runtime.items[child.id], child.tag == "md-accordion-item" {
+                    if let item = runtime.items[child.id], child.tag == "awc-accordion-item" {
                         AWCNativeAccordionItem(node: child, state: item, owner: runtime.state, theme: theme, onEvent: onEvent,
                                                separator: outlined && index < children.count - 1 ? outlineColor : nil)
                     } else { AWCNativeView(node: child, onEvent: onEvent) }
@@ -110,7 +110,7 @@ struct AWCNativeAccordionGroup: View {
         // forced-colors: `:host(.md-accordion--floating) { border: 1px solid CanvasText }` (border-box, inside the panel width).
         .modifier(AWCForcedHostBorder(width: 1, color: floating ? forced?.canvasText : nil, fill: nil, corners: floatingCorners))
         .awcCursor(runtime.state.chassisDragging ? .grabbing : nil)
-        .awcInspect(nodeID: node.id, name: "md-accordion") { _ in
+        .awcInspect(nodeID: node.id, name: "awc-accordion") { _ in
             ["expandedIndices": .array(runtime.state.expandedIndices.map { .number(Double($0)) }),
              "order": .array(runtime.state.originalIndices.map { .number(Double($0)) }),
              "x": .number(runtime.state.x), "y": .number(runtime.state.y), "zIndex": .number(Double(runtime.state.zIndex ?? -1)),
@@ -200,7 +200,7 @@ private struct AWCAccordionHeaderStyle: ButtonStyle {
     }
 }
 
-/// An md-accordion-item that is not a direct child of an md-accordion (for example one
+/// An awc-accordion-item that is not a direct child of an awc-accordion (for example one
 /// wrapped in another layout): like the source element it is never owned, keeps its own
 /// disclosure state, applies authored property edits itself and dispatches its own events.
 struct AWCNativeAccordionStandaloneItem: View {
@@ -342,7 +342,7 @@ struct AWCNativeAccordionItem: View {
             .background { AWCNativeBoxShadow(corners:corners,layers:dragging ? AWCBoxShadow.source(theme.tokens["--md-sys-elevation-4"] ?? "none") ?? []:restingShadow,toLayers:dragging ? nil:expandedShadow,fraction:frame.effects,placement:.outer) }
             .modifier(AWCForcedHostBorder(width: 1, color: forced?.canvasText, fill: forced?.canvas, corners: corners))
             .awcCursor(dragging ? .grabbing : nil)
-            .awcInspect(nodeID: node.id, name: "md-accordion-item") { size in ["expanded": .bool(state.expanded), "radius": .number(Double(corners.radii(in:size).first?.width ?? 0))] }
+            .awcInspect(nodeID: node.id, name: "awc-accordion-item") { size in ["expanded": .bool(state.expanded), "radius": .number(Double(corners.radii(in:size).first?.width ?? 0))] }
             .overlay(alignment: .top) {
                 if state.hasChassisHandle {
                     let hook = appearance.chassisHandleColor.map { Color(awcHex:$0) }
@@ -552,7 +552,7 @@ private struct AWCNativeAccordionRunningTransition {
 }
 
 /// Web: the header button `aria-controls` the panel region. macOS: an invisible anchor view inside the panel registers with the
-/// md-tab link table; the header links to the accessibility element around it (AXLinkedUIElements): SwiftUI exposes the panel
+/// awc-tab link table; the header links to the accessibility element around it (AXLinkedUIElements): SwiftUI exposes the panel
 /// region as the content's AXScrollArea named like the header. UIKit has no element relation (R6-09).
 #if canImport(AppKit)
 import AppKit

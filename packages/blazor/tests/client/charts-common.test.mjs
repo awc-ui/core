@@ -15,12 +15,12 @@ const clock = {
 function fixture() {
   const calls = [];
   const attributes = new Map([
-    ["data-awc-kind", "md-sparkline"], ["data-awc-mode", "shell"],
+    ["data-awc-kind", "awc-sparkline"], ["data-awc-mode", "shell"],
     ["data-awc-id", "control"], ["data-awc-attach", "first"],
   ]);
   const shell = { localName: "awc-shell", getAttribute: name => attributes.get(name) };
   const host = {
-    parentElement: shell, isConnected: true, localName: "md-sparkline",
+    parentElement: shell, isConnected: true, localName: "awc-sparkline",
     shadowRoot: { querySelector: () => ({}) },
     async resize() { assert.equal(this, host); calls.push("resize"); },
     async refreshTheme() { assert.equal(this, host); calls.push("refreshTheme"); },
@@ -114,18 +114,18 @@ test("data chart projections accept only the selected typed schema", () => {
 test("zoom validates range and does not execute after reassignment or on an unsupported chart", async () => {
   const calls = [];
   const attributes = new Map([
-    ["data-awc-kind", "md-line-chart"], ["data-awc-mode", "shell"],
+    ["data-awc-kind", "awc-line-chart"], ["data-awc-mode", "shell"],
     ["data-awc-id", "control"], ["data-awc-attach", "first"],
   ]);
   const shell = { localName: "awc-shell", getAttribute: name => attributes.get(name) };
   const host = {
-    parentElement: shell, isConnected: true, localName: "md-line-chart",
+    parentElement: shell, isConnected: true, localName: "awc-line-chart",
     shadowRoot: { querySelector: () => ({}) },
     async setZoom(start, end) { assert.equal(this, host); calls.push([start, end]); },
   };
   assert.equal(prepareChartMethod(host, "setZoom", [3, 1]), undefined);
   assert.equal(prepareChartMethod(host, "setZoom", [1.5, 3]), undefined);
-  assert.equal(prepareChartMethod({ ...host, localName: "md-pie-chart" }, "setZoom", [1, 3]), undefined);
+  assert.equal(prepareChartMethod({ ...host, localName: "awc-pie-chart" }, "setZoom", [1, 3]), undefined);
   assert.equal(await prepareChartMethod(host, "setZoom", [1, 3])(), null);
   const stale = prepareChartMethod(host, "setZoom", [2, 4]);
   attributes.set("data-awc-attach", "second");

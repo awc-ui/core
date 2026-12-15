@@ -210,12 +210,12 @@ export function clearSession() {
 }
 
 function field(name, label, type = "text", extra = "") {
-  return `<md-text-field name="${name}" label="${label}" type="${type}" variant="outlined" required reserve-supporting-space ${type === "password" ? 'password-toggle="internal" dir="ltr"' : ""} ${type === "email" ? 'dir="ltr" inputmode="email" autocapitalize="none" spellcheck="false"' : ""} ${extra}></md-text-field>`;
+  return `<awc-text-field name="${name}" label="${label}" type="${type}" variant="outlined" required reserve-supporting-space ${type === "password" ? 'password-toggle="internal" dir="ltr"' : ""} ${type === "email" ? 'dir="ltr" inputmode="email" autocapitalize="none" spellcheck="false"' : ""} ${extra}></awc-text-field>`;
 }
 
 async function ready(root) {
   await Promise.all([...root.querySelectorAll("*")]
-    .filter((element) => element.localName.startsWith("md-"))
+    .filter((element) => element.localName.startsWith("awc-"))
     .map(async (element) => {
       await customElements.whenDefined(element.localName);
       await element.componentOnReady?.();
@@ -230,8 +230,8 @@ export function initIdentity({ onChange = () => {}, notify = () => {} } = {}) {
     host.id = "identity-overlays";
     document.body.append(host);
   }
-  host.innerHTML = `<md-dialog id="roam-identity" class="roam-identity" headline="Welcome to Roam" icon="travel_explore"><div class="roam-identity-body"></div><md-button slot="actions" variant="text" data-identity-action="close">Close</md-button></md-dialog>`;
-  const dialog = host.querySelector("md-dialog");
+  host.innerHTML = `<awc-dialog id="roam-identity" class="roam-identity" headline="Welcome to Roam" icon="travel_explore"><div class="roam-identity-body"></div><awc-button slot="actions" variant="text" data-identity-action="close">Close</awc-button></awc-dialog>`;
+  const dialog = host.querySelector("awc-dialog");
   const body = host.querySelector(".roam-identity-body");
   let mode = "login";
   let challenge = null;
@@ -277,7 +277,7 @@ export function initIdentity({ onChange = () => {}, notify = () => {} } = {}) {
     if (!status.ok) {
       stopTimer();
       showError(status.message);
-      const otp = body.querySelector("md-otp-field");
+      const otp = body.querySelector("awc-otp-field");
       if (otp) otp.readOnly = true;
     }
   }
@@ -287,11 +287,11 @@ export function initIdentity({ onChange = () => {}, notify = () => {} } = {}) {
     if (mode === "mfa") return `<p class="roam-auth-intro">A little peace of mind before your next adventure. Verify the demo profile for <strong>${escape(challenge.name)}</strong>.</p>
       <div class="roam-auth-code-note"><span>Demo verification code</span><strong dir="ltr">${DEMO_CREDENTIALS.code}</strong></div>
       <form class="roam-auth-form roam-auth-verification">
-        <md-otp-field name="code" label="Six-digit verification code" length="6" group-size="3" validation-type="numeric" inputmode="numeric" required incomplete-label="Enter all six digits." value-missing-label="Enter your verification code." reserve-supporting-space supporting-text="Verification expires five minutes after sign-in." cell-label-template="Digit {index} of {length}"></md-otp-field>
+        <awc-otp-field name="code" label="Six-digit verification code" length="6" group-size="3" validation-type="numeric" inputmode="numeric" required incomplete-label="Enter all six digits." value-missing-label="Enter your verification code." reserve-supporting-space supporting-text="Verification expires five minutes after sign-in." cell-label-template="Digit {index} of {length}"></awc-otp-field>
         <p class="roam-auth-error" role="alert"></p>
-        <md-button variant="filled" size="md" full-width type="submit">Verify and continue</md-button>
+        <awc-button variant="filled" size="md" full-width type="submit">Verify and continue</awc-button>
       </form>
-      <div class="roam-auth-links"><md-button variant="text" data-identity-action="login" icon="arrow_back" mirror-icon>Back to sign in</md-button><md-button variant="text" data-identity-action="resend" soft-disabled>Resend in 30s</md-button></div>${disclosure}`;
+      <div class="roam-auth-links"><awc-button variant="text" data-identity-action="login" icon="arrow_back" mirror-icon>Back to sign in</awc-button><awc-button variant="text" data-identity-action="resend" soft-disabled>Resend in 30s</awc-button></div>${disclosure}`;
     const signup = mode === "signup";
     return `<p class="roam-auth-intro">${signup ? "A place for your saved stays and your next great escape. Create a profile with fictional details." : "Sign in to keep your favorite places and upcoming trips together."}</p>
       <form class="roam-auth-form">
@@ -300,10 +300,10 @@ export function initIdentity({ onChange = () => {}, notify = () => {} } = {}) {
         ${field("password", "Password", "password", signup ? 'autocomplete="new-password" min-length="12" supporting-text="12–128 characters. Use a sample password."' : 'autocomplete="current-password"')}
         ${signup ? field("confirm", "Confirm password", "password", 'autocomplete="new-password"') : ""}
         <p class="roam-auth-error" role="alert"></p>
-        <md-button variant="filled" full-width size="md" type="submit">${signup ? "Create demo account" : "Sign in"}</md-button>
+        <awc-button variant="filled" full-width size="md" type="submit">${signup ? "Create demo account" : "Sign in"}</awc-button>
       </form>
-      <div class="roam-auth-links"><span>${signup ? "Already have an account?" : "New to Roam?"}</span><md-button variant="text" data-identity-action="${signup ? "login" : "signup"}">${signup ? "Sign in" : "Create an account"}</md-button></div>
-      ${signup ? "" : '<md-button variant="tonal" full-width icon="explore" data-identity-action="demo">Use demo account</md-button><div class="roam-demo-credentials" hidden></div>'}${disclosure}`;
+      <div class="roam-auth-links"><span>${signup ? "Already have an account?" : "New to Roam?"}</span><awc-button variant="text" data-identity-action="${signup ? "login" : "signup"}">${signup ? "Sign in" : "Create an account"}</awc-button></div>
+      ${signup ? "" : '<awc-button variant="tonal" full-width icon="explore" data-identity-action="demo">Use demo account</awc-button><div class="roam-demo-credentials" hidden></div>'}${disclosure}`;
   }
 
   async function render(nextMode) {
@@ -320,7 +320,7 @@ export function initIdentity({ onChange = () => {}, notify = () => {} } = {}) {
     }
     await ready(host);
     if (disposed || thisGeneration !== generation) return false;
-    if (dialog.open) void body.querySelector("md-text-field, md-otp-field")?.setFocus();
+    if (dialog.open) void body.querySelector("awc-text-field, awc-otp-field")?.setFocus();
     return true;
   }
 
@@ -393,7 +393,7 @@ export function initIdentity({ onChange = () => {}, notify = () => {} } = {}) {
 
   for (const name of ["mdInput", "mdChange"]) body.addEventListener(name, (event) => {
     const control = event.target;
-    if (!["md-text-field", "md-otp-field"].includes(control.localName)) return;
+    if (!["awc-text-field", "awc-otp-field"].includes(control.localName)) return;
     control.error = false;
     control.errorText = "";
     void control.setCustomValidity?.("");
@@ -438,7 +438,7 @@ export function initIdentity({ onChange = () => {}, notify = () => {} } = {}) {
         const fresh = renewChallenge(challenge);
         if (!fresh.ok) return showError(fresh.message);
         challenge = fresh.challenge;
-        const otp = body.querySelector("md-otp-field");
+        const otp = body.querySelector("awc-otp-field");
         await otp.clear();
         otp.error = false;
         otp.errorText = "";

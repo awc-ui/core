@@ -1,7 +1,7 @@
 import SwiftUI
 
-// md-table family appearance: the source's 52 public custom properties (md-table 18, md-table-cell 10, md-table-container 5,
-// md-table-expand-toggle 1, md-table-pagination 5, md-table-row 1, md-table-sort-label 5, md-table-toolbar 7).
+// awc-table family appearance: the source's 52 public custom properties (awc-table 18, awc-table-cell 10, awc-table-container 5,
+// awc-table-expand-toggle 1, awc-table-pagination 5, awc-table-row 1, awc-table-sort-label 5, awc-table-toolbar 7).
 //
 // Like CSS custom properties they inherit down the family: authored `style` declarations on any family node,
 // `.awcTableHooks("--md-table-…: …")` and the typed appearance modifiers all feed one variable map in the environment, and
@@ -127,7 +127,7 @@ private extension Dictionary where Key == String, Value == AWCValue {
     func corners(_ k: String) -> AWCCornerShape? { guard case .object(let v) = self[k] else { return nil }; return AWCCornerShape(values: v) }
 }
 
-/// md-table's eighteen hooks.
+/// awc-table's eighteen hooks.
 public struct AWCTableAppearance: Equatable, Sendable {
     let declarations: [String: String]
     private init(declarations: [String: String]) { self.declarations = declarations }
@@ -154,7 +154,7 @@ public struct AWCTableAppearance: Equatable, Sendable {
     }
     public func merging(_ o: Self) -> Self { .init(declarations: declarations.merging(o.declarations) { _, new in new }) }
 }
-/// md-table-cell's ten hooks.
+/// awc-table-cell's ten hooks.
 public struct AWCTableCellAppearance: Equatable, Sendable {
     let declarations: [String: String]
     private init(declarations: [String: String]) { self.declarations = declarations }
@@ -172,7 +172,7 @@ public struct AWCTableCellAppearance: Equatable, Sendable {
     }
     public func merging(_ o: Self) -> Self { .init(declarations: declarations.merging(o.declarations) { _, new in new }) }
 }
-/// md-table-container's five hooks.
+/// awc-table-container's five hooks.
 public struct AWCTableContainerAppearance: Equatable, Sendable {
     let declarations: [String: String]
     private init(declarations: [String: String]) { self.declarations = declarations }
@@ -185,7 +185,7 @@ public struct AWCTableContainerAppearance: Equatable, Sendable {
     }
     public func merging(_ o: Self) -> Self { .init(declarations: declarations.merging(o.declarations) { _, new in new }) }
 }
-/// md-table-expand-toggle's hook.
+/// awc-table-expand-toggle's hook.
 public struct AWCTableExpandToggleAppearance: Equatable, Sendable {
     let declarations: [String: String]
     private init(declarations: [String: String]) { self.declarations = declarations }
@@ -194,7 +194,7 @@ public struct AWCTableExpandToggleAppearance: Equatable, Sendable {
     public init(values v: [String: AWCValue]) { self.init(rotation: v.number("rotation")) }
     public func merging(_ o: Self) -> Self { .init(declarations: declarations.merging(o.declarations) { _, new in new }) }
 }
-/// md-table-pagination's five hooks.
+/// awc-table-pagination's five hooks.
 public struct AWCTablePaginationAppearance: Equatable, Sendable {
     let declarations: [String: String]
     private init(declarations: [String: String]) { self.declarations = declarations }
@@ -207,7 +207,7 @@ public struct AWCTablePaginationAppearance: Equatable, Sendable {
     }
     public func merging(_ o: Self) -> Self { .init(declarations: declarations.merging(o.declarations) { _, new in new }) }
 }
-/// md-table-row's hook.
+/// awc-table-row's hook.
 public struct AWCTableRowAppearance: Equatable, Sendable {
     let declarations: [String: String]
     private init(declarations: [String: String]) { self.declarations = declarations }
@@ -215,7 +215,7 @@ public struct AWCTableRowAppearance: Equatable, Sendable {
     public init(values v: [String: AWCValue]) { self.init(hoverColor: v.text("hoverColor")) }
     public func merging(_ o: Self) -> Self { .init(declarations: declarations.merging(o.declarations) { _, new in new }) }
 }
-/// md-table-sort-label's five hooks.
+/// awc-table-sort-label's five hooks.
 public struct AWCTableSortLabelAppearance: Equatable, Sendable {
     let declarations: [String: String]
     private init(declarations: [String: String]) { self.declarations = declarations }
@@ -228,7 +228,7 @@ public struct AWCTableSortLabelAppearance: Equatable, Sendable {
     }
     public func merging(_ o: Self) -> Self { .init(declarations: declarations.merging(o.declarations) { _, new in new }) }
 }
-/// md-table-toolbar's seven hooks.
+/// awc-table-toolbar's seven hooks.
 public struct AWCTableToolbarAppearance: Equatable, Sendable {
     let declarations: [String: String]
     private init(declarations: [String: String]) { self.declarations = declarations }

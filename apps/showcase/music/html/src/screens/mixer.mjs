@@ -53,7 +53,7 @@ export function mixerScreen(t, locale) {
               <span class="strip__kind">${trackKindMark(t, track)}</span>
 
               <div class="strip__body">
-                <md-slider${attrs({
+                <awc-slider${attrs({
                   class: 'strip__fader',
                   orientation: 'vertical',
                   'full-height': true,
@@ -62,32 +62,32 @@ export function mixerScreen(t, locale) {
                   step: 1,
                   value: Math.round(track.volume * 100),
                   'aria-label': `${t('music.label.level')}: ${track.name}`,
-                })}></md-slider>
+                })}></awc-slider>
               </div>
 
-              <md-meter${attrs({
+              <awc-meter${attrs({
                 class: 'strip__meter',
                 value: Math.round(track.level * 100),
                 min: 0,
                 max: 100,
                 color: track.level > 0.85 ? 'error' : 'primary',
                 label: `${t('music.label.level')}: ${track.name}`,
-              })}></md-meter>
+              })}></awc-meter>
 
               ${volumeReadout(t, track.volume)}
 
-              <md-slider${attrs({
+              <awc-slider${attrs({
                 class: 'strip__pan',
                 min: -100,
                 max: 100,
                 step: 5,
                 value: Math.round(track.pan * 100),
                 'aria-label': `${t('music.label.pan')}: ${track.name}`,
-              })}></md-slider>
+              })}></awc-slider>
               ${panReadout(t, track.pan)}
 
               <div class="strip__buttons">
-                <md-icon-button${attrs({
+                <awc-icon-button${attrs({
                   class: 'strip__mute',
                   icon: muteIcon(heard),
                   size: 'sm',
@@ -97,8 +97,8 @@ export function mixerScreen(t, locale) {
                   'data-label-unmute': `${t(muteLabelKey(true))}: ${track.name}`,
                   'data-msg-muted': t('music.msg.muted', { name: track.name }),
                   'data-msg-unmuted': t('music.msg.unmuted', { name: track.name }),
-                })}></md-icon-button>
-                <md-icon-button${attrs({
+                })}></awc-icon-button>
+                <awc-icon-button${attrs({
                   class: 'strip__solo',
                   icon: 'headphones',
                   size: 'sm',
@@ -108,7 +108,7 @@ export function mixerScreen(t, locale) {
                   'data-label-unsolo': `${t(soloLabelKey(true))}: ${track.name}`,
                   'data-msg-soloed': t('music.msg.soloed', { name: track.name }),
                   'data-msg-unsoloed': t('music.msg.unsoloed', { name: track.name }),
-                })}></md-icon-button>
+                })}></awc-icon-button>
               </div>
 
               <span class="visually-hidden"${attrs({

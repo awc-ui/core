@@ -26,7 +26,7 @@ import {
 /**
  * Screen 3 — the obligor. Header, then three tabs.
  *
- * TABS. `md-tabs` owns the strip and `md-tab-panels` follows it by `for`; the
+ * TABS. `awc-tabs` owns the strip and `awc-tab-panels` follows it by `for`; the
  * panels are matched to the tabs by DOM order, so the two lists must stay the
  * same length and the same order. All three panels are rendered — the panel
  * component hides the inactive ones — which is what we want: the HTML the
@@ -67,17 +67,17 @@ import {
       [crumbs]="crumbs"
     >
       <ng-container aside>
-        <md-status-dot awcDot kind="watch" [value]="cp.watchlist"></md-status-dot>
-        <md-chip awcChip kind="rating" [value]="cp.ratingLabel" [band]="cp.ratingBand" [grade]="cp.grade"></md-chip>
+        <awc-status-dot awcDot kind="watch" [value]="cp.watchlist"></awc-status-dot>
+        <awc-chip awcChip kind="rating" [value]="cp.ratingLabel" [band]="cp.ratingBand" [grade]="cp.grade"></awc-chip>
         @if (cp.watchlist) {
-          <md-chip
+          <awc-chip
             variant="assist"
             appearance="filled"
             color="error"
             icon="warning"
             [attr.label]="t('common.of', { count: cp.signalCount, total: cp.signalCount })"
             [attr.title]="t('screen.watchlist.title')"
-          ></md-chip>
+          ></awc-chip>
         }
       </ng-container>
 
@@ -143,27 +143,27 @@ import {
       </section>
 
       <awc-panel>
-        <md-tabs
+        <awc-tabs
           [attr.id]="tabsId"
           [attr.aria-label]="t('nav.label')"
           variant="primary"
           tab-width="auto"
           divider="full"
         >
-          <md-tab [attr.label]="t('nav.facilities')" icon="account_balance_wallet" inline-icon></md-tab>
-          <md-tab [attr.label]="t('rating.history')" icon="timeline" inline-icon></md-tab>
-          <md-tab [attr.label]="t('nav.groups')" icon="account_tree" inline-icon></md-tab>
-        </md-tabs>
+          <awc-tab [attr.label]="t('nav.facilities')" icon="account_balance_wallet" inline-icon></awc-tab>
+          <awc-tab [attr.label]="t('rating.history')" icon="timeline" inline-icon></awc-tab>
+          <awc-tab [attr.label]="t('nav.groups')" icon="account_tree" inline-icon></awc-tab>
+        </awc-tabs>
 
-        <md-tab-panels [attr.for]="tabsId" sizing="stable">
-          <md-tab-panel>
+        <awc-tab-panels [attr.for]="tabsId" sizing="stable">
+          <awc-tab-panel>
             <awc-facility-table [counterpartyId]="cp.id" />
-          </md-tab-panel>
+          </awc-tab-panel>
 
-          <md-tab-panel>
+          <awc-tab-panel>
             <div class="stack">
               <awc-chart
-                tag="md-line-chart"
+                tag="awc-line-chart"
                 [series]="pdSeries"
                 [xAxis]="historyAxis"
                 [yAxis]="pdAxis"
@@ -180,20 +180,20 @@ import {
               />
               <div class="row">
                 @for (observation of history; track observation.quarter) {
-                  <md-chip
+                  <awc-chip
                     variant="assist"
                     appearance="outlined"
                     [attr.label]="
                       observation.quarter + ' · ' + t('rating.' + observation.label)
                     "
                     [attr.title]="t('rating.gradeLabel', { grade: observation.grade })"
-                  ></md-chip>
+                  ></awc-chip>
                 }
               </div>
             </div>
-          </md-tab-panel>
+          </awc-tab-panel>
 
-          <md-tab-panel>
+          <awc-tab-panel>
             @if (tree) {
               <div class="stack">
                 <dl class="dl">
@@ -219,8 +219,8 @@ import {
             } @else {
               <awc-empty-state [message]="t('screen.groups.subtitle')" />
             }
-          </md-tab-panel>
-        </md-tab-panels>
+          </awc-tab-panel>
+        </awc-tab-panels>
       </awc-panel>
     </awc-shell>
   `,

@@ -30,7 +30,7 @@ import { sparkline } from './charts.mjs';
 
 export function kpiTile(t, { label, value, hint, trend, trendLabels, trendFormat = 'currency', color = 'primary', badge }) {
   const hasTrend = Array.isArray(trend) && trend.length > 1;
-  return html`<md-card variant="filled" full-width>
+  return html`<awc-card variant="filled" full-width>
     <div class="kpi">
       <p class="kpi__label">${label}</p>
       <p class="kpi__value">${value}</p>
@@ -54,47 +54,47 @@ export function kpiTile(t, { label, value, hint, trend, trendLabels, trendFormat
         ? html`<div class="kpi__foot"><span>${hint}</span>${badge}</div>`
         : null}
     </div>
-  </md-card>`;
+  </awc-card>`;
 }
 
 /* --------------------------------------------------------------------- chips */
 
 export function ratingChip(t, label, band, grade) {
-  return html`<md-chip${attrs({
+  return html`<awc-chip${attrs({
     variant: 'assist',
     appearance: 'filled',
     color: bandColor[band],
     label: grade == null ? t(`rating.${label}`) : `${t(`rating.${label}`)} · ${grade}`,
     title: t(`ratingBand.${band}`),
-  })}></md-chip>`;
+  })}></awc-chip>`;
 }
 
 export function covenantChip(t, status) {
-  return html`<md-chip${attrs({
+  return html`<awc-chip${attrs({
     variant: 'assist',
     appearance: 'filled',
     color: covenantColor[status],
     label: t(`covenantStatus.${status}`),
-  })}></md-chip>`;
+  })}></awc-chip>`;
 }
 
 export function facilityStatusChip(t, status) {
-  return html`<md-chip${attrs({
+  return html`<awc-chip${attrs({
     variant: 'assist',
     appearance: 'outlined',
     color: facilityColor[status],
     label: t(`facilityStatus.${status}`),
-  })}></md-chip>`;
+  })}></awc-chip>`;
 }
 
 /** The severity, as a chip. The dot that goes with it leads the row. */
 export function severityChip(t, severity) {
-  return html`<md-chip${attrs({
+  return html`<awc-chip${attrs({
     variant: 'assist',
     appearance: 'filled',
     color: severityColor[severity],
     label: t(`severity.${severity}`),
-  })}></md-chip>`;
+  })}></awc-chip>`;
 }
 
 /**
@@ -105,31 +105,31 @@ export function severityChip(t, severity) {
  * immediately beside it held the same word, so naming both announced the
  * severity twice per row. Here the dot stands alone at the other end of the
  * row, so an unlabelled one would leave its colour as the only carrier of
- * meaning — exactly the failure `md-status-dot`'s `label` exists to prevent.
+ * meaning — exactly the failure `awc-status-dot`'s `label` exists to prevent.
  */
 export function severityDotMarker(t, severity) {
-  return html`<md-status-dot inline${attrs({
+  return html`<awc-status-dot inline${attrs({
     state: severityDot[severity],
     size: 'small',
     label: t(`severity.${severity}`),
-  })}></md-status-dot>`;
+  })}></awc-status-dot>`;
 }
 
 /** The watchlist marker: a live dot plus its accessible name. */
 export function watchDot(t, on) {
-  return html`<md-status-dot inline${attrs({
+  return html`<awc-status-dot inline${attrs({
     state: watchlistDot(on),
     size: 'medium',
     label: on ? t('kpi.watchlist') : t('facilityStatus.performing'),
-  })}></md-status-dot>`;
+  })}></awc-status-dot>`;
 }
 
 export function covenantStatusDot(t, status) {
-  return html`<md-status-dot inline${attrs({
+  return html`<awc-status-dot inline${attrs({
     state: covenantDot[status],
     size: 'small',
     label: t(`covenantStatus.${status}`),
-  })}></md-status-dot>`;
+  })}></awc-status-dot>`;
 }
 
 /* ------------------------------------------------------------------- meters */
@@ -138,7 +138,7 @@ export function covenantStatusDot(t, status) {
  * One covenant, as a headroom meter.
  *
  * `headroomPct` is a SIGNED fraction of the threshold and can be negative — a
- * breach. `md-meter` has no negative range, so the bar shows headroom clamped
+ * breach. `awc-meter` has no negative range, so the bar shows headroom clamped
  * into 0…50% of threshold and the sign is carried by the colour, the status
  * chip and the signed percentage text. Reading the bar alone never tells you a
  * breached covenant is fine: at a breach the bar is empty AND red.
@@ -154,7 +154,7 @@ export function covenantMeter(t, covenant) {
       <h3 class="covenant__name">${t(`${covenant.nameKey}.abbr`)}</h3>
       ${covenantChip(t, covenant.status)}
     </div>
-    <md-meter${attrs({
+    <awc-meter${attrs({
       value: Math.max(0, Math.min(50, covenant.headroomPct * 100)),
       min: '0',
       max: '50',
@@ -164,7 +164,7 @@ export function covenantMeter(t, covenant) {
       'show-label': true,
       'value-text': headroomText,
       'show-value': true,
-    })}></md-meter>
+    })}></awc-meter>
     <div class="covenant__figures">
       <span>${t('table.direction')}: ${t(`covenantDirection.${covenant.direction}`)}</span>
       <span class="num">${t('table.threshold')}: ${t.formatNumber(covenant.threshold, { maximumFractionDigits: 2 })}</span>
@@ -177,7 +177,7 @@ export function covenantMeter(t, covenant) {
 
 /** Concentration or utilisation against a cap, as a labelled linear meter. */
 export function ratioMeter(t, { label, fraction, color, max = 1 }) {
-  return html`<md-meter${attrs({
+  return html`<awc-meter${attrs({
     value: Math.max(0, Math.min(max, fraction)) * 100,
     min: '0',
     max: max * 100,
@@ -187,7 +187,7 @@ export function ratioMeter(t, { label, fraction, color, max = 1 }) {
     'show-label': true,
     'show-value': true,
     'value-text': t.formatPercent(fraction, { maximumFractionDigits: 1 }),
-  })}></md-meter>`;
+  })}></awc-meter>`;
 }
 
 /** A `dt`/`dd` pair inside a `.dl` grid. */

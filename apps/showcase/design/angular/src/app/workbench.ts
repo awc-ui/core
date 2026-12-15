@@ -233,7 +233,7 @@ export class LensComponent implements OnDestroy {
     const entries = new Map<string, Entry>();
     for (const element of Array.from(document.querySelectorAll(".shell *"))) {
       if (
-        !element.localName.startsWith("md-") ||
+        !element.localName.startsWith("awc-") ||
         !customElements.get(element.localName)
       )
         continue;
@@ -263,7 +263,7 @@ export class LensComponent implements OnDestroy {
       a.tag.localeCompare(b.tag),
     );
     this.selected =
-      this.entries.find((e) => e.tag === "md-button")?.tag ??
+      this.entries.find((e) => e.tag === "awc-button")?.tag ??
       this.entries[0]?.tag ??
       "";
     this.query = "";
@@ -282,7 +282,7 @@ export class LensComponent implements OnDestroy {
   get filtered() {
     const query = pictorSearchText(this.query);
     return this.entries.filter((entry) => {
-      const words = entry.tag.replace(/^md-/, "").replace(/-/g, " ");
+      const words = entry.tag.replace(/^awc-/, "").replace(/-/g, " ");
       const name = words.charAt(0).toUpperCase() + words.slice(1);
       return pictorSearchText(
         entry.tag + " " + name + " " + this.studio.t(name),

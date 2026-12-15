@@ -111,7 +111,7 @@ const pickerListeners = {
       <Panel :title="t('banking.panel.performance')" :subtitle="t('banking.hint.portfolioSeries')">
         <Chart
           v-if="curve.length > 0"
-          tag="md-area-chart"
+          tag="awc-area-chart"
           class="chart-md"
           :series="[{ id: 'value', label: t('banking.kpi.portfolio'), data: curve.map((p) => p.valueEur) }]"
           :x-axis="{ data: curve.map((p) => t.formatDate(p.date, 'short')), scale: 'category' }"
@@ -124,7 +124,7 @@ const pickerListeners = {
 
       <Panel :title="t('banking.panel.allocation')">
         <Chart
-          tag="md-pie-chart"
+          tag="awc-pie-chart"
           class="chart-md"
           :data-prop="ring.map((slice) => ({ id: slice.id, label: slice.labelKey, value: slice.value }))"
           :value-formatter="(v) => t.formatCurrency(v ?? 0, { notation: 'compact' })"
@@ -143,22 +143,22 @@ const pickerListeners = {
 
     <Panel :title="t('banking.panel.tradeTicket')">
       <div class="stack form-stack">
-        <md-select
+        <awc-select
           v-awc="{ on: pickerListeners }"
           :label="t('banking.table.name')"
           :value="instrumentId"
         >
-          <md-select-option
+          <awc-select-option
             v-for="h in holdings"
             :key="h.instrument.id"
             :value="h.instrument.id"
             :label="`${h.instrument.ticker} — ${h.instrument.name}`"
           />
-        </md-select>
+        </awc-select>
 
         <!-- No `format-options`: a quantity is a bare count of units, and a
              crypto holding is fractional to four places. -->
-        <md-number-field
+        <awc-number-field
           v-awc="{ on: quantityListeners }"
           :label="t('banking.table.quantity')"
           :value="quantity"
@@ -167,7 +167,7 @@ const pickerListeners = {
           small-step="0.1"
           large-step="10"
           :locale="state.locale"
-        ></md-number-field>
+        ></awc-number-field>
 
         <div v-if="estimate" class="stack">
           <div class="quote-line">
@@ -185,24 +185,24 @@ const pickerListeners = {
         </div>
 
         <div class="row">
-          <md-tooltip :text="reason ?? ''" :disabled="reason === null || undefined">
-            <md-button
+          <awc-tooltip :text="reason ?? ''" :disabled="reason === null || undefined">
+            <awc-button
               variant="filled"
               icon="trending_up"
               :soft-disabled="reason !== null || placed || undefined"
               @click="placed = true"
             >
               {{ t('banking.action.buy') }}
-            </md-button>
-          </md-tooltip>
-          <md-button
+            </awc-button>
+          </awc-tooltip>
+          <awc-button
             variant="tonal"
             icon="trending_down"
             :soft-disabled="reason !== null || placed || undefined"
             @click="placed = true"
           >
             {{ t('banking.action.sell') }}
-          </md-button>
+          </awc-button>
           <span v-if="placed" class="muted">{{ t('banking.msg.tradePlaced') }}</span>
         </div>
       </div>
@@ -218,13 +218,13 @@ const pickerListeners = {
         grid sideways on a 390px screen is not reading a portfolio — and value,
         P/L and weight are exactly the columns that end up off-screen.
       -->
-      <md-list
+      <awc-list
         v-else-if="phone"
         :label="t('banking.panel.holdings')"
         interaction-mode="navigation"
         list-style="segmented"
       >
-        <md-list-item
+        <awc-list-item
           v-for="h in holdings"
           :key="h.instrument.id"
           type="link"
@@ -234,68 +234,68 @@ const pickerListeners = {
           :supporting-text="`${t(h.instrument.kindKey)} · ${t.formatPercent(h.allocation, { maximumFractionDigits: 1 })}`"
           lines="3"
         >
-          <span slot="leading"><md-avatar :initials="h.instrument.initials" size="small"></md-avatar></span>
+          <span slot="leading"><awc-avatar :initials="h.instrument.initials" size="small"></awc-avatar></span>
           <span slot="trailing" class="account-row__figures">
             <Money :value="h.marketValueEur" />
             <Signed :value="h.unrealisedPlPct" kind="percent" />
           </span>
-        </md-list-item>
-      </md-list>
+        </awc-list-item>
+      </awc-list>
 
-      <md-table-container v-else variant="outlined" class="table-host">
-        <md-table
+      <awc-table-container v-else variant="outlined" class="table-host">
+        <awc-table
           :label="t('banking.panel.holdings')"
           :column-template="layout.columns"
           :min-width="layout.minWidth"
           keep-height="false"
           striped
         >
-          <md-table-head>
-            <md-table-row rowgroup="head">
-              <md-table-cell head scope="col">{{ t('banking.table.ticker') }}</md-table-cell>
-              <md-table-cell head scope="col">{{ t('banking.table.name') }}</md-table-cell>
-              <md-table-cell head scope="col">{{ t('banking.table.kind') }}</md-table-cell>
-              <md-table-cell head scope="col" numeric>{{ t('banking.table.quantity') }}</md-table-cell>
-              <md-table-cell head scope="col" numeric>{{ t('banking.table.price') }}</md-table-cell>
-              <md-table-cell head scope="col" numeric>{{ t('banking.table.value') }}</md-table-cell>
-              <md-table-cell head scope="col" numeric>{{ t('banking.table.pl') }}</md-table-cell>
-              <md-table-cell head scope="col" numeric>{{ t('banking.table.plPct') }}</md-table-cell>
-              <md-table-cell head scope="col" numeric>{{ t('banking.table.allocation') }}</md-table-cell>
-            </md-table-row>
-          </md-table-head>
-          <md-table-body>
-            <md-table-row v-for="h in holdings" :key="h.instrument.id" :value="h.instrument.id">
-              <md-table-cell>
+          <awc-table-head>
+            <awc-table-row rowgroup="head">
+              <awc-table-cell head scope="col">{{ t('banking.table.ticker') }}</awc-table-cell>
+              <awc-table-cell head scope="col">{{ t('banking.table.name') }}</awc-table-cell>
+              <awc-table-cell head scope="col">{{ t('banking.table.kind') }}</awc-table-cell>
+              <awc-table-cell head scope="col" numeric>{{ t('banking.table.quantity') }}</awc-table-cell>
+              <awc-table-cell head scope="col" numeric>{{ t('banking.table.price') }}</awc-table-cell>
+              <awc-table-cell head scope="col" numeric>{{ t('banking.table.value') }}</awc-table-cell>
+              <awc-table-cell head scope="col" numeric>{{ t('banking.table.pl') }}</awc-table-cell>
+              <awc-table-cell head scope="col" numeric>{{ t('banking.table.plPct') }}</awc-table-cell>
+              <awc-table-cell head scope="col" numeric>{{ t('banking.table.allocation') }}</awc-table-cell>
+            </awc-table-row>
+          </awc-table-head>
+          <awc-table-body>
+            <awc-table-row v-for="h in holdings" :key="h.instrument.id" :value="h.instrument.id">
+              <awc-table-cell>
                 <!-- `Drill` takes the UNPREFIXED path and prefixes it itself;
                      passing a base-prefixed one would double the mount. -->
                 <Drill :to="route.instrument(h.instrument.id)">
                   <span class="strong">{{ h.instrument.ticker }}</span>
                 </Drill>
-              </md-table-cell>
-              <md-table-cell>{{ h.instrument.name }}</md-table-cell>
-              <md-table-cell>
+              </awc-table-cell>
+              <awc-table-cell>{{ h.instrument.name }}</awc-table-cell>
+              <awc-table-cell>
                 <StateChip :label-key="h.instrument.kindKey" :color="instrumentKindColor[h.instrument.kind]" />
-              </md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell numeric>
                 <Num :value="h.quantity" :digits="h.instrument.kind === 'crypto' ? 4 : 2" />
-              </md-table-cell>
-              <md-table-cell numeric><Money :value="h.instrument.priceEur" /></md-table-cell>
-              <md-table-cell numeric><Money :value="h.marketValueEur" compact /></md-table-cell>
-              <md-table-cell numeric><Signed :value="h.unrealisedPlEur" compact /></md-table-cell>
-              <md-table-cell numeric><Signed :value="h.unrealisedPlPct" kind="percent" /></md-table-cell>
-              <md-table-cell numeric><Percent :value="h.allocation" :digits="1" /></md-table-cell>
-            </md-table-row>
-          </md-table-body>
-        </md-table>
-      </md-table-container>
+              </awc-table-cell>
+              <awc-table-cell numeric><Money :value="h.instrument.priceEur" /></awc-table-cell>
+              <awc-table-cell numeric><Money :value="h.marketValueEur" compact /></awc-table-cell>
+              <awc-table-cell numeric><Signed :value="h.unrealisedPlEur" compact /></awc-table-cell>
+              <awc-table-cell numeric><Signed :value="h.unrealisedPlPct" kind="percent" /></awc-table-cell>
+              <awc-table-cell numeric><Percent :value="h.allocation" :digits="1" /></awc-table-cell>
+            </awc-table-row>
+          </awc-table-body>
+        </awc-table>
+      </awc-table-container>
     </Panel>
 
     <div class="grid-2">
       <Panel :title="t('banking.panel.watchlist')">
         <template #actions><Count :value="watchlist.length" /></template>
         <EmptyState v-if="watchlist.length === 0" :message="t('banking.empty.watchlist')" />
-        <md-list v-else :label="t('banking.panel.watchlist')" interaction-mode="navigation" list-style="segmented">
-          <md-list-item
+        <awc-list v-else :label="t('banking.panel.watchlist')" interaction-mode="navigation" list-style="segmented">
+          <awc-list-item
             v-for="instrument in watchlist"
             :key="instrument.id"
             type="link"
@@ -305,20 +305,20 @@ const pickerListeners = {
             :supporting-text="t(instrument.kindKey)"
             lines="3"
           >
-            <span slot="leading"><md-avatar :initials="instrument.initials" size="small"></md-avatar></span>
+            <span slot="leading"><awc-avatar :initials="instrument.initials" size="small"></awc-avatar></span>
             <span slot="trailing" class="account-row__figures">
               <Money :value="instrument.priceEur" />
               <Signed :value="instrument.dayChangePct" kind="percent" />
             </span>
-          </md-list-item>
-        </md-list>
+          </awc-list-item>
+        </awc-list>
       </Panel>
 
       <Panel :title="t('banking.panel.tradeHistory')">
         <template #actions><Count :value="trades.length" /></template>
         <EmptyState v-if="trades.length === 0" :message="t('banking.empty.trades')" />
-        <md-list v-else :label="t('banking.panel.tradeHistory')" interaction-mode="multi-action" list-style="segmented">
-          <md-list-item
+        <awc-list v-else :label="t('banking.panel.tradeHistory')" interaction-mode="multi-action" list-style="segmented">
+          <awc-list-item
             v-for="trade in trades"
             :key="trade.id"
             :headline="trade.instrumentId"
@@ -331,8 +331,8 @@ const pickerListeners = {
               <StateChip :label-key="trade.statusKey" :color="tradeStatusColor[trade.status]" />
               <Money :value="trade.amountEur" />
             </span>
-          </md-list-item>
-        </md-list>
+          </awc-list-item>
+        </awc-list>
       </Panel>
     </div>
   </Screen>

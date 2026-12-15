@@ -4,6 +4,6 @@
 @media (max-width: 520px) {
   .pictor-command-trigger { padding: 9px 10px; white-space: nowrap; }
   .pictor-command-trigger kbd { display: none; }
-  .pictor-studio-actions > md-button { --md-button-min-width: 40px; --md-button-width: 44px; padding-inline: 8px; gap: 0; }
-  .pictor-studio-actions > md-button::part(label) { font-size: 0; }
+  .pictor-studio-actions > awc-button { --md-button-min-width: 40px; --md-button-width: 44px; padding-inline: 8px; gap: 0; }
+  .pictor-studio-actions > awc-button::part(label) { font-size: 0; }
 }

@@ -24,9 +24,9 @@
  * enhancements in `src/client/shell.mjs`.
  *
  * THE THREE NAVIGATION RULES this file obeys, same as the React shell:
- *   - Destinations are `md-navigation-rail` / `md-navigation-bar`, never
- *     `md-tabs`.
- *   - The rail's primary action is an `md-fab` in `slot="fab"`, the only slot
+ *   - Destinations are `awc-navigation-rail` / `awc-navigation-bar`, never
+ *     `awc-tabs`.
+ *   - The rail's primary action is an `awc-fab` in `slot="fab"`, the only slot
  *     it belongs in. The rail morphs its `extended` state, so it is never set.
  *   - Exactly ONE navigation surface is present at a time: the rail and the
  *     bar render the same five destinations from the kit's `DESTINATIONS`, and
@@ -56,7 +56,7 @@ import { dock } from './dock.mjs';
  * this app is invented, presented in the shape of a real private-banking
  * console. The chip sits in the `headline` SLOT rather than the `headline`
  * prop because the two are alternatives, and the slot renders inside the same
- * `part="title"` span the prop does. `md-tooltip` carries the full sentence;
+ * `part="title"` span the prop does. `awc-tooltip` carries the full sentence;
  * the chip's own label already says the load-bearing part.
  *
  * The trailing slot is CAPPED AT THREE elements by the component. Two are
@@ -66,33 +66,33 @@ import { dock } from './dock.mjs';
  */
 function appBar(t) {
   const advisor = getAdvisor();
-  return html`<md-app-bar${attrs({
+  return html`<awc-app-bar${attrs({
     class: 'shell__appbar',
     variant: 'small',
     subtitle: t('wealth.app.title'),
     'leading-icon': 'menu',
     'leading-icon-label': t('wealth.nav.menu'),
   })}>
-    <span slot="headline" class="shell__brand">${t('wealth.app.brand')}<md-tooltip${attrs({
+    <span slot="headline" class="shell__brand">${t('wealth.app.brand')}<awc-tooltip${attrs({
       text: t('wealth.app.demoNotice'),
-    })}><md-chip${attrs({
+    })}><awc-chip${attrs({
       label: t('wealth.app.demo'),
       appearance: 'outlined',
       color: 'warning',
       icon: 'science',
-    })}></md-chip></md-tooltip></span>
+    })}></awc-chip></awc-tooltip></span>
 
     <div slot="trailing" class="shell__meta">
       <span>${t('wealth.app.reportingDate', { date: t.formatDate(REPORTING_DATE, 'medium') })}</span>
       <span>${t('wealth.app.reportingQuarter', { quarter: REPORTING_QUARTER })}</span>
       <span>${t('wealth.app.baseCurrency', { currency: BASE_CURRENCY })}</span>
     </div>
-    <md-avatar slot="trailing"${attrs({
+    <awc-avatar slot="trailing"${attrs({
       name: advisor.name,
       label: t('wealth.app.advisor', { name: advisor.name }),
       size: 'small',
-    })}></md-avatar>
-  </md-app-bar>`;
+    })}></awc-avatar>
+  </awc-app-bar>`;
 }
 
 /* ------------------------------------------------------------------- rail */
@@ -107,26 +107,26 @@ function appBar(t) {
  *
  * The FAB has no `href` prop, so its action (open the proposals screen) is
  * wired by the client script off `data-fab-href`; with JavaScript off the FAB
- * is inert, which is honest — it is an md-* element and renders nothing
+ * is inert, which is honest — it is an awc-* element and renders nothing
  * without the runtime anyway.
  */
 function rail(t, locale, here) {
   const totals = getBookTotals();
-  return html`<md-navigation-rail${attrs({
+  return html`<awc-navigation-rail${attrs({
     class: 'shell__rail',
     label: t('wealth.nav.label'),
     variant: 'standard',
     'active-index': destinationIndex(here),
     'label-visibility': 'all',
   })}>
-    <md-fab slot="fab"${attrs({
+    <awc-fab slot="fab"${attrs({
       icon: 'add',
       label: t('wealth.action.newProposal'),
       'data-fab-href': localeHref(locale, route.proposals()),
-    })}></md-fab>
+    })}></awc-fab>
 
     ${DESTINATIONS.map(
-      (destination) => html`<md-navigation-rail-tab${attrs({
+      (destination) => html`<awc-navigation-rail-tab${attrs({
         icon: destination.icon,
         label: t(destination.labelKey),
         value: destination.value,
@@ -135,9 +135,9 @@ function rail(t, locale, here) {
           destination.value === 'proposals' && totals.openProposalCount > 0
             ? String(totals.openProposalCount)
             : undefined,
-      })}></md-navigation-rail-tab>`,
+      })}></awc-navigation-rail-tab>`,
     )}
-  </md-navigation-rail>`;
+  </awc-navigation-rail>`;
 }
 
 /* -------------------------------------------------------------------- bar */
@@ -145,7 +145,7 @@ function rail(t, locale, here) {
 /**
  * The same five destinations, docked at the bottom, below 900px.
  *
- * FIVE IS THE CEILING — `md-navigation-bar` is specified for 3–5, which is why
+ * FIVE IS THE CEILING — `awc-navigation-bar` is specified for 3–5, which is why
  * the household drill is not a destination. With `href` set the tab navigates
  * by `window.location.assign()`, which on this build is exactly the right
  * behaviour, so the capture-phase veto the SPA builds need does not exist here.
@@ -154,14 +154,14 @@ function rail(t, locale, here) {
  */
 function bar(t, locale, here) {
   const totals = getBookTotals();
-  return html`<md-navigation-bar${attrs({
+  return html`<awc-navigation-bar${attrs({
     class: 'shell__bar',
     'aria-label': t('wealth.nav.label'),
     'active-index': destinationIndex(here),
     'label-behavior': 'always',
   })}>
     ${DESTINATIONS.map(
-      (destination) => html`<md-navigation-tab${attrs({
+      (destination) => html`<awc-navigation-tab${attrs({
         'data-value': destination.value,
         icon: destination.icon,
         'active-icon': destination.activeIcon,
@@ -171,9 +171,9 @@ function bar(t, locale, here) {
           destination.value === 'proposals' && totals.openProposalCount > 0
             ? String(totals.openProposalCount)
             : undefined,
-      })}></md-navigation-tab>`,
+      })}></awc-navigation-tab>`,
     )}
-  </md-navigation-bar>`;
+  </awc-navigation-bar>`;
 }
 
 /* ------------------------------------------------------------ breadcrumbs */
@@ -182,25 +182,25 @@ function bar(t, locale, here) {
  * The trail. Crumb specs come from the kit's `crumbsFor()`: exactly one of
  * `labelKey` (translate it) or `label` (a proper noun, render verbatim). The
  * last crumb is the page you are already on, so it is never a link —
- * md-breadcrumbs promotes it to `current` and gives it `aria-current="page"`
+ * awc-breadcrumbs promotes it to `current` and gives it `aria-current="page"`
  * itself.
  */
 function breadcrumbs(t, locale, crumbs) {
-  return html`<md-breadcrumbs${attrs({
+  return html`<awc-breadcrumbs${attrs({
     label: t('wealth.nav.breadcrumb'),
     'max-items': '4',
     'items-before-collapse': '1',
     'items-after-collapse': '2',
   })}>
     ${crumbs.map(
-      (crumb, index) => html`<md-breadcrumb-item${attrs({
+      (crumb, index) => html`<awc-breadcrumb-item${attrs({
         href:
           crumb.href && index < crumbs.length - 1
             ? localeHref(locale, crumb.href)
             : undefined,
-      })}>${crumb.labelKey ? t(crumb.labelKey) : crumb.label}</md-breadcrumb-item>`,
+      })}>${crumb.labelKey ? t(crumb.labelKey) : crumb.label}</awc-breadcrumb-item>`,
     )}
-  </md-breadcrumbs>`;
+  </awc-breadcrumbs>`;
 }
 
 /* ------------------------------------------------------------------ screen */
@@ -216,7 +216,7 @@ function breadcrumbs(t, locale, crumbs) {
  *               consistently-placed trail is worth more than avoiding one
  *               repetition of a word.
  *   `aside`   — chips, dots or counts that belong beside the heading.
- *   `actions` — screen-level actions, rendered inside the ONE `md-toolbar`
+ *   `actions` — screen-level actions, rendered inside the ONE `awc-toolbar`
  *               (floating, vibrant — a docked toolbar would sit where the
  *               navigation bar and the dock already are).
  *
@@ -251,11 +251,11 @@ export function screen(t, { locale, here, title, subtitle, crumbs = [], aside, a
 
         ${actions
           ? html`<div class="screen-toolbar">
-              <md-toolbar${attrs({
+              <awc-toolbar${attrs({
                 variant: 'floating',
                 color: 'vibrant',
                 'aria-label': t('wealth.nav.toolbar'),
-              })}>${actions}</md-toolbar>
+              })}>${actions}</awc-toolbar>
             </div>`
           : null}
 
@@ -283,7 +283,7 @@ export function screen(t, { locale, here, title, subtitle, crumbs = [], aside, a
  * parity check measures.
  */
 export function panel({ title, subtitle, actions, variant = 'outlined', children, attributes = {} }) {
-  return html`<md-card${attrs({ variant, class: 'panel', 'full-width': true, ...attributes })}>
+  return html`<awc-card${attrs({ variant, class: 'panel', 'full-width': true, ...attributes })}>
     <div class="panel__inner">
       ${title
         ? html`<div class="panel__head">
@@ -296,7 +296,7 @@ export function panel({ title, subtitle, actions, variant = 'outlined', children
         : null}
       ${children}
     </div>
-  </md-card>`;
+  </awc-card>`;
 }
 
 /**

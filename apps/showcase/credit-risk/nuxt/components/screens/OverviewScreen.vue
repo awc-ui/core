@@ -64,23 +64,23 @@ function onBarClick(event: Event) {
     :subtitle="t('screen.overview.subtitle', { date: t.formatDate(REPORTING_DATE, 'long') })"
   >
     <template #aside>
-      <md-chip
+      <awc-chip
         variant="assist"
         appearance="outlined"
         icon="account_balance"
         :label="t('common.of', { count: totals.counterpartyCount, total: totals.facilityCount })"
         :title="`${t('kpi.counterparties')} / ${t('kpi.facilities')}`"
-      ></md-chip>
+      ></awc-chip>
       <!--
-        The badge is a SIBLING of the button, not slotted into it. md-badge
+        The badge is a SIBLING of the button, not slotted into it. awc-badge
         anchors absolutely and translates itself past its host's corner;
-        md-button sets `overflow: hidden` with no accommodation for that, so a
+        awc-button sets `overflow: hidden` with no accommodation for that, so a
         slotted badge is sliced in half. With the badge outside, the button no
         longer contains the count, so it needs an explicit accessible name that
         does.
       -->
       <span class="badge-anchor">
-        <md-button
+        <awc-button
           variant="tonal"
           size="sm"
           icon="warning"
@@ -88,8 +88,8 @@ function onBarClick(event: Event) {
           :aria-label="`${t('kpi.watchlist')}, ${totals.watchlistCount}`"
         >
           {{ t('kpi.watchlist') }}
-        </md-button>
-        <md-badge :value="String(totals.watchlistCount)"></md-badge>
+        </awc-button>
+        <awc-badge :value="String(totals.watchlistCount)"></awc-badge>
       </span>
     </template>
 
@@ -139,7 +139,7 @@ function onBarClick(event: Event) {
     <section class="grid-2">
       <Panel>
         <Chart
-          tag="md-bar-chart"
+          tag="awc-bar-chart"
           :series="[{ label: t('kpi.ead'), data: sectors.map((s) => s.ead) }]"
           :x-axis="{ data: sectors.map((s) => t(s.nameKey)) }"
           :y-axis="{ label: t('kpi.ead') }"
@@ -158,7 +158,7 @@ function onBarClick(event: Event) {
 
       <Panel>
         <Chart
-          tag="md-bar-chart"
+          tag="awc-bar-chart"
           :series="[{ label: t('kpi.ead'), data: byGrade }]"
           :x-axis="{ data: scale.map((g) => t(`rating.${g.label}`)) }"
           :y-axis="{ label: t('kpi.ead') }"
@@ -174,7 +174,7 @@ function onBarClick(event: Event) {
 
     <Panel>
       <Chart
-        tag="md-area-chart"
+        tag="awc-area-chart"
         :series="[
           { label: t('ratingBand.investment'), data: quarters.map((q) => q.byBand.investment) },
           { label: t('ratingBand.speculative'), data: quarters.map((q) => q.byBand.speculative) },

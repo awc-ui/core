@@ -87,7 +87,7 @@ private fun railNumber(v: Any?, unit: String = "px"): Double? =
 private fun railLength(v: Double?) = v?.takeIf { it.isFinite() && it >= 0 }
 private fun railUnit(v: Double?) = v?.takeIf { it.isFinite() }?.coerceIn(0.0, 1.0)
 
-/** md-navigation-rail-tab's public hooks (`--md-navigation-rail-tab-*`): colours `#RRGGBB(AA)`, lengths dp, the indicator
+/** awc-navigation-rail-tab's public hooks (`--md-navigation-rail-tab-*`): colours `#RRGGBB(AA)`, lengths dp, the indicator
  *  shape one corner radius (9999 = full), opacities 0…1, the caret duration ms. `labelTypography` accepts a CSS font shorthand; invalid values keep the density fallback. Nearer values win. */
 data class AWCNavigationRailTabAppearance(
     val activeIconColor: String? = null, val activeLabelColor: String? = null, val badgeColor: String? = null, val badgeContentColor: String? = null,
@@ -124,7 +124,7 @@ data class AWCNavigationRailTabAppearance(
     }
 }
 
-/** md-navigation-rail's hooks (`--md-navigation-rail-*`) plus the md-navigation-rail-tab hooks set on the rail (inherited by
+/** awc-navigation-rail's hooks (`--md-navigation-rail-*`) plus the awc-navigation-rail-tab hooks set on the rail (inherited by
  *  every destination). The container shape is the CSS border-radius corners (physical), the elevation the box-shadow layers. */
 data class AWCNavigationRailAppearance(
     val containerColor: String? = null, val containerElevation: List<AWCBoxShadow>? = null, val containerShape: AWCCornerShape? = null,
@@ -147,7 +147,7 @@ data class AWCNavigationRailAppearance(
         horizontalPaddingInline = railLength(horizontalPaddingInline), logoIconSize = railLength(logoIconSize), paddingBlock = railLength(paddingBlock),
         paddingInline = railLength(paddingInline), tab = tab.normalized())
     companion object {
-        /** Laboratory names: the rail hooks plus every md-navigation-rail-tab hook. */
+        /** Laboratory names: the rail hooks plus every awc-navigation-rail-tab hook. */
         fun fromValues(v: Map<String, Any?>) = AWCNavigationRailAppearance(railColor(v["containerColor"]), AWCBoxShadow.list(v["containerElevation"]),
             AWCCornerShape.fromValues(v["containerShape"]), railNumber(v["containerWidth"]), railColor(v["contentColor"]), railNumber(v["destinationsGap"]),
             railNumber(v["expandedMaxWidth"]), railNumber(v["expandedWidth"]), railNumber(v["fabSize"]), railNumber(v["footerGap"]), railNumber(v["footerLeadingSize"]),
@@ -169,7 +169,7 @@ data class AWCNavigationRailAppearance(
     }
 }
 
-/** md-navigation-rail's methods: `expand()`, `collapse()`, `toggle()` (each emits mdExpand / mdCollapse when the variant
+/** awc-navigation-rail's methods: `expand()`, `collapse()`, `toggle()` (each emits mdExpand / mdCollapse when the variant
  *  changes), `focusTab(index)` (keyboard focus and the roving stop, no selection) and the destinations'
  *  `clearSubmenuSelection()` by index. */
 class AWCNavigationRailController {
@@ -184,7 +184,7 @@ class AWCNavigationRailController {
 }
 // MARK: parts
 
-/** md-navigation-rail's CSS parts (CEM order). Part rules come from the outer tree, so a native part appearance wins over the
+/** awc-navigation-rail's CSS parts (CEM order). Part rules come from the outer tree, so a native part appearance wins over the
  *  hooks and every internal state rule (an opacity replaces the part's own state-driven opacity). Every part honours
  *  `backgroundColor`, `cornerShape` and `opacity` on its source box (the opacity also covers what the part contains); `color`
  *  inherits to the footer profile text (footer, footer-profile, footer-content) and inks the overflow trigger; `gap` sets the
@@ -196,7 +196,7 @@ enum class AWCNavigationRailPart(val source: String) {
     FooterLeading("footer-leading"), FooterContent("footer-content");
     companion object { fun fromSource(name: String) = entries.firstOrNull { it.source == name } }
 }
-/** md-navigation-rail-tab's CSS parts (CEM order). indicator: `backgroundColor` (every destination, whatever its state),
+/** awc-navigation-rail-tab's CSS parts (CEM order). indicator: `backgroundColor` (every destination, whatever its state),
  *  `cornerShape` (also the state layer's), `width` / `height`, `opacity`; state-layer: `backgroundColor`, `opacity` (fixed in
  *  every state); icon-wrapper: `backgroundColor`, `cornerShape`, `opacity`, `color` (inherited by the icon); icon: `color`,
  *  `fontSize` (the glyph inside its unchanged box), `opacity`; label: `color`, `fontSize`, `lineHeight`, `fontWeight`,
@@ -206,17 +206,17 @@ enum class AWCNavigationRailTabPart(val source: String) {
     Indicator("indicator"), Label("label"), IconWrapper("icon-wrapper"), Icon("icon"), StateLayer("state-layer"), Caret("caret"), Anchor("anchor");
     companion object { fun fromSource(name: String) = entries.firstOrNull { it.source == name } }
 }
-/** The shared sparse part vocabulary (md-accordion / md-list). */
+/** The shared sparse part vocabulary (awc-accordion / awc-list). */
 typealias AWCNavigationRailPartAppearance = AWCAccordionPartAppearance
 internal val LocalAWCNavigationRailParts = staticCompositionLocalOf { emptyMap<AWCNavigationRailPart, AWCAccordionPartAppearance>() }
 internal val LocalAWCNavigationRailTabParts = staticCompositionLocalOf { emptyMap<AWCNavigationRailTabPart, AWCAccordionPartAppearance>() }
 internal val LocalAWCNavigationRailTabPartTargets = staticCompositionLocalOf { emptyMap<String, Map<AWCNavigationRailTabPart, AWCAccordionPartAppearance>>() }
-/** `md-navigation-rail::part(<part>)` styling for the rails in this subtree (nested scopes merge, nearer values win). */
+/** `awc-navigation-rail::part(<part>)` styling for the rails in this subtree (nested scopes merge, nearer values win). */
 @Composable fun AWCNavigationRailPartAppearanceScope(part: AWCNavigationRailPart, appearance: AWCAccordionPartAppearance, content: @Composable () -> Unit) {
     val inherited = LocalAWCNavigationRailParts.current
     CompositionLocalProvider(LocalAWCNavigationRailParts provides inherited + (part to (inherited[part] ?: AWCAccordionPartAppearance()).merged(appearance)), content = content)
 }
-/** `md-navigation-rail-tab::part(<part>)` styling for every destination in this subtree, or — with [id] — only for the destination
+/** `awc-navigation-rail-tab::part(<part>)` styling for every destination in this subtree, or — with [id] — only for the destination
  *  whose `id` property matches (declared on it, so it wins over the subtree value). */
 @Composable fun AWCNavigationRailTabPartAppearanceScope(part: AWCNavigationRailTabPart, appearance: AWCAccordionPartAppearance, id: String? = null, content: @Composable () -> Unit) {
     if (id == null) {
@@ -424,7 +424,7 @@ internal class RailLayoutInput(val tabs: List<RailTabInput>, val m: RailMetrics,
     var hasFab = false; var fabLabelled = false; var fabW = 56.0; var fabH = 56.0; var hasFooterProfile = false; var hasFooterLeading = false; var leadingHeight = 32.0
     var contentWidth = 0.0; var contentHeight = 19.0; var footerItems: List<Pair<Double, Double>> = emptyList()
     var reveal: List<Double> = emptyList(); var submenuSelected: Set<Int> = emptySet(); var proposedWidth = 0.0
-    /** A destination alone (md-navigation-rail-tab outside a rail). */
+    /** A destination alone (awc-navigation-rail-tab outside a rail). */
     var standalone = false
     /** Hidden destinations (display: none): no box, their indices kept. */
     var hiddenTabs: Set<Int> = emptySet()
@@ -553,7 +553,7 @@ internal object RailLayout {
         for (k in shown) { tabs[k].frame = tabs[k].frame.copy(x = d.x, y = ty); ty += tabs[k].frame.h + m.tabGap }
         out.tabs = tabs.toMutableList()
         if (i.standalone && i.tabs.isNotEmpty()) {
-            // A destination alone is Web's lone md-navigation-rail-tab: inline-size 100% of its box (the pill and label centred),
+            // A destination alone is Web's lone awc-navigation-rail-tab: inline-size 100% of its box (the pill and label centred),
             // its own block size (min-block-size 56), at the box's origin; no rail around it.
             val w = max(cw, i.proposedWidth)
             val g = stacked(i.tabs[0], i.activeIndex == 0, i.visibility, w, null, i.reveal.getOrElse(0) { if (i.activeIndex == 0) 1.0 else 0.0 }, text)
@@ -817,11 +817,11 @@ internal val LocalRailRow = staticCompositionLocalOf<RailContext?> { null }
 /** A rail's FAB slot: the FAB is extended while the rail is (a labelled FAB), its icon inset follows the rail's fab-size, and it
  *  reports whether it is labelled (the layout keeps a labelled FAB's icon on the collapsed axis). */
 internal class RailFabSlot(val extended: Boolean, val size: Double?, val state: RailState)
-/** A rail's header slot: the first component composed in it reports whether it is an md-icon-button (which centres on the
+/** A rail's header slot: the first component composed in it reports whether it is an awc-icon-button (which centres on the
  *  rail's axis in a vertical rail; other content centres collapsed and starts after the 8 dp inset expanded). */
 internal class RailHeaderSlot { var fresh = false; var iconButton by mutableStateOf(false) }
 internal val LocalAWCRailHeader = staticCompositionLocalOf<RailHeaderSlot?> { null }
-/** A destination's submenu as its `md-menu-item` children report it (the rail presents the menu itself, as SwiftUI does from
+/** A destination's submenu as its `awc-menu-item` children report it (the rail presents the menu itself, as SwiftUI does from
  *  the item nodes): the headline, whether the item is enabled, the authored selection; keyed by authored order. */
 internal class RailSubmenuItem(val title: String, val enabled: Boolean, val selected: Boolean)
 internal class RailSubmenuProbe { val items = mutableStateMapOf<Int, RailSubmenuItem>(); private var n = 0; fun slot() = n++; var adopted = false }
@@ -844,10 +844,10 @@ private fun RailRect.phys(rtl: Boolean, space: Double) = if (rtl) copy(x = space
 private fun RailRect.inTab(tab: RailRect, rtl: Boolean) = RailRect(tab.x + (if (rtl) tab.w - maxX else x), tab.y + y, w, h)
 
 /**
- * md-navigation-rail: the rail (standard 80 / expanded 220, the modal overlay with its scrim, or a horizontal bar) with its
+ * awc-navigation-rail: the rail (standard 80 / expanded 220, the modal overlay with its scrim, or a horizontal bar) with its
  * logo, toggle, header, FAB, destinations (roving tab stop, arrows, Home / End, Enter / Space, Escape in a modal), overflow
  * trigger and footer; expand / collapse on the width clock with the destinations' FLIP; mdTabChange / mdExpand / mdCollapse.
- * Children are md-navigation-rail-tab nodes (default slot) and the named section slots.
+ * Children are awc-navigation-rail-tab nodes (default slot) and the named section slots.
  */
 @Composable
 internal fun NativeNavigationRail(p: Props, emit: EventSink, slot: Slot?) {
@@ -1051,7 +1051,7 @@ internal fun NativeNavigationRail(p: Props, emit: EventSink, slot: Slot?) {
                     CompositionLocalProvider(LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) { slot?.invoke("logo-expanded") } }
                 if (expandable) Box(Modifier.layoutId("toggle").graphicsLayer { alpha = ctx.chain(C, AWCNavigationRailPart.Toggle).toFloat() }.focusRequester(toggleFocus)
                     .onFocusChanged { toggleFocused = it.hasFocus }) {
-                    AWCComponent("md-icon-button", mapOf("id" to p.str("id") + "-toggle", "icon" to if (open) "menu_open" else "menu", "aria-label" to toggleLabel,
+                    AWCComponent("awc-icon-button", mapOf("id" to p.str("id") + "-toggle", "icon" to if (open) "menu_open" else "menu", "aria-label" to toggleLabel,
                         "aria-expanded" to if (open) "true" else "false"), onEvent = { n, _ -> if (n == "mdClick") setVariant(null) })
                 }
                 state.header.fresh = true
@@ -1298,7 +1298,7 @@ private fun Modifier.railContentClip(state: RailState, rtl: Boolean) = this.draw
 
 // MARK: destination
 
-/** md-navigation-rail-tab: a rail destination (the rail lays it out and owns selection), or a standalone one with its own `active`. */
+/** awc-navigation-rail-tab: a rail destination (the rail lays it out and owns selection), or a standalone one with its own `active`. */
 @Composable
 internal fun NativeNavigationRailTab(p: Props, emit: EventSink, slot: Slot?, child: RailChild?) {
     if (child == null) {
@@ -1471,7 +1471,7 @@ internal fun NativeNavigationRailTab(p: Props, emit: EventSink, slot: Slot?, chi
             val pls = ms.mapIndexed { k, mm -> mm.measure(fix(rects.getOrNull(k))) }
             layout(cs.maxWidth, cs.maxHeight) { pls.forEachIndexed { k, pl -> rects.getOrNull(k)?.let { r -> pl.place(px(r.x), px(r.y)) } } }
         }
-        // The submenu (md-menu in the `submenu` slot): its items report themselves through the probe (nothing renders); the
+        // The submenu (awc-menu in the `submenu` slot): its items report themselves through the probe (nothing renders); the
         // authored selection is adopted once; the destination presents the menu below itself while open.
         Layout(content = { CompositionLocalProvider(LocalAWCRailSubmenuProbe provides child.submenu) { slot?.invoke("submenu") } }, modifier = Modifier.size(0.dp)) { ms, _ ->
             val has = ms.isNotEmpty() || child.submenu.items.isNotEmpty(); if (child.hasMenu != has) child.hasMenu = has

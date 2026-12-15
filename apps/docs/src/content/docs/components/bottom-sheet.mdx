@@ -13,25 +13,25 @@ import apiData from "../../../data/components/bottom-sheet.json";
 
 **Supplementary content anchored to the bottom of the screen.** It slides up
 over the page with a drag handle, an optional headline and an actions row —
-the mobile-first counterpart to [`md-side-sheet`](/components/side-sheet/).
+the mobile-first counterpart to [`awc-side-sheet`](/components/side-sheet/).
 
 <ComponentDemo
-  html={`<md-button id="bs-share-btn" variant="filled" icon="share" onclick="document.getElementById('bs-share').show()">Share</md-button>
+  html={`<awc-button id="bs-share-btn" variant="filled" icon="share" onclick="document.getElementById('bs-share').show()">Share</awc-button>
 
-<md-bottom-sheet id="bs-share" headline="Share to" closeable>
-  <md-list>
-    <md-list-item headline="Copy link" leading-icon="link"></md-list-item>
-    <md-list-item headline="Email" leading-icon="email"></md-list-item>
-    <md-list-item headline="Message" leading-icon="chat"></md-list-item>
-  </md-list>
-</md-bottom-sheet>`}
+<awc-bottom-sheet id="bs-share" headline="Share to" closeable>
+  <awc-list>
+    <awc-list-item headline="Copy link" leading-icon="link"></awc-list-item>
+    <awc-list-item headline="Email" leading-icon="email"></awc-list-item>
+    <awc-list-item headline="Message" leading-icon="chat"></awc-list-item>
+  </awc-list>
+</awc-bottom-sheet>`}
   label="Live preview"
   storyId="containment-bottom-sheet--playground"
 />
 
 ## Install
 
-<ComponentSetup tag="md-bottom-sheet" example="" />
+<ComponentSetup tag="awc-bottom-sheet" example="" />
 
 ## When to use
 
@@ -44,13 +44,13 @@ the mobile-first counterpart to [`md-side-sheet`](/components/side-sheet/).
 
 | Situation | Use instead |
 |---|---|
-| A blocking decision or critical information | [`md-dialog`](/components/dialog/) |
-| Desktop supplementary content | [`md-side-sheet`](/components/side-sheet/) |
-| Brief feedback | [`md-snackbar`](/components/snackbar/) |
-| A compact action list on desktop | [`md-menu`](/components/menu/) |
+| A blocking decision or critical information | [`awc-dialog`](/components/dialog/) |
+| Desktop supplementary content | [`awc-side-sheet`](/components/side-sheet/) |
+| Brief feedback | [`awc-snackbar`](/components/snackbar/) |
+| A compact action list on desktop | [`awc-menu`](/components/menu/) |
 | Primary content of the screen | A page |
-| Explaining a control | [`md-tooltip`](/components/tooltip/) |
-| A full sub-task on mobile | [`md-dialog`](/components/dialog/) with `fullscreen` |
+| Explaining a control | [`awc-tooltip`](/components/tooltip/) |
+| A full sub-task on mobile | [`awc-dialog`](/components/dialog/) with `fullscreen` |
 
 ## Variants
 
@@ -66,28 +66,28 @@ Every demo on this page renders the sheet **closed** next to its trigger; press
 the button to open it.
 
 <ComponentDemo
-  html={`<md-button id="bs-standard-btn" variant="filled" onclick="document.getElementById('bs-standard').show()">Standard</md-button>
-<md-button id="bs-detached-btn" variant="tonal" onclick="document.getElementById('bs-detached').show()">Detached</md-button>
+  html={`<awc-button id="bs-standard-btn" variant="filled" onclick="document.getElementById('bs-standard').show()">Standard</awc-button>
+<awc-button id="bs-detached-btn" variant="tonal" onclick="document.getElementById('bs-detached').show()">Detached</awc-button>
 
-<md-bottom-sheet id="bs-standard" headline="Standard" closeable>
+<awc-bottom-sheet id="bs-standard" headline="Standard" closeable>
   <p style="margin: 0;">Anchored to the bottom edge, rounded top corners only — the default.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('bs-standard').close()">Close</md-button>
-</md-bottom-sheet>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('bs-standard').close()">Close</awc-button>
+</awc-bottom-sheet>
 
-<md-bottom-sheet id="bs-detached" variant="detached" headline="Detached" closeable>
+<awc-bottom-sheet id="bs-detached" variant="detached" headline="Detached" closeable>
   <p style="margin: 0;">Floating, inset from every edge, all four corners rounded.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('bs-detached').close()">Close</md-button>
-</md-bottom-sheet>`}
-  htmlForCode={`<md-button id="bs-standard-btn" variant="filled" onclick="document.getElementById('bs-standard').show()">Standard</md-button>
-<md-button id="bs-detached-btn" variant="tonal" onclick="document.getElementById('bs-detached').show()">Detached</md-button>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('bs-detached').close()">Close</awc-button>
+</awc-bottom-sheet>`}
+  htmlForCode={`<awc-button id="bs-standard-btn" variant="filled" onclick="document.getElementById('bs-standard').show()">Standard</awc-button>
+<awc-button id="bs-detached-btn" variant="tonal" onclick="document.getElementById('bs-detached').show()">Detached</awc-button>
 
-<md-bottom-sheet id="bs-standard" headline="Standard" closeable>
+<awc-bottom-sheet id="bs-standard" headline="Standard" closeable>
   <p>Anchored to the bottom edge, rounded top corners only — the default.</p>
-</md-bottom-sheet>
+</awc-bottom-sheet>
 
-<md-bottom-sheet id="bs-detached" variant="detached" headline="Detached" closeable>
+<awc-bottom-sheet id="bs-detached" variant="detached" headline="Detached" closeable>
   <p>Floating, inset from every edge, all four corners rounded.</p>
-</md-bottom-sheet>`}
+</awc-bottom-sheet>`}
   label="Standard and detached"
   storyId="containment-bottom-sheet--all-variants"
 />
@@ -96,15 +96,15 @@ the button to open it.
 rather than a tray welded to the bottom edge:
 
 <ComponentDemo
-  html={`<md-button id="bs-det3-btn" variant="filled" onclick="document.getElementById('bs-det3').show()">Detached sheet</md-button>
+  html={`<awc-button id="bs-det3-btn" variant="filled" onclick="document.getElementById('bs-det3').show()">Detached sheet</awc-button>
 
-<md-bottom-sheet id="bs-det3" variant="detached" headline="Share" closeable style="--md-bottom-sheet-content-padding-inline: 8px;">
-  <md-list>
-    <md-list-item headline="Send in email" leading-icon="email"></md-list-item>
-    <md-list-item headline="Copy link" leading-icon="link"></md-list-item>
-    <md-list-item headline="Save to Drive" leading-icon="add_to_drive"></md-list-item>
-  </md-list>
-</md-bottom-sheet>`}
+<awc-bottom-sheet id="bs-det3" variant="detached" headline="Share" closeable style="--md-bottom-sheet-content-padding-inline: 8px;">
+  <awc-list>
+    <awc-list-item headline="Send in email" leading-icon="email"></awc-list-item>
+    <awc-list-item headline="Copy link" leading-icon="link"></awc-list-item>
+    <awc-list-item headline="Save to Drive" leading-icon="add_to_drive"></awc-list-item>
+  </awc-list>
+</awc-bottom-sheet>`}
   label="Detached — inset on every edge"
   storyId="containment-bottom-sheet--detached"
 />
@@ -138,44 +138,44 @@ scrolling body; the bottom rule only renders when there is an actions row to
 separate.
 
 <ComponentDemo
-  html={`<md-button id="bs-anatomy-btn" variant="filled" onclick="document.getElementById('bs-anatomy').show()">Full anatomy</md-button>
-<md-button id="bs-nohandle-btn" variant="tonal" onclick="document.getElementById('bs-nohandle').show()">No drag handle</md-button>
+  html={`<awc-button id="bs-anatomy-btn" variant="filled" onclick="document.getElementById('bs-anatomy').show()">Full anatomy</awc-button>
+<awc-button id="bs-nohandle-btn" variant="tonal" onclick="document.getElementById('bs-nohandle').show()">No drag handle</awc-button>
 
-<md-bottom-sheet id="bs-anatomy" headline="Filters" top-divider bottom-divider closeable>
+<awc-bottom-sheet id="bs-anatomy" headline="Filters" top-divider bottom-divider closeable>
   <span slot="headline">Filters <span style="font-size: 0.6em; vertical-align: middle; color: var(--md-sys-color-primary);">3 active</span></span>
-  <md-list>
-    <md-list-item headline="Unread only"></md-list-item>
-    <md-list-item headline="Has attachment"></md-list-item>
-    <md-list-item headline="Starred"></md-list-item>
-  </md-list>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('bs-anatomy').close()">Reset</md-button>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('bs-anatomy').close()">Apply</md-button>
-</md-bottom-sheet>
+  <awc-list>
+    <awc-list-item headline="Unread only"></awc-list-item>
+    <awc-list-item headline="Has attachment"></awc-list-item>
+    <awc-list-item headline="Starred"></awc-list-item>
+  </awc-list>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('bs-anatomy').close()">Reset</awc-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('bs-anatomy').close()">Apply</awc-button>
+</awc-bottom-sheet>
 
-<md-bottom-sheet id="bs-nohandle" headline="New task" show-drag-handle="false" closeable>
-  <md-text-field variant="outlined" label="Title" required></md-text-field>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('bs-nohandle').close()">Cancel</md-button>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('bs-nohandle').close()">Add task</md-button>
-</md-bottom-sheet>`}
-  htmlForCode={`<md-button id="bs-anatomy-btn" variant="filled" onclick="document.getElementById('bs-anatomy').show()">Full anatomy</md-button>
-<md-button id="bs-nohandle-btn" variant="tonal" onclick="document.getElementById('bs-nohandle').show()">No drag handle</md-button>
+<awc-bottom-sheet id="bs-nohandle" headline="New task" show-drag-handle="false" closeable>
+  <awc-text-field variant="outlined" label="Title" required></awc-text-field>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('bs-nohandle').close()">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('bs-nohandle').close()">Add task</awc-button>
+</awc-bottom-sheet>`}
+  htmlForCode={`<awc-button id="bs-anatomy-btn" variant="filled" onclick="document.getElementById('bs-anatomy').show()">Full anatomy</awc-button>
+<awc-button id="bs-nohandle-btn" variant="tonal" onclick="document.getElementById('bs-nohandle').show()">No drag handle</awc-button>
 
-<md-bottom-sheet id="bs-anatomy" headline="Filters" top-divider bottom-divider closeable>
+<awc-bottom-sheet id="bs-anatomy" headline="Filters" top-divider bottom-divider closeable>
   <span slot="headline">Filters <span style="font-size: 0.6em; vertical-align: middle; color: var(--md-sys-color-primary);">3 active</span></span>
-  <md-list>
-    <md-list-item headline="Unread only"></md-list-item>
-    <md-list-item headline="Has attachment"></md-list-item>
-    <md-list-item headline="Starred"></md-list-item>
-  </md-list>
-  <md-button slot="actions" variant="text">Reset</md-button>
-  <md-button slot="actions" variant="filled">Apply</md-button>
-</md-bottom-sheet>
+  <awc-list>
+    <awc-list-item headline="Unread only"></awc-list-item>
+    <awc-list-item headline="Has attachment"></awc-list-item>
+    <awc-list-item headline="Starred"></awc-list-item>
+  </awc-list>
+  <awc-button slot="actions" variant="text">Reset</awc-button>
+  <awc-button slot="actions" variant="filled">Apply</awc-button>
+</awc-bottom-sheet>
 
-<md-bottom-sheet id="bs-nohandle" headline="New task" show-drag-handle="false" closeable>
-  <md-text-field variant="outlined" label="Title" required></md-text-field>
-  <md-button slot="actions" variant="text">Cancel</md-button>
-  <md-button slot="actions" variant="filled">Add task</md-button>
-</md-bottom-sheet>`}
+<awc-bottom-sheet id="bs-nohandle" headline="New task" show-drag-handle="false" closeable>
+  <awc-text-field variant="outlined" label="Title" required></awc-text-field>
+  <awc-button slot="actions" variant="text">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled">Add task</awc-button>
+</awc-bottom-sheet>`}
   react={`import { useRef } from 'react';
 import { MdBottomSheet, MdButton, MdList, MdListItem, MdTextField } from '@awc-ui/react';
 
@@ -228,32 +228,32 @@ as an acceptance, not a dismissal, and the events should say so.
 :::
 
 <ComponentDemo
-  html={`<md-button id="bs-actions-btn" variant="filled" onclick="document.getElementById('bs-actions').show()">Sheet with actions</md-button>
-<md-button id="bs-customclose-btn" variant="outlined" onclick="document.getElementById('bs-customclose').show()">Custom close control</md-button>
+  html={`<awc-button id="bs-actions-btn" variant="filled" onclick="document.getElementById('bs-actions').show()">Sheet with actions</awc-button>
+<awc-button id="bs-customclose-btn" variant="outlined" onclick="document.getElementById('bs-customclose').show()">Custom close control</awc-button>
 
-<md-bottom-sheet id="bs-actions" headline="Delete conversation?" closeable>
+<awc-bottom-sheet id="bs-actions" headline="Delete conversation?" closeable>
   <p style="margin: 0;">This removes it for everyone in the thread.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('bs-actions').close()">Cancel</md-button>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('bs-actions').close()">Delete</md-button>
-</md-bottom-sheet>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('bs-actions').close()">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('bs-actions').close()">Delete</awc-button>
+</awc-bottom-sheet>
 
-<md-bottom-sheet id="bs-customclose" headline="Filters">
-  <md-button slot="close" variant="text" onclick="document.getElementById('bs-customclose').close()">Done</md-button>
+<awc-bottom-sheet id="bs-customclose" headline="Filters">
+  <awc-button slot="close" variant="text" onclick="document.getElementById('bs-customclose').close()">Done</awc-button>
   <p style="margin: 0;">A text button replaces the close glyph — no <code>closeable</code> attribute needed.</p>
-</md-bottom-sheet>`}
-  htmlForCode={`<md-button id="bs-actions-btn" variant="filled" onclick="document.getElementById('bs-actions').show()">Sheet with actions</md-button>
-<md-button id="bs-customclose-btn" variant="outlined" onclick="document.getElementById('bs-customclose').show()">Custom close control</md-button>
+</awc-bottom-sheet>`}
+  htmlForCode={`<awc-button id="bs-actions-btn" variant="filled" onclick="document.getElementById('bs-actions').show()">Sheet with actions</awc-button>
+<awc-button id="bs-customclose-btn" variant="outlined" onclick="document.getElementById('bs-customclose').show()">Custom close control</awc-button>
 
-<md-bottom-sheet id="bs-actions" headline="Delete conversation?" closeable>
+<awc-bottom-sheet id="bs-actions" headline="Delete conversation?" closeable>
   <p>This removes it for everyone in the thread.</p>
-  <md-button slot="actions" variant="text">Cancel</md-button>
-  <md-button slot="actions" variant="filled">Delete</md-button>
-</md-bottom-sheet>
+  <awc-button slot="actions" variant="text">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled">Delete</awc-button>
+</awc-bottom-sheet>
 
-<md-bottom-sheet id="bs-customclose" headline="Filters">
-  <md-button slot="close" variant="text">Done</md-button>
+<awc-bottom-sheet id="bs-customclose" headline="Filters">
+  <awc-button slot="close" variant="text">Done</awc-button>
   <p>A text button replaces the close glyph.</p>
-</md-bottom-sheet>`}
+</awc-bottom-sheet>`}
   label="An actions row, and a slotted close control"
   storyId="containment-bottom-sheet--with-actions"
 />
@@ -262,26 +262,26 @@ Reach for a slotted close when "Close" should read as an explicit affirmation �
 *Done*, *Got it*, *Apply* — rather than a dismissal glyph:
 
 <ComponentDemo
-  html={`<md-button id="bs-done-btn" variant="filled" onclick="document.getElementById('bs-done').show()">Sheet with a Done button</md-button>
+  html={`<awc-button id="bs-done-btn" variant="filled" onclick="document.getElementById('bs-done').show()">Sheet with a Done button</awc-button>
 
-<md-bottom-sheet id="bs-done" headline="Sort by">
-  <md-button slot="close" variant="text" onclick="document.getElementById('bs-done').close()">Done</md-button>
-  <md-list>
-    <md-list-item headline="Relevance"></md-list-item>
-    <md-list-item headline="Newest first"></md-list-item>
-    <md-list-item headline="Price"></md-list-item>
-  </md-list>
-</md-bottom-sheet>`}
-  htmlForCode={`<md-button id="bs-done-btn" variant="filled" onclick="document.getElementById('bs-done').show()">Sheet with a Done button</md-button>
+<awc-bottom-sheet id="bs-done" headline="Sort by">
+  <awc-button slot="close" variant="text" onclick="document.getElementById('bs-done').close()">Done</awc-button>
+  <awc-list>
+    <awc-list-item headline="Relevance"></awc-list-item>
+    <awc-list-item headline="Newest first"></awc-list-item>
+    <awc-list-item headline="Price"></awc-list-item>
+  </awc-list>
+</awc-bottom-sheet>`}
+  htmlForCode={`<awc-button id="bs-done-btn" variant="filled" onclick="document.getElementById('bs-done').show()">Sheet with a Done button</awc-button>
 
-<md-bottom-sheet id="bs-done" headline="Sort by">
-  <md-button slot="close" variant="text">Done</md-button>
-  <md-list>
-    <md-list-item headline="Relevance"></md-list-item>
-    <md-list-item headline="Newest first"></md-list-item>
-    <md-list-item headline="Price"></md-list-item>
-  </md-list>
-</md-bottom-sheet>`}
+<awc-bottom-sheet id="bs-done" headline="Sort by">
+  <awc-button slot="close" variant="text">Done</awc-button>
+  <awc-list>
+    <awc-list-item headline="Relevance"></awc-list-item>
+    <awc-list-item headline="Newest first"></awc-list-item>
+    <awc-list-item headline="Price"></awc-list-item>
+  </awc-list>
+</awc-bottom-sheet>`}
   label="A text button in the close slot"
   storyId="containment-bottom-sheet--custom-close"
 />
@@ -296,32 +296,32 @@ and are **logical** — they mirror in RTL. `scrim-dismissible` defaults to
 **true**; turn it off when an accidental tap outside would lose work.
 
 <ComponentDemo
-  html={`<md-button id="bs-centered-btn" variant="filled" onclick="document.getElementById('bs-centered').show()">Centred</md-button>
-<md-button id="bs-persistent-btn" variant="tonal" onclick="document.getElementById('bs-persistent').show()">Non-dismissible scrim</md-button>
+  html={`<awc-button id="bs-centered-btn" variant="filled" onclick="document.getElementById('bs-centered').show()">Centred</awc-button>
+<awc-button id="bs-persistent-btn" variant="tonal" onclick="document.getElementById('bs-persistent').show()">Non-dismissible scrim</awc-button>
 
-<md-bottom-sheet id="bs-centered" headline="Choose a plan" headline-align="center" content-align="center" closeable>
+<awc-bottom-sheet id="bs-centered" headline="Choose a plan" headline-align="center" content-align="center" closeable>
   <p style="margin: 0;">Both the headline and the body are centred.</p>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('bs-centered').close()">Continue</md-button>
-</md-bottom-sheet>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('bs-centered').close()">Continue</awc-button>
+</awc-bottom-sheet>
 
-<md-bottom-sheet id="bs-persistent" headline="Discard changes?" scrim-dismissible="false">
+<awc-bottom-sheet id="bs-persistent" headline="Discard changes?" scrim-dismissible="false">
   <p style="margin: 0;">The scrim will not dismiss this sheet — pick one of the actions. Escape still works, and it fires mdCancel.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('bs-persistent').close()">Keep editing</md-button>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('bs-persistent').close()">Discard</md-button>
-</md-bottom-sheet>`}
-  htmlForCode={`<md-button id="bs-centered-btn" variant="filled" onclick="document.getElementById('bs-centered').show()">Centred</md-button>
-<md-button id="bs-persistent-btn" variant="tonal" onclick="document.getElementById('bs-persistent').show()">Non-dismissible scrim</md-button>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('bs-persistent').close()">Keep editing</awc-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('bs-persistent').close()">Discard</awc-button>
+</awc-bottom-sheet>`}
+  htmlForCode={`<awc-button id="bs-centered-btn" variant="filled" onclick="document.getElementById('bs-centered').show()">Centred</awc-button>
+<awc-button id="bs-persistent-btn" variant="tonal" onclick="document.getElementById('bs-persistent').show()">Non-dismissible scrim</awc-button>
 
-<md-bottom-sheet id="bs-centered" headline="Choose a plan" headline-align="center" content-align="center" closeable>
+<awc-bottom-sheet id="bs-centered" headline="Choose a plan" headline-align="center" content-align="center" closeable>
   <p>Both the headline and the body are centred.</p>
-  <md-button slot="actions" variant="filled">Continue</md-button>
-</md-bottom-sheet>
+  <awc-button slot="actions" variant="filled">Continue</awc-button>
+</awc-bottom-sheet>
 
-<md-bottom-sheet id="bs-persistent" headline="Discard changes?" scrim-dismissible="false">
+<awc-bottom-sheet id="bs-persistent" headline="Discard changes?" scrim-dismissible="false">
   <p>The scrim is inert here. Escape still dismisses, and still fires mdCancel.</p>
-  <md-button slot="actions" variant="text">Keep editing</md-button>
-  <md-button slot="actions" variant="filled">Discard</md-button>
-</md-bottom-sheet>`}
+  <awc-button slot="actions" variant="text">Keep editing</awc-button>
+  <awc-button slot="actions" variant="filled">Discard</awc-button>
+</awc-bottom-sheet>`}
   react={`import { useRef } from 'react';
 import { MdBottomSheet, MdButton } from '@awc-ui/react';
 
@@ -357,11 +357,11 @@ The drag handle is a pointer affordance: press it, pull down past the
 springs back.
 
 <ComponentDemo
-  html={`<md-button id="bs-drag-btn" variant="filled" onclick="document.getElementById('bs-drag').show()">Drag me down to dismiss</md-button>
+  html={`<awc-button id="bs-drag-btn" variant="filled" onclick="document.getElementById('bs-drag').show()">Drag me down to dismiss</awc-button>
 
-<md-bottom-sheet id="bs-drag" headline="Drag the handle" show-drag-handle closeable>
+<awc-bottom-sheet id="bs-drag" headline="Drag the handle" show-drag-handle closeable>
   <p style="margin: 0;">Grab the handle at the top and pull down past the threshold — release below it and the sheet dismisses, release above it and it springs back.</p>
-</md-bottom-sheet>`}
+</awc-bottom-sheet>`}
   label="Drag the handle down to dismiss"
   storyId="containment-bottom-sheet--drag-to-dismiss"
 />
@@ -378,18 +378,18 @@ dismissed": the sheet below has no close glyph and an inert scrim, so its only
 exit is the action button.
 
 <ComponentDemo
-  html={`<md-button id="bs-required-btn" variant="filled" onclick="document.getElementById('bs-required').show()">Required action</md-button>
+  html={`<awc-button id="bs-required-btn" variant="filled" onclick="document.getElementById('bs-required').show()">Required action</awc-button>
 
-<md-bottom-sheet id="bs-required" headline="Accept the terms" scrim-dismissible="false">
+<awc-bottom-sheet id="bs-required" headline="Accept the terms" scrim-dismissible="false">
   <p style="margin: 0;">The scrim is a no-op here and there is no close glyph — the only way out is the action below, so the choice cannot be skipped by tapping away. (Escape still works, and it fires mdCancel.)</p>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('bs-required').close()">I understand</md-button>
-</md-bottom-sheet>`}
-  htmlForCode={`<md-button id="bs-required-btn" variant="filled" onclick="document.getElementById('bs-required').show()">Required action</md-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('bs-required').close()">I understand</awc-button>
+</awc-bottom-sheet>`}
+  htmlForCode={`<awc-button id="bs-required-btn" variant="filled" onclick="document.getElementById('bs-required').show()">Required action</awc-button>
 
-<md-bottom-sheet id="bs-required" headline="Accept the terms" scrim-dismissible="false">
+<awc-bottom-sheet id="bs-required" headline="Accept the terms" scrim-dismissible="false">
   <p>The only way out is the action below.</p>
-  <md-button slot="actions" variant="filled">I understand</md-button>
-</md-bottom-sheet>`}
+  <awc-button slot="actions" variant="filled">I understand</awc-button>
+</awc-bottom-sheet>`}
   react={`import { useRef } from 'react';
 import { MdBottomSheet, MdButton } from '@awc-ui/react';
 
@@ -422,7 +422,7 @@ case where none of them apply.
 
 ## Scrolling content
 
-Unlike [`md-card`](/components/card/), a bottom sheet **is** meant to scroll its
+Unlike [`awc-card`](/components/card/), a bottom sheet **is** meant to scroll its
 body internally: the content area plain-scrolls once it outgrows
 `--md-bottom-sheet-max-height` (`80vh` by default), while the header and the
 actions row stay pinned. Never scroll it horizontally.
@@ -434,46 +434,46 @@ turn off. Setting it changes nothing visually.
 :::
 
 <ComponentDemo
-  html={`<md-button id="bs-scroll-btn" variant="filled" onclick="document.getElementById('bs-scroll').show()">Long list</md-button>
+  html={`<awc-button id="bs-scroll-btn" variant="filled" onclick="document.getElementById('bs-scroll').show()">Long list</awc-button>
 
-<md-bottom-sheet id="bs-scroll" headline="Select a country" top-divider closeable>
-  <md-list>
-    <md-list-item headline="Argentina"></md-list-item>
-    <md-list-item headline="Brazil"></md-list-item>
-    <md-list-item headline="Canada"></md-list-item>
-    <md-list-item headline="Denmark"></md-list-item>
-    <md-list-item headline="Egypt"></md-list-item>
-    <md-list-item headline="France"></md-list-item>
-    <md-list-item headline="Germany"></md-list-item>
-    <md-list-item headline="Hungary"></md-list-item>
-    <md-list-item headline="India"></md-list-item>
-    <md-list-item headline="Japan"></md-list-item>
-    <md-list-item headline="Kenya"></md-list-item>
-    <md-list-item headline="Mexico"></md-list-item>
-    <md-list-item headline="Norway"></md-list-item>
-    <md-list-item headline="Portugal"></md-list-item>
-  </md-list>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('bs-scroll').close()">Cancel</md-button>
-</md-bottom-sheet>`}
-  htmlForCode={`<md-button id="bs-scroll-btn" variant="filled" onclick="document.getElementById('bs-scroll').show()">Long list</md-button>
+<awc-bottom-sheet id="bs-scroll" headline="Select a country" top-divider closeable>
+  <awc-list>
+    <awc-list-item headline="Argentina"></awc-list-item>
+    <awc-list-item headline="Brazil"></awc-list-item>
+    <awc-list-item headline="Canada"></awc-list-item>
+    <awc-list-item headline="Denmark"></awc-list-item>
+    <awc-list-item headline="Egypt"></awc-list-item>
+    <awc-list-item headline="France"></awc-list-item>
+    <awc-list-item headline="Germany"></awc-list-item>
+    <awc-list-item headline="Hungary"></awc-list-item>
+    <awc-list-item headline="India"></awc-list-item>
+    <awc-list-item headline="Japan"></awc-list-item>
+    <awc-list-item headline="Kenya"></awc-list-item>
+    <awc-list-item headline="Mexico"></awc-list-item>
+    <awc-list-item headline="Norway"></awc-list-item>
+    <awc-list-item headline="Portugal"></awc-list-item>
+  </awc-list>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('bs-scroll').close()">Cancel</awc-button>
+</awc-bottom-sheet>`}
+  htmlForCode={`<awc-button id="bs-scroll-btn" variant="filled" onclick="document.getElementById('bs-scroll').show()">Long list</awc-button>
 
-<md-bottom-sheet id="bs-scroll" headline="Select a country" top-divider closeable>
-  <md-list>
-    <md-list-item headline="Argentina"></md-list-item>
-    <md-list-item headline="Brazil"></md-list-item>
-    <md-list-item headline="Canada"></md-list-item>
-    <md-list-item headline="Denmark"></md-list-item>
-    <md-list-item headline="Egypt"></md-list-item>
-    <md-list-item headline="France"></md-list-item>
-  </md-list>
-  <md-button slot="actions" variant="text">Cancel</md-button>
-</md-bottom-sheet>`}
+<awc-bottom-sheet id="bs-scroll" headline="Select a country" top-divider closeable>
+  <awc-list>
+    <awc-list-item headline="Argentina"></awc-list-item>
+    <awc-list-item headline="Brazil"></awc-list-item>
+    <awc-list-item headline="Canada"></awc-list-item>
+    <awc-list-item headline="Denmark"></awc-list-item>
+    <awc-list-item headline="Egypt"></awc-list-item>
+    <awc-list-item headline="France"></awc-list-item>
+  </awc-list>
+  <awc-button slot="actions" variant="text">Cancel</awc-button>
+</awc-bottom-sheet>`}
   label="A body that scrolls internally"
   storyId="containment-bottom-sheet--scrollable-content"
 />
 
 Keep the sheet short enough to leave context visible. A sheet that covers the
-whole viewport should be a full-screen [`md-dialog`](/components/dialog/)
+whole viewport should be a full-screen [`awc-dialog`](/components/dialog/)
 instead.
 
 ## Size
@@ -486,16 +486,16 @@ centred `640px` panel capped at `calc(100% - 112px)`. Setting either custom
 property overrides the breakpoint's fallback at both sizes.
 
 <ComponentDemo
-  html={`<md-button id="bs-narrow-btn" variant="filled" onclick="document.getElementById('bs-narrow').show()">Narrow sheet</md-button>
-<md-button id="bs-tall-btn" variant="outlined" onclick="document.getElementById('bs-tall').show()">Tall sheet</md-button>
+  html={`<awc-button id="bs-narrow-btn" variant="filled" onclick="document.getElementById('bs-narrow').show()">Narrow sheet</awc-button>
+<awc-button id="bs-tall-btn" variant="outlined" onclick="document.getElementById('bs-tall').show()">Tall sheet</awc-button>
 
-<md-bottom-sheet id="bs-narrow" headline="Narrow" closeable style="--md-bottom-sheet-max-width: 420px;">
+<awc-bottom-sheet id="bs-narrow" headline="Narrow" closeable style="--md-bottom-sheet-max-width: 420px;">
   <p style="margin: 0;">Capped at 420px, centred on a wide viewport.</p>
-</md-bottom-sheet>
+</awc-bottom-sheet>
 
-<md-bottom-sheet id="bs-tall" headline="Tall" closeable style="--md-bottom-sheet-height: 60vh;">
+<awc-bottom-sheet id="bs-tall" headline="Tall" closeable style="--md-bottom-sheet-height: 60vh;">
   <p style="margin: 0;">Fixed to 60vh regardless of content.</p>
-</md-bottom-sheet>`}
+</awc-bottom-sheet>`}
   label="A width cap, and a fixed height"
   storyId="containment-bottom-sheet--variable-width-height"
 />
@@ -504,11 +504,11 @@ The sheet is fluid by default and caps at `80vh`, so it always leaves some
 context visible above it.
 
 <ComponentDemo
-  html={`<md-button id="bs-resp-btn" variant="filled" onclick="document.getElementById('bs-resp').show()">Open, then resize the window</md-button>
+  html={`<awc-button id="bs-resp-btn" variant="filled" onclick="document.getElementById('bs-resp').show()">Open, then resize the window</awc-button>
 
-<md-bottom-sheet id="bs-resp" headline="Fluid by default" closeable style="--md-bottom-sheet-max-width: 640px;">
+<awc-bottom-sheet id="bs-resp" headline="Fluid by default" closeable style="--md-bottom-sheet-max-width: 640px;">
   <p style="margin: 0;">Full-bleed on a phone, capped and centred on a wide screen — one sheet, no breakpoint markup. Resize the window with this open and watch it re-centre.</p>
-</md-bottom-sheet>`}
+</awc-bottom-sheet>`}
   label="One sheet at every width"
   storyId="containment-bottom-sheet--responsive"
 />
@@ -526,34 +526,34 @@ moves focus to the first field, the focus guards keep `Tab` inside, and
 `Escape` hands it back to the trigger.
 
 <ComponentDemo
-  html={`<md-button id="bs-form-btn" variant="filled" onclick="document.getElementById('bs-form').show()">Form inside a sheet</md-button>
+  html={`<awc-button id="bs-form-btn" variant="filled" onclick="document.getElementById('bs-form').show()">Form inside a sheet</awc-button>
 
-<md-bottom-sheet id="bs-form" headline="Add a label" closeable>
+<awc-bottom-sheet id="bs-form" headline="Add a label" closeable>
   <div style="display: grid; gap: 16px;">
-    <md-text-field label="Name" variant="outlined"></md-text-field>
-    <md-text-field label="Colour" variant="outlined"></md-text-field>
+    <awc-text-field label="Name" variant="outlined"></awc-text-field>
+    <awc-text-field label="Colour" variant="outlined"></awc-text-field>
   </div>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('bs-form').close()">Cancel</md-button>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('bs-form').close()">Save</md-button>
-</md-bottom-sheet>`}
-  htmlForCode={`<md-button id="bs-form-btn" variant="filled" onclick="document.getElementById('bs-form').show()">Form inside a sheet</md-button>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('bs-form').close()">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('bs-form').close()">Save</awc-button>
+</awc-bottom-sheet>`}
+  htmlForCode={`<awc-button id="bs-form-btn" variant="filled" onclick="document.getElementById('bs-form').show()">Form inside a sheet</awc-button>
 
-<md-bottom-sheet id="bs-form" headline="Add a label" closeable>
+<awc-bottom-sheet id="bs-form" headline="Add a label" closeable>
   <div style="display: grid; gap: 16px;">
-    <md-text-field label="Name" variant="outlined"></md-text-field>
-    <md-text-field label="Colour" variant="outlined"></md-text-field>
+    <awc-text-field label="Name" variant="outlined"></awc-text-field>
+    <awc-text-field label="Colour" variant="outlined"></awc-text-field>
   </div>
-  <md-button slot="actions" variant="text">Cancel</md-button>
-  <md-button slot="actions" variant="filled">Save</md-button>
-</md-bottom-sheet>`}
+  <awc-button slot="actions" variant="text">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled">Save</awc-button>
+</awc-bottom-sheet>`}
   label="A form sheet — focus lands inside, Escape returns it"
   storyId="containment-bottom-sheet--form-inside-sheet"
 />
 
 <ComponentDemo
-  html={`<md-button id="bs-music-btn" variant="filled" icon="play_arrow" onclick="document.getElementById('bs-music').show()">Now playing</md-button>
+  html={`<awc-button id="bs-music-btn" variant="filled" icon="play_arrow" onclick="document.getElementById('bs-music').show()">Now playing</awc-button>
 
-<md-bottom-sheet id="bs-music" variant="detached">
+<awc-bottom-sheet id="bs-music" variant="detached">
   <div style="text-align: center; padding-block: 8px;">
     <div style="inline-size: 200px; block-size: 200px; margin: 0 auto 16px; border-radius: 16px; background: linear-gradient(135deg, var(--md-sys-color-primary-container), var(--md-sys-color-tertiary-container)); display: flex; align-items: center; justify-content: center;">
       <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 64px; color: var(--md-sys-color-on-primary-container);">music_note</span>
@@ -561,12 +561,12 @@ moves focus to the first field, the focus guards keep `Tab` inside, and
     <div style="font-size: 20px; font-weight: 500; margin-block-end: 4px;">Song Title</div>
     <div style="font-size: 14px; color: var(--md-sys-color-on-surface-variant);">Artist Name</div>
     <div style="display: flex; justify-content: center; gap: 24px; margin-block-start: 24px;">
-      <md-icon-button variant="standard" icon="skip_previous" aria-label="Previous"></md-icon-button>
-      <md-icon-button variant="filled" icon="play_arrow" aria-label="Play"></md-icon-button>
-      <md-icon-button variant="standard" icon="skip_next" aria-label="Next"></md-icon-button>
+      <awc-icon-button variant="standard" icon="skip_previous" aria-label="Previous"></awc-icon-button>
+      <awc-icon-button variant="filled" icon="play_arrow" aria-label="Play"></awc-icon-button>
+      <awc-icon-button variant="standard" icon="skip_next" aria-label="Next"></awc-icon-button>
     </div>
   </div>
-</md-bottom-sheet>`}
+</awc-bottom-sheet>`}
   label="Music player — a detached sheet with no headline"
   storyId="containment-bottom-sheet--music-player"
 />
@@ -575,54 +575,54 @@ A filter panel is the other common shape: chips and switches over a divider,
 with the actions row committing or clearing.
 
 <ComponentDemo
-  html={`<md-button id="bs-filters-btn" variant="filled" icon="tune" onclick="document.getElementById('bs-filters').show()">Filters</md-button>
+  html={`<awc-button id="bs-filters-btn" variant="filled" icon="tune" onclick="document.getElementById('bs-filters').show()">Filters</awc-button>
 
-<md-bottom-sheet id="bs-filters" headline="Filters" closeable>
+<awc-bottom-sheet id="bs-filters" headline="Filters" closeable>
   <div style="margin-block-end: 16px;">
     <div style="font-weight: 500; margin-block-end: 8px;">Category</div>
     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-      <md-chip>Electronics</md-chip>
-      <md-chip>Clothing</md-chip>
-      <md-chip>Books</md-chip>
-      <md-chip>Home</md-chip>
+      <awc-chip>Electronics</awc-chip>
+      <awc-chip>Clothing</awc-chip>
+      <awc-chip>Books</awc-chip>
+      <awc-chip>Home</awc-chip>
     </div>
   </div>
-  <md-divider></md-divider>
+  <awc-divider></awc-divider>
   <div style="margin-block-start: 16px; display: grid; gap: 12px;">
     <label style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
-      <md-switch></md-switch>
+      <awc-switch></awc-switch>
       In stock only
     </label>
     <label style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
-      <md-switch></md-switch>
+      <awc-switch></awc-switch>
       Free delivery
     </label>
   </div>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('bs-filters').close()">Clear</md-button>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('bs-filters').close()">Apply</md-button>
-</md-bottom-sheet>`}
-  htmlForCode={`<md-button id="bs-filters-btn" variant="filled" icon="tune" onclick="document.getElementById('bs-filters').show()">Filters</md-button>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('bs-filters').close()">Clear</awc-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('bs-filters').close()">Apply</awc-button>
+</awc-bottom-sheet>`}
+  htmlForCode={`<awc-button id="bs-filters-btn" variant="filled" icon="tune" onclick="document.getElementById('bs-filters').show()">Filters</awc-button>
 
-<md-bottom-sheet id="bs-filters" headline="Filters" closeable>
+<awc-bottom-sheet id="bs-filters" headline="Filters" closeable>
   <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-    <md-chip>Electronics</md-chip>
-    <md-chip>Clothing</md-chip>
-    <md-chip>Books</md-chip>
+    <awc-chip>Electronics</awc-chip>
+    <awc-chip>Clothing</awc-chip>
+    <awc-chip>Books</awc-chip>
   </div>
-  <md-divider></md-divider>
+  <awc-divider></awc-divider>
   <div style="margin-block-start: 16px; display: grid; gap: 12px;">
     <label style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
-      <md-switch></md-switch>
+      <awc-switch></awc-switch>
       In stock only
     </label>
     <label style="display: flex; align-items: center; gap: 12px; cursor: pointer;">
-      <md-switch></md-switch>
+      <awc-switch></awc-switch>
       Free delivery
     </label>
   </div>
-  <md-button slot="actions" variant="text">Clear</md-button>
-  <md-button slot="actions" variant="filled">Apply</md-button>
-</md-bottom-sheet>`}
+  <awc-button slot="actions" variant="text">Clear</awc-button>
+  <awc-button slot="actions" variant="filled">Apply</awc-button>
+</awc-bottom-sheet>`}
   label="Filter panel"
   storyId="containment-bottom-sheet--filter-panel"
 />
@@ -630,17 +630,17 @@ with the actions row committing or clearing.
 And a share sheet — a plain list of destinations, the canonical M3 example:
 
 <ComponentDemo
-  html={`<md-button id="bs-shareacts-btn" variant="filled" icon="share" onclick="document.getElementById('bs-shareacts').show()">Share</md-button>
+  html={`<awc-button id="bs-shareacts-btn" variant="filled" icon="share" onclick="document.getElementById('bs-shareacts').show()">Share</awc-button>
 
-<md-bottom-sheet id="bs-shareacts" headline="Share" closeable style="--md-bottom-sheet-content-padding-inline: 8px;">
-  <md-list>
-    <md-list-item headline="Send in email" leading-icon="email"></md-list-item>
-    <md-list-item headline="Copy link" leading-icon="link"></md-list-item>
-    <md-list-item headline="Copy to clipboard" leading-icon="content_copy"></md-list-item>
-    <md-list-item headline="Save to Drive" leading-icon="add_to_drive"></md-list-item>
-    <md-list-item headline="Print" leading-icon="print"></md-list-item>
-  </md-list>
-</md-bottom-sheet>`}
+<awc-bottom-sheet id="bs-shareacts" headline="Share" closeable style="--md-bottom-sheet-content-padding-inline: 8px;">
+  <awc-list>
+    <awc-list-item headline="Send in email" leading-icon="email"></awc-list-item>
+    <awc-list-item headline="Copy link" leading-icon="link"></awc-list-item>
+    <awc-list-item headline="Copy to clipboard" leading-icon="content_copy"></awc-list-item>
+    <awc-list-item headline="Save to Drive" leading-icon="add_to_drive"></awc-list-item>
+    <awc-list-item headline="Print" leading-icon="print"></awc-list-item>
+  </awc-list>
+</awc-bottom-sheet>`}
   label="Share actions"
   storyId="containment-bottom-sheet--share-actions"
 />
@@ -669,15 +669,15 @@ Open the sheet below and leave it three different ways — the glyph, `Escape`,
 and the *Done* button — and watch which events each route emits.
 
 <ComponentDemo
-  html={`<md-button id="bs-ev-btn" variant="filled" icon="share">Share</md-button>
+  html={`<awc-button id="bs-ev-btn" variant="filled" icon="share">Share</awc-button>
 
-<md-bottom-sheet id="bs-ev" headline="Share to" closeable>
-  <md-list>
-    <md-list-item headline="Copy link" leading-icon="link"></md-list-item>
-    <md-list-item headline="Email" leading-icon="email"></md-list-item>
-  </md-list>
-  <md-button slot="actions" id="bs-ev-done" variant="filled">Done</md-button>
-</md-bottom-sheet>
+<awc-bottom-sheet id="bs-ev" headline="Share to" closeable>
+  <awc-list>
+    <awc-list-item headline="Copy link" leading-icon="link"></awc-list-item>
+    <awc-list-item headline="Email" leading-icon="email"></awc-list-item>
+  </awc-list>
+  <awc-button slot="actions" id="bs-ev-done" variant="filled">Done</awc-button>
+</awc-bottom-sheet>
 
 <output id="bs-ev-log" style="display:block; margin-block-start:12px; min-block-size:6.5rem; white-space:pre-line; font-family:ui-monospace, monospace; font-size:.8125rem; line-height:1.6; color:var(--md-sys-color-on-surface-variant); background:var(--md-sys-color-surface-container-high); border-radius:12px; padding:12px 14px;">Press Share, then close the sheet three different ways.</output>`}
   script={`var sheet = root.querySelector('#bs-ev');
@@ -702,15 +702,15 @@ sheet.addEventListener('mdClose', function () {
   btn.focus({ preventScroll: true });
 });`}
   label="Every exit route, logged"
-  htmlCode={`<md-button id="bs-ev-btn" variant="filled" icon="share">Share</md-button>
+  htmlCode={`<awc-button id="bs-ev-btn" variant="filled" icon="share">Share</awc-button>
 
-<md-bottom-sheet id="bs-ev" headline="Share to" closeable>
-  <md-list>
-    <md-list-item headline="Copy link" leading-icon="link"></md-list-item>
-    <md-list-item headline="Email" leading-icon="email"></md-list-item>
-  </md-list>
-  <md-button slot="actions" id="bs-ev-done" variant="filled">Done</md-button>
-</md-bottom-sheet>
+<awc-bottom-sheet id="bs-ev" headline="Share to" closeable>
+  <awc-list>
+    <awc-list-item headline="Copy link" leading-icon="link"></awc-list-item>
+    <awc-list-item headline="Email" leading-icon="email"></awc-list-item>
+  </awc-list>
+  <awc-button slot="actions" id="bs-ev-done" variant="filled">Done</awc-button>
+</awc-bottom-sheet>
 
 <script type="module">
   const sheet = document.getElementById('bs-ev');
@@ -764,9 +764,9 @@ type SheetEl = HTMLElement & { show: () => Promise<void>; close: () => Promise<v
 @Component({
   selector: 'app-share-sheet',
   template: \`
-    <md-button #btn variant="filled" icon="share" (click)="sheet.show()">Share</md-button>
+    <awc-button #btn variant="filled" icon="share" (click)="sheet.show()">Share</awc-button>
 
-    <md-bottom-sheet
+    <awc-bottom-sheet
       #sheet
       headline="Share to"
       closeable
@@ -774,12 +774,12 @@ type SheetEl = HTMLElement & { show: () => Promise<void>; close: () => Promise<v
       (mdCancel)="onCancel()"
       (mdClose)="onClose()"
     >
-      <md-list>
-        <md-list-item headline="Copy link" leading-icon="link"></md-list-item>
-        <md-list-item headline="Email" leading-icon="email"></md-list-item>
-      </md-list>
-      <md-button slot="actions" variant="filled" (click)="sheet.close()">Done</md-button>
-    </md-bottom-sheet>
+      <awc-list>
+        <awc-list-item headline="Copy link" leading-icon="link"></awc-list-item>
+        <awc-list-item headline="Email" leading-icon="email"></awc-list-item>
+      </awc-list>
+      <awc-button slot="actions" variant="filled" (click)="sheet.close()">Done</awc-button>
+    </awc-bottom-sheet>
   \`,
 })
 export class ShareSheetComponent {
@@ -799,9 +799,9 @@ const btn = ref<HTMLElement | null>(null);
 </script>
 
 <template>
-  <md-button ref="btn" variant="filled" icon="share" @click="sheet?.show()">Share</md-button>
+  <awc-button ref="btn" variant="filled" icon="share" @click="sheet?.show()">Share</awc-button>
 
-  <md-bottom-sheet
+  <awc-bottom-sheet
     ref="sheet"
     headline="Share to"
     closeable
@@ -809,12 +809,12 @@ const btn = ref<HTMLElement | null>(null);
     @mdCancel="() => console.log('dismissed')"
     @mdClose="() => btn?.focus({ preventScroll: true })"
   >
-    <md-list>
-      <md-list-item headline="Copy link" leading-icon="link"></md-list-item>
-      <md-list-item headline="Email" leading-icon="email"></md-list-item>
-    </md-list>
-    <md-button slot="actions" variant="filled" @click="sheet?.close()">Done</md-button>
-  </md-bottom-sheet>
+    <awc-list>
+      <awc-list-item headline="Copy link" leading-icon="link"></awc-list-item>
+      <awc-list-item headline="Email" leading-icon="email"></awc-list-item>
+    </awc-list>
+    <awc-button slot="actions" variant="filled" @click="sheet?.close()">Done</awc-button>
+  </awc-bottom-sheet>
 </template>`}
   svelte={`<script lang="ts">
   type SheetEl = HTMLElement & { show: () => Promise<void>; close: () => Promise<void> };
@@ -823,11 +823,11 @@ const btn = ref<HTMLElement | null>(null);
   let btn: HTMLElement;
 </script>
 
-<md-button bind:this={btn} variant="filled" icon="share" on:click={() => sheet.show()}>
+<awc-button bind:this={btn} variant="filled" icon="share" on:click={() => sheet.show()}>
   Share
-</md-button>
+</awc-button>
 
-<md-bottom-sheet
+<awc-bottom-sheet
   bind:this={sheet}
   headline="Share to"
   closeable
@@ -835,12 +835,12 @@ const btn = ref<HTMLElement | null>(null);
   on:mdCancel={() => console.log('dismissed')}
   on:mdClose={() => btn.focus({ preventScroll: true })}
 >
-  <md-list>
-    <md-list-item headline="Copy link" leading-icon="link"></md-list-item>
-    <md-list-item headline="Email" leading-icon="email"></md-list-item>
-  </md-list>
-  <md-button slot="actions" variant="filled" on:click={() => sheet.close()}>Done</md-button>
-</md-bottom-sheet>`}
+  <awc-list>
+    <awc-list-item headline="Copy link" leading-icon="link"></awc-list-item>
+    <awc-list-item headline="Email" leading-icon="email"></awc-list-item>
+  </awc-list>
+  <awc-button slot="actions" variant="filled" on:click={() => sheet.close()}>Done</awc-button>
+</awc-bottom-sheet>`}
 />
 
 ## API Reference
@@ -886,18 +886,18 @@ first control instead of escaping to the page. Press `Escape` and focus lands
 back on the trigger.
 
 <ComponentDemo
-  html={`<md-button id="bs-a11y-btn" variant="filled" onclick="document.getElementById('bs-a11y').show()">Open a labelled sheet</md-button>
+  html={`<awc-button id="bs-a11y-btn" variant="filled" onclick="document.getElementById('bs-a11y').show()">Open a labelled sheet</awc-button>
 
-<md-bottom-sheet id="bs-a11y" aria-label="Payment options" closeable>
+<awc-bottom-sheet id="bs-a11y" aria-label="Payment options" closeable>
   <p style="margin: 0;">This sheet has no visible headline, so <code>aria-label</code> names it instead. Tab around — focus is trapped inside and returns to the opener on close.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('bs-a11y').close()">Close</md-button>
-</md-bottom-sheet>`}
-  htmlForCode={`<md-button id="bs-a11y-btn" variant="filled" onclick="document.getElementById('bs-a11y').show()">Open a labelled sheet</md-button>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('bs-a11y').close()">Close</awc-button>
+</awc-bottom-sheet>`}
+  htmlForCode={`<awc-button id="bs-a11y-btn" variant="filled" onclick="document.getElementById('bs-a11y').show()">Open a labelled sheet</awc-button>
 
-<md-bottom-sheet id="bs-a11y" aria-label="Payment options" closeable>
+<awc-bottom-sheet id="bs-a11y" aria-label="Payment options" closeable>
   <p>No visible headline, so aria-label names the dialog.</p>
-  <md-button slot="actions" variant="text">Close</md-button>
-</md-bottom-sheet>`}
+  <awc-button slot="actions" variant="text">Close</awc-button>
+</awc-bottom-sheet>`}
   label="A headline-less sheet named by aria-label — try tabbing past the last control"
   storyId="containment-bottom-sheet--custom-aria-label"
 />
@@ -916,9 +916,9 @@ row, the close affordance, the actions row and `headline-align` /
 
 ```html
 <div dir="rtl">
-  <md-bottom-sheet headline="مشاركة إلى" headline-align="start" closeable>
+  <awc-bottom-sheet headline="مشاركة إلى" headline-align="start" closeable>
     <p>المحاذاة منطقية، لذا يتبع العنوان اتجاه القراءة.</p>
-  </md-bottom-sheet>
+  </awc-bottom-sheet>
 </div>
 ```
 
@@ -926,18 +926,18 @@ row, the close affordance, the actions row and `headline-align` /
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr" style="display:flex;flex-wrap:wrap;gap:8px;">
-    <md-button id="bs-ltr-btn" variant="filled" onclick="document.getElementById('bs-ltr').show()">Share to</md-button>
-    <md-bottom-sheet id="bs-ltr" headline="Share to" top-divider closeable>
+    <awc-button id="bs-ltr-btn" variant="filled" onclick="document.getElementById('bs-ltr').show()">Share to</awc-button>
+    <awc-bottom-sheet id="bs-ltr" headline="Share to" top-divider closeable>
       <p style="margin: 0;">The close glyph sits at the inline end, and the headline starts at the inline start.</p>
-    </md-bottom-sheet>
+    </awc-bottom-sheet>
   </div>
 
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" style="display:flex;flex-wrap:wrap;gap:8px;">
-    <md-button id="bs-rtl-btn" variant="filled" onclick="document.getElementById('bs-rtl').show()">مشاركة إلى</md-button>
-    <md-bottom-sheet id="bs-rtl" headline="مشاركة إلى" top-divider closeable>
+    <awc-button id="bs-rtl-btn" variant="filled" onclick="document.getElementById('bs-rtl').show()">مشاركة إلى</awc-button>
+    <awc-bottom-sheet id="bs-rtl" headline="مشاركة إلى" top-divider closeable>
       <p style="margin: 0;">المحاذاة منطقية، لذا يتبع العنوان اتجاه القراءة.</p>
-    </md-bottom-sheet>
+    </awc-bottom-sheet>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl"
@@ -958,18 +958,18 @@ headline to the physical left even in Arabic. Both rows below are under
 <div dir="rtl" style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">right</span>
   <div style="display:flex;flex-wrap:wrap;gap:8px;">
-    <md-button id="bs-align-right-btn" variant="filled" onclick="document.getElementById('bs-align-right').show()">headline-align="start"</md-button>
-    <md-bottom-sheet id="bs-align-right" headline="مشاركة إلى" headline-align="start" closeable>
+    <awc-button id="bs-align-right-btn" variant="filled" onclick="document.getElementById('bs-align-right').show()">headline-align="start"</awc-button>
+    <awc-bottom-sheet id="bs-align-right" headline="مشاركة إلى" headline-align="start" closeable>
       <p style="margin: 0;">Logical: the headline follows the reading direction and lands on the right.</p>
-    </md-bottom-sheet>
+    </awc-bottom-sheet>
   </div>
 
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">wrong</span>
   <div style="display:flex;flex-wrap:wrap;gap:8px;">
-    <md-button id="bs-align-wrong-btn" variant="outlined" onclick="document.getElementById('bs-align-wrong').show()">text-align: left</md-button>
-    <md-bottom-sheet id="bs-align-wrong" headline="مشاركة إلى" closeable>
+    <awc-button id="bs-align-wrong-btn" variant="outlined" onclick="document.getElementById('bs-align-wrong').show()">text-align: left</awc-button>
+    <awc-bottom-sheet id="bs-align-wrong" headline="مشاركة إلى" closeable>
       <p style="margin: 0;">Physical: pinned to the left, fighting the reading direction.</p>
-    </md-bottom-sheet>
+    </awc-bottom-sheet>
   </div>
 </div>`}
   label="Logical alignment vs a hard-coded physical one, both under dir=rtl"
@@ -995,56 +995,56 @@ fights the first. Compare the rungs by opening each in turn.
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
   <div style="display:flex;flex-wrap:wrap;gap:8px;">
-    <md-button id="bs-d0-btn" variant="filled" onclick="document.getElementById('bs-d0').show()">Open</md-button>
+    <awc-button id="bs-d0-btn" variant="filled" onclick="document.getElementById('bs-d0').show()">Open</awc-button>
   </div>
 
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
   <div style="display:flex;flex-wrap:wrap;gap:8px;">
-    <md-button id="bs-d1-btn" variant="outlined" onclick="document.getElementById('bs-d1').show()">Open</md-button>
+    <awc-button id="bs-d1-btn" variant="outlined" onclick="document.getElementById('bs-d1').show()">Open</awc-button>
   </div>
 
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
   <div style="display:flex;flex-wrap:wrap;gap:8px;">
-    <md-button id="bs-d2-btn" variant="outlined" onclick="document.getElementById('bs-d2').show()">Open</md-button>
+    <awc-button id="bs-d2-btn" variant="outlined" onclick="document.getElementById('bs-d2').show()">Open</awc-button>
   </div>
 
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
   <div style="display:flex;flex-wrap:wrap;gap:8px;">
-    <md-button id="bs-d3-btn" variant="outlined" onclick="document.getElementById('bs-d3').show()">Open</md-button>
+    <awc-button id="bs-d3-btn" variant="outlined" onclick="document.getElementById('bs-d3').show()">Open</awc-button>
   </div>
 
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
   <div style="display:flex;flex-wrap:wrap;gap:8px;">
-    <md-button id="bs-d4-btn" variant="outlined" onclick="document.getElementById('bs-d4').show()">Open</md-button>
+    <awc-button id="bs-d4-btn" variant="outlined" onclick="document.getElementById('bs-d4').show()">Open</awc-button>
   </div>
 </div>
 
-<md-bottom-sheet id="bs-d0" headline="Density 0 (default, no prop)" closeable>
+<awc-bottom-sheet id="bs-d0" headline="Density 0 (default, no prop)" closeable>
   <p style="margin: 0;">Same content at every rung — compare the header, the content gutter and the actions row.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('bs-d0').close()">Close</md-button>
-</md-bottom-sheet>
-<md-bottom-sheet id="bs-d1" headline="Density -1" density="-1" closeable>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('bs-d0').close()">Close</awc-button>
+</awc-bottom-sheet>
+<awc-bottom-sheet id="bs-d1" headline="Density -1" density="-1" closeable>
   <p style="margin: 0;">Same content at every rung — compare the header, the content gutter and the actions row.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('bs-d1').close()">Close</md-button>
-</md-bottom-sheet>
-<md-bottom-sheet id="bs-d2" headline="Density -2" density="-2" closeable>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('bs-d1').close()">Close</awc-button>
+</awc-bottom-sheet>
+<awc-bottom-sheet id="bs-d2" headline="Density -2" density="-2" closeable>
   <p style="margin: 0;">Same content at every rung — compare the header, the content gutter and the actions row.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('bs-d2').close()">Close</md-button>
-</md-bottom-sheet>
-<md-bottom-sheet id="bs-d3" headline="Density -3" density="-3" closeable>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('bs-d2').close()">Close</awc-button>
+</awc-bottom-sheet>
+<awc-bottom-sheet id="bs-d3" headline="Density -3" density="-3" closeable>
   <p style="margin: 0;">Same content at every rung — compare the header, the content gutter and the actions row.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('bs-d3').close()">Close</md-button>
-</md-bottom-sheet>
-<md-bottom-sheet id="bs-d4" headline="Density -4" density="-4" closeable>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('bs-d3').close()">Close</awc-button>
+</awc-bottom-sheet>
+<awc-bottom-sheet id="bs-d4" headline="Density -4" density="-4" closeable>
   <p style="margin: 0;">Same content at every rung — compare the header, the content gutter and the actions row.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('bs-d4').close()">Close</md-button>
-</md-bottom-sheet>`}
-  htmlForCode={`<md-button id="bs-d2-btn" variant="outlined" onclick="document.getElementById('bs-d2').show()">Open</md-button>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('bs-d4').close()">Close</awc-button>
+</awc-bottom-sheet>`}
+  htmlForCode={`<awc-button id="bs-d2-btn" variant="outlined" onclick="document.getElementById('bs-d2').show()">Open</awc-button>
 
-<md-bottom-sheet id="bs-d2" headline="Density -2" density="-2" closeable>
+<awc-bottom-sheet id="bs-d2" headline="Density -2" density="-2" closeable>
   <p>Same content at every rung — compare the header, the content gutter and the actions row.</p>
-  <md-button slot="actions" variant="text">Close</md-button>
-</md-bottom-sheet>`}
+  <awc-button slot="actions" variant="text">Close</awc-button>
+</awc-bottom-sheet>`}
   label="Density 0 through -4 — open each in turn"
 />
 
@@ -1063,27 +1063,27 @@ inherited rung you set `--md-sys-density-scale` yourself.
 
 <ComponentDemo
   html={`<div dir="rtl" data-density="-2" style="display:flex;flex-wrap:wrap;gap:8px;">
-  <md-button id="bs-dd-inherit-btn" variant="filled" onclick="document.getElementById('bs-dd-inherit').show()">يرث -2</md-button>
-  <md-button id="bs-dd-tighter-btn" variant="outlined" onclick="document.getElementById('bs-dd-tighter').show()">أكثف -4</md-button>
-  <md-button id="bs-dd-reset-btn" variant="outlined" onclick="document.getElementById('bs-dd-reset').show()">إعادة الضبط إلى 0</md-button>
+  <awc-button id="bs-dd-inherit-btn" variant="filled" onclick="document.getElementById('bs-dd-inherit').show()">يرث -2</awc-button>
+  <awc-button id="bs-dd-tighter-btn" variant="outlined" onclick="document.getElementById('bs-dd-tighter').show()">أكثف -4</awc-button>
+  <awc-button id="bs-dd-reset-btn" variant="outlined" onclick="document.getElementById('bs-dd-reset').show()">إعادة الضبط إلى 0</awc-button>
 
-  <md-bottom-sheet id="bs-dd-inherit" headline="كثافة موروثة" closeable>
+  <awc-bottom-sheet id="bs-dd-inherit" headline="كثافة موروثة" closeable>
     <p style="margin: 0;">This sheet inherits data-density=-2 from its ancestor, and mirrors with it.</p>
-  </md-bottom-sheet>
+  </awc-bottom-sheet>
 
-  <md-bottom-sheet id="bs-dd-tighter" headline="كثافة محلية -4" density="-4" closeable>
+  <awc-bottom-sheet id="bs-dd-tighter" headline="كثافة محلية -4" density="-4" closeable>
     <p style="margin: 0;">A local density of -1 through -4 does win over the inherited rung — this sheet tightens past its ancestor's -2, still RTL.</p>
-  </md-bottom-sheet>
+  </awc-bottom-sheet>
 
-  <md-bottom-sheet id="bs-dd-reset" headline="إعادة الضبط" style="--md-sys-density-scale: 0" closeable>
+  <awc-bottom-sheet id="bs-dd-reset" headline="إعادة الضبط" style="--md-sys-density-scale: 0" closeable>
     <p style="margin: 0;">density="0" would change nothing here. Setting --md-sys-density-scale: 0 inline is the real reset — roomy again, still RTL.</p>
-  </md-bottom-sheet>
+  </awc-bottom-sheet>
 </div>`}
   label="dir=rtl with data-density=-2: one sheet inheriting -2, one tightening to -4, one reset with --md-sys-density-scale: 0"
 />
 
 :::caution[`density="0"` is not an opt-out]
-`md-bottom-sheet.css` defines `[density="-1"]` through `[density="-4"]` and no
+`awc-bottom-sheet.css` defines `[density="-1"]` through `[density="-4"]` and no
 `[density="0"]` rule — the token layer leaves that rung out on purpose, so `0`
 means "inherit whatever the ancestor says". A sheet marked `density="0"` inside
 `data-density="-2"` still renders at `-2`. To reset a subtree, set
@@ -1117,16 +1117,16 @@ that it still leaves context visible under the `80vh` cap.
 | `--md-bottom-sheet-content-padding-inline` | Body inline padding | `max(12px, 24px + density × 2px)` |
 
 <ComponentDemo
-  html={`<md-button id="bs-themed-btn" variant="filled" onclick="document.getElementById('bs-themed').show()">Themed sheet</md-button>
+  html={`<awc-button id="bs-themed-btn" variant="filled" onclick="document.getElementById('bs-themed').show()">Themed sheet</awc-button>
 
-<md-bottom-sheet
+<awc-bottom-sheet
   id="bs-themed"
   variant="detached"
   headline="Themed"
   closeable
   style="--md-bottom-sheet-container-color: var(--md-sys-color-primary-container); --md-bottom-sheet-headline-color: var(--md-sys-color-on-primary-container); --md-bottom-sheet-content-color: var(--md-sys-color-on-primary-container); --md-bottom-sheet-container-shape: 8px; --md-bottom-sheet-max-width: 420px;">
   <p style="margin: 0;">Recoloured surface, squared corners and a capped width.</p>
-</md-bottom-sheet>`}
+</awc-bottom-sheet>`}
   label="Themed instance"
   storyId="containment-bottom-sheet--custom-css"
 />
@@ -1143,21 +1143,21 @@ no `surface` part.
   #bs-parts::part(drag-handle-indicator) { inline-size: 48px; }
   #bs-parts::part(scrim) { background: color-mix(in srgb, var(--md-sys-color-primary) 30%, transparent); }
 </style>
-<md-button id="bs-parts-btn" variant="filled" onclick="document.getElementById('bs-parts').show()">Styled parts</md-button>
+<awc-button id="bs-parts-btn" variant="filled" onclick="document.getElementById('bs-parts').show()">Styled parts</awc-button>
 
-<md-bottom-sheet id="bs-parts" headline="Styled with ::part()" closeable>
+<awc-bottom-sheet id="bs-parts" headline="Styled with ::part()" closeable>
   <p style="margin: 0;">Outlined surface, italic headline, a wider drag handle and a tinted scrim.</p>
-</md-bottom-sheet>`}
+</awc-bottom-sheet>`}
   label="CSS parts — outlined container, wider handle, tinted scrim"
   storyId="containment-bottom-sheet--css-parts"
 />
 
 ```css
-md-bottom-sheet::part(container) {
+awc-bottom-sheet::part(container) {
   border: 2px solid var(--md-sys-color-primary);
 }
 
-md-bottom-sheet::part(drag-handle-indicator) {
+awc-bottom-sheet::part(drag-handle-indicator) {
   inline-size: 48px;
 }
 ```
@@ -1170,13 +1170,13 @@ is the counterpart to the themed instance above.
 
 ## Related
 
-[`md-side-sheet`](/components/side-sheet/) ·
-[`md-dialog`](/components/dialog/) ·
-[`md-snackbar`](/components/snackbar/) ·
-[`md-menu`](/components/menu/) ·
-[`md-list`](/components/list/) ·
-[`md-icon-button`](/components/icon-button/)
+[`awc-side-sheet`](/components/side-sheet/) ·
+[`awc-dialog`](/components/dialog/) ·
+[`awc-snackbar`](/components/snackbar/) ·
+[`awc-menu`](/components/menu/) ·
+[`awc-list`](/components/list/) ·
+[`awc-icon-button`](/components/icon-button/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-bottom-sheet" />
+<LLMContext tag="awc-bottom-sheet" />

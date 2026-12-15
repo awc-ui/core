@@ -39,9 +39,9 @@ import { EmptyStateComponent } from '../components/empty-state.component';
  * The two tables of the holdings screen: every position in the book, and the
  * instrument universe behind them.
  *
- * WHAT THE TABLE DOES AND WHAT THIS FILE DOES. `md-table` sorts nothing and
+ * WHAT THE TABLE DOES AND WHAT THIS FILE DOES. `awc-table` sorts nothing and
  * pages nothing: `sort-by` / `sort-order` are display state, `mdSortChange` is
- * a REQUEST, and `md-table-pagination` reports intent. So the sort request is
+ * a REQUEST, and `awc-table-pagination` reports intent. So the sort request is
  * pushed into the screen's state and the rows are re-read through the kit's
  * selector, whose filter takes the very same sort keys the headers offer — the
  * ordering is done by the module that owns the data, never by a second
@@ -118,7 +118,7 @@ export interface SortState<K extends string> {
   order: 'asc' | 'desc';
 }
 
-/** The one `md-table` method used here. Async, like every `@Method`. */
+/** The one `awc-table` method used here. Async, like every `@Method`. */
 type SortableTable = HTMLElement & {
   setSort?: (column: string, order: 'asc' | 'desc' | 'none') => Promise<void>;
 };
@@ -133,11 +133,11 @@ interface SparkProps {
 /**
  * The header row markup is repeated verbatim in both tables below rather than
  * extracted: an Angular component always renders a host element, and an
- * `awc-*` node between `md-table` and `md-table-head` is a child the table's
+ * `awc-*` node between `awc-table` and `awc-table-head` is a child the table's
  * slot layout does not expect — the React build's `<Head>` is a function that
  * leaves no trace in the DOM, and the DOM is the contract.
  *
- * The sort labels carry no `active` / `order`: `md-table` already declares
+ * The sort labels carry no `active` / `order`: `awc-table` already declares
  * `sort-by` / `sort-order` and pushes both down into every label on sync, so
  * anything written here could only ever disagree with it.
  */
@@ -162,20 +162,20 @@ interface SparkProps {
     EmptyStateComponent,
   ],
   template: `
-    <md-table-container variant="outlined" max-height="70vh" class="table-host">
+    <awc-table-container variant="outlined" max-height="70vh" class="table-host">
       <!--
         The toolbar goes in the container's top slot and the pagination in its
         bottom slot — outside the scroll region, so both stay put while the
         rows move. The filters live above the whole tab strip: they drive both
         tables, and one copy is what keeps the two menus' anchor ids unique.
       -->
-      <md-table-toolbar
+      <awc-table-toolbar
         slot="top"
         [attr.headline]="t('wealth.panel.holdings')"
         [attr.supporting-text]="
           t('wealth.common.showing', { shown: pageRows.length, total: rows.length })
         "
-      ></md-table-toolbar>
+      ></awc-table-toolbar>
 
       <!--
         keep-height="false": the height ratchet is measured once and never
@@ -184,13 +184,13 @@ interface SparkProps {
 
         row-offset / row-count: without these, assistive tech announces
         "row 1 of 25" on every page instead of the row's place in the filtered
-        book. row-count takes the BODY total; md-table adds the head rows.
+        book. row-count takes the BODY total; awc-table adds the head rows.
 
         The empty state belongs INSIDE the table, not instead of it: the
         toolbar, the headers and the pagination readout all stay on screen, so
         the reader can see which filters emptied it.
       -->
-      <md-table
+      <awc-table
         #table
         [attr.label]="t('wealth.panel.holdings')"
         [attr.column-template]="layout.columns"
@@ -209,30 +209,30 @@ interface SparkProps {
           <awc-empty-state [message]="t('wealth.empty.holdings')" [hint]="true" />
         </div>
 
-        <md-table-head>
-          <md-table-row rowgroup="head">
+        <awc-table-head>
+          <awc-table-row rowgroup="head">
             @for (column of columns; track column.label) {
-              <md-table-cell head scope="col" [attr.numeric]="column.numeric ? '' : null">
+              <awc-table-cell head scope="col" [attr.numeric]="column.numeric ? '' : null">
                 @if (column.key) {
-                  <md-table-sort-label
+                  <awc-table-sort-label
                     [attr.column]="column.key"
                     [attr.default-order]="column.numeric ? 'desc' : 'asc'"
                     [attr.icon-position]="column.numeric ? 'start' : 'end'"
                   >
                     {{ column.label }}
-                  </md-table-sort-label>
+                  </awc-table-sort-label>
                 } @else {
                   {{ column.label }}
                 }
-              </md-table-cell>
+              </awc-table-cell>
             }
-          </md-table-row>
-        </md-table-head>
+          </awc-table-row>
+        </awc-table-head>
 
-        <md-table-body>
+        <awc-table-body>
           @for (position of pageRows; track position.id) {
-            <md-table-row [attr.value]="position.id" expandable>
-              <md-table-cell>
+            <awc-table-row [attr.value]="position.id" expandable>
+              <awc-table-cell>
                 <span class="with-dot">
                   <!--
                     In the ticker cell, not in a cell of its own: the kit owns
@@ -240,18 +240,18 @@ interface SparkProps {
                     label names the row, because twenty toggles all called
                     "Expand row" tell a screen-reader user nothing.
                   -->
-                  <md-table-expand-toggle
+                  <awc-table-expand-toggle
                     [attr.button-label]="t('wealth.table.instrument') + ' ' + position.ticker"
-                  ></md-table-expand-toggle>
+                  ></awc-table-expand-toggle>
                   <span class="strong">
                     <awc-highlight [text]="position.ticker" [query]="query" />
                   </span>
                 </span>
-              </md-table-cell>
-              <md-table-cell>
+              </awc-table-cell>
+              <awc-table-cell>
                 <awc-highlight [text]="position.instrumentName" [query]="query" />
-              </md-table-cell>
-              <md-table-cell>
+              </awc-table-cell>
+              <awc-table-cell>
                 <!--
                   The filter bar's search marks the two name cells only, and
                   THE HOUSEHOLD CELL IS NOT ONE OF THEM: getPositions never
@@ -266,37 +266,37 @@ interface SparkProps {
                 } @else {
                   {{ t('wealth.common.na') }}
                 }
-              </md-table-cell>
-              <md-table-cell>
-                <md-chip awcChip kind="assetClass" [value]="position.assetClass"></md-chip>
-              </md-table-cell>
-              <md-table-cell>{{ position.currency }}</md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell>
+                <awc-chip awcChip kind="assetClass" [value]="position.assetClass"></awc-chip>
+              </awc-table-cell>
+              <awc-table-cell>{{ position.currency }}</awc-table-cell>
+              <awc-table-cell numeric>
                 <span awcNum [value]="position.quantity"></span>
-              </md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell numeric>
                 <span
                   awcMoney
                   [value]="position.price"
                   [currency]="position.currency"
                   [digits]="2"
                 ></span>
-              </md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell numeric>
                 <span awcMoney [value]="position.marketValueEur"></span>
-              </md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell numeric>
                 <bdi awcSigned [value]="position.unrealisedPl"></bdi>
-              </md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell numeric>
                 <bdi awcSigned [value]="position.unrealisedPlPct" kind="percent"></bdi>
-              </md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell numeric>
                 <span awcPercent [value]="position.weight" [digits]="1"></span>
-              </md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell numeric>
                 <bdi awcSigned [value]="position.dayChangePct" kind="percent"></bdi>
-              </md-table-cell>
+              </awc-table-cell>
 
               <!-- The detail belongs to the row, in its expanded slot: it
                    follows its row in the reading order and goes inert with it,
@@ -371,7 +371,7 @@ interface SparkProps {
                   @if (instrumentOf(position); as instrument) {
                     @if (instrument.priceSeries.length > 1) {
                       <div style="inline-size: 100%">
-                        <md-sparkline
+                        <awc-sparkline
                           [data]="spark(instrument).data"
                           [labels]="spark(instrument).labels"
                           [valueFormatter]="spark(instrument).valueFormatter"
@@ -380,18 +380,18 @@ interface SparkProps {
                           [attr.color]="plColor(instrument.twelveMonthReturn)"
                           show-marks="extremes"
                           height="56px"
-                        ></md-sparkline>
+                        ></awc-sparkline>
                       </div>
                     }
                   }
                 </div>
               </div>
-            </md-table-row>
+            </awc-table-row>
           }
-        </md-table-body>
-      </md-table>
+        </awc-table-body>
+      </awc-table>
 
-      <md-table-pagination
+      <awc-table-pagination
         slot="bottom"
         [attr.count]="rows.length"
         [attr.page]="safePage"
@@ -407,8 +407,8 @@ interface SparkProps {
         [attr.label-all]="t('wealth.table.all')"
         (mdPageChange)="onPageChange($event)"
         (mdRowsPerPageChange)="onRowsPerPageChange($event)"
-      ></md-table-pagination>
-    </md-table-container>
+      ></awc-table-pagination>
+    </awc-table-container>
   `,
 })
 export class PositionsTableComponent extends ShowcaseComponent {
@@ -508,7 +508,7 @@ export class PositionsTableComponent extends ShowcaseComponent {
   }
 
   protected onRowsPerPageChange(event: Event): void {
-    // No `page = 0` here: md-table-pagination has already reset the page and
+    // No `page = 0` here: awc-table-pagination has already reset the page and
     // emitted mdPageChange, which the handler above consumes.
     this.rowsPerPage = (event as CustomEvent<{ rowsPerPage: number }>).detail.rowsPerPage;
   }
@@ -523,16 +523,16 @@ export class PositionsTableComponent extends ShowcaseComponent {
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   imports: [ChipComponent, HighlightComponent, MoneyComponent, SignedComponent, EmptyStateComponent],
   template: `
-    <md-table-container variant="outlined" max-height="70vh" class="table-host">
-      <md-table-toolbar
+    <awc-table-container variant="outlined" max-height="70vh" class="table-host">
+      <awc-table-toolbar
         slot="top"
         [attr.headline]="t('wealth.panel.universe')"
         [attr.supporting-text]="
           t('wealth.common.showing', { shown: pageRows.length, total: rows.length })
         "
-      ></md-table-toolbar>
+      ></awc-table-toolbar>
 
-      <md-table
+      <awc-table
         #table
         [attr.label]="t('wealth.panel.universe')"
         [attr.column-template]="layout.columns"
@@ -551,67 +551,67 @@ export class PositionsTableComponent extends ShowcaseComponent {
           <awc-empty-state [message]="t('wealth.empty.generic')" [hint]="true" />
         </div>
 
-        <md-table-head>
-          <md-table-row rowgroup="head">
+        <awc-table-head>
+          <awc-table-row rowgroup="head">
             @for (column of columns; track column.label) {
-              <md-table-cell head scope="col" [attr.numeric]="column.numeric ? '' : null">
+              <awc-table-cell head scope="col" [attr.numeric]="column.numeric ? '' : null">
                 @if (column.key) {
-                  <md-table-sort-label
+                  <awc-table-sort-label
                     [attr.column]="column.key"
                     [attr.default-order]="column.numeric ? 'desc' : 'asc'"
                     [attr.icon-position]="column.numeric ? 'start' : 'end'"
                   >
                     {{ column.label }}
-                  </md-table-sort-label>
+                  </awc-table-sort-label>
                 } @else {
                   {{ column.label }}
                 }
-              </md-table-cell>
+              </awc-table-cell>
             }
-          </md-table-row>
-        </md-table-head>
+          </awc-table-row>
+        </awc-table-head>
 
-        <md-table-body>
+        <awc-table-body>
           <!-- The same search box narrows this tab too, so it marks its
                matches too — one filter bar that highlighted one of its two
                tables would read as a bug. getInstruments matches ticker, name
                and id; id is not a column. -->
           @for (instrument of pageRows; track instrument.id) {
-            <md-table-row [attr.value]="instrument.id">
-              <md-table-cell>
+            <awc-table-row [attr.value]="instrument.id">
+              <awc-table-cell>
                 <span class="strong">
                   <awc-highlight [text]="instrument.ticker" [query]="query" />
                 </span>
-              </md-table-cell>
-              <md-table-cell>
+              </awc-table-cell>
+              <awc-table-cell>
                 <awc-highlight [text]="instrument.name" [query]="query" />
-              </md-table-cell>
-              <md-table-cell>
-                <md-chip awcChip kind="instrumentType" [value]="instrument.type"></md-chip>
-              </md-table-cell>
-              <md-table-cell>
-                <md-chip awcChip kind="assetClass" [value]="instrument.assetClass"></md-chip>
-              </md-table-cell>
-              <md-table-cell>{{ t(instrument.sectorKey) }}</md-table-cell>
-              <md-table-cell>{{ t(instrument.regionKey) }}</md-table-cell>
-              <md-table-cell>{{ instrument.currency }}</md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell>
+                <awc-chip awcChip kind="instrumentType" [value]="instrument.type"></awc-chip>
+              </awc-table-cell>
+              <awc-table-cell>
+                <awc-chip awcChip kind="assetClass" [value]="instrument.assetClass"></awc-chip>
+              </awc-table-cell>
+              <awc-table-cell>{{ t(instrument.sectorKey) }}</awc-table-cell>
+              <awc-table-cell>{{ t(instrument.regionKey) }}</awc-table-cell>
+              <awc-table-cell>{{ instrument.currency }}</awc-table-cell>
+              <awc-table-cell numeric>
                 <span
                   awcMoney
                   [value]="instrument.price"
                   [currency]="instrument.currency"
                   [digits]="2"
                 ></span>
-              </md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell numeric>
                 <bdi awcSigned [value]="instrument.dayChangePct" kind="percent"></bdi>
-              </md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell numeric>
                 <bdi awcSigned [value]="instrument.twelveMonthReturn" kind="percent"></bdi>
-              </md-table-cell>
-              <md-table-cell>
+              </awc-table-cell>
+              <awc-table-cell>
                 <!--
-                  aria-hidden, and deliberately. md-sparkline names itself with
+                  aria-hidden, and deliberately. awc-sparkline names itself with
                   a generated English sentence, and twenty-five of those would
                   be read out in a table whose previous three columns already
                   carry the price, the day's move and the twelve-month return
@@ -619,7 +619,7 @@ export class PositionsTableComponent extends ShowcaseComponent {
                   duplicate is the accessible choice, not the lazy one.
                 -->
                 <div style="min-inline-size: 80px">
-                  <md-sparkline
+                  <awc-sparkline
                     aria-hidden="true"
                     [data]="spark(instrument).data"
                     [labels]="spark(instrument).labels"
@@ -629,15 +629,15 @@ export class PositionsTableComponent extends ShowcaseComponent {
                     [attr.color]="plColor(instrument.twelveMonthReturn)"
                     show-marks="extremes"
                     height="28px"
-                  ></md-sparkline>
+                  ></awc-sparkline>
                 </div>
-              </md-table-cell>
-            </md-table-row>
+              </awc-table-cell>
+            </awc-table-row>
           }
-        </md-table-body>
-      </md-table>
+        </awc-table-body>
+      </awc-table>
 
-      <md-table-pagination
+      <awc-table-pagination
         slot="bottom"
         [attr.count]="rows.length"
         [attr.page]="safePage"
@@ -653,8 +653,8 @@ export class PositionsTableComponent extends ShowcaseComponent {
         [attr.label-all]="t('wealth.table.all')"
         (mdPageChange)="onPageChange($event)"
         (mdRowsPerPageChange)="onRowsPerPageChange($event)"
-      ></md-table-pagination>
-    </md-table-container>
+      ></awc-table-pagination>
+    </awc-table-container>
   `,
 })
 export class InstrumentsTableComponent extends ShowcaseComponent {

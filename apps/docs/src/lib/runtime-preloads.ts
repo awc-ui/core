@@ -8,7 +8,7 @@ export function getHeroRuntimePreloads(
   heroMarkup: string,
 ): string[] {
   const sources = new Map(Object.entries(modules).map(([path, source]) => [path.split('/').pop()!, source]));
-  const tags = new Set(Array.from(heroMarkup.matchAll(/<(md-[a-z0-9-]+)\b/g), (match) => match[1]));
+  const tags = new Set(Array.from(heroMarkup.matchAll(/<(awc-[a-z0-9-]+)\b/g), (match) => match[1]));
   const entries = new Map<string, string>();
 
   for (const [file, source] of sources) {
@@ -16,7 +16,7 @@ export function getHeroRuntimePreloads(
     for (const exported of source.matchAll(/\bexport\s*\{([^}]+)\}/g)) {
       for (const declaration of exported[1].split(',')) {
         const name = declaration.trim().split(/\s+as\s+/).pop()!;
-        if (/^md_[a-z0-9_]+$/.test(name)) entries.set(name.replace(/_/g, '-'), file);
+        if (/^awc_[a-z0-9_]+$/.test(name)) entries.set(name.replace(/_/g, '-'), file);
       }
     }
   }

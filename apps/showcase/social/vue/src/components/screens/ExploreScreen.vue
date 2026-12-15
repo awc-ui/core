@@ -40,8 +40,8 @@ const facets = computed(() => topicFacets(search.value || undefined));
 const tiles = computed(() => exploreTiles(topic.value ?? undefined, search.value || undefined));
 const filtered = computed(() => topic.value !== null || search.value !== '');
 
-/* `md-search` carries `{ value }` on every one of its events — unlike
-   `md-text-field`, whose `mdInput` detail IS the bare string. Different
+/* `awc-search` carries `{ value }` on every one of its events — unlike
+   `awc-text-field`, whose `mdInput` detail IS the bare string. Different
    components, different shapes; assuming one from the other has cost this repo
    two silent bugs. `mdSearch` rather than `mdInput` because it is debounced and
    distinct-until-changed. */
@@ -74,11 +74,11 @@ const clearListeners = {
 
     <Panel :title="t('social.panel.topics')">
       <div class="stack">
-        <!-- The wrapper is what makes it fill the panel: `md-search` carries a
+        <!-- The wrapper is what makes it fill the panel: `awc-search` carries a
              360px minimum and a 720px maximum and centres itself in a wider
              parent, so `full-width` alone left it marooned in the middle. -->
         <div class="explore-search">
-          <md-search
+          <awc-search
             v-awc="{ on: searchListeners }"
             layout="docked"
             trigger="bar"
@@ -88,7 +88,7 @@ const clearListeners = {
             :label="t('social.action.search')"
             :placeholder="t('social.count.people')"
             :value="search"
-          ></md-search>
+          ></awc-search>
         </div>
 
         <div v-awc="{ on: facetListeners }" class="facet-row">
@@ -106,7 +106,7 @@ const clearListeners = {
           </span>
           <!-- The reset exists only while there is something to reset; a
                permanently-inert control in a filter bar is furniture. -->
-          <md-button
+          <awc-button
             v-if="filtered"
             v-awc="{ on: clearListeners }"
             variant="text"
@@ -114,7 +114,7 @@ const clearListeners = {
             icon="restart_alt"
           >
             {{ t('social.action.clearFilters') }}
-          </md-button>
+          </awc-button>
         </div>
       </div>
     </Panel>

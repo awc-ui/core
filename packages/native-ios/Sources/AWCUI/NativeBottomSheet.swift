@@ -37,7 +37,7 @@ public struct AWCBottomSheetShape: Equatable, Sendable {
     }
 }
 
-/// The sixteen public md-bottom-sheet hooks (`--md-bottom-sheet-*`). Colours are #RRGGBB[AA]; sizes are lengths whose
+/// The sixteen public awc-bottom-sheet hooks (`--md-bottom-sheet-*`). Colours are #RRGGBB[AA]; sizes are lengths whose
 /// fractions resolve against the viewport (the fixed container's containing block).
 public struct AWCBottomSheetAppearance: Equatable, Sendable {
     public let containerColor: String?, containerShape: AWCBottomSheetShape?, contentColor: String?, headlineColor: String?
@@ -76,7 +76,7 @@ public struct AWCBottomSheetAppearance: Equatable, Sendable {
     }
 }
 
-/// The eleven md-bottom-sheet parts (`::part(...)`).
+/// The eleven awc-bottom-sheet parts (`::part(...)`).
 public enum AWCBottomSheetPart: String, CaseIterable, Sendable {
     case scrim, container, dragHandle = "drag-handle", dragHandleIndicator = "drag-handle-indicator", header, headline, close
     case dividerTop = "divider-top", dividerBottom = "divider-bottom", content, actions
@@ -123,13 +123,13 @@ private struct AWCBottomSheetControllerModifier: ViewModifier {
     func body(content: Content) -> some View { var c = controllers; c[id] = controller; return content.environment(\.awcBottomSheetControllers, c) }
 }
 public extension View {
-    /// Apply md-bottom-sheet hooks to every sheet below, or only to `id`.
+    /// Apply awc-bottom-sheet hooks to every sheet below, or only to `id`.
     func awcBottomSheetAppearance(_ value: AWCBottomSheetAppearance, for id: String? = nil) -> some View { modifier(AWCBottomSheetAppearanceModifier(value: value, id: id)) }
-    /// Style one md-bottom-sheet part (`::part(name)`), for every sheet below or only `id`.
+    /// Style one awc-bottom-sheet part (`::part(name)`), for every sheet below or only `id`.
     func awcBottomSheetPartAppearance(_ value: AWCModalPartAppearance, part: AWCBottomSheetPart, for id: String? = nil) -> some View {
         modifier(AWCBottomSheetPartModifier(value: value, key: id.map { $0 + "|" + part.rawValue } ?? part.rawValue))
     }
-    /// Attach a controller to the md-bottom-sheet `id` rendered below.
+    /// Attach a controller to the awc-bottom-sheet `id` rendered below.
     func awcBottomSheetController(_ controller: AWCBottomSheetController, for id: String) -> some View { modifier(AWCBottomSheetControllerModifier(controller: controller, id: id)) }
 }
 
@@ -248,7 +248,7 @@ struct AWCSheetFlexColumn: Layout {
     func running(_ now: Double) -> Bool { [opacity, fraction, pixels, indicator].contains { $0.isRunning(now) } }
 }
 
-/// md-bottom-sheet: standard (anchored, top corners rounded) and detached (16 pt margins, all corners, elevation 3),
+/// awc-bottom-sheet: standard (anchored, top corners rounded) and detached (16 pt margins, all corners, elevation 3),
 /// both modal in the nearest `AWCModalScope`. Events: mdOpen/mdClose on every open change; Escape (always), an
 /// enabled scrim, the fallback close and a drag released beyond 100 pt emit mdCancel then mdClose; `close()` emits
 /// mdClose only. Payloads are void.
@@ -597,7 +597,7 @@ struct AWCNativeBottomSheet: View {
                 Group {
                     if let close = slots.close { close.fixedSize() }
                     else {
-                        AWCNativeView(node: AWCNode(id: id + ".close-button", tag: "md-icon-button",
+                        AWCNativeView(node: AWCNode(id: id + ".close-button", tag: "awc-icon-button",
                                                     properties: ["icon": "close", "variant": "standard", "aria-label": "Close bottom sheet"])) { event in
                             if event.name == "mdClick" { dismiss() }
                         }

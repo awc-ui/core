@@ -5,13 +5,13 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.round
 
-// md-rating's value model and interaction, platform-neutral (md-rating.tsx): hover preview with half steps,
+// awc-rating's value model and interaction, platform-neutral (awc-rating.tsx): hover preview with half steps,
 // click to set / click the current value to reset to `default-value`, the keyboard (reading-direction arrows,
 // Home / End, digits), the readonly / disabled / soft-disabled gates, value labels and the item fill.
 
 data class RatingEvent(val name: String, val detail: Any?)
 
-/** md-rating's host properties as the component reads them (one render's worth). */
+/** awc-rating's host properties as the component reads them (one render's worth). */
 data class RatingProps(
     val value: Double = 0.0, val defaultValue: Double = 0.0, val max: Int = 5, val precision: Double = 1.0, val readonly: Boolean = false,
     val disabled: Boolean = false, val softDisabled: Boolean = false, val hover: String = "preview", val rtl: Boolean = false,

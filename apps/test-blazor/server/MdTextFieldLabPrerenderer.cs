@@ -24,7 +24,7 @@ internal sealed class MdTextFieldLabPrerenderer(
         }
 
         if (request is MdSelectPrerenderRequest &&
-            context?.Request.Path.StartsWithSegments("/md-select") == true &&
+            context?.Request.Path.StartsWithSegments("/awc-select") == true &&
             string.Equals(context.Request.Query["fixture"], "fr57", StringComparison.Ordinal) &&
             string.Equals(context.Request.Query["provider"], "ssr", StringComparison.Ordinal))
         {

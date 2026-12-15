@@ -1,7 +1,7 @@
 /**
  * Screen 3 — the obligor. Header, then three tabs.
  *
- * TABS. `md-tabs` owns the strip and `md-tab-panels` follows it by `for`; the
+ * TABS. `awc-tabs` owns the strip and `awc-tab-panels` follows it by `for`; the
  * panels are matched to the tabs by DOM order, so the two lists must stay the
  * same length and the same order. All three panels are written into the file —
  * the panel component hides the inactive ones — which is what we want here: the
@@ -47,14 +47,14 @@ export function counterpartyScreen(t, locale, counterpartyId) {
   const aside = html`${watchDot(t, cp.watchlist)}
     ${ratingChip(t, cp.ratingLabel, cp.ratingBand, cp.grade)}
     ${cp.watchlist
-      ? html`<md-chip${attrs({
+      ? html`<awc-chip${attrs({
           variant: 'assist',
           appearance: 'filled',
           color: 'error',
           icon: 'warning',
           label: t('common.of', { count: cp.signalCount, total: cp.signalCount }),
           title: t('screen.watchlist.title'),
-        })}></md-chip>`
+        })}></awc-chip>`
       : null}`;
 
   const children = html`<section class="grid-2">
@@ -94,22 +94,22 @@ export function counterpartyScreen(t, locale, counterpartyId) {
     </section>
 
     ${panel({
-      children: html`<md-tabs${attrs({
+      children: html`<awc-tabs${attrs({
           id: tabsId,
           'aria-label': t('nav.label'),
           variant: 'primary',
           'tab-width': 'auto',
           divider: 'full',
         })}>
-          <md-tab${attrs({ label: t('nav.facilities'), icon: 'account_balance_wallet', 'inline-icon': true })}></md-tab>
-          <md-tab${attrs({ label: t('rating.history'), icon: 'timeline', 'inline-icon': true })}></md-tab>
-          <md-tab${attrs({ label: t('nav.groups'), icon: 'account_tree', 'inline-icon': true })}></md-tab>
-        </md-tabs>
+          <awc-tab${attrs({ label: t('nav.facilities'), icon: 'account_balance_wallet', 'inline-icon': true })}></awc-tab>
+          <awc-tab${attrs({ label: t('rating.history'), icon: 'timeline', 'inline-icon': true })}></awc-tab>
+          <awc-tab${attrs({ label: t('nav.groups'), icon: 'account_tree', 'inline-icon': true })}></awc-tab>
+        </awc-tabs>
 
-        <md-tab-panels${attrs({ for: tabsId, sizing: 'stable' })}>
-          <md-tab-panel>${facilityTable(t, { locale, counterpartyId: cp.id })}</md-tab-panel>
+        <awc-tab-panels${attrs({ for: tabsId, sizing: 'stable' })}>
+          <awc-tab-panel>${facilityTable(t, { locale, counterpartyId: cp.id })}</awc-tab-panel>
 
-          <md-tab-panel>
+          <awc-tab-panel>
             <div class="stack">
               ${lineChart({
                 series: [{ label: t('table.pd'), data: history.map((o) => o.pd) }],
@@ -132,18 +132,18 @@ export function counterpartyScreen(t, locale, counterpartyId) {
               })}
               <div class="row">
                 ${history.map(
-                  (observation) => html`<md-chip${attrs({
+                  (observation) => html`<awc-chip${attrs({
                     variant: 'assist',
                     appearance: 'outlined',
                     label: `${observation.quarter} · ${t(`rating.${observation.label}`)}`,
                     title: t('rating.gradeLabel', { grade: observation.grade }),
-                  })}></md-chip>`,
+                  })}></awc-chip>`,
                 )}
               </div>
             </div>
-          </md-tab-panel>
+          </awc-tab-panel>
 
-          <md-tab-panel>
+          <awc-tab-panel>
             ${tree
               ? html`<div class="stack">
                   <dl class="dl">
@@ -165,8 +165,8 @@ export function counterpartyScreen(t, locale, counterpartyId) {
                   })}
                 </div>`
               : emptyState(t, t('screen.groups.subtitle'))}
-          </md-tab-panel>
-        </md-tab-panels>`,
+          </awc-tab-panel>
+        </awc-tab-panels>`,
     })}`;
 
   return screen(t, {

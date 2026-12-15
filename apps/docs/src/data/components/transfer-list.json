@@ -1,5 +1,5 @@
 {
-  "tag": "md-transfer-list",
+  "tag": "awc-transfer-list",
   "title": "Transfer List",
   "slug": "transfer-list",
   "category": "Selection",
@@ -333,10 +333,10 @@
     }
   ],
   "dependencies": [
-    "md-checkbox",
-    "md-text-field",
-    "md-ripple",
-    "md-icon-button"
+    "awc-checkbox",
+    "awc-text-field",
+    "awc-ripple",
+    "awc-icon-button"
   ],
   "dataTypes": [
     {

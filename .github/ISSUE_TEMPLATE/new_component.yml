@@ -12,8 +12,8 @@ body:
 
         **Please check the [component list](https://awc-ui.dev/components/) first.**
         There are 56, and some hide under a name you might not guess:
-        `md-otp-field`, `md-transfer-list`, `md-organization-chart`,
-        `md-segmented-button`, `md-split-button`.
+        `awc-otp-field`, `awc-transfer-list`, `awc-organization-chart`,
+        `awc-segmented-button`, `awc-split-button`.
 
   - type: input
     id: name

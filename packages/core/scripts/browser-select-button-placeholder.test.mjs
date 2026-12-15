@@ -62,7 +62,7 @@ test('Core Select and Button keep their static readouts through both readiness o
             page.on('response', response => {
               if (response.status() >= 400) errors.push(response.status() + ' ' + response.url());
             });
-            const paths = /\/dist\/components\/md-(select|button)\.js$/;
+            const paths = /\/dist\/components\/awc-(select|button)\.js$/;
             let openGate;
             const networkGate = new Promise(resolve => { openGate = resolve; });
             await page.route(paths, async route => {
@@ -72,12 +72,12 @@ test('Core Select and Button keep their static readouts through both readiness o
             await page.goto(origin + (attachFirst ? '/' : '/?reverse'));
             await page.waitForFunction(() => window.run?.frames.length >= 2);
             if (attachFirst) await page.evaluate(() => window.run.attach());
-            const requests = ['select', 'button'].map(kind => page.waitForRequest('**/dist/components/md-' + kind + '.js'));
+            const requests = ['select', 'button'].map(kind => page.waitForRequest('**/dist/components/awc-' + kind + '.js'));
             await page.evaluate(() => { void window.run.upgrade(); });
             await Promise.all(requests);
             await delay(3000);
             assert.deepEqual(await page.evaluate(() => [
-              !!customElements.get('md-select'), !!customElements.get('md-button'),
+              !!customElements.get('awc-select'), !!customElements.get('awc-button'),
               Array.from(document.querySelectorAll('[data-awc-browser-placeholder]')).every(readout =>
                 readout.getAttribute('aria-busy') === 'true' && getComputedStyle(readout).cursor === 'default' &&
                 !readout.querySelector('input,button,a,[contenteditable],[tabindex]')),
@@ -88,9 +88,9 @@ test('Core Select and Button keep their static readouts through both readiness o
               await page.waitForFunction(() => window.run.upgraded || window.run.errors.length);
               assert.deepEqual(await page.evaluate(() => window.run.errors), []);
               const pendingStates = await page.evaluate(() =>
-                Array.from(document.querySelectorAll('md-select, md-button')).map(host => {
+                Array.from(document.querySelectorAll('awc-select, awc-button')).map(host => {
                   const readout = host.querySelector('[data-awc-browser-placeholder]');
-                  const live = host.shadowRoot.querySelector('md-text-field, [part="anchor"], [part="label"]');
+                  const live = host.shadowRoot.querySelector('awc-text-field, [part="anchor"], [part="label"]');
                   live?.click();
                   host.click();
                   host.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
@@ -132,8 +132,8 @@ test('Core Select and Button keep their static readouts through both readiness o
             await page.waitForFunction(() => window.run.clicks === 1);
             await page.getByRole('link', { name: 'View details' }).click();
             await page.waitForURL(url => url.hash === '#details');
-            await page.locator('md-select').first().locator('input').press('ArrowDown');
-            await page.waitForFunction(() => document.querySelector('md-select').open);
+            await page.locator('awc-select').first().locator('input').press('ArrowDown');
+            await page.waitForFunction(() => document.querySelector('awc-select').open);
           } finally {
             await page.close();
           }

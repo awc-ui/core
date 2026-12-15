@@ -98,42 +98,42 @@ function follow(person: (typeof suggestions)[number], next: boolean) {
     <div class="feed-layout">
       <div class="feed">
         <div class="discovery-tools">
-          <md-text-field v-awc="{ on: { mdInput: onSearch } }" :label="copy.search" :value="search"
+          <awc-text-field v-awc="{ on: { mdInput: onSearch } }" :label="copy.search" :value="search"
             ><span slot="leading-icon" class="material-symbols-outlined" aria-hidden="true"
               >search</span
-            ></md-text-field
+            ></awc-text-field
           >
           <div class="discovery-tools__filters" role="group" :aria-label="copy.eyebrow">
-            <md-button
+            <awc-button
               :variant="filter === 'all' ? 'tonal' : 'text'"
               size="sm"
               icon="auto_awesome"
               :aria-pressed="filter === 'all'"
               @click="setFilter('all')"
-              >{{ copy.all }}</md-button
+              >{{ copy.all }}</awc-button
             >
-            <md-button
+            <awc-button
               :variant="filter === 'saved' ? 'tonal' : 'text'"
               size="sm"
               icon="bookmark"
               :aria-pressed="filter === 'saved'"
               @click="setFilter('saved')"
-              >{{ copy.second }}</md-button
+              >{{ copy.second }}</awc-button
             >
-            <md-button
+            <awc-button
               :variant="filter === 'carousel' ? 'tonal' : 'text'"
               size="sm"
               icon="view_carousel"
               :aria-pressed="filter === 'carousel'"
               @click="setFilter('carousel')"
-              >{{ copy.third }}</md-button
+              >{{ copy.third }}</awc-button
             >
           </div>
           <div class="discovery-tools__row">
             <p class="discovery-tools__count" role="status">
               {{ discoveryCount(items.length, t.locale) }}
             </p>
-            <md-button
+            <awc-button
               class="discovery-tools__reset"
               size="sm"
               variant="text"
@@ -143,7 +143,7 @@ function follow(person: (typeof suggestions)[number], next: boolean) {
                 search = '';
                 setFilter('all');
               "
-              >{{ copy.clear }}</md-button
+              >{{ copy.clear }}</awc-button
             >
           </div>
         </div>
@@ -159,9 +159,9 @@ function follow(person: (typeof suggestions)[number], next: boolean) {
         />
 
         <div v-if="shown < items.length" class="feed__more">
-          <md-button v-awc="{ on: moreListeners }" variant="tonal" icon="expand_more">
+          <awc-button v-awc="{ on: moreListeners }" variant="tonal" icon="expand_more">
             {{ t('social.action.viewAll') }}
-          </md-button>
+          </awc-button>
         </div>
         <div v-else class="feed__end" :hidden="items.length === 0">
           <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
@@ -176,7 +176,7 @@ function follow(person: (typeof suggestions)[number], next: boolean) {
       <aside class="feed-aside">
         <Panel :title="t('social.panel.suggested')">
           <template #actions><Count :value="suggestions.length" /></template>
-          <!-- PLAIN ROWS, NOT `md-list-item`. Four text slots and a trailing
+          <!-- PLAIN ROWS, NOT `awc-list-item`. Four text slots and a trailing
                action do not fit in a 340px aside: the handle rendered as a
                truncated small-caps overline and "Follows you" wrapped to three
                lines beside the button. -->

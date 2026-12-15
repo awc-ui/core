@@ -7,12 +7,12 @@ import { t } from '../i18n';
  *  shadow roots, so interactions address the real internals directly. Every
  *  entry point first awaits hydration — pre-hydration clicks are silent no-ops. */
 const getSet = async (canvasElement: HTMLElement): Promise<HTMLElement> => {
-  const set = canvasElement.querySelector('md-segmented-button-set') as HTMLElement;
+  const set = canvasElement.querySelector('awc-segmented-button-set') as HTMLElement;
   await waitFor(() => expect(set.classList.contains('hydrated')).toBe(true));
   return set;
 };
 const segmentsOf = (set: HTMLElement) =>
-  Array.from(set.querySelectorAll('md-segmented-button')) as HTMLElement[];
+  Array.from(set.querySelectorAll('awc-segmented-button')) as HTMLElement[];
 const getSegment = (set: HTMLElement, value: string) =>
   segmentsOf(set).find((s) => s.getAttribute('value') === value)!;
 const selectedValues = (set: HTMLElement) =>
@@ -28,7 +28,7 @@ const key = (target: Element, k: string) =>
 
 const meta: Meta = {
   title: 'Actions/Segmented Button',
-  component: 'md-segmented-button-set',
+  component: 'awc-segmented-button-set',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -65,23 +65,23 @@ export const Playground: Story = {
   parameters: {
     docs: {
       source: {
-        code: `<md-segmented-button-set>
-  <md-segmented-button value="day" label="Day" selected></md-segmented-button>
-  <md-segmented-button value="week" label="Week"></md-segmented-button>
-  <md-segmented-button value="month" label="Month"></md-segmented-button>
-</md-segmented-button-set>`,
+        code: `<awc-segmented-button-set>
+  <awc-segmented-button value="day" label="Day" selected></awc-segmented-button>
+  <awc-segmented-button value="week" label="Week"></awc-segmented-button>
+  <awc-segmented-button value="month" label="Month"></awc-segmented-button>
+</awc-segmented-button-set>`,
       },
     },
   },
   render: (args, { globals }) => html`
-    <md-segmented-button-set
+    <awc-segmented-button-set
       .multiselect="${args.multiselect}"
       .density="${args.density}"
     >
-      <md-segmented-button value="day" label="${t(globals.locale, 'segmentedButton.day')}" selected></md-segmented-button>
-      <md-segmented-button value="week" label="${t(globals.locale, 'segmentedButton.week')}"></md-segmented-button>
-      <md-segmented-button value="month" label="${t(globals.locale, 'segmentedButton.month')}"></md-segmented-button>
-    </md-segmented-button-set>
+      <awc-segmented-button value="day" label="${t(globals.locale, 'segmentedButton.day')}" selected></awc-segmented-button>
+      <awc-segmented-button value="week" label="${t(globals.locale, 'segmentedButton.week')}"></awc-segmented-button>
+      <awc-segmented-button value="month" label="${t(globals.locale, 'segmentedButton.month')}"></awc-segmented-button>
+    </awc-segmented-button-set>
   `,
 };
 
@@ -93,24 +93,24 @@ export const SingleSelect: Story = {
   parameters: {
     docs: {
       source: {
-        code: `<md-segmented-button-set>
-  <md-segmented-button value="day" label="Day" selected></md-segmented-button>
-  <md-segmented-button value="week" label="Week"></md-segmented-button>
-  <md-segmented-button value="month" label="Month"></md-segmented-button>
-  <md-segmented-button value="year" label="Year"></md-segmented-button>
-</md-segmented-button-set>`,
+        code: `<awc-segmented-button-set>
+  <awc-segmented-button value="day" label="Day" selected></awc-segmented-button>
+  <awc-segmented-button value="week" label="Week"></awc-segmented-button>
+  <awc-segmented-button value="month" label="Month"></awc-segmented-button>
+  <awc-segmented-button value="year" label="Year"></awc-segmented-button>
+</awc-segmented-button-set>`,
       },
     },
   },
   render: (_args, { globals }) => html`
     <div style="${SECTION}">
       <p style="${HEADING}">Single-select (radio group)</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="day" label="${t(globals.locale, 'segmentedButton.day')}" selected></md-segmented-button>
-        <md-segmented-button value="week" label="${t(globals.locale, 'segmentedButton.week')}"></md-segmented-button>
-        <md-segmented-button value="month" label="${t(globals.locale, 'segmentedButton.month')}"></md-segmented-button>
-        <md-segmented-button value="year" label="${t(globals.locale, 'segmentedButton.year')}"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="day" label="${t(globals.locale, 'segmentedButton.day')}" selected></awc-segmented-button>
+        <awc-segmented-button value="week" label="${t(globals.locale, 'segmentedButton.week')}"></awc-segmented-button>
+        <awc-segmented-button value="month" label="${t(globals.locale, 'segmentedButton.month')}"></awc-segmented-button>
+        <awc-segmented-button value="year" label="${t(globals.locale, 'segmentedButton.year')}"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="color:#49454F; font-size:12px; margin-top:16px;">
         Click a segment to select it. Only one can be selected at a time.
@@ -228,11 +228,11 @@ export const MultiSelect: Story = {
   render: (_args, { globals }) => html`
     <div style="${SECTION}">
       <p style="${HEADING}">Multi-select (checkbox group)</p>
-      <md-segmented-button-set multiselect>
-        <md-segmented-button value="bold" icon="format_bold" label="${t(globals.locale, 'segmentedButton.bold')}"></md-segmented-button>
-        <md-segmented-button value="italic" icon="format_italic" label="${t(globals.locale, 'segmentedButton.italic')}"></md-segmented-button>
-        <md-segmented-button value="underline" icon="format_underlined" label="${t(globals.locale, 'segmentedButton.underline')}"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set multiselect>
+        <awc-segmented-button value="bold" icon="format_bold" label="${t(globals.locale, 'segmentedButton.bold')}"></awc-segmented-button>
+        <awc-segmented-button value="italic" icon="format_italic" label="${t(globals.locale, 'segmentedButton.italic')}"></awc-segmented-button>
+        <awc-segmented-button value="underline" icon="format_underlined" label="${t(globals.locale, 'segmentedButton.underline')}"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="color:#49454F; font-size:12px; margin-top:16px;">
         Multiple segments can be selected simultaneously.
@@ -328,20 +328,20 @@ export const WithIcons: Story = {
   render: (_args, { globals }) => html`
     <div style="${SECTION}">
       <p style="${HEADING}">Icons + labels</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="car" icon="directions_car" label="${t(globals.locale, 'segmentedButton.car')}" selected></md-segmented-button>
-        <md-segmented-button value="bus" icon="directions_bus" label="${t(globals.locale, 'segmentedButton.bus')}"></md-segmented-button>
-        <md-segmented-button value="train" icon="train" label="${t(globals.locale, 'segmentedButton.train')}"></md-segmented-button>
-        <md-segmented-button value="walk" icon="directions_walk" label="${t(globals.locale, 'segmentedButton.walk')}"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="car" icon="directions_car" label="${t(globals.locale, 'segmentedButton.car')}" selected></awc-segmented-button>
+        <awc-segmented-button value="bus" icon="directions_bus" label="${t(globals.locale, 'segmentedButton.bus')}"></awc-segmented-button>
+        <awc-segmented-button value="train" icon="train" label="${t(globals.locale, 'segmentedButton.train')}"></awc-segmented-button>
+        <awc-segmented-button value="walk" icon="directions_walk" label="${t(globals.locale, 'segmentedButton.walk')}"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">Label only</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="s" label="S" selected></md-segmented-button>
-        <md-segmented-button value="m" label="M"></md-segmented-button>
-        <md-segmented-button value="l" label="L"></md-segmented-button>
-        <md-segmented-button value="xl" label="XL"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="s" label="S" selected></awc-segmented-button>
+        <awc-segmented-button value="m" label="M"></awc-segmented-button>
+        <awc-segmented-button value="l" label="L"></awc-segmented-button>
+        <awc-segmented-button value="xl" label="XL"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="color:#49454F; font-size:12px; margin-top:16px;">
         When a segment with an icon is selected, the icon is replaced by a checkmark.
@@ -359,18 +359,18 @@ export const NoCheckmark: Story = {
   render: (_args, { globals }) => html`
     <div style="${SECTION}">
       <p style="${HEADING}">With checkmark (default)</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="car" icon="directions_car" label="${t(globals.locale, 'segmentedButton.car')}" selected></md-segmented-button>
-        <md-segmented-button value="bus" icon="directions_bus" label="${t(globals.locale, 'segmentedButton.bus')}"></md-segmented-button>
-        <md-segmented-button value="train" icon="train" label="${t(globals.locale, 'segmentedButton.train')}"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="car" icon="directions_car" label="${t(globals.locale, 'segmentedButton.car')}" selected></awc-segmented-button>
+        <awc-segmented-button value="bus" icon="directions_bus" label="${t(globals.locale, 'segmentedButton.bus')}"></awc-segmented-button>
+        <awc-segmented-button value="train" icon="train" label="${t(globals.locale, 'segmentedButton.train')}"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">Without checkmark (no-checkmark)</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="car" icon="directions_car" label="${t(globals.locale, 'segmentedButton.car')}" selected no-checkmark></md-segmented-button>
-        <md-segmented-button value="bus" icon="directions_bus" label="${t(globals.locale, 'segmentedButton.bus')}" no-checkmark></md-segmented-button>
-        <md-segmented-button value="train" icon="train" label="${t(globals.locale, 'segmentedButton.train')}" no-checkmark></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="car" icon="directions_car" label="${t(globals.locale, 'segmentedButton.car')}" selected no-checkmark></awc-segmented-button>
+        <awc-segmented-button value="bus" icon="directions_bus" label="${t(globals.locale, 'segmentedButton.bus')}" no-checkmark></awc-segmented-button>
+        <awc-segmented-button value="train" icon="train" label="${t(globals.locale, 'segmentedButton.train')}" no-checkmark></awc-segmented-button>
+      </awc-segmented-button-set>
     </div>
   `,
 };
@@ -383,46 +383,46 @@ export const States: Story = {
   render: () => html`
     <div style="${SECTION}">
       <p style="${HEADING}">Enabled (unselected)</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="a" label="Alpha"></md-segmented-button>
-        <md-segmented-button value="b" label="Beta"></md-segmented-button>
-        <md-segmented-button value="c" label="Gamma"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="a" label="Alpha"></awc-segmented-button>
+        <awc-segmented-button value="b" label="Beta"></awc-segmented-button>
+        <awc-segmented-button value="c" label="Gamma"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">Selected</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="a" label="Alpha" selected></md-segmented-button>
-        <md-segmented-button value="b" label="Beta"></md-segmented-button>
-        <md-segmented-button value="c" label="Gamma"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="a" label="Alpha" selected></awc-segmented-button>
+        <awc-segmented-button value="b" label="Beta"></awc-segmented-button>
+        <awc-segmented-button value="c" label="Gamma"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">Disabled (unselected)</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="a" label="Alpha" disabled></md-segmented-button>
-        <md-segmented-button value="b" label="Beta" disabled></md-segmented-button>
-        <md-segmented-button value="c" label="Gamma" disabled></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="a" label="Alpha" disabled></awc-segmented-button>
+        <awc-segmented-button value="b" label="Beta" disabled></awc-segmented-button>
+        <awc-segmented-button value="c" label="Gamma" disabled></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">Disabled + Selected</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="a" label="Alpha" selected disabled></md-segmented-button>
-        <md-segmented-button value="b" label="Beta" disabled></md-segmented-button>
-        <md-segmented-button value="c" label="Gamma" disabled></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="a" label="Alpha" selected disabled></awc-segmented-button>
+        <awc-segmented-button value="b" label="Beta" disabled></awc-segmented-button>
+        <awc-segmented-button value="c" label="Gamma" disabled></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">Soft-Disabled (focusable, announced to AT)</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="a" label="Alpha" soft-disabled></md-segmented-button>
-        <md-segmented-button value="b" label="Beta" soft-disabled></md-segmented-button>
-        <md-segmented-button value="c" label="Gamma" soft-disabled></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="a" label="Alpha" soft-disabled></awc-segmented-button>
+        <awc-segmented-button value="b" label="Beta" soft-disabled></awc-segmented-button>
+        <awc-segmented-button value="c" label="Gamma" soft-disabled></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">Soft-Disabled + Selected</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="a" label="Alpha" selected soft-disabled></md-segmented-button>
-        <md-segmented-button value="b" label="Beta" soft-disabled></md-segmented-button>
-        <md-segmented-button value="c" label="Gamma" soft-disabled></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="a" label="Alpha" selected soft-disabled></awc-segmented-button>
+        <awc-segmented-button value="b" label="Beta" soft-disabled></awc-segmented-button>
+        <awc-segmented-button value="c" label="Gamma" soft-disabled></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="color:#49454F; font-size:12px; margin-top:16px;">
         Hover, focus (Tab), and press states are interactive — try them above.<br>
@@ -440,32 +440,32 @@ export const Density: Story = {
   render: (_args, { globals }) => html`
     <div style="${SECTION}">
       <p style="${HEADING}">Density 0 (default — 40px)</p>
-      <md-segmented-button-set density="0">
-        <md-segmented-button value="a" label="${t(globals.locale, 'segmentedButton.day')}" selected></md-segmented-button>
-        <md-segmented-button value="b" label="${t(globals.locale, 'segmentedButton.week')}"></md-segmented-button>
-        <md-segmented-button value="c" label="${t(globals.locale, 'segmentedButton.month')}"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set density="0">
+        <awc-segmented-button value="a" label="${t(globals.locale, 'segmentedButton.day')}" selected></awc-segmented-button>
+        <awc-segmented-button value="b" label="${t(globals.locale, 'segmentedButton.week')}"></awc-segmented-button>
+        <awc-segmented-button value="c" label="${t(globals.locale, 'segmentedButton.month')}"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">Density -1 (36px)</p>
-      <md-segmented-button-set density="-1">
-        <md-segmented-button value="a" label="${t(globals.locale, 'segmentedButton.day')}" selected></md-segmented-button>
-        <md-segmented-button value="b" label="${t(globals.locale, 'segmentedButton.week')}"></md-segmented-button>
-        <md-segmented-button value="c" label="${t(globals.locale, 'segmentedButton.month')}"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set density="-1">
+        <awc-segmented-button value="a" label="${t(globals.locale, 'segmentedButton.day')}" selected></awc-segmented-button>
+        <awc-segmented-button value="b" label="${t(globals.locale, 'segmentedButton.week')}"></awc-segmented-button>
+        <awc-segmented-button value="c" label="${t(globals.locale, 'segmentedButton.month')}"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">Density -2 (32px)</p>
-      <md-segmented-button-set density="-2">
-        <md-segmented-button value="a" label="${t(globals.locale, 'segmentedButton.day')}" selected></md-segmented-button>
-        <md-segmented-button value="b" label="${t(globals.locale, 'segmentedButton.week')}"></md-segmented-button>
-        <md-segmented-button value="c" label="${t(globals.locale, 'segmentedButton.month')}"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set density="-2">
+        <awc-segmented-button value="a" label="${t(globals.locale, 'segmentedButton.day')}" selected></awc-segmented-button>
+        <awc-segmented-button value="b" label="${t(globals.locale, 'segmentedButton.week')}"></awc-segmented-button>
+        <awc-segmented-button value="c" label="${t(globals.locale, 'segmentedButton.month')}"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">Density -3 (28px)</p>
-      <md-segmented-button-set density="-3">
-        <md-segmented-button value="a" label="${t(globals.locale, 'segmentedButton.day')}" selected></md-segmented-button>
-        <md-segmented-button value="b" label="${t(globals.locale, 'segmentedButton.week')}"></md-segmented-button>
-        <md-segmented-button value="c" label="${t(globals.locale, 'segmentedButton.month')}"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set density="-3">
+        <awc-segmented-button value="a" label="${t(globals.locale, 'segmentedButton.day')}" selected></awc-segmented-button>
+        <awc-segmented-button value="b" label="${t(globals.locale, 'segmentedButton.week')}"></awc-segmented-button>
+        <awc-segmented-button value="c" label="${t(globals.locale, 'segmentedButton.month')}"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="color:#49454F; font-size:12px; margin-top:16px;">
         Each density step removes 4px from the height.
@@ -482,10 +482,10 @@ export const TwoSegments: Story = {
   render: (_args, { globals }) => html`
     <div style="${SECTION}">
       <p style="${HEADING}">Toggle between two options</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="list" icon="view_list" label="${t(globals.locale, 'segmentedButton.list')}" selected></md-segmented-button>
-        <md-segmented-button value="grid" icon="grid_view" label="${t(globals.locale, 'segmentedButton.grid')}"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="list" icon="view_list" label="${t(globals.locale, 'segmentedButton.list')}" selected></awc-segmented-button>
+        <awc-segmented-button value="grid" icon="grid_view" label="${t(globals.locale, 'segmentedButton.grid')}"></awc-segmented-button>
+      </awc-segmented-button-set>
     </div>
   `,
 };
@@ -498,13 +498,13 @@ export const FiveSegments: Story = {
   render: () => html`
     <div style="${SECTION}">
       <p style="${HEADING}">Five segments with icons</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="1" icon="looks_one" label="One" selected></md-segmented-button>
-        <md-segmented-button value="2" icon="looks_two" label="Two"></md-segmented-button>
-        <md-segmented-button value="3" icon="looks_3" label="Three"></md-segmented-button>
-        <md-segmented-button value="4" icon="looks_4" label="Four"></md-segmented-button>
-        <md-segmented-button value="5" icon="looks_5" label="Five"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="1" icon="looks_one" label="One" selected></awc-segmented-button>
+        <awc-segmented-button value="2" icon="looks_two" label="Two"></awc-segmented-button>
+        <awc-segmented-button value="3" icon="looks_3" label="Three"></awc-segmented-button>
+        <awc-segmented-button value="4" icon="looks_4" label="Four"></awc-segmented-button>
+        <awc-segmented-button value="5" icon="looks_5" label="Five"></awc-segmented-button>
+      </awc-segmented-button-set>
     </div>
   `,
 };
@@ -516,32 +516,32 @@ export const CustomCSS: Story = {
   name: 'Custom CSS Properties',
   render: (_args, { globals }) => html`
     <style>
-      .custom-seg md-segmented-button {
+      .custom-seg awc-segmented-button {
         --md-segmented-button-selected-container-color: var(--md-sys-color-primary, #6750A4);
         --md-segmented-button-selected-label-color: var(--md-sys-color-on-primary, #fff);
         --md-segmented-button-outline-color: var(--md-sys-color-primary, #6750A4);
       }
-      .custom-shape md-segmented-button {
+      .custom-shape awc-segmented-button {
         --md-segmented-button-container-shape: 8px;
       }
     </style>
     <div style="${SECTION}">
       <p style="${HEADING}">Custom colors (primary variant)</p>
       <div class="custom-seg">
-        <md-segmented-button-set>
-          <md-segmented-button value="a" label="Alpha" selected></md-segmented-button>
-          <md-segmented-button value="b" label="Beta"></md-segmented-button>
-          <md-segmented-button value="c" label="Gamma"></md-segmented-button>
-        </md-segmented-button-set>
+        <awc-segmented-button-set>
+          <awc-segmented-button value="a" label="Alpha" selected></awc-segmented-button>
+          <awc-segmented-button value="b" label="Beta"></awc-segmented-button>
+          <awc-segmented-button value="c" label="Gamma"></awc-segmented-button>
+        </awc-segmented-button-set>
       </div>
 
       <p style="${HEADING}">Custom shape (8px corners)</p>
       <div class="custom-shape">
-        <md-segmented-button-set>
-          <md-segmented-button value="a" label="${t(globals.locale, 'segmentedButton.day')}" selected></md-segmented-button>
-          <md-segmented-button value="b" label="${t(globals.locale, 'segmentedButton.week')}"></md-segmented-button>
-          <md-segmented-button value="c" label="${t(globals.locale, 'segmentedButton.month')}"></md-segmented-button>
-        </md-segmented-button-set>
+        <awc-segmented-button-set>
+          <awc-segmented-button value="a" label="${t(globals.locale, 'segmentedButton.day')}" selected></awc-segmented-button>
+          <awc-segmented-button value="b" label="${t(globals.locale, 'segmentedButton.week')}"></awc-segmented-button>
+          <awc-segmented-button value="c" label="${t(globals.locale, 'segmentedButton.month')}"></awc-segmented-button>
+        </awc-segmented-button-set>
       </div>
     </div>
   `,
@@ -555,34 +555,34 @@ export const RTL: Story = {
   render: () => html`
     <div dir="rtl" style="${SECTION}">
       <p style="${HEADING}">Single-select — RTL</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="day" label="يوم" selected></md-segmented-button>
-        <md-segmented-button value="week" label="أسبوع"></md-segmented-button>
-        <md-segmented-button value="month" label="شهر"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="day" label="يوم" selected></awc-segmented-button>
+        <awc-segmented-button value="week" label="أسبوع"></awc-segmented-button>
+        <awc-segmented-button value="month" label="شهر"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">With icons — RTL</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="car" icon="directions_car" label="سيارة" selected></md-segmented-button>
-        <md-segmented-button value="bus" icon="directions_bus" label="حافلة"></md-segmented-button>
-        <md-segmented-button value="train" icon="train" label="قطار"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="car" icon="directions_car" label="سيارة" selected></awc-segmented-button>
+        <awc-segmented-button value="bus" icon="directions_bus" label="حافلة"></awc-segmented-button>
+        <awc-segmented-button value="train" icon="train" label="قطار"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">Multi-select — RTL</p>
-      <md-segmented-button-set multiselect>
-        <md-segmented-button value="bold" icon="format_bold" label="عريض" selected></md-segmented-button>
-        <md-segmented-button value="italic" icon="format_italic" label="مائل"></md-segmented-button>
-        <md-segmented-button value="underline" icon="format_underlined" label="تسطير" selected></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set multiselect>
+        <awc-segmented-button value="bold" icon="format_bold" label="عريض" selected></awc-segmented-button>
+        <awc-segmented-button value="italic" icon="format_italic" label="مائل"></awc-segmented-button>
+        <awc-segmented-button value="underline" icon="format_underlined" label="تسطير" selected></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">Five segments — RTL</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="1" label="واحد" selected></md-segmented-button>
-        <md-segmented-button value="2" label="اثنان"></md-segmented-button>
-        <md-segmented-button value="3" label="ثلاثة"></md-segmented-button>
-        <md-segmented-button value="4" label="أربعة"></md-segmented-button>
-        <md-segmented-button value="5" label="خمسة"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="1" label="واحد" selected></awc-segmented-button>
+        <awc-segmented-button value="2" label="اثنان"></awc-segmented-button>
+        <awc-segmented-button value="3" label="ثلاثة"></awc-segmented-button>
+        <awc-segmented-button value="4" label="أربعة"></awc-segmented-button>
+        <awc-segmented-button value="5" label="خمسة"></awc-segmented-button>
+      </awc-segmented-button-set>
     </div>
   `,
 };
@@ -595,50 +595,50 @@ export const Localization: Story = {
   render: () => html`
     <div style="${SECTION}">
       <p style="${HEADING}">English (LTR)</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="day" label="Day" selected></md-segmented-button>
-        <md-segmented-button value="week" label="Week"></md-segmented-button>
-        <md-segmented-button value="month" label="Month"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="day" label="Day" selected></awc-segmented-button>
+        <awc-segmented-button value="week" label="Week"></awc-segmented-button>
+        <awc-segmented-button value="month" label="Month"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">Arabic (RTL)</p>
       <div dir="rtl">
-        <md-segmented-button-set>
-          <md-segmented-button value="day" label="يوم" selected></md-segmented-button>
-          <md-segmented-button value="week" label="أسبوع"></md-segmented-button>
-          <md-segmented-button value="month" label="شهر"></md-segmented-button>
-        </md-segmented-button-set>
+        <awc-segmented-button-set>
+          <awc-segmented-button value="day" label="يوم" selected></awc-segmented-button>
+          <awc-segmented-button value="week" label="أسبوع"></awc-segmented-button>
+          <awc-segmented-button value="month" label="شهر"></awc-segmented-button>
+        </awc-segmented-button-set>
       </div>
 
       <p style="${HEADING}">Japanese (LTR)</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="day" label="日" selected></md-segmented-button>
-        <md-segmented-button value="week" label="週"></md-segmented-button>
-        <md-segmented-button value="month" label="月"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="day" label="日" selected></awc-segmented-button>
+        <awc-segmented-button value="week" label="週"></awc-segmented-button>
+        <awc-segmented-button value="month" label="月"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">German (LTR — longer labels)</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="day" label="Tag" selected></md-segmented-button>
-        <md-segmented-button value="week" label="Woche"></md-segmented-button>
-        <md-segmented-button value="month" label="Monat"></md-segmented-button>
-        <md-segmented-button value="year" label="Jahr"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="day" label="Tag" selected></awc-segmented-button>
+        <awc-segmented-button value="week" label="Woche"></awc-segmented-button>
+        <awc-segmented-button value="month" label="Monat"></awc-segmented-button>
+        <awc-segmented-button value="year" label="Jahr"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">French (LTR)</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="day" label="Jour" selected></md-segmented-button>
-        <md-segmented-button value="week" label="Semaine"></md-segmented-button>
-        <md-segmented-button value="month" label="Mois"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="day" label="Jour" selected></awc-segmented-button>
+        <awc-segmented-button value="week" label="Semaine"></awc-segmented-button>
+        <awc-segmented-button value="month" label="Mois"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">Hebrew (RTL)</p>
       <div dir="rtl">
-        <md-segmented-button-set>
-          <md-segmented-button value="day" label="יום" selected></md-segmented-button>
-          <md-segmented-button value="week" label="שבוע"></md-segmented-button>
-          <md-segmented-button value="month" label="חודש"></md-segmented-button>
-        </md-segmented-button-set>
+        <awc-segmented-button-set>
+          <awc-segmented-button value="day" label="יום" selected></awc-segmented-button>
+          <awc-segmented-button value="week" label="שבוע"></awc-segmented-button>
+          <awc-segmented-button value="month" label="חודש"></awc-segmented-button>
+        </awc-segmented-button-set>
       </div>
     </div>
   `,
@@ -668,48 +668,48 @@ export const Accessibility: Story = {
       <p style="color:#49454F; font-size:12px; margin:4px 0 8px;">
         Tab into the set, use ← → Arrow keys to move, Space / Enter to select.
       </p>
-      <md-segmented-button-set aria-label="View period">
-        <md-segmented-button value="day" label="Day" selected></md-segmented-button>
-        <md-segmented-button value="week" label="Week"></md-segmented-button>
-        <md-segmented-button value="month" label="Month"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set aria-label="View period">
+        <awc-segmented-button value="day" label="Day" selected></awc-segmented-button>
+        <awc-segmented-button value="week" label="Week"></awc-segmented-button>
+        <awc-segmented-button value="month" label="Month"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">Multi-select — role="group" / role="checkbox"</p>
       <p style="color:#49454F; font-size:12px; margin:4px 0 8px;">
         Tab between segments. Space / Enter toggles each one independently.
       </p>
-      <md-segmented-button-set multiselect aria-label="Text formatting">
-        <md-segmented-button value="bold" icon="format_bold" label="Bold" selected></md-segmented-button>
-        <md-segmented-button value="italic" icon="format_italic" label="Italic"></md-segmented-button>
-        <md-segmented-button value="underline" icon="format_underlined" label="Underline"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set multiselect aria-label="Text formatting">
+        <awc-segmented-button value="bold" icon="format_bold" label="Bold" selected></awc-segmented-button>
+        <awc-segmented-button value="italic" icon="format_italic" label="Italic"></awc-segmented-button>
+        <awc-segmented-button value="underline" icon="format_underlined" label="Underline"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">Disabled segment — aria-disabled="true", removed from tab order</p>
-      <md-segmented-button-set aria-label="Sort order">
-        <md-segmented-button value="asc" label="Ascending" selected></md-segmented-button>
-        <md-segmented-button value="desc" label="Descending"></md-segmented-button>
-        <md-segmented-button value="custom" label="Custom" disabled></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set aria-label="Sort order">
+        <awc-segmented-button value="asc" label="Ascending" selected></awc-segmented-button>
+        <awc-segmented-button value="desc" label="Descending"></awc-segmented-button>
+        <awc-segmented-button value="custom" label="Custom" disabled></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">Soft-disabled — focusable, announced as disabled to AT</p>
       <p style="color:#49454F; font-size:12px; margin:4px 0 8px;">
         Tab reaches soft-disabled segments; screen readers announce them as disabled.
       </p>
-      <md-segmented-button-set aria-label="Export format">
-        <md-segmented-button value="pdf" label="PDF" selected></md-segmented-button>
-        <md-segmented-button value="csv" label="CSV"></md-segmented-button>
-        <md-segmented-button value="xlsx" label="XLSX" soft-disabled></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set aria-label="Export format">
+        <awc-segmented-button value="pdf" label="PDF" selected></awc-segmented-button>
+        <awc-segmented-button value="csv" label="CSV"></awc-segmented-button>
+        <awc-segmented-button value="xlsx" label="XLSX" soft-disabled></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}">Icon-only with aria-label on each segment</p>
       <p style="color:#49454F; font-size:12px; margin:4px 0 8px;">
         When omitting the label prop, provide aria-label so AT has an accessible name.
       </p>
-      <md-segmented-button-set aria-label="View mode">
-        <md-segmented-button value="list" icon="view_list" aria-label="List view" selected></md-segmented-button>
-        <md-segmented-button value="grid" icon="grid_view" aria-label="Grid view"></md-segmented-button>
-        <md-segmented-button value="map" icon="map" aria-label="Map view"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set aria-label="View mode">
+        <awc-segmented-button value="list" icon="view_list" aria-label="List view" selected></awc-segmented-button>
+        <awc-segmented-button value="grid" icon="grid_view" aria-label="Grid view"></awc-segmented-button>
+        <awc-segmented-button value="map" icon="map" aria-label="Map view"></awc-segmented-button>
+      </awc-segmented-button-set>
     </div>
   `,
 };
@@ -732,7 +732,7 @@ export const Responsiveness: Story = {
         border-radius: 12px;
         box-sizing: border-box;
       }
-      .resp-resizable md-segmented-button-set { inline-size: 100%; }
+      .resp-resizable awc-segmented-button-set { inline-size: 100%; }
       .resp-hint {
         font: 400 12px/18px Roboto, sans-serif;
         color: var(--md-sys-color-on-surface-variant, #49454F);
@@ -752,32 +752,32 @@ export const Responsiveness: Story = {
       <div style="display:flex; flex-direction:column; gap:20px;">
         <div class="resp-resizable">
           <p style="font:500 11px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant,#49454F); margin:0 0 8px; text-transform:uppercase; letter-spacing:.5px;">3 segments</p>
-          <md-segmented-button-set>
-            <md-segmented-button value="day" label="${t(globals.locale, 'segmentedButton.day')}" selected></md-segmented-button>
-            <md-segmented-button value="week" label="${t(globals.locale, 'segmentedButton.week')}"></md-segmented-button>
-            <md-segmented-button value="month" label="${t(globals.locale, 'segmentedButton.month')}"></md-segmented-button>
-          </md-segmented-button-set>
+          <awc-segmented-button-set>
+            <awc-segmented-button value="day" label="${t(globals.locale, 'segmentedButton.day')}" selected></awc-segmented-button>
+            <awc-segmented-button value="week" label="${t(globals.locale, 'segmentedButton.week')}"></awc-segmented-button>
+            <awc-segmented-button value="month" label="${t(globals.locale, 'segmentedButton.month')}"></awc-segmented-button>
+          </awc-segmented-button-set>
         </div>
 
         <div class="resp-resizable">
           <p style="font:500 11px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant,#49454F); margin:0 0 8px; text-transform:uppercase; letter-spacing:.5px;">4 segments with icons</p>
-          <md-segmented-button-set>
-            <md-segmented-button value="car" icon="directions_car" label="${t(globals.locale, 'segmentedButton.car')}" selected></md-segmented-button>
-            <md-segmented-button value="bus" icon="directions_bus" label="${t(globals.locale, 'segmentedButton.bus')}"></md-segmented-button>
-            <md-segmented-button value="train" icon="train" label="${t(globals.locale, 'segmentedButton.train')}"></md-segmented-button>
-            <md-segmented-button value="walk" icon="directions_walk" label="${t(globals.locale, 'segmentedButton.walk')}"></md-segmented-button>
-          </md-segmented-button-set>
+          <awc-segmented-button-set>
+            <awc-segmented-button value="car" icon="directions_car" label="${t(globals.locale, 'segmentedButton.car')}" selected></awc-segmented-button>
+            <awc-segmented-button value="bus" icon="directions_bus" label="${t(globals.locale, 'segmentedButton.bus')}"></awc-segmented-button>
+            <awc-segmented-button value="train" icon="train" label="${t(globals.locale, 'segmentedButton.train')}"></awc-segmented-button>
+            <awc-segmented-button value="walk" icon="directions_walk" label="${t(globals.locale, 'segmentedButton.walk')}"></awc-segmented-button>
+          </awc-segmented-button-set>
         </div>
 
         <div class="resp-resizable">
           <p style="font:500 11px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant,#49454F); margin:0 0 8px; text-transform:uppercase; letter-spacing:.5px;">5 segments — density -3</p>
-          <md-segmented-button-set density="-3">
-            <md-segmented-button value="1" icon="looks_one" label="One" selected></md-segmented-button>
-            <md-segmented-button value="2" icon="looks_two" label="Two"></md-segmented-button>
-            <md-segmented-button value="3" icon="looks_3" label="Three"></md-segmented-button>
-            <md-segmented-button value="4" icon="looks_4" label="Four"></md-segmented-button>
-            <md-segmented-button value="5" icon="looks_5" label="Five"></md-segmented-button>
-          </md-segmented-button-set>
+          <awc-segmented-button-set density="-3">
+            <awc-segmented-button value="1" icon="looks_one" label="One" selected></awc-segmented-button>
+            <awc-segmented-button value="2" icon="looks_two" label="Two"></awc-segmented-button>
+            <awc-segmented-button value="3" icon="looks_3" label="Three"></awc-segmented-button>
+            <awc-segmented-button value="4" icon="looks_4" label="Four"></awc-segmented-button>
+            <awc-segmented-button value="5" icon="looks_5" label="Five"></awc-segmented-button>
+          </awc-segmented-button-set>
         </div>
       </div>
     </div>
@@ -791,72 +791,72 @@ export const Customization: Story = {
   name: 'Customization',
   render: (_args, { globals }) => html`
     <style>
-      .seg-primary md-segmented-button {
+      .seg-primary awc-segmented-button {
         --md-segmented-button-outline-color: var(--md-sys-color-primary, #6750A4);
         --md-segmented-button-selected-container-color: var(--md-sys-color-primary-container, #EADDFF);
         --md-segmented-button-selected-label-color: var(--md-sys-color-on-primary-container, #21005D);
       }
-      .seg-tertiary md-segmented-button {
+      .seg-tertiary awc-segmented-button {
         --md-segmented-button-outline-color: var(--md-sys-color-tertiary, #7D5260);
         --md-segmented-button-selected-container-color: var(--md-sys-color-tertiary-container, #FFD8E4);
         --md-segmented-button-selected-label-color: var(--md-sys-color-on-tertiary-container, #31111D);
       }
-      .seg-error md-segmented-button {
+      .seg-error awc-segmented-button {
         --md-segmented-button-outline-color: var(--md-sys-color-error, #B3261E);
         --md-segmented-button-selected-container-color: var(--md-sys-color-error-container, #F9DEDC);
         --md-segmented-button-selected-label-color: var(--md-sys-color-on-error-container, #410E0B);
       }
-      .seg-sharp md-segmented-button {
+      .seg-sharp awc-segmented-button {
         --md-segmented-button-container-shape: 4px;
       }
-      .seg-large-icon md-segmented-button {
+      .seg-large-icon awc-segmented-button {
         --md-segmented-button-icon-size: 24px;
       }
     </style>
     <div style="${SECTION}">
       <p style="${HEADING}">Primary container</p>
       <div class="seg-primary">
-        <md-segmented-button-set>
-          <md-segmented-button value="day" label="${t(globals.locale, 'segmentedButton.day')}" selected></md-segmented-button>
-          <md-segmented-button value="week" label="${t(globals.locale, 'segmentedButton.week')}"></md-segmented-button>
-          <md-segmented-button value="month" label="${t(globals.locale, 'segmentedButton.month')}"></md-segmented-button>
-        </md-segmented-button-set>
+        <awc-segmented-button-set>
+          <awc-segmented-button value="day" label="${t(globals.locale, 'segmentedButton.day')}" selected></awc-segmented-button>
+          <awc-segmented-button value="week" label="${t(globals.locale, 'segmentedButton.week')}"></awc-segmented-button>
+          <awc-segmented-button value="month" label="${t(globals.locale, 'segmentedButton.month')}"></awc-segmented-button>
+        </awc-segmented-button-set>
       </div>
 
       <p style="${HEADING}">Tertiary container</p>
       <div class="seg-tertiary">
-        <md-segmented-button-set>
-          <md-segmented-button value="day" label="${t(globals.locale, 'segmentedButton.day')}" selected></md-segmented-button>
-          <md-segmented-button value="week" label="${t(globals.locale, 'segmentedButton.week')}"></md-segmented-button>
-          <md-segmented-button value="month" label="${t(globals.locale, 'segmentedButton.month')}"></md-segmented-button>
-        </md-segmented-button-set>
+        <awc-segmented-button-set>
+          <awc-segmented-button value="day" label="${t(globals.locale, 'segmentedButton.day')}" selected></awc-segmented-button>
+          <awc-segmented-button value="week" label="${t(globals.locale, 'segmentedButton.week')}"></awc-segmented-button>
+          <awc-segmented-button value="month" label="${t(globals.locale, 'segmentedButton.month')}"></awc-segmented-button>
+        </awc-segmented-button-set>
       </div>
 
       <p style="${HEADING}">Error / danger variant</p>
       <div class="seg-error">
-        <md-segmented-button-set>
-          <md-segmented-button value="low" label="${t(globals.locale, 'segmentedButton.low')}" selected></md-segmented-button>
-          <md-segmented-button value="medium" label="${t(globals.locale, 'segmentedButton.medium')}"></md-segmented-button>
-          <md-segmented-button value="high" label="${t(globals.locale, 'segmentedButton.high')}"></md-segmented-button>
-        </md-segmented-button-set>
+        <awc-segmented-button-set>
+          <awc-segmented-button value="low" label="${t(globals.locale, 'segmentedButton.low')}" selected></awc-segmented-button>
+          <awc-segmented-button value="medium" label="${t(globals.locale, 'segmentedButton.medium')}"></awc-segmented-button>
+          <awc-segmented-button value="high" label="${t(globals.locale, 'segmentedButton.high')}"></awc-segmented-button>
+        </awc-segmented-button-set>
       </div>
 
       <p style="${HEADING}">Sharp corners (--md-segmented-button-container-shape: 4px)</p>
       <div class="seg-sharp">
-        <md-segmented-button-set>
-          <md-segmented-button value="day" label="${t(globals.locale, 'segmentedButton.day')}" selected></md-segmented-button>
-          <md-segmented-button value="week" label="${t(globals.locale, 'segmentedButton.week')}"></md-segmented-button>
-          <md-segmented-button value="month" label="${t(globals.locale, 'segmentedButton.month')}"></md-segmented-button>
-        </md-segmented-button-set>
+        <awc-segmented-button-set>
+          <awc-segmented-button value="day" label="${t(globals.locale, 'segmentedButton.day')}" selected></awc-segmented-button>
+          <awc-segmented-button value="week" label="${t(globals.locale, 'segmentedButton.week')}"></awc-segmented-button>
+          <awc-segmented-button value="month" label="${t(globals.locale, 'segmentedButton.month')}"></awc-segmented-button>
+        </awc-segmented-button-set>
       </div>
 
       <p style="${HEADING}">Large icons (--md-segmented-button-icon-size: 24px)</p>
       <div class="seg-large-icon">
-        <md-segmented-button-set>
-          <md-segmented-button value="car" icon="directions_car" label="${t(globals.locale, 'segmentedButton.car')}" selected></md-segmented-button>
-          <md-segmented-button value="bus" icon="directions_bus" label="${t(globals.locale, 'segmentedButton.bus')}"></md-segmented-button>
-          <md-segmented-button value="train" icon="train" label="${t(globals.locale, 'segmentedButton.train')}"></md-segmented-button>
-        </md-segmented-button-set>
+        <awc-segmented-button-set>
+          <awc-segmented-button value="car" icon="directions_car" label="${t(globals.locale, 'segmentedButton.car')}" selected></awc-segmented-button>
+          <awc-segmented-button value="bus" icon="directions_bus" label="${t(globals.locale, 'segmentedButton.bus')}"></awc-segmented-button>
+          <awc-segmented-button value="train" icon="train" label="${t(globals.locale, 'segmentedButton.train')}"></awc-segmented-button>
+        </awc-segmented-button-set>
       </div>
     </div>
   `,
@@ -878,25 +878,25 @@ export const DarkTheme: Story = {
   render: (_args, { globals }) => html`
     <div style="${SECTION}">
       <p style="${HEADING}; color:#CAC4D0;">Single select</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="day" label="${t(globals.locale, 'segmentedButton.day')}" selected></md-segmented-button>
-        <md-segmented-button value="week" label="${t(globals.locale, 'segmentedButton.week')}"></md-segmented-button>
-        <md-segmented-button value="month" label="${t(globals.locale, 'segmentedButton.month')}"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="day" label="${t(globals.locale, 'segmentedButton.day')}" selected></awc-segmented-button>
+        <awc-segmented-button value="week" label="${t(globals.locale, 'segmentedButton.week')}"></awc-segmented-button>
+        <awc-segmented-button value="month" label="${t(globals.locale, 'segmentedButton.month')}"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}; color:#CAC4D0;">With icons</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="car" icon="directions_car" label="${t(globals.locale, 'segmentedButton.car')}" selected></md-segmented-button>
-        <md-segmented-button value="bus" icon="directions_bus" label="${t(globals.locale, 'segmentedButton.bus')}"></md-segmented-button>
-        <md-segmented-button value="train" icon="train" label="${t(globals.locale, 'segmentedButton.train')}"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="car" icon="directions_car" label="${t(globals.locale, 'segmentedButton.car')}" selected></awc-segmented-button>
+        <awc-segmented-button value="bus" icon="directions_bus" label="${t(globals.locale, 'segmentedButton.bus')}"></awc-segmented-button>
+        <awc-segmented-button value="train" icon="train" label="${t(globals.locale, 'segmentedButton.train')}"></awc-segmented-button>
+      </awc-segmented-button-set>
 
       <p style="${HEADING}; color:#CAC4D0;">Disabled</p>
-      <md-segmented-button-set>
-        <md-segmented-button value="a" label="Alpha" selected disabled></md-segmented-button>
-        <md-segmented-button value="b" label="Beta" disabled></md-segmented-button>
-        <md-segmented-button value="c" label="Gamma" disabled></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set>
+        <awc-segmented-button value="a" label="Alpha" selected disabled></awc-segmented-button>
+        <awc-segmented-button value="b" label="Beta" disabled></awc-segmented-button>
+        <awc-segmented-button value="c" label="Gamma" disabled></awc-segmented-button>
+      </awc-segmented-button-set>
     </div>
   `,
 };
@@ -909,12 +909,12 @@ export const KeyboardAndDisabled: Story = {
   render: () => html`
     <div style="${SECTION}">
       <p style="${HEADING}">Disabled segment is inert; arrow keys skip over it</p>
-      <md-segmented-button-set aria-label="Priority">
-        <md-segmented-button value="a" label="Alpha" selected></md-segmented-button>
-        <md-segmented-button value="b" label="Beta"></md-segmented-button>
-        <md-segmented-button value="c" label="Gamma" disabled></md-segmented-button>
-        <md-segmented-button value="d" label="Delta"></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set aria-label="Priority">
+        <awc-segmented-button value="a" label="Alpha" selected></awc-segmented-button>
+        <awc-segmented-button value="b" label="Beta"></awc-segmented-button>
+        <awc-segmented-button value="c" label="Gamma" disabled></awc-segmented-button>
+        <awc-segmented-button value="d" label="Delta"></awc-segmented-button>
+      </awc-segmented-button-set>
     </div>
   `,
   /** Disabled segments must not activate by pointer or keyboard, and arrow

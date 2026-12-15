@@ -8,7 +8,7 @@ test('Button optimization renames only declared private CSS properties and their
     'background: var(--_shade_old, blue); content: "var(--_shade)"; }',
     '[data-value="var(--_shade)"] { --_shade: #123456; color: var(--_shade); }',
   ].join('\n');
-  const optimized = shadowStyleOptimizer.transform(css, 'src/components/md-button/md-button.css');
+  const optimized = shadowStyleOptimizer.transform(css, 'src/components/awc-button/awc-button.css');
   assert.match(optimized, /(--_z\w+):red;[^}]+var\(--md-button-label-color,var\(\1\)\)/);
   assert.match(optimized, /var\(--_shade_old,/);
   assert.match(optimized, /content:"var\(--_shade\)"/);
@@ -18,7 +18,7 @@ test('Button optimization renames only declared private CSS properties and their
 });
 
 test('Unrelated shadow styles skip the optimizer', () => {
-  assert.equal(shadowStyleOptimizer.transform(':host { opacity: 0; }', 'md-select.css'), null);
+  assert.equal(shadowStyleOptimizer.transform(':host { opacity: 0; }', 'awc-select.css'), null);
 });
 
 test('Registered and animated custom properties retain their names and reserve their aliases', () => {
@@ -27,7 +27,7 @@ test('Registered and animated custom properties retain their names and reserve t
     ':host { --_shade: blue; --_background: red; color: var(--_shade);',
     'background: var(--_background); transition-property: --_shade; }',
   ].join('\n');
-  const optimized = shadowStyleOptimizer.transform(css, 'md-button.css');
+  const optimized = shadowStyleOptimizer.transform(css, 'awc-button.css');
   assert.match(optimized, /@property --_za/);
   assert.match(optimized, /transition-property:--_shade/);
   assert.match(optimized, /color:var\(--_shade\)/);

@@ -51,16 +51,16 @@
     "360": {
       "glyph": "_360",
       "sourceExamples": [
-        "packages/core/src/components/md-color-picker/md-color-picker.tsx"
+        "packages/core/src/components/awc-color-picker/awc-color-picker.tsx"
       ],
       "sourceFileCount": 1
     },
     "accessible": {
       "glyph": "accessible",
       "sourceExamples": [
-        "packages/core/src/components/md-fab/md-fab.tsx",
-        "packages/core/src/components/md-segmented-button/md-segmented-button.tsx",
-        "packages/core/src/components/md-split-button/md-split-button.tsx"
+        "packages/core/src/components/awc-fab/awc-fab.tsx",
+        "packages/core/src/components/awc-segmented-button/awc-segmented-button.tsx",
+        "packages/core/src/components/awc-split-button/awc-split-button.tsx"
       ],
       "sourceFileCount": 5
     },
@@ -85,40 +85,40 @@
     "animation": {
       "glyph": "animation",
       "sourceExamples": [
-        "packages/core/src/components/md-area-chart/md-area-chart.tsx",
-        "packages/core/src/components/md-bar-chart/md-bar-chart.tsx",
-        "packages/core/src/components/md-line-chart/md-line-chart.tsx"
+        "packages/core/src/components/awc-area-chart/awc-area-chart.tsx",
+        "packages/core/src/components/awc-bar-chart/awc-bar-chart.tsx",
+        "packages/core/src/components/awc-line-chart/awc-line-chart.tsx"
       ],
       "sourceFileCount": 4
     },
     "arrow_back": {
       "glyph": "arrow_back",
       "sourceExamples": [
-        "packages/core/src/components/md-search/md-search.tsx",
-        "packages/core/src/components/md-side-sheet/md-side-sheet.tsx"
+        "packages/core/src/components/awc-search/awc-search.tsx",
+        "packages/core/src/components/awc-side-sheet/awc-side-sheet.tsx"
       ],
       "sourceFileCount": 2
     },
     "arrow_drop_down": {
       "glyph": "arrow_drop_down",
       "sourceExamples": [
-        "packages/core/src/components/md-autocomplete/md-autocomplete.tsx",
-        "packages/core/src/components/md-date-picker/md-date-picker.tsx",
-        "packages/core/src/components/md-multi-select/md-multi-select.tsx"
+        "packages/core/src/components/awc-autocomplete/awc-autocomplete.tsx",
+        "packages/core/src/components/awc-date-picker/awc-date-picker.tsx",
+        "packages/core/src/components/awc-multi-select/awc-multi-select.tsx"
       ],
       "sourceFileCount": 5
     },
     "arrow_drop_up": {
       "glyph": "arrow_drop_up",
       "sourceExamples": [
-        "packages/core/src/components/md-date-picker/md-date-picker.tsx"
+        "packages/core/src/components/awc-date-picker/awc-date-picker.tsx"
       ],
       "sourceFileCount": 1
     },
     "arrow_right": {
       "glyph": "arrow_right",
       "sourceExamples": [
-        "packages/core/src/components/md-sub-menu-item/md-sub-menu-item.tsx"
+        "packages/core/src/components/awc-sub-menu-item/awc-sub-menu-item.tsx"
       ],
       "sourceFileCount": 1
     },
@@ -161,16 +161,16 @@
     "bubble": {
       "glyph": "bubble",
       "sourceExamples": [
-        "packages/core/src/components/md-step/md-step.tsx"
+        "packages/core/src/components/awc-step/awc-step.tsx"
       ],
       "sourceFileCount": 1
     },
     "bubbles": {
       "glyph": "bubbles",
       "sourceExamples": [
-        "packages/core/src/components/md-accordion-item/md-accordion-item.tsx",
-        "packages/core/src/components/md-autocomplete/md-autocomplete.tsx",
-        "packages/core/src/components/md-breadcrumb-item/md-breadcrumb-item.tsx"
+        "packages/core/src/components/awc-accordion-item/awc-accordion-item.tsx",
+        "packages/core/src/components/awc-autocomplete/awc-autocomplete.tsx",
+        "packages/core/src/components/awc-breadcrumb-item/awc-breadcrumb-item.tsx"
       ],
       "sourceFileCount": 37
     },
@@ -184,7 +184,7 @@
     "calendar_today": {
       "glyph": "calendar_today",
       "sourceExamples": [
-        "packages/core/src/components/md-date-picker/md-date-picker.tsx"
+        "packages/core/src/components/awc-date-picker/awc-date-picker.tsx"
       ],
       "sourceFileCount": 1
     },
@@ -193,16 +193,16 @@
       "sourceExamples": [
         "apps/test-html/index.html",
         "apps/test-html/src/main.ts",
-        "packages/core/src/components/md-dialog/dialog-utils.ts"
+        "packages/core/src/components/awc-dialog/awc-dialog.tsx"
       ],
       "sourceFileCount": 5
     },
     "capture": {
       "glyph": "capture",
       "sourceExamples": [
-        "packages/core/src/components/md-date-picker/md-date-picker.tsx",
-        "packages/core/src/components/md-number-field/md-number-field.tsx",
-        "packages/core/src/components/md-sub-menu-item/md-sub-menu-item.tsx"
+        "packages/core/src/components/awc-date-picker/awc-date-picker.tsx",
+        "packages/core/src/components/awc-number-field/awc-number-field.tsx",
+        "packages/core/src/components/awc-sub-menu-item/awc-sub-menu-item.tsx"
       ],
       "sourceFileCount": 5
     },
@@ -217,9 +217,9 @@
     "category": {
       "glyph": "category",
       "sourceExamples": [
-        "packages/core/src/components/md-area-chart/md-area-chart.tsx",
-        "packages/core/src/components/md-line-chart/md-line-chart.tsx",
-        "packages/core/src/components/md-sparkline/md-sparkline.tsx"
+        "packages/core/src/components/awc-area-chart/awc-area-chart.tsx",
+        "packages/core/src/components/awc-line-chart/awc-line-chart.tsx",
+        "packages/core/src/components/awc-sparkline/awc-sparkline.tsx"
       ],
       "sourceFileCount": 7
     },
@@ -227,17 +227,17 @@
       "glyph": "check",
       "sourceExamples": [
         "apps/test-angular/src/app/reactive-form.component.ts",
-        "packages/core/src/components/md-checkbox/md-checkbox.tsx",
-        "packages/core/src/components/md-list-item/md-list-item.tsx"
+        "packages/core/src/components/awc-checkbox/awc-checkbox.tsx",
+        "packages/core/src/components/awc-list-item/awc-list-item.tsx"
       ],
       "sourceFileCount": 8
     },
     "chevron_left": {
       "glyph": "chevron_left",
       "sourceExamples": [
-        "packages/core/src/components/md-date-picker/md-date-picker.tsx",
-        "packages/core/src/components/md-search/md-search.tsx",
-        "packages/core/src/components/md-table-pagination/md-table-pagination.tsx"
+        "packages/core/src/components/awc-date-picker/awc-date-picker.tsx",
+        "packages/core/src/components/awc-search/awc-search.tsx",
+        "packages/core/src/components/awc-table-pagination/awc-table-pagination.tsx"
       ],
       "sourceFileCount": 4
     },
@@ -253,18 +253,18 @@
     "chips": {
       "glyph": "chips",
       "sourceExamples": [
-        "packages/core/src/components/md-autocomplete/md-autocomplete.tsx",
-        "packages/core/src/components/md-multi-select/md-multi-select.tsx",
-        "packages/core/src/components/md-text-field/md-text-field.tsx"
+        "packages/core/src/components/awc-autocomplete/awc-autocomplete.tsx",
+        "packages/core/src/components/awc-multi-select/awc-multi-select.tsx",
+        "packages/core/src/components/awc-text-field/awc-text-field.tsx"
       ],
       "sourceFileCount": 3
     },
     "circle": {
       "glyph": "circle",
       "sourceExamples": [
-        "packages/core/src/components/md-avatar/md-avatar.tsx",
-        "packages/core/src/components/md-badge/md-badge.tsx",
-        "packages/core/src/components/md-fab-menu/md-fab-menu.tsx"
+        "packages/core/src/components/awc-avatar/awc-avatar.tsx",
+        "packages/core/src/components/awc-badge/awc-badge.tsx",
+        "packages/core/src/components/awc-fab-menu/awc-fab-menu.tsx"
       ],
       "sourceFileCount": 10
     },
@@ -280,9 +280,9 @@
     "clear": {
       "glyph": "close",
       "sourceExamples": [
-        "packages/core/src/components/md-autocomplete/md-autocomplete.tsx",
-        "packages/core/src/components/md-multi-select/md-multi-select.tsx",
-        "packages/core/src/components/md-select/md-select.tsx"
+        "packages/core/src/components/awc-autocomplete/awc-autocomplete.tsx",
+        "packages/core/src/components/awc-multi-select/awc-multi-select.tsx",
+        "packages/core/src/components/awc-select/awc-select.tsx"
       ],
       "sourceFileCount": 3
     },
@@ -290,8 +290,8 @@
       "glyph": "close",
       "sourceExamples": [
         "apps/test-vue/src/App.vue",
-        "packages/core/src/components/md-autocomplete/md-autocomplete.tsx",
-        "packages/core/src/components/md-bottom-sheet/md-bottom-sheet.tsx"
+        "packages/core/src/components/awc-autocomplete/awc-autocomplete.tsx",
+        "packages/core/src/components/awc-bottom-sheet/awc-bottom-sheet.tsx"
       ],
       "sourceFileCount": 15
     },
@@ -323,8 +323,8 @@
     "description": {
       "glyph": "description",
       "sourceExamples": [
-        "packages/core/src/components/md-step/md-step.tsx",
-        "packages/core/src/components/md-toolbar/md-toolbar.tsx"
+        "packages/core/src/components/awc-step/awc-step.tsx",
+        "packages/core/src/components/awc-toolbar/awc-toolbar.tsx"
       ],
       "sourceFileCount": 2
     },
@@ -347,7 +347,7 @@
     "distance": {
       "glyph": "distance",
       "sourceExamples": [
-        "packages/core/src/components/md-time-picker/md-time-picker.tsx",
+        "packages/core/src/components/awc-time-picker/awc-time-picker.tsx",
         "packages/core/src/utils/charts/engine/chart.ts"
       ],
       "sourceFileCount": 2
@@ -363,8 +363,8 @@
     "drag_indicator": {
       "glyph": "drag_indicator",
       "sourceExamples": [
-        "packages/core/src/components/md-accordion-item/md-accordion-item.tsx",
-        "packages/core/src/components/md-list-item/md-list-item.tsx"
+        "packages/core/src/components/awc-accordion-item/awc-accordion-item.tsx",
+        "packages/core/src/components/awc-list-item/awc-list-item.tsx"
       ],
       "sourceFileCount": 2
     },
@@ -404,7 +404,7 @@
     "equal": {
       "glyph": "equal",
       "sourceExamples": [
-        "packages/core/src/components/md-tabs/md-tabs.tsx",
+        "packages/core/src/components/awc-tabs/awc-tabs.tsx",
         "packages/core/src/utils/charts/engine/layout.ts",
         "packages/core/src/utils/charts/engine/scale.ts"
       ],
@@ -430,22 +430,22 @@
     "expand_less": {
       "glyph": "expand_less",
       "sourceExamples": [
-        "packages/core/src/components/md-organization-chart/md-organization-chart.tsx"
+        "packages/core/src/components/awc-organization-chart/awc-organization-chart.tsx"
       ],
       "sourceFileCount": 1
     },
     "expand_more": {
       "glyph": "expand_more",
       "sourceExamples": [
-        "packages/core/src/components/md-list-item/md-list-item.tsx",
-        "packages/core/src/components/md-organization-chart/md-organization-chart.tsx"
+        "packages/core/src/components/awc-list-item/awc-list-item.tsx",
+        "packages/core/src/components/awc-organization-chart/awc-organization-chart.tsx"
       ],
       "sourceFileCount": 2
     },
     "falling": {
       "glyph": "falling",
       "sourceExamples": [
-        "packages/core/src/components/md-text-field/md-text-field.tsx",
+        "packages/core/src/components/awc-text-field/awc-text-field.tsx",
         "packages/core/src/utils/charts/engine/hover.ts"
       ],
       "sourceFileCount": 2
@@ -471,14 +471,14 @@
     "first_page": {
       "glyph": "first_page",
       "sourceExamples": [
-        "packages/core/src/components/md-table-pagination/md-table-pagination.tsx"
+        "packages/core/src/components/awc-table-pagination/awc-table-pagination.tsx"
       ],
       "sourceFileCount": 1
     },
     "forward": {
       "glyph": "forward",
       "sourceExamples": [
-        "packages/core/src/components/md-date-picker/md-date-picker.tsx"
+        "packages/core/src/components/awc-date-picker/awc-date-picker.tsx"
       ],
       "sourceFileCount": 1
     },
@@ -503,7 +503,7 @@
     "gradient": {
       "glyph": "gradient",
       "sourceExamples": [
-        "packages/core/src/components/md-pie-chart/md-pie-chart.tsx",
+        "packages/core/src/components/awc-pie-chart/awc-pie-chart.tsx",
         "packages/core/src/utils/charts/engine/pie-layout.ts"
       ],
       "sourceFileCount": 2
@@ -512,15 +512,15 @@
       "glyph": "group",
       "sourceExamples": [
         "apps/test-angular/src/app/reactive-form.component.ts",
-        "packages/core/src/components/md-accordion-item/md-accordion-item.tsx",
-        "packages/core/src/components/md-accordion/md-accordion.tsx"
+        "packages/core/src/components/awc-accordion-item/awc-accordion-item.tsx",
+        "packages/core/src/components/awc-accordion/awc-accordion.tsx"
       ],
       "sourceFileCount": 17
     },
     "hearing": {
       "glyph": "hearing",
       "sourceExamples": [
-        "packages/core/src/components/md-text-field/md-text-field.tsx"
+        "packages/core/src/components/awc-text-field/awc-text-field.tsx"
       ],
       "sourceFileCount": 1
     },
@@ -538,15 +538,15 @@
       "sourceExamples": [
         "apps/test-html/index.html",
         "apps/test-react/src/App.tsx",
-        "packages/core/src/components/md-table/md-table.tsx"
+        "packages/core/src/components/awc-table/awc-table.tsx"
       ],
       "sourceFileCount": 3
     },
     "highlight": {
       "glyph": "highlight",
       "sourceExamples": [
-        "packages/core/src/components/md-pie-chart/md-pie-chart.tsx",
-        "packages/core/src/components/md-table-row/md-table-row.tsx"
+        "packages/core/src/components/awc-pie-chart/awc-pie-chart.tsx",
+        "packages/core/src/components/awc-table-row/awc-table-row.tsx"
       ],
       "sourceFileCount": 2
     },
@@ -563,8 +563,8 @@
       "glyph": "host",
       "sourceExamples": [
         "apps/test-angular/src/app/app.component.ts",
-        "packages/core/src/components/md-autocomplete/md-autocomplete.tsx",
-        "packages/core/src/components/md-button/md-button.tsx"
+        "packages/core/src/components/awc-autocomplete/awc-autocomplete.tsx",
+        "packages/core/src/components/awc-button/awc-button.tsx"
       ],
       "sourceFileCount": 16
     },
@@ -589,15 +589,15 @@
     "iframe": {
       "glyph": "iframe",
       "sourceExamples": [
-        "packages/core/src/components/md-card/md-card.tsx"
+        "packages/core/src/components/awc-card/awc-card.tsx"
       ],
       "sourceFileCount": 1
     },
     "image": {
       "glyph": "image",
       "sourceExamples": [
-        "packages/core/src/components/md-avatar/md-avatar.tsx",
-        "packages/core/src/components/md-list-item/md-list-item.tsx",
+        "packages/core/src/components/awc-avatar/awc-avatar.tsx",
+        "packages/core/src/components/awc-list-item/awc-list-item.tsx",
         "packages/core/src/utils/form.ts"
       ],
       "sourceFileCount": 3
@@ -623,7 +623,7 @@
     "iso": {
       "glyph": "exposure",
       "sourceExamples": [
-        "packages/core/src/components/md-time-picker/md-time-picker.tsx"
+        "packages/core/src/components/awc-time-picker/awc-time-picker.tsx"
       ],
       "sourceFileCount": 1
     },
@@ -646,29 +646,29 @@
     "keyboard": {
       "glyph": "keyboard",
       "sourceExamples": [
-        "packages/core/src/components/md-number-field/md-number-field.tsx",
-        "packages/core/src/components/md-time-picker/md-time-picker.tsx"
+        "packages/core/src/components/awc-number-field/awc-number-field.tsx",
+        "packages/core/src/components/awc-time-picker/awc-time-picker.tsx"
       ],
       "sourceFileCount": 2
     },
     "keyboard_arrow_down": {
       "glyph": "keyboard_arrow_down",
       "sourceExamples": [
-        "packages/core/src/components/md-split-button/md-split-button.tsx"
+        "packages/core/src/components/awc-split-button/awc-split-button.tsx"
       ],
       "sourceFileCount": 1
     },
     "keyboard_double_arrow_left": {
       "glyph": "keyboard_double_arrow_left",
       "sourceExamples": [
-        "packages/core/src/components/md-transfer-list/md-transfer-list.tsx"
+        "packages/core/src/components/awc-transfer-list/awc-transfer-list.tsx"
       ],
       "sourceFileCount": 1
     },
     "keyboard_double_arrow_right": {
       "glyph": "keyboard_double_arrow_right",
       "sourceExamples": [
-        "packages/core/src/components/md-transfer-list/md-transfer-list.tsx"
+        "packages/core/src/components/awc-transfer-list/awc-transfer-list.tsx"
       ],
       "sourceFileCount": 1
     },
@@ -684,7 +684,7 @@
     "last_page": {
       "glyph": "last_page",
       "sourceExamples": [
-        "packages/core/src/components/md-table-pagination/md-table-pagination.tsx"
+        "packages/core/src/components/awc-table-pagination/awc-table-pagination.tsx"
       ],
       "sourceFileCount": 1
     },
@@ -700,7 +700,7 @@
       "glyph": "light",
       "sourceExamples": [
         "apps/test-html/index.html",
-        "packages/core/src/components/md-pie-chart/md-pie-chart.tsx"
+        "packages/core/src/components/awc-pie-chart/awc-pie-chart.tsx"
       ],
       "sourceFileCount": 2
     },
@@ -760,7 +760,7 @@
     "menu_open": {
       "glyph": "menu_open",
       "sourceExamples": [
-        "packages/core/src/components/md-navigation-rail/md-navigation-rail.tsx"
+        "packages/core/src/components/awc-navigation-rail/awc-navigation-rail.tsx"
       ],
       "sourceFileCount": 1
     },
@@ -776,24 +776,24 @@
     "mic": {
       "glyph": "mic",
       "sourceExamples": [
-        "packages/core/src/components/md-search/md-search.tsx",
-        "packages/core/src/components/md-text-field/md-text-field.tsx"
+        "packages/core/src/components/awc-search/awc-search.tsx",
+        "packages/core/src/components/awc-text-field/awc-text-field.tsx"
       ],
       "sourceFileCount": 2
     },
     "mobile": {
       "glyph": "mobile",
       "sourceExamples": [
-        "packages/core/src/components/md-stepper/md-stepper.tsx"
+        "packages/core/src/components/awc-stepper/awc-stepper.tsx"
       ],
       "sourceFileCount": 1
     },
     "mode": {
       "glyph": "edit",
       "sourceExamples": [
-        "packages/core/src/components/md-accordion/test-utils/axe-spec.ts",
-        "packages/core/src/components/md-date-picker/md-date-picker.tsx",
-        "packages/core/src/components/md-stepper/md-stepper.tsx"
+        "packages/core/src/components/awc-accordion/test-utils/axe-spec.ts",
+        "packages/core/src/components/awc-date-picker/awc-date-picker.tsx",
+        "packages/core/src/components/awc-stepper/awc-stepper.tsx"
       ],
       "sourceFileCount": 4
     },
@@ -825,9 +825,9 @@
     "opacity": {
       "glyph": "opacity",
       "sourceExamples": [
-        "packages/core/src/components/md-color-picker/color-picker-labels.ts",
-        "packages/core/src/components/md-color-picker/md-color-picker.tsx",
-        "packages/core/src/components/md-meter/md-meter.tsx"
+        "packages/core/src/components/awc-color-picker/awc-color-picker.tsx",
+        "packages/core/src/components/awc-color-picker/color-picker-labels.ts",
+        "packages/core/src/components/awc-meter/awc-meter.tsx"
       ],
       "sourceFileCount": 9
     },
@@ -850,23 +850,23 @@
     "password": {
       "glyph": "password",
       "sourceExamples": [
-        "packages/core/src/components/md-otp-field/md-otp-field.tsx",
-        "packages/core/src/components/md-text-field/md-text-field.tsx"
+        "packages/core/src/components/awc-otp-field/awc-otp-field.tsx",
+        "packages/core/src/components/awc-text-field/awc-text-field.tsx"
       ],
       "sourceFileCount": 2
     },
     "pattern": {
       "glyph": "pattern",
       "sourceExamples": [
-        "packages/core/src/components/md-date-picker/date-utils.ts",
-        "packages/core/src/components/md-text-field/md-text-field.tsx"
+        "packages/core/src/components/awc-date-picker/date-utils.ts",
+        "packages/core/src/components/awc-text-field/awc-text-field.tsx"
       ],
       "sourceFileCount": 2
     },
     "pending": {
       "glyph": "pending",
       "sourceExamples": [
-        "packages/core/src/components/md-step/md-step.tsx",
+        "packages/core/src/components/awc-step/awc-step.tsx",
         "packages/core/src/utils/initial-motion.ts"
       ],
       "sourceFileCount": 2
@@ -874,8 +874,8 @@
     "percent": {
       "glyph": "percent",
       "sourceExamples": [
-        "packages/core/src/components/md-meter/md-meter.tsx",
-        "packages/core/src/components/md-number-field/md-number-field.tsx",
+        "packages/core/src/components/awc-meter/awc-meter.tsx",
+        "packages/core/src/components/awc-number-field/awc-number-field.tsx",
         "packages/core/src/utils/charts/engine/pie-chart.ts"
       ],
       "sourceFileCount": 3
@@ -900,7 +900,7 @@
     "pin": {
       "glyph": "pin",
       "sourceExamples": [
-        "packages/core/src/components/md-table-cell/md-table-cell.tsx"
+        "packages/core/src/components/awc-table-cell/awc-table-cell.tsx"
       ],
       "sourceFileCount": 1
     },
@@ -939,7 +939,7 @@
     "priority": {
       "glyph": "priority",
       "sourceExamples": [
-        "packages/core/src/components/md-navigation-rail-tab/md-navigation-rail-tab.tsx",
+        "packages/core/src/components/awc-navigation-rail-tab/awc-navigation-rail-tab.tsx",
         "packages/core/src/utils/overlay-lifecycle.ts"
       ],
       "sourceFileCount": 2
@@ -947,7 +947,7 @@
     "priority_high": {
       "glyph": "priority_high",
       "sourceExamples": [
-        "packages/core/src/components/md-step/md-step.tsx"
+        "packages/core/src/components/awc-step/awc-step.tsx"
       ],
       "sourceFileCount": 1
     },
@@ -970,9 +970,9 @@
     "remove": {
       "glyph": "remove",
       "sourceExamples": [
-        "packages/core/src/components/md-checkbox/md-checkbox.tsx",
-        "packages/core/src/components/md-chip/md-chip.tsx",
-        "packages/core/src/components/md-menu-item/md-menu-item.tsx"
+        "packages/core/src/components/awc-checkbox/awc-checkbox.tsx",
+        "packages/core/src/components/awc-chip/awc-chip.tsx",
+        "packages/core/src/components/awc-menu-item/awc-menu-item.tsx"
       ],
       "sourceFileCount": 6
     },
@@ -1002,18 +1002,18 @@
     "resize": {
       "glyph": "resize",
       "sourceExamples": [
-        "packages/core/src/components/md-date-picker/md-date-picker.tsx",
-        "packages/core/src/components/md-menu/md-menu.tsx",
-        "packages/core/src/components/md-sub-menu-item/md-sub-menu-item.tsx"
+        "packages/core/src/components/awc-date-picker/awc-date-picker.tsx",
+        "packages/core/src/components/awc-menu/awc-menu.tsx",
+        "packages/core/src/components/awc-sub-menu-item/awc-sub-menu-item.tsx"
       ],
       "sourceFileCount": 4
     },
     "restore": {
       "glyph": "history",
       "sourceExamples": [
-        "packages/core/src/components/md-checkbox/md-checkbox.tsx",
-        "packages/core/src/components/md-select/md-select.tsx",
-        "packages/core/src/components/md-switch/md-switch.tsx"
+        "packages/core/src/components/awc-checkbox/awc-checkbox.tsx",
+        "packages/core/src/components/awc-select/awc-select.tsx",
+        "packages/core/src/components/awc-switch/awc-switch.tsx"
       ],
       "sourceFileCount": 6
     },
@@ -1037,7 +1037,7 @@
     "schedule": {
       "glyph": "schedule",
       "sourceExamples": [
-        "packages/core/src/components/md-time-picker/md-time-picker.tsx"
+        "packages/core/src/components/awc-time-picker/awc-time-picker.tsx"
       ],
       "sourceFileCount": 1
     },
@@ -1098,7 +1098,7 @@
       "sourceExamples": [
         "apps/test-angular/src/main.ts",
         "apps/test-angular/src/tokens.css",
-        "packages/core/src/components/md-accordion-item/md-accordion-item.tsx"
+        "packages/core/src/components/awc-accordion-item/awc-accordion-item.tsx"
       ],
       "sourceFileCount": 86
     },
@@ -1114,14 +1114,14 @@
     "skeleton": {
       "glyph": "skeleton",
       "sourceExamples": [
-        "packages/core/src/components/md-table/md-table.tsx"
+        "packages/core/src/components/awc-table/awc-table.tsx"
       ],
       "sourceFileCount": 1
     },
     "sliders": {
       "glyph": "sliders",
       "sourceExamples": [
-        "packages/core/src/components/md-color-picker/md-color-picker.tsx"
+        "packages/core/src/components/awc-color-picker/awc-color-picker.tsx"
       ],
       "sourceFileCount": 1
     },
@@ -1135,8 +1135,8 @@
     "source": {
       "glyph": "topic",
       "sourceExamples": [
-        "packages/core/src/components/md-date-picker/md-date-picker.tsx",
-        "packages/core/src/components/md-transfer-list/md-transfer-list.tsx",
+        "packages/core/src/components/awc-date-picker/awc-date-picker.tsx",
+        "packages/core/src/components/awc-transfer-list/awc-transfer-list.tsx",
         "packages/core/src/utils/form-lifecycle.ts"
       ],
       "sourceFileCount": 4
@@ -1144,16 +1144,16 @@
     "spellcheck": {
       "glyph": "spellcheck",
       "sourceExamples": [
-        "packages/core/src/components/md-text-field/md-text-field.tsx"
+        "packages/core/src/components/awc-text-field/awc-text-field.tsx"
       ],
       "sourceFileCount": 1
     },
     "square": {
       "glyph": "square",
       "sourceExamples": [
-        "packages/core/src/components/md-avatar/md-avatar.tsx",
-        "packages/core/src/components/md-button-group/md-button-group.tsx",
-        "packages/core/src/components/md-button/md-button.tsx"
+        "packages/core/src/components/awc-avatar/awc-avatar.tsx",
+        "packages/core/src/components/awc-button-group/awc-button-group.tsx",
+        "packages/core/src/components/awc-button/awc-button.tsx"
       ],
       "sourceFileCount": 9
     },
@@ -1161,15 +1161,15 @@
       "glyph": "stack",
       "sourceExamples": [
         "apps/test-html/index.html",
-        "packages/core/src/components/md-area-chart/md-area-chart.tsx",
-        "packages/core/src/components/md-bar-chart/md-bar-chart.tsx"
+        "packages/core/src/components/awc-area-chart/awc-area-chart.tsx",
+        "packages/core/src/components/awc-bar-chart/awc-bar-chart.tsx"
       ],
       "sourceFileCount": 8
     },
     "star": {
       "glyph": "star",
       "sourceExamples": [
-        "packages/core/src/components/md-rating/md-rating.tsx"
+        "packages/core/src/components/awc-rating/awc-rating.tsx"
       ],
       "sourceFileCount": 1
     },
@@ -1185,9 +1185,9 @@
     "step": {
       "glyph": "step",
       "sourceExamples": [
-        "packages/core/src/components/md-area-chart/md-area-chart.tsx",
-        "packages/core/src/components/md-line-chart/md-line-chart.tsx",
-        "packages/core/src/components/md-slider/md-slider.tsx"
+        "packages/core/src/components/awc-area-chart/awc-area-chart.tsx",
+        "packages/core/src/components/awc-line-chart/awc-line-chart.tsx",
+        "packages/core/src/components/awc-slider/awc-slider.tsx"
       ],
       "sourceFileCount": 9
     },
@@ -1242,7 +1242,7 @@
     "table": {
       "glyph": "table",
       "sourceExamples": [
-        "packages/core/src/components/md-table/md-table.tsx"
+        "packages/core/src/components/awc-table/awc-table.tsx"
       ],
       "sourceFileCount": 1
     },
@@ -1259,8 +1259,8 @@
       "glyph": "tag",
       "sourceExamples": [
         "apps/test-vue/src/main.ts",
-        "packages/core/src/components/md-accordion-item/md-accordion-item.tsx",
-        "packages/core/src/components/md-accordion/md-accordion.tsx"
+        "packages/core/src/components/awc-accordion-item/awc-accordion-item.tsx",
+        "packages/core/src/components/awc-accordion/awc-accordion.tsx"
       ],
       "sourceFileCount": 85
     },
@@ -1294,8 +1294,8 @@
     "toolbar": {
       "glyph": "toolbar",
       "sourceExamples": [
-        "packages/core/src/components/md-table-toolbar/md-table-toolbar.tsx",
-        "packages/core/src/components/md-toolbar/md-toolbar.tsx"
+        "packages/core/src/components/awc-table-toolbar/awc-table-toolbar.tsx",
+        "packages/core/src/components/awc-toolbar/awc-toolbar.tsx"
       ],
       "sourceFileCount": 2
     },
@@ -1336,7 +1336,7 @@
     "uppercase": {
       "glyph": "uppercase",
       "sourceExamples": [
-        "packages/core/src/components/md-otp-field/md-otp-field.tsx",
+        "packages/core/src/components/awc-otp-field/awc-otp-field.tsx",
         "packages/core/src/index.html"
       ],
       "sourceFileCount": 2
@@ -1344,23 +1344,23 @@
     "visibility": {
       "glyph": "visibility",
       "sourceExamples": [
-        "packages/core/src/components/md-navigation-rail-tab/md-navigation-rail-tab.tsx",
-        "packages/core/src/components/md-text-field/md-text-field.tsx"
+        "packages/core/src/components/awc-navigation-rail-tab/awc-navigation-rail-tab.tsx",
+        "packages/core/src/components/awc-text-field/awc-text-field.tsx"
       ],
       "sourceFileCount": 2
     },
     "visibility_off": {
       "glyph": "visibility_off",
       "sourceExamples": [
-        "packages/core/src/components/md-text-field/md-text-field.tsx"
+        "packages/core/src/components/awc-text-field/awc-text-field.tsx"
       ],
       "sourceFileCount": 1
     },
     "warning": {
       "glyph": "warning",
       "sourceExamples": [
-        "packages/core/src/components/md-chip/md-chip.tsx",
-        "packages/core/src/components/md-meter/md-meter.tsx",
+        "packages/core/src/components/awc-chip/awc-chip.tsx",
+        "packages/core/src/components/awc-meter/awc-meter.tsx",
         "packages/core/src/utils/charts/theme.ts"
       ],
       "sourceFileCount": 4

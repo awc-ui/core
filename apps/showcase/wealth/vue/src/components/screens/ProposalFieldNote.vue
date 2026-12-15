@@ -3,8 +3,8 @@
   own — the hint (the default slot), or the error, never both.
 
   An error REPLACES the hint rather than appearing beneath it. That is the rule
-  `md-text-field` applies to its own two (and `md-date-picker` and
-  `md-time-picker` forward it), and it is the reason nothing moves when a
+  `awc-text-field` applies to its own two (and `awc-date-picker` and
+  `awc-time-picker` forward it), and it is the reason nothing moves when a
   message appears: the line was already there, holding the hint.
 
   The error's colour is the `error` ROLE via `.field-error`, not a hex and not

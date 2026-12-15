@@ -11,14 +11,14 @@ declare global {
 
 async function waitForComponent(page: Page) {
   await page.waitForFunction(() => {
-    const el = document.querySelector('md-button');
+    const el = document.querySelector('awc-button');
     return el && el.shadowRoot && el.shadowRoot.querySelector('.md-button__label');
   }, null, { timeout: 10_000 });
 }
 
-test.describe('md-button', () => {
+test.describe('awc-button', () => {
   test('renders with default filled variant', async ({ mount, page }) => {
-    const component = await mount(<md-button variant="filled">Filled</md-button>);
+    const component = await mount(<awc-button variant="filled">Filled</awc-button>);
     await waitForComponent(page);
     await expect(component).toBeVisible();
     await expect(component).toHaveClass(/md-button--filled/);
@@ -30,7 +30,7 @@ test.describe('md-button', () => {
     for (const variant of variants) {
       test(`renders ${variant} variant with correct class`, async ({ mount, page }) => {
         const component = await mount(
-          <md-button variant={variant}>{variant}</md-button>,
+          <awc-button variant={variant}>{variant}</awc-button>,
         );
         await waitForComponent(page);
         await expect(component).toBeVisible();
@@ -40,7 +40,7 @@ test.describe('md-button', () => {
   });
 
   test('fires mdClick event on click', async ({ mount, page }) => {
-    const component = await mount(<md-button variant="filled">Click me</md-button>);
+    const component = await mount(<awc-button variant="filled">Click me</awc-button>);
     await waitForComponent(page);
 
     const clicked = await component.evaluate((el) => {
@@ -55,7 +55,7 @@ test.describe('md-button', () => {
 
   test('disabled button has aria-disabled and does not fire mdClick', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled" disabled>Disabled</md-button>,
+      <awc-button variant="filled" disabled>Disabled</awc-button>,
     );
     await waitForComponent(page);
     await expect(component).toBeVisible();
@@ -73,7 +73,7 @@ test.describe('md-button', () => {
 
   test('loading button shows spinner in shadow DOM', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled" loading>Loading</md-button>,
+      <awc-button variant="filled" loading>Loading</awc-button>,
     );
     await waitForComponent(page);
     await expect(component).toBeVisible();
@@ -87,7 +87,7 @@ test.describe('md-button', () => {
 
   test('button with icon renders icon element in shadow DOM', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled" icon="add">With Icon</md-button>,
+      <awc-button variant="filled" icon="add">With Icon</awc-button>,
     );
     await waitForComponent(page);
     await expect(component).toBeVisible();
@@ -99,7 +99,7 @@ test.describe('md-button', () => {
   });
 
   test('keyboard Enter fires mdClick event', async ({ mount, page }) => {
-    const component = await mount(<md-button variant="filled">Press me</md-button>);
+    const component = await mount(<awc-button variant="filled">Press me</awc-button>);
     await waitForComponent(page);
 
     await component.evaluate((el) => {
@@ -118,7 +118,7 @@ test.describe('md-button', () => {
 
   test('keyboard Enter does NOT fire mdClick on disabled button', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled" disabled>Disabled</md-button>,
+      <awc-button variant="filled" disabled>Disabled</awc-button>,
     );
     await waitForComponent(page);
 
@@ -137,7 +137,7 @@ test.describe('md-button', () => {
   });
 
   test('button has role="button" and tabindex="0"', async ({ mount, page }) => {
-    const component = await mount(<md-button variant="filled">OK</md-button>);
+    const component = await mount(<awc-button variant="filled">OK</awc-button>);
     await waitForComponent(page);
     await expect(component).toHaveAttribute('role', 'button');
     await expect(component).toHaveAttribute('tabindex', '0');
@@ -145,14 +145,14 @@ test.describe('md-button', () => {
 
   test('disabled button has tabindex="-1"', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled" disabled>Disabled</md-button>,
+      <awc-button variant="filled" disabled>Disabled</awc-button>,
     );
     await waitForComponent(page);
     await expect(component).toHaveAttribute('tabindex', '-1');
   });
 
   test('button label is rendered via slot', async ({ mount, page }) => {
-    const component = await mount(<md-button variant="filled">Hello World</md-button>);
+    const component = await mount(<awc-button variant="filled">Hello World</awc-button>);
     await waitForComponent(page);
     const text = await component.textContent();
     expect(text?.trim()).toBe('Hello World');

@@ -26,7 +26,7 @@ import { ShellService } from '../lib/shell.service';
  * SLOT rather than the `headline` prop because the two are alternatives, and
  * the slot renders inside the same `part="title"` span the prop does — so the
  * brand keeps the app bar's own title typography and the chip simply sits next
- * to it. `md-tooltip` carries the full sentence; the chip's own label already
+ * to it. `awc-tooltip` carries the full sentence; the chip's own label already
  * says the load-bearing part.
  *
  * The trailing slot is CAPPED AT THREE elements by the component, and M3 wants
@@ -34,12 +34,12 @@ import { ShellService } from '../lib/shell.service';
  * notifications bell — Activity is a destination in the rail already.
  */
 @Component({
-  selector: 'awc-app-bar',
+  selector: 'awc-showcase-app-bar',
   standalone: true,
   styles: ':host { display: contents; }',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <md-app-bar
+    <awc-app-bar
       class="shell__appbar"
       variant="small"
       [attr.subtitle]="t('social.app.title')"
@@ -49,14 +49,14 @@ import { ShellService } from '../lib/shell.service';
     >
       <span slot="headline" class="shell__brand">
         {{ t('social.app.brand') }}
-        <md-tooltip [attr.text]="t('social.app.demoNotice')">
-          <md-chip
+        <awc-tooltip [attr.text]="t('social.app.demoNotice')">
+          <awc-chip
             [attr.label]="t('social.app.demo')"
             appearance="outlined"
             color="warning"
             icon="science"
-          ></md-chip>
-        </md-tooltip>
+          ></awc-chip>
+        </awc-tooltip>
       </span>
 
       <!-- WHO IS SIGNED IN, and nothing else. The three consoles put a
@@ -68,14 +68,14 @@ import { ShellService } from '../lib/shell.service';
         <span>{{ viewer.displayName }}</span>
         <span class="shell__handle">&#64;{{ viewer.handle }}</span>
       </div>
-      <md-avatar
+      <awc-avatar
         slot="trailing"
         [attr.src]="viewer.avatar"
         [attr.name]="viewer.displayName"
         [attr.label]="t('social.app.viewer', { name: viewer.displayName })"
         size="small"
-      ></md-avatar>
-    </md-app-bar>
+      ></awc-avatar>
+    </awc-app-bar>
   `,
 })
 export class AppBarComponent extends ShowcaseComponent {

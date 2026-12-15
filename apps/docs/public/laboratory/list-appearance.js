@@ -1,6 +1,6 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// The ten md-list and sixty-eight md-list-item source hooks (md-list.css, md-list-item.css). Field order follows
+// The ten awc-list and sixty-eight awc-list-item source hooks (awc-list.css, awc-list-item.css). Field order follows
 // the native initializers (Swift requires labelled arguments in declaration order).
 const field = (prefix, name, label, suffix, kind) => appearanceField(prefix, name, label, suffix, kind);
 export const LIST_APPEARANCE_FIELDS = Object.freeze([
@@ -85,7 +85,7 @@ export const LIST_ITEM_APPEARANCE_FIELDS = Object.freeze([
   field('list-item', 'expandButtonSize', 'Expand button size', 'expand-button-size', 'length'),
   field('list-item', 'expandChevronSize', 'Expand chevron size', 'expand-chevron-size', 'length'),
 ]);
-/** The source's typed part targets (::part names) — md-list: one, md-list-item: twenty-nine. */
+/** The source's typed part targets (::part names) — awc-list: one, awc-list-item: twenty-nine. */
 export const LIST_PARTS = Object.freeze(['drop-placeholder']);
 export const LIST_ITEM_PARTS = Object.freeze(['leading', 'avatar', 'image-wrap', 'image', 'image-selection-indicator', 'image-selection-circle', 'image-selection-check', 'leading-icon',
   'content', 'overline', 'headline', 'supporting-text', 'trailing', 'trailing-supporting-text', 'trailing-icon', 'expand-button', 'drag-handle', 'primary', 'row', 'state-layer',

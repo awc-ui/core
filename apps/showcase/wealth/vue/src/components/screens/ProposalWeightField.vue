@@ -8,7 +8,7 @@
   initial values rather than as writes that would reformat under the caret.
 
   A number with steppers and locale formatting — §5.2 rules out
-  `md-text-field type="number"` here. `style: percent` keeps the VALUE a
+  `awc-text-field type="number"` here. `style: percent` keeps the VALUE a
   fraction, which is the fixture's convention for every ratio, so 0.35 in state
   renders as 35% on screen with no multiplication anywhere.
 -->
@@ -40,7 +40,7 @@ const fieldListeners = {
 <template>
   <div class="stack weight-field">
     <AssetClassChip :asset-class="assetClass" />
-    <md-number-field
+    <awc-number-field
       v-awc="{ on: fieldListeners }"
       variant="outlined"
       :name="`weight-${assetClass}`"
@@ -56,7 +56,7 @@ const fieldListeners = {
       format-options='{"style":"percent","maximumFractionDigits":1}'
       :increment-label="c('wealth.proposal.field.weight')"
       :decrement-label="c('wealth.proposal.field.weight')"
-    ></md-number-field>
+    ></awc-number-field>
     <p class="muted">
       {{ c('wealth.table.actual') }} <Percent :value="actual" :digits="1" />
       {{ ' · ' }}

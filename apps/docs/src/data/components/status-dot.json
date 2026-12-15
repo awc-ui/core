@@ -1,5 +1,5 @@
 {
-  "tag": "md-status-dot",
+  "tag": "awc-status-dot",
   "title": "Status Dot",
   "slug": "status-dot",
   "category": "Communication",
@@ -102,7 +102,7 @@
     }
   ],
   "dependencies": [
-    "md-avatar"
+    "awc-avatar"
   ],
   "dataTypes": [],
   "callableProps": [],

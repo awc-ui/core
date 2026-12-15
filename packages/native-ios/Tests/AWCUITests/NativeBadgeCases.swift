@@ -43,14 +43,14 @@ enum NativeBadgeCases {
             let props = try JSONDecoder().decode([String: AWCValue].self, from: JSONSerialization.data(withJSONObject: source))
             let expected = (fixture["label"] as? [String: Any])?["text"] as? String ?? ""
             checkEqual(AWCNativeBadgeValue.display(properties: props), expected, source["id"] as! String)
-            let metrics = AWCNativeBadgeMetrics(node: .init(tag: "md-badge"), properties: props, appearance: .init())
+            let metrics = AWCNativeBadgeMetrics(node: .init(tag: "awc-badge"), properties: props, appearance: .init())
             checkEqual(metrics.accessibleLabel, fixture["accessibleLabel"] as? String ?? "")
         }
     }
 
     private static func testAuthoredSlotPresenceAndContentDependentPadding() {
         let blank = AWCNode(tag: "#slot-text", properties: ["text": ""], slot: "icon")
-        let node = AWCNode(tag: "md-badge", children: [blank, .init(tag: "#symbol", properties: ["name": "favorite"], slot: "icon")])
+        let node = AWCNode(tag: "awc-badge", children: [blank, .init(tag: "#symbol", properties: ["name": "favorite"], slot: "icon")])
         let metrics = AWCNativeBadgeMetrics(node: node, properties: ["icon": "error"], appearance: .init())
         checkEqual(metrics.children.count, 2)
         checkEqual(metrics.icon, "")
@@ -61,7 +61,7 @@ enum NativeBadgeCases {
         checkEqual(small.display, "")
         checkEqual(small.icon, "")
         checkEqual(small.padding, .init())
-        let empty = AWCNativeBadgeMetrics(node: .init(tag: "md-badge"), properties: [:], appearance: .init(largePadding: .init(top: 3, right: 12, bottom: 5, left: 6)))
+        let empty = AWCNativeBadgeMetrics(node: .init(tag: "awc-badge"), properties: [:], appearance: .init(largePadding: .init(top: 3, right: 12, bottom: 5, left: 6)))
         checkEqual(empty.padding, .init())
     }
 
@@ -74,7 +74,7 @@ enum NativeBadgeCases {
         for (value, inherited, height, icon) in cases {
             var properties: [String: AWCValue] = ["value": "8", "icon": "favorite"]
             properties["density"] = value
-            let metrics = AWCNativeBadgeMetrics(node: .init(tag: "md-badge"), properties: properties,
+            let metrics = AWCNativeBadgeMetrics(node: .init(tag: "awc-badge"), properties: properties,
                 appearance: .init(), inheritedDensity: inherited)
             checkEqual(Double(metrics.height), height, "Inherited density height")
             checkEqual(Double(metrics.iconSize), icon, "Inherited density icon")

@@ -50,7 +50,7 @@ export function configureCharts(root = document) {
    * This one IS safe to apply after paint: it renames a region, it does not
    * change what is drawn.
    */
-  for (const chart of root.querySelectorAll('md-bar-chart,md-line-chart,md-area-chart,md-pie-chart')) {
+  for (const chart of root.querySelectorAll('awc-bar-chart,awc-line-chart,awc-area-chart,awc-pie-chart')) {
     if (!chart.hasAttribute('label-plot')) chart.setAttribute('label-plot', t.t('wealth.chart.plotHint'));
   }
 

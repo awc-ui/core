@@ -14,7 +14,7 @@ type Tab = 'posts' | 'saved' | 'tagged';
 /**
  * Your own profile: posts, saved, tagged.
  *
- * THREE TABS, AND `md-tabs` IS THE RIGHT COMPONENT HERE — the one place in this
+ * THREE TABS, AND `awc-tabs` IS THE RIGHT COMPONENT HERE — the one place in this
  * app it is. The house rule is that destinations are a rail or a bar and never
  * tabs; these are not destinations. They are three views of the SAME thing,
  * inside one screen, with one URL.
@@ -49,15 +49,15 @@ type Tab = 'posts' | 'saved' | 'tagged';
       <awc-profile-header [summary]="summary" />
 
       <awc-panel>
-        <md-tabs variant="primary" (mdTabChange)="onTab($any($event))">
-          <md-tab value="posts" [attr.label]="t('social.panel.posts')" icon="grid_on"></md-tab>
-          <md-tab value="saved" [attr.label]="t('social.panel.saved')" icon="bookmark"></md-tab>
-          <md-tab
+        <awc-tabs variant="primary" (mdTabChange)="onTab($any($event))">
+          <awc-tab value="posts" [attr.label]="t('social.panel.posts')" icon="grid_on"></awc-tab>
+          <awc-tab value="saved" [attr.label]="t('social.panel.saved')" icon="bookmark"></awc-tab>
+          <awc-tab
             value="tagged"
             [attr.label]="t('social.panel.tagged.short')"
             icon="sell"
-          ></md-tab>
-        </md-tabs>
+          ></awc-tab>
+        </awc-tabs>
 
         <awc-post-grid [posts]="shown">
           <div empty>

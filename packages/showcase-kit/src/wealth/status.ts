@@ -1,7 +1,7 @@
 /**
  * Domain value → component vocabulary.
  *
- * `md-chip`, `md-meter`, `md-badge`, `md-status-dot` and `md-step` each take a
+ * `awc-chip`, `awc-meter`, `awc-badge`, `awc-status-dot` and `awc-step` each take a
  * fixed enumeration (`color`, `state`). Mapping wealth states onto them in ONE
  * place keeps a breached allocation the same red everywhere, and keeps the
  * mapping auditable — the alternative is a `status === 'breach' ? 'error' : …`
@@ -33,13 +33,13 @@ import type {
   Strategy,
 } from './types';
 
-/** The `color` enumeration shared by md-chip, md-meter, md-badge and md-progress-indicator. */
+/** The `color` enumeration shared by awc-chip, awc-meter, awc-badge and awc-progress-indicator. */
 export type MdColor = 'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning' | 'info';
 
-/** The `state` enumeration of md-status-dot. */
+/** The `state` enumeration of awc-status-dot. */
 export type MdDotState = 'online' | 'away' | 'busy' | 'offline' | 'invisible' | 'neutral';
 
-/** The `state` enumeration of md-step. */
+/** The `state` enumeration of awc-step. */
 export type MdStepState = 'complete' | 'active' | 'pending' | 'error';
 
 /* --------------------------------------------------------------------- KYC */
@@ -158,8 +158,8 @@ export const proposalColor: Record<ProposalStatus, MdColor> = {
 };
 
 /**
- * `md-step` has four states and the fixture has four, but they are not the same
- * four: a proposal step that is `current` is `md-step`'s `active`, and a
+ * `awc-step` has four states and the fixture has four, but they are not the same
+ * four: a proposal step that is `current` is `awc-step`'s `active`, and a
  * `blocked` one is its `error`.
  */
 export const stepState: Record<StepState, MdStepState> = {

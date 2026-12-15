@@ -1,5 +1,5 @@
 {
-  "tag": "md-line-chart",
+  "tag": "awc-line-chart",
   "title": "Line Chart",
   "slug": "line-chart",
   "category": "Charts",
@@ -428,7 +428,7 @@
     },
     {
       "name": "zoom-slider",
-      "description": "The md-slider itself"
+      "description": "The awc-slider itself"
     },
     {
       "name": "zoom-pan",
@@ -522,11 +522,11 @@
     },
     {
       "name": "--md-line-chart-zoom-track-color",
-      "description": "Zoom slider track colour (md-slider inactive track)"
+      "description": "Zoom slider track colour (awc-slider inactive track)"
     },
     {
       "name": "--md-line-chart-zoom-window-color",
-      "description": "Zoom slider selected-window colour (md-slider active track)"
+      "description": "Zoom slider selected-window colour (awc-slider active track)"
     },
     {
       "name": "--md-line-chart-zoom-handle-color",
@@ -538,8 +538,8 @@
     }
   ],
   "dependencies": [
-    "md-slider",
-    "md-progress-indicator"
+    "awc-slider",
+    "awc-progress-indicator"
   ],
   "dataTypes": [
     {
@@ -567,7 +567,7 @@
       "name": "MdChartAxis",
       "kind": "interface",
       "extends": "",
-      "body": "  /** Tick label values (category axis) or [min, max] hints (value axis). */\n  data?: MdChartAxisValue[];\n  /** Axis scale type. Defaults to `category` for x, `value` for y. */\n  scale?: MdChartScaleType;\n  /** Axis label rendered at the start/end of the axis. */\n  label?: string;\n  /** Force min — useful for fixed-scale comparisons across charts. */\n  min?: number;\n  /** Force max. */\n  max?: number;\n  /**\n   * Format tick labels. Receives the raw value; returns the\n   * string to render. Default formats numbers with the user's\n   * locale, dates with `toLocaleDateString`, and categories as-is.\n   */\n  valueFormatter?: (value: MdChartAxisValue) => string;\n  /** Shaded ranges drawn behind the data, measured on this axis. */\n  bands?: MdChartAxisBand[];\n  /**\n   * Ranges cut out of this axis, so far-apart clusters both stay readable.\n   * Data inside a cut is not drawn and the line splits there.\n   */\n  breaks?: MdChartAxisBreaks;\n  /** Hide tick labels (still renders the axis line). */\n  hideTicks?: boolean;\n  /** Hide the axis line + ticks entirely. */\n  hidden?: boolean;\n  /** Draw this axis' own line (the frame edge). Default `true`; `false` keeps the\n   *  ticks + gridlines but drops the line itself — a cleaner look for e.g. a\n   *  force diagram that reads off the gridlines alone. */\n  axisLine?: boolean;\n  /** Inversion — useful for waterfall / mortality / depth charts. */\n  reverse?: boolean;\n  /** For a multi-axis chart (`yAxes`): which side this value axis stacks on.\n   *  Default: the first axis goes left, the rest go right. */\n  position?: 'left' | 'right';\n  /** Axis colour — tints this axis' line, tick labels and title. An MD3 role\n   *  (e.g. `'primary'`) or a raw CSS colour. Defaults to the themed axis colour\n   *  (the same muted grey as the x-axis). */\n  color?: MdChartColorRole | string;\n  /**\n   * Rotate this axis' tick labels by this many degrees. Negative leans the text\n   * up to the right with its end under the tick — the convention for names too\n   * long to sit upright without colliding. Upright labels that don't fit their\n   * own band are truncated with an ellipsis instead.\n   *\n   * Read by `md-bar-chart` for the category axis of a vertical chart.\n   */\n  labelRotation?: number;\n  /**\n   * Repeat this axis' tick labels in the opposite gutter as well. A population\n   * pyramid is the case it exists for: the rows run out from a centre line in\n   * both directions, so a name printed on one side only sits a long way from\n   * half the data it names.\n   *\n   * Read by `md-bar-chart` for the category axis of a horizontal chart.\n   */\n  mirrorLabels?: boolean;\n  /** Stroke style for this axis' own line and tick marks. Default `'solid'`. */\n  dash?: MdChartLineStyle;\n  /**\n   * Stroke style for the gridlines this axis' ticks draw across the plot —\n   * horizontal ones for a y axis, vertical ones for an x axis. Default\n   * `'solid'`; `'dashed'` / `'dotted'` let the grid recede behind the data.\n   * Needs the matching `grid` mode on the chart to be on.\n   */\n  gridDash?: MdChartLineStyle;"
+      "body": "  /** Tick label values (category axis) or [min, max] hints (value axis). */\n  data?: MdChartAxisValue[];\n  /** Axis scale type. Defaults to `category` for x, `value` for y. */\n  scale?: MdChartScaleType;\n  /** Axis label rendered at the start/end of the axis. */\n  label?: string;\n  /** Force min — useful for fixed-scale comparisons across charts. */\n  min?: number;\n  /** Force max. */\n  max?: number;\n  /**\n   * Format tick labels. Receives the raw value; returns the\n   * string to render. Default formats numbers with the user's\n   * locale, dates with `toLocaleDateString`, and categories as-is.\n   */\n  valueFormatter?: (value: MdChartAxisValue) => string;\n  /** Shaded ranges drawn behind the data, measured on this axis. */\n  bands?: MdChartAxisBand[];\n  /**\n   * Ranges cut out of this axis, so far-apart clusters both stay readable.\n   * Data inside a cut is not drawn and the line splits there.\n   */\n  breaks?: MdChartAxisBreaks;\n  /** Hide tick labels (still renders the axis line). */\n  hideTicks?: boolean;\n  /** Hide the axis line + ticks entirely. */\n  hidden?: boolean;\n  /** Draw this axis' own line (the frame edge). Default `true`; `false` keeps the\n   *  ticks + gridlines but drops the line itself — a cleaner look for e.g. a\n   *  force diagram that reads off the gridlines alone. */\n  axisLine?: boolean;\n  /** Inversion — useful for waterfall / mortality / depth charts. */\n  reverse?: boolean;\n  /** For a multi-axis chart (`yAxes`): which side this value axis stacks on.\n   *  Default: the first axis goes left, the rest go right. */\n  position?: 'left' | 'right';\n  /** Axis colour — tints this axis' line, tick labels and title. An MD3 role\n   *  (e.g. `'primary'`) or a raw CSS colour. Defaults to the themed axis colour\n   *  (the same muted grey as the x-axis). */\n  color?: MdChartColorRole | string;\n  /**\n   * Rotate this axis' tick labels by this many degrees. Negative leans the text\n   * up to the right with its end under the tick — the convention for names too\n   * long to sit upright without colliding. Upright labels that don't fit their\n   * own band are truncated with an ellipsis instead.\n   *\n   * Read by `awc-bar-chart` for the category axis of a vertical chart.\n   */\n  labelRotation?: number;\n  /**\n   * Repeat this axis' tick labels in the opposite gutter as well. A population\n   * pyramid is the case it exists for: the rows run out from a centre line in\n   * both directions, so a name printed on one side only sits a long way from\n   * half the data it names.\n   *\n   * Read by `awc-bar-chart` for the category axis of a horizontal chart.\n   */\n  mirrorLabels?: boolean;\n  /** Stroke style for this axis' own line and tick marks. Default `'solid'`. */\n  dash?: MdChartLineStyle;\n  /**\n   * Stroke style for the gridlines this axis' ticks draw across the plot —\n   * horizontal ones for a y axis, vertical ones for an x axis. Default\n   * `'solid'`; `'dashed'` / `'dotted'` let the grid recede behind the data.\n   * Needs the matching `grid` mode on the chart to be on.\n   */\n  gridDash?: MdChartLineStyle;"
     },
     {
       "name": "Tick",

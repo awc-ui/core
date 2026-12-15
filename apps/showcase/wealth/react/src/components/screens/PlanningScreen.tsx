@@ -18,8 +18,8 @@
  * produced the fixture's own `projectedAmount`. Every number this screen shows
  * comes back out of that call. Nothing is added, subtracted, divided or
  * compared against a threshold in this file: where a ratio is wanted, the
- * component is given `value` and `max` and works it out itself (`md-meter`,
- * `md-progress-indicator`), which is exactly what those two props are for.
+ * component is given `value` and `max` and works it out itself (`awc-meter`,
+ * `awc-progress-indicator`), which is exactly what those two props are for.
  *
  * WHY THE SCENARIO CARRIES A SYNTHETIC ID. `goalProjection` memoises on
  * `goal.id`, so a modified goal reusing its own id would be served the
@@ -43,7 +43,7 @@
  * ────────────────────────────────────────────────────────────────────────────
  * COMPONENT DECISIONS
  *
- * `md-meter` vs `md-progress-indicator` is the load-bearing one, and both
+ * `awc-meter` vs `awc-progress-indicator` is the load-bearing one, and both
  * manuals draw the line in the same place: a meter is a STATE ("how full"), a
  * progress indicator is an ACTIVITY ("how far along"). So funding — the goal's
  * own funded percentage, and the scenario's projection against its target — is
@@ -52,27 +52,27 @@
  * job with a measurable position, which is the progress indicator's canonical
  * case, one indicator per activity.
  *
- * `md-loading-indicator` is wired to React's deferred render, not to a timer.
+ * `awc-loading-indicator` is wired to React's deferred render, not to a timer.
  * The sliders update at pointer speed; the projection, the chart and the
  * readout are recomputed as a deferred value, and the indicator appears exactly
  * while that work has not landed. On a fast machine it will rarely be seen —
  * which is the correct behaviour for an honest loading state, and the reason it
  * is not faked with a delay.
  *
- * `md-color-picker` is `variant="inline"` inside an accordion panel rather than
- * a popover: the panel surface is an `md-card`, which clips, and a popover
- * anchored inside one is asking to be sliced in half the way `md-badge` was.
+ * `awc-color-picker` is `variant="inline"` inside an accordion panel rather than
+ * a popover: the panel surface is an `awc-card`, which clips, and a popover
+ * anchored inside one is asking to be sliced in half the way `awc-badge` was.
  * It earns its place because the kit has no goal-type palette — `status.ts`
  * gives asset classes one (`ASSET_CLASS_PALETTE`) and objectives none — so the
  * category's colour in the chart legend is genuinely the reader's to assign.
  * `presets` are read from the live theme tokens, so the house colours are one
  * tap away and follow the dock's accent preset.
  *
- * The goal cards are NOT `interactive`. `md-card`'s manual is explicit: a card
+ * The goal cards are NOT `interactive`. `awc-card`'s manual is explicit: a card
  * whose content holds a focusable control (these hold chips) drops
  * `role="button"` and its tabindex, leaving mouse-only activation and no
  * keyboard path. Either the card is the control or its children are — so
- * selection is an `md-select` naming the objective, which is one labelled
+ * selection is an `awc-select` naming the objective, which is one labelled
  * control instead of twelve identically-named ones.
  */
 
@@ -110,7 +110,7 @@ import './planning.css';
 
 /* --------------------------------------------------------------- constants */
 
-/** `md-select`'s empty value means "nothing chosen", so the "all" row needs one of its own. */
+/** `awc-select`'s empty value means "nothing chosen", so the "all" row needs one of its own. */
 const ALL = 'all';
 
 /**
@@ -133,7 +133,7 @@ const SORT_OPTIONS: { value: NonNullable<GoalFilter['sortBy']>; labelKey: string
 ];
 
 /**
- * The theme roles offered as colour presets, in the order `md-color-picker`
+ * The theme roles offered as colour presets, in the order `awc-color-picker`
  * shows them. Role NAMES, not colours — they are resolved from the live token
  * sheet at render time, so the swatches follow the dock's accent preset and
  * dark mode instead of freezing a hex into this file.
@@ -464,7 +464,7 @@ export function PlanningScreen() {
       })}
       skeleton={<PlanningSkeleton label={t('wealth.screen.planning.title')} />}
       aside={
-        <md-chip
+        <awc-chip
           variant="assist"
           appearance="outlined"
           icon="event"
@@ -528,29 +528,29 @@ export function PlanningScreen() {
             value={householdId}
             onChange={setHouseholdId}
           >
-            <md-select-option value={ALL}>{t('wealth.common.all')}</md-select-option>
+            <awc-select-option value={ALL}>{t('wealth.common.all')}</awc-select-option>
             {households.map((household) => (
-              <md-select-option key={household.id} value={household.id}>
+              <awc-select-option key={household.id} value={household.id}>
                 {household.name}
-              </md-select-option>
+              </awc-select-option>
             ))}
           </SelectField>
 
           <SelectField label={t('wealth.table.type')} value={type} onChange={setType}>
-            <md-select-option value={ALL}>{t('wealth.common.all')}</md-select-option>
+            <awc-select-option value={ALL}>{t('wealth.common.all')}</awc-select-option>
             {typeOptions.map((value) => (
-              <md-select-option key={value} value={value}>
+              <awc-select-option key={value} value={value}>
                 {t(`wealth.goalType.${value}`)}
-              </md-select-option>
+              </awc-select-option>
             ))}
           </SelectField>
 
           <SelectField label={t('wealth.table.status')} value={status} onChange={setStatus}>
-            <md-select-option value={ALL}>{t('wealth.common.all')}</md-select-option>
+            <awc-select-option value={ALL}>{t('wealth.common.all')}</awc-select-option>
             {statusOptions.map((value) => (
-              <md-select-option key={value} value={value}>
+              <awc-select-option key={value} value={value}>
                 {t(`wealth.goalStatus.${value}`)}
-              </md-select-option>
+              </awc-select-option>
             ))}
           </SelectField>
 
@@ -560,9 +560,9 @@ export function PlanningScreen() {
             onChange={(value) => setSortBy(value as NonNullable<GoalFilter['sortBy']>)}
           >
             {SORT_OPTIONS.map((option) => (
-              <md-select-option key={option.value} value={option.value}>
+              <awc-select-option key={option.value} value={option.value}>
                 {t(option.labelKey)}
-              </md-select-option>
+              </awc-select-option>
             ))}
           </SelectField>
 
@@ -604,7 +604,7 @@ export function PlanningScreen() {
                     — a spinner that moves the controls it is reporting on. */}
                 <span className="plan-busy" aria-hidden={!recomputing}>
                   {recomputing ? (
-                    <md-loading-indicator label={t('wealth.panel.projection')} />
+                    <awc-loading-indicator label={t('wealth.panel.projection')} />
                   ) : null}
                 </span>
                 <SelectField
@@ -614,9 +614,9 @@ export function PlanningScreen() {
                   fullWidth={false}
                 >
                   {filtered.map((goal) => (
-                    <md-select-option key={goal.id} value={goal.id}>
+                    <awc-select-option key={goal.id} value={goal.id}>
                       {`${t(goal.typeKey)} · ${goal.householdName}`}
-                    </md-select-option>
+                    </awc-select-option>
                   ))}
                 </SelectField>
                 {compact ? (
@@ -697,7 +697,7 @@ export function PlanningScreen() {
                 * borrowing the baseline's colour would claim a verdict nothing
                 * computed.
                 */}
-              <md-meter
+              <awc-meter
                 value={scenarioProjected}
                 min="0"
                 max={selected.targetAmount}
@@ -719,8 +719,8 @@ export function PlanningScreen() {
 
           <div className="stack">
             <Panel>
-              <md-accordion variant="outlined" heading-level="3" default-expanded="0">
-                <md-accordion-item
+              <awc-accordion variant="outlined" heading-level="3" default-expanded="0">
+                <awc-accordion-item
                   headline={t('wealth.goal.assumedGrowth', {
                     value: t.formatPercent(selected.assumedAnnualGrowth, {
                       maximumFractionDigits: 1,
@@ -760,11 +760,11 @@ export function PlanningScreen() {
                     </bdi>
                   </p>
                   <p className="muted">{t('wealth.common.since', { date: t.formatDate(selected.createdDate, 'medium') })}</p>
-                </md-accordion-item>
+                </awc-accordion-item>
 
                 <MandateAssumptions householdId={selected.householdId} t={t} />
 
-                <md-accordion-item headline={t(selected.typeKey)} icon="palette">
+                <awc-accordion-item headline={t(selected.typeKey)} icon="palette">
                   {/*
                     * The category's colour in the chart legend.
                     *
@@ -776,7 +776,7 @@ export function PlanningScreen() {
                     * hex field stays on because a swatch alone is not an
                     * accessible carrier of the value.
                     */}
-                  <md-color-picker
+                  <awc-color-picker
                     ref={pickerRef}
                     class="plan-picker"
                     variant="inline"
@@ -786,8 +786,8 @@ export function PlanningScreen() {
                     presets={presets.join(',')}
                     aria-label={t(selected.typeKey)}
                   />
-                </md-accordion-item>
-              </md-accordion>
+                </awc-accordion-item>
+              </awc-accordion>
             </Panel>
 
             <Panel
@@ -822,7 +822,7 @@ export function PlanningScreen() {
          * and Escape — and all four emit `mdClose`, which is what the state
          * below listens to.
          */
-        <md-bottom-sheet
+        <awc-bottom-sheet
           ref={sheetRef}
           open={flag(sheetOpen)}
           variant="standard"
@@ -832,7 +832,7 @@ export function PlanningScreen() {
           top-divider
         >
           <div className="plan-sheet-body">{controls}</div>
-        </md-bottom-sheet>
+        </awc-bottom-sheet>
       ) : null}
     </Screen>
   );
@@ -862,7 +862,7 @@ export function PlanningScreen() {
  * panel inset, a 14px head and the 12px gap under it — so each `height` below
  * is the real block MINUS 90. That is why they are not round numbers.
  *
- * ONE ANNOUNCEMENT. `md-skeleton` is a polite live region by default, so a
+ * ONE ANNOUNCEMENT. `awc-skeleton` is a polite live region by default, so a
  * screenful of them is a dozen announcements for one event. The first KPI tile
  * carries the screen's name and is the only one that speaks.
  */

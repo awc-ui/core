@@ -3,7 +3,7 @@ import SwiftUI
 extension AWCNativeView {
     var divider: some View { AWCNativeDividerView(nodeID: node.id, properties: local, theme: theme) }
     @ViewBuilder var badge: some View {
-        if node.tag == "md-badge" {
+        if node.tag == "awc-badge" {
             AWCNativeBadgeView(node: node, properties: local, theme: theme, child: { child($0) })
         } else {
             statusDot
@@ -18,8 +18,8 @@ extension AWCNativeView {
     }
     var progress: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if (b("showLabel") || node.tag == "md-loading-indicator") && !label.isEmpty { Text(label).font(.caption) }
-            if b("indeterminate") || node.tag == "md-loading-indicator" { ProgressView().controlSize(.large) }
+            if (b("showLabel") || node.tag == "awc-loading-indicator") && !label.isEmpty { Text(label).font(.caption) }
+            if b("indeterminate") || node.tag == "awc-loading-indicator" { ProgressView().controlSize(.large) }
             else if s("variant") == "circular" {
                 ZStack {
                     Circle().stroke(theme.primary.opacity(0.15), lineWidth: CGFloat(n("thickness", 6)))
@@ -31,9 +31,9 @@ extension AWCNativeView {
                 if b("showValue") { Text(s("valueText", "\(Int(fraction * 100))%")).font(.caption.monospacedDigit()) }
             }
         }.accessibilityLabel(label).accessibilityValue("\(Int(fraction * 100)) percent")
-        .onChange(of: b("complete") || fraction >= 1) { _, complete in if complete && node.tag == "md-progress-indicator" { emit("mdComplete") } }
+        .onChange(of: b("complete") || fraction >= 1) { _, complete in if complete && node.tag == "awc-progress-indicator" { emit("mdComplete") } }
     }
-    var fraction: Double { min(1, max(0, (n("value") - n("min")) / max(0.0001, n("max", node.tag == "md-meter" ? 1 : 1) - n("min")))) }
+    var fraction: Double { min(1, max(0, (n("value") - n("min")) / max(0.0001, n("max", node.tag == "awc-meter" ? 1 : 1) - n("min")))) }
     var card: some View {
         VStack(alignment: .leading, spacing: spacing) {
             content("media"); content("headline"); content(); content("supporting-text"); content("actions")

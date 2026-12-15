@@ -42,21 +42,21 @@ export function composer(t, viewer) {
         </span>
       </div>
 
-      <md-text-field${attrs({
+      <awc-text-field${attrs({
         class: 'composer__body',
         variant: 'outlined',
         label: t('community.panel.compose'),
         multiline: 'auto-grow',
         rows: '3',
         'full-width': true,
-      })}></md-text-field>
+      })}></awc-text-field>
 
       <div class="composer__foot">
         <!-- Four audiences as filter chips rather than a select: each needs a
              sentence of explanation, and a select hides them behind the one
              that happens to be chosen. -->
         ${AUDIENCES.map(
-          (option) => html`<md-chip${attrs({
+          (option) => html`<awc-chip${attrs({
             class: 'composer__audience',
             variant: 'filter',
             appearance: 'outlined',
@@ -66,20 +66,20 @@ export function composer(t, viewer) {
             'data-audience': option.value,
             'data-icon': audienceIcon[option.value],
             'data-label': t(option.labelKey),
-          })}></md-chip>`,
+          })}></awc-chip>`,
         )}
         <span class="composer__spacer"></span>
-        <md-button${attrs({ class: 'composer__cancel', variant: 'text' })}>${t(
+        <awc-button${attrs({ class: 'composer__cancel', variant: 'text' })}>${t(
           'community.action.cancel',
-        )}</md-button>
-        <md-button${attrs({
+        )}</awc-button>
+        <awc-button${attrs({
           class: 'composer__post',
           variant: 'filled',
           icon: 'send',
           'soft-disabled': true,
           'data-msg': t('community.msg.posted'),
           'data-need': t('community.hint.needBody'),
-        })}>${t('community.action.post')}</md-button>
+        })}>${t('community.action.post')}</awc-button>
       </div>
     </div></template>`;
 }

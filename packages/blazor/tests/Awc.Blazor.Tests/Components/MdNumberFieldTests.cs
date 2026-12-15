@@ -28,8 +28,8 @@ public sealed class MdNumberFieldTests : BunitContext
         Assert.Null(typeof(MdNumberField<double>).GetCustomAttribute<ExperimentalAttribute>());
         field.WaitForAssertion(() => Assert.Equal(new AwcUiStrings().Slow, field.Find("[data-awc-catalog-status][role=status]").TextContent));
         var shell = field.Find("awc-shell");
-        Assert.NotNull(shell.QuerySelector("md-number-field[data-awc-catalog-pending]"));
-        Assert.Equal("md-number-field", shell.GetAttribute("data-awc-kind"));
+        Assert.NotNull(shell.QuerySelector("awc-number-field[data-awc-catalog-pending]"));
+        Assert.Equal("awc-number-field", shell.GetAttribute("data-awc-kind"));
         Assert.False(shell.HasAttribute("data-awc-attach"));
         Assert.DoesNotContain("123.456", field.Markup);
     }

@@ -9,12 +9,12 @@
 
   THREE DECISIONS WORTH KNOWING, all forced by a component manual:
 
-    1. THE SCREEN HAS NO `md-toolbar`. `md-fab-menu`'s manual (and M3) say not
+    1. THE SCREEN HAS NO `awc-toolbar`. `awc-fab-menu`'s manual (and M3) say not
        to pair a FAB menu with a toolbar or a navigation rail. The screen's
        actions live where they belong anyway — the table's filters in
-       `md-table-toolbar`, the period picker in the chart panel's head — and
+       `awc-table-toolbar`, the period picker in the chart panel's head — and
        the quick-actions FAB is rendered ONLY below the rail breakpoint, where
-       `app.css` takes the rail out of the DOM and `md-navigation-bar` (a
+       `app.css` takes the rail out of the DOM and `awc-navigation-bar` (a
        FAB's proper companion) takes its place.
 
     2. THE DONUT'S SLICE COLOURS ARE TOKEN REFERENCES, PASSED AS-IS. The
@@ -23,7 +23,7 @@
        probe hook needed here.
 
     3. THE DONUT IS NOT the shared `Chart` wrapper's default path.
-       `md-pie-chart`'s data prop is `data`, not `series` — the one chart in
+       `awc-pie-chart`'s data prop is `data`, not `series` — the one chart in
        the library that differs — so it is hand-wired below with the same
        `objectProps` action the wrapper is built on.
 
@@ -152,7 +152,7 @@
    * THE BENCHMARK IS DASHED, and that is not decoration: the palette's first
    * two roles sit close together in dark mode, and the stroke style is a
    * second carrier beside the legend. Typed past the narrow `ChartSeries`
-   * because `dash` is a real per-series option of `md-line-chart` the shared
+   * because `dash` is a real per-series option of `awc-line-chart` the shared
    * type does not carry yet — widening it HERE keeps the shared file out of
    * this screen's diff.
    */
@@ -169,7 +169,7 @@
   /* ----------------------------------------------------------------- donut */
 
   /*
-   * `md-pie-chart`, wired by hand: its data prop is `data`, not `series`, so
+   * `awc-pie-chart`, wired by hand: its data prop is `data`, not `series`, so
    * the shared wrapper (which assigns `series`) would render an empty ring.
    * `objectProps` is the same primitive the wrapper is built on — nothing is
    * being worked around, only a different prop name honoured.
@@ -199,7 +199,7 @@
 
   /*
    * A custom element's `href` is the BROWSER's link, not the router's.
-   * `md-list-item type="link"` renders a real anchor inside its shadow root —
+   * `awc-list-item type="link"` renders a real anchor inside its shadow root —
    * right, because it gives the row a URL to copy and a ⌘-click that opens a
    * tab — but a plain click would walk the whole document out of the SPA.
    * `composedPath()` is the only way to find the row across the shadow
@@ -211,7 +211,7 @@
       .composedPath()
       .find(
         (node): node is HTMLElement =>
-          node instanceof HTMLElement && node.tagName === 'MD-LIST-ITEM',
+          node instanceof HTMLElement && node.tagName === 'AWC-LIST-ITEM',
       );
     const href = item?.getAttribute('href');
     if (!href) return;
@@ -225,7 +225,7 @@
 
   /*
    * The compact-width primary action: one FAB that fans out into three.
-   * COMPACT-ONLY because `md-fab-menu`'s manual says not to pair a FAB menu
+   * COMPACT-ONLY because `awc-fab-menu`'s manual says not to pair a FAB menu
    * with a toolbar or a navigation rail — above 900px this app HAS a rail,
    * and that rail already carries the one FAB M3 allows there. The `{#if}`
    * gate MOUNTS and unmounts the cluster (never merely hides it), the same
@@ -259,7 +259,7 @@
    * `mdClick` from an item carries NO detail — the pressed row is
    * `event.target` even from a listener on the menu, because the event
    * bubbles and is composed. The route rides on a data attribute rather than
-   * a prop: `md-fab-menu-item` has no `value`, and `dataset` reads it back
+   * a prop: `awc-fab-menu-item` has no `value`, and `dataset` reads it back
    * without coupling to the component. The menu closes itself and returns
    * focus to the FAB; calling `close()` from here is the documented
    * anti-pattern. `navigate()` takes an UNPREFIXED path and adds the mount
@@ -279,7 +279,7 @@
   })}
   crumbs={crumbsFor($pathname)}
 >
-  <md-chip
+  <awc-chip
     slot="aside"
     variant="assist"
     appearance="outlined"
@@ -289,7 +289,7 @@
       total: totals.clientCount,
     })}
     title="{$t('wealth.kpi.households')} / {$t('wealth.kpi.clients')}"
-  ></md-chip>
+  ></awc-chip>
 
   <!-- ------------------------------------------------------------ KPI row -->
   <section class="kpi-grid">
@@ -339,7 +339,7 @@
 
     <!-- No sparkline: there is no history behind these two counts in the
          fixture, and drawing a flat line would invent one. `trailing` is a
-         `Count` chip rather than an `md-badge`, which would anchor to the
+         `Count` chip rather than an `awc-badge`, which would anchor to the
          card's corner and be clipped in half — see `bits/Count.svelte`. -->
     <KpiTile label={$t('wealth.kpi.driftBreaches')} hint={$t('wealth.kpi.kycReviewDue')} color="error">
       <Num slot="value" value={totals.driftBreachCount} />
@@ -356,25 +356,25 @@
         months: windowReturn.months,
       })}
     >
-      <md-segmented-button-set slot="actions" aria-label={perfTitle} on:mdChange={onPeriodChange}>
+      <awc-segmented-button-set slot="actions" aria-label={perfTitle} on:mdChange={onPeriodChange}>
         {#each PERIODS as period (period)}
           <!-- `label`, never slotted text: slotted label content is read once
                before the first render, so a translated string arriving later
                would never make it into the segment. -->
-          <md-segmented-button
+          <awc-segmented-button
             value={String(period)}
             label={$t('wealth.unit.months', { value: period })}
             selected={period === months || undefined}
-          ></md-segmented-button>
+          ></awc-segmented-button>
         {/each}
-      </md-segmented-button-set>
+      </awc-segmented-button-set>
 
       <!-- The chart carries no `label` of its own — the panel above already
            says it, and two headings for one figure is worse than one.
            `summary` replaces the generated English aria-label so the figure
            is still named, in the reader's language. -->
       <Chart
-        tag="md-line-chart"
+        tag="awc-line-chart"
         series={perfSeries}
         xAxis={{ data: visible.map((p) => $t.formatDate(p.date, 'monthYear')), scale: 'category' }}
         yAxis={{ label: perfTitle, min: GROWTH_FLOOR }}
@@ -387,7 +387,7 @@
         summary={$t('chart.summary.line', { label: perfTitle, count: 2 })}
       />
 
-      <md-divider></md-divider>
+      <awc-divider></awc-divider>
 
       <!-- The numbers the curve is being read for, and the reason the picker
            is not decoration: all three come from `returnWindow()` for the
@@ -416,7 +416,7 @@
            writes into the DOM — because a legend is already naming the
            slices, and the label the chart would draw inside them is a
            nine-digit euro amount that does not fit in a 4% wedge. -->
-      <md-pie-chart
+      <awc-pie-chart
         use:objectProps={donutProps}
         locale={$state.locale}
         label-plot={$t('wealth.chart.plotHint')}
@@ -434,7 +434,7 @@
           <br />
           {$t('wealth.kpi.aum.short')}
         </div>
-      </md-pie-chart>
+      </awc-pie-chart>
     </Panel>
   </section>
 
@@ -450,17 +450,17 @@
     <Panel title={$t('wealth.table.drift')}>
       <div class="stack">
         {#each allocRows as row (row.assetClass)}
-          <!-- `md-card`, not a `<div>` with a border: `variant="outlined"` is
+          <!-- `awc-card`, not a `<div>` with a border: `variant="outlined"` is
                exactly what the old hand-rolled rule was, with the component's
                density scale, RTL-safe logical padding and state layer. The
                class carries nothing but the internal stack. -->
-          <md-card variant="outlined" full-width class="alloc-row">
+          <awc-card variant="outlined" full-width class="alloc-row">
             <div class="alloc-row__head">
               <h3 class="alloc-row__name">{$t(row.assetClassKey)}</h3>
               <Chip kind="allocation" value={row.status} />
             </div>
 
-            <!-- `md-meter`, not `md-progress-indicator`: this is a STATE (how
+            <!-- `awc-meter`, not `awc-progress-indicator`: this is a STATE (how
                  far from target), not an activity. Colour is never the only
                  signal — the signed text beside the label carries direction. -->
             <DriftMeter drift={row.drift} />
@@ -476,7 +476,7 @@
                 {$t('wealth.table.rebalance')} <Signed value={row.rebalanceAmount} compact />
               </span>
             </div>
-          </md-card>
+          </awc-card>
         {/each}
       </div>
     </Panel>
@@ -487,9 +487,9 @@
          and nothing to act on. -->
     <Panel title={$t('wealth.panel.rebalance')} subtitle={$t('wealth.panel.rebalanceHint')}>
       <Count slot="actions" value={drifted.length} color="warning" />
-      <md-button-group class="overview-filters" variant="connected" selection-mode="single-select" required aria-label={$t('wealth.panel.rebalance')} size="sm" on:mdSelectionChange={changeRebalanceFilter}>
-        {#each REBALANCE_FILTERS as option}<md-button value={option.value} icon={option.icon} selected={rebalanceFilter === option.value} aria-pressed={rebalanceFilter === option.value}>{$t(option.labelKey)}</md-button>{/each}
-      </md-button-group>
+      <awc-button-group class="overview-filters" variant="connected" selection-mode="single-select" required aria-label={$t('wealth.panel.rebalance')} size="sm" on:mdSelectionChange={changeRebalanceFilter}>
+        {#each REBALANCE_FILTERS as option}<awc-button value={option.value} icon={option.icon} selected={rebalanceFilter === option.value} aria-pressed={rebalanceFilter === option.value}>{$t(option.labelKey)}</awc-button>{/each}
+      </awc-button-group>
       <p class="muted overview-result" role="status">{$t('wealth.common.showing', { shown: drifted.length, total: driftedMandates().length })}</p>
       {#if drifted.length === 0}
         <!-- No `hint`: this is a fact about the book, not a filter result,
@@ -501,18 +501,18 @@
       {:else}
         <div class="stack">
           {#each drifted as entry (entry.household.id)}
-            <md-card variant="outlined" full-width class="alloc-row">
+            <awc-card variant="outlined" full-width class="alloc-row">
               <div class="alloc-row__head">
                 <span class="with-dot">
                   <!-- `label` names it for assistive tech; `name` only
                        supplies the initials. A household is not a control and
                        opens nothing, so the avatar is presentational beside
                        the link that does. -->
-                  <md-avatar
+                  <awc-avatar
                     name={entry.household.name}
                     label={entry.household.name}
                     size="small"
-                  ></md-avatar>
+                  ></awc-avatar>
                   <Drill href={route.household(entry.household.id)}>{entry.household.name}</Drill>
                 </span>
                 <Chip kind="allocation" value={entry.worst.status} />
@@ -530,7 +530,7 @@
                   {$t('wealth.allocationStatus.drifted')} <Num value={entry.driftedCount} />
                 </span>
               </div>
-            </md-card>
+            </awc-card>
           {/each}
         </div>
       {/if}
@@ -551,17 +551,17 @@
         <p>{$t('wealth.empty.activity')}</p>
       </div>
     {:else}
-      <!-- `md-list`, not a hand-rolled `<ul>`: the household screen renders
+      <!-- `awc-list`, not a hand-rolled `<ul>`: the household screen renders
            this same feed as a list, and two views of one entity should not
            disagree about what an activity row looks like. `type="link"`
            rather than an anchor inside a cell: the household is the only
            destination the row has, so the whole row carries it. The click
            listener is the native, bubble-phase delegation described above. -->
-      <md-list
+      <awc-list
         on:click={onActivityClick}
         label={$t('wealth.panel.activity')}
       >
-        <md-list-item
+        <awc-list-item
           expandable
           expanded
           leading-icon="history"
@@ -571,12 +571,12 @@
           })} · {$t('wealth.panel.activityHint')}"
         >
           {#each activityRows as entry, entryIndex (entry.id)}
-            <!-- Hairlines are interleaved `md-divider`s — `md-list` has no
+            <!-- Hairlines are interleaved `awc-divider`s — `awc-list` has no
                  `dividers` prop, and the list hides them from assistive tech
                  itself. Everything in here is slotted: `expanded-content`
-                 takes a FLAT run of rows, never a nested `md-list` chassis. -->
+                 takes a FLAT run of rows, never a nested `awc-list` chassis. -->
             {#if entryIndex > 0}
-              <md-divider slot="expanded-content" inset></md-divider>
+              <awc-divider slot="expanded-content" inset></awc-divider>
             {/if}
             <!-- One line, and the household is IN it: the log reads as a
                  sentence, so it is written as one, and the date and actor sit
@@ -584,7 +584,7 @@
                  them. `href` is base-prefixed because this one IS the
                  browser's URL; the handler strips the base back off before
                  routing. -->
-            <md-list-item
+            <awc-list-item
               slot="expanded-content"
               type="link"
               href={withBase(route.household(entry.householdId))}
@@ -595,10 +595,10 @@
               <span slot="trailing-supporting-text">
                 <DateText value={entry.date} style="short" /> · {entry.actorName}
               </span>
-            </md-list-item>
+            </awc-list-item>
           {/each}
-        </md-list-item>
-      </md-list>
+        </awc-list-item>
+      </awc-list>
     {/if}
   </Panel>
 
@@ -611,26 +611,26 @@
          cluster lands in the correct corner under `dir="rtl"`, and it clears
          both the docked navigation bar and `<awc-showcase-dock>`, whose
          measured height the kit publishes as `--awc-dock-height`. -->
-    <md-fab
+    <awc-fab
       id={FAB_ID}
       icon="add"
       aria-label={$t('wealth.nav.toolbar')}
       style="position: fixed; inset-inline-end: var(--md-sys-spacing-inset-lg, 16px); inset-block-end: calc(var(--awc-dock-height, 0px) + 80px + var(--md-sys-spacing-inset-lg, 16px)); z-index: var(--md-sys-z-index-navigation, 200)"
-    ></md-fab>
-    <md-fab-menu
+    ></awc-fab>
+    <awc-fab-menu
       anchor={FAB_ID}
       placement="up"
       menu-label={$t('wealth.nav.toolbar')}
       on:mdClick={onQuickAction}
     >
       {#each QUICK_ACTIONS as action (action.labelKey)}
-        <md-fab-menu-item
+        <awc-fab-menu-item
           icon={action.icon}
           label={$t(action.labelKey)}
           data-path={action.path}
-        ></md-fab-menu-item>
+        ></awc-fab-menu-item>
       {/each}
-    </md-fab-menu>
+    </awc-fab-menu>
   {/if}
 
   <!-- ---------------------------------------------------------- skeleton -->
@@ -657,7 +657,7 @@
     </section>
 
     <div class="table-host">
-      <md-card variant="outlined" class="panel" full-width>
+      <awc-card variant="outlined" class="panel" full-width>
         <div class="panel__inner">
           <div class="panel__head">
             <div class="skel" style="inline-size: 120px; block-size: 16px" />
@@ -665,7 +665,7 @@
           </div>
           <div class="skel" style="inline-size: 100%; block-size: 320px" />
         </div>
-      </md-card>
+      </awc-card>
     </div>
 
     <PanelSkeleton lines={8} />

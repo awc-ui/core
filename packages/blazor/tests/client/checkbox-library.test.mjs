@@ -12,14 +12,14 @@ async function settle() {
 }
 
 async function connected(t, respond = () => null, browserPending = false) {
-  const { window } = new JSDOM(`<main><span id="external">Outside label</span><awc-shell data-awc-kind="md-checkbox"><md-checkbox></md-checkbox><label data-awc-checkbox-label>Accept terms</label></awc-shell></main>`);
+  const { window } = new JSDOM(`<main><span id="external">Outside label</span><awc-shell data-awc-kind="awc-checkbox"><awc-checkbox></awc-checkbox><label data-awc-checkbox-label>Accept terms</label></awc-shell></main>`);
   t.after(() => window.close());
   class Checkbox extends window.HTMLElement {
     checked = false;
     indeterminate = false;
   }
-  window.customElements.define("md-checkbox", Checkbox);
-  const host = window.document.querySelector("md-checkbox");
+  window.customElements.define("awc-checkbox", Checkbox);
+  const host = window.document.querySelector("awc-checkbox");
   const shell = host.parentElement;
   const calls = [];
   let attachments = 0;

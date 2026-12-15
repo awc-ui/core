@@ -60,7 +60,7 @@ const table = (headings, rows) => [
 ].join('\n');
 
 function typedExample(wrapper, tag) {
-  const children = tag === 'md-button' ? '[.text("Continue")]' : '[]';
+  const children = tag === 'awc-button' ? '[.text("Continue")]' : '[]';
   return `import SwiftUI
 import AWCUI
 
@@ -95,8 +95,8 @@ function nativeGuide(component, policy, manifest, wrapper, packageSource) {
     '## SwiftUI / iOS AI instructions',
     `This section is generated from this checkout's native catalog, public Swift API and support policy for ${code(tag)}. The original Markdown above describes the web component; browser APIs and CSS documented there are not automatically available in SwiftUI. Generated API coverage does not imply full behavioral parity.`,
     '### Package and platform',
-    'In Xcode, choose File → Add Package Dependencies. Enter https://github.com/awc-ui/swiftui.git, select Exact Version 1.3.2, and link the AWCUI library product to your app target.',
-    `For Swift Package Manager, add ${code('.package(url: "https://github.com/awc-ui/swiftui.git", exact: "1.3.2")')} to your package dependencies and ${code('.product(name: "AWCUI", package: "swiftui")')} to the target dependencies in ${code('Package.swift')}.`,
+    'In Xcode, choose File → Add Package Dependencies. Enter https://github.com/awc-ui/swiftui.git, select Exact Version 2.0.0, and link the AWCUI library product to your app target.',
+    `For Swift Package Manager, add ${code('.package(url: "https://github.com/awc-ui/swiftui.git", exact: "2.0.0")')} to your package dependencies and ${code('.product(name: "AWCUI", package: "swiftui")')} to the target dependencies in ${code('Package.swift')}.`,
     `Import ${code('SwiftUI')} and ${code('AWCUI')}. The package supports iOS ${ios}+ and macOS ${macos}+ and renders native SwiftUI and Canvas views.`,
     'Use an iOS Simulator or device to verify UIKit, hardware-keyboard, VoiceOver, touch and presentation behavior on iOS.',
     nativeGuideOverview(component, policy, 'swift'),
@@ -128,11 +128,11 @@ function nativeGuide(component, policy, manifest, wrapper, packageSource) {
     `Unsupported source methods: ${list([...new Set([...methodNames.filter(name => !supported(policy, 'methods').has(name)), ...names(policy.unsupportedMethods)])])}`,
     'Do not call HTMLElement methods on a SwiftUI view. Drive supported state declaratively (for example, open when supported); use the explicit native form, focus and routing APIs only where documented. Wrap independent sibling AWCNode trees in AWCNativeScope when they need shared radio/tab linkage.',
     '### Native appearance and limitations',
-    'The renderer follows the system appearance. Use .awcTheme(AWCTheme.generated(dark: true)) for an explicit generated palette; use .preferredColorScheme(.dark) as well when SwiftUI system controls should follow that appearance. Native layout uses SwiftUI; web CSS selectors, parts, style strings and arbitrary TSX/JavaScript do not execute. Material icon names generally map to SF Symbols; md-button and md-icon-button use the bundled Roboto and Material Symbols fonts.',
+    'The renderer follows the system appearance. Use .awcTheme(AWCTheme.generated(dark: true)) for an explicit generated palette; use .preferredColorScheme(.dark) as well when SwiftUI system controls should follow that appearance. Native layout uses SwiftUI; web CSS selectors, parts, style strings and arbitrary TSX/JavaScript do not execute. Material icon names generally map to SF Symbols; awc-button and awc-icon-button use the bundled Roboto and Material Symbols fonts.',
     ...(policy.notes || []).map(note => `- ${note}`),
     ...(manifest.globalNotes || []).map(note => `- ${note}`),
   ].filter(Boolean);
-  if (tag === 'md-button' && wrapper && props.has('toggle') && props.has('selected') && events.has('mdChange')) {
+  if (tag === 'awc-button' && wrapper && props.has('toggle') && props.has('selected') && events.has('mdChange')) {
     paragraphs.push('### Controlled button state', 'Use mdChange for the committed toggle state; mdClick describes the proposed activation. The observation callback cannot cancel an already dispatched action.', '```swift\n' + `import SwiftUI
 import AWCUI
 
@@ -168,7 +168,7 @@ struct ToggleExample: View {
 
 /** Read-only, generated on demand; never executes source or rewrites component READMEs. */
 export async function getAIInstructions(repository, tag) {
-  if (typeof tag !== 'string' || !/^md-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tag)) {
+  if (typeof tag !== 'string' || !/^awc-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tag)) {
     throw new AIInstructionsError(404, 'UNKNOWN_COMPONENT', 'Choose a known component tag.');
   }
   const root = await realpath(repository);

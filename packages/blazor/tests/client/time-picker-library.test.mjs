@@ -10,13 +10,13 @@ const channelId = "b".repeat(32);
 
 test("the time picker waits for the localized readout and sends only the canonical commit", async t => {
   const { window } = new JSDOM(
-    '<awc-shell data-awc-kind="md-time-picker"><md-time-picker></md-time-picker></awc-shell>',
+    '<awc-shell data-awc-kind="awc-time-picker"><awc-time-picker></awc-time-picker></awc-shell>',
     { pretendToBeVisual: true },
   );
   t.after(() => window.close());
-  window.customElements.define("md-time-picker", class extends window.HTMLElement {});
-  const host = window.document.querySelector("md-time-picker");
-  const trigger = window.document.createElement("md-text-field");
+  window.customElements.define("awc-time-picker", class extends window.HTMLElement {});
+  const host = window.document.querySelector("awc-time-picker");
+  const trigger = window.document.createElement("awc-text-field");
   trigger.setAttribute("part", "trigger");
   trigger.setAttribute("data-awc-motion-ready", "");
   const input = window.document.createElement("input");
@@ -41,7 +41,7 @@ test("the time picker waits for the localized readout and sends only the canonic
       apply();
     } },
   }, {
-    tag: "md-time-picker",
+    tag: "awc-time-picker",
     properties: { format: "consumer", amLabel: "consumer", pmLabel: "consumer" },
     falsy: {},
     reserved: { classes: [], attributes: [], declarations: [] },

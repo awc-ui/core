@@ -14,11 +14,11 @@ const child = (key, text = key, completed = false) => ({ key, data: {
 } });
 
 test("Stepper retains Core progress across keyed content updates and forwards navigation and completion", async t => {
-  const { window } = new JSDOM("<awc-shell><md-stepper></md-stepper></awc-shell>", {
+  const { window } = new JSDOM("<awc-shell><awc-stepper></awc-stepper></awc-shell>", {
     url: "https://example.test/", pretendToBeVisual: true,
   });
   t.after(() => window.close());
-  const host = window.document.querySelector("md-stepper");
+  const host = window.document.querySelector("awc-stepper");
   host.attachShadow({ mode: "open" }).append(window.document.createElement("slot"));
   const id = "a".repeat(32);
   const channel = "b".repeat(32);
@@ -50,7 +50,7 @@ test("Stepper retains Core progress across keyed content updates and forwards na
       apply();
       rendered();
     } },
-  }, { tag: "md-stepper", ...metadata["md-stepper"] });
+  }, { tag: "awc-stepper", ...metadata["awc-stepper"] });
   let stateVersion = 1;
   const send = (type, fields) => library.receive(id, channel, { type, stateVersion: ++stateVersion, ...fields });
   library.connect(id, channel, { async invokeMethodAsync(_method, json) {
@@ -98,12 +98,12 @@ test("Stepper registration rejects markup objects in the text carrier", () => {
 
 
 test("Stepper adopts the direct SSR panel through update, clear, reorder and removal", t => {
-  const { window } = new JSDOM(`<md-stepper>
-    <md-step data-awc-child-key="one" value="one"><div data-awc-stepper-panel>First</div><aside>Consumer <div data-awc-stepper-panel>Nested</div></aside></md-step>
-    <md-step data-awc-child-key="two" value="two"><div data-awc-stepper-panel>Second</div></md-step>
-  </md-stepper>`, { pretendToBeVisual: true });
+  const { window } = new JSDOM(`<awc-stepper>
+    <awc-step data-awc-child-key="one" value="one"><div data-awc-stepper-panel>First</div><aside>Consumer <div data-awc-stepper-panel>Nested</div></aside></awc-step>
+    <awc-step data-awc-child-key="two" value="two"><div data-awc-stepper-panel>Second</div></awc-step>
+  </awc-stepper>`, { pretendToBeVisual: true });
   t.after(() => window.close());
-  const host = window.document.querySelector("md-stepper");
+  const host = window.document.querySelector("awc-stepper");
   const [one, two] = host.children;
   const original = one.firstElementChild, second = two.firstElementChild, unrelated = one.lastElementChild;
   const lifetime = new AbortController(); t.after(() => lifetime.abort());

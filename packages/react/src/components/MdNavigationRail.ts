@@ -10,19 +10,19 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdNavigationRailCustomEvent } from "@awc-ui/core";
+import type { AwcNavigationRailCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdNavigationRail as MdNavigationRailElement, defineCustomElement as defineMdNavigationRail } from "@awc-ui/core/dist/components/md-navigation-rail.js";
+import { AwcNavigationRail as AwcNavigationRailElement, defineCustomElement as defineAwcNavigationRail } from "@awc-ui/core/dist/components/awc-navigation-rail.js";
 
 export type MdNavigationRailEvents = {
-    onMdTabChange: EventName<MdNavigationRailCustomEvent<{ index: number; value: string }>>,
-    onMdExpand: EventName<MdNavigationRailCustomEvent<void>>,
-    onMdCollapse: EventName<MdNavigationRailCustomEvent<void>>
+    onMdTabChange: EventName<AwcNavigationRailCustomEvent<{ index: number; value: string }>>,
+    onMdExpand: EventName<AwcNavigationRailCustomEvent<void>>,
+    onMdCollapse: EventName<AwcNavigationRailCustomEvent<void>>
 };
 
-export const MdNavigationRail: StencilReactComponent<MdNavigationRailElement, MdNavigationRailEvents, Components.MdNavigationRail> = /*@__PURE__*/ createComponent<MdNavigationRailElement, MdNavigationRailEvents, Components.MdNavigationRail>({
-    tagName: 'md-navigation-rail',
-    elementClass: MdNavigationRailElement,
+export const MdNavigationRail: StencilReactComponent<AwcNavigationRailElement, MdNavigationRailEvents, Components.AwcNavigationRail> = /*@__PURE__*/ createComponent<AwcNavigationRailElement, MdNavigationRailEvents, Components.AwcNavigationRail>({
+    tagName: 'awc-navigation-rail',
+    elementClass: AwcNavigationRailElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -30,5 +30,5 @@ export const MdNavigationRail: StencilReactComponent<MdNavigationRailElement, Md
         onMdExpand: 'mdExpand',
         onMdCollapse: 'mdCollapse'
     } as MdNavigationRailEvents,
-    defineCustomElement: defineMdNavigationRail
+    defineCustomElement: defineAwcNavigationRail
 });

@@ -193,7 +193,7 @@ internal fun performNativeButtonAction(
     val proposed = if (changesSelection) !selected else selected
     val detail = eventDetail("value" to p["value"], "toggle" to p.bool("toggle"), "selected" to proposed,
         "href" to p.str("href"), "target" to p.str("target", "_self"))
-    val event = AWCActionEvent("mdClick", "md-button", detail, targetID = targetID, activation = activation)
+    val event = AWCActionEvent("mdClick", "awc-button", detail, targetID = targetID, activation = activation)
     dispatchNativeAction(event, action, targetListeners)
     // Legacy observation remains unconditional, even when capture prevents delivery to the target.
     emit("mdClick", detail)
@@ -202,7 +202,7 @@ internal fun performNativeButtonAction(
         val committed = commitSelection(proposed)
         if (p.bool("toggle")) {
             val change = eventDetail("selected" to committed, "value" to p["value"])
-            dispatchNativeAction(AWCActionEvent("mdChange", "md-button", change, cancelable = false, targetID = targetID, activation = activation), action, targetListeners)
+            dispatchNativeAction(AWCActionEvent("mdChange", "awc-button", change, cancelable = false, targetID = targetID, activation = activation), action, targetListeners)
             emit("mdChange", change)
         }
     }

@@ -11,9 +11,9 @@
 // ControlKind]`); the erased cast keeps the prototype's exact lookup, where an
 // unknown kind yields undefined or an Object member that never equals a tag.
 const TAGS = Object.freeze({
-  text: "md-text-field",
-  checkbox: "md-checkbox",
-  select: "md-select",
+  text: "awc-text-field",
+  checkbox: "awc-checkbox",
+  select: "awc-select",
 });
 
 /** The control kinds a shell's `data-kind` may name. */

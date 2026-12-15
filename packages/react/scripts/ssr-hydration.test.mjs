@@ -114,7 +114,7 @@ for (const [version, packagePath] of [
                 palette: document.querySelector('#avatar').className.includes('md-avatar--palette-'),
                 scale: document.querySelector('#button').style.getPropertyValue('--scale'),
                 color: document.querySelector('#button').style.getPropertyValue('--brandColor'),
-                chips: document.querySelector('#multi').shadowRoot.querySelectorAll('md-chip').length,
+                chips: document.querySelector('#multi').shadowRoot.querySelectorAll('awc-chip').length,
               });
               window.sampler = requestAnimationFrame(sample);
             };
@@ -127,13 +127,13 @@ for (const [version, packagePath] of [
             await awaitCore();
             assert.deepEqual(await page.$eval('#multi', multi => ({
               selected: Array.from(multi.value),
-              chips: multi.shadowRoot.querySelectorAll('md-chip').length,
+              chips: multi.shadowRoot.querySelectorAll('awc-chip').length,
             })), { selected: props.multi.value, chips: 1 });
           }
           await page.evaluate(() => { window.claimReact(); });
           await page.waitForFunction(() => window.appReady);
           if (frameworkFirst) {
-            assert.equal(await page.evaluate(() => customElements.get('md-multi-select') === undefined), true);
+            assert.equal(await page.evaluate(() => customElements.get('awc-multi-select') === undefined), true);
             await page.evaluate(() => window.releaseDefinitions());
             await awaitCore();
           }

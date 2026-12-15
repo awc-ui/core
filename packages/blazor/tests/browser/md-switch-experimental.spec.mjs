@@ -3,7 +3,7 @@ import { engines, scenario } from './scenario.mjs';
 import { observeControlChannel } from './transport-latency.mjs';
 
 const path = '/md-switch-experimental';
-const shell = page => page.locator('awc-shell[data-awc-kind="md-switch"]');
+const shell = page => page.locator('awc-shell[data-awc-kind="awc-switch"]');
 const toggle = page => page.getByRole('switch', { name: 'Enable alerts', exact: true });
 const model = page => page.getByTestId('alerts-model');
 const saved = page => page.getByTestId('alerts-saved');
@@ -113,7 +113,7 @@ scenario('Experimental MdSwitch enforces required, flushes a held edit, and repa
 scenario('Experimental MdSwitch recovers from a Core module 404 using the visible retry action', engines,
   async ({ browser }, testInfo) => {
     const page = await browser.newPage({ baseURL: testInfo.project.use.baseURL });
-    const moduleUrl = url => /\/core\/components\/md-switch(?:\.[^/.]+)?\.js$/.test(url.pathname);
+    const moduleUrl = url => /\/core\/components\/awc-switch(?:\.[^/.]+)?\.js$/.test(url.pathname);
     const rejectModule = route => route.fulfill({ status: 404, contentType: 'text/javascript', body: '' });
     try {
       await page.route(moduleUrl, rejectModule);

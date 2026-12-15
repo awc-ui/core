@@ -1,6 +1,6 @@
 import type { Entry } from '../index';
 
-/** Demo strings for the md-select stories. Keys are namespaced under `select.`.
+/** Demo strings for the awc-select stories. Keys are namespaced under `select.`.
  *  Shared verbs (e.g. `submit`) come from `common.ts` — do not redefine them. */
 export const messages: Record<string, Entry> = {
   // Field labels

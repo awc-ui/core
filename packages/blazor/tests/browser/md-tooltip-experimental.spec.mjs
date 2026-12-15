@@ -2,7 +2,7 @@ import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
 const path = '/md-tooltip-experimental';
-const shell = page => page.locator('awc-shell[data-awc-kind="md-tooltip"]');
+const shell = page => page.locator('awc-shell[data-awc-kind="awc-tooltip"]');
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 const count = (page, event) => page.getByTestId('tooltip-' + event);
 
@@ -58,7 +58,7 @@ scenario('Experimental Tooltip describes the MdButton shadow link across late lo
   let releaseButton;
   const gate = new Promise(resolve => { releaseButton = resolve; });
   try {
-    await page.route(/\/core\/components\/md-button(?:\.[^/.]+)?\.js$/, async route => {
+    await page.route(/\/core\/components\/awc-button(?:\.[^/.]+)?\.js$/, async route => {
       await gate;
       await route.continue();
     });
@@ -66,7 +66,7 @@ scenario('Experimental Tooltip describes the MdButton shadow link across late lo
     await expect(shell(page)).toHaveAttribute('data-awc-ready', /\battached\b/);
     releaseButton();
 
-    const host = page.locator('md-button#tooltip-save');
+    const host = page.locator('awc-button#tooltip-save');
     const link = page.getByRole('link', { name: 'Save', exact: true });
     await expect(link).toHaveAccessibleDescription('Save your document');
     await expect(host).not.toHaveAttribute('aria-description');
@@ -108,7 +108,7 @@ scenario('Experimental Tooltip uses Core show and hide through the bounded .NET 
 scenario('Experimental Tooltip has visible independent recovery for its failed Core module', engines, async ({ browser }) => {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   try {
-    const entry = /\/core\/components\/md-tooltip(?:\.[^/.]+)?\.js$/;
+    const entry = /\/core\/components\/awc-tooltip(?:\.[^/.]+)?\.js$/;
     let blocked = true;
     await page.route(entry, route => blocked ? route.abort('failed') : route.continue());
     await page.goto(path);

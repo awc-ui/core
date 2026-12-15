@@ -81,7 +81,7 @@ internal fun NativeFabMenuItem(source: Props,emit: EventSink,slot: Slot?) {
     val targetID=remember { java.util.UUID.randomUUID().toString() }
     fun activate(activation: AWCActivationMetadata) {
         if(!enabled) return
-        val event=AWCActionEvent("mdClick","md-fab-menu-item",emptyMap(),targetID=target?.id ?: targetID,activation=activation)
+        val event=AWCActionEvent("mdClick","awc-fab-menu-item",emptyMap(),targetID=target?.id ?: targetID,activation=activation)
         dispatchNativeAction(event,actions,target?.listeners?.invoke().orEmpty())
         emit("mdClick",null)
         if(!event.propagationStopped) menu?.itemActivated()
@@ -191,7 +191,7 @@ internal fun NativeFabMenuItem(source: Props,emit: EventSink,slot: Slot?) {
         val height=max(metrics.height.dp.roundToPx(),max(icons.maxOfOrNull { it.height } ?: 0,labels.maxOfOrNull { it.height } ?: 0))
         val width=startPx+iconWidth+gapPx+labelWidth+endPx
         val markers=subcompose("markers") {
-            Box(Modifier.inspectAWCNode(inspection,"","md-fab-menu-item",AWCInspectionMetrics(
+            Box(Modifier.inspectAWCNode(inspection,"","awc-fab-menu-item",AWCInspectionMetrics(
                 padding=AWCInspectionInsets(0.0,if(rtl) start.toDouble() else metrics.trailing.toDouble(),0.0,if(rtl) metrics.trailing.toDouble() else start.toDouble()),
                 border=AWCInspectionInsets(),margin=AWCInspectionInsets(),gap=AWCInspectionGap(0.0,metrics.gap.toDouble()),
                 typography=AWCInspectionTypography(metrics.font.toDouble(),metrics.line.toDouble(),500,.1,"Roboto"),display="Row",direction=direction)))

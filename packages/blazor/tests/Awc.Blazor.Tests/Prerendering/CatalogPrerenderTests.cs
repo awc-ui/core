@@ -150,7 +150,7 @@ public sealed class CatalogPrerenderTests
     {
         AwcCatalogPrerenderRequest request;
         using (var document = JsonDocument.Parse("{\"presentation\":{\"label\":\"secret\"},\"value\":1,\"children\":[]}"))
-            request = new("md-rating", document.RootElement);
+            request = new("awc-rating", document.RootElement);
         var same = new AwcCatalogPrerenderRequest(request.Tag, request.Snapshot);
         Assert.Equal(request, same);
         Assert.Equal(request.GetHashCode(), same.GetHashCode());
@@ -215,12 +215,12 @@ public sealed class CatalogPrerenderTests
                 Child<MdTabPanel>(("Key", "one"), ("Text", "First override")))))));
         var html = await Render(typeof(MdTabs), services, [.. parameters]);
         var request = Assert.IsType<AwcCatalogPrerenderRequest>(Assert.Single(port.Requests));
-        Assert.Equal("md-tabs", request.Tag);
+        Assert.Equal("awc-tabs", request.Tag);
         Assert.Equal(["one", "two"], request.Snapshot.GetProperty("children").EnumerateArray().Select(child => child.GetProperty("key").GetString()));
         Assert.Equal(separatePanels ? "First override" : "First body", Entry(request, "one").GetProperty("panelText").GetString());
         Assert.Equal(separatePanels ? "Second override" : "Second body", Entry(request, "two").GetProperty("panelText").GetString());
         Assert.Equal(1, request.Snapshot.GetProperty("value").GetInt32());
-        Assert.NotNull(new HtmlParser().ParseDocument(html).QuerySelector("awc-shell > md-tabs[data-projected=tabs]"));
+        Assert.NotNull(new HtmlParser().ParseDocument(html).QuerySelector("awc-shell > awc-tabs[data-projected=tabs]"));
     }
 
     [Fact]
@@ -307,7 +307,7 @@ public sealed class CatalogPrerenderTests
     [Fact]
     public async Task RadioGroupCollectsEveryMemberBeforeRenderingWithTheSharedNameAndSelection()
     {
-        var port = new CapturingPrerenderer(request => ValueTask.FromResult(AwcPrerenderResult.Host("<md-radio></md-radio>")));
+        var port = new CapturingPrerenderer(request => ValueTask.FromResult(AwcPrerenderResult.Host("<awc-radio></awc-radio>")));
         await using var services = Services(port);
         var html = await Render(typeof(MdRadioGroup), services, ("Name", "choice"), ("Value", "two"),
             ("AdditionalAttributes", new Dictionary<string, object> { ["aria-label"] = "Choices" }), ("ChildContent", Siblings(
@@ -316,7 +316,7 @@ public sealed class CatalogPrerenderTests
         Assert.All(port.Requests, captured =>
         {
             var request = Assert.IsType<AwcCatalogPrerenderRequest>(captured);
-            Assert.Equal("md-radio", request.Tag);
+            Assert.Equal("awc-radio", request.Tag);
             Assert.Equal("choice", request.Snapshot.GetProperty("presentation").GetProperty("name").GetString());
             Assert.Equal("two", request.Snapshot.GetProperty("presentation").GetProperty("selected").GetString());
         });
@@ -324,7 +324,7 @@ public sealed class CatalogPrerenderTests
         Assert.Equal("choice", group.GetAttribute("data-awc-radio-group-name"));
         Assert.Equal("Choices", group.GetAttribute("aria-label"));
         Assert.True(Guid.TryParseExact(group.GetAttribute("data-awc-radio-group-id"), "N", out _));
-        Assert.Equal(2, group.QuerySelectorAll(":scope > md-radio").Length);
+        Assert.Equal(2, group.QuerySelectorAll(":scope > awc-radio").Length);
         var shell = group.ParentElement!;
         Assert.Equal("awc-shell", shell.LocalName);
         Assert.Equal("div", shell.GetAttribute("data-awc-kind"));
@@ -349,7 +349,7 @@ public sealed class CatalogPrerenderTests
         await using var services = Services(port);
         var html = await Render(typeof(MdAvatar), services);
         var document = new HtmlParser().ParseDocument(html);
-        Assert.NotNull(document.QuerySelector("awc-shell > md-avatar[data-awc-catalog-pending][data-awc-catalog-unrendered][inert=awc-catalog]"));
+        Assert.NotNull(document.QuerySelector("awc-shell > awc-avatar[data-awc-catalog-pending][data-awc-catalog-unrendered][inert=awc-catalog]"));
         var status = document.QuerySelector("awc-shell > [data-awc-catalog-status][role=status]");
         Assert.NotNull(status);
         Assert.Equal(new AwcBlazorOptions().Strings.Slow, status.TextContent);

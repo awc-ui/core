@@ -1,0 +1,524 @@
+{
+  "tag": "awc-sparkline",
+  "className": "MdSparkline",
+  "properties": [
+    {
+      "name": "data",
+      "type": "MdChartDataPoint[]",
+      "default": "[]",
+      "defaultValue": [],
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "data",
+      "optional": false,
+      "description": "Numeric fallback when no direct default-slot awc-sparkline-point children exist. Pass `null` for gaps."
+    },
+    {
+      "name": "labels",
+      "type": "(string | number | Date)[] | undefined",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "labels",
+      "optional": false,
+      "description": "Optional category labels for tooltips / a11y."
+    },
+    {
+      "name": "variant",
+      "type": "'line' | 'bar' | 'area'",
+      "default": "'line'",
+      "defaultValue": "line",
+      "options": [
+        "line",
+        "bar",
+        "area"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "variant",
+      "optional": false,
+      "description": "Visual variant."
+    },
+    {
+      "name": "color",
+      "type": "MdChartColorRole | string",
+      "default": "'primary'",
+      "defaultValue": "primary",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "color",
+      "optional": false,
+      "description": "Sparkline tint (MD3 role or raw colour)."
+    },
+    {
+      "name": "curve",
+      "type": "MdChartCurve",
+      "default": "'smooth'",
+      "defaultValue": "smooth",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "curve",
+      "optional": false,
+      "description": "Curve type — only meaningful for line / area variants."
+    },
+    {
+      "name": "showTooltip",
+      "type": "boolean",
+      "default": "true",
+      "defaultValue": true,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "show-tooltip",
+      "optional": false,
+      "description": "Show tooltip + crosshair on hover. Defaults to true."
+    },
+    {
+      "name": "showMarks",
+      "type": "'none' | 'extremes' | 'edges' | 'all'",
+      "default": "'extremes'",
+      "defaultValue": "extremes",
+      "options": [
+        "none",
+        "extremes",
+        "edges",
+        "all"
+      ],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "show-marks",
+      "optional": false,
+      "description": "Show min / max / first / last markers."
+    },
+    {
+      "name": "referenceAreas",
+      "type": "MdSparklineReferenceArea[] | undefined",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "reference-areas",
+      "optional": false,
+      "description": "Highlight a vertical range (e.g. weekend, anomaly window)."
+    },
+    {
+      "name": "valueFormatter",
+      "type": "(value: number | null) => string",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "value-formatter",
+      "optional": true,
+      "description": "Format raw values for tooltips / a11y."
+    },
+    {
+      "name": "heightProp",
+      "type": "string",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "height",
+      "optional": true,
+      "description": "Block-size override (defaults to 28px — table-cell friendly)."
+    },
+    {
+      "name": "noAnimation",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "no-animation",
+      "optional": false,
+      "description": "Disable all animation."
+    },
+    {
+      "name": "cornerRadius",
+      "type": "number",
+      "default": "2",
+      "defaultValue": 2,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "corner-radius",
+      "optional": false,
+      "description": "Bar corner radius (bar variant only)."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "min",
+      "optional": true,
+      "description": "Pin the value scale's LOWER bound instead of auto-scaling to the data. Give\nseveral sparklines the same `min` + `max` and they share a comparable scale —\na 0–40% metric no longer fills the whole height and reads as maxed out."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "max",
+      "optional": true,
+      "description": "Pin the value scale's UPPER bound instead of auto-scaling to the data."
+    },
+    {
+      "name": "lineWidth",
+      "type": "number",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "line-width",
+      "optional": true,
+      "description": "Line stroke width in px (line / area variants). Default 2.5."
+    },
+    {
+      "name": "markSize",
+      "type": "number",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "mark-size",
+      "optional": true,
+      "description": "Marker RADIUS in px (line / area variants). Overrides the per-symbol default."
+    },
+    {
+      "name": "barWidth",
+      "type": "number",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "bar-width",
+      "optional": true,
+      "description": "Fixed bar WIDTH in px (bar variant), centred in each slot. Default: auto."
+    }
+  ],
+  "state": [
+    {
+      "name": "childPoints",
+      "type": "SparklinePoints | undefined",
+      "initializer": ""
+    },
+    {
+      "name": "mounted",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdSparkClick",
+      "detail": "{ dataIndex: number; value: number | null }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdReady",
+      "detail": "void",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [
+    {
+      "name": "refreshTheme",
+      "parameters": [],
+      "returnType": "Promise<void>"
+    },
+    {
+      "name": "resize",
+      "parameters": [],
+      "returnType": "Promise<void>"
+    },
+    {
+      "name": "getInstance",
+      "parameters": [],
+      "returnType": "Promise<LineChartEngine | BarChartEngine | null>"
+    }
+  ],
+  "slots": [
+    {
+      "name": ""
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "canvas",
+      "description": "ECharts SVG container"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-sparkline-block-size",
+      "description": "Default block-size (default: 28px)"
+    },
+    {
+      "name": "--md-sparkline-inline-size",
+      "description": "Default inline-size (default: 100%)"
+    },
+    {
+      "name": "--md-sparkline-min-inline-size",
+      "description": "Minimum inline-size before clipping (default: 32px)"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-sparkline': true,\n          'md-sparkline--mounted': this.mounted,\n          [`md-sparkline--${this.variant}`]: true,\n        }"
+      },
+      {
+        "name": "role",
+        "value": "img"
+      },
+      {
+        "name": "aria-label",
+        "value": "summary"
+      },
+      {
+        "name": "style",
+        "value": "this.heightProp ? { blockSize: this.heightProp } : undefined"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "div",
+        "attributes": [
+          {
+            "name": "hidden",
+            "value": true
+          },
+          {
+            "name": "aria-hidden",
+            "value": "true"
+          }
+        ],
+        "children": [
+          {
+            "kind": "element",
+            "tag": "slot",
+            "attributes": [],
+            "children": []
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "div",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-sparkline__canvas"
+          },
+          {
+            "name": "part",
+            "value": "canvas"
+          },
+          {
+            "name": "ref",
+            "value": "el => this.bindChartHost(el as HTMLDivElement)"
+          }
+        ],
+        "children": []
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "CALLABLE_PROP",
+      "severity": "warning",
+      "message": "Callable props require target-specific callback signatures.",
+      "line": 93
+    },
+    {
+      "code": "DOM_OBSERVER",
+      "severity": "warning",
+      "message": "Native layout measurement must replace ResizeObserver.",
+      "line": 129
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 55
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/awc-sparkline/awc-sparkline.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "70a2f1ecf549384639410940d544eb9e68dbc49229e708d2f28ee26b0df7c88e"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Sparkline",
+  "category": "Charts",
+  "parent": null,
+  "description": "A micro-chart with no chrome. A trend line, bar, or area sized to sit inside a table cell, a card, or a line of text. No axes, no legend, no title.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/awc-sparkline.json",
+  "sources": {
+    "stencil": "packages/core/src/components/awc-sparkline/awc-sparkline.tsx",
+    "css": "packages/core/src/components/awc-sparkline/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "data",
+        "labels",
+        "variant",
+        "color",
+        "curve",
+        "showTooltip",
+        "showMarks",
+        "referenceAreas",
+        "valueFormatter",
+        "heightProp",
+        "noAnimation",
+        "cornerRadius",
+        "min",
+        "max",
+        "lineWidth",
+        "markSize",
+        "barWidth"
+      ],
+      "events": [
+        "mdSparkClick",
+        "mdReady"
+      ],
+      "methods": [
+        "refreshTheme",
+        "resize"
+      ],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [
+        "getInstance"
+      ],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native chart (the ported md-chart engine drawn on a SwiftUI Canvas / Compose DrawScope): every property, the legend, tooltips, hover layer, keyboard cursor and its live announcement, drag and slider zoom, entrance / drill / follow motion, the header, footer, empty and loader slots, and every event.",
+        "Formatter and renderer closures (valueFormatter, tooltipRenderer) go through AWCChartFormatters + .awcChartFormatters (SwiftUI) / ChartFormatters + LocalAWCChartFormatters (Compose), keyed by node id; hooks through AWCChartAppearance; methods through AWCChartController (toDataURL returns the canvas layer as a PNG data URL; getInstance has no native counterpart — it returns the Web engine object).",
+        "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Chrome 153: paint scenes, hover / keyboard / pointer and state replays with events, entrance motion per frame, slots, RTL.",
+        "Typed part appearances for the ::part() targets (AWCChartPart; the shared sparse vocabulary AWCPartStyle: colour, background, opacity, corner radius, padding, font size / weight, letter spacing; .awcChartPartAppearance / AWCChartPartAppearanceScope) for every chart of the subtree or one node ID; part rules win over the hooks, as outer ::part() rules do.",
+        "Direct default-slot awc-sparkline-point children override data without dropping null gaps. If any child supplies a label, labels use child values then the parent label at that index then the numeric index; otherwise the parent labels value is unchanged. Removing all points restores legacy data and labels."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "canvas"
+      ],
+      "appearance": {
+        "api": ".awcChartAppearance(AWCChartAppearance)",
+        "fields": [
+          "blockSize",
+          "inlineSize",
+          "minInlineSize"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "data",
+        "labels",
+        "variant",
+        "color",
+        "curve",
+        "showTooltip",
+        "showMarks",
+        "referenceAreas",
+        "valueFormatter",
+        "heightProp",
+        "noAnimation",
+        "cornerRadius",
+        "min",
+        "max",
+        "lineWidth",
+        "markSize",
+        "barWidth"
+      ],
+      "events": [
+        "mdSparkClick",
+        "mdReady"
+      ],
+      "methods": [
+        "refreshTheme",
+        "resize"
+      ],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [
+        "getInstance"
+      ],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native chart (the ported md-chart engine drawn on a SwiftUI Canvas / Compose DrawScope): every property, the legend, tooltips, hover layer, keyboard cursor and its live announcement, drag and slider zoom, entrance / drill / follow motion, the header, footer, empty and loader slots, and every event.",
+        "Formatter and renderer closures (valueFormatter, tooltipRenderer) go through AWCChartFormatters + .awcChartFormatters (SwiftUI) / ChartFormatters + LocalAWCChartFormatters (Compose), keyed by node id; hooks through AWCChartAppearance; methods through AWCChartController (toDataURL returns the canvas layer as a PNG data URL; getInstance has no native counterpart — it returns the Web engine object).",
+        "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Chrome 153: paint scenes, hover / keyboard / pointer and state replays with events, entrance motion per frame, slots, RTL.",
+        "Typed part appearances for the ::part() targets (AWCChartPart; the shared sparse vocabulary AWCPartStyle: colour, background, opacity, corner radius, padding, font size / weight, letter spacing; .awcChartPartAppearance / AWCChartPartAppearanceScope) for every chart of the subtree or one node ID; part rules win over the hooks, as outer ::part() rules do.",
+        "Direct default-slot awc-sparkline-point children override data and preserve gaps; removing every eligible point restores legacy data and labels."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "canvas"
+      ],
+      "appearance": {
+        "api": "AWCChartAppearanceScope(AWCChartAppearance)",
+        "fields": [
+          "blockSize",
+          "inlineSize",
+          "minInlineSize"
+        ]
+      }
+    }
+  }
+}

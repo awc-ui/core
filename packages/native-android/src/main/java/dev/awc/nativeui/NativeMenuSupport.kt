@@ -6,8 +6,8 @@ import androidx.compose.ui.geometry.Size
 import kotlin.math.max
 import kotlin.math.min
 
-// md-menu family: source model, hooks, metrics and placement (md-menu.tsx / md-menu.css, md-menu-item.css,
-// md-sub-menu-item.css, md-menu-item-group.css). Pure data, shared with the SwiftUI renderer (MenuSupport.swift).
+// awc-menu family: source model, hooks, metrics and placement (awc-menu.tsx / awc-menu.css, awc-menu-item.css,
+// awc-sub-menu-item.css, awc-menu-item-group.css). Pure data, shared with the SwiftUI renderer (MenuSupport.swift).
 
 /** CSS length with the units the source hooks accept here: px, bare numbers (px), vh, vw, dvh and %. */
 internal data class NativeMenuLength(val value:Double,val unit:String) {
@@ -25,7 +25,7 @@ internal data class NativeMenuLength(val value:Double,val unit:String) {
     }
 }
 
-/** The md-menu and md-menu-item CSS custom properties (hooks). Values are CSS lengths; colours are hex. */
+/** The awc-menu and awc-menu-item CSS custom properties (hooks). Values are CSS lengths; colours are hex. */
 @Immutable data class AWCMenuAppearance(
     val minWidth:String?=null,val maxWidth:String?=null,val maxBlockSize:String?=null,val viewportMargin:String?=null,
     val groupGap:String?=null,val sectionGap:String?=null,val groupShape:String?=null,val groupContainerShape:String?=null,
@@ -71,7 +71,7 @@ internal data class NativeMenuLength(val value:Double,val unit:String) {
 }
 internal val LocalAWCMenuAppearance=staticCompositionLocalOf { AWCMenuAppearance() }
 internal val LocalAWCMenuReducedMotion=staticCompositionLocalOf<Boolean?> { null }
-/** md-menu / md-menu-item hooks for every menu in [content] (inner scopes override outer ones per hook). */
+/** awc-menu / awc-menu-item hooks for every menu in [content] (inner scopes override outer ones per hook). */
 @Composable fun AWCMenuAppearanceScope(appearance:AWCMenuAppearance,content:@Composable ()->Unit) {
     val outer=LocalAWCMenuAppearance.current
     CompositionLocalProvider(LocalAWCMenuAppearance provides outer.merging(appearance),content=content)
@@ -81,7 +81,7 @@ internal val LocalAWCMenuReducedMotion=staticCompositionLocalOf<Boolean?> { null
     CompositionLocalProvider(LocalAWCMenuReducedMotion provides reduced,content=content)
 }
 
-/** md-menu properties (source defaults). */
+/** awc-menu properties (source defaults). */
 internal data class NativeMenuModel(
     val open:Boolean=false,val anchor:String="",val placement:String="bottom-start",val quick:Boolean=false,val variant:String="baseline",
     val layout:String="standard",val useGap:Boolean=false,val emptyText:String="",val matchAnchorWidth:Boolean=false,val responsive:Boolean=false,
@@ -104,7 +104,7 @@ internal data class NativeMenuModel(
 }
 internal object NativeMenuNumber { fun css(v:Double)=if(v==Math.floor(v) && !v.isInfinite()) v.toLong().toString() else v.toString() }
 
-/** md-menu-item / md-sub-menu-item properties. */
+/** awc-menu-item / awc-sub-menu-item properties. */
 internal data class NativeMenuItemModel(
     val sub:Boolean=false,val headline:String="",val supportingText:String="",val trailingText:String="",val disabled:Boolean=false,
     val selected:Boolean=false,val indeterminate:Boolean=false,val keepOpen:Boolean=false,val divider:Boolean=false,val gap:Boolean=false,
@@ -122,7 +122,7 @@ internal data class NativeMenuItemModel(
     val checkGlyph:String get()=if(selected) "check" else if(indeterminate) "remove" else ""
     companion object {
         fun from(tag:String,p:Props):NativeMenuItemModel {
-            val sub=tag=="md-sub-menu-item";val t=p.str("type")
+            val sub=tag=="awc-sub-menu-item";val t=p.str("type")
             fun d(k:String,f:Double)=(p[k] as? Number)?.toDouble()?.takeIf { it.isFinite() } ?: f
             return NativeMenuItemModel(sub,p.str("headline"),p.str("supportingText"),if(sub) "" else p.str("trailingText"),p.bool("disabled"),
                 !sub && p.bool("selected"),!sub && p.bool("indeterminate"),p.bool("keepOpen"),p.bool("divider"),p.bool("gap"),p.str("badge"),
@@ -140,7 +140,7 @@ internal class NativeMenuSpacing(rung:Double) {
     val gapXS=if(rung<=-4) 2.0 else 4.0;val gapMD=if(rung<=-4) 4.0 else if(rung<=-2) 8.0 else 12.0
 }
 
-/** Row metrics of md-menu-item / md-sub-menu-item for a density scale, variant and hooks. */
+/** Row metrics of awc-menu-item / awc-sub-menu-item for a density scale, variant and hooks. */
 internal data class NativeMenuRowMetrics(val height:Double,val paddingInline:Double,val gap:Double,val iconSize:Double,val checkSize:Double,
                                          val headlineSize:Double,val headlineLine:Double,val supportingSize:Double,val supportingLine:Double) {
     companion object {
@@ -162,15 +162,15 @@ internal data class NativeMenuRowCorners(val ss:Double,val se:Double,val es:Doub
         fun all(r:Double)=NativeMenuRowCorners(r,r,r,r)
         /** Physical order (top-left, top-right, bottom-right, bottom-left) of logical values [ss, se, es, ee]. */
         fun physical(v:List<Double>,rtl:Boolean)=if(rtl) listOf(v[1],v[0],v[2],v[3]) else listOf(v[0],v[1],v[3],v[2])
-        /** md-menu.css `::slotted` rules (direct menu children; they win over the row's own `:host` rules) and
-         *  md-menu-item.css / md-sub-menu-item.css `:host` rules (rows inside groups). */
+        /** awc-menu.css `::slotted` rules (direct menu children; they win over the row's own `:host` rules) and
+         *  awc-menu-item.css / awc-sub-menu-item.css `:host` rules (rows inside groups). */
         fun resolve(variant:String,first:Boolean,last:Boolean,afterGap:Boolean,gap:Boolean,directChild:Boolean,
                     hover:Boolean,active:Boolean,selected:Boolean,sub:Boolean):NativeMenuRowCorners {
             if(variant=="baseline") return all(0.0)
             val small=8.0;val large=16.0;val xs=4.0;val medium=12.0
             var r=all(small);if(first) r=r.copy(ss=large,se=large);if(last) r=r.copy(es=large,ee=large)
             if(directChild) {
-                // Source order inside md-menu.css: hover < active/selected < first:hover < last:hover < first:last:hover.
+                // Source order inside awc-menu.css: hover < active/selected < first:hover < last:hover < first:last:hover.
                 if(hover) r=all(xs)
                 if(active || (selected && !sub)) r=all(medium)
                 if(hover && first && last) r=all(large)
@@ -193,7 +193,7 @@ internal data class NativeMenuRowCorners(val ss:Double,val se:Double,val es:Doub
     }
 }
 
-/** Colours of the three menu variants (md-menu.css surfaces, md-menu-item.css / md-sub-menu-item.css rows). */
+/** Colours of the three menu variants (awc-menu.css surfaces, awc-menu-item.css / awc-sub-menu-item.css rows). */
 internal class NativeMenuPalette(private val tokens:Map<String,String>) {
     private fun c(name:String,fallback:String)=tokens["--md-sys-color-$name"] ?: fallback
     fun surface(variant:String)=when(variant) { "standard"->c("surface-container-low","#F7F2FA");"vibrant"->c("tertiary-container","#FFD8E4");else->c("surface-container","#F3EDF7") }
@@ -218,7 +218,7 @@ internal class NativeMenuPalette(private val tokens:Map<String,String>) {
     }
 }
 
-/** md-menu `positionMenu()`: placement, flips, viewport clamp, responsive sheet and the scroll cap. Values in dp. */
+/** awc-menu `positionMenu()`: placement, flips, viewport clamp, responsive sheet and the scroll cap. Values in dp. */
 internal data class NativeMenuPlacement(val x:Double,val y:Double,val width:Double,val cap:Double,val vertical:String,val horizontal:String,val responsive:Boolean) {
     /** Transform origin of the open / close motion (physical, as the source writes it). */
     val originX get()=if(horizontal=="start") 0f else 1f
@@ -269,7 +269,7 @@ internal data class NativeMenuPlacement(val x:Double,val y:Double,val width:Doub
             val left=if(horizontal=="start") left0 else right0-w
             return NativeMenuPlacement(max(m,min(left,vw-w-m)),max(m,min(top,vh-menuH-m)),w,cap,vertical,horizontal,false)
         }
-        /** md-sub-menu-item `autoPositionSubmenu()`: inline-end of the row, flipped to inline-start when only that fits; clamped. */
+        /** awc-sub-menu-item `autoPositionSubmenu()`: inline-end of the row, flipped to inline-start when only that fits; clamped. */
         fun submenu(row:Rect,width:Double,height:Double,viewport:Size,rtl:Boolean):Pair<Double,Double> {
             val w=if(width>0) width else 200.0;val h=if(height>0) height else 200.0;val vw=viewport.width.toDouble();val vh=viewport.height.toDouble();val m=8.0
             val endLeft=if(rtl) row.left-w else row.right.toDouble();val startLeft=if(rtl) row.right.toDouble() else row.left-w

@@ -34,17 +34,17 @@ import {
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     <form [formGroup]="form" data-reactive-form>
-      <md-text-field formControlName="name" label="Name" variant="outlined"></md-text-field>
+      <awc-text-field formControlName="name" label="Name" variant="outlined"></awc-text-field>
 
-      <md-select formControlName="country" label="Country" variant="outlined">
-        <md-select-option value="pt">Portugal</md-select-option>
-        <md-select-option value="ro">Romania</md-select-option>
-      </md-select>
+      <awc-select formControlName="country" label="Country" variant="outlined">
+        <awc-select-option value="pt">Portugal</awc-select-option>
+        <awc-select-option value="ro">Romania</awc-select-option>
+      </awc-select>
 
-      <md-checkbox formControlName="terms">Accept</md-checkbox>
-      <!-- md-switch binds through its selected property, not checked -->
-      <md-switch formControlName="newsletter"></md-switch>
-      <md-rating formControlName="score"></md-rating>
+      <awc-checkbox formControlName="terms">Accept</awc-checkbox>
+      <!-- awc-switch binds through its selected property, not checked -->
+      <awc-switch formControlName="newsletter"></awc-switch>
+      <awc-rating formControlName="score"></awc-rating>
 
       <button type="button" data-patch (click)="patch()">patch from model</button>
 

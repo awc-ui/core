@@ -3,15 +3,15 @@
 
   Three panels, in the order an advisor works in them:
 
-    1. THE BUILDER — `md-stepper` driving a four-step advice document. It lives
+    1. THE BUILDER — `awc-stepper` driving a four-step advice document. It lives
        in `ProposalBuilder.vue` / `ProposalForm.vue`, which carry the reasoning
        for every control choice and for why the stepper is NOT inside a dialog.
     2. THE BOOK — every proposal the fixture holds, filtered through the kit's
-       selector, sorted and paged here, in `md-table-container` wrapping
-       `md-table` with the toolbar in `top` and the pagination in `bottom`
+       selector, sorted and paged here, in `awc-table-container` wrapping
+       `awc-table` with the toolbar in `top` and the pagination in `bottom`
        (§7.1). Clicking a row picks it up in panel 3.
     3. THE TRAIL — the five stages that proposal has moved through, as a
-       read-only `md-stepper` whose step states come from the kit's `stepState`
+       read-only `awc-stepper` whose step states come from the kit's `stepState`
        map, never from a ternary here (`ProposalReviewTrail.vue`).
 
   WHERE THE SORTING LIVES, AND WHY IT IS HERE. Every other list selector takes
@@ -188,7 +188,7 @@ const selected = computed(() =>
 /* ------------------------------------------------------- table events */
 
 /*
- * `md-table` sorts nothing by itself — `mdSortChange` is a REQUEST and the
+ * `awc-table` sorts nothing by itself — `mdSortChange` is a REQUEST and the
  * rows are ours to reorder. The table has already cycled its own three-state
  * `sort-by` / `sort-order` and pushed them into every sort label by the time
  * this fires, so all that is left is to mirror them into state.
@@ -240,13 +240,13 @@ const statusListeners = {
  * ONE listener for the whole set, not one per chip.
  *
  * `mdSelect` bubbles and is composed, and a composed event retargets to the
- * shadow HOST — so `event.target` is the `md-chip` and its `data-facet` can be
+ * shadow HOST — so `event.target` is the `awc-chip` and its `data-facet` can be
  * read straight off it. The chip has already flipped its own `selected` by the
  * time this runs; all that is left is to mirror it into state.
  */
 const facetListeners = {
   mdSelect(event: Event) {
-    const chip = (event.target as HTMLElement | null)?.closest?.('md-chip') as HTMLElement | null;
+    const chip = (event.target as HTMLElement | null)?.closest?.('awc-chip') as HTMLElement | null;
     const id = chip?.dataset.facet as FacetId | undefined;
     if (!id) return;
     facets.value = {
@@ -294,7 +294,7 @@ const layout = TABLES.proposals;
       tooltip wraps its trigger; it never points at one by id (§7.1).
     -->
     <template #actions>
-      <md-tooltip
+      <awc-tooltip
         :text="
           filtersActive
             ? c('wealth.proposal.filter.clearHint')
@@ -302,7 +302,7 @@ const layout = TABLES.proposals;
         "
         position="bottom"
       >
-        <md-button
+        <awc-button
           v-awc="{ on: clearListeners }"
           variant="text"
           size="sm"
@@ -310,8 +310,8 @@ const layout = TABLES.proposals;
           :soft-disabled="!filtersActive"
         >
           {{ c('wealth.action.clearFilters') }}
-        </md-button>
-      </md-tooltip>
+        </awc-button>
+      </awc-tooltip>
     </template>
 
     <section class="kpi-grid">
@@ -354,20 +354,20 @@ const layout = TABLES.proposals;
 
       <div class="table-host">
         <!--
-          `md-table-container` WRAPS `md-table` — the toolbar goes in its `top`
+          `awc-table-container` WRAPS `awc-table` — the toolbar goes in its `top`
           slot and the pagination in its `bottom` slot, both OUTSIDE the scroll
           region, and neither ever goes inside the table (§7.1). The container
           is also what arms the table's row motion for a page change, which is
           why the pagination is slotted here rather than placed beside the
           container.
         -->
-        <md-table-container variant="outlined" max-height="60vh">
-          <md-table-toolbar
+        <awc-table-container variant="outlined" max-height="60vh">
+          <awc-table-toolbar
             slot="top"
             :headline="c('wealth.proposal.table.title')"
             :supporting-text="c('wealth.proposal.table.hint')"
           >
-            <md-select
+            <awc-select
               v-awc="{ on: statusListeners }"
               slot="actions"
               variant="outlined"
@@ -379,23 +379,23 @@ const layout = TABLES.proposals;
               :clear-label="c('wealth.proposal.filter.anyStatus')"
               :no-options-text="c('wealth.empty.proposals')"
             >
-              <md-select-option
+              <awc-select-option
                 v-for="option in STATUS_FILTERS"
                 :key="option"
                 :value="option"
                 :label="c(`wealth.proposalStatus.${option}`)"
-              ></md-select-option>
-            </md-select>
-          </md-table-toolbar>
+              ></awc-select-option>
+            </awc-select>
+          </awc-table-toolbar>
 
           <!--
             THE FACET SET IS A SECOND `top` CHILD, not one more thing in the
-            toolbar's `actions` slot. `md-table-toolbar` is a single
+            toolbar's `actions` slot. `awc-table-toolbar` is a single
             non-wrapping flex row; the container's `top` part is a flex COLUMN,
             so this stacks under the toolbar, stays outside the scroll viewport
             with it, and wraps on its own line when the panel is narrow.
 
-            `role="group"` + `aria-label` is md-chip's own Filter-sets
+            `role="group"` + `aria-label` is awc-chip's own Filter-sets
             contract: four chips are a set, and a set needs a name. The chips
             stay non-removable so each host keeps `role="button"` +
             `aria-pressed` — a remove button would step the host down to its
@@ -409,7 +409,7 @@ const layout = TABLES.proposals;
             role="group"
             :aria-label="c('wealth.proposal.filter.group')"
           >
-            <md-chip
+            <awc-chip
               v-for="facet in FACETS"
               :key="facet.id"
               :data-facet="facet.id"
@@ -417,10 +417,10 @@ const layout = TABLES.proposals;
               appearance="outlined"
               :label="c(facet.labelKey)"
               :selected="facets[facet.id]"
-            ></md-chip>
+            ></awc-chip>
           </div>
 
-          <md-table
+          <awc-table
             v-awc="{ on: tableListeners }"
             :column-template="layout.columns"
             :min-width="layout.minWidth"
@@ -433,63 +433,63 @@ const layout = TABLES.proposals;
             :row-offset="offset"
             :row-count="rows.length"
           >
-            <md-table-head>
-              <md-table-row rowgroup="head">
-                <md-table-cell head scope="col">
+            <awc-table-head>
+              <awc-table-row rowgroup="head">
+                <awc-table-cell head scope="col">
                   {{ c('wealth.table.id') }}
-                </md-table-cell>
-                <md-table-cell head scope="col">
-                  <md-table-sort-label column="householdName">
+                </awc-table-cell>
+                <awc-table-cell head scope="col">
+                  <awc-table-sort-label column="householdName">
                     {{ c('wealth.table.household') }}
-                  </md-table-sort-label>
-                </md-table-cell>
-                <md-table-cell head scope="col">
+                  </awc-table-sort-label>
+                </awc-table-cell>
+                <awc-table-cell head scope="col">
                   {{ c('wealth.table.type') }}
-                </md-table-cell>
-                <md-table-cell head scope="col">
+                </awc-table-cell>
+                <awc-table-cell head scope="col">
                   {{ c('wealth.table.status') }}
-                </md-table-cell>
-                <md-table-cell head scope="col">
+                </awc-table-cell>
+                <awc-table-cell head scope="col">
                   {{ c('wealth.table.progress') }}
-                </md-table-cell>
-                <md-table-cell head scope="col" numeric>
-                  <md-table-sort-label column="estimatedValue" default-order="desc">
+                </awc-table-cell>
+                <awc-table-cell head scope="col" numeric>
+                  <awc-table-sort-label column="estimatedValue" default-order="desc">
                     {{ c('wealth.table.estimatedValue') }}
-                  </md-table-sort-label>
-                </md-table-cell>
-                <md-table-cell head scope="col">
-                  <md-table-sort-label column="createdDate" default-order="desc">
+                  </awc-table-sort-label>
+                </awc-table-cell>
+                <awc-table-cell head scope="col">
+                  <awc-table-sort-label column="createdDate" default-order="desc">
                     {{ c('wealth.table.created') }}
-                  </md-table-sort-label>
-                </md-table-cell>
-                <md-table-cell head scope="col" numeric>
-                  <md-table-sort-label column="daysOpen" default-order="desc">
+                  </awc-table-sort-label>
+                </awc-table-cell>
+                <awc-table-cell head scope="col" numeric>
+                  <awc-table-sort-label column="daysOpen" default-order="desc">
                     {{ c('wealth.table.daysOpen') }}
-                  </md-table-sort-label>
-                </md-table-cell>
-                <md-table-cell head scope="col">
+                  </awc-table-sort-label>
+                </awc-table-cell>
+                <awc-table-cell head scope="col">
                   {{ c('wealth.table.advisor') }}
-                </md-table-cell>
-              </md-table-row>
-            </md-table-head>
+                </awc-table-cell>
+              </awc-table-row>
+            </awc-table-head>
 
-            <md-table-body>
-              <md-table-row
+            <awc-table-body>
+              <awc-table-row
                 v-for="proposal in pageRows"
                 :key="proposal.id"
                 :value="proposal.id"
                 clickable
                 :highlight="proposal.id === selectedId"
               >
-                <md-table-cell>{{ proposal.id }}</md-table-cell>
-                <md-table-cell ellipsis>{{ proposal.householdName }}</md-table-cell>
-                <md-table-cell>
+                <awc-table-cell>{{ proposal.id }}</awc-table-cell>
+                <awc-table-cell ellipsis>{{ proposal.householdName }}</awc-table-cell>
+                <awc-table-cell>
                   <ProposalTypeChip :type="proposal.type" />
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <ProposalStatusChip :status="proposal.status" />
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <!-- Two facts, no arithmetic: how many stages are done, and
                        the name of the one it is sitting in. -->
                   <span class="with-dot">
@@ -509,26 +509,26 @@ const layout = TABLES.proposals;
                       }}
                     </span>
                   </span>
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <Money :value="proposal.estimatedValue" />
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <DateText :value="proposal.createdDate" />
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <Num :value="proposal.daysOpen" />
-                </md-table-cell>
-                <md-table-cell ellipsis>{{ proposal.advisorName }}</md-table-cell>
-              </md-table-row>
-            </md-table-body>
+                </awc-table-cell>
+                <awc-table-cell ellipsis>{{ proposal.advisorName }}</awc-table-cell>
+              </awc-table-row>
+            </awc-table-body>
 
             <div slot="empty">
               <EmptyState :message="c('wealth.empty.proposals')" :hint="filtersActive" />
             </div>
-          </md-table>
+          </awc-table>
 
-          <md-table-pagination
+          <awc-table-pagination
             v-awc="{ on: paginationListeners }"
             slot="bottom"
             :count="rows.length"
@@ -543,8 +543,8 @@ const layout = TABLES.proposals;
             :label-next-page="c('wealth.table.nextPage')"
             :label-last-page="c('wealth.table.lastPage')"
             :label-all="c('wealth.table.all')"
-          ></md-table-pagination>
-        </md-table-container>
+          ></awc-table-pagination>
+        </awc-table-container>
       </div>
     </Panel>
 

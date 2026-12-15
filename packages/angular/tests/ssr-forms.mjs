@@ -39,23 +39,23 @@ Component({selector:'probe-root',standalone:true,imports:[CommonModule,ReactiveF
 <button id="reset" (click)="reset()">reset</button><button id="patch" (click)="patch()">patch</button><button id="disable" (click)="disable()">disable</button><button id="enable" (click)="enable()">enable</button><button id="toggle" (click)="shown=!shown">toggle</button>
 <button id="update-inputs" (click)="updateInputs()">update ordinary inputs</button>
 <form id="plain-form">
-<md-text-field id="bound-text" [label]="label" [value]="label" [readOnly]="choice" [focusBorderWidth]="2"></md-text-field>
-<md-switch id="bound-on" name="enabled" value="yes" [selected]="choice" [disabled]="false" (mdChange)="actions=actions+1"></md-switch>
-<md-switch id="bound-off" [selected]="!choice"></md-switch>
-<md-switch id="bound-disabled" name="disabled" value="no" [selected]="true" [disabled]="true"></md-switch>
+<awc-text-field id="bound-text" [label]="label" [value]="label" [readOnly]="choice" [focusBorderWidth]="2"></awc-text-field>
+<awc-switch id="bound-on" name="enabled" value="yes" [selected]="choice" [disabled]="false" (mdChange)="actions=actions+1"></awc-switch>
+<awc-switch id="bound-off" [selected]="!choice"></awc-switch>
+<awc-switch id="bound-disabled" name="disabled" value="no" [selected]="true" [disabled]="true"></awc-switch>
 </form>
-<md-multi-select id="bound-multi" [options]="options" [value]="values" [countFormatter]="formatter"></md-multi-select>
-<md-multi-select id="bound-empty" [options]="options" [value]="empty"></md-multi-select>
-<md-autocomplete id="bound-auto" multiple [options]="options" [value]="values"></md-autocomplete>
-<md-side-sheet id="bound-sheet" [sheetAriaLabel]="sheetLabel">Details</md-side-sheet>
+<awc-multi-select id="bound-multi" [options]="options" [value]="values" [countFormatter]="formatter"></awc-multi-select>
+<awc-multi-select id="bound-empty" [options]="options" [value]="empty"></awc-multi-select>
+<awc-autocomplete id="bound-auto" multiple [options]="options" [value]="values"></awc-autocomplete>
+<awc-side-sheet id="bound-sheet" [sheetAriaLabel]="sheetLabel">Details</awc-side-sheet>
 <form id="reactive-form" [formGroup]="form" *ngIf="shown">
-<md-text-field id="text" formControlName="text" label="Name"></md-text-field>
-<md-checkbox id="checkbox" formControlName="checked">Check</md-checkbox>
-<md-switch id="switch" formControlName="selected"></md-switch>
-<md-number-field id="number" formControlName="amount" label="Amount"></md-number-field>
-<md-select id="select" formControlName="country" label="Country"><md-select-option value="ro">Romania</md-select-option><md-select-option value="pt">Portugal</md-select-option></md-select>
-<md-multi-select id="multi" formControlName="many" label="Many"><md-select-option value="a">A</md-select-option><md-select-option value="b">B</md-select-option></md-multi-select>
-<md-radio id="basic" name="plan" value="basic" formControlName="plan">Basic</md-radio><md-radio id="pro" name="plan" value="pro" formControlName="plan">Pro</md-radio>
+<awc-text-field id="text" formControlName="text" label="Name"></awc-text-field>
+<awc-checkbox id="checkbox" formControlName="checked">Check</awc-checkbox>
+<awc-switch id="switch" formControlName="selected"></awc-switch>
+<awc-number-field id="number" formControlName="amount" label="Amount"></awc-number-field>
+<awc-select id="select" formControlName="country" label="Country"><awc-select-option value="ro">Romania</awc-select-option><awc-select-option value="pt">Portugal</awc-select-option></awc-select>
+<awc-multi-select id="multi" formControlName="many" label="Many"><awc-select-option value="a">A</awc-select-option><awc-select-option value="b">B</awc-select-option></awc-multi-select>
+<awc-radio id="basic" name="plan" value="basic" formControlName="plan">Basic</awc-radio><awc-radio id="pro" name="plan" value="pro" formControlName="plan">Pro</awc-radio>
 </form><pre id="model">{{form.value|json}}</pre>\`})(Probe);
 bootstrapApplication(Probe).then(app=>{window.app=app;window.zone=app.injector.get(NgZone);window.done=true;}).catch(error=>{window.failure=error.message;console.error(error)});`;
 const component = source.slice(

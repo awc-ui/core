@@ -5,7 +5,7 @@ import { ValueAccessor } from './ssr-value-accessor';
 
 @Directive({
   /* tslint:disable-next-line:directive-selector */
-  selector: 'md-select, md-date-picker, md-time-picker',
+  selector: 'awc-select, awc-date-picker, awc-time-picker',
   host: {
     '(mdChange)': 'handleChangeEvent($event.target.value)'
   },

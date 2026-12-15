@@ -12,7 +12,7 @@ import ApiTable from "../../../components/ApiTable.astro";
 import LLMContext from "../../../components/LLMContext.astro";
 import apiData from "../../../data/components/otp-field.json";
 
-**One-time-code entry with per-character cells.** `md-otp-field` renders
+**One-time-code entry with per-character cells.** `awc-otp-field` renders
 `length` real input cells in its own shadow root, so every cell carries full
 ARIA. All entry — typing, paste, SMS autofill — flows through one sanitizing
 pipeline (whitespace-strip → `transform` → charset filter → clamp), and the
@@ -20,14 +20,14 @@ field is form-associated via `ElementInternals` with the full
 constraint-validation API.
 
 <ComponentDemo
-  html={`<md-otp-field label="One-time code" supporting-text="Enter the 6-digit code we sent to your phone"></md-otp-field>`}
+  html={`<awc-otp-field label="One-time code" supporting-text="Enter the 6-digit code we sent to your phone"></awc-otp-field>`}
   label="Live preview"
   storyId="text-inputs-otp-field--playground"
 />
 
 ## Install
 
-<ComponentSetup tag="md-otp-field" example="" />
+<ComponentSetup tag="awc-otp-field" example="" />
 
 ## When to use
 
@@ -47,10 +47,10 @@ the guidance below is **house rules**.
 
 | Situation | Use instead |
 |---|---|
-| Free-form text, emails, passwords | [`md-text-field`](/components/text-field/) |
-| Variable-length or long codes (more than ~8 characters) | [`md-text-field`](/components/text-field/) with `restrict` |
-| Search-as-you-type | [`md-search`](/components/search/) / [`md-autocomplete`](/components/autocomplete/) |
-| Choosing from known options | [`md-select`](/components/select/) |
+| Free-form text, emails, passwords | [`awc-text-field`](/components/text-field/) |
+| Variable-length or long codes (more than ~8 characters) | [`awc-text-field`](/components/text-field/) with `restrict` |
+| Search-as-you-type | [`awc-search`](/components/search/) / [`awc-autocomplete`](/components/autocomplete/) |
+| Choosing from known options | [`awc-select`](/components/select/) |
 
 ## Length and grouping
 
@@ -59,17 +59,17 @@ separator sits between groups (swap it via the `separator` slot or restyle
 `::part(separator)`).
 
 <ComponentDemo
-  html={`<md-otp-field length="4" label="4-digit PIN"></md-otp-field>
-<md-otp-field group-size="3" label="Grouped 6-digit code"></md-otp-field>
-<md-otp-field length="8" group-size="4" label="8-character code"></md-otp-field>
-<md-otp-field group-size="2" label="Custom separator"><span slot="separator">—</span></md-otp-field>`}
+  html={`<awc-otp-field length="4" label="4-digit PIN"></awc-otp-field>
+<awc-otp-field group-size="3" label="Grouped 6-digit code"></awc-otp-field>
+<awc-otp-field length="8" group-size="4" label="8-character code"></awc-otp-field>
+<awc-otp-field group-size="2" label="Custom separator"><span slot="separator">—</span></awc-otp-field>`}
   label="Lengths and grouping — the last row slots a custom separator into the first gap only"
 />
 
 :::note[Custom separator content fills the first gap]
 Slotted `separator` content is assigned to the first gap in tree order;
 additional gaps repeat the built-in dot. When every gap needs the same custom
-look, style `md-otp-field::part(separator)` instead.
+look, style `awc-otp-field::part(separator)` instead.
 :::
 
 ## Validation type and transform
@@ -82,13 +82,13 @@ characters — a declarative attribute rather than a normalizer callback, so it
 is authorable from plain HTML and survives SSR.
 
 <ComponentDemo
-  html={`<md-otp-field
+  html={`<awc-otp-field
   length="8"
   validation-type="alphanumeric"
   transform="uppercase"
   label="Recovery code"
   supporting-text="Letters are stored uppercase automatically"
-></md-otp-field>`}
+></awc-otp-field>`}
   label="Alphanumeric recovery code — type a lowercase letter"
 />
 
@@ -101,7 +101,7 @@ digit pad); override it with the `inputmode` attribute when needed.
 value itself is never reflected to a DOM attribute in any mode.
 
 <ComponentDemo
-  html={`<md-otp-field length="4" mask label="PIN" value="1234"></md-otp-field>`}
+  html={`<awc-otp-field length="4" mask label="PIN" value="1234"></awc-otp-field>`}
   label="Masked cells"
 />
 
@@ -121,11 +121,11 @@ typed into an empty cell beyond the fill point lands at the first empty
 position.
 
 <ComponentDemo
-  html={`<md-otp-field
+  html={`<awc-otp-field
   value="4926"
   label="One-time code"
   supporting-text="Click cell 2, then try Backspace, Delete, arrows, Home and End"
-></md-otp-field>`}
+></awc-otp-field>`}
   label="Keyboard model — click into a filled cell and walk the row"
 />
 
@@ -146,11 +146,11 @@ the cells.
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">copy</span>
   <code style="user-select:all; padding:4px 8px; border-radius:6px; background:var(--md-sys-color-surface-container-high); font-family:ui-monospace,monospace;">4 9 2 6 1 7</code>
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">paste</span>
-  <md-otp-field label="One-time code" supporting-text="Paste into any cell — the whole value is replaced from position 0"></md-otp-field>
+  <awc-otp-field label="One-time code" supporting-text="Paste into any cell — the whole value is replaced from position 0"></awc-otp-field>
 </div>`}
   htmlForCode={`<!-- Paste "4 9 2 6 1 7" into any cell: whitespace is stripped, the value is
      replaced from position 0, and focus lands after the last filled cell. -->
-<md-otp-field label="One-time code"></md-otp-field>`}
+<awc-otp-field label="One-time code"></awc-otp-field>`}
   label="Paste — copy the spaced code above and paste it into any cell"
 />
 
@@ -162,13 +162,13 @@ the line to `error-text` (announced via `role="alert"`). Set
 so toggling the error never shifts the layout.
 
 <ComponentDemo
-  html={`<md-otp-field label="Wrong code" value="492617" error error-text="That code is incorrect — try again"></md-otp-field>`}
+  html={`<awc-otp-field label="Wrong code" value="492617" error error-text="That code is incorrect — try again"></awc-otp-field>`}
   label="Error state"
 />
 
 ## Forms
 
-`md-otp-field` submits `value` under `name` via `ElementInternals`. An empty
+`awc-otp-field` submits `value` under `name` via `ElementInternals`. An empty
 field submits **no entry** at all. Form reset clears the code — one-time codes
 are transient.
 
@@ -182,23 +182,23 @@ are transient.
 
 <ComponentDemo
   html={`<form style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start;" onsubmit="event.preventDefault(); this.querySelector('[data-status]').textContent = 'Submitted ✓';">
-  <md-otp-field name="code" required incomplete-label="Please enter the complete code." label="One-time code"></md-otp-field>
+  <awc-otp-field name="code" required incomplete-label="Please enter the complete code." label="One-time code"></awc-otp-field>
   <div>
-    <md-button variant="filled" type="submit">Verify</md-button>
-    <md-button variant="text" type="reset">Reset</md-button>
+    <awc-button variant="filled" type="submit">Verify</awc-button>
+    <awc-button variant="text" type="reset">Reset</awc-button>
   </div>
   <p data-status role="status" style="margin: 0; font-size: 12px; color: var(--md-sys-color-on-surface-variant);">Submit with a partial code to see validation</p>
 </form>`}
   htmlForCode={`<form id="verify">
-  <md-otp-field
+  <awc-otp-field
     name="code"
     label="One-time code"
     required
     incomplete-label="Please enter the complete code."
-  ></md-otp-field>
+  ></awc-otp-field>
 
-  <md-button variant="filled" type="submit">Verify</md-button>
-  <md-button variant="text" type="reset">Reset</md-button>
+  <awc-button variant="filled" type="submit">Verify</awc-button>
+  <awc-button variant="text" type="reset">Reset</awc-button>
 </form>`}
   label="Required + incomplete gating — try submitting a partial code"
 />
@@ -265,13 +265,13 @@ the order events actually fire in:
 
 <ComponentDemo
   html={`<div style="display:flex; flex-direction:column; gap:12px; align-items:stretch;">
-  <md-otp-field
+  <awc-otp-field
     id="otp-ev"
     label="One-time code"
     required
     incomplete-label="Please enter all six digits."
     supporting-text="Type digits, try a letter, then paste 492617"
-  ></md-otp-field>
+  ></awc-otp-field>
   <output id="otp-ev-log" style="display:block; min-block-size:104px; padding:10px 12px; border-radius:8px; background:var(--md-sys-color-surface-container-high); color:var(--md-sys-color-on-surface); font-family:ui-monospace,monospace; font-size:12px; line-height:1.6; white-space:pre-wrap;">Events appear here, newest first</output>
 </div>`}
   script={`const otp = root.querySelector('#otp-ev');
@@ -288,7 +288,7 @@ otp.addEventListener('mdComplete', (e) => push('mdComplete: ' + e.detail.value))
 otp.addEventListener('mdInvalidInput', (e) => push('mdInvalidInput: ' + e.detail.attempted + ' (' + e.detail.reason + ')'));
 otp.addEventListener('mdValidityChange', (e) => push('mdValidityChange: valid=' + e.detail.valid));`}
   label="Every event, newest first — type a letter to see mdInvalidInput, complete the code to see mdComplete"
-  htmlCode={`<md-otp-field id="otp" label="One-time code" required incomplete-label="Please enter all six digits."></md-otp-field>
+  htmlCode={`<awc-otp-field id="otp" label="One-time code" required incomplete-label="Please enter all six digits."></awc-otp-field>
 
 \x3Cscript type="module">
   const otp = document.getElementById('otp');
@@ -321,7 +321,7 @@ export function OtpEvents() {
 @Component({
   selector: 'app-otp-events',
   template: \`
-    <md-otp-field
+    <awc-otp-field
       label="One-time code"
       required
       incomplete-label="Please enter all six digits."
@@ -330,7 +330,7 @@ export function OtpEvents() {
       (mdComplete)="onComplete($event)"
       (mdInvalidInput)="onInvalidInput($event)"
       (mdValidityChange)="onValidityChange($event)"
-    ></md-otp-field>
+    ></awc-otp-field>
   \`,
 })
 export class OtpEventsComponent {
@@ -357,7 +357,7 @@ function log(name: string, detail: unknown) {
 </script>
 
 <template>
-  <md-otp-field
+  <awc-otp-field
     label="One-time code"
     required
     incomplete-label="Please enter all six digits."
@@ -374,7 +374,7 @@ function log(name: string, detail: unknown) {
   }
 </script>
 
-<md-otp-field
+<awc-otp-field
   label="One-time code"
   required
   incomplete-label="Please enter all six digits."
@@ -390,7 +390,7 @@ The full verify-and-reject flow goes one step further than the preview above —
 validate the code server-side, show the error, then clear and refocus:
 
 <TechnologyTabs
-  html={`<md-otp-field id="otp" name="code" label="One-time code"></md-otp-field>
+  html={`<awc-otp-field id="otp" name="code" label="One-time code"></awc-otp-field>
 
 \x3Cscript type="module">
   const otp = document.getElementById('otp');
@@ -410,7 +410,7 @@ validate the code server-side, show the error, then clear and refocus:
 import { useRef, useState } from 'react';
 
 export function VerifyCode() {
-  const ref = useRef<HTMLMdOtpFieldElement>(null);
+  const ref = useRef<HTMLAwcOtpFieldElement>(null);
   const [error, setError] = useState('');
 
   return (
@@ -433,13 +433,13 @@ export function VerifyCode() {
 @Component({
   selector: 'app-verify-code',
   template: \`
-    <md-otp-field
+    <awc-otp-field
       name="code"
       label="One-time code"
       [error]="!!error"
       [errorText]="error"
       (mdComplete)="onComplete($event)"
-    ></md-otp-field>
+    ></awc-otp-field>
   \`,
 })
 export class VerifyCodeComponent {
@@ -462,7 +462,7 @@ async function onComplete(e: CustomEvent<{ value: string }>) {
 </script>
 
 <template>
-  <md-otp-field
+  <awc-otp-field
     name="code"
     label="One-time code"
     :error="!!error"
@@ -479,7 +479,7 @@ async function onComplete(e: CustomEvent<{ value: string }>) {
   }
 </script>
 
-<md-otp-field
+<awc-otp-field
   name="code"
   label="One-time code"
   error={!!error}
@@ -513,11 +513,11 @@ Tab into the group below and listen: each cell announces its own position
 announces the `label`. Tab moves cell by cell; the arrows move within the row.
 
 <ComponentDemo
-  html={`<md-otp-field
+  html={`<awc-otp-field
   label="One-time code"
   supporting-text="Enter the 6-digit code we sent to your phone"
   required
-></md-otp-field>`}
+></awc-otp-field>`}
   label="Keyboard and screen-reader behaviour"
   storyId="text-inputs-otp-field--accessibility"
 />
@@ -531,23 +531,23 @@ physically and logically at once. See [RTL](/behaviour/rtl/).
 
 ```html
 <div dir="rtl">
-  <md-otp-field label="رمز لمرة واحدة" value="123456"></md-otp-field>
+  <awc-otp-field label="رمز لمرة واحدة" value="123456"></awc-otp-field>
 </div>
 ```
 
 <ComponentDemo
   html={`<div style="display:grid; grid-template-columns:auto 1fr; gap:14px 16px; align-items:center;">
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">ltr</span>
-  <md-otp-field label="One-time code" value="123456" supporting-text="Supporting text sits at the start — the left"></md-otp-field>
+  <awc-otp-field label="One-time code" value="123456" supporting-text="Supporting text sits at the start — the left"></awc-otp-field>
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">rtl</span>
-  <div dir="rtl"><md-otp-field label="رمز لمرة واحدة" value="123456" supporting-text="النص المساعد يبدأ من اليمين"></md-otp-field></div>
+  <div dir="rtl"><awc-otp-field label="رمز لمرة واحدة" value="123456" supporting-text="النص المساعد يبدأ من اليمين"></awc-otp-field></div>
 </div>`}
-  htmlForCode={`<md-otp-field label="One-time code" value="123456"></md-otp-field>
+  htmlForCode={`<awc-otp-field label="One-time code" value="123456"></awc-otp-field>
 
 <div dir="rtl">
   <!-- Label and supporting text move to the right edge; the six cells do not
        move, and typing still fills them left to right. -->
-  <md-otp-field label="رمز لمرة واحدة" value="123456"></md-otp-field>
+  <awc-otp-field label="رمز لمرة واحدة" value="123456"></awc-otp-field>
 </div>`}
   label="Only the chrome mirrors: label and supporting text jump to the right edge, while 1-2-3-4-5-6 stays left-to-right in both — click into either and type"
   storyId="text-inputs-otp-field--rtl"
@@ -570,15 +570,15 @@ moves to the same character in both directions:
 <ComponentDemo
   html={`<div style="display:grid; grid-template-columns:auto 1fr; gap:14px 16px; align-items:center;">
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">ltr</span>
-  <md-otp-field label="One-time code" value="1234"></md-otp-field>
+  <awc-otp-field label="One-time code" value="1234"></awc-otp-field>
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">rtl</span>
-  <div dir="rtl"><md-otp-field label="رمز لمرة واحدة" value="1234"></md-otp-field></div>
+  <div dir="rtl"><awc-otp-field label="رمز لمرة واحدة" value="1234"></awc-otp-field></div>
 </div>`}
-  htmlForCode={`<md-otp-field label="One-time code" value="1234"></md-otp-field>
+  htmlForCode={`<awc-otp-field label="One-time code" value="1234"></awc-otp-field>
 
 <div dir="rtl">
   <!-- ArrowRight still moves to the NEXT character in both rows. -->
-  <md-otp-field label="رمز لمرة واحدة" value="1234"></md-otp-field>
+  <awc-otp-field label="رمز لمرة واحدة" value="1234"></awc-otp-field>
 </div>`}
   label="Arrow keys — click the first cell of either row and press ArrowRight; both move to character 2"
 />
@@ -593,21 +593,21 @@ place:
 <ComponentDemo
   html={`<div style="display:grid; grid-template-columns:auto 1fr; gap:14px 16px; align-items:center;">
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">0</span>
-  <md-otp-field label="One-time code" value="123456"></md-otp-field>
+  <awc-otp-field label="One-time code" value="123456"></awc-otp-field>
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">-1</span>
-  <md-otp-field density="-1" label="One-time code" value="123456"></md-otp-field>
+  <awc-otp-field density="-1" label="One-time code" value="123456"></awc-otp-field>
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">-2</span>
-  <md-otp-field density="-2" label="One-time code" value="123456"></md-otp-field>
+  <awc-otp-field density="-2" label="One-time code" value="123456"></awc-otp-field>
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">-3</span>
-  <md-otp-field density="-3" label="One-time code" value="123456"></md-otp-field>
+  <awc-otp-field density="-3" label="One-time code" value="123456"></awc-otp-field>
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">-4</span>
-  <md-otp-field density="-4" label="One-time code" value="123456"></md-otp-field>
+  <awc-otp-field density="-4" label="One-time code" value="123456"></awc-otp-field>
 </div>`}
-  htmlForCode={`<md-otp-field label="One-time code" value="123456"></md-otp-field>
-<md-otp-field density="-1" label="One-time code" value="123456"></md-otp-field>
-<md-otp-field density="-2" label="One-time code" value="123456"></md-otp-field>
-<md-otp-field density="-3" label="One-time code" value="123456"></md-otp-field>
-<md-otp-field density="-4" label="One-time code" value="123456"></md-otp-field>`}
+  htmlForCode={`<awc-otp-field label="One-time code" value="123456"></awc-otp-field>
+<awc-otp-field density="-1" label="One-time code" value="123456"></awc-otp-field>
+<awc-otp-field density="-2" label="One-time code" value="123456"></awc-otp-field>
+<awc-otp-field density="-3" label="One-time code" value="123456"></awc-otp-field>
+<awc-otp-field density="-4" label="One-time code" value="123456"></awc-otp-field>`}
   label="Every rung, 0 through -4 — cells shrink 4px per rung down to the 32×40 floor"
   storyId="text-inputs-otp-field--density"
 />
@@ -627,15 +627,15 @@ a local `density` rung beats the inherited `data-density` one:
 
 <ComponentDemo
   html={`<div dir="rtl" data-density="-2" style="display:flex; flex-direction:column; gap:18px;">
-  <md-otp-field label="رمز لمرة واحدة" supporting-text="موروث: data-density=-2" value="123456"></md-otp-field>
-  <md-otp-field density="-4" label="رمز لمرة واحدة" supporting-text="محلي: density=-4" value="123456"></md-otp-field>
+  <awc-otp-field label="رمز لمرة واحدة" supporting-text="موروث: data-density=-2" value="123456"></awc-otp-field>
+  <awc-otp-field density="-4" label="رمز لمرة واحدة" supporting-text="محلي: density=-4" value="123456"></awc-otp-field>
 </div>`}
   htmlForCode={`<div dir="rtl" data-density="-2">
   <!-- Inherits the -2 rung. -->
-  <md-otp-field label="رمز لمرة واحدة" value="123456"></md-otp-field>
+  <awc-otp-field label="رمز لمرة واحدة" value="123456"></awc-otp-field>
 
   <!-- A local rung is declared on the host, so it wins over the ancestor. -->
-  <md-otp-field density="-4" label="رمز لمرة واحدة" value="123456"></md-otp-field>
+  <awc-otp-field density="-4" label="رمز لمرة واحدة" value="123456"></awc-otp-field>
 </div>`}
   label="dir=rtl with data-density=-2, and one field locally overriding to -4"
 />
@@ -651,27 +651,27 @@ no locale logic of its own.
 
 <ComponentDemo
   html={`<div style="display:flex; flex-direction:column; gap:20px;">
-  <md-otp-field
+  <awc-otp-field
     label="One-time code"
     supporting-text="Enter the 6-digit code we sent you"
     cell-label-template="Character {index} of {length}"
-    value="12"></md-otp-field>
-  <md-otp-field
+    value="12"></awc-otp-field>
+  <awc-otp-field
     label="Code à usage unique"
     supporting-text="Saisissez le code à 6 chiffres"
     cell-label-template="Caractère {index} sur {length}"
     value-missing-label="Veuillez saisir le code complet."
     incomplete-label="Code incomplet"
-    value="12"></md-otp-field>
+    value="12"></awc-otp-field>
 </div>`}
   htmlForCode={`<!-- Every user-facing string is a prop — feed them from your dictionary -->
-<md-otp-field
+<awc-otp-field
   label="Code à usage unique"
   supporting-text="Saisissez le code à 6 chiffres"
   cell-label-template="Caractère {index} sur {length}"
   value-missing-label="Veuillez saisir le code complet."
   incomplete-label="Code incomplet"
-></md-otp-field>`}
+></awc-otp-field>`}
   label="The same field in English and French — keep {index} and {length} when translating the cell template"
   storyId="text-inputs-otp-field--localization"
 />
@@ -689,7 +689,7 @@ no locale logic of its own.
 | `--md-otp-field-font-size` | Cell glyph size | 24px, density-tapered, 16px floor |
 
 <ComponentDemo
-  html={`<md-otp-field label="Themed code" value="49" style="--md-otp-field-focus-color: var(--md-sys-color-tertiary); --md-otp-field-cell-shape: 999px;"></md-otp-field>`}
+  html={`<awc-otp-field label="Themed code" value="49" style="--md-otp-field-focus-color: var(--md-sys-color-tertiary); --md-otp-field-cell-shape: 999px;"></awc-otp-field>`}
   label="Themed instance — focus a cell"
   storyId="text-inputs-otp-field--custom-css"
 />
@@ -712,22 +712,22 @@ fills the first one).
     font-style: italic;
   }
 </style>
-<md-otp-field
+<awc-otp-field
   class="otp-filled"
   group-size="2"
   value="4926"
   label="One-time code"
   supporting-text="Filled cells, wider gaps, italic supporting line"
-></md-otp-field>`}
+></awc-otp-field>`}
   htmlForCode={`<!-- group-size="2" over the default length of 6 renders TWO separators;
      ::part(separator) restyles both, where the slot would fill only the first. -->
-<md-otp-field
+<awc-otp-field
   class="otp-filled"
   group-size="2"
   value="4926"
   label="One-time code"
   supporting-text="Filled cells, wider gaps, italic supporting line"
-></md-otp-field>`}
+></awc-otp-field>`}
   label="CSS parts — every cell and both separators, not just the first"
   storyId="text-inputs-otp-field--css-parts"
 />
@@ -751,11 +751,11 @@ fills the first one).
 
 ## Related
 
-[`md-text-field`](/components/text-field/) ·
-[`md-search`](/components/search/) ·
-[`md-autocomplete`](/components/autocomplete/) ·
-[`md-button`](/components/button/)
+[`awc-text-field`](/components/text-field/) ·
+[`awc-search`](/components/search/) ·
+[`awc-autocomplete`](/components/autocomplete/) ·
+[`awc-button`](/components/button/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-otp-field" />
+<LLMContext tag="awc-otp-field" />

@@ -206,7 +206,7 @@ private val BadgeFont = FontFamily(Font(R.font.awc_roboto_medium, FontWeight.Med
             val icons = (authored + fallback + blank).map { it.measure(Constraints.fixed(iconPx, iconPx)) }
             val label = if (!m.small && visualLabel.isNotEmpty()) subcompose("label") {
                 BadgeLabel(visualLabel, color = labelInk, style = style,
-                    modifier = Modifier.inspectAWCNode(inspection, "label", "md-badge ::part(label)",
+                    modifier = Modifier.inspectAWCNode(inspection, "label", "awc-badge ::part(label)",
                         AWCInspectionMetrics(typography = typography, display = "Text", direction = direction)))
             }.map { it.measure(Constraints.fixedHeight(with(density) { font.toPx() }.roundToInt().coerceIn(0, 32766))) } else emptyList()
             val hasContent = !m.small && (display.isNotEmpty() || p.str("icon").isNotEmpty() || hasAuthored)
@@ -220,7 +220,7 @@ private val BadgeFont = FontFamily(Font(R.font.awc_roboto_medium, FontWeight.Med
             // Publish final box measurements in the same layout pass as the
             // captured pixels; a later state update can invalidate frame evidence.
             val rootMarker = subcompose("root-inspection") {
-                Box(Modifier.inspectAWCNode(inspection, "", "md-badge", AWCInspectionMetrics(
+                Box(Modifier.inspectAWCNode(inspection, "", "awc-badge", AWCInspectionMetrics(
                     padding = AWCInspectionInsets(top / density.density.toDouble(), right / density.density.toDouble(),
                         bottom / density.density.toDouble(), left / density.density.toDouble()),
                     margin = AWCInspectionInsets(), border = AWCInspectionInsets(), typography = if(m.small) null else typography,
@@ -230,7 +230,7 @@ private val BadgeFont = FontFamily(Font(R.font.awc_roboto_medium, FontWeight.Med
             val markers = if (icons.isEmpty()) emptyList() else subcompose("icon-inspection-$part") {
                 repeat(icons.size) { index ->
                     Box(Modifier.inspectAWCNode(inspection, if (icons.size == 1) part else "$part-$index",
-                        if (hasAuthored) "Authored badge icon" else "md-badge ::part(icon)",
+                        if (hasAuthored) "Authored badge icon" else "awc-badge ::part(icon)",
                         AWCInspectionMetrics(display = "Slot", direction = direction)))
                 }
             }.map { it.measure(Constraints.fixed(iconPx, iconPx)) }

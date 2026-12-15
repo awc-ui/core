@@ -1,34 +1,34 @@
 import SwiftUI
 
-/// The md-table family's exported `::part()` targets (33 on 7 tags), named "tag::part".
+/// The awc-table family's exported `::part()` targets (33 on 7 tags), named "tag::part".
 public enum AWCTablePart: String, CaseIterable, Sendable, Hashable {
-    // md-table
-    case caption = "md-table::caption", grid = "md-table::grid", headerGrid = "md-table::header-grid"
-    case hscrollbar = "md-table::hscrollbar", hscrollbarThumb = "md-table::hscrollbar-thumb"
-    case vscrollbar = "md-table::vscrollbar", vscrollbarThumb = "md-table::vscrollbar-thumb"
-    case skeletonRow = "md-table::skeleton-row", loading = "md-table::loading", progress = "md-table::progress", empty = "md-table::empty"
-    // md-table-cell
-    case cellContent = "md-table-cell::content", cellPin = "md-table-cell::pin"
-    // md-table-container
-    case containerTop = "md-table-container::top", containerScroll = "md-table-container::scroll", containerBottom = "md-table-container::bottom"
-    // md-table-row
-    case rowExpanded = "md-table-row::expanded"
-    // md-table-sort-label
-    case sortLabelIcon = "md-table-sort-label::icon", sortLabelLabel = "md-table-sort-label::label"
-    // md-table-toolbar
-    case toolbarMain = "md-table-toolbar::main", toolbarLeading = "md-table-toolbar::leading", toolbarHeadline = "md-table-toolbar::headline"
-    case toolbarSupportingText = "md-table-toolbar::supporting-text", toolbarSelectionCaption = "md-table-toolbar::selection-caption", toolbarActions = "md-table-toolbar::actions"
-    // md-table-pagination
-    case paginationDisplay = "md-table-pagination::display", paginationRpp = "md-table-pagination::rpp", paginationRppSelect = "md-table-pagination::rpp-select"
-    case paginationNav = "md-table-pagination::nav", paginationFirstButton = "md-table-pagination::first-button", paginationPrevButton = "md-table-pagination::prev-button"
-    case paginationNextButton = "md-table-pagination::next-button", paginationLastButton = "md-table-pagination::last-button"
+    // awc-table
+    case caption = "awc-table::caption", grid = "awc-table::grid", headerGrid = "awc-table::header-grid"
+    case hscrollbar = "awc-table::hscrollbar", hscrollbarThumb = "awc-table::hscrollbar-thumb"
+    case vscrollbar = "awc-table::vscrollbar", vscrollbarThumb = "awc-table::vscrollbar-thumb"
+    case skeletonRow = "awc-table::skeleton-row", loading = "awc-table::loading", progress = "awc-table::progress", empty = "awc-table::empty"
+    // awc-table-cell
+    case cellContent = "awc-table-cell::content", cellPin = "awc-table-cell::pin"
+    // awc-table-container
+    case containerTop = "awc-table-container::top", containerScroll = "awc-table-container::scroll", containerBottom = "awc-table-container::bottom"
+    // awc-table-row
+    case rowExpanded = "awc-table-row::expanded"
+    // awc-table-sort-label
+    case sortLabelIcon = "awc-table-sort-label::icon", sortLabelLabel = "awc-table-sort-label::label"
+    // awc-table-toolbar
+    case toolbarMain = "awc-table-toolbar::main", toolbarLeading = "awc-table-toolbar::leading", toolbarHeadline = "awc-table-toolbar::headline"
+    case toolbarSupportingText = "awc-table-toolbar::supporting-text", toolbarSelectionCaption = "awc-table-toolbar::selection-caption", toolbarActions = "awc-table-toolbar::actions"
+    // awc-table-pagination
+    case paginationDisplay = "awc-table-pagination::display", paginationRpp = "awc-table-pagination::rpp", paginationRppSelect = "awc-table-pagination::rpp-select"
+    case paginationNav = "awc-table-pagination::nav", paginationFirstButton = "awc-table-pagination::first-button", paginationPrevButton = "awc-table-pagination::prev-button"
+    case paginationNextButton = "awc-table-pagination::next-button", paginationLastButton = "awc-table-pagination::last-button"
 
     public var tag: String { String(rawValue.split(separator: ":").first ?? "") }
     public var part: String { String(rawValue.split(separator: ":").last ?? "") }
     public init?(tag: String, part: String) { self.init(rawValue: tag + "::" + part) }
 }
 
-/// The md-table family's name for the shared part vocabulary.
+/// The awc-table family's name for the shared part vocabulary.
 public typealias AWCTablePartStyle = AWCPartStyle
 /// Physical box edges of a part (shared name).
 public typealias AWCPartEdges = AWCTableEdges
@@ -149,7 +149,7 @@ private struct AWCTablePartModifier: ViewModifier {
     }
 }
 public extension View {
-    /// `::part()` styling for the md-table family parts in this view (`for`: only the component with that node id).
+    /// `::part()` styling for the awc-table family parts in this view (`for`: only the component with that node id).
     func awcTablePartAppearance(_ part: AWCTablePart, _ style: AWCTablePartStyle, for id: String? = nil) -> some View { modifier(AWCTablePartModifier(styles: [part: style], id: id)) }
     /// Several parts at once.
     func awcTablePartAppearance(_ styles: [AWCTablePart: AWCTablePartStyle], for id: String? = nil) -> some View { modifier(AWCTablePartModifier(styles: styles, id: id)) }

@@ -10,22 +10,22 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdSliderCustomEvent, MdSliderDragDetail, MdSliderThumbDetail, MdSliderValueDetail } from "@awc-ui/core";
+import type { AwcSliderCustomEvent, MdSliderDragDetail, MdSliderThumbDetail, MdSliderValueDetail } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdSlider as MdSliderElement, defineCustomElement as defineMdSlider } from "@awc-ui/core/dist/components/md-slider.js";
+import { AwcSlider as AwcSliderElement, defineCustomElement as defineAwcSlider } from "@awc-ui/core/dist/components/awc-slider.js";
 
 export type MdSliderEvents = {
-    onMdInput: EventName<MdSliderCustomEvent<MdSliderValueDetail>>,
-    onMdChange: EventName<MdSliderCustomEvent<MdSliderValueDetail>>,
-    onMdFocus: EventName<MdSliderCustomEvent<MdSliderThumbDetail>>,
-    onMdBlur: EventName<MdSliderCustomEvent<MdSliderThumbDetail>>,
-    onMdDragStart: EventName<MdSliderCustomEvent<MdSliderDragDetail>>,
-    onMdDragEnd: EventName<MdSliderCustomEvent<MdSliderDragDetail>>
+    onMdInput: EventName<AwcSliderCustomEvent<MdSliderValueDetail>>,
+    onMdChange: EventName<AwcSliderCustomEvent<MdSliderValueDetail>>,
+    onMdFocus: EventName<AwcSliderCustomEvent<MdSliderThumbDetail>>,
+    onMdBlur: EventName<AwcSliderCustomEvent<MdSliderThumbDetail>>,
+    onMdDragStart: EventName<AwcSliderCustomEvent<MdSliderDragDetail>>,
+    onMdDragEnd: EventName<AwcSliderCustomEvent<MdSliderDragDetail>>
 };
 
-export const MdSlider: StencilReactComponent<MdSliderElement, MdSliderEvents, Components.MdSlider> = /*@__PURE__*/ createComponent<MdSliderElement, MdSliderEvents, Components.MdSlider>({
-    tagName: 'md-slider',
-    elementClass: MdSliderElement,
+export const MdSlider: StencilReactComponent<AwcSliderElement, MdSliderEvents, Components.AwcSlider> = /*@__PURE__*/ createComponent<AwcSliderElement, MdSliderEvents, Components.AwcSlider>({
+    tagName: 'awc-slider',
+    elementClass: AwcSliderElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -36,5 +36,5 @@ export const MdSlider: StencilReactComponent<MdSliderElement, MdSliderEvents, Co
         onMdDragStart: 'mdDragStart',
         onMdDragEnd: 'mdDragEnd'
     } as MdSliderEvents,
-    defineCustomElement: defineMdSlider
+    defineCustomElement: defineAwcSlider
 });

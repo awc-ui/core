@@ -24,9 +24,9 @@ public sealed class MdToolbarTests : BunitContext
         var toolbar = Render<MdToolbar>(p => p.Add(x => x.LeadingItems, [leading])
             .Add(x => x.Items, [body]).Add(x => x.TrailingItems, [trailing])
             .Add(x => x.AriaLabel, "Editing").Add(x => x.Layout, MdToolbarLayout.Vertical));
-        Assert.Equal("md-toolbar", toolbar.Find("awc-shell").GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-toolbar", toolbar.Find("awc-shell").GetAttribute("data-awc-kind"));
         Assert.Null(toolbar.Instance.CreatePrerenderRequest());
-        Assert.Empty(toolbar.FindAll("md-toolbar, md-button, md-icon-button"));
+        Assert.Empty(toolbar.FindAll("awc-toolbar, awc-button, awc-icon-button"));
 
         toolbar.WaitForAssertion(() => Assert.Single(Snapshots(peer)));
         var snapshot = Assert.Single(Snapshots(peer));

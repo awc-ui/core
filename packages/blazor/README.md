@@ -2,7 +2,7 @@
 
 Typed Razor components for AWC UI. The wrappers use AWC Core for the rendered controls and manage browser startup, DOM ownership, and Blazor binding.
 
-## Supported profiles for 1.3.2
+## Supported profiles for 2.0.0
 
 This candidate promotes the currently implemented typed catalog for normal
 application use. Public component names retain their `Md` casing. No
@@ -25,8 +25,8 @@ Support covers the implemented typed members, not every Core API. Advanced
 Razor slots, mutable JavaScript engine references, chart export, editable
 virtualization and additional hosting combinations remain deferred where
 specified below. The member inventory records the detailed omissions.
-Core 1.3.1 chart declarations `md-chart-series`, `md-pie-slice` and
-`md-sparkline-point` do not yet have public Razor adapters. Use the existing
+The Core 2.0 chart declarations `awc-chart-series`, `awc-pie-slice` and
+`awc-sparkline-point` do not yet have public Razor adapters. Use the existing
 typed chart `Series`/`Data` parameters.
 Physical devices, desktop Safari and manual screen readers need their own
 dated evidence; an automated WebKit result is not a physical Safari result.
@@ -38,7 +38,7 @@ The candidate targets .NET 10. Add the directory containing the local package to
 From the consuming project, install the exact version from the configured local feed.
 
 ```sh
-dotnet add package AWCUI.Blazor --version 1.3.2
+dotnet add package AWCUI.Blazor --version 2.0.0
 ```
 
 The NuGet IDs are `AWCUI.Blazor` and `AWCUI.Blazor.Ssr`. Assemblies and C# namespaces remain `Awc.Blazor` and `Awc.Blazor.Ssr`; public component names retain their `Md` casing. Static assets remain under `_content/Awc.Blazor/v/<version>/`. The supported initializer is `AWCUI.Blazor.lib.module.js`, loaded automatically by Blazor.
@@ -193,11 +193,12 @@ submission for that draft. Shorten the text before submitting again.
 
 ## Migrate existing Core controls
 
-Replace each raw `md-*` tag with its typed Razor component. Move the label and
+Replace each raw `awc-*` tag with its typed Razor component. Move the label and
 presentation values to the component parameters and replace property writes
 and interop listeners with `@bind-Value`, typed callbacks, or a value contract.
-For selectors that relied on a direct child, target `awc-shell > md-*` in the
-same parent or use a descendant selector.
+If a selector relied on a direct child, include the wrapper and the concrete
+element name. For example, use `.actions > awc-shell > awc-button` for a button
+inside an `.actions` container.
 
 Let `MdHead` supply the packaged Core assets for the converted controls. During
 a gradual migration, keep raw controls and their application handlers separate
@@ -212,7 +213,7 @@ Use the packaged Core build for deployment qualification.
 
 ## Use the private SSR provider
 
-Install `AWCUI.Blazor.Ssr` version `1.3.2` in the ASP.NET Core server project and register it there. Its dependency on `AWCUI.Blazor` is exact; keep both packages in version lockstep. Its private renderer serves the baseline and implemented catalog projections.
+Install `AWCUI.Blazor.Ssr` version `2.0.0` in the ASP.NET Core server project and register it there. Its dependency on `AWCUI.Blazor` is exact; keep both packages in version lockstep. Its private renderer serves the baseline and implemented catalog projections.
 
 ```csharp
 builder.Services.AddAwcBlazorSsr(options =>

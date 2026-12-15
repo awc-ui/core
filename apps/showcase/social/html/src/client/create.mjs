@@ -32,7 +32,7 @@ export function enhanceCreate(root = document) {
   const audienceChip = root.querySelector('.composer__audience-chip');
   const taggedRow = root.querySelector('.composer__tagged');
   const taggedNames = root.querySelector('.composer__tagged-names');
-  const steps = [...stepper.querySelectorAll('md-step')];
+  const steps = [...stepper.querySelectorAll('awc-step')];
 
   let media = null;
   let caption = '';
@@ -86,7 +86,7 @@ export function enhanceCreate(root = document) {
     steps[1]?.toggleAttribute('completed', !empty);
   };
 
-  /* `md-text-field`'s `mdInput` detail IS the bare string — unlike `md-search`,
+  /* `awc-text-field`'s `mdInput` detail IS the bare string — unlike `awc-search`,
      which carries `{ value }`. Two different components, two different shapes;
      assuming one from the other has cost this repo two silent bugs, one of
      which blanked a field and one of which set a filter to an object. */
@@ -126,7 +126,7 @@ export function enhanceCreate(root = document) {
       taggedNames.textContent = tagged
         .map((personId) =>
           root
-            .querySelector(`.composer__tags md-chip[data-person="${personId}"]`)
+            .querySelector(`.composer__tags awc-chip[data-person="${personId}"]`)
             ?.getAttribute('label'),
         )
         .filter(Boolean)
@@ -173,7 +173,7 @@ export function enhanceCreate(root = document) {
       pick.removeAttribute('data-on');
       pick.setAttribute('aria-pressed', 'false');
     }
-    for (const chip of root.querySelectorAll('.composer__tags md-chip')) {
+    for (const chip of root.querySelectorAll('.composer__tags awc-chip')) {
       chip.removeAttribute('selected');
     }
     const first = root.querySelector('.composer__option');

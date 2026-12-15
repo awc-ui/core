@@ -63,7 +63,7 @@ export async function buildCatalog({ repository = defaultRepository, output = de
         tag: api.tagName,
         summary: api.summary ?? api.description ?? '',
         source,
-        url: `https://awc-ui.dev/components/${api.tagName.replace(/^md-/, '')}/readme.md`,
+        url: `https://awc-ui.dev/components/${api.tagName.replace(/^awc-/, '')}/readme.md`,
         api,
         manual: await readFile(join(core, 'src/components', api.tagName, 'readme.md'), 'utf8'),
       });

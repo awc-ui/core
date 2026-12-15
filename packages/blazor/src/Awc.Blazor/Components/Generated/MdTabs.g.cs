@@ -22,7 +22,7 @@ public sealed partial class MdTabs : global::Awc.Blazor.Components.MdComponentBa
     /// <summary>
     /// <para>How far the bottom rule under the strip runs.</para>
     /// <list type="bullet">
-    /// <item><description><c>full</c> — one rule across the whole container, drawn by md-tabs itself and running past the last tab to the container's edge. **The default.**</description></item>
+    /// <item><description><c>full</c> — one rule across the whole container, drawn by awc-tabs itself and running past the last tab to the container's edge. **The default.**</description></item>
     /// <item><description><c>auto</c> — each tab draws its own 1px segment, so the rule is exactly as wide as the tabs collectively are.</description></item>
     /// </list>
     /// <para><c>full</c> IS THE DEFAULT because <c>auto</c> only looks right in the one case
@@ -110,7 +110,7 @@ public sealed partial class MdTabs : global::Awc.Blazor.Components.MdComponentBa
     };
 }
 
-/// <summary>The values Core accepts for the property <c>divider</c> of <c>md-tabs</c>.</summary>
+/// <summary>The values Core accepts for the property <c>divider</c> of <c>awc-tabs</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -123,7 +123,7 @@ public enum MdTabsDivider
     Full,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-tabs</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-tabs</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

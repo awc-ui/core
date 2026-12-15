@@ -6,4 +6,4 @@
   $: props = { nodes };
 </script>
 
-<md-organization-chart use:objectProps={props} {...$$restProps}></md-organization-chart>
+<awc-organization-chart use:objectProps={props} {...$$restProps}></awc-organization-chart>

@@ -79,13 +79,13 @@ const next = { mdClick: () => page(true) };
 
 <template>
   <section class="story-rail" :aria-label="t('social.panel.stories')">
-    <md-icon-button
+    <awc-icon-button
       v-awc="{ on: prev }"
       class="story-rail__nav story-rail__nav--prev"
       icon="chevron_left"
       :aria-label="t('social.action.previous')"
       :soft-disabled="atStart || undefined"
-    ></md-icon-button>
+    ></awc-icon-button>
 
     <div ref="scroller" class="story-rail__scroller">
       <div v-for="ring in rings" :key="ring.person.id" class="story">
@@ -96,12 +96,12 @@ const next = { mdClick: () => page(true) };
       </div>
     </div>
 
-    <md-icon-button
+    <awc-icon-button
       v-awc="{ on: next }"
       class="story-rail__nav story-rail__nav--next"
       icon="chevron_right"
       :aria-label="t('social.action.next')"
       :soft-disabled="atEnd || undefined"
-    ></md-icon-button>
+    ></awc-icon-button>
   </section>
 </template>

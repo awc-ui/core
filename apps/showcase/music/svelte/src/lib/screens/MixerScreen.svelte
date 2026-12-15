@@ -36,7 +36,7 @@
     ? projectTracks(project).map((track) => $player.tracks.find((x) => x.id === track.id) ?? track)
     : [];
 
-  /* `md-slider`'s detail is an OBJECT — see the note in Transport.svelte. */
+  /* `awc-slider`'s detail is an OBJECT — see the note in Transport.svelte. */
   const sliderValue = (event: Event): number => {
     const raw = (event as CustomEvent<{ value: number }>).detail?.value;
     return Number.isFinite(raw) ? Number(raw) : 0;
@@ -67,7 +67,7 @@
                    Rotating a horizontal one leaves its hit area and arrow keys
                    horizontal — a control that looks vertical and behaves
                    otherwise. -->
-              <md-slider
+              <awc-slider
                 class="strip__fader"
                 orientation="vertical"
                 full-height
@@ -77,24 +77,24 @@
                 value={Math.round(track.volume * 100)}
                 aria-label={`${$t('music.label.level')}: ${track.name}`}
                 on:mdInput={(event) => setTrackVolume(track.id, sliderValue(event) / 100)}
-              ></md-slider>
+              ></awc-slider>
             </div>
 
-            <!-- Horizontal, because `md-meter` has no vertical orientation: a
+            <!-- Horizontal, because `awc-meter` has no vertical orientation: a
                  linear one squeezed into a ten-pixel column reads as a smudge.
                  Static, since nothing plays. -->
-            <md-meter
+            <awc-meter
               class="strip__meter"
               value={Math.round(track.level * 100)}
               min={0}
               max={100}
               color={track.level > 0.85 ? 'error' : 'primary'}
               label={`${$t('music.label.level')}: ${track.name}`}
-            ></md-meter>
+            ></awc-meter>
 
             <VolumeReadout volume={track.volume} />
 
-            <md-slider
+            <awc-slider
               class="strip__pan"
               min={-100}
               max={100}
@@ -102,11 +102,11 @@
               value={Math.round(track.pan * 100)}
               aria-label={`${$t('music.label.pan')}: ${track.name}`}
               on:mdInput={(event) => setTrackPan(track.id, sliderValue(event) / 100)}
-            ></md-slider>
+            ></awc-slider>
             <PanReadout pan={track.pan} />
 
             <div class="strip__buttons">
-              <md-icon-button
+              <awc-icon-button
                 class="strip__mute"
                 icon={muteIcon($audible.has(track.id))}
                 size="sm"
@@ -119,8 +119,8 @@
                   toggleTrackMute(track.id);
                   say(wasMuted ? 'music.msg.unmuted' : 'music.msg.muted', { name: track.name });
                 }}
-              ></md-icon-button>
-              <md-icon-button
+              ></awc-icon-button>
+              <awc-icon-button
                 class="strip__solo"
                 icon="headphones"
                 size="sm"
@@ -133,7 +133,7 @@
                   toggleTrackSolo(track.id);
                   say(wasSoloed ? 'music.msg.unsoloed' : 'music.msg.soloed', { name: track.name });
                 }}
-              ></md-icon-button>
+              ></awc-icon-button>
             </div>
 
             <span class="visually-hidden">{$t($audible.has(track.id) ? 'music.label.audible' : 'music.label.inaudible')} — {$t(trackLabelKey[track.kind])}</span>

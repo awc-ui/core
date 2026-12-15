@@ -1,21 +1,21 @@
 import SwiftUI
 
-/// md-organization-chart's exported `::part()` targets (14), styled with the shared sparse part vocabulary (AWCPartStyle).
+/// awc-organization-chart's exported `::part()` targets (14), styled with the shared sparse part vocabulary (AWCPartStyle).
 /// Part rules come from the outer tree, so they win over the hooks and the parts' own state rules. What each part shows:
 /// - viewport: background-color, border-radius, opacity, padding (the scroll box around the tree)
 /// - tree, group, branch, branch-on-path: background-color, border-radius, opacity (the list boxes behind the connectors)
 /// - node, node-selected (a selected card takes both, node-selected last): background-color, border-radius, opacity, padding
 /// - state-layer: background-color, opacity (a part opacity replaces the hover / pressed / selected opacities)
-/// - avatar: opacity; avatar-image (md-avatar's image): opacity
+/// - avatar: opacity; avatar-image (awc-avatar's image): opacity
 /// - name, title: color, font-size, font-weight, letter-spacing, opacity
-/// - toggle (the md-icon-button host): background-color, border-radius, opacity
+/// - toggle (the awc-icon-button host): background-color, border-radius, opacity
 /// - empty: color, background-color, border-radius, opacity, padding, font-size, font-weight, letter-spacing
 public enum AWCOrgChartPart: String, CaseIterable, Sendable, Hashable {
     case viewport, tree, group, branch, branchOnPath = "branch-on-path", node, nodeSelected = "node-selected", stateLayer = "state-layer"
     case avatar, avatarImage = "avatar-image", name, title, toggle, empty
     public init?(part: String) { self.init(rawValue: part) }
 }
-/// md-organization-chart's name for the shared part vocabulary.
+/// awc-organization-chart's name for the shared part vocabulary.
 public typealias AWCOrgChartPartAppearance = AWCPartStyle
 
 /// The resolved part declarations of one chart.

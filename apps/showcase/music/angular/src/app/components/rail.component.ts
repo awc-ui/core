@@ -30,7 +30,7 @@ import { DESTINATIONS, destinationIndex, type Destination } from '../lib/routes'
  * the composer inline at the top of the feed — which is where this kind of app
  * has always put it, and why `route` has no `create()` to route to. A FAB would
  * therefore either duplicate a control already on screen, or point at a screen
- * that does not exist. `md-navigation-rail` renders nothing for an empty
+ * that does not exist. `awc-navigation-rail` renders nothing for an empty
  * `slot="fab"`, so leaving it out costs no layout.
  */
 @Component({
@@ -39,7 +39,7 @@ import { DESTINATIONS, destinationIndex, type Destination } from '../lib/routes'
   styles: ':host { display: contents; }',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <md-navigation-rail
+    <awc-navigation-rail
       class="shell__rail"
       [attr.label]="t('music.nav.label')"
       [attr.variant]="shell.railExpanded() ? 'expanded' : 'standard'"
@@ -48,14 +48,14 @@ import { DESTINATIONS, destinationIndex, type Destination } from '../lib/routes'
       (click)="intercept($event)"
     >
       @for (destination of destinations; track destination.value) {
-        <md-navigation-rail-tab
+        <awc-navigation-rail-tab
           [attr.icon]="destination.icon"
           [attr.label]="t(destination.labelKey)"
           [attr.value]="destination.value"
           [attr.href]="withBase(destination.path)"
-        ></md-navigation-rail-tab>
+        ></awc-navigation-rail-tab>
       }
-    </md-navigation-rail>
+    </awc-navigation-rail>
   `,
 })
 export class RailComponent extends ShowcaseComponent {
@@ -85,7 +85,7 @@ export class RailComponent extends ShowcaseComponent {
       .composedPath()
       .find(
         (node): node is HTMLElement =>
-          node instanceof HTMLElement && node.tagName === 'MD-NAVIGATION-RAIL-TAB',
+          node instanceof HTMLElement && node.tagName === 'AWC-NAVIGATION-RAIL-TAB',
       );
     const value = tab?.getAttribute('value');
     const destination = DESTINATIONS.find((d) => d.value === value);

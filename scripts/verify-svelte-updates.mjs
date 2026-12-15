@@ -32,16 +32,16 @@ function update(){count+=1;items=items[0]==='a'?['b','a','c']:['a','b'];}
 <button id="update" on:click={update}>update</button>
 <button id="toggle" on:click={()=>show=!show}>toggle</button>
 <button id="reset" on:click={()=>{text='reset';selected=false}}>reset values</button>
-<md-card id="card" class:updated={count>0} class:initial={count===0} variant={count?'outlined':'elevated'}>
+<awc-card id="card" class:updated={count>0} class:initial={count===0} variant={count?'outlined':'elevated'}>
  <span slot="headline">Revenue {count}</span>
- {#if show}<md-button id="conditional">Conditional {count}</md-button>{/if}
- {#each items as item (item)}<md-button data-item={item}>{item} {count}</md-button>{/each}
-</md-card>
-<md-text-field id="field" label="Name" value={text} on:mdInput={e=>{text=e.detail;inputs+=1}}></md-text-field>
-<md-switch id="switch" class:updated={count>0} class:initial={count===0} selected={selected} on:mdChange={e=>{selected=e.detail.selected;changes+=1}}></md-switch>
+ {#if show}<awc-button id="conditional">Conditional {count}</awc-button>{/if}
+ {#each items as item (item)}<awc-button data-item={item}>{item} {count}</awc-button>{/each}
+</awc-card>
+<awc-text-field id="field" label="Name" value={text} on:mdInput={e=>{text=e.detail;inputs+=1}}></awc-text-field>
+<awc-switch id="switch" class:updated={count>0} class:initial={count===0} selected={selected} on:mdChange={e=>{selected=e.detail.selected;changes+=1}}></awc-switch>
 <output id="state">{text}|{selected}|{inputs}|{changes}</output>`;
 const entries = await bundle(
-  "import '@awc-ui/core/components/md-card';import '@awc-ui/core/components/md-button';import '@awc-ui/core/components/md-text-field';import '@awc-ui/core/components/md-switch';window.componentsStarted=true;",
+  "import '@awc-ui/core/components/awc-card';import '@awc-ui/core/components/awc-button';import '@awc-ui/core/components/awc-text-field';import '@awc-ui/core/components/awc-switch';window.componentsStarted=true;",
 );
 const modes = {};
 for (const syntax of ["legacy", "property"]) {
@@ -329,13 +329,13 @@ try {
     }),
   );
   await Promise.all(
-    requests.map((fn, id) => fn({ html: `<md-card>${id}`, done: false })),
+    requests.map((fn, id) => fn({ html: `<awc-card>${id}`, done: false })),
   );
   const output = await Promise.all(
-    requests.map((fn, id) => fn({ html: `/${id}</md-card>`, done: true })),
+    requests.map((fn, id) => fn({ html: `/${id}</awc-card>`, done: true })),
   );
   output.forEach((value, id) =>
-    assert.equal(value, `R${id}:<md-card>${id}/${id}</md-card>`),
+    assert.equal(value, `R${id}:<awc-card>${id}/${id}</awc-card>`),
   );
   console.log(
     JSON.stringify(

@@ -8,11 +8,11 @@
  *   • HTML    – passes through verbatim. The same snippet we render live.
  *   • Vue     – HTML inside a <template>, plus a `<script setup>` that
  *               imports the loader's eager `define` entry so the
- *               <md-*> tags are upgraded.
+ *               <awc-*> tags are upgraded.
  *   • Svelte  – HTML inside a Svelte component, same `define` import.
  *   • Angular – HTML inside a component template, plus the AppModule
  *               registration block (one-time, but kept for clarity).
- *   • React   – tags rewritten to PascalCase (md-button → MdButton) and
+ *   • React   – tags rewritten to PascalCase (awc-button → MdButton) and
  *               selected kebab attributes camel-cased to match the
  *               @awc-ui/react wrapper props (selection-mode →
  *               selectionMode). Names React reserves are remapped
@@ -44,11 +44,12 @@
 
 import { parseFragment, type DefaultTreeAdapterTypes } from 'parse5';
 
-const AWC_TAG_PATTERN = /<\/?md-[a-z0-9-]+/g;
+const AWC_TAG_PATTERN = /<\/?awc-[a-z0-9-]+/g;
 
-/** Pascal-case the rest of a `md-foo-bar` tag → `MdFooBar`. */
+/** awc-button -> MdButton: the framework wrappers keep their Md* names. */
 function tagToPascal(tag: string): string {
   return tag
+    .replace(/^awc-/, 'md-')
     .split('-')
     .map((segment) =>
       segment.length === 0 ? '' : segment.charAt(0).toUpperCase() + segment.slice(1),
@@ -56,7 +57,7 @@ function tagToPascal(tag: string): string {
     .join('');
 }
 
-/** Discover every unique `md-*` tag inside the snippet, in source order,
+/** Discover every unique `awc-*` tag inside the snippet, in source order,
  *  so we can emit a stable import list. Returns the tags as PascalCase. */
 function collectAwcComponents(html: string): string[] {
   const seen = new Set<string>();
@@ -180,7 +181,7 @@ function styleStringToJsxObject(css: string): string {
 function rewriteForReact(html: string): string {
   // 1. Tag names.
   let out = html.replace(
-    /<(\/?)(md-[a-z0-9-]+)([\s/>])/g,
+    /<(\/?)(awc-[a-z0-9-]+)([\s/>])/g,
     (_match, slash: string, tag: string, sep: string) =>
       `<${slash}${tagToPascal(tag)}${sep}`,
   );
@@ -272,7 +273,7 @@ function reIndentHtml(html: string, indentSize = 2): string {
       out.push(pad(depth) + line);
     } else if (openMatch) {
       const tag = openMatch[1].toLowerCase();
-      // Does this line both open and close (e.g. `<md-button>Cut</md-button>`)?
+      // Does this line both open and close (e.g. `<awc-button>Cut</awc-button>`)?
       const closesOnSameLine = new RegExp(`</${tag}>\\s*$`, 'i').test(line);
       out.push(pad(depth) + line);
       if (!closesOnSameLine && !selfClose && !VOID_TAGS.has(tag)) {

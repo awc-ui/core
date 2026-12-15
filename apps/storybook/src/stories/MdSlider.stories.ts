@@ -19,7 +19,7 @@ type SliderEl = HTMLElement & {
   orientation: 'horizontal' | 'vertical';
 };
 const getSlider = async (canvasElement: HTMLElement): Promise<SliderEl> => {
-  const sl = canvasElement.querySelector('md-slider') as SliderEl;
+  const sl = canvasElement.querySelector('awc-slider') as SliderEl;
   await waitFor(() => expect(sl.classList.contains('hydrated')).toBe(true));
   return sl;
 };
@@ -44,7 +44,7 @@ const pressKey = (input: HTMLInputElement, k: string) => {
 
 const meta: Meta = {
   title: 'Selection/Slider',
-  component: 'md-slider',
+  component: 'awc-slider',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -142,7 +142,7 @@ export const Playground: Story = {
     <div
       style="padding:32px; width:${args.orientation === 'vertical' ? '120px' : '400px'}; min-height:${args.orientation === 'vertical' ? '280px' : 'auto'};"
     >
-      <md-slider
+      <awc-slider
         min="${args.min}"
         max="${args.max}"
         value="${args.value}"
@@ -156,7 +156,7 @@ export const Playground: Story = {
         ?value-indicator="${args.valueIndicator}"
         ?inset-icon="${args.insetIcon}"
         icon="${args.icon}"
-      ></md-slider>
+      ></awc-slider>
     </div>
   `,
 
@@ -204,7 +204,7 @@ export const Sizes: Story = {
         (s) => html`
           <div>
             <div style="margin-bottom:8px; font:var(--md-sys-typescale-label-medium-font,500 12px/16px Roboto,sans-serif); color:var(--md-sys-color-on-surface-variant,#49454F);">${s.toUpperCase()}</div>
-            <md-slider size="${s}" value="40"></md-slider>
+            <awc-slider size="${s}" value="40"></awc-slider>
           </div>
         `,
       )}
@@ -215,9 +215,9 @@ export const Sizes: Story = {
 export const StandardCenteredRange: Story = {
   render: () => html`
     <div style="padding:24px; display:flex; flex-direction:column; gap:28px; width:400px;">
-      <md-slider variant="standard" value="35"></md-slider>
-      <md-slider variant="centered" value="70"></md-slider>
-      <md-slider range value-start="20" value-end="80"></md-slider>
+      <awc-slider variant="standard" value="35"></awc-slider>
+      <awc-slider variant="centered" value="70"></awc-slider>
+      <awc-slider range value-start="20" value-end="80"></awc-slider>
     </div>
   `,
 };
@@ -230,31 +230,31 @@ export const Stops: Story = {
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Standard — step 10
         </div>
-        <md-slider stops step="10" value="40" value-indicator></md-slider>
+        <awc-slider stops step="10" value="40" value-indicator></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Standard — step 25 (fewer stops)
         </div>
-        <md-slider stops step="25" value="50" value-indicator></md-slider>
+        <awc-slider stops step="25" value="50" value-indicator></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Standard — step 5 (dense stops)
         </div>
-        <md-slider stops step="5" value="35" size="sm"></md-slider>
+        <awc-slider stops step="5" value="35" size="sm"></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Centered variant with stops
         </div>
-        <md-slider variant="centered" stops step="10" value="70" value-indicator></md-slider>
+        <awc-slider variant="centered" stops step="10" value="70" value-indicator></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Range with stops
         </div>
-        <md-slider range stops step="10" value-start="20" value-end="70" value-indicator></md-slider>
+        <awc-slider range stops step="10" value-start="20" value-end="70" value-indicator></awc-slider>
       </div>
     </div>
   `,
@@ -270,7 +270,7 @@ export const StopsSizes: Story = {
             <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
               ${s.toUpperCase()} — stops scale with track thickness
             </div>
-            <md-slider size="${s}" stops step="20" value="60"></md-slider>
+            <awc-slider size="${s}" stops step="20" value="60"></awc-slider>
           </div>
         `,
       )}
@@ -283,19 +283,19 @@ export const StopsVertical: Story = {
   render: () => html`
     <div style="padding:24px; display:flex; gap:48px; align-items:flex-end; min-height:300px;">
       <div style="text-align:center;">
-        <md-slider orientation="vertical" style="--md-slider-track-length:240px;" stops step="10" value="30"></md-slider>
+        <awc-slider orientation="vertical" style="--md-slider-track-length:240px;" stops step="10" value="30"></awc-slider>
         <div style="margin-top:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">XS</div>
       </div>
       <div style="text-align:center;">
-        <md-slider orientation="vertical" style="--md-slider-track-length:240px;" stops step="10" value="60" size="sm"></md-slider>
+        <awc-slider orientation="vertical" style="--md-slider-track-length:240px;" stops step="10" value="60" size="sm"></awc-slider>
         <div style="margin-top:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">SM</div>
       </div>
       <div style="text-align:center;">
-        <md-slider orientation="vertical" style="--md-slider-track-length:240px;" stops step="10" value="50" size="md"></md-slider>
+        <awc-slider orientation="vertical" style="--md-slider-track-length:240px;" stops step="10" value="50" size="md"></awc-slider>
         <div style="margin-top:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">MD</div>
       </div>
       <div style="text-align:center;">
-        <md-slider orientation="vertical" style="--md-slider-track-length:240px;" stops step="20" value="80" size="lg"></md-slider>
+        <awc-slider orientation="vertical" style="--md-slider-track-length:240px;" stops step="20" value="80" size="lg"></awc-slider>
         <div style="margin-top:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">LG</div>
       </div>
     </div>
@@ -306,14 +306,14 @@ export const StopsCustomColors: Story = {
   name: 'Stops / Custom Tick Colors',
   render: () => html`
     <style>
-      md-slider.teal-ticks {
+      awc-slider.teal-ticks {
         --md-slider-active-color: #009688;
         --md-slider-thumb-color: #009688;
         --md-slider-inactive-color: #b2dfdb;
         --md-slider-tick-filled-color: #e0f2f1;
         --md-slider-tick-inactive-color: #00695c;
       }
-      md-slider.amber-ticks {
+      awc-slider.amber-ticks {
         --md-slider-active-color: #ff8f00;
         --md-slider-thumb-color: #ff8f00;
         --md-slider-inactive-color: #ffe082;
@@ -326,25 +326,25 @@ export const StopsCustomColors: Story = {
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Default tick colors
         </div>
-        <md-slider stops step="10" value="50" size="sm"></md-slider>
+        <awc-slider stops step="10" value="50" size="sm"></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Teal — custom tick-filled + tick-inactive
         </div>
-        <md-slider class="teal-ticks" stops step="10" value="50" size="sm"></md-slider>
+        <awc-slider class="teal-ticks" stops step="10" value="50" size="sm"></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Amber — custom tick-filled + tick-inactive
         </div>
-        <md-slider class="amber-ticks" stops step="10" value="40" size="sm"></md-slider>
+        <awc-slider class="amber-ticks" stops step="10" value="40" size="sm"></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Amber — range with stops
         </div>
-        <md-slider class="amber-ticks" range stops step="10" value-start="20" value-end="70" size="sm"></md-slider>
+        <awc-slider class="amber-ticks" range stops step="10" value-start="20" value-end="70" size="sm"></awc-slider>
       </div>
     </div>
   `,
@@ -353,7 +353,7 @@ export const StopsCustomColors: Story = {
 export const ValueIndicator: Story = {
   render: () => html`
     <div style="padding:32px 24px; width:400px;">
-      <md-slider value="55" value-indicator></md-slider>
+      <awc-slider value="55" value-indicator></awc-slider>
     </div>
   `,
 };
@@ -365,35 +365,35 @@ export const InsetIcon: Story = {
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           XS / SM — icon unavailable
         </div>
-        <md-slider size="xs" inset-icon icon="volume_up" value="60"></md-slider>
+        <awc-slider size="xs" inset-icon icon="volume_up" value="60"></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           MD — 24px icon
         </div>
-        <md-slider size="md" inset-icon icon="volume_up" value="60"></md-slider>
+        <awc-slider size="md" inset-icon icon="volume_up" value="60"></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           LG — 24px icon
         </div>
-        <md-slider size="lg" inset-icon icon="volume_up" value="60"></md-slider>
+        <awc-slider size="lg" inset-icon icon="volume_up" value="60"></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           XL — 32px icon
         </div>
-        <md-slider size="xl" inset-icon icon="volume_up" value="60"></md-slider>
+        <awc-slider size="xl" inset-icon icon="volume_up" value="60"></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           LG — slotted SVG icon
         </div>
-        <md-slider size="lg" inset-icon value="40">
+        <awc-slider size="lg" inset-icon value="40">
           <svg slot="inset-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
             <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z" />
           </svg>
-        </md-slider>
+        </awc-slider>
       </div>
     </div>
   `,
@@ -402,8 +402,8 @@ export const InsetIcon: Story = {
 export const Vertical: Story = {
   render: () => html`
     <div style="padding:24px; display:flex; gap:32px; align-items:flex-end; min-height:280px;">
-      <md-slider orientation="vertical" style="--md-slider-track-length:220px;" value="30"></md-slider>
-      <md-slider orientation="vertical" style="--md-slider-track-length:220px;" value="70" stops step="10"></md-slider>
+      <awc-slider orientation="vertical" style="--md-slider-track-length:220px;" value="30"></awc-slider>
+      <awc-slider orientation="vertical" style="--md-slider-track-length:220px;" value="70" stops step="10"></awc-slider>
     </div>
   `,
 };
@@ -427,7 +427,7 @@ export const Responsive: Story = {
         <div
           style="resize:horizontal; overflow:auto; inline-size:320px; min-inline-size:160px; max-inline-size:100%; padding:16px; border:1px dashed var(--md-sys-color-outline,#79747E); border-radius:12px;"
         >
-          <md-slider value="50"></md-slider>
+          <awc-slider value="50"></awc-slider>
         </div>
       </div>
 
@@ -438,7 +438,7 @@ export const Responsive: Story = {
         <div
           style="resize:vertical; overflow:auto; block-size:240px; min-block-size:120px; inline-size:72px; padding:16px; border:1px dashed var(--md-sys-color-outline,#79747E); border-radius:12px; display:flex; justify-content:center;"
         >
-          <md-slider orientation="vertical" full-height value="40"></md-slider>
+          <awc-slider orientation="vertical" full-height value="40"></awc-slider>
         </div>
       </div>
     </div>
@@ -453,19 +453,19 @@ export const RTL: Story = {
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Standard — active track grows from the right edge
         </div>
-        <md-slider value="40" value-indicator></md-slider>
+        <awc-slider value="40" value-indicator></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Centered — fills from midpoint in RTL
         </div>
-        <md-slider variant="centered" value="70" value-indicator></md-slider>
+        <awc-slider variant="centered" value="70" value-indicator></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Range — both thumbs mirror in RTL
         </div>
-        <md-slider range value-start="20" value-end="75" value-indicator></md-slider>
+        <awc-slider range value-start="20" value-end="75" value-indicator></awc-slider>
       </div>
     </div>
   `,
@@ -479,19 +479,19 @@ export const RTLStops: Story = {
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Standard with stops — ticks mirror correctly
         </div>
-        <md-slider stops step="10" value="40" value-indicator></md-slider>
+        <awc-slider stops step="10" value="40" value-indicator></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Centered with stops
         </div>
-        <md-slider variant="centered" stops step="10" value="30" value-indicator></md-slider>
+        <awc-slider variant="centered" stops step="10" value="30" value-indicator></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Range with stops
         </div>
-        <md-slider range stops step="10" value-start="20" value-end="60" value-indicator></md-slider>
+        <awc-slider range stops step="10" value-start="20" value-end="60" value-indicator></awc-slider>
       </div>
     </div>
   `,
@@ -505,7 +505,7 @@ export const RTLSizes: Story = {
         (s) => html`
           <div>
             <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">${s.toUpperCase()}</div>
-            <md-slider size="${s}" value="40"></md-slider>
+            <awc-slider size="${s}" value="40"></awc-slider>
           </div>
         `,
       )}
@@ -518,15 +518,15 @@ export const RTLVertical: Story = {
   render: () => html`
     <div dir="rtl" style="padding:24px; display:flex; gap:48px; align-items:flex-end; min-height:280px;">
       <div style="text-align:center;">
-        <md-slider orientation="vertical" style="--md-slider-track-length:220px;" value="35" value-indicator></md-slider>
+        <awc-slider orientation="vertical" style="--md-slider-track-length:220px;" value="35" value-indicator></awc-slider>
         <div style="margin-top:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">Standard</div>
       </div>
       <div style="text-align:center;">
-        <md-slider orientation="vertical" style="--md-slider-track-length:220px;" variant="centered" value="70" value-indicator></md-slider>
+        <awc-slider orientation="vertical" style="--md-slider-track-length:220px;" variant="centered" value="70" value-indicator></awc-slider>
         <div style="margin-top:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">Centered</div>
       </div>
       <div style="text-align:center;">
-        <md-slider orientation="vertical" style="--md-slider-track-length:220px;" stops step="10" value="60"></md-slider>
+        <awc-slider orientation="vertical" style="--md-slider-track-length:220px;" stops step="10" value="60"></awc-slider>
         <div style="margin-top:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">Stops</div>
       </div>
     </div>
@@ -541,23 +541,23 @@ export const RTLInsetIcon: Story = {
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           MD — inset icon mirrors to right edge in RTL
         </div>
-        <md-slider size="md" inset-icon icon="volume_up" value="60"></md-slider>
+        <awc-slider size="md" inset-icon icon="volume_up" value="60"></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           LG — inset icon, value below midpoint (icon on active)
         </div>
-        <md-slider size="lg" inset-icon icon="volume_up" value="20"></md-slider>
+        <awc-slider size="lg" inset-icon icon="volume_up" value="20"></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           XL — slotted SVG icon in RTL
         </div>
-        <md-slider size="xl" inset-icon value="45">
+        <awc-slider size="xl" inset-icon value="45">
           <svg slot="inset-icon" viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
             <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z" />
           </svg>
-        </md-slider>
+        </awc-slider>
       </div>
     </div>
   `,
@@ -570,31 +570,31 @@ export const RTLComparison: Story = {
       <div>
         <div style="margin-bottom:16px; font:600 14px/20px system-ui; color:var(--md-sys-color-on-surface, #1C1B1F);">LTR (left-to-right)</div>
         <div style="display:flex; flex-direction:column; gap:36px;">
-          <md-slider value="35" value-indicator></md-slider>
-          <md-slider range value-start="15" value-end="65" value-indicator></md-slider>
-          <md-slider stops step="20" value="60" value-indicator size="sm"></md-slider>
-          <md-slider stops step="25" value="50" value-indicator size="md"></md-slider>
-          <md-slider variant="centered" value="25" value-indicator></md-slider>
+          <awc-slider value="35" value-indicator></awc-slider>
+          <awc-slider range value-start="15" value-end="65" value-indicator></awc-slider>
+          <awc-slider stops step="20" value="60" value-indicator size="sm"></awc-slider>
+          <awc-slider stops step="25" value="50" value-indicator size="md"></awc-slider>
+          <awc-slider variant="centered" value="25" value-indicator></awc-slider>
         </div>
         <div style="margin-top:36px; display:flex; gap:24px; justify-content:center;">
-          <md-slider orientation="vertical" value="40" value-indicator style="--md-slider-track-length:200px;"></md-slider>
-          <md-slider orientation="vertical" stops step="25" value="50" value-indicator size="sm" style="--md-slider-track-length:200px;"></md-slider>
-          <md-slider orientation="vertical" range value-start="20" value-end="70" value-indicator style="--md-slider-track-length:200px;"></md-slider>
+          <awc-slider orientation="vertical" value="40" value-indicator style="--md-slider-track-length:200px;"></awc-slider>
+          <awc-slider orientation="vertical" stops step="25" value="50" value-indicator size="sm" style="--md-slider-track-length:200px;"></awc-slider>
+          <awc-slider orientation="vertical" range value-start="20" value-end="70" value-indicator style="--md-slider-track-length:200px;"></awc-slider>
         </div>
       </div>
       <div dir="rtl">
         <div style="margin-bottom:16px; font:600 14px/20px system-ui; color:var(--md-sys-color-on-surface, #1C1B1F);">RTL (right-to-left)</div>
         <div style="display:flex; flex-direction:column; gap:36px;">
-          <md-slider value="35" value-indicator></md-slider>
-          <md-slider range value-start="15" value-end="65" value-indicator></md-slider>
-          <md-slider stops step="20" value="60" value-indicator size="sm"></md-slider>
-          <md-slider stops step="25" value="50" value-indicator size="md"></md-slider>
-          <md-slider variant="centered" value="25" value-indicator></md-slider>
+          <awc-slider value="35" value-indicator></awc-slider>
+          <awc-slider range value-start="15" value-end="65" value-indicator></awc-slider>
+          <awc-slider stops step="20" value="60" value-indicator size="sm"></awc-slider>
+          <awc-slider stops step="25" value="50" value-indicator size="md"></awc-slider>
+          <awc-slider variant="centered" value="25" value-indicator></awc-slider>
         </div>
         <div style="margin-top:36px; display:flex; gap:24px; justify-content:center;">
-          <md-slider orientation="vertical" value="40" value-indicator style="--md-slider-track-length:200px;"></md-slider>
-          <md-slider orientation="vertical" stops step="25" value="50" value-indicator size="sm" style="--md-slider-track-length:200px;"></md-slider>
-          <md-slider orientation="vertical" range value-start="20" value-end="70" value-indicator style="--md-slider-track-length:200px;"></md-slider>
+          <awc-slider orientation="vertical" value="40" value-indicator style="--md-slider-track-length:200px;"></awc-slider>
+          <awc-slider orientation="vertical" stops step="25" value="50" value-indicator size="sm" style="--md-slider-track-length:200px;"></awc-slider>
+          <awc-slider orientation="vertical" range value-start="20" value-end="70" value-indicator style="--md-slider-track-length:200px;"></awc-slider>
         </div>
       </div>
     </div>
@@ -613,7 +613,7 @@ export const DarkTheme: Story = {
   ],
   render: () => html`
     <div style="padding:32px; width:400px;">
-      <md-slider value="50" value-indicator></md-slider>
+      <awc-slider value="50" value-indicator></awc-slider>
     </div>
   `,
 };
@@ -628,7 +628,7 @@ export const CustomCSS: Story = {
       }
     </style>
     <div style="padding:24px; width:400px;">
-      <md-slider class="brand" value="45"></md-slider>
+      <awc-slider class="brand" value="45"></awc-slider>
     </div>
   `,
 };
@@ -636,15 +636,15 @@ export const CustomCSS: Story = {
 export const CSSParts: Story = {
   render: () => html`
     <style>
-      md-slider.parts-demo::part(thumb-knob) {
+      awc-slider.parts-demo::part(thumb-knob) {
         box-shadow: 0 0 0 2px var(--md-sys-color-secondary);
       }
-      md-slider.parts-demo::part(track-active) {
+      awc-slider.parts-demo::part(track-active) {
         filter: brightness(1.08);
       }
     </style>
     <div style="padding:24px; width:400px;">
-      <md-slider class="parts-demo" value="35"></md-slider>
+      <awc-slider class="parts-demo" value="35"></awc-slider>
     </div>
   `,
 };
@@ -653,11 +653,11 @@ export const CSSPartsRoundThumb: Story = {
   name: 'CSS Parts / Round Thumb',
   render: () => html`
     <style>
-      md-slider.round-thumb {
+      awc-slider.round-thumb {
         --md-slider-thumb-width: 20px;
         --md-slider-thumb-height: 20px;
       }
-      md-slider.round-thumb::part(thumb-knob) {
+      awc-slider.round-thumb::part(thumb-knob) {
         border-radius: 50%;
         box-shadow: var(--md-sys-elevation-2, 0 1px 3px rgba(0,0,0,.3));
       }
@@ -667,13 +667,13 @@ export const CSSPartsRoundThumb: Story = {
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Round thumb with elevation
         </div>
-        <md-slider class="round-thumb" value="60"></md-slider>
+        <awc-slider class="round-thumb" value="60"></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Round thumb — range
         </div>
-        <md-slider class="round-thumb" range value-start="25" value-end="75"></md-slider>
+        <awc-slider class="round-thumb" range value-start="25" value-end="75"></awc-slider>
       </div>
     </div>
   `,
@@ -683,14 +683,14 @@ export const CSSPartsTrackGradient: Story = {
   name: 'CSS Parts / Gradient Track',
   render: () => html`
     <style>
-      md-slider.gradient-track::part(track-active) {
+      awc-slider.gradient-track::part(track-active) {
         background: linear-gradient(to right, #6200ee, #03dac6);
       }
-      md-slider.gradient-track::part(track-inactive) {
+      awc-slider.gradient-track::part(track-inactive) {
         background: linear-gradient(to right, #e0d6f6, #c8f5ef);
         opacity: 0.87;
       }
-      md-slider.gradient-track {
+      awc-slider.gradient-track {
         --md-slider-thumb-color: #6200ee;
       }
     </style>
@@ -699,13 +699,13 @@ export const CSSPartsTrackGradient: Story = {
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Gradient active + inactive track
         </div>
-        <md-slider class="gradient-track" value="55"></md-slider>
+        <awc-slider class="gradient-track" value="55"></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Gradient — large size
         </div>
-        <md-slider class="gradient-track" value="55" size="lg"></md-slider>
+        <awc-slider class="gradient-track" value="55" size="lg"></awc-slider>
       </div>
     </div>
   `,
@@ -715,7 +715,7 @@ export const CSSPartsValueIndicator: Story = {
   name: 'CSS Parts / Value Indicator',
   render: () => html`
     <style>
-      md-slider.custom-indicator::part(value-indicator) {
+      awc-slider.custom-indicator::part(value-indicator) {
         background-color: var(--md-sys-color-tertiary, #7D5260);
         color: var(--md-sys-color-on-tertiary, #FFFFFF);
         border-radius: 8px;
@@ -723,7 +723,7 @@ export const CSSPartsValueIndicator: Story = {
         font-size: 14px;
         padding: 8px 16px;
       }
-      md-slider.pill-indicator::part(value-indicator) {
+      awc-slider.pill-indicator::part(value-indicator) {
         background-color: var(--md-sys-color-primary, #6750A4);
         color: var(--md-sys-color-on-primary, #FFFFFF);
         border-radius: 9999px;
@@ -732,7 +732,7 @@ export const CSSPartsValueIndicator: Story = {
         font-size: 11px;
         padding: 6px 12px;
       }
-      md-slider.outline-indicator::part(value-indicator) {
+      awc-slider.outline-indicator::part(value-indicator) {
         background-color: var(--md-sys-color-surface, #FFFBFE);
         color: var(--md-sys-color-primary, #6750A4);
         border: 2px solid var(--md-sys-color-primary, #6750A4);
@@ -745,19 +745,19 @@ export const CSSPartsValueIndicator: Story = {
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Tertiary rounded indicator
         </div>
-        <md-slider class="custom-indicator" value="42" value-indicator></md-slider>
+        <awc-slider class="custom-indicator" value="42" value-indicator></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Compact pill indicator
         </div>
-        <md-slider class="pill-indicator" value="68" value-indicator></md-slider>
+        <awc-slider class="pill-indicator" value="68" value-indicator></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Outlined indicator
         </div>
-        <md-slider class="outline-indicator" value="30" value-indicator></md-slider>
+        <awc-slider class="outline-indicator" value="30" value-indicator></awc-slider>
       </div>
     </div>
   `,
@@ -767,27 +767,27 @@ export const CSSPartsSurface: Story = {
   name: 'CSS Parts / Surface & Track Combo',
   render: () => html`
     <style>
-      md-slider.styled-surface::part(surface) {
+      awc-slider.styled-surface::part(surface) {
         background: var(--md-sys-color-surface-container-low, #F7F2FA);
         border-radius: 16px;
         padding-inline: 12px;
       }
-      md-slider.styled-surface::part(track) {
+      awc-slider.styled-surface::part(track) {
         border-radius: 4px;
       }
-      md-slider.styled-surface::part(track-active) {
+      awc-slider.styled-surface::part(track-active) {
         border-radius: 4px;
       }
-      md-slider.styled-surface::part(track-inactive) {
+      awc-slider.styled-surface::part(track-inactive) {
         border-radius: 4px;
       }
-      md-slider.styled-surface {
+      awc-slider.styled-surface {
         --md-slider-active-color: var(--md-sys-color-tertiary, #7D5260);
         --md-slider-thumb-color: var(--md-sys-color-tertiary, #7D5260);
         --md-slider-inactive-color: var(--md-sys-color-tertiary-container, #FFD8E4);
       }
 
-      md-slider.bordered-surface::part(surface) {
+      awc-slider.bordered-surface::part(surface) {
         border: 1px solid var(--md-sys-color-outline-variant, #CAC4D0);
         border-radius: 12px;
         padding-inline: 16px;
@@ -799,13 +799,13 @@ export const CSSPartsSurface: Story = {
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Contained surface with tertiary color
         </div>
-        <md-slider class="styled-surface" value="50" size="sm"></md-slider>
+        <awc-slider class="styled-surface" value="50" size="sm"></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Bordered surface
         </div>
-        <md-slider class="bordered-surface" value="65" size="sm"></md-slider>
+        <awc-slider class="bordered-surface" value="65" size="sm"></awc-slider>
       </div>
     </div>
   `,
@@ -815,60 +815,60 @@ export const CSSPartsFullTheme: Story = {
   name: 'CSS Parts / Full Custom Theme',
   render: () => html`
     <style>
-      md-slider.ocean-theme {
+      awc-slider.ocean-theme {
         --md-slider-active-color: #0077b6;
         --md-slider-inactive-color: #caf0f8;
         --md-slider-thumb-color: #0077b6;
         --md-slider-thumb-width: 14px;
         --md-slider-thumb-height: 14px;
       }
-      md-slider.ocean-theme::part(thumb-knob) {
+      awc-slider.ocean-theme::part(thumb-knob) {
         border-radius: 50%;
         box-shadow: 0 0 0 3px #90e0ef, 0 2px 8px rgba(0,119,182,.3);
       }
-      md-slider.ocean-theme::part(track-active) {
+      awc-slider.ocean-theme::part(track-active) {
         background: linear-gradient(90deg, #0077b6, #00b4d8);
       }
-      md-slider.ocean-theme::part(value-indicator) {
+      awc-slider.ocean-theme::part(value-indicator) {
         background: #023e8a;
         color: #caf0f8;
         border-radius: 8px;
         font-weight: 600;
       }
 
-      md-slider.sunset-theme {
+      awc-slider.sunset-theme {
         --md-slider-active-color: #e63946;
         --md-slider-inactive-color: #ffddd2;
         --md-slider-thumb-color: #e63946;
         --md-slider-thumb-width: 16px;
         --md-slider-thumb-height: 16px;
       }
-      md-slider.sunset-theme::part(thumb-knob) {
+      awc-slider.sunset-theme::part(thumb-knob) {
         border-radius: 50%;
         background: linear-gradient(135deg, #e63946, #f4a261);
         box-shadow: 0 2px 8px rgba(230,57,70,.4);
       }
-      md-slider.sunset-theme::part(track-active) {
+      awc-slider.sunset-theme::part(track-active) {
         background: linear-gradient(90deg, #e63946, #f4a261);
       }
-      md-slider.sunset-theme::part(value-indicator) {
+      awc-slider.sunset-theme::part(value-indicator) {
         background: linear-gradient(135deg, #e63946, #f4a261);
         color: white;
         border-radius: 12px;
       }
 
-      md-slider.forest-theme {
+      awc-slider.forest-theme {
         --md-slider-active-color: #2d6a4f;
         --md-slider-inactive-color: #d8f3dc;
         --md-slider-thumb-color: #2d6a4f;
         --md-slider-thumb-width: 12px;
         --md-slider-thumb-height: 12px;
       }
-      md-slider.forest-theme::part(thumb-knob) {
+      awc-slider.forest-theme::part(thumb-knob) {
         border-radius: 3px;
         box-shadow: 0 1px 4px rgba(45,106,79,.35);
       }
-      md-slider.forest-theme::part(track) {
+      awc-slider.forest-theme::part(track) {
         border-radius: 3px;
       }
     </style>
@@ -877,19 +877,19 @@ export const CSSPartsFullTheme: Story = {
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Ocean — gradient track, ring thumb, styled indicator
         </div>
-        <md-slider class="ocean-theme" value="60" value-indicator></md-slider>
+        <awc-slider class="ocean-theme" value="60" value-indicator></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Sunset — gradient thumb + track, warm tones
         </div>
-        <md-slider class="sunset-theme" value="45" value-indicator></md-slider>
+        <awc-slider class="sunset-theme" value="45" value-indicator></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Forest — squared corners, muted green
         </div>
-        <md-slider class="forest-theme" value="70" size="sm"></md-slider>
+        <awc-slider class="forest-theme" value="70" size="sm"></awc-slider>
       </div>
     </div>
   `,
@@ -903,13 +903,13 @@ export const RangeOverlap: Story = {
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Thumbs start overlapping — drag in either direction to separate
         </div>
-        <md-slider range value-start="50" value-end="50" value-indicator></md-slider>
+        <awc-slider range value-start="50" value-end="50" value-indicator></awc-slider>
       </div>
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Thumbs close together — can cross over
         </div>
-        <md-slider range value-start="48" value-end="52" value-indicator></md-slider>
+        <awc-slider range value-start="48" value-end="52" value-indicator></awc-slider>
       </div>
     </div>
   `,
@@ -963,18 +963,18 @@ export const Accessibility: Story = {
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           <code>aria-label</code> — "Volume level"
         </div>
-        <md-slider
+        <awc-slider
           aria-label="Volume level"
           value="65"
           value-indicator
-        ></md-slider>
+        ></awc-slider>
       </div>
 
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           <code>aria-valuetext</code> — day of the week (value 3 → "Wednesday")
         </div>
-        <md-slider
+        <awc-slider
           aria-label="Day of the week"
           min="1"
           max="7"
@@ -982,14 +982,14 @@ export const Accessibility: Story = {
           value="3"
           value-text="Wednesday"
           value-indicator
-        ></md-slider>
+        ></awc-slider>
       </div>
 
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           <code>aria-valuetext</code> — temperature with unit (value 22 → "22°C")
         </div>
-        <md-slider
+        <awc-slider
           aria-label="Temperature"
           min="0"
           max="40"
@@ -998,14 +998,14 @@ export const Accessibility: Story = {
           orientation="vertical"
           style="--md-slider-track-length:180px;"
           value-indicator
-        ></md-slider>
+        ></awc-slider>
       </div>
 
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Range with per-thumb <code>aria-label</code> and <code>aria-valuetext</code>
         </div>
-        <md-slider
+        <awc-slider
           range
           label-start="Minimum price"
           label-end="Maximum price"
@@ -1017,14 +1017,14 @@ export const Accessibility: Story = {
           value-start-text="$100"
           value-end-text="$350"
           value-indicator
-        ></md-slider>
+        ></awc-slider>
       </div>
 
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Rating scale — <code>aria-valuetext</code> "7 out of 10, Satisfied"
         </div>
-        <md-slider
+        <awc-slider
           aria-label="Satisfaction rating"
           min="1"
           max="10"
@@ -1034,7 +1034,7 @@ export const Accessibility: Story = {
           stops
           value-indicator
           size="sm"
-        ></md-slider>
+        ></awc-slider>
       </div>
     </div>
   `,
@@ -1056,20 +1056,20 @@ export const AccessibilityKeyboard: Story = {
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Single slider — Tab, then use arrow keys
         </div>
-        <md-slider
+        <awc-slider
           aria-label="Brightness"
           value="50"
           step="5"
           stops
           value-indicator
-        ></md-slider>
+        ></awc-slider>
       </div>
 
       <div>
         <div style="margin-bottom:8px; font:500 12px/16px system-ui; color:var(--md-sys-color-on-surface-variant, #49454F);">
           Range slider — Tab between thumbs
         </div>
-        <md-slider
+        <awc-slider
           range
           label-start="Range start"
           label-end="Range end"
@@ -1078,7 +1078,7 @@ export const AccessibilityKeyboard: Story = {
           step="5"
           stops
           value-indicator
-        ></md-slider>
+        ></awc-slider>
       </div>
     </div>
   `,
@@ -1141,12 +1141,12 @@ export const ControlledMode: Story = {
           Clamp to 20–80
         </label>
       </div>
-      <md-slider
+      <awc-slider
         id="controlled-demo"
         controlled
         value="50"
         value-indicator
-      ></md-slider>
+      ></awc-slider>
       <div id="controlled-readout" style="margin-top:12px; font:500 14px/20px monospace; color:var(--md-sys-color-primary, #6750A4);">
         value: 50
       </div>
@@ -1225,11 +1225,11 @@ export const UncontrolledMode: Story = {
         <strong>Uncontrolled mode (default)</strong> — the slider manages its own value.
         Listen to <code>mdChange</code> to observe the committed value.
       </div>
-      <md-slider
+      <awc-slider
         id="uncontrolled-demo"
         value="50"
         value-indicator
-      ></md-slider>
+      ></awc-slider>
       <div id="uncontrolled-readout" style="margin-top:12px; font:500 14px/20px monospace; color:var(--md-sys-color-primary, #6750A4);">
         value: 50
       </div>
@@ -1257,7 +1257,7 @@ export const ControlledRange: Story = {
         <strong>Controlled range</strong> — the parent writes <code>value-start</code> and <code>value-end</code>
         back on each <code>mdChange</code>. Minimum spread of 10 is enforced.
       </div>
-      <md-slider
+      <awc-slider
         id="controlled-range-demo"
         controlled
         range
@@ -1266,7 +1266,7 @@ export const ControlledRange: Story = {
         step="5"
         stops
         value-indicator
-      ></md-slider>
+      ></awc-slider>
       <div id="controlled-range-readout" style="margin-top:12px; font:500 14px/20px monospace; color:var(--md-sys-color-primary, #6750A4);">
         start: 30 | end: 70
       </div>
@@ -1364,7 +1364,7 @@ export const RangePointerDrag: Story = {
   name: 'Range / Pointer Drag',
   render: () => html`
     <div style="padding:32px; width:400px;">
-      <md-slider range value-start="20" value-end="80" step="1"></md-slider>
+      <awc-slider range value-start="20" value-end="80" step="1"></awc-slider>
     </div>
   `,
 
@@ -1438,7 +1438,7 @@ export const VerticalPointerDrag: Story = {
   name: 'Vertical / Pointer Drag',
   render: () => html`
     <div style="padding:24px; min-height:320px; display:flex;">
-      <md-slider orientation="vertical" style="--md-slider-track-length:240px;" value="30" step="1"></md-slider>
+      <awc-slider orientation="vertical" style="--md-slider-track-length:240px;" value="30" step="1"></awc-slider>
     </div>
   `,
 
@@ -1498,7 +1498,7 @@ export const PropReactions: Story = {
   name: 'State / Prop Reactions',
   render: () => html`
     <div style="padding:32px; width:400px;">
-      <md-slider value="50" size="md" inset-icon icon="volume_up" value-indicator></md-slider>
+      <awc-slider value="50" size="md" inset-icon icon="volume_up" value-indicator></awc-slider>
     </div>
   `,
 
@@ -1558,7 +1558,7 @@ export const Forms: Story = {
     docs: {
       description: {
         story:
-          '`md-slider` is form-associated: give it a `name` and its value lands in `FormData` ' +
+          '`awc-slider` is form-associated: give it a `name` and its value lands in `FormData` ' +
           'on submit, like a native `<input type="range">`. A **range** slider carries two ' +
           'numbers, so it submits one entry per thumb — both under `name` (read them with ' +
           '`formData.getAll(name)`), or under `name-start` / `name-end`. Reset restores the ' +
@@ -1569,19 +1569,19 @@ export const Forms: Story = {
   },
   render: () => html`
     <form id="sb-slider-form" style="display:grid; gap:20px; width:420px; padding:24px; font-family:sans-serif;">
-      <md-slider name="volume" value="60" labeled></md-slider>
-      <md-slider name="price" range value-start="20" value-end="80" labeled></md-slider>
-      <md-slider name="ignored" value="10" disabled></md-slider>
+      <awc-slider name="volume" value="60" labeled></awc-slider>
+      <awc-slider name="price" range value-start="20" value-end="80" labeled></awc-slider>
+      <awc-slider name="ignored" value="10" disabled></awc-slider>
       <div style="display:flex; gap:12px;">
-        <md-button type="submit" variant="filled">Submit</md-button>
-        <md-button type="reset" variant="outlined">Reset</md-button>
+        <awc-button type="submit" variant="filled">Submit</awc-button>
+        <awc-button type="reset" variant="outlined">Reset</awc-button>
       </div>
       <output id="sb-slider-out" style="font-size:13px; color:#666;"></output>
     </form>
   `,
   play: async ({ canvasElement }) => {
     const form = canvasElement.querySelector('#sb-slider-form') as HTMLFormElement;
-    const sliders = [...canvasElement.querySelectorAll('md-slider')] as SliderEl[];
+    const sliders = [...canvasElement.querySelectorAll('awc-slider')] as SliderEl[];
     await waitFor(() => expect(sliders.every((s) => s.classList.contains('hydrated'))).toBe(true));
 
     const entries = () => [...new FormData(form).entries()].map(([k, v]) => `${k}=${v}`);

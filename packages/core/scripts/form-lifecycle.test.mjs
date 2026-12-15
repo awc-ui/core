@@ -8,12 +8,12 @@ import { chromium, firefox, webkit } from '@playwright/test';
 const core = new URL('../', import.meta.url);
 const fixture = `<!doctype html><meta charset="utf-8">
 <form>
-  <md-text-field name="text" label="Text field" value="initial"></md-text-field>
-  <md-checkbox name="flag" value="yes" indeterminate aria-label="Flag"></md-checkbox>
-  <md-select name="choice" label="Choice" value="alpha">
-    <md-select-option value="alpha" label="Alpha"></md-select-option>
-    <md-select-option value="beta" label="Beta"></md-select-option>
-  </md-select>
+  <awc-text-field name="text" label="Text field" value="initial"></awc-text-field>
+  <awc-checkbox name="flag" value="yes" indeterminate aria-label="Flag"></awc-checkbox>
+  <awc-select name="choice" label="Choice" value="alpha">
+    <awc-select-option value="alpha" label="Alpha"></awc-select-option>
+    <awc-select-option value="beta" label="Beta"></awc-select-option>
+  </awc-select>
   <button type="reset">Reset</button>
 </form>`;
 
@@ -67,7 +67,7 @@ test('Core native form lifecycle notices carry the current draft without emittin
           const { defineCustomElements } = await import(entry);
           await defineCustomElements(window);
         } else {
-          for (const tag of ['md-select-option', 'md-text-field', 'md-checkbox', 'md-select']) {
+          for (const tag of ['awc-select-option', 'awc-text-field', 'awc-checkbox', 'awc-select']) {
             const { defineCustomElement } = await import(entry + '/' + tag + '.js');
             defineCustomElement();
           }
@@ -80,9 +80,9 @@ test('Core native form lifecycle notices carry the current draft without emittin
       const read = () => page.evaluate(() => window.lifecycle);
       await page.evaluate(() => {
         const form = document.querySelector('form');
-        const field = form.querySelector('md-text-field');
-        const checkbox = form.querySelector('md-checkbox');
-        const select = form.querySelector('md-select');
+        const field = form.querySelector('awc-text-field');
+        const checkbox = form.querySelector('awc-checkbox');
+        const select = form.querySelector('awc-select');
         const state = window.lifecycle = { notices: [], edits: [], bubbled: 0 };
         form.addEventListener('awc-form-lifecycle', () => state.bubbled++);
         for (const host of [field, checkbox, select]) {
@@ -112,9 +112,9 @@ test('Core native form lifecycle notices carry the current draft without emittin
       await reset.click();
       await page.waitForFunction(() => window.lifecycle.notices.length === 3);
       const resetNotices = [
-        { tag: 'md-text-field', detail: { source: 'formReset', value: 'initial' }, current: 'initial', local: true },
-        { tag: 'md-checkbox', detail: { source: 'formReset', value: false }, current: false, mixed: true, local: true },
-        { tag: 'md-select', detail: { source: 'formReset', value: 'alpha' }, current: 'alpha', local: true },
+        { tag: 'awc-text-field', detail: { source: 'formReset', value: 'initial' }, current: 'initial', local: true },
+        { tag: 'awc-checkbox', detail: { source: 'formReset', value: false }, current: false, mixed: true, local: true },
+        { tag: 'awc-select', detail: { source: 'formReset', value: 'alpha' }, current: 'alpha', local: true },
       ];
       assert.deepEqual(await read(), { notices: resetNotices, edits: [], bubbled: 0 });
       assert.deepEqual(await page.evaluate(() => [...new FormData(document.querySelector('form'))]), [
@@ -128,21 +128,21 @@ test('Core native form lifecycle notices carry the current draft without emittin
       // Invoke the browser callback with its native arguments. A forced
       // back/forward navigation cannot portably force form-state restoration.
       await page.evaluate(() => {
-        const field = document.querySelector('md-text-field');
+        const field = document.querySelector('awc-text-field');
         field.formStateRestoreCallback('history value', 'restore');
       });
       await page.waitForFunction(() => window.lifecycle.notices.length === 7);
       assert.deepEqual((await read()).notices.at(-1), {
-        tag: 'md-text-field', detail: { source: 'stateRestore', value: 'history value' },
+        tag: 'awc-text-field', detail: { source: 'stateRestore', value: 'history value' },
         current: 'history value', local: true,
       });
       assert.equal(await page.evaluate(() => new FormData(document.querySelector('form')).get('text')), 'history value');
       await page.evaluate(() => {
-        const field = document.querySelector('md-text-field');
+        const field = document.querySelector('awc-text-field');
         field.formStateRestoreCallback(new FormData(), 'restore');
         field.formStateRestoreCallback('autofilled', 'autocomplete');
       });
-      await page.waitForFunction(() => document.querySelector('md-text-field').value === 'autofilled');
+      await page.waitForFunction(() => document.querySelector('awc-text-field').value === 'autofilled');
       assert.equal((await read()).notices.length, 7);
       assert.deepEqual((await read()).edits, ['mdInput']);
 
@@ -150,13 +150,13 @@ test('Core native form lifecycle notices carry the current draft without emittin
       assert.deepEqual((await read()).edits, ['mdInput', 'mdInput']);
       assert.equal((await read()).notices.length, 7);
       await page.evaluate(() => {
-        document.querySelector('md-checkbox').formStateRestoreCallback('awc-checkbox:11', 'restore');
-        document.querySelector('md-select').formStateRestoreCallback('beta', 'restore');
+        document.querySelector('awc-checkbox').formStateRestoreCallback('awc-checkbox:11', 'restore');
+        document.querySelector('awc-select').formStateRestoreCallback('beta', 'restore');
       });
       await page.waitForFunction(() => window.lifecycle.notices.length === 9);
       assert.deepEqual((await read()).notices.slice(-2), [
-        { tag: 'md-checkbox', detail: { source: 'stateRestore', value: true }, current: true, mixed: true, local: true },
-        { tag: 'md-select', detail: { source: 'stateRestore', value: 'beta' }, current: 'beta', local: true },
+        { tag: 'awc-checkbox', detail: { source: 'stateRestore', value: true }, current: true, mixed: true, local: true },
+        { tag: 'awc-select', detail: { source: 'stateRestore', value: 'beta' }, current: 'beta', local: true },
       ]);
       assert.deepEqual((await read()).edits, ['mdInput', 'mdInput']);
       assert.deepEqual(await page.evaluate(() => [...new FormData(document.querySelector('form'))].slice(1)), [

@@ -1,0 +1,729 @@
+{
+  "tag": "awc-app-bar",
+  "className": "MdAppBar",
+  "properties": [
+    {
+      "name": "variant",
+      "type": "'small' | 'medium' | 'large' | 'search'",
+      "default": "'small'",
+      "defaultValue": "small",
+      "options": [
+        "small",
+        "medium",
+        "large",
+        "search"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "variant",
+      "optional": false,
+      "description": "App bar size variant.\n\n- `small` — 64px action row with inline title-large headline.\n- `medium` — flexible 112px (136px with subtitle) expanded headline block.\n- `large` — flexible 120px (152px with subtitle) expanded headline block.\n- `search` — 64px row with inline search field (M3 search app bar)."
+    },
+    {
+      "name": "titleAlignment",
+      "type": "'start' | 'center'",
+      "default": "'start'",
+      "defaultValue": "start",
+      "options": [
+        "start",
+        "center"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "title-alignment",
+      "optional": false,
+      "description": "Title horizontal alignment — `start` (leading edge, default) or `center`.\nOn search bars it centers the placeholder when empty and unfocused; once\nfocused or when typing, the caret and text align to the inline-start edge."
+    },
+    {
+      "name": "searchPlaceholder",
+      "type": "string",
+      "default": "'Search'",
+      "defaultValue": "Search",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "search-placeholder",
+      "optional": false,
+      "description": "Search variant only: hinted search text shown in the inline search field.\nFalls back to `placeholder` on the optional `search` slot when empty."
+    },
+    {
+      "name": "searchValue",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "search-value",
+      "optional": false,
+      "description": "Search variant only: current search field value (two-way bindable)."
+    },
+    {
+      "name": "searchAriaLabel",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "search-aria-label",
+      "optional": false,
+      "description": "Search variant only: accessible name for the inline search field. Per M3\nlabeling guidance, falls back to `search-placeholder` when unset."
+    },
+    {
+      "name": "searchDisabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "search-disabled",
+      "optional": false,
+      "description": "Search variant only: disable the inline search field."
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "headline",
+      "optional": false,
+      "description": "Inline or expanded headline text. Falls back to the `headline` slot when empty."
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "subtitle",
+      "optional": false,
+      "description": "Optional subtitle. On flexible variants it sits below the expanded headline\n(and grows the container); on `small` it stacks under the inline title.\nFalls back to the `subtitle` slot when empty."
+    },
+    {
+      "name": "scrolled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "scrolled",
+      "optional": false,
+      "description": "When true, applies the scrolled container surface colour per M3 app bar\ncommon-colors (`surface` → `surface-container`). Wire from your scroll listener;\nthe component does not observe scroll position itself."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Density scale: 0 (default 64px row), -1 (60px), -2 (56px), -3 (52px), -4 (48px).\nTightens the action row, icon targets, search field, and expanded heights."
+    },
+    {
+      "name": "leadingIcon",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "leading-icon",
+      "optional": false,
+      "description": "Material Symbols name for the leading navigation icon (slot takes priority)."
+    },
+    {
+      "name": "leadingIconLabel",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "leading-icon-label",
+      "optional": false,
+      "description": "Accessible label for the prop-based leading icon button. Required when `leading-icon` is set."
+    }
+  ],
+  "state": [
+    {
+      "name": "hasSlottedLeading",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "hasSlottedHeadline",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "hasSlottedSubtitle",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "hasSlottedSearch",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "hasSlottedSearchTrailing",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "searchFocused",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "searchKeyboardModality",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdLeadingClick",
+      "detail": "MouseEvent",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdSearchActivate",
+      "detail": "{ value: string }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdSearchInput",
+      "detail": "{ value: string }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": "headline",
+      "description": "Custom headline content (overrides headline prop)"
+    },
+    {
+      "name": "subtitle",
+      "description": "Custom subtitle content (overrides subtitle prop)"
+    },
+    {
+      "name": "search",
+      "description": "Replace built-in search input (search configuration)"
+    },
+    {
+      "name": "search-trailing",
+      "description": "In-pill trailing icons (e.g. mic); data-compact-keep opts out of compact hide"
+    },
+    {
+      "name": "leading",
+      "description": "Leading navigation icon(s) — slot takes priority over leading-icon prop"
+    },
+    {
+      "name": "trailing",
+      "description": "Trailing action icons outside search field (max 3; excess hidden + warn)"
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "leading-icon",
+      "description": "Prop-based leading awc-icon-button"
+    },
+    {
+      "name": "title",
+      "description": "Inline title (small variant)"
+    },
+    {
+      "name": "subtitle",
+      "description": "Subtitle text (inline on small, expanded on medium/large)"
+    },
+    {
+      "name": "expanded-headline",
+      "description": "Expanded headline text (headline-medium)"
+    },
+    {
+      "name": "search-host",
+      "description": "Flex region between leading/trailing (search variant)"
+    },
+    {
+      "name": "search",
+      "description": "Search pill container (search variant)"
+    },
+    {
+      "name": "search-state-layer",
+      "description": "Hover / focus / press overlay on search field"
+    },
+    {
+      "name": "search-field",
+      "description": "Text/input flex region inside pill (hint padding)"
+    },
+    {
+      "name": "search-content",
+      "description": "Wrapper around slotted `search` content"
+    },
+    {
+      "name": "search-input",
+      "description": "Inline search `<input>` (search variant)"
+    },
+    {
+      "name": "search-trailing",
+      "description": "Trailing slot inside the search field"
+    },
+    {
+      "name": "row",
+      "description": "Top action row (leading | title | trailing)"
+    },
+    {
+      "name": "leading",
+      "description": "Leading slot wrapper"
+    },
+    {
+      "name": "trailing",
+      "description": "Trailing slot wrapper (outside search field)"
+    },
+    {
+      "name": "expanded",
+      "description": "Expanded title block wrapper (medium / large)"
+    },
+    {
+      "name": "icon",
+      "description": "Leading icon glyph (exported from leading-icon)"
+    },
+    {
+      "name": "state-layer",
+      "description": "Leading icon state layer (exported from leading-icon)"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-app-bar-container-color",
+      "description": "Top bar background (flat → surface)"
+    },
+    {
+      "name": "--md-app-bar-container-color-scrolled",
+      "description": "Top bar background when scrolled (surface-container)"
+    },
+    {
+      "name": "--md-app-bar-container-shape",
+      "description": "Top bar container corner radius (none)"
+    },
+    {
+      "name": "--md-app-bar-headline-color",
+      "description": "Headline / title colour (on-surface)"
+    },
+    {
+      "name": "--md-app-bar-subtitle-color",
+      "description": "Subtitle colour (on-surface-variant)"
+    },
+    {
+      "name": "--md-app-bar-leading-icon-color",
+      "description": "Leading icon colour (on-surface)"
+    },
+    {
+      "name": "--md-app-bar-trailing-icon-color",
+      "description": "Trailing icon colour (on-surface-variant)"
+    },
+    {
+      "name": "--md-app-bar-container-elevation",
+      "description": "Container shadow (elevation-0 default)"
+    },
+    {
+      "name": "--md-app-bar-row-height",
+      "description": "Action row height (64px)"
+    },
+    {
+      "name": "--md-app-bar-padding-inline-start",
+      "description": "Action row inline-start padding (4px)"
+    },
+    {
+      "name": "--md-app-bar-padding-inline-end",
+      "description": "Action row inline-end padding (4px)"
+    },
+    {
+      "name": "--md-app-bar-row-padding-inline",
+      "description": "Deprecated alias for both paddings (4px)"
+    },
+    {
+      "name": "--md-app-bar-row-padding-block-start",
+      "description": "Action row block-start padding (20px large expanded)"
+    },
+    {
+      "name": "--md-app-bar-trailing-gap",
+      "description": "Gap between trailing action icons (2px)"
+    },
+    {
+      "name": "--md-app-bar-trailing-icon-touch-size",
+      "description": "Trailing icon touch target (48px; matches leading)"
+    },
+    {
+      "name": "--md-app-bar-icon-gap",
+      "description": "Gap between icons and row content (0)"
+    },
+    {
+      "name": "--md-app-bar-icon-size",
+      "description": "Icon glyph size in action row (24px,"
+    },
+    {
+      "name": "--md-app-bar-icon-button-size"
+    },
+    {
+      "name": "--md-app-bar-avatar-size"
+    },
+    {
+      "name": "--md-app-bar-expanded-padding-inline"
+    },
+    {
+      "name": "--md-app-bar-expanded-padding-block-end"
+    },
+    {
+      "name": "--md-app-bar-search-container-height"
+    },
+    {
+      "name": "--md-app-bar-search-padding-inline-start"
+    },
+    {
+      "name": "--md-app-bar-search-padding-inline-end"
+    },
+    {
+      "name": "--md-app-bar-search-row-gap"
+    },
+    {
+      "name": "--md-app-bar-search-trailing-gap"
+    },
+    {
+      "name": "--md-app-bar-search-field-trailing-gap"
+    },
+    {
+      "name": "--md-app-bar-trailing-touch-size"
+    },
+    {
+      "name": "--md-app-bar-medium-height"
+    },
+    {
+      "name": "--md-app-bar-medium-height-with-subtitle"
+    },
+    {
+      "name": "--md-app-bar-large-height"
+    },
+    {
+      "name": "--md-app-bar-large-height-with-subtitle"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-app-bar': true,\n          [`md-app-bar--${this.variant}`]: true,\n          'md-app-bar--flexible': flexible,\n          'md-app-bar--center': centered,\n          'md-app-bar--search': search,\n          'md-app-bar--with-subtitle': !search && this.hasSubtitleContent(),\n          'md-app-bar--search-focused': search && this.searchFocused,\n          'md-app-bar--search-disabled': search && this.searchDisabled,\n          'md-app-bar--with-search-trailing': search && this.hasSlottedSearchTrailing,\n          'md-app-bar--scrolled': this.scrolled,\n          [`md-app-bar--density${this.density}`]: this.density !== 0,\n        }"
+      },
+      {
+        "name": "role",
+        "value": "banner"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "this.renderTop()"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_GLOBAL",
+      "severity": "warning",
+      "message": "Document access requires a native adapter.",
+      "line": 129
+    },
+    {
+      "code": "DOM_QUERY",
+      "severity": "warning",
+      "message": "querySelector depends on browser semantics and requires a native adapter.",
+      "line": 143
+    },
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 153
+    },
+    {
+      "code": "SLOT_INTROSPECTION",
+      "severity": "warning",
+      "message": "assignedElements depends on browser semantics and requires a native adapter.",
+      "line": 168
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 27
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/awc-app-bar/awc-app-bar.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "3bbe5d12566b4ba86022d0d3a47d353c7dfafb4bed71c44422a820ad64e43131"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "App Bar",
+  "category": "Navigation",
+  "parent": null,
+  "description": "The screen's header. Title, a leading navigation affordance, and trailing actions — in small / medium / large heights, plus a dedicated search variant for apps where search is the primary global function.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/awc-app-bar.json",
+  "sources": {
+    "stencil": "packages/core/src/components/awc-app-bar/awc-app-bar.tsx",
+    "css": "packages/core/src/components/awc-app-bar/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "variant",
+        "titleAlignment",
+        "searchPlaceholder",
+        "searchValue",
+        "searchAriaLabel",
+        "searchDisabled",
+        "headline",
+        "subtitle",
+        "scrolled",
+        "density",
+        "leadingIcon",
+        "leadingIconLabel"
+      ],
+      "events": [
+        "mdLeadingClick",
+        "mdSearchActivate",
+        "mdSearchInput"
+      ],
+      "methods": [],
+      "slots": [
+        "headline",
+        "subtitle",
+        "search",
+        "search-trailing",
+        "leading",
+        "trailing"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native app bar (SwiftUI / Compose): small, medium and large bars (the expanded headline block below the row, start or centred), the search bar (pill, in-pill actions, slotted search content), the leading icon button (mdLeadingClick), the trailing actions (at most three shown, one warning per new excess), scrolled colours with their transitions, density and the spacing rung.",
+        "The search input as the source: focus activates (mdSearchActivate), typing emits mdSearchInput (Space announces activation first), Enter activates, Home / End move the caret, keyboard focus selects the text and shows the ring; the pill's hover / press state layer, ripple and focus ring.",
+        "The 38 hooks (the stylesheet's list; the CEM lists 32) through .awcAppBarAppearance(…) / AWCAppBarAppearanceScope as CSS text; every exported part through the typed part appearances (.awcAppBarPartAppearance(_:part:) / AWCAppBarPartAppearanceScope).",
+        "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: paint and geometry of every configuration (small, centred, medium, large and search bars, subtitles, slots, the trailing cap, density, RTL, dark, the hooks and every typed part), the interaction states and motion (scrolled colours, the search pill's hover / press layer, ripple and focus ring, the input's focus, selection, typing and the events) and the Laboratory hooks and updates."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "leading-icon",
+        "title",
+        "subtitle",
+        "expanded-headline",
+        "search-host",
+        "search",
+        "search-state-layer",
+        "search-field",
+        "search-content",
+        "search-input",
+        "search-trailing",
+        "row",
+        "leading",
+        "trailing",
+        "expanded",
+        "icon",
+        "state-layer"
+      ],
+      "appearance": {
+        "api": ".awcAppBarAppearance(AWCAppBarAppearance)",
+        "fields": [
+          "containerColor",
+          "containerColorScrolled",
+          "containerShape",
+          "headlineColor",
+          "subtitleColor",
+          "leadingIconColor",
+          "trailingIconColor",
+          "containerElevation",
+          "rowHeight",
+          "paddingInlineStart",
+          "paddingInlineEnd",
+          "rowPaddingInline",
+          "rowPaddingBlockStart",
+          "trailingGap",
+          "trailingIconTouchSize",
+          "iconGap",
+          "iconSize",
+          "avatarSize",
+          "expandedPaddingInline",
+          "expandedPaddingBlockEnd",
+          "mediumHeight",
+          "mediumHeightWithSubtitle",
+          "largeHeight",
+          "largeHeightWithSubtitle",
+          "iconButtonSize",
+          "searchContainerColor",
+          "searchContainerColorScrolled",
+          "searchContainerShape",
+          "searchContainerHeight",
+          "searchPaddingInlineStart",
+          "searchPaddingInlineEnd",
+          "searchRowGap",
+          "searchTrailingGap",
+          "searchFieldTrailingGap",
+          "trailingTouchSize",
+          "searchPlaceholderColor",
+          "searchInputColor",
+          "searchTrailingIconColor"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "variant",
+        "titleAlignment",
+        "searchPlaceholder",
+        "searchValue",
+        "searchAriaLabel",
+        "searchDisabled",
+        "headline",
+        "subtitle",
+        "scrolled",
+        "density",
+        "leadingIcon",
+        "leadingIconLabel"
+      ],
+      "events": [
+        "mdLeadingClick",
+        "mdSearchActivate",
+        "mdSearchInput"
+      ],
+      "methods": [],
+      "slots": [
+        "headline",
+        "subtitle",
+        "search",
+        "search-trailing",
+        "leading",
+        "trailing"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native app bar (SwiftUI / Compose): small, medium and large bars (the expanded headline block below the row, start or centred), the search bar (pill, in-pill actions, slotted search content), the leading icon button (mdLeadingClick), the trailing actions (at most three shown, one warning per new excess), scrolled colours with their transitions, density and the spacing rung.",
+        "The search input as the source: focus activates (mdSearchActivate), typing (including Space) emits mdSearchInput, Enter activates, Home / End move the caret, keyboard focus selects the text and shows the ring; the pill's hover / press state layer, ripple and focus ring.",
+        "The 38 hooks (the stylesheet's list; the CEM lists 32) through .awcAppBarAppearance(…) / AWCAppBarAppearanceScope as CSS text; every exported part through the typed part appearances (.awcAppBarPartAppearance(_:part:) / AWCAppBarPartAppearanceScope).",
+        "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: paint and geometry of every configuration (small, centred, medium, large and search bars, subtitles, slots, the trailing cap, density, RTL, dark, the hooks and every typed part), the interaction states and motion (scrolled colours, the search pill's hover / press layer, ripple and focus ring, the input's focus, selection, typing and the events) and the Laboratory hooks and updates."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "leading-icon",
+        "title",
+        "subtitle",
+        "expanded-headline",
+        "search-host",
+        "search",
+        "search-state-layer",
+        "search-field",
+        "search-content",
+        "search-input",
+        "search-trailing",
+        "row",
+        "leading",
+        "trailing",
+        "expanded",
+        "icon",
+        "state-layer"
+      ],
+      "appearance": {
+        "api": "AWCAppBarAppearanceScope(AWCAppBarAppearance)",
+        "fields": [
+          "containerColor",
+          "containerColorScrolled",
+          "containerShape",
+          "headlineColor",
+          "subtitleColor",
+          "leadingIconColor",
+          "trailingIconColor",
+          "containerElevation",
+          "rowHeight",
+          "paddingInlineStart",
+          "paddingInlineEnd",
+          "rowPaddingInline",
+          "rowPaddingBlockStart",
+          "trailingGap",
+          "trailingIconTouchSize",
+          "iconGap",
+          "iconSize",
+          "avatarSize",
+          "expandedPaddingInline",
+          "expandedPaddingBlockEnd",
+          "mediumHeight",
+          "mediumHeightWithSubtitle",
+          "largeHeight",
+          "largeHeightWithSubtitle",
+          "iconButtonSize",
+          "searchContainerColor",
+          "searchContainerColorScrolled",
+          "searchContainerShape",
+          "searchContainerHeight",
+          "searchPaddingInlineStart",
+          "searchPaddingInlineEnd",
+          "searchRowGap",
+          "searchTrailingGap",
+          "searchFieldTrailingGap",
+          "trailingTouchSize",
+          "searchPlaceholderColor",
+          "searchInputColor",
+          "searchTrailingIconColor"
+        ]
+      }
+    }
+  }
+}

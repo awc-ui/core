@@ -27,8 +27,8 @@ public sealed class MdStepperTests : BunitContext
         Assert.Null(typeof(MdStep).GetCustomAttribute<ExperimentalAttribute>());
         field.WaitForAssertion(() => Assert.Equal(new AwcUiStrings().Slow, field.Find("[data-awc-catalog-status][role=status]").TextContent));
         var shell = field.Find("awc-shell");
-        Assert.NotNull(shell.QuerySelector("md-stepper[data-awc-catalog-pending]"));
-        Assert.Equal("md-stepper", shell.GetAttribute("data-awc-kind"));
+        Assert.NotNull(shell.QuerySelector("awc-stepper[data-awc-catalog-pending]"));
+        Assert.Equal("awc-stepper", shell.GetAttribute("data-awc-kind"));
         Assert.False(shell.HasAttribute("data-awc-attach"));
         Assert.DoesNotContain("shipping", field.Markup);
     }
@@ -52,7 +52,7 @@ public sealed class MdStepperTests : BunitContext
             .Add(x => x.NextDisabled, true)
             .Add(x => x.ChildContent, Items("account", "shipping")));
         component.WaitForAssertion(() => Assert.Single(Sent(peer).OfType<ValueMessage>()));
-        Assert.Empty(component.FindAll("md-step"));
+        Assert.Empty(component.FindAll("awc-step"));
         var first = Assert.Single(Sent(peer).OfType<SnapshotMessage>());
         Assert.True(first.Presentation.GetProperty("properties").GetProperty("nextDisabled").GetBoolean());
         Assert.Equal(["account", "shipping"], first.Children!.Select(item => item.Key));

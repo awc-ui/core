@@ -1,6 +1,6 @@
 ---
 title: List
-description: "A vertical set of related rows — owns list semantics, selection mode, roving focus and optional drag-reordering for its md-list-item children"
+description: "A vertical set of related rows — owns list semantics, selection mode, roving focus and optional drag-reordering for its awc-list-item children"
 tableOfContents:
   maxHeadingLevel: 2
 ---
@@ -13,29 +13,29 @@ import LLMContext from "../../../components/LLMContext.astro";
 import apiData from "../../../data/components/list.json";
 import itemApiData from "../../../data/components/list-item.json";
 
-**A vertical set of related rows.** `md-list` owns the list semantics,
+**A vertical set of related rows.** `awc-list` owns the list semantics,
 selection mode, roving keyboard focus and optional drag-reordering; the rows
-themselves are [`md-list-item`](#the-row--md-list-item) children. Configuration
+themselves are [`awc-list-item`](#the-row--md-list-item) children. Configuration
 flows **down** from the list — you set it once on the wrapper, never on the
 rows.
 
 <ComponentDemo
-  html={`<md-list label="Mail" style="inline-size: 340px;">
-  <md-list-item type="button" headline="Inbox" supporting-text="12 new" leading-icon="inbox" trailing-supporting-text="24"></md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="button" headline="Starred" supporting-text="Marked important" leading-icon="star" trailing-supporting-text="3"></md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="button" headline="Drafts" supporting-text="Resume where you left off" leading-icon="drafts"></md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="button" headline="Sent" supporting-text="Outgoing mail" leading-icon="send"></md-list-item>
-</md-list>`}
+  html={`<awc-list label="Mail" style="inline-size: 340px;">
+  <awc-list-item type="button" headline="Inbox" supporting-text="12 new" leading-icon="inbox" trailing-supporting-text="24"></awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="button" headline="Starred" supporting-text="Marked important" leading-icon="star" trailing-supporting-text="3"></awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="button" headline="Drafts" supporting-text="Resume where you left off" leading-icon="drafts"></awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="button" headline="Sent" supporting-text="Outgoing mail" leading-icon="send"></awc-list-item>
+</awc-list>`}
   label="Live preview"
   storyId="containment-list--playground"
 />
 
 ## Install
 
-<ComponentSetup tag="md-list" example="" />
+<ComponentSetup tag="awc-list" example="" />
 
 ## When to use
 
@@ -48,13 +48,13 @@ rows.
 
 | Situation | Use instead |
 |---|---|
-| Comparable data across columns | [`md-table`](/components/table/) |
-| Rich, self-contained items with their own actions | A [`md-card`](/components/card/) collection |
-| A contextual popup of actions | [`md-menu`](/components/menu/) |
-| Options in a picker | [`md-select`](/components/select/) / [`md-multi-select`](/components/multi-select/) |
-| Collapsible content sections | [`md-accordion`](/components/accordion/) |
-| Navigation destinations | [`md-navigation-rail`](/components/navigation-rail/) / [`md-navigation-bar`](/components/navigation-bar/) |
-| Moving items between two pools | [`md-transfer-list`](/components/transfer-list/) |
+| Comparable data across columns | [`awc-table`](/components/table/) |
+| Rich, self-contained items with their own actions | A [`awc-card`](/components/card/) collection |
+| A contextual popup of actions | [`awc-menu`](/components/menu/) |
+| Options in a picker | [`awc-select`](/components/select/) / [`awc-multi-select`](/components/multi-select/) |
+| Collapsible content sections | [`awc-accordion`](/components/accordion/) |
+| Navigation destinations | [`awc-navigation-rail`](/components/navigation-rail/) / [`awc-navigation-bar`](/components/navigation-bar/) |
+| Moving items between two pools | [`awc-transfer-list`](/components/transfer-list/) |
 
 ## The list configures its children
 
@@ -62,8 +62,8 @@ rows.
 rows** by the list. `density` gets there a different way — the list declares
 `--md-sys-density-scale` on its own host and every row inherits it — but the
 rule for you is the same: set it on the wrapper. Setting a written prop on an
-individual `md-list-item` fights the parent and desynchronises the roving-focus
-model. Keep `md-list-item` as a **direct** child too — wrapping rows in
+individual `awc-list-item` fights the parent and desynchronises the roving-focus
+model. Keep `awc-list-item` as a **direct** child too — wrapping rows in
 `<div>`s for layout breaks child discovery.
 
 Not one row below carries an interaction, reorder or density attribute — the
@@ -71,24 +71,24 @@ drag handles, the separate focus stops for the trailing buttons and the tighter
 rung all come from the three attributes on the wrapper:
 
 <ComponentDemo
-  html={`<md-list interaction-mode="multi-action" reorderable density="-1" label="Configured by the list" style="inline-size: 360px;">
-  <md-list-item type="button" headline="Ada Lovelace" supporting-text="Engineering" leading-icon="person">
-    <md-icon-button slot="trailing" icon="mail" aria-label="Email Ada Lovelace"></md-icon-button>
-  </md-list-item>
-  <md-list-item type="button" headline="Alan Turing" supporting-text="Research" leading-icon="person">
-    <md-icon-button slot="trailing" icon="mail" aria-label="Email Alan Turing"></md-icon-button>
-  </md-list-item>
-  <md-list-item type="button" headline="Grace Hopper" supporting-text="Compilers" leading-icon="person">
-    <md-icon-button slot="trailing" icon="mail" aria-label="Email Grace Hopper"></md-icon-button>
-  </md-list-item>
-</md-list>`}
+  html={`<awc-list interaction-mode="multi-action" reorderable density="-1" label="Configured by the list" style="inline-size: 360px;">
+  <awc-list-item type="button" headline="Ada Lovelace" supporting-text="Engineering" leading-icon="person">
+    <awc-icon-button slot="trailing" icon="mail" aria-label="Email Ada Lovelace"></awc-icon-button>
+  </awc-list-item>
+  <awc-list-item type="button" headline="Alan Turing" supporting-text="Research" leading-icon="person">
+    <awc-icon-button slot="trailing" icon="mail" aria-label="Email Alan Turing"></awc-icon-button>
+  </awc-list-item>
+  <awc-list-item type="button" headline="Grace Hopper" supporting-text="Compilers" leading-icon="person">
+    <awc-icon-button slot="trailing" icon="mail" aria-label="Email Grace Hopper"></awc-icon-button>
+  </awc-list-item>
+</awc-list>`}
   label="Configuration flows down — the rows declare none of it"
 />
 
 :::danger[Setting these on a row loses the argument]
 The list re-writes `selectionMode`, `interactionMode`, `reorderable`,
 `containerRole` and `rovingFocusVisible` on every row on load and again whenever
-its children change. A value you set by hand on an `md-list-item` is silently
+its children change. A value you set by hand on an `awc-list-item` is silently
 overwritten on the next child mutation.
 :::
 
@@ -100,42 +100,42 @@ overwritten on the next child mutation.
 | `segmented` | Separate rounded tiles with a small gap; each row reads as its own affordance | Grouped settings, pickers |
 
 <ComponentDemo
-  html={`<md-list list-style="standard" label="Account settings" style="inline-size: 260px;">
-  <md-list-item type="button" headline="Profile" leading-icon="person"></md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="button" headline="Privacy" leading-icon="lock"></md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="button" headline="Sign out" leading-icon="logout"></md-list-item>
-</md-list>
-<md-list list-style="segmented" label="Library" style="inline-size: 260px;">
-  <md-list-item type="button" headline="Photos" leading-icon="photo" trailing-supporting-text="128"></md-list-item>
-  <md-list-item type="button" headline="Videos" leading-icon="videocam" trailing-supporting-text="42"></md-list-item>
-  <md-list-item type="button" headline="Music" leading-icon="music_note" trailing-supporting-text="256"></md-list-item>
-</md-list>`}
+  html={`<awc-list list-style="standard" label="Account settings" style="inline-size: 260px;">
+  <awc-list-item type="button" headline="Profile" leading-icon="person"></awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="button" headline="Privacy" leading-icon="lock"></awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="button" headline="Sign out" leading-icon="logout"></awc-list-item>
+</awc-list>
+<awc-list list-style="segmented" label="Library" style="inline-size: 260px;">
+  <awc-list-item type="button" headline="Photos" leading-icon="photo" trailing-supporting-text="128"></awc-list-item>
+  <awc-list-item type="button" headline="Videos" leading-icon="videocam" trailing-supporting-text="42"></awc-list-item>
+  <awc-list-item type="button" headline="Music" leading-icon="music_note" trailing-supporting-text="256"></awc-list-item>
+</awc-list>`}
   label="Standard versus segmented"
   storyId="containment-list--list-styles"
 />
 
-There is no `dividers` prop. A separator is an `md-divider` element you
+There is no `dividers` prop. A separator is an `awc-divider` element you
 interleave between rows yourself — `inset-start` is the usual choice, because it
 starts the rule past the leading-icon column:
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 24px; flex-wrap: wrap;">
-  <md-list label="With dividers" style="inline-size: 260px;">
-    <md-list-item headline="Inbox" leading-icon="inbox"></md-list-item>
-    <md-divider inset-start></md-divider>
-    <md-list-item headline="Starred" leading-icon="star"></md-list-item>
-    <md-divider inset-start></md-divider>
-    <md-list-item headline="Archive" leading-icon="archive"></md-list-item>
-  </md-list>
-  <md-list label="Without dividers" style="inline-size: 260px;">
-    <md-list-item headline="Inbox" leading-icon="inbox"></md-list-item>
-    <md-list-item headline="Starred" leading-icon="star"></md-list-item>
-    <md-list-item headline="Archive" leading-icon="archive"></md-list-item>
-  </md-list>
+  <awc-list label="With dividers" style="inline-size: 260px;">
+    <awc-list-item headline="Inbox" leading-icon="inbox"></awc-list-item>
+    <awc-divider inset-start></awc-divider>
+    <awc-list-item headline="Starred" leading-icon="star"></awc-list-item>
+    <awc-divider inset-start></awc-divider>
+    <awc-list-item headline="Archive" leading-icon="archive"></awc-list-item>
+  </awc-list>
+  <awc-list label="Without dividers" style="inline-size: 260px;">
+    <awc-list-item headline="Inbox" leading-icon="inbox"></awc-list-item>
+    <awc-list-item headline="Starred" leading-icon="star"></awc-list-item>
+    <awc-list-item headline="Archive" leading-icon="archive"></awc-list-item>
+  </awc-list>
 </div>`}
-  label="The same three rows, with and without interleaved md-divider elements"
+  label="The same three rows, with and without interleaved awc-divider elements"
   storyId="containment-list--dividers"
 />
 
@@ -151,15 +151,15 @@ A row promotes itself to two or three lines automatically when you add an
 for the common cases.
 
 <ComponentDemo
-  html={`<md-list label="Row anatomy" style="inline-size: 380px;">
-  <md-list-item type="button" headline="One line"></md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="button" headline="Two lines" supporting-text="Supporting text promotes the row" leading-icon="inbox"></md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="button" headline="Overline also promotes" overline="OVERLINE" leading-icon="label"></md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="button" headline="Full configuration" supporting-text="Headline, supporting text and trailing meta" leading-icon="star" trailing-supporting-text="5 min ago"></md-list-item>
-</md-list>`}
+  html={`<awc-list label="Row anatomy" style="inline-size: 380px;">
+  <awc-list-item type="button" headline="One line"></awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="button" headline="Two lines" supporting-text="Supporting text promotes the row" leading-icon="inbox"></awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="button" headline="Overline also promotes" overline="OVERLINE" leading-icon="label"></awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="button" headline="Full configuration" supporting-text="Headline, supporting text and trailing meta" leading-icon="star" trailing-supporting-text="5 min ago"></awc-list-item>
+</awc-list>`}
   label="One, two and three-line rows"
   storyId="containment-list--two-line"
 />
@@ -167,10 +167,10 @@ for the common cases.
 A one-line row is the floor — headline only, no second region:
 
 <ComponentDemo
-  html={`<md-list label="One line" style="max-inline-size: 340px;">
-  <md-list-item headline="Wi-Fi" trailing-icon="chevron_right"></md-list-item>
-  <md-list-item headline="Bluetooth" trailing-icon="chevron_right"></md-list-item>
-</md-list>`}
+  html={`<awc-list label="One line" style="max-inline-size: 340px;">
+  <awc-list-item headline="Wi-Fi" trailing-icon="chevron_right"></awc-list-item>
+  <awc-list-item headline="Bluetooth" trailing-icon="chevron_right"></awc-list-item>
+</awc-list>`}
   label="One-line rows"
   storyId="containment-list--one-line"
 />
@@ -179,10 +179,10 @@ And an `overline` on top of `headline` + `supporting-text` promotes the row all
 the way to three lines:
 
 <ComponentDemo
-  html={`<md-list label="Three line" style="max-inline-size: 400px;">
-  <md-list-item lines="3" overline="Today" headline="Deployment finished" supporting-text="All 14 services are healthy and traffic has been shifted to the new revision." leading-icon="rocket_launch"></md-list-item>
-  <md-list-item lines="3" overline="Yesterday" headline="Nightly backup" supporting-text="Snapshot completed in 42 seconds and was copied to the secondary region." leading-icon="backup"></md-list-item>
-</md-list>`}
+  html={`<awc-list label="Three line" style="max-inline-size: 400px;">
+  <awc-list-item lines="3" overline="Today" headline="Deployment finished" supporting-text="All 14 services are healthy and traffic has been shifted to the new revision." leading-icon="rocket_launch"></awc-list-item>
+  <awc-list-item lines="3" overline="Yesterday" headline="Nightly backup" supporting-text="Snapshot completed in 42 seconds and was copied to the secondary region." leading-icon="backup"></awc-list-item>
+</awc-list>`}
   label="Three-line rows — an overline promotes the line count"
   storyId="containment-list--three-line"
 />
@@ -192,13 +192,13 @@ the way to three lines:
 `type` decides whether a row is inert, a button, or a link.
 
 <ComponentDemo
-  html={`<md-list label="Row types" style="inline-size: 400px;">
-  <md-list-item type="text" headline="Static text row" supporting-text="Not focusable — no ripple, no click event" leading-icon="text_fields"></md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="button" headline="Button row" supporting-text="Focusable, ripples on press, emits mdClick" leading-icon="touch_app" trailing-icon="chevron_right"></md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="link" href="https://m3.material.io/components/lists/guidelines" target="_blank" headline="Link row" supporting-text="Navigates to href in target" leading-icon="open_in_new" trailing-icon="north_east"></md-list-item>
-</md-list>`}
+  html={`<awc-list label="Row types" style="inline-size: 400px;">
+  <awc-list-item type="text" headline="Static text row" supporting-text="Not focusable — no ripple, no click event" leading-icon="text_fields"></awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="button" headline="Button row" supporting-text="Focusable, ripples on press, emits mdClick" leading-icon="touch_app" trailing-icon="chevron_right"></awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="link" href="https://m3.material.io/components/lists/guidelines" target="_blank" headline="Link row" supporting-text="Navigates to href in target" leading-icon="open_in_new" trailing-icon="north_east"></awc-list-item>
+</awc-list>`}
   label="text, button and link rows"
   storyId="containment-list--item-types"
 />
@@ -210,13 +210,13 @@ a list scannable. An icon, a 40px avatar and a square thumbnail are all
 first-class props.
 
 <ComponentDemo
-  html={`<md-list label="Leading content" style="inline-size: 380px;">
-  <md-list-item type="button" headline="Leading icon" supporting-text="24px Material Symbol" leading-icon="wifi" trailing-icon="chevron_right"></md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="button" headline="Jane Cooper" supporting-text="Hey, are you free tonight?" leading-avatar="https://i.pravatar.cc/80?img=1" leading-avatar-alt="Jane Cooper" trailing-supporting-text="5m"></md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="button" headline="Leading image" supporting-text="Square thumbnail" leading-image="https://picsum.photos/seed/mdlist/112/112" leading-image-alt=""></md-list-item>
-</md-list>`}
+  html={`<awc-list label="Leading content" style="inline-size: 380px;">
+  <awc-list-item type="button" headline="Leading icon" supporting-text="24px Material Symbol" leading-icon="wifi" trailing-icon="chevron_right"></awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="button" headline="Jane Cooper" supporting-text="Hey, are you free tonight?" leading-avatar="https://i.pravatar.cc/80?img=1" leading-avatar-alt="Jane Cooper" trailing-supporting-text="5m"></awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="button" headline="Leading image" supporting-text="Square thumbnail" leading-image="https://picsum.photos/seed/mdlist/112/112" leading-image-alt=""></awc-list-item>
+</awc-list>`}
   label="Icon, avatar and image"
   storyId="containment-list--with-icons"
 />
@@ -227,14 +227,14 @@ has no photo:
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 24px; flex-wrap: wrap;">
-  <md-list label="Avatars" style="inline-size: 300px;">
-    <md-list-item lines="2" headline="Ada Lovelace" supporting-text="Engineering" leading-avatar-name="Ada Lovelace"></md-list-item>
-    <md-list-item lines="2" headline="Alan Turing" supporting-text="Research" leading-avatar-name="Alan Turing"></md-list-item>
-  </md-list>
-  <md-list label="Thumbnails" style="inline-size: 300px;">
-    <md-list-item lines="2" headline="Coastline" supporting-text="4.2 MB" leading-image="https://picsum.photos/seed/a/80/80" leading-image-alt=""></md-list-item>
-    <md-list-item lines="2" headline="Forest" supporting-text="3.1 MB" leading-image="https://picsum.photos/seed/b/80/80" leading-image-alt=""></md-list-item>
-  </md-list>
+  <awc-list label="Avatars" style="inline-size: 300px;">
+    <awc-list-item lines="2" headline="Ada Lovelace" supporting-text="Engineering" leading-avatar-name="Ada Lovelace"></awc-list-item>
+    <awc-list-item lines="2" headline="Alan Turing" supporting-text="Research" leading-avatar-name="Alan Turing"></awc-list-item>
+  </awc-list>
+  <awc-list label="Thumbnails" style="inline-size: 300px;">
+    <awc-list-item lines="2" headline="Coastline" supporting-text="4.2 MB" leading-image="https://picsum.photos/seed/a/80/80" leading-image-alt=""></awc-list-item>
+    <awc-list-item lines="2" headline="Forest" supporting-text="3.1 MB" leading-image="https://picsum.photos/seed/b/80/80" leading-image-alt=""></awc-list-item>
+  </awc-list>
 </div>`}
   label="Initial avatars and image thumbnails"
   storyId="containment-list--with-avatars"
@@ -255,45 +255,45 @@ an activatable list: rows open things and nothing stays ticked.
 ### Selection modes
 
 <ComponentDemo
-  html={`<md-list selection-mode="single-select" label="Plan" style="inline-size: 260px;">
-  <md-list-item type="button" headline="Free" leading-icon="check_circle"></md-list-item>
-  <md-list-item type="button" headline="Pro" leading-icon="check_circle" selected></md-list-item>
-  <md-list-item type="button" headline="Team" leading-icon="check_circle"></md-list-item>
-  <md-list-item type="button" headline="Enterprise" leading-icon="check_circle"></md-list-item>
-</md-list>
-<md-list selection-mode="multi-select" label="Notification channels" style="inline-size: 260px;">
-  <md-list-item type="button" headline="Email" selected></md-list-item>
-  <md-list-item type="button" headline="SMS"></md-list-item>
-  <md-list-item type="button" headline="Push" selected></md-list-item>
-  <md-list-item type="button" headline="In-app banner"></md-list-item>
-</md-list>`}
+  html={`<awc-list selection-mode="single-select" label="Plan" style="inline-size: 260px;">
+  <awc-list-item type="button" headline="Free" leading-icon="check_circle"></awc-list-item>
+  <awc-list-item type="button" headline="Pro" leading-icon="check_circle" selected></awc-list-item>
+  <awc-list-item type="button" headline="Team" leading-icon="check_circle"></awc-list-item>
+  <awc-list-item type="button" headline="Enterprise" leading-icon="check_circle"></awc-list-item>
+</awc-list>
+<awc-list selection-mode="multi-select" label="Notification channels" style="inline-size: 260px;">
+  <awc-list-item type="button" headline="Email" selected></awc-list-item>
+  <awc-list-item type="button" headline="SMS"></awc-list-item>
+  <awc-list-item type="button" headline="Push" selected></awc-list-item>
+  <awc-list-item type="button" headline="In-app banner"></awc-list-item>
+</awc-list>`}
   label="Single-select swaps; multi-select accumulates"
   storyId="containment-list--single-select"
 />
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 24px; flex-wrap: wrap;">
-  <md-list label="Multi-select" selection-mode="multi-select" style="inline-size: 280px;">
-    <md-list-item headline="Photos" selected></md-list-item>
-    <md-list-item headline="Videos" selected></md-list-item>
-    <md-list-item headline="Documents"></md-list-item>
-  </md-list>
-  <md-list label="Segmented selection" list-style="segmented" selection-mode="single-select" style="inline-size: 280px;">
-    <md-list-item headline="Light" selected></md-list-item>
-    <md-list-item headline="Dark"></md-list-item>
-    <md-list-item headline="System"></md-list-item>
-  </md-list>
+  <awc-list label="Multi-select" selection-mode="multi-select" style="inline-size: 280px;">
+    <awc-list-item headline="Photos" selected></awc-list-item>
+    <awc-list-item headline="Videos" selected></awc-list-item>
+    <awc-list-item headline="Documents"></awc-list-item>
+  </awc-list>
+  <awc-list label="Segmented selection" list-style="segmented" selection-mode="single-select" style="inline-size: 280px;">
+    <awc-list-item headline="Light" selected></awc-list-item>
+    <awc-list-item headline="Dark"></awc-list-item>
+    <awc-list-item headline="System"></awc-list-item>
+  </awc-list>
 </div>`}
   label="Multi-select, and selection inside a segmented list"
   storyId="containment-list--multi-select"
 />
 
 <ComponentDemo
-  html={`<md-list label="Pick artwork" selection-mode="multi-select" style="max-inline-size: 340px;">
-  <md-list-item lines="2" headline="Coastline" supporting-text="1600 × 900" leading-image="https://picsum.photos/seed/c/80/80" leading-image-alt="" selected></md-list-item>
-  <md-list-item lines="2" headline="Forest" supporting-text="1600 × 900" leading-image="https://picsum.photos/seed/d/80/80" leading-image-alt=""></md-list-item>
-  <md-list-item lines="2" headline="Desert" supporting-text="1600 × 900" leading-image="https://picsum.photos/seed/e/80/80" leading-image-alt=""></md-list-item>
-</md-list>`}
+  html={`<awc-list label="Pick artwork" selection-mode="multi-select" style="max-inline-size: 340px;">
+  <awc-list-item lines="2" headline="Coastline" supporting-text="1600 × 900" leading-image="https://picsum.photos/seed/c/80/80" leading-image-alt="" selected></awc-list-item>
+  <awc-list-item lines="2" headline="Forest" supporting-text="1600 × 900" leading-image="https://picsum.photos/seed/d/80/80" leading-image-alt=""></awc-list-item>
+  <awc-list-item lines="2" headline="Desert" supporting-text="1600 × 900" leading-image="https://picsum.photos/seed/e/80/80" leading-image-alt=""></awc-list-item>
+</awc-list>`}
   label="Thumbnail selection"
   storyId="containment-list--thumbnail-selection"
 />
@@ -311,17 +311,17 @@ Set it whenever rows carry trailing controls — leaving it at `single-action`
 gives the row the wrong keyboard model.
 
 <ComponentDemo
-  html={`<md-list interaction-mode="multi-action" label="Files" style="inline-size: 380px;">
-  <md-list-item type="button" headline="report.pdf" supporting-text="2.4 MB" leading-icon="picture_as_pdf">
-    <md-icon-button slot="trailing" icon="bookmark_border" aria-label="Bookmark report.pdf"></md-icon-button>
-    <md-icon-button slot="trailing" icon="more_vert" aria-label="More actions for report.pdf"></md-icon-button>
-  </md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="button" headline="budget.xlsx" supporting-text="812 KB" leading-icon="table_chart">
-    <md-icon-button slot="trailing" icon="bookmark_border" aria-label="Bookmark budget.xlsx"></md-icon-button>
-    <md-icon-button slot="trailing" icon="more_vert" aria-label="More actions for budget.xlsx"></md-icon-button>
-  </md-list-item>
-</md-list>`}
+  html={`<awc-list interaction-mode="multi-action" label="Files" style="inline-size: 380px;">
+  <awc-list-item type="button" headline="report.pdf" supporting-text="2.4 MB" leading-icon="picture_as_pdf">
+    <awc-icon-button slot="trailing" icon="bookmark_border" aria-label="Bookmark report.pdf"></awc-icon-button>
+    <awc-icon-button slot="trailing" icon="more_vert" aria-label="More actions for report.pdf"></awc-icon-button>
+  </awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="button" headline="budget.xlsx" supporting-text="812 KB" leading-icon="table_chart">
+    <awc-icon-button slot="trailing" icon="bookmark_border" aria-label="Bookmark budget.xlsx"></awc-icon-button>
+    <awc-icon-button slot="trailing" icon="more_vert" aria-label="More actions for budget.xlsx"></awc-icon-button>
+  </awc-list-item>
+</awc-list>`}
   label="Multi-action rows with their own trailing controls"
   storyId="containment-list--multi-action-list"
 />
@@ -331,18 +331,18 @@ and the same applies to `leading`, `headline` and `supporting-text`:
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 24px; flex-wrap: wrap;">
-  <md-list label="Trailing text" style="inline-size: 300px;">
-    <md-list-item lines="2" headline="Storage" supporting-text="Documents" trailing-supporting-text="12.4 GB"></md-list-item>
-    <md-list-item lines="2" headline="Backups" supporting-text="Weekly" trailing-supporting-text="3.1 GB"></md-list-item>
-  </md-list>
-  <md-list label="Slotted regions" style="inline-size: 320px;">
-    <md-list-item lines="2">
+  <awc-list label="Trailing text" style="inline-size: 300px;">
+    <awc-list-item lines="2" headline="Storage" supporting-text="Documents" trailing-supporting-text="12.4 GB"></awc-list-item>
+    <awc-list-item lines="2" headline="Backups" supporting-text="Weekly" trailing-supporting-text="3.1 GB"></awc-list-item>
+  </awc-list>
+  <awc-list label="Slotted regions" style="inline-size: 320px;">
+    <awc-list-item lines="2">
       <span slot="leading" class="material-symbols-outlined" aria-hidden="true">alternate_email</span>
       <span slot="headline">Mentions <strong>you</strong></span>
       <span slot="supporting-text">Two unread threads</span>
-      <md-switch slot="trailing" aria-label="Notify me about mentions"></md-switch>
-    </md-list-item>
-  </md-list>
+      <awc-switch slot="trailing" aria-label="Notify me about mentions"></awc-switch>
+    </awc-list-item>
+  </awc-list>
 </div>`}
   label="Trailing supporting text, and slotted regions"
   storyId="containment-list--trailing-content"
@@ -359,18 +359,18 @@ sub-list, and a child selection re-emits on the list's `mdSelect` carrying both
 the parent `index` and the `childIndex`.
 
 <ComponentDemo
-  html={`<md-list selection-mode="single-select" label="Expansion list" style="inline-size: 340px;">
-  <md-list-item type="button" headline="Shared with me" leading-icon="folder_shared" expandable expanded>
-    <md-list-item slot="expanded-content" type="button" headline="Q3 planning" leading-icon="description"></md-list-item>
-    <md-list-item slot="expanded-content" type="button" headline="Design review" leading-icon="description" selected></md-list-item>
-    <md-list-item slot="expanded-content" type="button" headline="Budget draft" leading-icon="description"></md-list-item>
-  </md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="button" headline="Recent" leading-icon="schedule" expandable>
-    <md-list-item slot="expanded-content" type="button" headline="notes.txt" leading-icon="description"></md-list-item>
-    <md-list-item slot="expanded-content" type="button" headline="agenda.md" leading-icon="description"></md-list-item>
-  </md-list-item>
-</md-list>`}
+  html={`<awc-list selection-mode="single-select" label="Expansion list" style="inline-size: 340px;">
+  <awc-list-item type="button" headline="Shared with me" leading-icon="folder_shared" expandable expanded>
+    <awc-list-item slot="expanded-content" type="button" headline="Q3 planning" leading-icon="description"></awc-list-item>
+    <awc-list-item slot="expanded-content" type="button" headline="Design review" leading-icon="description" selected></awc-list-item>
+    <awc-list-item slot="expanded-content" type="button" headline="Budget draft" leading-icon="description"></awc-list-item>
+  </awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="button" headline="Recent" leading-icon="schedule" expandable>
+    <awc-list-item slot="expanded-content" type="button" headline="notes.txt" leading-icon="description"></awc-list-item>
+    <awc-list-item slot="expanded-content" type="button" headline="agenda.md" leading-icon="description"></awc-list-item>
+  </awc-list-item>
+</awc-list>`}
   label="One row expanded, one collapsed — click a parent to toggle"
   storyId="containment-list--expandable"
 />
@@ -391,11 +391,11 @@ re-focuses the row at its new position, so a run of keystrokes keeps working
 without re-aiming.
 
 <ComponentDemo
-  html={`<md-list reorderable interaction-mode="multi-action" label="Playlist" style="inline-size: 360px;">
-  <md-list-item type="button" headline="Midnight City" supporting-text="M83" leading-icon="music_note"></md-list-item>
-  <md-list-item type="button" headline="Instant Crush" supporting-text="Daft Punk" leading-icon="music_note"></md-list-item>
-  <md-list-item type="button" headline="The Less I Know the Better" supporting-text="Tame Impala" leading-icon="music_note"></md-list-item>
-</md-list>`}
+  html={`<awc-list reorderable interaction-mode="multi-action" label="Playlist" style="inline-size: 360px;">
+  <awc-list-item type="button" headline="Midnight City" supporting-text="M83" leading-icon="music_note"></awc-list-item>
+  <awc-list-item type="button" headline="Instant Crush" supporting-text="Daft Punk" leading-icon="music_note"></awc-list-item>
+  <awc-list-item type="button" headline="The Less I Know the Better" supporting-text="Tame Impala" leading-icon="music_note"></awc-list-item>
+</awc-list>`}
   label="Drag a row's trailing handle — or focus a row and press Alt + ArrowUp / ArrowDown"
   storyId="containment-list--reorderable"
 />
@@ -409,22 +409,22 @@ assumes every keystroke produced a move will drift out of sync with the DOM.
 ## States
 
 <ComponentDemo
-  html={`<md-list label="Row states" style="inline-size: 340px;">
-  <md-list-item type="button" headline="Enabled" supporting-text="Focusable and clickable" leading-icon="check"></md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="button" headline="Disabled" supporting-text="Out of the tab order" leading-icon="block" disabled></md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="button" headline="Soft-disabled" supporting-text="Still reachable by keyboard" leading-icon="lock" soft-disabled></md-list-item>
-</md-list>`}
+  html={`<awc-list label="Row states" style="inline-size: 340px;">
+  <awc-list-item type="button" headline="Enabled" supporting-text="Focusable and clickable" leading-icon="check"></awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="button" headline="Disabled" supporting-text="Out of the tab order" leading-icon="block" disabled></awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="button" headline="Soft-disabled" supporting-text="Still reachable by keyboard" leading-icon="lock" soft-disabled></awc-list-item>
+</awc-list>`}
   label="Enabled, disabled and soft-disabled rows"
   storyId="containment-list--states"
 />
 
 <ComponentDemo
-  html={`<md-list label="Long content" style="max-inline-size: 340px;">
-  <md-list-item lines="3" headline="A headline long enough that it has to wrap onto a second line in this column" supporting-text="Supporting text that also runs well past the available width and keeps going." leading-icon="subject"></md-list-item>
-  <md-list-item lines="1" headline="A one-line row whose headline is far too long for the space it has been given"></md-list-item>
-</md-list>`}
+  html={`<awc-list label="Long content" style="max-inline-size: 340px;">
+  <awc-list-item lines="3" headline="A headline long enough that it has to wrap onto a second line in this column" supporting-text="Supporting text that also runs well past the available width and keeps going." leading-icon="subject"></awc-list-item>
+  <awc-list-item lines="1" headline="A one-line row whose headline is far too long for the space it has been given"></awc-list-item>
+</awc-list>`}
   label="Long text — lines sets the height, it does not truncate"
   storyId="containment-list--long-text"
 />
@@ -439,17 +439,17 @@ here `segmented` gives each preference its own tile, `multi-action` gives the
 switches their own focus stops, and each switch names the row it controls:
 
 <ComponentDemo
-  html={`<md-list list-style="segmented" interaction-mode="multi-action" label="Notification preferences" style="inline-size: 380px;">
-  <md-list-item lines="2" headline="Email" supporting-text="A digest, once a day" leading-icon="mail">
-    <md-switch slot="trailing" selected aria-label="Email notifications"></md-switch>
-  </md-list-item>
-  <md-list-item lines="2" headline="Push" supporting-text="Instant, on this device" leading-icon="notifications">
-    <md-switch slot="trailing" selected aria-label="Push notifications"></md-switch>
-  </md-list-item>
-  <md-list-item lines="2" headline="SMS" supporting-text="Security alerts only" leading-icon="sms">
-    <md-switch slot="trailing" aria-label="SMS notifications"></md-switch>
-  </md-list-item>
-</md-list>`}
+  html={`<awc-list list-style="segmented" interaction-mode="multi-action" label="Notification preferences" style="inline-size: 380px;">
+  <awc-list-item lines="2" headline="Email" supporting-text="A digest, once a day" leading-icon="mail">
+    <awc-switch slot="trailing" selected aria-label="Email notifications"></awc-switch>
+  </awc-list-item>
+  <awc-list-item lines="2" headline="Push" supporting-text="Instant, on this device" leading-icon="notifications">
+    <awc-switch slot="trailing" selected aria-label="Push notifications"></awc-switch>
+  </awc-list-item>
+  <awc-list-item lines="2" headline="SMS" supporting-text="Security alerts only" leading-icon="sms">
+    <awc-switch slot="trailing" aria-label="SMS notifications"></awc-switch>
+  </awc-list-item>
+</awc-list>`}
   label="Notification preferences — segmented, multi-action, one switch per row"
   storyId="containment-list--notification-preferences-recipe"
 />
@@ -471,7 +471,7 @@ type MdListSelectDetail = {
   index: number;                  // top-level row index (parent index for expanded children)
   value: string;
   selected: boolean;
-  item: HTMLMdListItemElement;
+  item: HTMLAwcListItemElement;
   childIndex?: number;            // index within the parent's expanded-content slot
   expanded?: boolean;             // whether that expandable parent is open
 };
@@ -490,11 +490,11 @@ Click a row, arrow-key between rows, and move one with a drag handle or with
 `Alt + ArrowUp` / `Alt + ArrowDown` — all three events land in the same log:
 
 <ComponentDemo
-  html={`<md-list id="list-ev" label="Files" selection-mode="multi-select" interaction-mode="multi-action" reorderable style="inline-size: 380px;">
-  <md-list-item type="button" headline="report.pdf" supporting-text="2.4 MB" leading-icon="picture_as_pdf"></md-list-item>
-  <md-list-item type="button" headline="budget.xlsx" supporting-text="812 KB" leading-icon="table_chart"></md-list-item>
-  <md-list-item type="button" headline="notes.txt" supporting-text="4 KB" leading-icon="description"></md-list-item>
-</md-list>
+  html={`<awc-list id="list-ev" label="Files" selection-mode="multi-select" interaction-mode="multi-action" reorderable style="inline-size: 380px;">
+  <awc-list-item type="button" headline="report.pdf" supporting-text="2.4 MB" leading-icon="picture_as_pdf"></awc-list-item>
+  <awc-list-item type="button" headline="budget.xlsx" supporting-text="812 KB" leading-icon="table_chart"></awc-list-item>
+  <awc-list-item type="button" headline="notes.txt" supporting-text="4 KB" leading-icon="description"></awc-list-item>
+</awc-list>
 <output id="list-ev-log" style="display:block; margin-block-start:16px; min-block-size:3.6em; white-space:pre-line; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Click a row to select it, arrow-key between rows, or move one with a drag handle or Alt + ArrowUp / ArrowDown.</output>`}
   script={`
     var list = root.querySelector('#list-ev');
@@ -525,11 +525,11 @@ Click a row, arrow-key between rows, and move one with a drag handle or with
     });
   `}
   label="Selection, activation and reorder — watch the log"
-  htmlCode={`<md-list id="files" label="Files" selection-mode="multi-select" interaction-mode="multi-action" reorderable>
-  <md-list-item type="button" headline="report.pdf"></md-list-item>
-  <md-list-item type="button" headline="budget.xlsx"></md-list-item>
-  <md-list-item type="button" headline="notes.txt"></md-list-item>
-</md-list>
+  htmlCode={`<awc-list id="files" label="Files" selection-mode="multi-select" interaction-mode="multi-action" reorderable>
+  <awc-list-item type="button" headline="report.pdf"></awc-list-item>
+  <awc-list-item type="button" headline="budget.xlsx"></awc-list-item>
+  <awc-list-item type="button" headline="notes.txt"></awc-list-item>
+</awc-list>
 
 <script type="module">
   const list = document.getElementById('files');
@@ -551,7 +551,7 @@ Click a row, arrow-key between rows, and move one with a drag handle or with
 import { useRef } from 'react';
 
 export function FileList() {
-  const listRef = useRef<HTMLMdListElement>(null);
+  const listRef = useRef<HTMLAwcListElement>(null);
 
   return (
     <MdList
@@ -578,7 +578,7 @@ export function FileList() {
 @Component({
   selector: 'app-file-list',
   template: \`
-    <md-list
+    <awc-list
       #list
       label="Files"
       selection-mode="multi-select"
@@ -588,14 +588,14 @@ export function FileList() {
       (mdActivate)="onActivate($event)"
       (mdReorder)="onReorder($event)"
     >
-      <md-list-item type="button" headline="report.pdf"></md-list-item>
-      <md-list-item type="button" headline="budget.xlsx"></md-list-item>
-      <md-list-item type="button" headline="notes.txt"></md-list-item>
-    </md-list>
+      <awc-list-item type="button" headline="report.pdf"></awc-list-item>
+      <awc-list-item type="button" headline="budget.xlsx"></awc-list-item>
+      <awc-list-item type="button" headline="notes.txt"></awc-list-item>
+    </awc-list>
   \`,
 })
 export class FileListComponent {
-  @ViewChild('list') list!: ElementRef<HTMLMdListElement>;
+  @ViewChild('list') list!: ElementRef<HTMLAwcListElement>;
 
   async onSelect(e: CustomEvent) {
     console.log(e.detail.index, e.detail.value, e.detail.selected);
@@ -611,7 +611,7 @@ export class FileListComponent {
   vue={`<script setup lang="ts">
 import { ref } from 'vue';
 
-const list = ref<HTMLMdListElement | null>(null);
+const list = ref<HTMLAwcListElement | null>(null);
 
 async function onSelect(e: CustomEvent) {
   console.log(e.detail.index, e.detail.value, e.detail.selected);
@@ -626,7 +626,7 @@ function onReorder(e: CustomEvent) {
 </script>
 
 <template>
-  <md-list
+  <awc-list
     ref="list"
     label="Files"
     selection-mode="multi-select"
@@ -636,13 +636,13 @@ function onReorder(e: CustomEvent) {
     @mdActivate="onActivate"
     @mdReorder="onReorder"
   >
-    <md-list-item type="button" headline="report.pdf" />
-    <md-list-item type="button" headline="budget.xlsx" />
-    <md-list-item type="button" headline="notes.txt" />
-  </md-list>
+    <awc-list-item type="button" headline="report.pdf" />
+    <awc-list-item type="button" headline="budget.xlsx" />
+    <awc-list-item type="button" headline="notes.txt" />
+  </awc-list>
 </template>`}
   svelte={`<script lang="ts">
-  let list: HTMLMdListElement;
+  let list: HTMLAwcListElement;
 
   async function onSelect(e: CustomEvent) {
     console.log(e.detail.index, e.detail.value, e.detail.selected);
@@ -656,7 +656,7 @@ function onReorder(e: CustomEvent) {
   }
 </script>
 
-<md-list
+<awc-list
   bind:this={list}
   label="Files"
   selection-mode="multi-select"
@@ -666,10 +666,10 @@ function onReorder(e: CustomEvent) {
   on:mdActivate={onActivate}
   on:mdReorder={onReorder}
 >
-  <md-list-item type="button" headline="report.pdf" />
-  <md-list-item type="button" headline="budget.xlsx" />
-  <md-list-item type="button" headline="notes.txt" />
-</md-list>`}
+  <awc-list-item type="button" headline="report.pdf" />
+  <awc-list-item type="button" headline="budget.xlsx" />
+  <awc-list-item type="button" headline="notes.txt" />
+</awc-list>`}
 />
 
 The demo above only reads the events. The next step is keeping a backing array in
@@ -677,10 +677,10 @@ sync, which is the one thing the markup cannot express — `order[newPosition]` 
 the old position, so a single `map` re-sorts the data:
 
 <TechnologyTabs
-  html={`<md-list id="files" label="Files" selection-mode="multi-select" interaction-mode="multi-action" reorderable>
-  <md-list-item type="button" headline="report.pdf"></md-list-item>
-  <md-list-item type="button" headline="budget.xlsx"></md-list-item>
-</md-list>
+  html={`<awc-list id="files" label="Files" selection-mode="multi-select" interaction-mode="multi-action" reorderable>
+  <awc-list-item type="button" headline="report.pdf"></awc-list-item>
+  <awc-list-item type="button" headline="budget.xlsx"></awc-list-item>
+</awc-list>
 
 <script type="module">
   const list = document.getElementById('files');
@@ -704,7 +704,7 @@ the old position, so a single `map` re-sorts the data:
 import { useRef, useState } from 'react';
 
 export function FileList() {
-  const listRef = useRef<HTMLMdListElement>(null);
+  const listRef = useRef<HTMLAwcListElement>(null);
   const [files, setFiles] = useState(['report.pdf', 'budget.xlsx']);
 
   return (
@@ -733,7 +733,7 @@ export function FileList() {
 @Component({
   selector: 'app-file-list',
   template: \`
-    <md-list
+    <awc-list
       #list
       label="Files"
       selection-mode="multi-select"
@@ -743,8 +743,8 @@ export function FileList() {
       (mdActivate)="onActivate($event)"
       (mdReorder)="onReorder($event)"
     >
-      <md-list-item *ngFor="let f of files" type="button" [headline]="f"></md-list-item>
-    </md-list>
+      <awc-list-item *ngFor="let f of files" type="button" [headline]="f"></awc-list-item>
+    </awc-list>
   \`,
 })
 export class FileListComponent {
@@ -776,7 +776,7 @@ function onReorder(e: CustomEvent) {
 </script>
 
 <template>
-  <md-list
+  <awc-list
     ref="list"
     label="Files"
     selection-mode="multi-select"
@@ -786,8 +786,8 @@ function onReorder(e: CustomEvent) {
     @mdActivate="(e) => console.log('active row', e.detail.index)"
     @mdReorder="onReorder"
   >
-    <md-list-item v-for="f in files" :key="f" type="button" :headline="f" />
-  </md-list>
+    <awc-list-item v-for="f in files" :key="f" type="button" :headline="f" />
+  </awc-list>
 </template>`}
   svelte={`<script lang="ts">
   let list: any;
@@ -801,7 +801,7 @@ function onReorder(e: CustomEvent) {
   }
 </script>
 
-<md-list
+<awc-list
   bind:this={list}
   label="Files"
   selection-mode="multi-select"
@@ -812,9 +812,9 @@ function onReorder(e: CustomEvent) {
   on:mdReorder={onReorder}
 >
   {#each files as f (f)}
-    <md-list-item type="button" headline={f} />
+    <awc-list-item type="button" headline={f} />
   {/each}
-</md-list>`}
+</awc-list>`}
 />
 
 ## API Reference
@@ -823,13 +823,13 @@ function onReorder(e: CustomEvent) {
 
 :::note[Row-level props live below]
 `headline`, `supporting-text`, `leading-icon`, `leading-avatar`, `type`, `href`
-and the rest belong to [`md-list-item`](#the-row--md-list-item), not to the
+and the rest belong to [`awc-list-item`](#the-row--md-list-item), not to the
 list, so they are not in the table above.
 :::
 
-## The row — `md-list-item`
+## The row — `awc-list-item`
 
-Each row is an `md-list-item`. Its API lives here rather than on a separate
+Each row is an `awc-list-item`. Its API lives here rather than on a separate
 page: outside a list it has no list semantics and no roving focus, and inside
 one the parent writes several of its props for you.
 
@@ -862,22 +862,22 @@ uses the matching slots — and the third proves the point: it sets `headline` a
 `leading-icon` *and* slots them, and only the slotted content survives.
 
 <ComponentDemo
-  html={`<md-list label="Props versus slots" style="inline-size: 400px;">
-  <md-list-item type="button" headline="Set by props" supporting-text="headline, supporting-text, leading-icon" leading-icon="tune" trailing-supporting-text="props"></md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="button" lines="2">
+  html={`<awc-list label="Props versus slots" style="inline-size: 400px;">
+  <awc-list-item type="button" headline="Set by props" supporting-text="headline, supporting-text, leading-icon" leading-icon="tune" trailing-supporting-text="props"></awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="button" lines="2">
     <span slot="leading" class="material-symbols-outlined" aria-hidden="true">tune</span>
     <span slot="headline">Set by <strong>slots</strong></span>
     <span slot="supporting-text">leading, headline, supporting-text</span>
     <span slot="trailing-supporting-text">slots</span>
-  </md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="button" lines="2" headline="This prop never renders" leading-icon="close">
+  </awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="button" lines="2" headline="This prop never renders" leading-icon="close">
     <span slot="leading" class="material-symbols-outlined" aria-hidden="true">check</span>
     <span slot="headline">The slot wins</span>
     <span slot="supporting-text">The headline prop and leading-icon here are dead config</span>
-  </md-list-item>
-</md-list>`}
+  </awc-list-item>
+</awc-list>`}
   label="Props, slots, and what happens when you supply both"
   storyId="containment-list--slotted-content"
 />
@@ -917,21 +917,21 @@ names its row, so a screen reader announces "Archive report.pdf", never a bare
 "Archive".
 
 <ComponentDemo
-  html={`<md-list interaction-mode="multi-action" label="Documents" style="inline-size: 380px;">
-  <md-list-item type="button" headline="report.pdf" supporting-text="Focusable — press Enter to activate" leading-icon="picture_as_pdf">
-    <md-icon-button slot="trailing" icon="archive" aria-label="Archive report.pdf"></md-icon-button>
-  </md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="text" headline="budget.xlsx" supporting-text="A text row — skipped by roving focus" leading-icon="table_chart"></md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="button" headline="Sealed contract" supporting-text="Soft-disabled — still reachable, still announced" leading-icon="lock" soft-disabled>
-    <md-icon-button slot="trailing" icon="archive" aria-label="Archive sealed contract" disabled></md-icon-button>
-  </md-list-item>
-  <md-divider inset-start></md-divider>
-  <md-list-item type="button" headline="notes.txt" supporting-text="Type n to jump straight here" leading-icon="description">
-    <md-icon-button slot="trailing" icon="archive" aria-label="Archive notes.txt"></md-icon-button>
-  </md-list-item>
-</md-list>`}
+  html={`<awc-list interaction-mode="multi-action" label="Documents" style="inline-size: 380px;">
+  <awc-list-item type="button" headline="report.pdf" supporting-text="Focusable — press Enter to activate" leading-icon="picture_as_pdf">
+    <awc-icon-button slot="trailing" icon="archive" aria-label="Archive report.pdf"></awc-icon-button>
+  </awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="text" headline="budget.xlsx" supporting-text="A text row — skipped by roving focus" leading-icon="table_chart"></awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="button" headline="Sealed contract" supporting-text="Soft-disabled — still reachable, still announced" leading-icon="lock" soft-disabled>
+    <awc-icon-button slot="trailing" icon="archive" aria-label="Archive sealed contract" disabled></awc-icon-button>
+  </awc-list-item>
+  <awc-divider inset-start></awc-divider>
+  <awc-list-item type="button" headline="notes.txt" supporting-text="Type n to jump straight here" leading-icon="description">
+    <awc-icon-button slot="trailing" icon="archive" aria-label="Archive notes.txt"></awc-icon-button>
+  </awc-list-item>
+</awc-list>`}
   label="Roving focus, typeahead and row-scoped control names — try tabbing through it"
   storyId="containment-list--keyboard-navigation"
 />
@@ -948,26 +948,26 @@ automatically under `dir="rtl"`. Nothing on the component opts in; the same
 markup is simply laid out the other way round:
 
 ```html
-<md-list label="Settings" dir="rtl">
-  <md-list-item headline="Wi-Fi" leading-icon="wifi" trailing-supporting-text="On"></md-list-item>
-</md-list>
+<awc-list label="Settings" dir="rtl">
+  <awc-list-item headline="Wi-Fi" leading-icon="wifi" trailing-supporting-text="On"></awc-list-item>
+</awc-list>
 ```
 
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr">
-    <md-list label="Settings" style="max-inline-size:320px;">
-      <md-list-item headline="Wi-Fi" supporting-text="Home network" leading-icon="wifi" trailing-supporting-text="On"></md-list-item>
-      <md-list-item headline="Bluetooth" supporting-text="2 devices" leading-icon="bluetooth" trailing-supporting-text="On"></md-list-item>
-    </md-list>
+    <awc-list label="Settings" style="max-inline-size:320px;">
+      <awc-list-item headline="Wi-Fi" supporting-text="Home network" leading-icon="wifi" trailing-supporting-text="On"></awc-list-item>
+      <awc-list-item headline="Bluetooth" supporting-text="2 devices" leading-icon="bluetooth" trailing-supporting-text="On"></awc-list-item>
+    </awc-list>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl">
-    <md-list label="Settings" style="max-inline-size:320px;">
-      <md-list-item headline="Wi-Fi" supporting-text="Home network" leading-icon="wifi" trailing-supporting-text="On"></md-list-item>
-      <md-list-item headline="Bluetooth" supporting-text="2 devices" leading-icon="bluetooth" trailing-supporting-text="On"></md-list-item>
-    </md-list>
+    <awc-list label="Settings" style="max-inline-size:320px;">
+      <awc-list-item headline="Wi-Fi" supporting-text="Home network" leading-icon="wifi" trailing-supporting-text="On"></awc-list-item>
+      <awc-list-item headline="Bluetooth" supporting-text="2 devices" leading-icon="bluetooth" trailing-supporting-text="On"></awc-list-item>
+    </awc-list>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl"
@@ -985,17 +985,17 @@ attribute:
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">right</span>
   <div dir="rtl">
-    <md-list label="جهات الاتصال — خطأ" style="max-inline-size:360px;">
-      <md-list-item headline="آدا لوفلايس" supporting-text="مهندسة" leading-icon="person" trailing-icon="chevron_right"></md-list-item>
-      <md-list-item headline="آلان تورنغ" supporting-text="عالم رياضيات" leading-icon="person" trailing-icon="chevron_right"></md-list-item>
-    </md-list>
+    <awc-list label="جهات الاتصال — خطأ" style="max-inline-size:360px;">
+      <awc-list-item headline="آدا لوفلايس" supporting-text="مهندسة" leading-icon="person" trailing-icon="chevron_right"></awc-list-item>
+      <awc-list-item headline="آلان تورنغ" supporting-text="عالم رياضيات" leading-icon="person" trailing-icon="chevron_right"></awc-list-item>
+    </awc-list>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">left</span>
   <div dir="rtl">
-    <md-list label="جهات الاتصال" style="max-inline-size:360px;">
-      <md-list-item headline="آدا لوفلايس" supporting-text="مهندسة" leading-icon="person" trailing-icon="chevron_left"></md-list-item>
-      <md-list-item headline="آلان تورنغ" supporting-text="عالم رياضيات" leading-icon="person" trailing-icon="chevron_left"></md-list-item>
-    </md-list>
+    <awc-list label="جهات الاتصال" style="max-inline-size:360px;">
+      <awc-list-item headline="آدا لوفلايس" supporting-text="مهندسة" leading-icon="person" trailing-icon="chevron_left"></awc-list-item>
+      <awc-list-item headline="آلان تورنغ" supporting-text="عالم رياضيات" leading-icon="person" trailing-icon="chevron_left"></awc-list-item>
+    </awc-list>
   </div>
 </div>`}
   label="trailing-icon under dir=rtl — chevron_right is wrong, chevron_left is right"
@@ -1010,30 +1010,30 @@ inherited one — and it cascades to every row.
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
-  <md-list label="Rung 0" density="0" style="inline-size:280px;">
-    <md-list-item headline="Ada Lovelace" supporting-text="Engineer" leading-icon="person"></md-list-item>
-    <md-list-item headline="Alan Turing" supporting-text="Mathematician" leading-icon="person"></md-list-item>
-  </md-list>
+  <awc-list label="Rung 0" density="0" style="inline-size:280px;">
+    <awc-list-item headline="Ada Lovelace" supporting-text="Engineer" leading-icon="person"></awc-list-item>
+    <awc-list-item headline="Alan Turing" supporting-text="Mathematician" leading-icon="person"></awc-list-item>
+  </awc-list>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
-  <md-list label="Rung -1" density="-1" style="inline-size:280px;">
-    <md-list-item headline="Ada Lovelace" supporting-text="Engineer" leading-icon="person"></md-list-item>
-    <md-list-item headline="Alan Turing" supporting-text="Mathematician" leading-icon="person"></md-list-item>
-  </md-list>
+  <awc-list label="Rung -1" density="-1" style="inline-size:280px;">
+    <awc-list-item headline="Ada Lovelace" supporting-text="Engineer" leading-icon="person"></awc-list-item>
+    <awc-list-item headline="Alan Turing" supporting-text="Mathematician" leading-icon="person"></awc-list-item>
+  </awc-list>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-  <md-list label="Rung -2" density="-2" style="inline-size:280px;">
-    <md-list-item headline="Ada Lovelace" supporting-text="Engineer" leading-icon="person"></md-list-item>
-    <md-list-item headline="Alan Turing" supporting-text="Mathematician" leading-icon="person"></md-list-item>
-  </md-list>
+  <awc-list label="Rung -2" density="-2" style="inline-size:280px;">
+    <awc-list-item headline="Ada Lovelace" supporting-text="Engineer" leading-icon="person"></awc-list-item>
+    <awc-list-item headline="Alan Turing" supporting-text="Mathematician" leading-icon="person"></awc-list-item>
+  </awc-list>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
-  <md-list label="Rung -3" density="-3" style="inline-size:280px;">
-    <md-list-item headline="Ada Lovelace" supporting-text="Engineer" leading-icon="person"></md-list-item>
-    <md-list-item headline="Alan Turing" supporting-text="Mathematician" leading-icon="person"></md-list-item>
-  </md-list>
+  <awc-list label="Rung -3" density="-3" style="inline-size:280px;">
+    <awc-list-item headline="Ada Lovelace" supporting-text="Engineer" leading-icon="person"></awc-list-item>
+    <awc-list-item headline="Alan Turing" supporting-text="Mathematician" leading-icon="person"></awc-list-item>
+  </awc-list>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <md-list label="Rung -4" density="-4" style="inline-size:280px;">
-    <md-list-item headline="Ada Lovelace" supporting-text="Engineer" leading-icon="person"></md-list-item>
-    <md-list-item headline="Alan Turing" supporting-text="Mathematician" leading-icon="person"></md-list-item>
-  </md-list>
+  <awc-list label="Rung -4" density="-4" style="inline-size:280px;">
+    <awc-list-item headline="Ada Lovelace" supporting-text="Engineer" leading-icon="person"></awc-list-item>
+    <awc-list-item headline="Alan Turing" supporting-text="Mathematician" leading-icon="person"></awc-list-item>
+  </awc-list>
 </div>`}
   label="Density 0 through -4 — row height, leading icon and hit area all taper"
   storyId="containment-list--dense-layout"
@@ -1058,15 +1058,15 @@ value:
 <ComponentDemo
   html={`<div dir="rtl" data-density="-2" style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-  <md-list label="مضغوط" style="max-inline-size:320px;">
-    <md-list-item headline="آدا لوفلايس" supporting-text="مهندسة" leading-icon="person" trailing-icon="chevron_left"></md-list-item>
-    <md-list-item headline="آلان تورنغ" supporting-text="عالم رياضيات" leading-icon="person" trailing-icon="chevron_left"></md-list-item>
-  </md-list>
+  <awc-list label="مضغوط" style="max-inline-size:320px;">
+    <awc-list-item headline="آدا لوفلايس" supporting-text="مهندسة" leading-icon="person" trailing-icon="chevron_left"></awc-list-item>
+    <awc-list-item headline="آلان تورنغ" supporting-text="عالم رياضيات" leading-icon="person" trailing-icon="chevron_left"></awc-list-item>
+  </awc-list>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <md-list label="مضغوط جدا" density="-4" style="max-inline-size:320px;">
-    <md-list-item headline="آدا لوفلايس" supporting-text="مهندسة" leading-icon="person" trailing-icon="chevron_left"></md-list-item>
-    <md-list-item headline="آلان تورنغ" supporting-text="عالم رياضيات" leading-icon="person" trailing-icon="chevron_left"></md-list-item>
-  </md-list>
+  <awc-list label="مضغوط جدا" density="-4" style="max-inline-size:320px;">
+    <awc-list-item headline="آدا لوفلايس" supporting-text="مهندسة" leading-icon="person" trailing-icon="chevron_left"></awc-list-item>
+    <awc-list-item headline="آلان تورنغ" supporting-text="عالم رياضيات" leading-icon="person" trailing-icon="chevron_left"></awc-list-item>
+  </awc-list>
 </div>`}
   label="dir=rtl with data-density=-2, and one list overriding the rung to -4"
 />
@@ -1101,11 +1101,11 @@ adjust the list's margins rather than letting lines run.
 | `--md-list-drop-placeholder-outline-color` / `-width` | Drag placeholder border | `primary` at 55% / 2px |
 
 <ComponentDemo
-  html={`<md-list list-style="segmented" label="Themed list" style="inline-size: 300px; --md-list-container-color: var(--md-sys-color-surface-container-highest); --md-list-container-shape: 24px; --md-list-segmented-gap: 8px; --md-list-padding-inline: 12px; --md-list-padding-block: 12px;">
-  <md-list-item type="button" headline="Photos" leading-icon="photo"></md-list-item>
-  <md-list-item type="button" headline="Videos" leading-icon="videocam"></md-list-item>
-  <md-list-item type="button" headline="Music" leading-icon="music_note"></md-list-item>
-</md-list>`}
+  html={`<awc-list list-style="segmented" label="Themed list" style="inline-size: 300px; --md-list-container-color: var(--md-sys-color-surface-container-highest); --md-list-container-shape: 24px; --md-list-segmented-gap: 8px; --md-list-padding-inline: 12px; --md-list-padding-block: 12px;">
+  <awc-list-item type="button" headline="Photos" leading-icon="photo"></awc-list-item>
+  <awc-list-item type="button" headline="Videos" leading-icon="videocam"></awc-list-item>
+  <awc-list-item type="button" headline="Music" leading-icon="music_note"></awc-list-item>
+</awc-list>`}
   label="Themed instance"
   storyId="containment-list--custom-css"
 />
@@ -1139,11 +1139,11 @@ to go on the individual rows, not on the list: a value set on the list is
 inherited by every row equally, so it cannot single out the first and the last.
 
 <ComponentDemo
-  html={`<md-list label="Rounded group ends" style="inline-size: 300px; --md-list-item-container-color: var(--md-sys-color-surface-container-high);">
-  <md-list-item type="button" headline="First" leading-icon="photo" style="--md-list-item-container-shape-start-start: 20px; --md-list-item-container-shape-start-end: 20px;"></md-list-item>
-  <md-list-item type="button" headline="Middle" leading-icon="videocam"></md-list-item>
-  <md-list-item type="button" headline="Last" leading-icon="music_note" style="--md-list-item-container-shape-end-start: 20px; --md-list-item-container-shape-end-end: 20px;"></md-list-item>
-</md-list>`}
+  html={`<awc-list label="Rounded group ends" style="inline-size: 300px; --md-list-item-container-color: var(--md-sys-color-surface-container-high);">
+  <awc-list-item type="button" headline="First" leading-icon="photo" style="--md-list-item-container-shape-start-start: 20px; --md-list-item-container-shape-start-end: 20px;"></awc-list-item>
+  <awc-list-item type="button" headline="Middle" leading-icon="videocam"></awc-list-item>
+  <awc-list-item type="button" headline="Last" leading-icon="music_note" style="--md-list-item-container-shape-end-start: 20px; --md-list-item-container-shape-end-end: 20px;"></awc-list-item>
+</awc-list>`}
   label="Per-corner shape on the first and last row only"
 />
 
@@ -1156,7 +1156,7 @@ rows instead, or use `standard`.
 :::
 
 **CSS part** — `drop-placeholder`, the ghost slot shown while a row is dragged
-(the same affordance [`md-accordion`](/components/accordion/) uses).
+(the same affordance [`awc-accordion`](/components/accordion/) uses).
 
 <ComponentDemo
   html={`<style>
@@ -1167,11 +1167,11 @@ rows instead, or use `standard`.
     background: color-mix(in srgb, var(--md-sys-color-tertiary) 20%, transparent);
   }
 </style>
-<md-list class="list-parts" label="Styled drop target" reorderable style="inline-size: 300px;">
-  <md-list-item headline="Drag me" supporting-text="The ghost slot is restyled"></md-list-item>
-  <md-list-item headline="Second row"></md-list-item>
-  <md-list-item headline="Third row"></md-list-item>
-</md-list>`}
+<awc-list class="list-parts" label="Styled drop target" reorderable style="inline-size: 300px;">
+  <awc-list-item headline="Drag me" supporting-text="The ghost slot is restyled"></awc-list-item>
+  <awc-list-item headline="Second row"></awc-list-item>
+  <awc-list-item headline="Third row"></awc-list-item>
+</awc-list>`}
   label="::part(drop-placeholder) — drag a row to see it"
   storyId="containment-list--css-parts"
 />
@@ -1179,13 +1179,13 @@ rows instead, or use `standard`.
 
 ## Related
 
-[`md-table`](/components/table/) ·
-[`md-card`](/components/card/) ·
-[`md-menu`](/components/menu/) ·
-[`md-accordion`](/components/accordion/) ·
-[`md-transfer-list`](/components/transfer-list/) ·
-[`md-divider`](/components/divider/)
+[`awc-table`](/components/table/) ·
+[`awc-card`](/components/card/) ·
+[`awc-menu`](/components/menu/) ·
+[`awc-accordion`](/components/accordion/) ·
+[`awc-transfer-list`](/components/transfer-list/) ·
+[`awc-divider`](/components/divider/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-list" />
+<LLMContext tag="awc-list" />

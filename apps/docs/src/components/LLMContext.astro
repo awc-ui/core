@@ -40,13 +40,13 @@ const readmeSources = import.meta.glob(
 ) as Record<string, string>;
 
 interface Props {
-  /** Component tag (e.g. "md-button"). Used to locate `### md-button` in the manifest. */
+  /** Component tag (e.g. "awc-button"). Used to locate `### awc-button` in the manifest. */
   tag: string;
 }
 
 const { tag } = Astro.props;
 /* The readme route is keyed by tag-minus-`md-`, matching the docs pages. */
-const readmeHref = `/components/${tag.replace(/^md-/, "")}/readme.md`;
+const readmeHref = `/components/${tag.replace(/^awc-/, "")}/readme.md`;
 const readmeKey = Object.keys(readmeSources).find((k) => k.includes(`/${tag}/readme.md`));
 const readmeText = readmeKey ? readmeSources[readmeKey] : "";
 /* The component's own readme.md is the single source for this block — the

@@ -2,10 +2,10 @@ import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
 const path = '/table-window-review-probe';
-const shellFor = page => page.locator('awc-shell[data-awc-kind="md-table-container"]');
+const shellFor = page => page.locator('awc-shell[data-awc-kind="awc-table-container"]');
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 const model = page => page.getByTestId('events');
-const row = (page, key) => shellFor(page).locator(`md-table-row[data-awc-child-key="${key}"]`);
+const row = (page, key) => shellFor(page).locator(`awc-table-row[data-awc-child-key="${key}"]`);
 
 function holdOneCommand() {
   const send = WebSocket.prototype.send;
@@ -54,7 +54,7 @@ async function reset(page) {
   await expect(page.getByTestId('state')).toHaveText('0:2:0:1:True');
   await expect(row(page, 'r3')).toHaveCount(0);
   await expect(row(page, 'r0')).toHaveAttribute('aria-rowindex', '2');
-  await expect(shellFor(page).locator('md-table-pagination')).toHaveAttribute('page', '0');
+  await expect(shellFor(page).locator('awc-table-pagination')).toHaveAttribute('page', '0');
   await expect(shellFor(page)).toHaveAttribute('data-awc-attach', attachment);
 }
 
@@ -64,7 +64,7 @@ for (const name of ['mdPageChange', 'mdExpandRequest', 'mdSelectionChange', 'mdS
       const page = await browser.newPage({ baseURL: testInfo.project.use.baseURL, reducedMotion: 'reduce' });
       try {
         await start(page);
-        const sort = shellFor(page).locator('md-table-sort-label[column=name]');
+        const sort = shellFor(page).locator('awc-table-sort-label[column=name]');
         const sortHeader = sort.locator('..');
         const before = [];
         if (name === 'mdPageChange') {

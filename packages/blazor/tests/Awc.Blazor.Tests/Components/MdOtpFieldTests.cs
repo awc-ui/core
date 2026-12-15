@@ -30,11 +30,11 @@ public sealed class MdOtpFieldTests : BunitContext
         var field = Render<MdOtpField>(p => p.Add(x => x.Value, "543210"));
 
         Assert.Null(typeof(MdOtpField).GetCustomAttribute<ExperimentalAttribute>());
-        Assert.Equal("md-otp-field", Assert.IsType<AwcCatalogPrerenderRequest>(Assert.Single(port.Requests)).Tag);
+        Assert.Equal("awc-otp-field", Assert.IsType<AwcCatalogPrerenderRequest>(Assert.Single(port.Requests)).Tag);
         field.WaitForAssertion(() => Assert.Equal(new AwcUiStrings().Slow, field.Find("[data-awc-catalog-status][role=status]").TextContent));
         var shell = field.Find("awc-shell");
-        Assert.NotNull(shell.QuerySelector("md-otp-field[data-awc-catalog-pending]"));
-        Assert.Equal("md-otp-field", shell.GetAttribute("data-awc-kind"));
+        Assert.NotNull(shell.QuerySelector("awc-otp-field[data-awc-catalog-pending]"));
+        Assert.Equal("awc-otp-field", shell.GetAttribute("data-awc-kind"));
         Assert.False(shell.HasAttribute("data-awc-draft-key"));
         Assert.DoesNotContain("543210", field.Markup);
     }
@@ -60,7 +60,7 @@ public sealed class MdOtpFieldTests : BunitContext
 
         field.WaitForAssertion(() => Assert.True(Sent(peer).Length >= 2));
         var shell = field.Find("awc-shell");
-        Assert.Equal("md-otp-field", shell.GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-otp-field", shell.GetAttribute("data-awc-kind"));
         Assert.False(shell.HasAttribute("data-awc-draft-claim"));
         Assert.False(shell.HasAttribute("data-awc-draft-key"));
         var initial = Assert.IsType<SnapshotMessage>(Sent(peer)[0]);

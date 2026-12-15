@@ -59,14 +59,14 @@ export function TradeScreen() {
       subtitle={t('wealth.screen.trade.subtitle', { working: totals.workingOrderCount })}
       skeleton={<TradeSkeleton label={t('wealth.screen.trade.title')} />}
       actions={
-        <md-button
+        <awc-button
           variant="text"
           size="sm"
           icon="edit_note"
           onClick={() => focusTicket.current?.()}
         >
           {t('wealth.action.newOrder')}
-        </md-button>
+        </awc-button>
       }
     >
       <section className="kpi-grid">

@@ -64,58 +64,58 @@ export function investScreen(t, locale) {
   const first = holdings[0]?.instrument;
   const estimate = first ? tradeEstimate(first.id, 1) : null;
 
-  const holdingsTable = html`<md-table-container variant="outlined" class="table-host">
-    <md-table${attrs({
+  const holdingsTable = html`<awc-table-container variant="outlined" class="table-host">
+    <awc-table${attrs({
       label: t('banking.panel.holdings'),
       'column-template': layout.columns,
       'min-width': layout.minWidth,
       'keep-height': 'false',
       striped: true,
     })}>
-      <md-table-head>
-        <md-table-row rowgroup="head">
-          <md-table-cell head scope="col">${t('banking.table.ticker')}</md-table-cell>
-          <md-table-cell head scope="col">${t('banking.table.name')}</md-table-cell>
-          <md-table-cell head scope="col">${t('banking.table.kind')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${t('banking.table.quantity')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${t('banking.table.price')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${t('banking.table.value')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${t('banking.table.pl')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${t('banking.table.plPct')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${t('banking.table.allocation')}</md-table-cell>
-        </md-table-row>
-      </md-table-head>
-      <md-table-body>
+      <awc-table-head>
+        <awc-table-row rowgroup="head">
+          <awc-table-cell head scope="col">${t('banking.table.ticker')}</awc-table-cell>
+          <awc-table-cell head scope="col">${t('banking.table.name')}</awc-table-cell>
+          <awc-table-cell head scope="col">${t('banking.table.kind')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${t('banking.table.quantity')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${t('banking.table.price')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${t('banking.table.value')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${t('banking.table.pl')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${t('banking.table.plPct')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${t('banking.table.allocation')}</awc-table-cell>
+        </awc-table-row>
+      </awc-table-head>
+      <awc-table-body>
         ${holdings.map(
-          (h) => html`<md-table-row${attrs({ value: h.instrument.id })}>
-            <md-table-cell>${drill(
+          (h) => html`<awc-table-row${attrs({ value: h.instrument.id })}>
+            <awc-table-cell>${drill(
               locale,
               route.instrument(h.instrument.id),
               html`<span class="strong">${h.instrument.ticker}</span>`,
-            )}</md-table-cell>
-            <md-table-cell>${h.instrument.name}</md-table-cell>
-            <md-table-cell>${instrumentKindChip(t, h.instrument.kind)}</md-table-cell>
-            <md-table-cell numeric>${num(t, h.quantity, {
+            )}</awc-table-cell>
+            <awc-table-cell>${h.instrument.name}</awc-table-cell>
+            <awc-table-cell>${instrumentKindChip(t, h.instrument.kind)}</awc-table-cell>
+            <awc-table-cell numeric>${num(t, h.quantity, {
               digits: h.instrument.kind === 'crypto' ? 4 : 2,
-            })}</md-table-cell>
-            <md-table-cell numeric>${money(t, h.instrument.priceEur)}</md-table-cell>
-            <md-table-cell numeric>${money(t, h.marketValueEur, { compact: true })}</md-table-cell>
-            <md-table-cell numeric>${signed(t, h.unrealisedPlEur, { compact: true })}</md-table-cell>
-            <md-table-cell numeric>${signed(t, h.unrealisedPlPct, { kind: 'percent' })}</md-table-cell>
-            <md-table-cell numeric>${percent(t, h.allocation, { digits: 1 })}</md-table-cell>
-          </md-table-row>`,
+            })}</awc-table-cell>
+            <awc-table-cell numeric>${money(t, h.instrument.priceEur)}</awc-table-cell>
+            <awc-table-cell numeric>${money(t, h.marketValueEur, { compact: true })}</awc-table-cell>
+            <awc-table-cell numeric>${signed(t, h.unrealisedPlEur, { compact: true })}</awc-table-cell>
+            <awc-table-cell numeric>${signed(t, h.unrealisedPlPct, { kind: 'percent' })}</awc-table-cell>
+            <awc-table-cell numeric>${percent(t, h.allocation, { digits: 1 })}</awc-table-cell>
+          </awc-table-row>`,
         )}
-      </md-table-body>
-    </md-table>
-  </md-table-container>`;
+      </awc-table-body>
+    </awc-table>
+  </awc-table-container>`;
 
-  const holdingsList = html`<md-list${attrs({
+  const holdingsList = html`<awc-list${attrs({
     label: t('banking.panel.holdings'),
     'interaction-mode': 'navigation',
     'list-style': 'segmented',
   })}>
     ${holdings.map(
-      (h) => html`<md-list-item${attrs({
+      (h) => html`<awc-list-item${attrs({
         type: 'link',
         href: localeHref(locale, route.instrument(h.instrument.id)),
         headline: h.instrument.name,
@@ -126,15 +126,15 @@ export function investScreen(t, locale) {
         lines: '3',
       })}>
         <span slot="leading">
-          <md-avatar${attrs({ initials: h.instrument.initials, size: 'small' })}></md-avatar>
+          <awc-avatar${attrs({ initials: h.instrument.initials, size: 'small' })}></awc-avatar>
         </span>
         <span slot="trailing" class="account-row__figures">
           ${money(t, h.marketValueEur)}
           ${signed(t, h.unrealisedPlPct, { kind: 'percent' })}
         </span>
-      </md-list-item>`,
+      </awc-list-item>`,
     )}
-  </md-list>`;
+  </awc-list>`;
 
   return screen(t, {
     locale,
@@ -214,23 +214,23 @@ export function investScreen(t, locale) {
       ${panel({
         title: t('banking.panel.tradeTicket'),
         children: html`<div class="stack form-stack">
-          <md-select${attrs({
+          <awc-select${attrs({
             'data-instrument': true,
             label: t('banking.table.name'),
             value: first?.id,
           })}>
             ${holdings.map(
-              (h) => html`<md-select-option${attrs({
+              (h) => html`<awc-select-option${attrs({
                 value: h.instrument.id,
                 label: `${h.instrument.ticker} — ${h.instrument.name}`,
                 'data-price': h.instrument.priceEur,
-              })}></md-select-option>`,
+              })}></awc-select-option>`,
             )}
-          </md-select>
+          </awc-select>
 
           <!-- No format-options: a quantity is a bare count of units, and a
                crypto holding is fractional to four places. -->
-          <md-number-field${attrs({
+          <awc-number-field${attrs({
             'data-quantity': true,
             label: t('banking.table.quantity'),
             value: 1,
@@ -239,7 +239,7 @@ export function investScreen(t, locale) {
             'small-step': '0.1',
             'large-step': '10',
             locale: t.locale,
-          })}></md-number-field>
+          })}></awc-number-field>
 
           ${estimate
             ? html`<div class="stack" data-estimate>
@@ -259,20 +259,20 @@ export function investScreen(t, locale) {
             : null}
 
           <div class="row">
-            <md-tooltip${attrs({ 'data-trade-tooltip': true, text: '', disabled: true })}>
-              <md-button${attrs({
+            <awc-tooltip${attrs({ 'data-trade-tooltip': true, text: '', disabled: true })}>
+              <awc-button${attrs({
                 'data-buy': true,
                 'data-message': t('banking.msg.tradePlaced'),
                 variant: 'filled',
                 icon: 'trending_up',
-              })}>${t('banking.action.buy')}</md-button>
-            </md-tooltip>
-            <md-button${attrs({
+              })}>${t('banking.action.buy')}</awc-button>
+            </awc-tooltip>
+            <awc-button${attrs({
               'data-sell': true,
               'data-message': t('banking.msg.tradePlaced'),
               variant: 'tonal',
               icon: 'trending_down',
-            })}>${t('banking.action.sell')}</md-button>
+            })}>${t('banking.action.sell')}</awc-button>
             <template data-trade-note><span class="muted">${t('banking.msg.tradePlaced')}</span></template>
           </div>
         </div>`,
@@ -295,13 +295,13 @@ export function investScreen(t, locale) {
           children:
             watchlist.length === 0
               ? html`<div class="empty"><p>${t('banking.empty.watchlist')}</p></div>`
-              : html`<md-list${attrs({
+              : html`<awc-list${attrs({
                   label: t('banking.panel.watchlist'),
                   'interaction-mode': 'navigation',
                   'list-style': 'segmented',
                 })}>
                   ${watchlist.map(
-                    (instrument) => html`<md-list-item${attrs({
+                    (instrument) => html`<awc-list-item${attrs({
                       type: 'link',
                       href: localeHref(locale, route.instrument(instrument.id)),
                       headline: instrument.name,
@@ -310,15 +310,15 @@ export function investScreen(t, locale) {
                       lines: '3',
                     })}>
                       <span slot="leading">
-                        <md-avatar${attrs({ initials: instrument.initials, size: 'small' })}></md-avatar>
+                        <awc-avatar${attrs({ initials: instrument.initials, size: 'small' })}></awc-avatar>
                       </span>
                       <span slot="trailing" class="account-row__figures">
                         ${money(t, instrument.priceEur)}
                         ${signed(t, instrument.dayChangePct, { kind: 'percent' })}
                       </span>
-                    </md-list-item>`,
+                    </awc-list-item>`,
                   )}
-                </md-list>`,
+                </awc-list>`,
         })}
 
         ${panel({
@@ -327,13 +327,13 @@ export function investScreen(t, locale) {
           children:
             trades.length === 0
               ? html`<div class="empty"><p>${t('banking.empty.trades')}</p></div>`
-              : html`<md-list${attrs({
+              : html`<awc-list${attrs({
                   label: t('banking.panel.tradeHistory'),
                   'interaction-mode': 'multi-action',
                   'list-style': 'segmented',
                 })}>
                   ${trades.map(
-                    (trade) => html`<md-list-item${attrs({
+                    (trade) => html`<awc-list-item${attrs({
                       headline: trade.instrumentId,
                       overline: t.formatDate(trade.date, 'medium'),
                       'supporting-text': `${t(trade.sideKey)} · ${t(trade.statusKey)}`,
@@ -344,9 +344,9 @@ export function investScreen(t, locale) {
                         ${tradeStatusChip(t, trade.status)}
                         ${money(t, trade.amountEur)}
                       </span>
-                    </md-list-item>`,
+                    </awc-list-item>`,
                   )}
-                </md-list>`,
+                </awc-list>`,
         })}
       </div>`,
   });

@@ -19,7 +19,7 @@ function fixture(t, gate, deliver = () => null) {
   const root = window.document.querySelector("div");
   installOwnership(window, "early");
   let focuses = 0;
-  window.customElements.define("md-radio", class extends window.HTMLElement {
+  window.customElements.define("awc-radio", class extends window.HTMLElement {
     get checked() { return this.hasAttribute("checked"); }
     set checked(value) { this.toggleAttribute("checked", value); }
     async setFocus() { focuses++; }
@@ -72,6 +72,28 @@ test("one peer owns keyed DOM order and ignores the disposal of a different conn
   await setImmediate();
   assert.equal(root.childElementCount, 3, "closing a lease retains DOM while removing its handlers");
   assert.equal(window.document.querySelector("md-radio-group"), null);
+});
+
+test("consumer class updates preserve Core radio state on the same awc-radio host", async t => {
+  const { root, snapshot } = fixture(t);
+  snapshot(2, 1, 1, [member("a")], "a");
+  await setImmediate();
+  const radio = root.firstElementChild;
+  assert.equal(radio.localName, "awc-radio");
+  radio.classList.add("hydrated", "md-radio", "md-radio--checked");
+
+  const first = member("a");
+  first.data.attributes.class = "first md-radio md-radio--checked md-radio--disabled";
+  snapshot(3, 1, 2, [first], "a");
+  await setImmediate();
+  assert.deepEqual([...radio.classList].sort(), ["first", "hydrated", "md-radio", "md-radio--checked"]);
+
+  const second = member("a");
+  second.data.attributes.class = "second md-radio--unchecked";
+  snapshot(4, 1, 3, [second], "a");
+  await setImmediate();
+  assert.equal(root.firstElementChild, radio);
+  assert.deepEqual([...radio.classList].sort(), ["hydrated", "md-radio", "md-radio--checked", "second"]);
 });
 
 test("in-flight methods cannot follow an obsolete generation or a reused key", async t => {
@@ -143,19 +165,19 @@ test("selection commands wait in browser order without reissuing a held command"
 for (const consumerInert of [false, true]) test(`prerender group survives delayed peer/Core, keyed adoption and rehome (consumer inert ${consumerInert})`, async t => {
   const { window } = new JSDOM(`<awc-shell data-awc-id="${id}" data-awc-kind="div" data-awc-mode="shell" data-awc-restore="server:5000">
     <div role="radiogroup" data-awc-catalog-pending inert="${consumerInert ? '' : 'awc-catalog'}">
-      <md-radio data-awc-child-key="a" checked data-awc-catalog-pending inert="awc-catalog"></md-radio>
+      <awc-radio data-awc-child-key="a" checked data-awc-catalog-pending inert="awc-catalog"></awc-radio>
       <span data-awc-catalog-status role="status">Loading</span>
-      <md-radio data-awc-child-key="b" data-awc-catalog-pending inert="${consumerInert ? '' : 'awc-catalog'}"></md-radio>
+      <awc-radio data-awc-child-key="b" data-awc-catalog-pending inert="${consumerInert ? '' : 'awc-catalog'}"></awc-radio>
       <span data-awc-catalog-status role="status">Loading</span>
     </div><span data-awc-catalog-status role="status">Loading group</span></awc-shell>`);
   t.after(() => window.close());
   const store = installOwnership(window, "early");
   const originalShell = window.document.querySelector('awc-shell');
   const root = originalShell.querySelector('div');
-  const [a, b] = root.querySelectorAll('md-radio');
+  const [a, b] = root.querySelectorAll('awc-radio');
   let releaseCore;
   const gate = new Promise(resolve => { releaseCore = resolve; });
-  window.customElements.define('md-radio', class extends window.HTMLElement {
+  window.customElements.define('awc-radio', class extends window.HTMLElement {
     get checked() { return this.hasAttribute('checked'); }
     set checked(value) { this.toggleAttribute('checked', value); }
     async syncValidityFromGroup() {}
@@ -169,8 +191,8 @@ for (const consumerInert of [false, true]) test(`prerender group survives delaye
   originalShell.replaceWith(interactive);
   assert.equal(interactive.querySelector('div'), root, 'synchronous transfer before library import');
   await setImmediate();
-  assert.equal(root.querySelectorAll('md-radio').length, 2);
-  assert.equal(root.querySelector('md-radio'), a);
+  assert.equal(root.querySelectorAll('awc-radio').length, 2);
+  assert.equal(root.querySelector('awc-radio'), a);
   assert.equal(a.checked, true);
   assert.equal(root.hasAttribute('inert'), true);
   const options = { scope: window, core: { async applyFirstSnapshot(node, signal, apply) {
@@ -186,7 +208,7 @@ for (const consumerInert of [false, true]) test(`prerender group survives delaye
   if (consumerInert) children[1].data.attributes.inert = '';
   peer.receive(id, channel, { type: 'snapshot', stateVersion: 2, generation: 1, revision: 1,
     presentation: { name: 'choices', selected: 'a' }, children });
-  assert.deepEqual([...root.querySelectorAll('md-radio')], [a, b]);
+  assert.deepEqual([...root.querySelectorAll('awc-radio')], [a, b]);
   a.dispatchEvent(new window.CustomEvent('mdChange'));
   assert.equal(sent.length, 0, 'commands stay gated before Core/listeners are ready');
   releaseCore(); await setImmediate();
@@ -207,7 +229,7 @@ for (const consumerInert of [false, true]) test(`prerender group survives delaye
   interactive.replaceWith(rehomed);
   await setImmediate();
   assert.equal(rehomed.querySelector('div'), root);
-  assert.deepEqual([...root.querySelectorAll('md-radio')], [a, b]);
+  assert.deepEqual([...root.querySelectorAll('awc-radio')], [a, b]);
   b.dispatchEvent(new window.CustomEvent('mdChange'));
   await setImmediate();
   assert.equal(sent.length, 2, 'lease follows the group without duplicate listeners');
@@ -217,7 +239,7 @@ for (const consumerInert of [false, true]) test(`prerender group survives delaye
   next.receive(id, 'e'.repeat(32), { type: 'snapshot', stateVersion: 2, generation: 1, revision: 1,
     presentation: { name: 'choices', selected: 'a' }, children: [member('a'), member('b')] });
   await setImmediate();
-  assert.deepEqual([...root.querySelectorAll('md-radio')], [a, b]);
+  assert.deepEqual([...root.querySelectorAll('awc-radio')], [a, b]);
   assert.equal(root.hasAttribute('inert'), false, 'new consumer snapshot removes old group inert');
   assert.equal(b.hasAttribute('inert'), false, 'new consumer snapshot removes old member inert');
   peer.close(); // Delayed disposal of the old managed component cannot close its successor.

@@ -1,7 +1,7 @@
 import SwiftUI
 
-// md-transfer-list: data, logic and CSS metrics shared by the SwiftUI renderer and its parity tests
-// (packages/core/src/components/md-transfer-list/md-transfer-list.{tsx,css}).
+// awc-transfer-list: data, logic and CSS metrics shared by the SwiftUI renderer and its parity tests
+// (packages/core/src/components/awc-transfer-list/awc-transfer-list.{tsx,css}).
 
 /// One item (`{value, label, description?, disabled?}`).
 public struct AWCTransferItem: Equatable, Sendable {
@@ -77,13 +77,13 @@ public struct AWCTransferListAppearance: Equatable, Sendable {
 private struct AWCTransferListAppearanceKey: EnvironmentKey { static let defaultValue = AWCTransferListAppearance() }
 public extension EnvironmentValues { var awcTransferListAppearance: AWCTransferListAppearance { get { self[AWCTransferListAppearanceKey.self] } set { self[AWCTransferListAppearanceKey.self] = newValue } } }
 public extension View {
-    /// md-transfer-list hooks for this subtree; nested calls merge field by field (inner wins).
+    /// awc-transfer-list hooks for this subtree; nested calls merge field by field (inner wins).
     func awcTransferListAppearance(_ appearance: AWCTransferListAppearance) -> some View {
         transformEnvironment(\.awcTransferListAppearance) { $0 = $0.merging(appearance) }
     }
 }
 
-/// One `::part()` rule of md-transfer-list in typed form: what the part's own box paints. Colours `#RRGGBB[AA]`, lengths px.
+/// One `::part()` rule of awc-transfer-list in typed form: what the part's own box paints. Colours `#RRGGBB[AA]`, lengths px.
 /// A part value wins over the hooks and every state rule (hover, checked, focus, disabled), as a `::part()` declaration of the
 /// outer tree does. A property the part does not paint is ignored (AWCTransferListPartAppearance lists them per part).
 public struct AWCTransferListPartStyle: Equatable, Sendable {
@@ -122,7 +122,7 @@ public struct AWCTransferListPartStyle: Equatable, Sendable {
     }
 }
 
-/// Typed counterparts of md-transfer-list's `::part()` names (the source names each column `column` and `column-source` /
+/// Typed counterparts of awc-transfer-list's `::part()` names (the source names each column `column` and `column-source` /
 /// `column-target`: a side's values merge over `column`'s). What each part paints: column (backgroundColor, borderColor,
 /// shape), header (backgroundColor, borderColor: the divider under it), headerTitle (backgroundColor), count (backgroundColor,
 /// color, shape), search (backgroundColor: the field's padded box), list (backgroundColor), item (backgroundColor, which replaces
@@ -156,7 +156,7 @@ public struct AWCTransferListPartAppearance: Equatable, Sendable {
 private struct AWCTransferListPartAppearanceKey: EnvironmentKey { static let defaultValue = AWCTransferListPartAppearance() }
 public extension EnvironmentValues { var awcTransferListPartAppearance: AWCTransferListPartAppearance { get { self[AWCTransferListPartAppearanceKey.self] } set { self[AWCTransferListPartAppearanceKey.self] = newValue } } }
 public extension View {
-    /// md-transfer-list `::part()` values for this subtree; nested calls merge part by part, field by field (inner wins).
+    /// awc-transfer-list `::part()` values for this subtree; nested calls merge part by part, field by field (inner wins).
     func awcTransferListPartAppearance(_ parts: AWCTransferListPartAppearance) -> some View {
         transformEnvironment(\.awcTransferListPartAppearance) { $0 = $0.merging(parts) }
     }

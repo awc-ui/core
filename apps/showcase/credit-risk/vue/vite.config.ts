@@ -96,13 +96,13 @@ export default defineConfig({
       template: {
         compilerOptions: {
           /*
-           * `md-*` and `awc-*` are custom elements, not Vue components. Without
+           * `awc-*` and `awc-*` are custom elements, not Vue components. Without
            * this Vue warns on every single one at compile time and then tries to
            * resolve them as components at runtime. This is the same predicate
            * `nuxt.config.ts` sets in the twin, moved to where the SFC compiler
            * is configured directly.
            */
-          isCustomElement: (tag: string) => tag.startsWith('md-') || tag.startsWith('awc-'),
+          isCustomElement: (tag: string) => tag.startsWith('awc-'),
         },
       },
     }),

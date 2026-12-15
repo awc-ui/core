@@ -59,7 +59,7 @@ struct AWCTouchPressHandler {
 #if canImport(UIKit) && !canImport(AppKit)
 import UIKit
 
-/// iOS raw-touch press path of AWC tappables (`AWCNativeActionControl`: md-button, icon button, FAB, FAB menu item,
+/// iOS raw-touch press path of AWC tappables (`AWCNativeActionControl`: awc-button, icon button, FAB, FAB menu item,
 /// segmented and split button, and with them every sheet / dialog / menu trigger built from them).
 ///
 /// SwiftUI reports a Button's press late on iOS 18: `ButtonStyle.Configuration.isPressed` arrives one display frame after
@@ -71,7 +71,7 @@ import UIKit
 /// its own gestures; the SwiftUI Button action of a touch the router completed is skipped.
 ///
 /// Target: the AWC focus bridges stacked under the touch (their `point(inside:)` answers only during this probe); a bridge
-/// nested inside the frontmost one (an md-button in an md-card) wins. SwiftUI content above a control (a scrim, a label)
+/// nested inside the frontmost one (an awc-button in an awc-card) wins. SwiftUI content above a control (a scrim, a label)
 /// is visible to the probe only where SwiftUI renders it into UIKit views of its own (iOS 18); when the probe falls
 /// through to the hosting view (iOS 26) occlusion cannot be decided in UIKit and the touch stays SwiftUI's, whose press is
 /// synchronous there. A touch that moves beyond `slop` or that a scroll view claims returns to SwiftUI as well.

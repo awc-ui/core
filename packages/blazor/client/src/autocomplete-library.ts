@@ -131,7 +131,7 @@ export function createAutocompleteLibrary(options: LibraryOptions, metadata: Rec
           const label = snapshot.properties.get("label");
           return waitForReadoutHandoff(options.scope, signal, readAssetFailureMs(host.ownerDocument), () => {
             if (superseded()) return true;
-            const field = host.shadowRoot?.querySelector<HTMLElement>('md-text-field[part~="field"]');
+            const field = host.shadowRoot?.querySelector<HTMLElement>('awc-text-field[part~="field"]');
             const input = field?.shadowRoot?.querySelector<HTMLInputElement>("input,textarea");
             return Boolean(field && input?.localName === "input" && host.hasAttribute("data-awc-motion-ready") &&
               input.getAttribute("role") === "combobox" && input.disabled === host.disabled &&

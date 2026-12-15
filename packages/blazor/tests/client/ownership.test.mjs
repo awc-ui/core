@@ -13,8 +13,8 @@ function fixture(t, html = '') {
   dom.window.console.warn = e => warnings.push(e);
   return { window: dom.window, errors, warnings };
 }
-function markup(id = A, children = '<md-text-field></md-text-field>') {
-  return `<awc-shell data-awc-id="${id}" data-awc-kind="md-text-field">${children}</awc-shell>`;
+function markup(id = A, children = '<awc-text-field></awc-text-field>') {
+  return `<awc-shell data-awc-id="${id}" data-awc-kind="awc-text-field">${children}</awc-shell>`;
 }
 function shell(window, id = A, children = '') {
   const template = window.document.createElement('template'); template.innerHTML = markup(id, children);
@@ -31,7 +31,7 @@ test('install retains each host synchronously and both entry orders reuse the ve
     assert.equal(first, installOwnership(window, order[1]));
     assert.equal(first.installedBy, order[0]); assert.equal(definitions, 1);
     assert.deepEqual(first.controlIds(), [A, B]);
-    assert.equal(first.host(A), window.document.querySelector('md-text-field'));
+    assert.equal(first.host(A), window.document.querySelector('awc-text-field'));
     assert.equal(first.shellConstructor, window.customElements.get('awc-shell'));
     assert.equal(first.shellConstructor[Symbol.for('awc.blazor.shell')], readFixture('catalog.json').protocol);
     assert.equal(Object.getOwnPropertyDescriptor(window, key).writable, false);
@@ -39,7 +39,7 @@ test('install retains each host synchronously and both entry orders reuse the ve
   }
 });
 test('activation retains whole child list, host identity and shadow root through the task', async t => {
-  const { window } = fixture(t, markup(A, 'before<label>Label</label><md-text-field></md-text-field><!--after-->'));
+  const { window } = fixture(t, markup(A, 'before<label>Label</label><awc-text-field></awc-text-field><!--after-->'));
   const store = installOwnership(window, 'early'); const host = store.host(A); const shadow = host.attachShadow({ mode: 'open' });
   const old = host.parentElement; const nodes = [...old.childNodes]; old.remove();
   await Promise.resolve(); assert.equal(store.host(A), host);
@@ -48,7 +48,7 @@ test('activation retains whole child list, host identity and shadow root through
 });
 test('a replacement with its own host takes ownership without moving the old one', t => {
   const { window } = fixture(t, markup()); const store = installOwnership(window, 'early');
-  const old = store.host(A); old.parentElement.remove(); const next = shell(window, A, '<md-text-field></md-text-field>');
+  const old = store.host(A); old.parentElement.remove(); const next = shell(window, A, '<awc-text-field></awc-text-field>');
   assert.equal(store.host(A), next.firstElementChild); assert.notEqual(store.host(A), old); assert.notEqual(old.parentElement, next);
 });
 test('unclaimed removal expires after the task', async t => {
@@ -56,7 +56,7 @@ test('unclaimed removal expires after the task', async t => {
   await expiry(window); assert.equal(store.host(A), undefined); assert.deepEqual(store.controlIds(), []);
 });
 test('invalid identities and absent, ambiguous or mismatched hosts retain nothing', t => {
-  for (const [id, child, reports] of [['bad', '<md-text-field></md-text-field>', 0], [A, '', 1], [A, '<md-checkbox></md-checkbox>', 1], [A, '<md-text-field></md-text-field><md-text-field></md-text-field>', 1]]) {
+  for (const [id, child, reports] of [['bad', '<awc-text-field></awc-text-field>', 0], [A, '', 1], [A, '<awc-checkbox></awc-checkbox>', 1], [A, '<awc-text-field></awc-text-field><awc-text-field></awc-text-field>', 1]]) {
     const { window, errors } = fixture(t, markup(id, child)); const store = installOwnership(window, 'early');
     assert.deepEqual(store.controlIds(), []); assert.equal(errors.length, reports);
   }
@@ -108,18 +108,18 @@ test('synchronous A to B rekey allows an immediate new A; invalid and occupied r
     const store = installOwnership(window, 'early'); const old = store.host(A); const occupied = store.host(B);
     old.parentElement.setAttribute('data-awc-id', destination === 'occupied' ? B : destination);
     assert.equal(store.host(A), undefined);
-    const next = shell(window, A, '<md-text-field></md-text-field>'); assert.equal(store.host(A), next.firstElementChild);
+    const next = shell(window, A, '<awc-text-field></awc-text-field>'); assert.equal(store.host(A), next.firstElementChild);
     if (destination === B) assert.equal(store.host(B), old);
     if (destination === 'occupied') assert.equal(store.host(B), occupied);
   }
 });
 test('disconnect, reconnect and rekey before expiry cannot delete a replacement', async t => {
   const { window } = fixture(t, markup()); const store = installOwnership(window, 'early'); const host = store.host(A); const node = host.parentElement;
-  node.remove(); window.document.body.append(node); node.setAttribute('data-awc-id', B); const replacement = shell(window, A, '<md-text-field></md-text-field>');
+  node.remove(); window.document.body.append(node); node.setAttribute('data-awc-id', B); const replacement = shell(window, A, '<awc-text-field></awc-text-field>');
   await expiry(window); assert.equal(store.host(B), host); assert.equal(store.host(A), replacement.firstElementChild);
 });
 test('multiple holds extend retention, and a later-task replacement receives all children', async t => {
-  const { window } = fixture(t, markup(A, '<label>Label</label><md-text-field></md-text-field>text'));
+  const { window } = fixture(t, markup(A, '<label>Label</label><awc-text-field></awc-text-field>text'));
   const store = installOwnership(window, 'early'); const host = store.host(A); const nodes = [...host.parentElement.childNodes];
   const one = store.hold(A), two = store.hold(A); host.parentElement.remove(); await expiry(window);
   one(); one(); assert.equal(store.host(A), host);
@@ -130,7 +130,7 @@ test('closing the last unclaimed hold releases the entry; absent holds are no-op
   store.hold(B)(); store.host(A).parentElement.remove(); await expiry(window); release(); assert.equal(store.host(A), undefined);
 });
 test('held disconnected rekey invalidates every old hold and cannot let A steal B children', async t => {
-  const { window } = fixture(t, markup(A, '<label>Label</label><md-text-field></md-text-field>text'));
+  const { window } = fixture(t, markup(A, '<label>Label</label><awc-text-field></awc-text-field>text'));
   const store = installOwnership(window, 'early'); const host = store.host(A); const node = host.parentElement; const nodes = [...node.childNodes];
   const one = store.hold(A), two = store.hold(A); node.remove(); node.setAttribute('data-awc-id', B); window.document.body.append(node);
   const empty = shell(window); one(); two(); await expiry(window);
@@ -139,7 +139,7 @@ test('held disconnected rekey invalidates every old hold and cannot let A steal 
 
 test('a retained host rekeying its destination during append cannot register the old identity', t => {
   const { window } = fixture(t, markup()); let rekey = false;
-  window.customElements.define('md-text-field', class extends window.HTMLElement {
+  window.customElements.define('awc-text-field', class extends window.HTMLElement {
     connectedCallback() { if (rekey) this.parentElement.setAttribute('data-awc-id', B); }
   });
   const store = installOwnership(window, 'early'); const host = store.host(A);
@@ -149,7 +149,7 @@ test('a retained host rekeying its destination during append cannot register the
   assert.deepEqual(store.controlIds(), [B]); assert.equal(host.parentElement, destination);
 });
 test('an emptied or mismatched reconnect cannot retain its previous detached host', t => {
-  for (const replacement of ['', '<md-checkbox></md-checkbox>']) {
+  for (const replacement of ['', '<awc-checkbox></awc-checkbox>']) {
     const { window } = fixture(t, markup()); const store = installOwnership(window, 'early');
     const host = store.host(A), node = host.parentElement; node.remove(); node.innerHTML = replacement;
     window.document.body.append(node);
@@ -175,11 +175,11 @@ test('foreign null ownership slots are preserved and reported once regardless of
 
 test('the destination reservation prevents a reentrant competing A from stealing ownership', t => {
   const { window, errors } = fixture(t, markup()); let duringTransfer = false, competitor;
-  window.customElements.define('md-text-field', class extends window.HTMLElement {
+  window.customElements.define('awc-text-field', class extends window.HTMLElement {
     connectedCallback() {
       if (duringTransfer) {
         duringTransfer = false;
-        competitor = shell(window, A, '<md-text-field></md-text-field>');
+        competitor = shell(window, A, '<awc-text-field></awc-text-field>');
       }
     }
   });
@@ -190,9 +190,9 @@ test('the destination reservation prevents a reentrant competing A from stealing
   assert.equal(errors.length, 1); assert.match(errors[0], new RegExp(diagnostics.duplicateControlIdentity.id));
 });
 test('a destination removed during append retains its full list for a same-task microtask claimant', async t => {
-  const { window } = fixture(t, markup(A, 'before<label>Label</label><md-text-field></md-text-field><!--after-->'));
+  const { window } = fixture(t, markup(A, 'before<label>Label</label><awc-text-field></awc-text-field><!--after-->'));
   let duringTransfer = false, claimant;
-  window.customElements.define('md-text-field', class extends window.HTMLElement {
+  window.customElements.define('awc-text-field', class extends window.HTMLElement {
     connectedCallback() {
       if (duringTransfer) {
         duringTransfer = false;
@@ -211,17 +211,17 @@ test('a destination removed during append retains its full list for a same-task 
 });
 
 test('an eligible empty Shell creates one host only when claimed', async t => {
-  const { window } = fixture(t, `<awc-shell data-awc-id="${A}" data-awc-kind="md-text-field" data-awc-mode="shell"></awc-shell>`);
+  const { window } = fixture(t, `<awc-shell data-awc-id="${A}" data-awc-kind="awc-text-field" data-awc-mode="shell"></awc-shell>`);
   const store = installOwnership(window, 'early');
   assert.deepEqual(store.controlIds(), [A]);
   const node = window.document.querySelector('awc-shell');
   assert.equal(node.firstChild, null);
-  const first = store.claimShell(A, 'md-text-field', () => assert.fail('lease was released'));
+  const first = store.claimShell(A, 'awc-text-field', () => assert.fail('lease was released'));
   assert.equal(first.host, node.firstElementChild);
   assert.equal(node.getAttribute('data-awc-ready'), 'mounting');
-  assert.equal(store.claimShell(A, 'md-text-field', () => {}), undefined);
+  assert.equal(store.claimShell(A, 'awc-text-field', () => {}), undefined);
   first.release();
-  const second = store.claimShell(A, 'md-text-field', () => {});
+  const second = store.claimShell(A, 'awc-text-field', () => {});
   assert.equal(second.host, first.host);
   second.markAttached();
   assert.equal(node.getAttribute('data-awc-ready'), 'mounting');
@@ -232,10 +232,10 @@ test('an eligible empty Shell creates one host only when claimed', async t => {
 });
 
 test('an SSR lease follows the same host across a held Shell move and ends when the child is removed', async t => {
-  const { window } = fixture(t, markup(A, '<label>Label</label><md-text-field></md-text-field>'));
+  const { window } = fixture(t, markup(A, '<label>Label</label><awc-text-field></awc-text-field>'));
   const store = installOwnership(window, 'early');
   let removals = 0;
-  const lease = store.claimShell(A, 'md-text-field', () => removals++);
+  const lease = store.claimShell(A, 'awc-text-field', () => removals++);
   const original = lease.host.parentElement;
   const shadow = lease.host.attachShadow({ mode: 'open' });
   const nodes = [...original.childNodes];
@@ -273,7 +273,7 @@ test('early ownership restores only the retained focused editor and its backward
   await expiry(window);
   const next = shell(window);
   input.setSelectionRange(0, 0);
-  const lease = store.claimShell(A, 'md-text-field', () => {});
+  const lease = store.claimShell(A, 'awc-text-field', () => {});
   assert.equal(lease.host, host);
   lease.markAttached();
   releaseHold();
@@ -288,7 +288,7 @@ test('early ownership restores only the retained focused editor and its backward
   elsewhere.focus();
   await expiry(window);
   shell(window);
-  store.claimShell(A, 'md-text-field', () => {}).markAttached();
+  store.claimShell(A, 'awc-text-field', () => {}).markAttached();
   nextHold();
   assert.equal(window.document.activeElement, elsewhere);
   assert.equal(root.activeElement, null);
@@ -296,7 +296,7 @@ test('early ownership restores only the retained focused editor and its backward
 
 test('early installation seeds an already focused declarative editor and its collapsed caret', t => {
   const { window } = fixture(t, markup());
-  const host = window.document.querySelector('md-text-field');
+  const host = window.document.querySelector('awc-text-field');
   const root = host.attachShadow({ mode: 'open' });
   const input = window.document.createElement('input');
   input.value = 'existing draft';
@@ -308,7 +308,7 @@ test('early installation seeds an already focused declarative editor and its col
   host.parentElement.remove();
   shell(window);
   input.setSelectionRange(0, 0);
-  store.claimShell(A, 'md-text-field', () => {}).markAttached();
+  store.claimShell(A, 'awc-text-field', () => {}).markAttached();
 
   assert.equal(root.activeElement, input);
   assert.deepEqual([input.selectionStart, input.selectionEnd], [5, 5]);
@@ -317,11 +317,11 @@ test('early installation seeds an already focused declarative editor and its col
 function restoreShell(window, id, hint, { host = true, attach } = {}) {
   const node = window.document.createElement('awc-shell');
   node.setAttribute('data-awc-id', id);
-  node.setAttribute('data-awc-kind', 'md-text-field');
+  node.setAttribute('data-awc-kind', 'awc-text-field');
   node.setAttribute('data-awc-mode', 'shell');
   node.setAttribute('data-awc-restore', hint);
   if (attach) node.setAttribute('data-awc-attach', attach);
-  if (host) node.append(window.document.createElement('md-text-field'));
+  if (host) node.append(window.document.createElement('awc-text-field'));
   window.document.body.append(node);
   return node;
 }
@@ -331,7 +331,7 @@ test('an explicit restore hold survives task expiry and ignores the other runtim
   const store = installOwnership(window, 'early');
   const original = restoreShell(window, A, 'server:1000');
   const stream = restoreShell(window, B, 'server:1000', { host: false });
-  const streamedHost = window.document.createElement('md-text-field');
+  const streamedHost = window.document.createElement('awc-text-field');
   stream.append(streamedHost);
   const host = original.firstElementChild;
   store.releaseRestoreWindow('webAssembly', [A, B]);

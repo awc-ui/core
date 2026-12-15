@@ -27,7 +27,7 @@ test('React style keys are serialized and ordinary CSS properties remain camel c
 test('script extraction follows HTML closing-tag syntax and quoted attributes', () => {
   for (const closingTag of ['</script>', '</SCRIPT >', '</script ignored>', '</script\n>']) {
     const { react } = deriveTechnologySnippets(
-      `<md-button>Launch</md-button><script data-label="a > b">console.log('setup');${closingTag}`,
+      `<awc-button>Launch</awc-button><script data-label="a > b">console.log('setup');${closingTag}`,
     );
     assert.ok(react.includes("console.log('setup');"), react);
     assert.ok(react.includes('useEffect(() => {'), react);
@@ -58,7 +58,7 @@ test('multiple script blocks and scripts inside template contents are lifted onc
 });
 
 test('unterminated scripts are lifted through the end of the authored fragment', () => {
-  const { react } = deriveTechnologySnippets('<md-button>Launch</md-button><script>console.log("setup");');
+  const { react } = deriveTechnologySnippets('<awc-button>Launch</awc-button><script>console.log("setup");');
   assert.ok(react.includes('useEffect(() => {'), react);
   assert.ok(react.includes('console.log("setup");'), react);
   assert.ok(!react.slice(react.indexOf('return (')).includes('<script'));

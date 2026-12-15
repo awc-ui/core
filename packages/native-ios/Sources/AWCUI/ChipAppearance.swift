@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// md-chip length hooks (`--md-chip-icon-size`, `--md-chip-container-height`): px, em, rem
+/// awc-chip length hooks (`--md-chip-icon-size`, `--md-chip-container-height`): px, em, rem
 /// and ch with additive calc(); em/ch resolve against the chip's own font size.
 public typealias AWCChipLength = AWCSkeletonLength
 
@@ -9,7 +9,7 @@ func awcChipColor(_ value: String?) -> String? {
     return value.uppercased()
 }
 
-/// The twelve public md-chip hooks (`--md-chip-*`). Unset fields keep the variant /
+/// The twelve public awc-chip hooks (`--md-chip-*`). Unset fields keep the variant /
 /// appearance / colour-role / density defaults. As in the source, the disabled rules
 /// still override the content colours and the elevation.
 public struct AWCChipHookAppearance: Equatable, Sendable {
@@ -124,7 +124,7 @@ private struct AWCChipPartAppearanceModifier: ViewModifier {
     }
 }
 public extension View {
-    /// Applies md-chip hook values to descendant chips, or to the chip with `id`.
+    /// Applies awc-chip hook values to descendant chips, or to the chip with `id`.
     func awcChipAppearance(_ value: AWCChipHookAppearance, for id: String? = nil) -> some View { modifier(AWCChipHookAppearanceModifier(value: value, id: id)) }
     /// Applies `::part()` styling to descendant chips, or to the chip with `id`.
     func awcChipPartAppearance(_ value: AWCChipPartAppearance, for id: String? = nil) -> some View { modifier(AWCChipPartAppearanceModifier(value: value, id: id)) }

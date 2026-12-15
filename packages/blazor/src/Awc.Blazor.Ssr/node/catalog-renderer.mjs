@@ -4,16 +4,16 @@ import metadata from './catalog-metadata.generated.json' with { type: 'json' };
 
 // Fixed adapter policy, applied only after consumer properties pass the closed schema.
 const fixedProperties = {
-  'md-search': { layout: 'docked', trigger: 'bar', triggerFor: '', voiceSearch: false },
-  'md-multi-select': { virtualize: 'never' },
+  'awc-search': { layout: 'docked', trigger: 'bar', triggerFor: '', voiceSearch: false },
+  'awc-multi-select': { virtualize: 'never' },
 };
 
 // Reviewed readable presentations: keep their data/semantics in the accessibility
 // tree while the client capture guard blocks commands until attachment.
 const readableFamilies = new Set([
-  'md-avatar', 'md-badge', 'md-divider', 'md-loading-indicator', 'md-meter', 'md-progress-indicator',
-  'md-skeleton', 'md-status-dot', 'md-area-chart', 'md-bar-chart', 'md-line-chart', 'md-pie-chart',
-  'md-sparkline', 'md-organization-chart', 'md-table', 'md-table-container',
+  'awc-avatar', 'awc-badge', 'awc-divider', 'awc-loading-indicator', 'awc-meter', 'awc-progress-indicator',
+  'awc-skeleton', 'awc-status-dot', 'awc-area-chart', 'awc-bar-chart', 'awc-line-chart', 'awc-pie-chart',
+  'awc-sparkline', 'awc-organization-chart', 'awc-table', 'awc-table-container',
 ]);
 
 const own = (value, key) => Object.hasOwn(value, key);
@@ -105,13 +105,13 @@ export function validateCatalogRequest(request) {
     let { snapshot } = request.props;
     if (typeof tag !== 'string' || !own(metadata, tag) || metadata[tag].mode !== 'shell') fail();
     object(snapshot, ['presentation', 'value', 'children']);
-    const radio = tag === 'md-radio' && record(snapshot.presentation) && own(snapshot.presentation, 'name') ? radioSnapshot(snapshot) : null;
+    const radio = tag === 'awc-radio' && record(snapshot.presentation) && own(snapshot.presentation, 'name') ? radioSnapshot(snapshot) : null;
     if (radio) snapshot = radio.snapshot;
     if (!own(snapshot, 'value') || !Array.isArray(snapshot.children)) fail();
     const presentation = object(snapshot.presentation ?? {}, ['class', 'style', 'attributes', 'properties', 'events', 'slots', 'notifyInput', 'updateOn', 'checkboxLabel', 'checkboxIndeterminateRevision', 'button', 'navigation']);
     let navigation;
     if (own(presentation, 'navigation')) {
-      if (tag !== 'md-navigation-bar') fail();
+      if (tag !== 'awc-navigation-bar') fail();
       const context = object(presentation.navigation, ['currentUri', 'baseUri']);
       if (typeof context.currentUri !== 'string' || typeof context.baseUri !== 'string') fail();
       const page = new URL(context.currentUri), base = new URL(context.baseUri);
@@ -124,7 +124,7 @@ export function validateCatalogRequest(request) {
       const definition = kind.properties[name];
       if (!['consumer', 'semantic'].includes(definition.class)) fail();
       // These optional flags are deliberately reset to undefined by the live adapter.
-      if (value === null && (tag === 'md-chip' && ['selected', 'removable', 'selectable'].includes(name) || tag === 'md-fab' && name === 'extended')) continue;
+      if (value === null && (tag === 'awc-chip' && ['selected', 'removable', 'selectable'].includes(name) || tag === 'awc-fab' && name === 'extended')) continue;
       const next = value === null && own(kind.falsy, name) ? kind.falsy[name] : value;
       const projected = projectDataProperty(tag, name, next);
       if (!projected && !propertyValue(definition, next)) fail();
@@ -134,10 +134,10 @@ export function validateCatalogRequest(request) {
     if (kind.binding) {
       const { property, wire } = kind.binding;
       const value = snapshot.value;
-      const nullableNumber = ['md-rating', 'md-slider'].includes(tag) && value === null;
+      const nullableNumber = ['awc-rating', 'awc-slider'].includes(tag) && value === null;
       if (!(nullableNumber || (wire === 'string-array' ? Array.isArray(value) && value.every(item => typeof item === 'string') : typeof value === wire || value === null && kind.properties[property]?.nullable))) fail();
-      if (tag === 'md-slider') props.awcManagedValue = { value, preservePointer: false };
-      else props[property] = tag === 'md-rating' ? value ?? 0 : value;
+      if (tag === 'awc-slider') props.awcManagedValue = { value, preservePointer: false };
+      else props[property] = tag === 'awc-rating' ? value ?? 0 : value;
     } else if (snapshot.value !== null) fail();
     const attributes = {};
     const seen = new Set();
@@ -157,7 +157,7 @@ export function validateCatalogRequest(request) {
     if (presentation.notifyInput != null && typeof presentation.notifyInput !== 'boolean') fail();
     if (presentation.updateOn != null && !['input', 'change'].includes(presentation.updateOn)) fail();
     if (presentation.button != null) {
-      if (!['md-button', 'md-card', 'md-fab', 'md-icon-button', 'md-split-button'].includes(tag)) fail();
+      if (!['awc-button', 'awc-card', 'awc-fab', 'awc-icon-button', 'awc-split-button'].includes(tag)) fail();
       object(presentation.button, ['cancelClick', 'disableEnhancedNavigation']);
       if (Object.values(presentation.button).some(value => typeof value !== 'boolean')) fail();
       if (presentation.button.disableEnhancedNavigation) attributes['data-enhance-nav'] = 'false';
@@ -165,7 +165,7 @@ export function validateCatalogRequest(request) {
     const children = [];
     for (const [slot, text] of Object.entries(object(presentation.slots ?? {}, Object.keys(kind.slots)))) {
       if (typeof text !== 'string') fail();
-      children.push(carrier('span', { ...(tag === 'md-card' ? { 'data-awc-card-content': '' } : tag === 'md-button' ? { 'data-awc-button-text': '' } : { 'data-awc-slot': slot }), ...(slot ? { slot } : {}), ...(/-icon$/.test(slot) ? { class: 'material-symbols-outlined', 'aria-hidden': 'true' } : {}) }, text));
+      children.push(carrier('span', { ...(tag === 'awc-card' ? { 'data-awc-card-content': '' } : tag === 'awc-button' ? { 'data-awc-button-text': '' } : { 'data-awc-slot': slot }), ...(slot ? { slot } : {}), ...(/-icon$/.test(slot) ? { class: 'material-symbols-outlined', 'aria-hidden': 'true' } : {}) }, text));
     }
     if (radio) attributes['data-awc-child-key'] = radio.key;
     const tree = element(tag, {}, attributes, children);
@@ -190,10 +190,10 @@ export async function renderCatalog(renderToString, encodeSsrAttributes, escapeS
   const escape = value => escapeSsrAttribute(value).replace(/\r/g, '&#13;');
   function markup(node) {
     const declared = Object.fromEntries(Object.entries(metadata[node.tag]?.properties ?? {}).map(([name, value]) => [name, value.attribute]));
-    if (node.tag === 'md-search') Object.assign(declared, { layout: 'layout', trigger: 'trigger', triggerFor: 'trigger-for', voiceSearch: 'voice-search' });
+    if (node.tag === 'awc-search') Object.assign(declared, { layout: 'layout', trigger: 'trigger', triggerFor: 'trigger-for', voiceSearch: 'voice-search' });
     // Core's navigation parent reads this flag by presence before child upgrade.
     // Keep false in the property carrier, but omit the false presence attribute.
-    const encodedProps = node.tag === 'md-navigation-tab'
+    const encodedProps = node.tag === 'awc-navigation-tab'
       ? Object.fromEntries(Object.entries(node.props).filter(([name, value]) => name !== 'softDisabled' || value !== false)) : node.props;
     const encoded = encodeSsrAttributes(node.tag, encodedProps, declared);
     const attributes = { ...node.attributes };

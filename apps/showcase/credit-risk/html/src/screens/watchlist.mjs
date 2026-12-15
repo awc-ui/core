@@ -47,7 +47,7 @@ export function watchlistScreen(t, locale) {
    */
   const countTemplate = t('common.showing', { shown: '%shown%', total: signals.length });
 
-  const aside = html`<md-chip${attrs({
+  const aside = html`<awc-chip${attrs({
     'data-count': true,
     'data-count-template': countTemplate,
     variant: 'assist',
@@ -55,7 +55,7 @@ export function watchlistScreen(t, locale) {
     color: 'error',
     icon: 'crisis_alert',
     label: t('common.showing', { shown: signals.length, total: signals.length }),
-  })}></md-chip>`;
+  })}></awc-chip>`;
 
   const head = [
     { label: t('table.counterparty') },
@@ -73,24 +73,24 @@ export function watchlistScreen(t, locale) {
       title: t('action.filter'),
       subtitle: t('table.severity'),
       children: html`<div class="row">
-        <md-segmented-button-set data-filter-severity multiselect${attrs({ 'aria-label': t('table.severity') })}>
+        <awc-segmented-button-set data-filter-severity multiselect${attrs({ 'aria-label': t('table.severity') })}>
           ${SEVERITIES.map(
-            (severity) => html`<md-segmented-button${attrs({ value: severity, label: t(`severity.${severity}`) })}></md-segmented-button>`,
+            (severity) => html`<awc-segmented-button${attrs({ value: severity, label: t(`severity.${severity}`) })}></awc-segmented-button>`,
           )}
-        </md-segmented-button-set>
+        </awc-segmented-button-set>
 
-        <md-select data-filter-sector${attrs({
+        <awc-select data-filter-sector${attrs({
           label: t('table.sector'),
           placeholder: t('common.all'),
           clearable: true,
           'clear-label': t('action.clearFilters'),
         })}>
           ${sectors.map(
-            (sector) => html`<md-select-option${attrs({ value: sector.id, label: t(sector.nameKey) })}>${t(sector.nameKey)}</md-select-option>`,
+            (sector) => html`<awc-select-option${attrs({ value: sector.id, label: t(sector.nameKey) })}>${t(sector.nameKey)}</awc-select-option>`,
           )}
-        </md-select>
+        </awc-select>
 
-        <md-button data-filter-clear${attrs({ variant: 'text', size: 'sm', icon: 'filter_alt_off' })}>${t('action.clearFilters')}</md-button>
+        <awc-button data-filter-clear${attrs({ variant: 'text', size: 'sm', icon: 'filter_alt_off' })}>${t('action.clearFilters')}</awc-button>
       </div>`,
     })}
 
@@ -103,29 +103,29 @@ export function watchlistScreen(t, locale) {
              hidden element is still an element, and the six builds are compared
              on what they contain, not on what is visible. -->
         <template data-empty>${emptyState(t, t('empty.signals'), { hint: true })}</template>
-        <md-table-container variant="outlined" max-height="60vh">
-          <md-table${attrs({
+        <awc-table-container variant="outlined" max-height="60vh">
+          <awc-table${attrs({
             label: t('screen.watchlist.title'),
             'column-template': TABLES.watchlist.columns,
             'min-width': TABLES.watchlist.minWidth,
             'frozen-header': true,
             striped: true,
           })}>
-            <md-table-head>
-              <md-table-row rowgroup="head">
+            <awc-table-head>
+              <awc-table-row rowgroup="head">
                 ${head.map(
-                  (cell) => html`<md-table-cell head scope="col"${attrs({ numeric: cell.numeric || undefined })}>${cell.label}</md-table-cell>`,
+                  (cell) => html`<awc-table-cell head scope="col"${attrs({ numeric: cell.numeric || undefined })}>${cell.label}</awc-table-cell>`,
                 )}
-              </md-table-row>
-            </md-table-head>
-            <md-table-body>
+              </awc-table-row>
+            </awc-table-head>
+            <awc-table-body>
               ${signals.map(
-                (signal) => html`<md-table-row${attrs({
+                (signal) => html`<awc-table-row${attrs({
                   value: signal.id,
                   'data-severity': signal.severity,
                   'data-sector': signal.sectorId,
                 })}>
-                  <md-table-cell>
+                  <awc-table-cell>
                     <!-- The severity marker leads the row, beside the obligor's
                          name — the same shape the counterparty table uses for
                          its watchlist dot, so a reader scanning the first
@@ -135,25 +135,25 @@ export function watchlistScreen(t, locale) {
                       ${severityDotMarker(t, signal.severity)}
                       ${drill(locale, route.counterparty(signal.counterpartyId), signal.counterpartyName)}
                     </span>
-                  </md-table-cell>
-                  <md-table-cell>${drill(locale, route.sector(signal.sectorId), t(`sector.${signal.sectorId}`))}</md-table-cell>
+                  </awc-table-cell>
+                  <awc-table-cell>${drill(locale, route.sector(signal.sectorId), t(`sector.${signal.sectorId}`))}</awc-table-cell>
                   <!-- The signal row carries the grade but not the band, so the
                        band comes from the rating scale rather than from a second
                        set of thresholds invented here. -->
-                  <md-table-cell>${ratingChip(t, signal.ratingLabel, getRatingGrade(signal.grade)?.band ?? 'speculative')}</md-table-cell>
-                  <md-table-cell>${t(signal.typeKey)}</md-table-cell>
-                  <md-table-cell>${severityChip(t, signal.severity)}</md-table-cell>
-                  <md-table-cell numeric>${t.formatCurrency(signal.ead, { notation: 'compact' })}</md-table-cell>
-                  <md-table-cell>${t.formatDate(signal.openedDate, 'medium')}</md-table-cell>
-                  <md-table-cell numeric>
+                  <awc-table-cell>${ratingChip(t, signal.ratingLabel, getRatingGrade(signal.grade)?.band ?? 'speculative')}</awc-table-cell>
+                  <awc-table-cell>${t(signal.typeKey)}</awc-table-cell>
+                  <awc-table-cell>${severityChip(t, signal.severity)}</awc-table-cell>
+                  <awc-table-cell numeric>${t.formatCurrency(signal.ead, { notation: 'compact' })}</awc-table-cell>
+                  <awc-table-cell>${t.formatDate(signal.openedDate, 'medium')}</awc-table-cell>
+                  <awc-table-cell numeric>
                     <span${attrs({ title: t('signal.openFor', { days: signal.daysOpen }) })}>${t.formatNumber(signal.daysOpen)}</span>
-                  </md-table-cell>
-                  <md-table-cell>${signal.owner}</md-table-cell>
-                </md-table-row>`,
+                  </awc-table-cell>
+                  <awc-table-cell>${signal.owner}</awc-table-cell>
+                </awc-table-row>`,
               )}
-            </md-table-body>
-          </md-table>
-        </md-table-container>`,
+            </awc-table-body>
+          </awc-table>
+        </awc-table-container>`,
     })}`;
 
   return screen(t, {

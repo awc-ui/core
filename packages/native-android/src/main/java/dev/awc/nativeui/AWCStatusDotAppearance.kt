@@ -9,7 +9,7 @@ data class AWCStatusDotInset(val points: Double = 0.0, val fraction: Double = 0.
     internal val values get() = mapOf("points" to points, "fraction" to fraction)
 }
 
-/** The eight md-status-dot hooks. Colors accept RGB/RGBA hex; duration uses seconds. */
+/** The eight awc-status-dot hooks. Colors accept RGB/RGBA hex; duration uses seconds. */
 @Immutable
 data class AWCStatusDotAppearance(
     val size: Double? = null,

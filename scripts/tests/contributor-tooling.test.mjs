@@ -22,16 +22,19 @@ test('contributor Node boundary matches supported dependency engines', () => {
 });
 
 test('generator rejects invalid names and path traversal', () => {
-  for (const tag of ['button', '../md-button', 'md-../button', 'md-', 'md-Button', 'md-foo/bar', 'md-foo--bar']) {
+  for (const tag of ['button', '../awc-button', 'awc-../button', 'awc-', 'awc-Button', 'awc-foo/bar', 'awc-foo--bar', 'md-button']) {
     assert.throws(() => componentFiles(tag), /lowercase custom-element/);
   }
 });
 
 test('dry run is read-only; creation emits all six parseable files', () => withRoot(root => {
-  const names = createComponent('md-test-action', { root, dryRun: true });
+  const names = createComponent('awc-test-action', { root, dryRun: true });
   assert.equal(names.length, 6);
+  // The tag is awc-*; the Core class and story keep the Md* spelling.
+  assert.ok(names.includes('packages/core/src/components/awc-test-action/awc-test-action.tsx'));
+  assert.ok(names.includes('apps/storybook/src/stories/MdTestAction.stories.ts'));
   assert.equal(existsSync(join(root, 'packages')), false);
-  assert.deepEqual(createComponent('md-test-action', { root }), names);
+  assert.deepEqual(createComponent('awc-test-action', { root }), names);
   for (const name of names) {
     const source = readFileSync(join(root, name), 'utf8');
     assert.ok(source.length > 0);
@@ -49,13 +52,14 @@ test('a collision on the last file prevents partial creation and preserves conte
   const story = join(root, 'apps/storybook/src/stories/MdTestAction.stories.ts');
   mkdirSync(dirname(story), { recursive: true });
   writeFileSync(story, 'existing user story');
-  assert.throws(() => createComponent('md-test-action', { root }), /Refusing to overwrite/);
+  assert.throws(() => createComponent('awc-test-action', { root }), /Refusing to overwrite/);
   assert.equal(existsSync(join(root, 'packages')), false);
   assert.equal(readFileSync(story, 'utf8'), 'existing user story');
 }));
 
 test('action scaffold delegates semantics to a disabled-aware native button', () => {
-  const text = componentFiles('md-test-action').get('packages/core/src/components/md-test-action/md-test-action.tsx');
+  const text = componentFiles('awc-test-action').get('packages/core/src/components/awc-test-action/awc-test-action.tsx');
+  assert.match(text, /tag: 'awc-test-action'[\s\S]*export class MdTestAction\b/);
   const source = ts.createSourceFile('component.tsx', text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const buttons = [];
   const visit = node => {
@@ -71,13 +75,13 @@ test('action scaffold delegates semantics to a disabled-aware native button', ()
 });
 
 test('docs watcher includes editable inputs and excludes generated output to prevent loops', () => {
-  assert.equal(classifyChange('packages/core/src/components/md-card/md-card.tsx'), 'core');
-  assert.equal(classifyChange('packages/core/src/components/md-card/readme.md'), 'core');
+  assert.equal(classifyChange('packages/core/src/components/awc-card/awc-card.tsx'), 'core');
+  assert.equal(classifyChange('packages/core/src/components/awc-card/readme.md'), 'core');
   assert.equal(classifyChange('packages/theme/src/index.ts'), 'theme');
   assert.equal(classifyChange('apps/storybook/src/stories/MdCard.stories.ts'), 'docs');
   assert.equal(classifyChange('scripts/generate-docs.mjs'), 'core');
   assert.equal(classifyChange('packages\\core\\src\\utils\\form.ts'), 'core');
-  for (const output of ['packages/core/dist/components/md-card.js', 'packages/theme/dist/index.mjs', 'apps/docs/src/content/docs/components/card.mdx', 'scripts/tests/contributor-tooling.test.mjs']) {
+  for (const output of ['packages/core/dist/components/awc-card.js', 'packages/theme/dist/index.mjs', 'apps/docs/src/content/docs/components/card.mdx', 'scripts/tests/contributor-tooling.test.mjs']) {
     assert.equal(classifyChange(output), null, output);
   }
 });

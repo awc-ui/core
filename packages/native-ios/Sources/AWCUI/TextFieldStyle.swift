@@ -5,7 +5,7 @@ func awcFieldColor(_ value: String?) -> String? {
     return value.uppercased()
 }
 
-/// The 17 public md-text-field hooks (`--md-text-field-*`). Lengths are CSS px. `filledPill` is the unitless
+/// The 17 public awc-text-field hooks (`--md-text-field-*`). Lengths are CSS px. `filledPill` is the unitless
 /// multiplier the stylesheet expects (a length there is invalid at computed-value time, i.e. the default).
 public struct AWCTextFieldAppearance: Equatable, Sendable {
     public let activeIndicatorColor: String?, containerColor: String?, containerShape: Double?, cursor: String?
@@ -47,10 +47,10 @@ public struct AWCTextFieldAppearance: Equatable, Sendable {
     }
 }
 
-/// Typed counterparts of md-text-field's `::part()` rules (container, label, input, supporting-text, counter). Part values
+/// Typed counterparts of awc-text-field's `::part()` rules (container, label, input, supporting-text, counter). Part values
 /// come from the outer tree, so they win over the hooks and every internal hover, focus, error and disabled rule, as
 /// `::part()` declarations do. Colours are #RRGGBB or #RRGGBBAA. The chips part takes the chips box's background and gap (the
-/// chips themselves are md-chip children: use their chip appearance).
+/// chips themselves are awc-chip children: use their chip appearance).
 public struct AWCTextFieldPartAppearance: Equatable, Sendable {
     /// `::part(container) { background-color }` (both variants; the outlined container is transparent by default).
     public let containerColor: String?
@@ -112,15 +112,15 @@ private struct AWCTextFieldPartAppearanceModifier: ViewModifier {
     }
 }
 public extension View {
-    /// Applies md-text-field `::part()` values to descendant fields, or to the field with node id `id`.
+    /// Applies awc-text-field `::part()` values to descendant fields, or to the field with node id `id`.
     func awcTextFieldPartAppearance(_ value: AWCTextFieldPartAppearance, for id: String? = nil) -> some View { modifier(AWCTextFieldPartAppearanceModifier(value: value, id: id)) }
-    /// Applies md-text-field hook values to descendant fields, or to the field with node id `id`.
+    /// Applies awc-text-field hook values to descendant fields, or to the field with node id `id`.
     func awcTextFieldAppearance(_ value: AWCTextFieldAppearance, for id: String? = nil) -> some View { modifier(AWCTextFieldAppearanceModifier(value: value, id: id)) }
     /// Forces reduced (or full) motion for the text-input family, overriding the system setting.
     func awcFieldReducedMotion(_ reduced: Bool?) -> some View { environment(\.awcFieldReducedMotion, reduced) }
 }
 
-/// The pseudo-class / class inputs of md-text-field.css.
+/// The pseudo-class / class inputs of awc-text-field.css.
 struct AWCTextFieldStates: Equatable {
     var focused = false          // .md-text-field--focused (real focus or appear-focused)
     var hover = false            // :host(:hover)
@@ -129,7 +129,7 @@ struct AWCTextFieldStates: Equatable {
     var clearHover = false, passwordHover = false, speechHover = false
 }
 
-/// Every value md-text-field.css derives, rule by rule (specificity and source order resolved).
+/// Every value awc-text-field.css derives, rule by rule (specificity and source order resolved).
 struct AWCTextFieldStyle {
     let model: AWCTextFieldModel, appearance: AWCTextFieldAppearance, tokens: [String: String]
     /// `::part()` values: they win over hooks and every state rule.

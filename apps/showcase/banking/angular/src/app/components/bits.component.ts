@@ -193,16 +193,16 @@ export class NumComponent extends ShowcaseComponent {
 }
 
 /**
- * A count, as a small chip: `<md-chip awcCount [value]="n">`.
+ * A count, as a small chip: `<awc-chip awcCount [value]="n">`.
  *
  * This is what goes in a KPI tile's foot and beside a panel title — NOT
- * `md-badge`. A badge has to sit on a host it can overlap, and dropped into a
+ * `awc-badge`. A badge has to sit on a host it can overlap, and dropped into a
  * card's foot it anchors to the card's corner and is clipped in half. A chip is
  * a standalone element that takes its own space, which is what a count in a row
  * of facts actually is.
  */
 @Component({
-  selector: 'md-chip[awcCount]',
+  selector: 'awc-chip[awcCount]',
   standalone: true,
   host: {
     variant: 'assist',
@@ -284,7 +284,7 @@ export class FactComponent {
 
 /**
  * A status dot beside a name, without the dot pushing the baseline around:
- * `<span awcNameCell><md-status-dot dot awcDot … /> name</span>`.
+ * `<span awcNameCell><awc-status-dot dot awcDot … /> name</span>`.
  */
 @Component({
   selector: 'span[awcNameCell]',
@@ -373,7 +373,7 @@ export class HighlightComponent {
  * passes nodes. `hasFoot` gates the foot row because Angular cannot ask whether
  * a slot received content — set it when passing `[hint]` or `[trailing]`.
  *
- * `[trailing]` must be a `md-chip[awcCount]`, never a bare `md-badge`: a badge
+ * `[trailing]` must be a `awc-chip[awcCount]`, never a bare `awc-badge`: a badge
  * anchors absolutely against the nearest positioned ancestor and translates
  * itself past that ancestor's corner, so dropped in here it lands on the
  * card's top-right corner and is sliced in half by the card's own
@@ -386,13 +386,13 @@ export class HighlightComponent {
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   imports: [SparklineComponent],
   template: `
-    <md-card variant="filled" full-width>
+    <awc-card variant="filled" full-width>
       <div class="kpi">
         <p class="kpi__label">{{ label }}</p>
         <p class="kpi__value"><ng-content select="[value]" /></p>
         @if (trend && trend.length > 1) {
           <div class="kpi__spark">
-            <awc-sparkline
+            <awc-showcase-sparkline
               [data]="trend"
               [labels]="trendLabels"
               [valueFormatter]="formatTrend"
@@ -407,7 +407,7 @@ export class HighlightComponent {
           </div>
         }
       </div>
-    </md-card>
+    </awc-card>
   `,
 })
 export class KpiTileComponent {
@@ -427,7 +427,7 @@ export class KpiTileComponent {
 /**
  * A fraction against a cap, as a labelled linear meter.
  *
- * `md-meter` is for a read-only value in a known range — a funded percentage, a
+ * `awc-meter` is for a read-only value in a known range — a funded percentage, a
  * weight, a coverage ratio. It is NOT a progress indicator: nothing here is
  * loading.
  */
@@ -437,7 +437,7 @@ export class KpiTileComponent {
   styles: ':host { display: contents; }',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <md-meter
+    <awc-meter
       [attr.value]="clamped"
       min="0"
       [attr.max]="max * 100"
@@ -447,7 +447,7 @@ export class KpiTileComponent {
       show-label
       show-value
       [attr.value-text]="t.formatPercent(fraction, { maximumFractionDigits: 1 })"
-    ></md-meter>
+    ></awc-meter>
   `,
 })
 export class RatioMeterComponent extends ShowcaseComponent {
@@ -465,17 +465,17 @@ export class RatioMeterComponent extends ShowcaseComponent {
 
 
 /**
- * Every chip in the app: `<md-chip awcChip [labelKey]="…" [color]="…">`.
+ * Every chip in the app: `<awc-chip awcChip [labelKey]="…" [color]="…">`.
  *
  * ONE COMPONENT, ONE MAPPING TABLE, so a category is the same colour in the
  * ring, the statement row and the budget meter. A screen names the domain value
  * and resolves the colour through `status.ts` — it never picks one itself.
  *
- * An attribute selector on `md-chip` rather than a wrapper element, so the
+ * An attribute selector on `awc-chip` rather than a wrapper element, so the
  * custom element is the host and no extra box enters the layout.
  */
 @Component({
-  selector: 'md-chip[awcChip]',
+  selector: 'awc-chip[awcChip]',
   standalone: true,
   host: {
     variant: 'assist',
@@ -578,22 +578,22 @@ export class VaultMeterComponent {
  *
  * `showDate` is false inside a day group, where the heading already states it.
  *
- * NO STATUS DOT: `md-status-dot` anchors absolutely to a positioned parent's
+ * NO STATUS DOT: `awc-status-dot` anchors absolutely to a positioned parent's
  * bottom-end corner, which lands across the last two digits of a currency
  * figure. `data-status` on the row drives the treatment from `app.css`.
  */
 @Component({
   /*
-   * AN ATTRIBUTE SELECTOR ON `md-list-item`, not a wrapper element — and that
+   * AN ATTRIBUTE SELECTOR ON `awc-list-item`, not a wrapper element — and that
    * is behavioural, not cosmetic. A wrapping `<awc-statement-row>` sits between
-   * the `md-list` and the `md-list-item` in the DOM, so the list no longer sees
+   * the `awc-list` and the `awc-list-item` in the DOM, so the list no longer sees
    * the row as its own child and cannot push its interaction mode down:
    * measured, every row resolved to `single-action` where React's resolved to
    * `multi-action`. `display: contents` does not help — it changes layout, not
    * the tree. The other bits in this file take attribute selectors for the same
    * reason.
    */
-  selector: 'md-list-item[awcStatementRow]',
+  selector: 'awc-list-item[awcStatementRow]',
   standalone: true,
   imports: [FlowComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

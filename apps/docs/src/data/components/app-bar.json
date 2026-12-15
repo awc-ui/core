@@ -1,5 +1,5 @@
 {
-  "tag": "md-app-bar",
+  "tag": "awc-app-bar",
   "title": "App Bar",
   "slug": "app-bar",
   "category": "Navigation",
@@ -147,7 +147,7 @@
   "cssParts": [
     {
       "name": "leading-icon",
-      "description": "Prop-based leading md-icon-button"
+      "description": "Prop-based leading awc-icon-button"
     },
     {
       "name": "title",
@@ -345,8 +345,8 @@
     }
   ],
   "dependencies": [
-    "md-icon-button",
-    "md-ripple"
+    "awc-icon-button",
+    "awc-ripple"
   ],
   "dataTypes": [],
   "callableProps": [],

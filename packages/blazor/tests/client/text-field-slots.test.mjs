@@ -6,9 +6,9 @@ import { loadModules } from "./support/bundle.mjs";
 const { applyTextFieldSlots } = await loadModules(["./client/src/text-field-slots.ts"]);
 
 function field(t, content) {
-  const { window } = new JSDOM(`<awc-shell><md-text-field>${content}</md-text-field></awc-shell>`);
+  const { window } = new JSDOM(`<awc-shell><awc-text-field>${content}</awc-text-field></awc-shell>`);
   t.after(() => window.close());
-  const host = window.document.querySelector("md-text-field");
+  const host = window.document.querySelector("awc-text-field");
   return { window, host };
 }
 
@@ -36,7 +36,7 @@ test("adopts the marked SSR icon and preserves its node through updates and reho
 
 test("creates plain-text icons and removes only managed direct spans", (t) => {
   const { host } = field(t,
-    '<div slot="awc-browser-placeholder" data-awc-browser-placeholder="md-text-field">Preview</div>' +
+    '<div slot="awc-browser-placeholder" data-awc-browser-placeholder="awc-text-field">Preview</div>' +
     '<span slot="trailing-icon">Foreign icon</span>' +
     '<div slot="supporting-text"><span slot="error-icon" data-awc-slot="error-icon">Nested</span></div>' +
     '<span slot="speech-icon" data-awc-slot="speech-icon"><b>Authored markup</b></span>');

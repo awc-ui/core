@@ -57,7 +57,7 @@ const inner = (): FeedItem | null =>
        the app, so a live href would put a real outbound request behind a
        fictional article; and a non-anchor can sit inside the post's own link
        target without nesting one anchor in another. -->
-  <md-tooltip v-else-if="props.item.post.link" :text="t('community.hint.linkNotReal')">
+  <awc-tooltip v-else-if="props.item.post.link" :text="t('community.hint.linkNotReal')">
     <div class="link-card">
       <Media :media="props.item.post.link.image" class-name="link-card__image" />
       <div class="link-card__text">
@@ -66,7 +66,7 @@ const inner = (): FeedItem | null =>
         <p class="link-card__about">{{ t(props.item.post.link.descriptionKey) }}</p>
       </div>
     </div>
-  </md-tooltip>
+  </awc-tooltip>
 
   <!-- The inner post is rendered whole, byline and attachment and all, but
        NEVER its actions or comments: those belong to the original, and pressing

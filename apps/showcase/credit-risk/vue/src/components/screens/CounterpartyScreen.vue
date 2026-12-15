@@ -1,7 +1,7 @@
 <!--
   Screen 3 — the obligor. Header, then three tabs.
 
-  TABS. `md-tabs` owns the strip and `md-tab-panels` follows it by `for`; the
+  TABS. `awc-tabs` owns the strip and `awc-tab-panels` follows it by `for`; the
   panels are matched to the tabs by DOM order, so the two lists must stay the
   same length and the same order. All three panels are rendered — the panel
   component hides the inactive ones — which is what we want: the rating history
@@ -102,7 +102,7 @@ const crumbs = computed(() =>
     <template #aside>
       <Dot kind="watch" :value="cp.watchlist" />
       <Chip kind="rating" :value="cp.ratingLabel" :band="cp.ratingBand" :grade="cp.grade" />
-      <md-chip
+      <awc-chip
         v-if="cp.watchlist"
         variant="assist"
         appearance="filled"
@@ -110,7 +110,7 @@ const crumbs = computed(() =>
         icon="warning"
         :label="t('common.of', { count: cp.signalCount, total: cp.signalCount })"
         :title="t('screen.watchlist.title')"
-      ></md-chip>
+      ></awc-chip>
     </template>
 
     <section class="grid-2">
@@ -150,21 +150,21 @@ const crumbs = computed(() =>
     </section>
 
     <Panel>
-      <md-tabs :id="tabsId" :aria-label="t('nav.label')" variant="primary" tab-width="auto" divider="full">
-        <md-tab :label="t('nav.facilities')" icon="account_balance_wallet" inline-icon></md-tab>
-        <md-tab :label="t('rating.history')" icon="timeline" inline-icon></md-tab>
-        <md-tab :label="t('nav.groups')" icon="account_tree" inline-icon></md-tab>
-      </md-tabs>
+      <awc-tabs :id="tabsId" :aria-label="t('nav.label')" variant="primary" tab-width="auto" divider="full">
+        <awc-tab :label="t('nav.facilities')" icon="account_balance_wallet" inline-icon></awc-tab>
+        <awc-tab :label="t('rating.history')" icon="timeline" inline-icon></awc-tab>
+        <awc-tab :label="t('nav.groups')" icon="account_tree" inline-icon></awc-tab>
+      </awc-tabs>
 
-      <md-tab-panels :for="tabsId" sizing="stable">
-        <md-tab-panel>
+      <awc-tab-panels :for="tabsId" sizing="stable">
+        <awc-tab-panel>
           <FacilityTable :counterparty-id="cp.id" />
-        </md-tab-panel>
+        </awc-tab-panel>
 
-        <md-tab-panel>
+        <awc-tab-panel>
           <div class="stack">
             <Chart
-              tag="md-line-chart"
+              tag="awc-line-chart"
               :series="[{ label: t('table.pd'), data: history.map((o) => o.pd) }]"
               :x-axis="{ data: history.map((o) => o.quarter), scale: 'category' }"
               :y-axis="{ label: t('table.pd'), min: 0 }"
@@ -180,19 +180,19 @@ const crumbs = computed(() =>
               :summary="t('chart.summary.line', { label: t('rating.history'), count: 1 })"
             />
             <div class="row">
-              <md-chip
+              <awc-chip
                 v-for="observation in history"
                 :key="observation.quarter"
                 variant="assist"
                 appearance="outlined"
                 :label="`${observation.quarter} · ${t(`rating.${observation.label}`)}`"
                 :title="t('rating.gradeLabel', { grade: observation.grade })"
-              ></md-chip>
+              ></awc-chip>
             </div>
           </div>
-        </md-tab-panel>
+        </awc-tab-panel>
 
-        <md-tab-panel>
+        <awc-tab-panel>
           <div v-if="tree" class="stack">
             <dl class="dl">
               <Fact :label="t('table.group')">{{ tree.name }}</Fact>
@@ -219,8 +219,8 @@ const crumbs = computed(() =>
             />
           </div>
           <EmptyState v-else :message="t('screen.groups.subtitle')" />
-        </md-tab-panel>
-      </md-tab-panels>
+        </awc-tab-panel>
+      </awc-tab-panels>
     </Panel>
   </Shell>
 </template>

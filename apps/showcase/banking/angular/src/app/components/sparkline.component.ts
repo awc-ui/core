@@ -9,12 +9,12 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA, Input } from '@angular/core';
  * redrawn on every change-detection pass.
  */
 @Component({
-  selector: 'awc-sparkline',
+  selector: 'awc-showcase-sparkline',
   standalone: true,
   styles: ':host { display: contents; }',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <md-sparkline
+    <awc-sparkline
       [data]="data"
       [labels]="labels"
       [valueFormatter]="valueFormatter"
@@ -23,7 +23,7 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA, Input } from '@angular/core';
       curve="monotone"
       show-marks="extremes"
       height="34px"
-    ></md-sparkline>
+    ></awc-sparkline>
   `,
 })
 export class SparklineComponent {

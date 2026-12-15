@@ -9,7 +9,7 @@ import UIKit
 
 // MARK: - Hooks
 
-/// md-navigation-tab's public hooks (`--md-navigation-tab-*`, the source stylesheet's documented list). Colours are
+/// awc-navigation-tab's public hooks (`--md-navigation-tab-*`, the source stylesheet's documented list). Colours are
 /// `#RRGGBB(AA)`, lengths points, the indicator shape one corner radius (9999 = full), opacities 0…1. `labelFont` is the
 /// CSS `font` shorthand (its weight is the inactive weight, its line height the label line; the size always comes from
 /// `labelFontSize`); `slottedIconFont` is the font family of text slotted as an icon. Unset hooks keep the source defaults.
@@ -78,7 +78,7 @@ public struct AWCNavigationTabAppearance: Equatable, Sendable {
     }
 }
 
-/// md-navigation-bar's seven hooks (`--md-navigation-bar-*`) plus the md-navigation-tab hooks set on the bar, which
+/// awc-navigation-bar's seven hooks (`--md-navigation-bar-*`) plus the awc-navigation-tab hooks set on the bar, which
 /// every tab inherits (custom properties inherit through the tabs' shadow roots). Corners are the CSS border-radius
 /// corners, the elevation the CSS box-shadow layers.
 public struct AWCNavigationBarAppearance: Equatable, Sendable {
@@ -110,7 +110,7 @@ public struct AWCNavigationBarAppearance: Equatable, Sendable {
                                                   focusStateLayerOpacity: focusStateLayerOpacity, badgeColor: badgeColor, badgeOnColor: badgeOnColor,
                                                   disabledOpacity: disabledOpacity, slottedIconFont: slottedIconFont))
     }
-    /// Laboratory names: the bar hooks plus every md-navigation-tab hook (inherited by the tabs).
+    /// Laboratory names: the bar hooks plus every awc-navigation-tab hook (inherited by the tabs).
     public init(values: [String: AWCValue]) {
         let shape: AWCCornerShape? = { if case .object(let o)? = values["containerShape"] { return AWCCornerShape(values: o) }; return nil }()
         let elevation: [AWCBoxShadow]? = { if case .array(let a)? = values["containerElevation"] {
@@ -150,9 +150,9 @@ public struct AWCNavigationBarAppearance: Equatable, Sendable {
     }
 }
 
-/// md-navigation-bar's methods: `select(index)` clamps to an enabled destination and emits mdChange when the selection
+/// awc-navigation-bar's methods: `select(index)` clamps to an enabled destination and emits mdChange when the selection
 /// changes; `focusTab(index)` moves keyboard focus to a destination (not a hard-disabled one) without selecting it.
-/// `::part()` styling of md-navigation-tab: state-layer (background-color, opacity), icon / label (color), indicator
+/// `::part()` styling of awc-navigation-tab: state-layer (background-color, opacity), icon / label (color), indicator
 /// (background-color), badge (background-color, color). Part rules come from the outer tree and win over the hooks and every
 /// internal state rule. `container` (indicator, icon and label) and `icon-container` take boxes (`AWCPartBox`: background, border, radius, padding with
 /// the layout shift; gate-7 R6-17).
@@ -178,7 +178,7 @@ public struct AWCNavigationTabPartAppearance: Equatable, Sendable {
               container: AWCPartBox.merge(container, o.container), iconContainer: AWCPartBox.merge(iconContainer, o.iconContainer))
     }
 }
-/// `::part(container)` of md-navigation-bar: the bar's background-color.
+/// `::part(container)` of awc-navigation-bar: the bar's background-color.
 public struct AWCNavigationBarPartAppearance: Equatable, Sendable {
     public let containerColor: String?
     public init(containerColor: String? = nil) { self.containerColor = containerColor.flatMap { $0.isEmpty ? nil : $0 } }
@@ -208,9 +208,9 @@ private struct AWCNavigationBarPartModifier: ViewModifier {
     func body(content: Content) -> some View { content.environment(\.awcNavigationBarPartAppearance, inherited.merging(value)) }
 }
 public extension View {
-    /// Applies md-navigation-tab `::part()` styling to descendant destinations, or to the destination with `id`.
+    /// Applies awc-navigation-tab `::part()` styling to descendant destinations, or to the destination with `id`.
     func awcNavigationTabPartAppearance(_ value: AWCNavigationTabPartAppearance, for id: String? = nil) -> some View { modifier(AWCNavigationTabPartModifier(value: value, id: id)) }
-    /// Applies md-navigation-bar `::part(container)` styling to descendant bars.
+    /// Applies awc-navigation-bar `::part(container)` styling to descendant bars.
     func awcNavigationBarPartAppearance(_ value: AWCNavigationBarPartAppearance) -> some View { modifier(AWCNavigationBarPartModifier(value: value)) }
 }
 
@@ -222,7 +222,7 @@ public extension View {
     public func focusTab(_ index: Int) { focusHandler?(index) }
 }
 
-/// md-navigation-tab's `focusEl()` for a destination outside a bar (inside a bar use the bar's `focusTab(index)`).
+/// awc-navigation-tab's `focusEl()` for a destination outside a bar (inside a bar use the bar's `focusTab(index)`).
 @MainActor @Observable public final class AWCNavigationTabController {
     @ObservationIgnored var focusHandler: (() -> Void)?
     nonisolated public init() {}
@@ -264,7 +264,7 @@ public extension View {
 /// The source CSS `ease` timing function (state layer, label colour and opacity, indicator opacity).
 extension AWCTabsCurve { static let ease = AWCTabsCurve(x1: 0.25, y1: 0.1, x2: 0.25, y2: 1) }
 
-/// One md-navigation-tab as the bar sees it.
+/// One awc-navigation-tab as the bar sees it.
 struct AWCNavigationTabSpec {
     let node: AWCNode
     var id: String { node.id }
@@ -366,7 +366,7 @@ final class AWCNavigationTabMotion {
     @ObservationIgnored var frames: [String: CGRect] = [:]
     @ObservationIgnored var layerColors: [String: [Double]] = [:]
     init(node: AWCNode) {
-        let tabs = node.children.filter { $0.tag == "md-navigation-tab" }
+        let tabs = node.children.filter { $0.tag == "awc-navigation-tab" }
         let disabled = tabs.map { $0.properties["disabled"]?.bool == true || $0.properties["softDisabled"]?.bool == true }
         lastProperty = node.properties["activeIndex"]
         if node.properties["_standalone"]?.bool == true { activeIndex = tabs.first?.properties["active"]?.bool == true ? 0 : -1 }
@@ -455,7 +455,7 @@ enum AWCNavigationBarLayout {
 
 // MARK: - The bar
 
-/// md-navigation-bar: full-width row of equal destinations (flex 1 1 0, min 64), surface-container, density-tapered
+/// awc-navigation-bar: full-width row of equal destinations (flex 1 1 0, min 64), surface-container, density-tapered
 /// height; selection, roving tab stop, arrows (RTL mirrored, soft-disabled reachable, automatic or manual activation),
 /// label behaviour inheritance, mdTabClick / mdChange and link following, as the source.
 struct AWCNativeNavigationBar: View {
@@ -492,7 +492,7 @@ struct AWCNativeNavigationBar: View {
     var reduced: Bool { reducedOverride ?? systemReduceMotion }
     var rtl: Bool { direction == .rightToLeft }
     var standalone: Bool { properties["_standalone"]?.bool == true }
-    var specs: [AWCNavigationTabSpec] { node.children.filter { $0.tag == "md-navigation-tab" }.map(AWCNavigationTabSpec.init) }
+    var specs: [AWCNavigationTabSpec] { node.children.filter { $0.tag == "awc-navigation-tab" }.map(AWCNavigationTabSpec.init) }
     var barDensity: Double { AWCNativeDensity.resolve(properties["density"]?.number, inherited: inheritedDensity) }
     var barBehavior: String { properties["labelBehavior"]?.string ?? "always" }
     var manual: Bool { properties["manualActivation"]?.bool == true }
@@ -518,13 +518,13 @@ struct AWCNativeNavigationBar: View {
         let previous = runtime.previousIndex
         runtime.previousIndex = clamped
         if announce && clamped != previous {
-            emit("mdChange", node.id, "md-navigation-bar", .object(["index": .number(Double(clamped)), "previousIndex": .number(Double(previous))]))
+            emit("mdChange", node.id, "awc-navigation-bar", .object(["index": .number(Double(clamped)), "previousIndex": .number(Double(previous))]))
         }
     }
     /// Pointer / Enter / Space: mdTabClick from the tab, then the bar selects it (no event when it is already active), then the link.
     func click(_ index: Int, _ specs: [AWCNavigationTabSpec]) {
         guard specs.indices.contains(index), !specs[index].disabled else { return }
-        emit("mdTabClick", specs[index].id, "md-navigation-tab", .object(["index": .number(Double(standalone ? 0 : index))]))
+        emit("mdTabClick", specs[index].id, "awc-navigation-tab", .object(["index": .number(Double(standalone ? 0 : index))]))
         if !standalone && index != runtime.activeIndex { update(.number(Double(index)), announce: true, specs) }
         follow(specs[index])
     }
@@ -666,7 +666,7 @@ extension AWCNativeNavigationBar {
         .zIndex(appearance.zIndex ?? 200)
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { viewport = $0 }
         .modifier(AWCNavigationBarAccessibility(id: node.id, label: label, enabled: !standalone))
-        .awcInspect(nodeID: node.id, name: "md-navigation-bar") { _ in
+        .awcInspect(nodeID: node.id, name: "awc-navigation-bar") { _ in
             ["activeIndex": .number(Double(active)), "count": .number(Double(specs.count)), "height": .number(height), "label": .string(label),
              "labelBehavior": .string(barBehavior), "manualActivation": .bool(manual), "reduced": .bool(reduced), "container": awcTabsRGBA(awcTabsComponents(palette.container)),
              "divider": awcTabsRGBA(awcTabsComponents(palette.divider)), "dividerWidth": .number(divider), "zIndex": .number(appearance.zIndex ?? 200),
@@ -691,7 +691,7 @@ extension AWCNativeNavigationBar {
         let name = s.name(behavior: m.behavior)
         let inert = st.hardDisabled || st.softDisabled
         ZStack(alignment: .topLeading) {
-            // The surface takes the pointer (its parts let hits through), so the md-ripple wave starts under any point of the tab.
+            // The surface takes the pointer (its parts let hits through), so the awc-ripple wave starts under any point of the tab.
             Color.clear.contentShape(Rectangle())
                 .modifier(AWCRippleSurface(disabled: inert, hidden: false, cornerRadius: 0, contentColor: host, controller: runtime.ripple(s.id), local: nil, inspectNodeID: s.id + "-ripple"))
             Rectangle().fill(awcTabsColor(layerColor)).opacity(layer).allowsHitTesting(false)
@@ -722,7 +722,7 @@ extension AWCNativeNavigationBar {
                 group: nil, cell: nil, handle: runtime.handle(s.id), focusChanged: { _ in },
                 activate: { keyActivate(i) }, routeKey: { k, _, _ in key(k, from: s.id) }))
         }
-        .awcInspect(nodeID: s.id, name: "md-navigation-tab") { _ in
+        .awcInspect(nodeID: s.id, name: "awc-navigation-tab") { _ in
             ["active": .bool(st.active), "disabled": .bool(st.hardDisabled), "softDisabled": .bool(st.softDisabled), "tabStop": .bool(st.tabStop),
              "focused": .bool(st.focused), "focusVisible": .bool(st.focusVisible), "hover": .bool(st.hover), "pressed": .bool(st.pressed),
              "color": awcTabsRGBA(color), "layerOpacity": .number(layer), "layerColor": awcTabsRGBA(layerColor),
@@ -851,7 +851,7 @@ extension AWCNativeView {
         let router = urlRouter ?? AWCURLRouter { request in openURL(request.url); return true }
         router.route(href: href, target: (s.p["target"]?.string).flatMap { $0.isEmpty ? nil : $0 } ?? "_self", nodeID: s.id)
     }
-    /// md-navigation-bar: the dedicated renderer (its md-navigation-tab children are managed by it).
+    /// awc-navigation-bar: the dedicated renderer (its awc-navigation-tab children are managed by it).
     @ViewBuilder var nativeNavigationBar: some View {
         let properties = node.properties.merging(local) { _, l in l }
         AWCNativeNavigationBar(node: node, properties: properties, theme: theme, inheritedDensity: inheritedDensity,
@@ -862,7 +862,7 @@ extension AWCNativeView {
     @ViewBuilder var nativeNavigationTab: some View {
         let properties = node.properties.merging(local) { _, l in l }
         let tab = AWCNode(id: node.id, tag: node.tag, properties: properties, children: node.children)
-        let bar = AWCNode(id: node.id + "\u{0}bar", tag: "md-navigation-bar", properties: ["_standalone": .bool(true)], children: [tab])
+        let bar = AWCNode(id: node.id + "\u{0}bar", tag: "awc-navigation-bar", properties: ["_standalone": .bool(true)], children: [tab])
         AWCNativeNavigationBar(node: bar, properties: bar.properties, theme: theme, inheritedDensity: inheritedDensity,
                                emit: { emitTabs($0, $1, $2, $3) }, setIndexProperty: { _ in }, follow: { followNavigationTab($0) }, renderChild: { child($0) })
     }

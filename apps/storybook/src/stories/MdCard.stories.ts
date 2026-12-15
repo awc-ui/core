@@ -8,7 +8,7 @@ import { t } from '../i18n';
  *  after hydration + the next render flush. `cardsOf` awaits `.hydrated` first. */
 type CardEl = HTMLElement & { interactive: boolean };
 const cardsOf = async (canvasElement: HTMLElement): Promise<CardEl[]> => {
-  const cards = [...canvasElement.querySelectorAll('md-card')] as CardEl[];
+  const cards = [...canvasElement.querySelectorAll('awc-card')] as CardEl[];
   await waitFor(() => expect(cards.length).toBeGreaterThan(0));
   await waitFor(() =>
     expect(cards.every((c) => c.classList.contains('hydrated'))).toBe(true),
@@ -92,7 +92,7 @@ const videoCardContent = (
 
 const meta: Meta = {
   title: 'Containment/Card',
-  component: 'md-card',
+  component: 'awc-card',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -140,7 +140,7 @@ type Story = StoryObj;
 
 export const Playground: Story = {
   render: (args, { globals }) => html`
-    <md-card
+    <awc-card
       variant=${args.variant}
       ?interactive=${args.interactive}
       ?drag-enabled=${args.dragEnabled}
@@ -150,22 +150,22 @@ export const Playground: Story = {
       style="max-width: 360px;"
     >
       ${cardContent(t(globals.locale, 'card.playground-title'), t(globals.locale, 'card.playground-body'))}
-    </md-card>
+    </awc-card>
   `,
 };
 
 export const AllVariants: Story = {
   render: (_args, { globals }) => html`
     <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: start;">
-      <md-card variant="elevated" style="max-width: 300px;">
+      <awc-card variant="elevated" style="max-width: 300px;">
         ${cardContent(t(globals.locale, 'card.elevated-title'), t(globals.locale, 'card.elevated-body'))}
-      </md-card>
-      <md-card variant="filled" style="max-width: 300px;">
+      </awc-card>
+      <awc-card variant="filled" style="max-width: 300px;">
         ${cardContent(t(globals.locale, 'card.filled-title'), t(globals.locale, 'card.filled-body'))}
-      </md-card>
-      <md-card variant="outlined" style="max-width: 300px;">
+      </awc-card>
+      <awc-card variant="outlined" style="max-width: 300px;">
         ${cardContent(t(globals.locale, 'card.outlined-title'), t(globals.locale, 'card.outlined-body'))}
-      </md-card>
+      </awc-card>
     </div>
   `,
 };
@@ -173,15 +173,15 @@ export const AllVariants: Story = {
 export const InteractiveCards: Story = {
   render: (_args, { globals }) => html`
     <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: start;">
-      <md-card variant="elevated" interactive style="max-width: 300px;">
+      <awc-card variant="elevated" interactive style="max-width: 300px;">
         ${cardContent(t(globals.locale, 'card.elevated-interactive-title'), t(globals.locale, 'card.interactive-body'))}
-      </md-card>
-      <md-card variant="filled" interactive style="max-width: 300px;">
+      </awc-card>
+      <awc-card variant="filled" interactive style="max-width: 300px;">
         ${cardContent(t(globals.locale, 'card.filled-interactive-title'), t(globals.locale, 'card.interactive-body'))}
-      </md-card>
-      <md-card variant="outlined" interactive style="max-width: 300px;">
+      </awc-card>
+      <awc-card variant="outlined" interactive style="max-width: 300px;">
         ${cardContent(t(globals.locale, 'card.outlined-interactive-title'), t(globals.locale, 'card.interactive-body'))}
-      </md-card>
+      </awc-card>
     </div>
   `,
   play: async ({ canvasElement, step }) => {
@@ -243,15 +243,15 @@ export const InteractiveCards: Story = {
 export const WithImage: Story = {
   render: (_args, { globals }) => html`
     <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: start;">
-      <md-card variant="elevated" style="max-width: 360px; overflow: hidden;">
+      <awc-card variant="elevated" style="max-width: 360px; overflow: hidden;">
         ${imageCardContent(t(globals.locale, 'card.mountain-title'), t(globals.locale, 'card.mountain-body'))}
-      </md-card>
-      <md-card variant="filled" interactive style="max-width: 360px; overflow: hidden;">
+      </awc-card>
+      <awc-card variant="filled" interactive style="max-width: 360px; overflow: hidden;">
         ${imageCardContent(t(globals.locale, 'card.image-interactive-title'), t(globals.locale, 'card.image-interactive-body'))}
-      </md-card>
-      <md-card variant="outlined" style="max-width: 360px; overflow: hidden;">
+      </awc-card>
+      <awc-card variant="outlined" style="max-width: 360px; overflow: hidden;">
         ${imageCardContent(t(globals.locale, 'card.image-outlined-title'), t(globals.locale, 'card.image-outlined-body'))}
-      </md-card>
+      </awc-card>
     </div>
   `,
 };
@@ -272,38 +272,38 @@ export const WithVideo: Story = {
   },
   render: (_args, { globals }) => html`
     <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: start;">
-      <md-card variant="elevated" style="max-width: 360px; overflow: hidden;">
+      <awc-card variant="elevated" style="max-width: 360px; overflow: hidden;">
         ${videoCardContent(
           VIDEO_BBB,
           'card-video-bbb',
           'Big Buck Bunny',
           'Open-source short film by the Blender Foundation \u2014 great test asset for media-card layouts.',
         )}
-      </md-card>
+      </awc-card>
 
-      <md-card variant="filled" interactive style="max-width: 360px; overflow: hidden;">
+      <awc-card variant="filled" interactive style="max-width: 360px; overflow: hidden;">
         ${videoCardContent(
           VIDEO_SINTEL,
           'card-video-sintel',
           'Sintel \u00b7 Trailer',
           'Interactive card. Click anywhere on the surface to follow the call-to-action.',
         )}
-      </md-card>
+      </awc-card>
 
-      <md-card variant="outlined" style="max-width: 360px; overflow: hidden;">
+      <awc-card variant="outlined" style="max-width: 360px; overflow: hidden;">
         ${videoCardContent(
           VIDEO_BBB,
           'card-video-bbb-2',
           'Outlined media card',
           'Outlined surfaces still clip media to the corner-medium shape thanks to overflow: hidden.',
         )}
-      </md-card>
+      </awc-card>
     </div>
 
     <h4 style="margin: 32px 0 8px; font-size: 14px; font-weight: 500; color: var(--md-sys-color-on-surface-variant);">
       Rich media card \u2014 overline, headline, supporting text and actions
     </h4>
-    <md-card variant="elevated" style="max-width: 420px; overflow: hidden;">
+    <awc-card variant="elevated" style="max-width: 420px; overflow: hidden;">
       <div style="position: relative;">
         <video
           muted
@@ -349,26 +349,26 @@ export const WithVideo: Story = {
           ${t(globals.locale, 'card.sintel-body')}
         </p>
         <div style="display: flex; gap: 8px; justify-content: flex-end;">
-          <md-button variant="text">${t(globals.locale, 'save')}</md-button>
-          <md-button variant="filled" icon="play_arrow">${t(globals.locale, 'card.play')}</md-button>
+          <awc-button variant="text">${t(globals.locale, 'save')}</awc-button>
+          <awc-button variant="filled" icon="play_arrow">${t(globals.locale, 'card.play')}</awc-button>
         </div>
       </div>
-    </md-card>
+    </awc-card>
   `,
 };
 
 export const States: Story = {
   render: (_args, { globals }) => html`
     <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: start;">
-      <md-card interactive style="max-width: 260px;">
+      <awc-card interactive style="max-width: 260px;">
         ${cardContent(t(globals.locale, 'card.state-enabled-title'), t(globals.locale, 'card.state-enabled-body'))}
-      </md-card>
-      <md-card interactive disabled style="max-width: 260px;">
+      </awc-card>
+      <awc-card interactive disabled style="max-width: 260px;">
         ${cardContent(t(globals.locale, 'card.state-disabled-title'), t(globals.locale, 'card.state-disabled-body'))}
-      </md-card>
-      <md-card interactive soft-disabled style="max-width: 260px;">
+      </awc-card>
+      <awc-card interactive soft-disabled style="max-width: 260px;">
         ${cardContent(t(globals.locale, 'card.state-soft-disabled-title'), t(globals.locale, 'card.state-soft-disabled-body'))}
-      </md-card>
+      </awc-card>
     </div>
   `,
 };
@@ -376,15 +376,15 @@ export const States: Story = {
 export const RTL: Story = {
   render: () => html`
     <div dir="rtl" style="display: flex; gap: 16px; flex-wrap: wrap;">
-      <md-card variant="elevated" style="max-width: 300px;">
+      <awc-card variant="elevated" style="max-width: 300px;">
         ${cardContent('بطاقة مرتفعة', 'هذا نص بديل لاختبار الاتجاه من اليمين لليسار')}
-      </md-card>
-      <md-card variant="filled" interactive style="max-width: 300px;">
+      </awc-card>
+      <awc-card variant="filled" interactive style="max-width: 300px;">
         ${cardContent('بطاقة ممتلئة', 'بطاقة تفاعلية مع دعم RTL')}
-      </md-card>
-      <md-card variant="outlined" style="max-width: 300px;">
+      </awc-card>
+      <awc-card variant="outlined" style="max-width: 300px;">
         ${cardContent('بطاقة محددة', 'محتوى RTL داخل بطاقة محددة')}
-      </md-card>
+      </awc-card>
     </div>
   `,
 };
@@ -392,15 +392,15 @@ export const RTL: Story = {
 export const DarkTheme: Story = {
   render: (_args, { globals }) => html`
     <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: start;">
-      <md-card variant="elevated" style="max-width: 300px;">
+      <awc-card variant="elevated" style="max-width: 300px;">
         ${cardContent(t(globals.locale, 'card.dark-elevated-title'), t(globals.locale, 'card.dark-elevated-body'))}
-      </md-card>
-      <md-card variant="filled" interactive style="max-width: 300px;">
+      </awc-card>
+      <awc-card variant="filled" interactive style="max-width: 300px;">
         ${cardContent(t(globals.locale, 'card.dark-filled-title'), t(globals.locale, 'card.dark-filled-body'))}
-      </md-card>
-      <md-card variant="outlined" style="max-width: 300px;">
+      </awc-card>
+      <awc-card variant="outlined" style="max-width: 300px;">
         ${cardContent(t(globals.locale, 'card.dark-outlined-title'), t(globals.locale, 'card.dark-outlined-body'))}
-      </md-card>
+      </awc-card>
     </div>
   `,
   decorators: [
@@ -421,18 +421,18 @@ export const CustomCSS: Story = {
       .thick-outline { --md-card-outline-width: 3px; --md-card-outline-color: var(--md-sys-color-primary); }
     </style>
     <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: start;">
-      <md-card class="brand-card" style="max-width: 260px;">
+      <awc-card class="brand-card" style="max-width: 260px;">
         ${cardContent(t(globals.locale, 'card.brand-title'), t(globals.locale, 'card.brand-body'))}
-      </md-card>
-      <md-card variant="filled" class="danger-card" style="max-width: 260px;">
+      </awc-card>
+      <awc-card variant="filled" class="danger-card" style="max-width: 260px;">
         ${cardContent(t(globals.locale, 'card.danger-title'), t(globals.locale, 'card.danger-body'))}
-      </md-card>
-      <md-card variant="elevated" class="sharp-card" style="max-width: 260px;">
+      </awc-card>
+      <awc-card variant="elevated" class="sharp-card" style="max-width: 260px;">
         ${cardContent(t(globals.locale, 'card.sharp-title'), t(globals.locale, 'card.sharp-body'))}
-      </md-card>
-      <md-card variant="outlined" class="thick-outline" style="max-width: 260px;">
+      </awc-card>
+      <awc-card variant="outlined" class="thick-outline" style="max-width: 260px;">
         ${cardContent(t(globals.locale, 'card.thick-outline-title'), t(globals.locale, 'card.thick-outline-body'))}
-      </md-card>
+      </awc-card>
     </div>
   `,
 };
@@ -444,19 +444,19 @@ export const CSSParts: Story = {
       .custom-outline::part(outline) { border-width: 2px; border-style: dashed; }
     </style>
     <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: start;">
-      <md-card interactive class="custom-state" style="max-width: 300px;">
+      <awc-card interactive class="custom-state" style="max-width: 300px;">
         ${cardContent(t(globals.locale, 'card.custom-state-title'), t(globals.locale, 'card.custom-state-body'))}
-      </md-card>
-      <md-card variant="outlined" class="custom-outline" style="max-width: 300px;">
+      </awc-card>
+      <awc-card variant="outlined" class="custom-outline" style="max-width: 300px;">
         ${cardContent(t(globals.locale, 'card.custom-outline-title'), t(globals.locale, 'card.custom-outline-body'))}
-      </md-card>
+      </awc-card>
     </div>
   `,
 };
 
 export const ComplexContent: Story = {
   render: (_args, { globals }) => html`
-    <md-card variant="elevated" style="max-width: 400px;">
+    <awc-card variant="elevated" style="max-width: 400px;">
       <img
         src="https://picsum.photos/seed/complex/400/180"
         alt="Header image"
@@ -476,29 +476,29 @@ export const ComplexContent: Story = {
           ${t(globals.locale, 'card.complex-body')}
         </p>
         <div style="display: flex; gap: 8px; justify-content: flex-end;">
-          <md-button variant="outlined">${t(globals.locale, 'cancel')}</md-button>
-          <md-button variant="filled">${t(globals.locale, 'card.action')}</md-button>
+          <awc-button variant="outlined">${t(globals.locale, 'cancel')}</awc-button>
+          <awc-button variant="filled">${t(globals.locale, 'card.action')}</awc-button>
         </div>
       </div>
-    </md-card>
+    </awc-card>
   `,
 };
 
 export const Draggable: Story = {
   render: (_args, { globals }) => html`
     <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: start;">
-      <md-card variant="elevated" drag-enabled style="max-width: 280px;">
+      <awc-card variant="elevated" drag-enabled style="max-width: 280px;">
         ${cardContent(t(globals.locale, 'card.drag-elevated-title'), t(globals.locale, 'card.drag-elevated-body'))}
-      </md-card>
-      <md-card variant="filled" drag-enabled style="max-width: 280px;">
+      </awc-card>
+      <awc-card variant="filled" drag-enabled style="max-width: 280px;">
         ${cardContent(t(globals.locale, 'card.drag-filled-title'), t(globals.locale, 'card.drag-filled-body'))}
-      </md-card>
-      <md-card variant="outlined" drag-enabled style="max-width: 280px;">
+      </awc-card>
+      <awc-card variant="outlined" drag-enabled style="max-width: 280px;">
         ${cardContent(t(globals.locale, 'card.drag-outlined-title'), t(globals.locale, 'card.drag-outlined-body'))}
-      </md-card>
-      <md-card variant="elevated" interactive drag-enabled style="max-width: 280px;">
+      </awc-card>
+      <awc-card variant="elevated" interactive drag-enabled style="max-width: 280px;">
         ${cardContent(t(globals.locale, 'card.drag-interactive-title'), t(globals.locale, 'card.drag-interactive-body'))}
-      </md-card>
+      </awc-card>
     </div>
   `,
   play: async ({ canvasElement, step }) => {
@@ -703,15 +703,15 @@ export const DragAndDrop: Story = {
 
     <div class="dnd-label">${t(globals.locale, 'card.dnd-cards-label')}</div>
     <div class="dnd-zone dnd-source" data-zone="source">
-      <md-card variant="elevated" drag-enabled style="width: 220px;">
+      <awc-card variant="elevated" drag-enabled style="width: 220px;">
         ${cardContent('Alpha', t(globals.locale, 'card.dnd-alpha-body'))}
-      </md-card>
-      <md-card variant="filled" drag-enabled style="width: 220px;">
+      </awc-card>
+      <awc-card variant="filled" drag-enabled style="width: 220px;">
         ${cardContent('Bravo', t(globals.locale, 'card.dnd-bravo-body'))}
-      </md-card>
-      <md-card variant="outlined" drag-enabled style="width: 220px;">
+      </awc-card>
+      <awc-card variant="outlined" drag-enabled style="width: 220px;">
         ${cardContent('Charlie', t(globals.locale, 'card.dnd-charlie-body'))}
-      </md-card>
+      </awc-card>
     </div>
 
     <div class="dnd-label" style="margin-top: 24px;">${t(globals.locale, 'card.dnd-dropzone-label')}</div>
@@ -737,7 +737,7 @@ export const DragAndDrop: Story = {
 
     function updateEmpty() {
       emptyMsg.style.display =
-        target.querySelector('md-card') || target.contains(indicator) ? 'none' : '';
+        target.querySelector('awc-card') || target.contains(indicator) ? 'none' : '';
     }
 
     function zoneAtPoint(x: number, y: number) {
@@ -749,7 +749,7 @@ export const DragAndDrop: Story = {
     }
 
     function insertionRef(zone: HTMLElement, x: number, card: HTMLElement) {
-      const cards = [...zone.querySelectorAll('md-card')].filter(c => c !== card);
+      const cards = [...zone.querySelectorAll('awc-card')].filter(c => c !== card);
       for (const c of cards) {
         const r = c.getBoundingClientRect();
         if (x < r.left + r.width / 2) return c;
@@ -757,7 +757,7 @@ export const DragAndDrop: Story = {
       return null;
     }
 
-    canvasElement.querySelectorAll<HTMLElement>('md-card[drag-enabled]').forEach((card) => {
+    canvasElement.querySelectorAll<HTMLElement>('awc-card[drag-enabled]').forEach((card) => {
       card.addEventListener('mdDragStart', () => {
         target.classList.add('dnd-ready');
       });
@@ -798,14 +798,14 @@ export const CardGrid: Story = {
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; max-width: 900px;">
       ${[1, 2, 3, 4, 5, 6].map(
         (i) => html`
-          <md-card variant=${i % 3 === 0 ? 'outlined' : i % 3 === 1 ? 'elevated' : 'filled'} interactive>
+          <awc-card variant=${i % 3 === 0 ? 'outlined' : i % 3 === 1 ? 'elevated' : 'filled'} interactive>
             <div style="padding: 16px;">
               <h3 style="margin: 0 0 8px; font-size: 16px; font-weight: 500;">Card ${i}</h3>
               <p style="margin: 0; font-size: 14px; color: var(--md-sys-color-on-surface-variant);">
                 Cards are laid out with 8px max gap between them.
               </p>
             </div>
-          </md-card>
+          </awc-card>
         `,
       )}
     </div>
@@ -822,7 +822,7 @@ export const Accessibility: Story = {
       description: {
         story:
           'Demonstrates the WAI-ARIA semantics and keyboard support of ' +
-          '<code>md-card</code> — only <code>interactive</code> cards expose ' +
+          '<code>awc-card</code> — only <code>interactive</code> cards expose ' +
           'a role, focus ring, and keyboard activation. Static cards are ' +
           'pure containers and do not appear in the tab order or to ' +
           'screen-readers as buttons.',
@@ -841,7 +841,7 @@ export const Accessibility: Story = {
       <section>
         <h3 style="margin: 0 0 12px;">1 · Static vs. interactive semantics</h3>
         <div class="a11y-grid">
-          <md-card variant="outlined">
+          <awc-card variant="outlined">
             <div class="a11y-card-body">
               <h4 style="margin: 0 0 8px;">Static card</h4>
               <ul class="a11y-list">
@@ -850,9 +850,9 @@ export const Accessibility: Story = {
                 <li>Pure container, invisible to button-style assistive tech</li>
               </ul>
             </div>
-          </md-card>
+          </awc-card>
 
-          <md-card variant="filled" interactive aria-label="Open settings">
+          <awc-card variant="filled" interactive aria-label="Open settings">
             <div class="a11y-card-body">
               <h4 style="margin: 0 0 8px;">Interactive card</h4>
               <ul class="a11y-list">
@@ -862,7 +862,7 @@ export const Accessibility: Story = {
                     text is not a sufficient name</li>
               </ul>
             </div>
-          </md-card>
+          </awc-card>
         </div>
       </section>
 
@@ -873,7 +873,7 @@ export const Accessibility: Story = {
           <span class="a11y-key">Enter</span> or <span class="a11y-key">Space</span>.
         </p>
         <div class="a11y-grid">
-          <md-card
+          <awc-card
             variant="elevated"
             interactive
             aria-label="Like this card"
@@ -885,9 +885,9 @@ export const Accessibility: Story = {
                 Triggers <code>mdClick</code> identically for pointer and keyboard.
               </p>
             </div>
-          </md-card>
+          </awc-card>
 
-          <md-card variant="elevated" interactive disabled>
+          <awc-card variant="elevated" interactive disabled>
             <div class="a11y-card-body">
               <h4 style="margin: 0 0 8px;">Disabled (hard)</h4>
               <p style="margin: 0; font-size: 14px; color: var(--md-sys-color-on-surface-variant);">
@@ -895,9 +895,9 @@ export const Accessibility: Story = {
                 skipped during Tab navigation.
               </p>
             </div>
-          </md-card>
+          </awc-card>
 
-          <md-card variant="elevated" interactive soft-disabled>
+          <awc-card variant="elevated" interactive soft-disabled>
             <div class="a11y-card-body">
               <h4 style="margin: 0 0 8px;">Soft-disabled</h4>
               <p style="margin: 0; font-size: 14px; color: var(--md-sys-color-on-surface-variant);">
@@ -906,7 +906,7 @@ export const Accessibility: Story = {
                 why the card is currently unavailable.
               </p>
             </div>
-          </md-card>
+          </awc-card>
         </div>
       </section>
 
@@ -918,7 +918,7 @@ export const Accessibility: Story = {
           5px threshold.
         </p>
         <div class="a11y-grid">
-          <md-card variant="elevated" drag-enabled>
+          <awc-card variant="elevated" drag-enabled>
             <div class="a11y-card-body">
               <h4 style="margin: 0 0 8px;">Draggable card</h4>
               <p style="margin: 0; font-size: 14px; color: var(--md-sys-color-on-surface-variant);">
@@ -926,7 +926,7 @@ export const Accessibility: Story = {
                 <code>"true"</code> while being dragged.
               </p>
             </div>
-          </md-card>
+          </awc-card>
         </div>
       </section>
     </div>
@@ -1020,7 +1020,7 @@ export const Localization: Story = {
       <div class="loc-grid">
         ${localeData.map(
           (l) => html`
-            <md-card
+            <awc-card
               variant="elevated"
               interactive
               lang=${l.locale}
@@ -1051,9 +1051,9 @@ export const Localization: Story = {
                   }).format(price)}
                 </div>
                 <p class="loc-body">${l.body}</p>
-                <md-button variant="filled" size="sm">${l.cta}</md-button>
+                <awc-button variant="filled" size="sm">${l.cta}</awc-button>
               </div>
-            </md-card>
+            </awc-card>
           `,
         )}
       </div>
@@ -1109,24 +1109,24 @@ export const WidthAndHeight: Story = {
       <section>
         <h3 class="wh-h">1 · Variable width via <code>--md-card-width</code> / <code>min</code> / <code>max</code></h3>
         <div class="wh-frame row">
-          <md-card variant="elevated" style="--md-card-width: 220px;">
+          <awc-card variant="elevated" style="--md-card-width: 220px;">
             <div class="wh-body">
               <h4 style="margin:0 0 8px;">Fixed 220px</h4>
               <p>Explicit inline-size.</p>
             </div>
-          </md-card>
-          <md-card variant="filled" style="--md-card-min-width: 200px; --md-card-max-width: 360px;">
+          </awc-card>
+          <awc-card variant="filled" style="--md-card-min-width: 200px; --md-card-max-width: 360px;">
             <div class="wh-body">
               <h4 style="margin:0 0 8px;">200 – 360px range</h4>
               <p>Grows with content but stays inside the bounds.</p>
             </div>
-          </md-card>
-          <md-card variant="outlined">
+          </awc-card>
+          <awc-card variant="outlined">
             <div class="wh-body">
               <h4 style="margin:0 0 8px;">auto (default)</h4>
               <p>Sized by its content as before.</p>
             </div>
-          </md-card>
+          </awc-card>
         </div>
       </section>
 
@@ -1137,14 +1137,14 @@ export const WidthAndHeight: Story = {
           <code>--md-card-max-width</code> to cap the fluid width.
         </p>
         <div class="wh-frame">
-          <md-card variant="elevated" full-width interactive>
+          <awc-card variant="elevated" full-width interactive>
             <div class="wh-body">
               <h4 style="margin:0 0 8px;">100% wide</h4>
               <p>Behaves as a fluid block — useful for hero cards / banners.</p>
             </div>
-          </md-card>
+          </awc-card>
 
-          <md-card
+          <awc-card
             variant="filled"
             full-width
             interactive
@@ -1154,37 +1154,37 @@ export const WidthAndHeight: Story = {
               <h4 style="margin:0 0 8px;">100% wide, capped at 480px</h4>
               <p><code>full-width</code> + <code>--md-card-max-width</code> = grow but never overflow a comfortable line length.</p>
             </div>
-          </md-card>
+          </awc-card>
         </div>
       </section>
 
       <section>
         <h3 class="wh-h">3 · Variable height via <code>--md-card-height</code> / <code>min</code> / <code>max</code></h3>
         <div class="wh-frame row">
-          <md-card variant="elevated" style="width: 240px; --md-card-height: 200px;">
+          <awc-card variant="elevated" style="width: 240px; --md-card-height: 200px;">
             <div class="wh-body">
               <h4 style="margin:0 0 8px;">Fixed 200px tall</h4>
               <p>Useful for uniform grids.</p>
               <div class="wh-spacer"></div>
-              <div class="wh-actions"><md-button variant="text" size="sm">Action</md-button></div>
+              <div class="wh-actions"><awc-button variant="text" size="sm">Action</awc-button></div>
             </div>
-          </md-card>
-          <md-card variant="filled" style="width: 240px; --md-card-min-height: 240px;">
+          </awc-card>
+          <awc-card variant="filled" style="width: 240px; --md-card-min-height: 240px;">
             <div class="wh-body">
               <h4 style="margin:0 0 8px;">At least 240px tall</h4>
               <p>Floor only — grows if content is bigger.</p>
               <div class="wh-spacer"></div>
-              <div class="wh-actions"><md-button variant="text" size="sm">Action</md-button></div>
+              <div class="wh-actions"><awc-button variant="text" size="sm">Action</awc-button></div>
             </div>
-          </md-card>
-          <md-card variant="outlined" style="width: 240px; --md-card-max-height: 160px;">
+          </awc-card>
+          <awc-card variant="outlined" style="width: 240px; --md-card-max-height: 160px;">
             <div class="wh-body" style="overflow: auto;" tabindex="0" role="region" aria-label="Scrollable card content">
               <h4 style="margin:0 0 8px;">Capped at 160px</h4>
               <p>Long content scrolls inside the card body. Pair with
                  <code>overflow: auto</code> on the body element.</p>
               <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.</p>
             </div>
-          </md-card>
+          </awc-card>
         </div>
       </section>
 
@@ -1197,30 +1197,30 @@ export const WidthAndHeight: Story = {
           they contain.
         </p>
         <div class="wh-frame grid">
-          <md-card variant="elevated" full-height interactive>
+          <awc-card variant="elevated" full-height interactive>
             <div class="wh-body"><h4 style="margin:0;">Short</h4></div>
-          </md-card>
-          <md-card variant="filled" full-height interactive>
+          </awc-card>
+          <awc-card variant="filled" full-height interactive>
             <div class="wh-body">
               <h4 style="margin:0 0 8px;">Medium</h4>
               <p>Some supporting text.</p>
             </div>
-          </md-card>
-          <md-card variant="outlined" full-height interactive>
+          </awc-card>
+          <awc-card variant="outlined" full-height interactive>
             <div class="wh-body">
               <h4 style="margin:0 0 8px;">Long</h4>
               <p>Lots more supporting text — but the card stays exactly
                  the same height as its row neighbors thanks to
                  <code>full-height</code>.</p>
             </div>
-          </md-card>
+          </awc-card>
         </div>
       </section>
 
       <section>
         <h3 class="wh-h">5 · <code>full-width</code> + <code>full-height</code> hero</h3>
         <div class="wh-frame tall">
-          <md-card
+          <awc-card
             variant="filled"
             full-width
             full-height
@@ -1233,11 +1233,11 @@ export const WidthAndHeight: Story = {
                  perfect for empty-state placeholders or feature spots.</p>
               <div class="wh-spacer"></div>
               <div class="wh-actions">
-                <md-button variant="text">Skip</md-button>
-                <md-button variant="filled">Get started</md-button>
+                <awc-button variant="text">Skip</awc-button>
+                <awc-button variant="filled">Get started</awc-button>
               </div>
             </div>
-          </md-card>
+          </awc-card>
         </div>
       </section>
     </div>
@@ -1326,12 +1326,12 @@ export const Responsiveness: Story = {
                 <div class="resp-card-grid">
                   ${[1, 2, 3, 4, 5, 6].map(
                     (i) => html`
-                      <md-card variant=${i % 3 === 0 ? 'outlined' : i % 3 === 1 ? 'elevated' : 'filled'} interactive>
+                      <awc-card variant=${i % 3 === 0 ? 'outlined' : i % 3 === 1 ? 'elevated' : 'filled'} interactive>
                         <div class="resp-card-body">
                           <h4>Card ${i}</h4>
                           <p>Adapts to whatever column width the grid hands it.</p>
                         </div>
-                      </md-card>
+                      </awc-card>
                     `,
                   )}
                 </div>
@@ -1348,7 +1348,7 @@ export const Responsiveness: Story = {
           so reading-line-length stays comfortable on a 4K monitor.
         </p>
         <div class="resp-card-vp__frame" style="inline-size: 100%;">
-          <md-card
+          <awc-card
             variant="filled"
             full-width
             interactive
@@ -1361,7 +1361,7 @@ export const Responsiveness: Story = {
                 works for a 320px phone and a 4K monitor.
               </p>
             </div>
-          </md-card>
+          </awc-card>
         </div>
       </section>
 
@@ -1373,23 +1373,23 @@ export const Responsiveness: Story = {
         </p>
         <div class="resp-card-vp__frame resp-card-live" tabindex="0" role="region" aria-label="Resizable responsive preview">
           <div class="resp-card-grid resp-card-grid--row">
-            <md-card variant="elevated" full-height interactive>
+            <awc-card variant="elevated" full-height interactive>
               <div class="resp-card-body">
                 <h4>Short</h4>
               </div>
-            </md-card>
-            <md-card variant="filled" full-height interactive>
+            </awc-card>
+            <awc-card variant="filled" full-height interactive>
               <div class="resp-card-body">
                 <h4>Medium</h4>
                 <p>Some supporting text.</p>
               </div>
-            </md-card>
-            <md-card variant="outlined" full-height interactive>
+            </awc-card>
+            <awc-card variant="outlined" full-height interactive>
               <div class="resp-card-body">
                 <h4>Long</h4>
                 <p>Lots more supporting text — the row stays exactly 200px tall.</p>
               </div>
-            </md-card>
+            </awc-card>
           </div>
         </div>
       </section>

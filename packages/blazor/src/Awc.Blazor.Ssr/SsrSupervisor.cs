@@ -306,7 +306,7 @@ internal sealed class SsrSupervisor(
         var id = Interlocked.Increment(ref _nextId);
         var reply = await ExchangeAsync(worker, id, SsrProtocol.Encode(id, Probe), timeout.Token);
         return reply is { Outcome: SsrOutcome.Host, Html: { } html } &&
-            html.StartsWith("<md-text-field", StringComparison.Ordinal) &&
+            html.StartsWith("<awc-text-field", StringComparison.Ordinal) &&
             html.Contains("shadowrootmode=\"open\"", StringComparison.Ordinal);
     }
 

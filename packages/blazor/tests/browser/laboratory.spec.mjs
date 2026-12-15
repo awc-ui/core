@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
-const hostTags = ['md-text-field', 'md-checkbox', 'md-select'];
+const hostTags = ['awc-text-field', 'awc-checkbox', 'awc-select'];
 const controls = '#lab awc-shell';
 const attached = /\battached\b/;
 const initialText = 'Hello from SSR';
@@ -23,14 +23,14 @@ scenario('Regular lab routes prerender public control readouts without JavaScrip
       await expect(page.locator('#lab')).toHaveAttribute('data-interactive', 'false');
       await expect(page.locator(controls)).toHaveCount(3);
       await expect(page.locator('#lab awc-blazor-host')).toHaveCount(0);
-      const textReadout = page.locator('[data-awc-browser-placeholder="md-text-field"]');
+      const textReadout = page.locator('[data-awc-browser-placeholder="awc-text-field"]');
       await expect(textReadout.getByText('Display name', { exact: true })).toBeVisible();
       await expect(textReadout.getByText(initialText, { exact: true })).toBeVisible();
-      await expect(page.locator('[data-awc-browser-placeholder="md-checkbox"]').getByRole('img', {
+      await expect(page.locator('[data-awc-browser-placeholder="awc-checkbox"]').getByRole('img', {
         name: 'Checked', exact: true,
       })).toBeVisible();
       await expect(page.getByText('Send notifications', { exact: true })).toBeVisible();
-      await expect(page.locator('[data-awc-browser-placeholder="md-select"]').getByText('Blue', {
+      await expect(page.locator('[data-awc-browser-placeholder="awc-select"]').getByText('Blue', {
         exact: true,
       })).toBeVisible();
     }
@@ -66,7 +66,7 @@ scenario('Regular wasm lab keeps its form widths through activation', engines, a
       await page.addInitScript(() => {
         const samples = [];
         window.awcLabFormWidths = samples;
-        const selectors = ['#lab awc-shell > md-text-field', '#lab awc-shell > md-select'];
+        const selectors = ['#lab awc-shell > awc-text-field', '#lab awc-shell > awc-select'];
         function sample() {
           // Layout can be queried in a frame callback while the parser's
           // render-blocking lab stylesheet is still in flight.
@@ -85,8 +85,8 @@ scenario('Regular wasm lab keeps its form widths through activation', engines, a
       });
       await page.goto('/wasm', { waitUntil: 'commit' });
       await expect(page.locator('#lab')).toHaveAttribute('data-interactive', 'false');
-      await expect(page.locator('[data-awc-browser-placeholder="md-text-field"]').getByText(initialText)).toBeVisible();
-      await expect(page.locator('[data-awc-browser-placeholder="md-select"]').getByText('Blue')).toBeVisible();
+      await expect(page.locator('[data-awc-browser-placeholder="awc-text-field"]').getByText(initialText)).toBeVisible();
+      await expect(page.locator('[data-awc-browser-placeholder="awc-select"]').getByText('Blue')).toBeVisible();
       await expect.poll(() => page.evaluate(() => window.awcLabFormWidths.length)).toBeGreaterThan(0);
       const prerender = await page.evaluate(() => window.awcLabFormWidths.at(-1));
       releaseStartup();
@@ -174,7 +174,7 @@ for (const [mode, route, runtime] of [
       const input = page.locator('#text-field input');
       const checkbox = page.getByRole('checkbox', { name: 'Send notifications' });
       const select = page.locator('#select');
-      const trigger = select.locator('md-text-field[part="field"] input');
+      const trigger = select.locator('awc-text-field[part="field"] input');
       await expect(input).toHaveValue(initialText);
       await expect(checkbox).toHaveAttribute('aria-checked', 'true');
       await expect(trigger).toHaveValue('Blue');
@@ -197,7 +197,7 @@ for (const [mode, route, runtime] of [
       await expect(page.getByTestId('checkbox-model')).toHaveText('false');
       await expect(page.getByTestId('checkbox-accepted')).toHaveText('1');
       await trigger.press('ArrowDown');
-      await select.locator('md-menu-item').filter({ hasText: 'Green' }).click();
+      await select.locator('awc-menu-item').filter({ hasText: 'Green' }).click();
       await expect(page.getByTestId('select-model')).toHaveText('green');
       await expect(page.getByTestId('select-accepted')).toHaveText('1');
 

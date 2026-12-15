@@ -1,9 +1,9 @@
 {
-  "tag": "md-table-pagination",
+  "tag": "awc-table-pagination",
   "title": "Table Pagination",
   "slug": "table-pagination",
   "category": "Data Display",
-  "subComponentOf": "md-table",
+  "subComponentOf": "awc-table",
   "storyId": null,
   "props": [
     {
@@ -164,7 +164,7 @@
     },
     {
       "name": "rpp-select",
-      "description": "The md-select picker"
+      "description": "The awc-select picker"
     },
     {
       "name": "nav",
@@ -210,9 +210,9 @@
     }
   ],
   "dependencies": [
-    "md-table-container",
-    "md-select",
-    "md-icon-button"
+    "awc-table-container",
+    "awc-select",
+    "awc-icon-button"
   ],
   "dataTypes": [],
   "callableProps": [],

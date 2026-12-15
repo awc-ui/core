@@ -32,7 +32,7 @@ export function artistScreen(t, locale, handle) {
             })}</p>
             <p>${t(artist.bioKey)}</p>
             <div class="row">
-              <md-button${attrs({
+              <awc-button${attrs({
                 class: 'artist__follow',
                 variant: followed ? 'outlined' : 'filled',
                 icon: followed ? 'check' : 'person_add',
@@ -43,7 +43,7 @@ export function artistScreen(t, locale, handle) {
                 'data-label-unfollow': t('music.action.unfollow'),
                 'data-msg-followed': t('music.msg.followed', { name: artist.name }),
                 'data-msg-unfollowed': t('music.msg.unfollowed', { name: artist.name }),
-              })}>${t(followed ? 'music.action.unfollow' : 'music.action.follow')}</md-button>
+              })}>${t(followed ? 'music.action.unfollow' : 'music.action.follow')}</awc-button>
             </div>
           </div>
         </div>`,

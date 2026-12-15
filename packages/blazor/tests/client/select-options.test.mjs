@@ -6,10 +6,10 @@ import { loadModules } from "./support/bundle.mjs";
 const { createSelectOptions } = await loadModules(["./client/src/select-options.ts"]);
 
 function control(t, markup = "") {
-  const { window } = new JSDOM(`<md-select id="select">${markup}</md-select>`);
+  const { window } = new JSDOM(`<awc-select id="select">${markup}</awc-select>`);
   t.after(() => window.close());
   const host = window.document.getElementById("select");
-  const options = () => [...host.children].filter(child => child.localName === "md-select-option");
+  const options = () => [...host.children].filter(child => child.localName === "awc-select-option");
   let reports = 0;
   const apply = createSelectOptions(host, () => reports++);
   return { host, options, apply, reports: () => reports };
@@ -19,8 +19,8 @@ const option = (key, data = {}) => ({ key, data: { value: key, ...data } });
 
 test("keeps a matching SSR option, replaces mismatched data, and leaves other slots alone", t => {
   const { host, options, apply, reports } = control(t, `
-    <md-select-option data-awc-child-key="a" value="a" label="Alpha"></md-select-option>
-    <md-select-option data-awc-child-key="b" value="b" label="Stale"></md-select-option>
+    <awc-select-option data-awc-child-key="a" value="a" label="Alpha"></awc-select-option>
+    <awc-select-option data-awc-child-key="b" value="b" label="Stale"></awc-select-option>
     <span slot="dropdown-icon">Icon</span>`);
   const [a, b] = options();
   const icon = host.lastElementChild;

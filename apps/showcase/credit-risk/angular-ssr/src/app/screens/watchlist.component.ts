@@ -61,32 +61,32 @@ const SEVERITIES: SignalSeverity[] = ['high', 'medium', 'low'];
       "
     >
       <ng-container aside>
-        <md-chip
+        <awc-chip
           variant="assist"
           appearance="filled"
           color="error"
           icon="crisis_alert"
           [attr.label]="t('common.showing', { shown: rows.length, total: signals.length })"
-        ></md-chip>
+        ></awc-chip>
       </ng-container>
 
       <awc-panel [title]="t('action.filter')" [subtitle]="t('table.severity')">
         <div class="row">
-          <md-segmented-button-set
+          <awc-segmented-button-set
             #severitySet
             multiselect
             [attr.aria-label]="t('table.severity')"
             (mdChange)="onSeverityChange($event)"
           >
             @for (severity of severities; track severity) {
-              <md-segmented-button
+              <awc-segmented-button
                 [attr.value]="severity"
                 [attr.label]="t('severity.' + severity)"
-              ></md-segmented-button>
+              ></awc-segmented-button>
             }
-          </md-segmented-button-set>
+          </awc-segmented-button-set>
 
-          <md-select
+          <awc-select
             #sectorSelect
             [attr.label]="t('table.sector')"
             [attr.placeholder]="t('common.all')"
@@ -95,15 +95,15 @@ const SEVERITIES: SignalSeverity[] = ['high', 'medium', 'low'];
             (mdChange)="onSectorChange($event)"
           >
             @for (sector of sectors; track sector.id) {
-              <md-select-option [attr.value]="sector.id" [attr.label]="t(sector.nameKey)">
+              <awc-select-option [attr.value]="sector.id" [attr.label]="t(sector.nameKey)">
                 {{ t(sector.nameKey) }}
-              </md-select-option>
+              </awc-select-option>
             }
-          </md-select>
+          </awc-select>
 
-          <md-button variant="text" size="sm" icon="filter_alt_off" (click)="clearFilters()">
+          <awc-button variant="text" size="sm" icon="filter_alt_off" (click)="clearFilters()">
             {{ t('action.clearFilters') }}
-          </md-button>
+          </awc-button>
         </div>
       </awc-panel>
 
@@ -114,72 +114,72 @@ const SEVERITIES: SignalSeverity[] = ['high', 'medium', 'low'];
         @if (rows.length === 0) {
           <awc-empty-state [message]="t('empty.signals')" [hint]="true" />
         } @else {
-          <md-table-container variant="outlined" max-height="60vh">
-            <md-table
+          <awc-table-container variant="outlined" max-height="60vh">
+            <awc-table
               [attr.label]="t('screen.watchlist.title')"
               [attr.column-template]="columns"
               [attr.min-width]="minWidth"
               frozen-header
               striped
             >
-              <md-table-head>
-                <md-table-row rowgroup="head">
+              <awc-table-head>
+                <awc-table-row rowgroup="head">
                   @for (cell of head; track cell.label) {
-                    <md-table-cell head scope="col" [attr.numeric]="cell.numeric ? '' : null">
+                    <awc-table-cell head scope="col" [attr.numeric]="cell.numeric ? '' : null">
                       {{ cell.label }}
-                    </md-table-cell>
+                    </awc-table-cell>
                   }
-                </md-table-row>
-              </md-table-head>
-              <md-table-body>
+                </awc-table-row>
+              </awc-table-head>
+              <awc-table-body>
                 @for (signal of rows; track signal.id) {
-                  <md-table-row [attr.value]="signal.id">
-                    <md-table-cell>
+                  <awc-table-row [attr.value]="signal.id">
+                    <awc-table-cell>
                       <!-- The severity marker leads the row, beside the
                            obligor's name — the same shape the counterparty
                            table uses for its watchlist dot, so a reader
                            scanning the first column sees the severity without
                            crossing a nine-column table. -->
                       <span class="row" style="gap: var(--md-sys-spacing-gap-xs, 4px)">
-                        <md-status-dot awcSeverityDot [severity]="signal.severity"></md-status-dot>
+                        <awc-status-dot awcSeverityDot [severity]="signal.severity"></awc-status-dot>
                         <a class="drill" [routerLink]="appPath(route.counterparty(signal.counterpartyId))">
                           {{ signal.counterpartyName }}
                         </a>
                       </span>
-                    </md-table-cell>
-                    <md-table-cell>
+                    </awc-table-cell>
+                    <awc-table-cell>
                       <a class="drill" [routerLink]="appPath(route.sector(signal.sectorId))">
                         {{ t('sector.' + signal.sectorId) }}
                       </a>
-                    </md-table-cell>
-                    <md-table-cell>
+                    </awc-table-cell>
+                    <awc-table-cell>
                       <!-- The signal row carries the grade but not the band, so
                            the band comes from the rating scale rather than from
                            a second set of thresholds invented here. -->
-                      <md-chip awcChip
+                      <awc-chip awcChip
                         kind="rating"
                         [value]="signal.ratingLabel"
-                        [band]="bandFor(signal.grade)"></md-chip>
-                    </md-table-cell>
-                    <md-table-cell>{{ t(signal.typeKey) }}</md-table-cell>
-                    <md-table-cell>
-                      <md-chip awcChip kind="severity" [value]="signal.severity"></md-chip>
-                    </md-table-cell>
-                    <md-table-cell numeric>
+                        [band]="bandFor(signal.grade)"></awc-chip>
+                    </awc-table-cell>
+                    <awc-table-cell>{{ t(signal.typeKey) }}</awc-table-cell>
+                    <awc-table-cell>
+                      <awc-chip awcChip kind="severity" [value]="signal.severity"></awc-chip>
+                    </awc-table-cell>
+                    <awc-table-cell numeric>
                       {{ t.formatCurrency(signal.ead, { notation: 'compact' }) }}
-                    </md-table-cell>
-                    <md-table-cell>{{ t.formatDate(signal.openedDate, 'medium') }}</md-table-cell>
-                    <md-table-cell numeric>
+                    </awc-table-cell>
+                    <awc-table-cell>{{ t.formatDate(signal.openedDate, 'medium') }}</awc-table-cell>
+                    <awc-table-cell numeric>
                       <span [attr.title]="t('signal.openFor', { days: signal.daysOpen })">
                         {{ t.formatNumber(signal.daysOpen) }}
                       </span>
-                    </md-table-cell>
-                    <md-table-cell>{{ signal.owner }}</md-table-cell>
-                  </md-table-row>
+                    </awc-table-cell>
+                    <awc-table-cell>{{ signal.owner }}</awc-table-cell>
+                  </awc-table-row>
                 }
-              </md-table-body>
-            </md-table>
-          </md-table-container>
+              </awc-table-body>
+            </awc-table>
+          </awc-table-container>
         }
       </awc-panel>
     </awc-shell>
@@ -243,7 +243,7 @@ export class WatchlistScreen extends ShowcaseComponent {
     // The custom elements own their own visual state, so the reset has to be
     // pushed back into them; Angular does not re-render an attribute it never set.
     this.severitySet?.nativeElement
-      .querySelectorAll('md-segmented-button')
+      .querySelectorAll('awc-segmented-button')
       .forEach((segment) => {
         (segment as unknown as { selected: boolean }).selected = false;
       });

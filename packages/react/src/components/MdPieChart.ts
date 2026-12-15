@@ -10,19 +10,19 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdChartClickDetail, MdPieChartCustomEvent, MdPieDatum } from "@awc-ui/core";
+import type { AwcPieChartCustomEvent, MdChartClickDetail, MdPieDatum } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdPieChart as MdPieChartElement, defineCustomElement as defineMdPieChart } from "@awc-ui/core/dist/components/md-pie-chart.js";
+import { AwcPieChart as AwcPieChartElement, defineCustomElement as defineAwcPieChart } from "@awc-ui/core/dist/components/awc-pie-chart.js";
 
 export type MdPieChartEvents = {
-    onMdSliceClick: EventName<MdPieChartCustomEvent<MdChartClickDetail<MdPieDatum>>>,
-    onMdLegendClick: EventName<MdPieChartCustomEvent<{ dataIndex: number; selected: boolean }>>,
-    onMdReady: EventName<MdPieChartCustomEvent<void>>
+    onMdSliceClick: EventName<AwcPieChartCustomEvent<MdChartClickDetail<MdPieDatum>>>,
+    onMdLegendClick: EventName<AwcPieChartCustomEvent<{ dataIndex: number; selected: boolean }>>,
+    onMdReady: EventName<AwcPieChartCustomEvent<void>>
 };
 
-export const MdPieChart: StencilReactComponent<MdPieChartElement, MdPieChartEvents, Components.MdPieChart> = /*@__PURE__*/ createComponent<MdPieChartElement, MdPieChartEvents, Components.MdPieChart>({
-    tagName: 'md-pie-chart',
-    elementClass: MdPieChartElement,
+export const MdPieChart: StencilReactComponent<AwcPieChartElement, MdPieChartEvents, Components.AwcPieChart> = /*@__PURE__*/ createComponent<AwcPieChartElement, MdPieChartEvents, Components.AwcPieChart>({
+    tagName: 'awc-pie-chart',
+    elementClass: AwcPieChartElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -30,5 +30,5 @@ export const MdPieChart: StencilReactComponent<MdPieChartElement, MdPieChartEven
         onMdLegendClick: 'mdLegendClick',
         onMdReady: 'mdReady'
     } as MdPieChartEvents,
-    defineCustomElement: defineMdPieChart
+    defineCustomElement: defineAwcPieChart
 });

@@ -2,7 +2,7 @@ import type { OwnershipFeature, OwnershipWindow } from "./ownership";
 
 const draftCaptureKey = Symbol.for("awc.blazor.draft-capture.v1");
 const nativeEditor = "input[part~=input],textarea[part~=input]";
-const shellHosts = "awc-shell > md-text-field";
+const shellHosts = "awc-shell > awc-text-field";
 
 export type Editor = HTMLInputElement | HTMLTextAreaElement;
 type Selection = { readonly start: number; readonly end: number; readonly direction: "forward" | "backward" | "none" };
@@ -27,7 +27,7 @@ interface DraftCapture {
 
 function activeShell(host: HTMLElement): boolean {
   const shell = host.parentElement;
-  if (shell?.localName !== "awc-shell" || shell.getAttribute("data-awc-kind") !== "md-text-field") return false;
+  if (shell?.localName !== "awc-shell" || shell.getAttribute("data-awc-kind") !== "awc-text-field") return false;
   const ready = (shell.getAttribute("data-awc-ready") ?? "").split(/\s+/);
   return !ready.includes("attached") && !ready.includes("failed");
 }
@@ -80,7 +80,7 @@ export interface DraftCapturePolicy {
 export function createDraftCapture(document: Document, policy?: DraftCapturePolicy): DraftCapture {
   const active = policy?.active ?? activeShell;
   const editorFor = policy?.editor ?? editorOf;
-  const owner = policy?.owner ?? ((source: HTMLElement) => source.localName === "md-text-field"
+  const owner = policy?.owner ?? ((source: HTMLElement) => source.localName === "awc-text-field"
     ? source : (source.getRootNode() as ShadowRoot).host as HTMLElement | undefined);
   const drafts = new WeakMap<HTMLElement, TextFieldDraft>();
   const seeded = new WeakSet<HTMLElement>();
@@ -145,7 +145,7 @@ export function createDraftCapture(document: Document, policy?: DraftCapturePoli
   function capture(event: Event): void {
     const source = event.composedPath()[0] as HTMLElement | undefined;
     const host = source && owner(source);
-    if (!host || (!policy && host.localName !== "md-text-field") || !active(host)) return;
+    if (!host || (!policy && host.localName !== "awc-text-field") || !active(host)) return;
 
     const field = host as HTMLElement;
     const editor = editorFor(field);

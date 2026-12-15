@@ -67,7 +67,7 @@ import {
       [title]="t('banking.screen.home.title')"
       [subtitle]="t('banking.screen.home.subtitle')"
     >
-      <md-button
+      <awc-button
         aside
         variant="tonal"
         size="sm"
@@ -75,8 +75,8 @@ import {
         [attr.href]="withBase(route.exchange())"
       >
         {{ t('banking.action.exchange') }}
-      </md-button>
-      <md-button
+      </awc-button>
+      <awc-button
         aside
         variant="text"
         size="sm"
@@ -84,7 +84,7 @@ import {
         [attr.href]="withBase(route.transactions())"
       >
         {{ t('banking.action.statement') }}
-      </md-button>
+      </awc-button>
 
       <section class="kpi-grid">
         @for (h of headlines; track h.labelKey) {
@@ -115,15 +115,15 @@ import {
           [title]="t('banking.panel.accounts')"
           [subtitle]="t('banking.app.baseCurrency', { currency: baseCurrency })"
         >
-          <md-chip actions awcCount [value]="totals.accountCount"></md-chip>
+          <awc-chip actions awcCount [value]="totals.accountCount"></awc-chip>
 
-          <md-list
+          <awc-list
             [attr.label]="t('banking.panel.accounts')"
             interaction-mode="navigation"
             list-style="segmented"
           >
             @for (row of summaries; track row.account.id) {
-              <md-list-item
+              <awc-list-item
                 type="link"
                 [attr.href]="withBase(route.account(row.account.id))"
                 [attr.headline]="row.account.nickname"
@@ -150,9 +150,9 @@ import {
                     </span>
                   }
                 </span>
-              </md-list-item>
+              </awc-list-item>
             }
-          </md-list>
+          </awc-list>
 
           <!-- The vault's progress, under the list it belongs to rather than as
                a sixth row — the same account, shown a second way. -->
@@ -176,7 +176,7 @@ import {
             t('banking.common.showing', { shown: history.points.length, total: curve.length })
           "
         >
-          <md-button-group
+          <awc-button-group
             actions
             variant="connected"
             selection-mode="single-select"
@@ -186,20 +186,20 @@ import {
             (mdSelectionChange)="changeWindow($event)"
           >
             @for (value of windows; track value) {
-              <md-button
+              <awc-button
                 [attr.value]="value"
                 [attr.selected]="window === value ? '' : null"
                 [attr.aria-pressed]="window === value"
-                >{{ t.formatNumber(value) }} {{ copy.months }}</md-button
+                >{{ t.formatNumber(value) }} {{ copy.months }}</awc-button
               >
             }
-          </md-button-group>
+          </awc-button-group>
           <div class="overview-window" aria-live="polite">
             <span class="muted">{{ copy.change }}</span
             ><strong><bdi awcSigned [value]="history.change"></bdi></strong>
           </div>
           <awc-chart
-            tag="md-area-chart"
+            tag="awc-area-chart"
             chartClass="chart-md"
             [series]="balanceSeriesProp"
             [xAxis]="balanceAxis"
@@ -213,9 +213,9 @@ import {
 
       <div class="grid-2">
         <awc-panel [title]="t('banking.panel.spending')" [subtitle]="t('banking.common.thisMonth')">
-          <md-button actions variant="text" size="sm" [attr.href]="withBase(route.analytics())">
+          <awc-button actions variant="text" size="sm" [attr.href]="withBase(route.analytics())">
             {{ t('banking.action.viewAll') }}
-          </md-button>
+          </awc-button>
 
           <dl class="dl">
             <div>
@@ -256,58 +256,58 @@ import {
           [title]="t('banking.panel.upcoming')"
           [subtitle]="t('banking.kpi.subscriptions')"
         >
-          <md-chip actions awcCount [value]="totals.activeSubscriptionCount"></md-chip>
-          <md-list
+          <awc-chip actions awcCount [value]="totals.activeSubscriptionCount"></awc-chip>
+          <awc-list
             [attr.label]="t('banking.panel.upcoming')"
             interaction-mode="multi-action"
             list-style="segmented"
           >
             @for (charge of charges; track charge.subscriptionId) {
-              <md-list-item
+              <awc-list-item
                 [attr.headline]="charge.name"
                 [attr.overline]="t(charge.cadenceKey)"
                 lines="2"
               >
                 <span slot="leading">
-                  <md-avatar [attr.initials]="charge.initials" size="small"></md-avatar>
+                  <awc-avatar [attr.initials]="charge.initials" size="small"></awc-avatar>
                 </span>
                 <span slot="trailing" class="account-row__figures">
                   <span awcMoney [value]="charge.amountEur"></span>
                   <span class="muted"><time awcDate [value]="charge.nextChargeDate"></time></span>
                 </span>
-              </md-list-item>
+              </awc-list-item>
             }
-          </md-list>
+          </awc-list>
         </awc-panel>
       </div>
 
       <div class="grid-2">
         <awc-panel [title]="t('banking.panel.recent')">
-          <md-button actions variant="text" size="sm" [attr.href]="withBase(route.transactions())">
+          <awc-button actions variant="text" size="sm" [attr.href]="withBase(route.transactions())">
             {{ t('banking.action.viewAll') }}
-          </md-button>
-          <md-list
+          </awc-button>
+          <awc-list
             [attr.label]="t('banking.panel.recent')"
             interaction-mode="multi-action"
             list-style="segmented"
           >
             @for (txn of recent; track txn.id) {
-              <md-list-item awcStatementRow [txn]="txn"></md-list-item>
+              <awc-list-item awcStatementRow [txn]="txn"></awc-list-item>
             }
-          </md-list>
+          </awc-list>
         </awc-panel>
 
         <awc-panel [title]="t('banking.panel.cards')">
-          <md-button actions variant="text" size="sm" [attr.href]="withBase(route.cards())">
+          <awc-button actions variant="text" size="sm" [attr.href]="withBase(route.cards())">
             {{ t('banking.action.viewAll') }}
-          </md-button>
-          <md-list
+          </awc-button>
+          <awc-list
             [attr.label]="t('banking.panel.cards')"
             interaction-mode="navigation"
             list-style="segmented"
           >
             @for (card of cards; track card.id) {
-              <md-list-item
+              <awc-list-item
                 type="link"
                 [attr.href]="withBase(route.cards())"
                 [attr.headline]="card.label"
@@ -319,15 +319,15 @@ import {
                 <!-- No status dot: it anchors absolutely with nothing to anchor
                      to, and the chip beside it already says the same word. -->
                 <span slot="trailing">
-                  <md-chip
+                  <awc-chip
                     awcChip
                     [labelKey]="card.stateKey"
                     [color]="cardColour(card.state)"
-                  ></md-chip>
+                  ></awc-chip>
                 </span>
-              </md-list-item>
+              </awc-list-item>
             }
-          </md-list>
+          </awc-list>
         </awc-panel>
       </div>
     </awc-screen>

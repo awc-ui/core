@@ -10,17 +10,17 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdNavigationTabCustomEvent } from "@awc-ui/core";
+import type { AwcNavigationTabCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdNavigationTab as MdNavigationTabElement, defineCustomElement as defineMdNavigationTab } from "@awc-ui/core/dist/components/md-navigation-tab.js";
+import { AwcNavigationTab as AwcNavigationTabElement, defineCustomElement as defineAwcNavigationTab } from "@awc-ui/core/dist/components/awc-navigation-tab.js";
 
-export type MdNavigationTabEvents = { onMdTabClick: EventName<MdNavigationTabCustomEvent<{ index: number }>> };
+export type MdNavigationTabEvents = { onMdTabClick: EventName<AwcNavigationTabCustomEvent<{ index: number }>> };
 
-export const MdNavigationTab: StencilReactComponent<MdNavigationTabElement, MdNavigationTabEvents, Components.MdNavigationTab> = /*@__PURE__*/ createComponent<MdNavigationTabElement, MdNavigationTabEvents, Components.MdNavigationTab>({
-    tagName: 'md-navigation-tab',
-    elementClass: MdNavigationTabElement,
+export const MdNavigationTab: StencilReactComponent<AwcNavigationTabElement, MdNavigationTabEvents, Components.AwcNavigationTab> = /*@__PURE__*/ createComponent<AwcNavigationTabElement, MdNavigationTabEvents, Components.AwcNavigationTab>({
+    tagName: 'awc-navigation-tab',
+    elementClass: AwcNavigationTabElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: { onMdTabClick: 'mdTabClick' } as MdNavigationTabEvents,
-    defineCustomElement: defineMdNavigationTab
+    defineCustomElement: defineAwcNavigationTab
 });

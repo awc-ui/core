@@ -5,8 +5,8 @@ namespace Awc.Blazor.Components;
 /// <summary>
 /// **A temporary set of actions or options, anchored to a trigger.** Handles
 /// placement, viewport flipping and clamping, roving focus, typeahead and
-/// dismissal. It is also the dropdown surface inside <c>md-select</c>,
-/// <c>md-multi-select</c>, <c>md-autocomplete</c> and <c>md-date-picker</c>.
+/// dismissal. It is also the dropdown surface inside <c>awc-select</c>,
+/// <c>awc-multi-select</c>, <c>awc-autocomplete</c> and <c>awc-date-picker</c>.
 /// </summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
@@ -79,7 +79,7 @@ public sealed partial class MdMenu : global::Awc.Blazor.Components.MdComponentBa
     /// closes via <c>close()</c>, the anchor's toggle, item activation, or
     /// Escape. Useful for modal-style pickers, multi-step menus, and any
     /// context where the consumer manages dismissal explicitly.</para>
-    /// <para>Submenus (an <c>&lt;md-menu&gt;</c> rendered inside a parent menu's <c>submenu</c>
+    /// <para>Submenus (an <c>&lt;awc-menu&gt;</c> rendered inside a parent menu's <c>submenu</c>
     /// slot) are never affected by sibling-menu dismissal even without this
     /// flag — ancestors and descendants are always preserved.</para>
     /// </summary>
@@ -119,8 +119,8 @@ public sealed partial class MdMenu : global::Awc.Blazor.Components.MdComponentBa
     /// <summary>
     /// Fires when the menu opens. Scoped to the menu element: <c>bubbles: false</c>
     /// stops it climbing the light-DOM tree, and <c>composed: false</c> stops it
-    /// escaping the shadow root of a host that embeds this menu (md-select,
-    /// md-multi-select, md-date-picker …). Without <c>composed: false</c> a
+    /// escaping the shadow root of a host that embeds this menu (awc-select,
+    /// awc-multi-select, awc-date-picker …). Without <c>composed: false</c> a
     /// <c>composed</c> event still surfaces at the embedding host as an
     /// <c>AT_TARGET</c> event — so a consumer's <c>mdOpen</c> listener on the wrapper
     /// would fire for both the wrapper's own event and this inner one
@@ -133,7 +133,7 @@ public sealed partial class MdMenu : global::Awc.Blazor.Components.MdComponentBa
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-menu";
+    internal override string InteractiveOnlyTag => "awc-menu";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {
@@ -184,7 +184,7 @@ public sealed partial class MdMenu : global::Awc.Blazor.Components.MdComponentBa
     };
 }
 
-/// <summary>The values Core accepts for the property <c>layout</c> of <c>md-menu</c>.</summary>
+/// <summary>The values Core accepts for the property <c>layout</c> of <c>awc-menu</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -197,7 +197,7 @@ public enum MdMenuLayout
     Standard,
 }
 
-/// <summary>The values Core accepts for the property <c>placement</c> of <c>md-menu</c>.</summary>
+/// <summary>The values Core accepts for the property <c>placement</c> of <c>awc-menu</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -216,7 +216,7 @@ public enum MdMenuPlacement
     TopStart,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-menu</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-menu</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

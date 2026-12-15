@@ -35,7 +35,7 @@ const barListeners = { mdLeadingClick: () => toggleRail() };
 </script>
 
 <template>
-  <md-app-bar
+  <awc-app-bar
     v-awc="{ on: barListeners }"
     class="shell__appbar"
     variant="small"
@@ -58,20 +58,20 @@ const barListeners = { mdLeadingClick: () => toggleRail() };
       `part="title"` span the prop does — so the brand keeps the app bar's own
       title typography and the chip simply sits next to it.
 
-      `md-tooltip` carries the full sentence, and the chip's own label already
+      `awc-tooltip` carries the full sentence, and the chip's own label already
       says the load-bearing part: the tooltip is elaboration, never the only
       place the disclaimer exists.
     -->
     <span slot="headline" class="shell__brand">
       {{ t('wealth.app.brand') }}
-      <md-tooltip :text="t('wealth.app.demoNotice')">
-        <md-chip
+      <awc-tooltip :text="t('wealth.app.demoNotice')">
+        <awc-chip
           :label="t('wealth.app.demo')"
           appearance="outlined"
           color="warning"
           icon="science"
-        ></md-chip>
-      </md-tooltip>
+        ></awc-chip>
+      </awc-tooltip>
     </span>
 
     <div slot="trailing" class="shell__meta">
@@ -81,11 +81,11 @@ const barListeners = { mdLeadingClick: () => toggleRail() };
     </div>
     <!-- `label` is the accessible name; `name` only supplies the initials.
          Presentational — the avatar is not a control and opens nothing. -->
-    <md-avatar
+    <awc-avatar
       slot="trailing"
       :name="advisor.name"
       :label="t('wealth.app.advisor', { name: advisor.name })"
       size="small"
-    ></md-avatar>
-  </md-app-bar>
+    ></awc-avatar>
+  </awc-app-bar>
 </template>

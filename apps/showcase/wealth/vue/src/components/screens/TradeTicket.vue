@@ -11,16 +11,16 @@
   quantity would be a second formula, and five ports would eventually disagree
   about what a ticket is worth.
 
-  WHY THE FORM IS A REAL `<form>`. `md-autocomplete`, `md-select` and
-  `md-number-field` are all form-associated through `ElementInternals`, so
+  WHY THE FORM IS A REAL `<form>`. `awc-autocomplete`, `awc-select` and
+  `awc-number-field` are all form-associated through `ElementInternals`, so
   `required` on them genuinely blocks `requestSubmit()` and reports the missing
-  field. `md-split-button` is not form-associated and has no `type`, so its
+  field. `awc-split-button` is not form-associated and has no `type`, so its
   `mdLeadingClick` calls `requestSubmit()` on the form rather than pretending to
   be a submit button. The flow therefore has two independent gates that agree:
   the soft-disabled state PREDICTS the block (and a tooltip says why), and
   constraint validation ENFORCES it.
 
-  WHY THE NUMBER FIELDS ARE NOT VUE-CONTROLLED. `md-number-field` treats a
+  WHY THE NUMBER FIELDS ARE NOT VUE-CONTROLLED. `awc-number-field` treats a
   programmatic `value` write as a commit: it reformats the display. Re-assigning
   `value` on every keystroke would therefore regroup the digits under the caret
   while the user types `1234` into `1,234` — which rules out `v-awc`'s `props`
@@ -33,10 +33,10 @@
   controlled.
 
   THREE COMPOSITION RULES THIS FILE IS BUILT AROUND (§7 of `main-llm.md`):
-    - `md-split-button` renders no menu. The trailing half emits
-      `mdTrailingClick`; this file owns the `md-menu`, anchors it by id, and
+    - `awc-split-button` renders no menu. The trailing half emits
+      `mdTrailingClick`; this file owns the `awc-menu`, anchors it by id, and
       puts `trailing-checked` back to false from the menu's own `mdClose`.
-    - A soft-disabled action is paired with an `md-tooltip` that says WHY
+    - A soft-disabled action is paired with an `awc-tooltip` that says WHY
       (§7.2). `disabled` on the tooltip switches the explanation off once the
       block clears, so a usable button never carries a description of its own
       unavailability.
@@ -87,7 +87,7 @@ interface Ticket {
   side: OrderSide;
   instrumentId: string;
   portfolioId: string;
-  /** `null` is an empty field — the value `md-number-field` reports. */
+  /** `null` is an empty field — the value `awc-number-field` reports. */
   quantity: number | null;
   orderType: OrderType;
   limitPrice: number | null;
@@ -225,7 +225,7 @@ const limitEl = ref<HTMLElement | null>(null);
 
 /*
  * `options`, `value` and `inputValue` are all JS properties here. An array has
- * no attribute form, and `md-autocomplete` deliberately IGNORES the `selected`
+ * no attribute form, and `awc-autocomplete` deliberately IGNORES the `selected`
  * hint on its option rows — setting `value` (the commitment) and `inputValue`
  * (the visible text) is the whole of its preselection contract. They are
  * assigned only on mount and when the committed instrument changes, never on
@@ -446,12 +446,12 @@ const splitListeners = {
 };
 
 /*
- * `md-menu`'s own open/close events do NOT bubble and are NOT composed: they
+ * `awc-menu`'s own open/close events do NOT bubble and are NOT composed: they
  * fire on the menu element itself, which is what this listener map is bound to.
  * Without it the split button's chevron stays rotated after an outside click or
  * an Escape, because the component cannot see a close it did not cause.
  *
- * `md-menu-item`'s `mdClick` bubbles and is composed, so one listener on the
+ * `awc-menu-item`'s `mdClick` bubbles and is composed, so one listener on the
  * menu covers every row. The menu closes itself.
  */
 const menuListeners = {
@@ -475,7 +475,7 @@ function completionMessage(mode: 'clear' | 'keep'): string {
 function handleSubmit(event: Event): void {
   event.preventDefault();
   // The soft-disabled split button stops the pointer path; this stops the
-  // keyboard one. `md-number-field` calls `requestSubmit()` on Enter, and
+  // keyboard one. `awc-number-field` calls `requestSubmit()` on Enter, and
   // `exceedsCash` is not a constraint the platform knows anything about.
   if (blocked.value) {
     pendingMode = 'clear';
@@ -540,7 +540,7 @@ const sheetListeners = {
 /*
  * The ticket's two ancillary actions.
  *
- * `md-button-group`'s `syncChildren` writes `toggle = true` onto every child
+ * `awc-button-group`'s `syncChildren` writes `toggle = true` onto every child
  * unconditionally, because its usual job is a set of STATES. These are
  * actions, so each child's `mdClick` — cancelable, and reaching the group by
  * bubbling — is vetoed with `preventDefault()`. That suppresses the toggle
@@ -550,12 +550,12 @@ const sheetListeners = {
  * `mdSelectionChange` here would report an empty diff every time, which is why
  * the identity comes off `mdClick`'s own detail instead.
  *
- * ONE WART REMAINS, and it is worth naming rather than hiding: `md-button`
+ * ONE WART REMAINS, and it is worth naming rather than hiding: `awc-button`
  * renders `aria-pressed` whenever `toggle` is on, so both of these announce as
  * unpressed toggle buttons. The visual state never lies — the veto sees to
  * that — but the accessible one calls an action a state. There is no way to
  * opt out from here (`toggle` is re-written on every sync), so this is
- * reported upward as a gap in `md-button-group` rather than worked around with
+ * reported upward as a gap in `awc-button-group` rather than worked around with
  * a fight against the component.
  */
 const groupListeners = {
@@ -660,22 +660,22 @@ const sparkFormatter = computed(() => {
           `aria-label` names the set, which carries no naming prop of its
           own. Two labelled segments is squarely inside the 2–5 M3 allows.
         -->
-        <md-segmented-button-set
+        <awc-segmented-button-set
           v-awc="{ on: sideListeners }"
           :aria-label="t('wealth.table.side')"
         >
-          <md-segmented-button
+          <awc-segmented-button
             v-for="side in SIDES"
             :key="side"
             :value="side"
             :label="t(`wealth.orderSide.${side}`)"
             :icon="side === 'buy' ? 'north_east' : 'south_west'"
             :selected="ticket.side === side"
-          ></md-segmented-button>
-        </md-segmented-button-set>
+          ></awc-segmented-button>
+        </awc-segmented-button-set>
 
         <div class="ticket__fields">
-          <md-autocomplete
+          <awc-autocomplete
             ref="instrumentEl"
             v-awc="{ on: instrumentListeners }"
             name="instrument"
@@ -689,7 +689,7 @@ const sparkFormatter = computed(() => {
             :no-results-text="t('wealth.empty.search', { query })"
             virtualize="never"
             reserve-supporting-space
-          ></md-autocomplete>
+          ></awc-autocomplete>
           <!-- The two empty states above say different things, because they ARE
                different things: an empty universe and a query that matched
                nothing. The second one can name what was typed, which is why the
@@ -700,7 +700,7 @@ const sparkFormatter = computed(() => {
                security NAME, not just the ticker) instead of handing matching
                to the WASM engine. -->
 
-          <md-select
+          <awc-select
             v-awc="{ on: portfolioListeners }"
             name="portfolio"
             variant="outlined"
@@ -711,17 +711,17 @@ const sparkFormatter = computed(() => {
             :supporting-text="portfolioSupporting"
             reserve-supporting-space
           >
-            <md-select-option
+            <awc-select-option
               v-for="p in portfolios"
               :key="p.id"
               :value="p.id"
               :label="p.reference"
               :supporting-text="t(p.strategyKey)"
-            >{{ p.reference }}</md-select-option>
-          </md-select>
+            >{{ p.reference }}</awc-select-option>
+          </awc-select>
 
           <!--
-            `md-number-field`, never `md-text-field type="number"` (§5.2).
+            `awc-number-field`, never `awc-text-field type="number"` (§5.2).
             The steppers step by the instrument's LOT and `snap-on-step`
             keeps them on that grid, so the buttons cannot produce a size the
             security does not trade in. `error` here is display-only — the
@@ -731,7 +731,7 @@ const sparkFormatter = computed(() => {
             keyboard affordance, not a reported figure — every number this
             screen SHOWS comes from the kit.
           -->
-          <md-number-field
+          <awc-number-field
             ref="quantityEl"
             v-awc="{ on: quantityListeners }"
             name="quantity"
@@ -751,9 +751,9 @@ const sparkFormatter = computed(() => {
             :error="estimate?.exceedsCash || undefined"
             :error-text="estimate?.exceedsCash ? t('wealth.order.exceedsCash') : undefined"
             reserve-supporting-space
-          ></md-number-field>
+          ></awc-number-field>
 
-          <md-select
+          <awc-select
             v-awc="{ on: orderTypeListeners }"
             name="orderType"
             variant="outlined"
@@ -762,13 +762,13 @@ const sparkFormatter = computed(() => {
             :value="ticket.orderType"
             reserve-supporting-space
           >
-            <md-select-option
+            <awc-select-option
               v-for="type in ORDER_TYPES"
               :key="type"
               :value="type"
               :label="t(`wealth.orderType.${type}`)"
-            >{{ t(`wealth.orderType.${type}`) }}</md-select-option>
-          </md-select>
+            >{{ t(`wealth.orderType.${type}`) }}</awc-select-option>
+          </awc-select>
 
           <!--
             Revealed, not permanently disabled. A market order has no limit
@@ -779,7 +779,7 @@ const sparkFormatter = computed(() => {
             watch both fire on mount — so no separate component is needed
             (see the header note).
           -->
-          <md-number-field
+          <awc-number-field
             v-if="showLimit"
             ref="limitEl"
             v-awc="{ on: limitListeners }"
@@ -798,9 +798,9 @@ const sparkFormatter = computed(() => {
             :format-options="limitFormatOptions"
             :supporting-text="limitSupporting"
             reserve-supporting-space
-          ></md-number-field>
+          ></awc-number-field>
 
-          <md-select
+          <awc-select
             v-awc="{ on: tifListeners }"
             name="tif"
             variant="outlined"
@@ -809,32 +809,32 @@ const sparkFormatter = computed(() => {
             :value="ticket.timeInForce"
             reserve-supporting-space
           >
-            <md-select-option
+            <awc-select-option
               v-for="tif in TIME_IN_FORCE"
               :key="tif"
               :value="tif"
               :label="t(`wealth.timeInForce.${tif}`)"
-            >{{ t(`wealth.timeInForce.${tif}`) }}</md-select-option>
-          </md-select>
+            >{{ t(`wealth.timeInForce.${tif}`) }}</awc-select-option>
+          </awc-select>
         </div>
 
-        <md-divider></md-divider>
+        <awc-divider></awc-divider>
 
         <div class="ticket__actions">
-          <md-button-group
+          <awc-button-group
             v-awc="{ on: groupListeners }"
             variant="standard"
             size="sm"
             selection-mode="multi-select"
             :aria-label="tx('wealth.trade.actions')"
           >
-            <md-button value="clear" variant="text" icon="restart_alt">
+            <awc-button value="clear" variant="text" icon="restart_alt">
               {{ tx('wealth.trade.clear') }}
-            </md-button>
-            <md-button value="book" variant="text" icon="receipt_long">
+            </awc-button>
+            <awc-button value="book" variant="text" icon="receipt_long">
               {{ tx('wealth.trade.book') }}
-            </md-button>
-          </md-button-group>
+            </awc-button>
+          </awc-button-group>
 
           <!--
             §7.2's pairing, and the reason it is in the manual: a
@@ -844,12 +844,12 @@ const sparkFormatter = computed(() => {
             what switches the explanation off once there is nothing to
             explain.
           -->
-          <md-tooltip
+          <awc-tooltip
             :text="blockKey ? tx(blockKey) : ''"
             :disabled="!blocked || undefined"
             position="top-end"
           >
-            <md-split-button
+            <awc-split-button
               v-awc="{ on: splitListeners }"
               id="trade-submit"
               variant="filled"
@@ -860,8 +860,8 @@ const sparkFormatter = computed(() => {
               controls="trade-submit-menu"
               :soft-disabled="blocked || undefined"
               :trailing-checked="menuOpen"
-            ></md-split-button>
-          </md-tooltip>
+            ></awc-split-button>
+          </awc-tooltip>
         </div>
       </form>
     </Panel>
@@ -893,7 +893,7 @@ const sparkFormatter = computed(() => {
         <!--
           Twelve month-end closes, straight off the instrument. The wrapper is
           what makes `data`, `labels` and `valueFormatter` land as JS
-          properties; an `md-sparkline` written out here would stringify all
+          properties; an `awc-sparkline` written out here would stringify all
           three.
         -->
         <div class="estimate__spark">
@@ -963,7 +963,7 @@ const sparkFormatter = computed(() => {
     so a menu that starts open paints unpositioned and cannot be clicked away.
 
     `bottom-end`, not `top-end`. A menu belongs BELOW the control that opens
-    it unless there is no room, and md-menu already flips itself when the
+    it unless there is no room, and awc-menu already flips itself when the
     space is short — so pinning it upward only forced it to open over the
     form with 448px free underneath. The tooltip above uses `top-end`
     legitimately, which is where this almost certainly came from.
@@ -972,7 +972,7 @@ const sparkFormatter = computed(() => {
     `baseline` is square-cornered on a surface container, and one menu in
     a different shape from the rest reads as a different control.
   -->
-  <md-menu
+  <awc-menu
     ref="menuEl"
     v-awc="{ on: menuListeners }"
     id="trade-submit-menu"
@@ -980,14 +980,14 @@ const sparkFormatter = computed(() => {
     placement="bottom-end"
     variant="vibrant"
   >
-    <md-menu-item
+    <awc-menu-item
       :headline="tx('wealth.trade.submitDuplicate')"
       :supporting-text="t('wealth.panel.ticket')"
-    ></md-menu-item>
-  </md-menu>
+    ></awc-menu-item>
+  </awc-menu>
 
   <!-- --------------------------------------------------------- confirm -->
-  <md-dialog
+  <awc-dialog
     v-awc="{ on: dialogListeners }"
     :open="confirmOpen"
     :headline="tx('wealth.trade.confirm')"
@@ -1038,12 +1038,12 @@ const sparkFormatter = computed(() => {
       `aria-label`; the component's own default is the English word
       "Progress".
     -->
-    <md-progress-indicator
+    <awc-progress-indicator
       v-if="sending"
       variant="linear"
       indeterminate
       :label="tx('wealth.trade.submitting')"
-    ></md-progress-indicator>
+    ></awc-progress-indicator>
 
     <!--
       Slotted actions replace the dialog's fallback pair and do NOT close it
@@ -1053,16 +1053,16 @@ const sparkFormatter = computed(() => {
 
       Cancel stays LIVE while the ticket is in flight, because it is the
       abort, and it is the same abort Escape and the scrim perform. Confirm
-      goes `loading`, which is not merely cosmetic — `md-button` counts it as
+      goes `loading`, which is not merely cosmetic — `awc-button` counts it as
       disabled — and the events are read through `mdClick` rather than a
       native `@click` because the disabled path calls `preventDefault()`
       without stopping propagation: the native click would still reach a
       plain handler and start a second submission over the first.
     -->
-    <md-button v-awc="{ on: cancelListeners }" slot="actions" variant="text">
+    <awc-button v-awc="{ on: cancelListeners }" slot="actions" variant="text">
       {{ t('wealth.action.cancel') }}
-    </md-button>
-    <md-button
+    </awc-button>
+    <awc-button
       v-awc="{ on: sendListeners }"
       slot="actions"
       variant="filled"
@@ -1070,11 +1070,11 @@ const sparkFormatter = computed(() => {
       :loading="sending || undefined"
     >
       {{ t('wealth.action.submit') }}
-    </md-button>
-  </md-dialog>
+    </awc-button>
+  </awc-dialog>
 
   <!-- ------------------------------------------------------------ book -->
-  <md-bottom-sheet
+  <awc-bottom-sheet
     v-awc="{ on: sheetListeners }"
     :open="sheetOpen"
     variant="detached"
@@ -1102,8 +1102,8 @@ const sparkFormatter = computed(() => {
     </dl>
 
     <p v-if="bookOrders.length === 0" class="muted">{{ tx('wealth.trade.bookEmpty') }}</p>
-    <md-list v-else :label="t('wealth.panel.blotter')">
-      <md-list-item
+    <awc-list v-else :label="t('wealth.panel.blotter')">
+      <awc-list-item
         v-for="order in bookOrders"
         :key="order.id"
         lines="3"
@@ -1125,20 +1125,20 @@ const sparkFormatter = computed(() => {
         <span slot="trailing">
           <OrderStatusChip :status="order.status" />
         </span>
-      </md-list-item>
-    </md-list>
+      </awc-list-item>
+    </awc-list>
 
     <!--
       A slotted `close` element is NOT wired by the sheet — only the built-in
       `closeable` icon-button is — so this one closes it itself.
     -->
-    <md-button v-awc="{ on: closeSheetListeners }" slot="actions" variant="text">
+    <awc-button v-awc="{ on: closeSheetListeners }" slot="actions" variant="text">
       {{ t('wealth.action.close') }}
-    </md-button>
-  </md-bottom-sheet>
+    </awc-button>
+  </awc-bottom-sheet>
 
   <!-- ---------------------------------------------------------- report -->
-  <md-snackbar
+  <awc-snackbar
     v-awc="{ on: snackListeners }"
     class="wealth-snackbar"
     :open="snack.open"
@@ -1146,5 +1146,5 @@ const sparkFormatter = computed(() => {
     position="bottom"
     closeable
     :dismiss-label="t('wealth.action.close')"
-  ></md-snackbar>
+  ></awc-snackbar>
 </template>

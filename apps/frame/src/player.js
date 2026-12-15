@@ -1,32 +1,32 @@
 import { escapeHtml } from './model.js';
 
 const speeds = [0.5, 0.75, 1, 1.25, 1.5, 2];
-const control = (icon, label, action, extra = '') => `<md-tooltip text="${label}" position="top"><md-icon-button icon="${icon}" aria-label="${label}" data-player-action="${action}" ${extra}></md-icon-button></md-tooltip>`;
+const control = (icon, label, action, extra = '') => `<awc-tooltip text="${label}" position="top"><awc-icon-button icon="${icon}" aria-label="${label}" data-player-action="${action}" ${extra}></awc-icon-button></awc-tooltip>`;
 
 export function playerMarkup(video) {
   return `<div id="video-player" class="player-wrap" role="region" aria-busy="true" aria-label="Video player">
     <div class="player-viewport">
       <video id="player" controls playsinline preload="metadata" tabindex="0" poster="${escapeHtml(video.image || '')}" aria-label="${escapeHtml(video.title)}" aria-describedby="player-help"><p>Your browser does not support video playback.</p></video>
-      <md-skeleton id="player-skeleton" variant="rectangular" animation="wave" full-width full-height announce="false"></md-skeleton>
-      <div id="player-buffering" class="player-buffering" hidden><md-progress-indicator variant="circular" indeterminate size="40" id="player-progress" label="Loading video"></md-progress-indicator></div>
-      <div id="player-error" class="player-error" role="alert" hidden><strong>This video couldn’t load.</strong><p>Check your connection, then try again.</p><md-button data-player-action="retry" variant="tonal">Try again</md-button></div>
+      <awc-skeleton id="player-skeleton" variant="rectangular" animation="wave" full-width full-height announce="false"></awc-skeleton>
+      <div id="player-buffering" class="player-buffering" hidden><awc-progress-indicator variant="circular" indeterminate size="40" id="player-progress" label="Loading video"></awc-progress-indicator></div>
+      <div id="player-error" class="player-error" role="alert" hidden><strong>This video couldn’t load.</strong><p>Check your connection, then try again.</p><awc-button data-player-action="retry" variant="tonal">Try again</awc-button></div>
     </div>
     <div id="player-controls" class="player-controls" hidden>
-      <md-slider id="player-seek" size="xs" min="0" max="1" step="1" value="0" disabled aria-label="Video position" value-text="Video duration unavailable"></md-slider>
-      <md-toolbar id="player-toolbar" variant="docked" aria-label="Video playback controls">
+      <awc-slider id="player-seek" size="xs" min="0" max="1" step="1" value="0" disabled aria-label="Video position" value-text="Video duration unavailable"></awc-slider>
+      <awc-toolbar id="player-toolbar" variant="docked" aria-label="Video playback controls">
         ${control('play_arrow', 'Play', 'play', 'id="player-play"')}
         <span class="player-skip">${control('replay_10', 'Back 10 seconds', 'back')}${control('forward_10', 'Forward 10 seconds', 'forward')}</span>
         ${control('volume_up', 'Mute', 'mute', 'id="player-mute"')}
-        <md-slider id="player-volume" class="player-volume" min="0" max="100" step="5" value="100" aria-label="Volume" value-text="100 percent"></md-slider>
+        <awc-slider id="player-volume" class="player-volume" min="0" max="100" step="5" value="100" aria-label="Volume" value-text="100 percent"></awc-slider>
         <span id="player-time" class="player-time">0:00 / --:--</span>
         <span class="player-spacer" aria-hidden="true"></span>
         ${control('speed', 'Playback speed: 1×', 'speed', 'id="player-speed" aria-haspopup="menu" aria-controls="player-speed-menu"')}
         ${control('fullscreen', 'Enter fullscreen', 'fullscreen', 'id="player-fullscreen"')}
-      </md-toolbar>
+      </awc-toolbar>
     </div>
-    <md-menu id="player-speed-menu" anchor="player-speed" placement="top-end" aria-label="Playback speed" variant="standard" quick>
-      ${speeds.map(speed => `<md-menu-item type="radio" headline="${speed === 1 ? 'Normal (1×)' : `${speed}×`}" data-player-action="rate" data-rate="${speed}" ${speed === 1 ? 'selected' : ''}></md-menu-item>`).join('')}
-    </md-menu>
+    <awc-menu id="player-speed-menu" anchor="player-speed" placement="top-end" aria-label="Playback speed" variant="standard" quick>
+      ${speeds.map(speed => `<awc-menu-item type="radio" headline="${speed === 1 ? 'Normal (1×)' : `${speed}×`}" data-player-action="rate" data-rate="${speed}" ${speed === 1 ? 'selected' : ''}></awc-menu-item>`).join('')}
+    </awc-menu>
     <span id="player-help" class="sr-only">Video shortcuts: Space or K to play or pause, J and L to seek ten seconds, M to mute, F for fullscreen. Tab to the position and volume sliders; use arrow keys to adjust them.</span>
   </div>`;
 }
@@ -162,7 +162,7 @@ export function mountPlayer(root, { notify = () => {} } = {}) {
   on(video, 'click', () => { if (enhanced) void act('play'); });
   on(root, 'keydown', event => {
     if (!enhanced || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
-    if (event.composedPath().some(node => ['INPUT', 'TEXTAREA', 'MD-SLIDER', 'MD-MENU', 'MD-MENU-ITEM'].includes(node.tagName) || node.isContentEditable)) return;
+    if (event.composedPath().some(node => ['INPUT', 'TEXTAREA', 'AWC-SLIDER', 'AWC-MENU', 'AWC-MENU-ITEM'].includes(node.tagName) || node.isContentEditable)) return;
     const action = ({ k: 'play', j: 'back', l: 'forward', m: 'mute', f: 'fullscreen' })[event.key.toLowerCase()];
     if (action || (event.key === ' ' && event.target === video)) { event.preventDefault(); void act(action || 'play'); }
   });
@@ -181,7 +181,7 @@ export function mountPlayer(root, { notify = () => {} } = {}) {
     if (menu.open) void menu.close();
   });
   // Keep native controls as a fallback until every library control has hydrated.
-  const controls = [...root.querySelectorAll('md-slider, md-icon-button, md-toolbar, md-tooltip, md-menu, md-menu-item')];
+  const controls = [...root.querySelectorAll('awc-slider, awc-icon-button, awc-toolbar, awc-tooltip, awc-menu, awc-menu-item')];
   const dispose = () => { lifetime.abort(); clearTimeout(bufferTimer); };
   if (controls.some(el => typeof el.componentOnReady !== 'function')) return dispose;
   Promise.all(controls.map(el => el.componentOnReady())).then(() => {

@@ -81,7 +81,7 @@ public sealed partial class MdDialog : global::Awc.Blazor.Components.MdComponent
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-dialog";
+    internal override string InteractiveOnlyTag => "awc-dialog";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {

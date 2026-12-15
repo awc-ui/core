@@ -69,12 +69,12 @@ import { OverviewBookTable } from './overview-book-table.component';
  *
  * THREE DECISIONS WORTH KNOWING, all carried over from the React reference:
  *
- *   1. THE SCREEN HAS NO `md-toolbar`. `md-fab-menu`'s manual (and M3) say not
+ *   1. THE SCREEN HAS NO `awc-toolbar`. `awc-fab-menu`'s manual (and M3) say not
  *      to pair a FAB menu with a toolbar or a navigation rail. The screen's
  *      actions live where they belong anyway — the table's filters in
- *      `md-table-toolbar`, the period picker in the chart panel's head — and
+ *      `awc-table-toolbar`, the period picker in the chart panel's head — and
  *      the quick-actions FAB is rendered ONLY below the rail breakpoint, where
- *      `app.css` takes the rail out of the DOM and `md-navigation-bar` (a
+ *      `app.css` takes the rail out of the DOM and `awc-navigation-bar` (a
  *      FAB's proper companion) takes its place.
  *
  *   2. THE DONUT'S SLICE COLOURS ARE TOKEN REFERENCES, PASSED AS-IS. The kit's
@@ -82,7 +82,7 @@ import { OverviewBookTable } from './overview-book-table.component';
  *      `resolveSeriesColor` resolves those against the chart host before they
  *      reach a Canvas2D `fillStyle`.
  *
- *   3. THE DONUT IS NOT `<awc-chart>`. `md-pie-chart`'s data prop is `data`,
+ *   3. THE DONUT IS NOT `<awc-chart>`. `awc-pie-chart`'s data prop is `data`,
  *      not `series`, and this one also needs `tableLabels` and a `center`
  *      slot — so it is hand-wired below with property bindings, exactly as the
  *      shared wrapper's own comment advises.
@@ -195,17 +195,17 @@ const ACTIVITY_ROWS = 12;
 
       <!-- No sparkline: there is no history behind these two counts in the
            fixture, and drawing a flat line would invent one. The trailing is a
-           count CHIP rather than an md-badge, which would anchor to the card's
+           count CHIP rather than an awc-badge, which would anchor to the card's
            corner and be clipped in half — see bits.component.ts. -->
       <awc-kpi-tile [label]="t('wealth.kpi.driftBreaches')" color="error" [hasFoot]="true">
         <span awcNum [value]="totals.driftBreachCount" ngProjectAs="[value]"></span>
         <ng-container ngProjectAs="[hint]">{{ t('wealth.kpi.kycReviewDue') }}</ng-container>
-        <md-chip
+        <awc-chip
           awcCount
           [value]="totals.kycReviewDueCount"
           color="warning"
           ngProjectAs="[trailing]"
-        ></md-chip>
+        ></awc-chip>
       </awc-kpi-tile>
     </section>
   `,
@@ -273,7 +273,7 @@ export class KpiRowComponent extends ShowcaseComponent {
         })
       "
     >
-      <md-segmented-button-set
+      <awc-segmented-button-set
         ngProjectAs="[actions]"
         [attr.aria-label]="title"
         (mdChange)="onPeriod($event)"
@@ -282,20 +282,20 @@ export class KpiRowComponent extends ShowcaseComponent {
           <!-- label, never slotted text: slotted label content is read once
                before the first render, so a translated string arriving later
                would never make it into the segment. -->
-          <md-segmented-button
+          <awc-segmented-button
             [attr.value]="period"
             [attr.label]="t('wealth.unit.months', { value: period })"
             [attr.selected]="period === months ? '' : null"
-          ></md-segmented-button>
+          ></awc-segmented-button>
         }
-      </md-segmented-button-set>
+      </awc-segmented-button-set>
 
       <!-- The chart carries no label of its own — the panel above already says
            it, and two headings for one figure is worse than one. summary
            replaces the generated English aria-label so the figure is still
            named, in the reader's language. -->
       <awc-chart
-        tag="md-line-chart"
+        tag="awc-line-chart"
         [series]="series"
         [xAxis]="xAxis"
         [yAxis]="yAxis"
@@ -307,7 +307,7 @@ export class KpiRowComponent extends ShowcaseComponent {
         [summary]="t('chart.summary.line', { label: title, count: 2 })"
       />
 
-      <md-divider></md-divider>
+      <awc-divider></awc-divider>
 
       <!-- The numbers the curve is being read for, and the reason the picker
            is not decoration: all three come from returnWindow() for the
@@ -416,7 +416,7 @@ export class PerformancePanelComponent extends ShowcaseComponent {
   imports: [PanelComponent, MoneyComponent],
   template: `
     <awc-panel [title]="t('wealth.panel.allocation')" [subtitle]="t('wealth.panel.allocationHint')">
-      <!-- md-pie-chart, wired BY HAND: its data prop is data, not series — the
+      <!-- awc-pie-chart, wired BY HAND: its data prop is data, not series — the
            one member of the chart family with a different shape — and it also
            needs tableLabels and the center slot, which the shared awc-chart
            deliberately does not carry (see its own comment). data,
@@ -431,7 +431,7 @@ export class PerformancePanelComponent extends ShowcaseComponent {
            show-labels="false" because a legend is already naming the slices,
            and the label the chart would draw inside them is a nine-digit euro
            amount that does not fit in a 4% wedge. -->
-      <md-pie-chart
+      <awc-pie-chart
         [data]="donutData"
         [valueFormatter]="donutMoney"
         [tableLabels]="donutLabels"
@@ -451,7 +451,7 @@ export class PerformancePanelComponent extends ShowcaseComponent {
           <br />
           {{ t('wealth.kpi.aum.short') }}
         </div>
-      </md-pie-chart>
+      </awc-pie-chart>
     </awc-panel>
   `,
 })
@@ -501,12 +501,12 @@ export class AllocationPanelComponent extends ShowcaseComponent {
 /**
  * One asset class per card, target against actual, with the drift as a meter.
  *
- * `md-card`, not a `<div>` with a border — `variant="outlined"` is exactly
+ * `awc-card`, not a `<div>` with a border — `variant="outlined"` is exactly
  * what the old hand-rolled `.alloc-row` border was, with the component's
  * density scale, RTL-safe logical padding and state layer included. The class
  * now carries nothing but the internal stack.
  *
- * `md-meter`, not `md-progress-indicator`: this is a STATE (how far from
+ * `awc-meter`, not `awc-progress-indicator`: this is a STATE (how far from
  * target), not an activity. The bar carries the distance and the colour
  * carries the band, while the signed text beside the label carries the
  * direction — colour is never the only signal.
@@ -523,10 +523,10 @@ export class AllocationPanelComponent extends ShowcaseComponent {
     <awc-panel [title]="t('wealth.table.drift')">
       <div class="stack">
         @for (row of rows; track row.assetClass) {
-          <md-card variant="outlined" full-width class="alloc-row">
+          <awc-card variant="outlined" full-width class="alloc-row">
             <div class="alloc-row__head">
               <h3 class="alloc-row__name">{{ t(row.assetClassKey) }}</h3>
-              <md-chip awcChip kind="allocation" [value]="row.status"></md-chip>
+              <awc-chip awcChip kind="allocation" [value]="row.status"></awc-chip>
             </div>
 
             <awc-drift-meter [drift]="row.drift" />
@@ -545,7 +545,7 @@ export class AllocationPanelComponent extends ShowcaseComponent {
                 <bdi awcSigned [value]="row.rebalanceAmount" [compact]="true"></bdi
               ></span>
             </div>
-          </md-card>
+          </awc-card>
         }
       </div>
     </awc-panel>
@@ -581,9 +581,9 @@ export class DriftPanelComponent extends ShowcaseComponent {
   ],
   template: `
     <awc-panel [title]="t('wealth.panel.rebalance')" [subtitle]="t('wealth.panel.rebalanceHint')">
-      <md-chip awcCount [value]="drifted.length" color="warning" ngProjectAs="[actions]"></md-chip>
+      <awc-chip awcCount [value]="drifted.length" color="warning" ngProjectAs="[actions]"></awc-chip>
 
-      <md-button-group
+      <awc-button-group
         class="overview-filters"
         variant="connected"
         selection-mode="single-select"
@@ -593,15 +593,15 @@ export class DriftPanelComponent extends ShowcaseComponent {
         (mdSelectionChange)="changeFilter($event)"
       >
         @for (option of filters; track option.value) {
-          <md-button
+          <awc-button
             [attr.value]="option.value"
             [attr.icon]="option.icon"
             [attr.selected]="filter === option.value ? '' : null"
             [attr.aria-pressed]="filter === option.value"
-            >{{ t(option.labelKey) }}</md-button
+            >{{ t(option.labelKey) }}</awc-button
           >
         }
-      </md-button-group>
+      </awc-button-group>
       <p class="muted overview-result" role="status">
         {{ t('wealth.common.showing', { shown: drifted.length, total: totalDrifted }) }}
       </p>
@@ -615,23 +615,23 @@ export class DriftPanelComponent extends ShowcaseComponent {
       } @else {
         <div class="stack">
           @for (entry of drifted; track entry.household.id) {
-            <md-card variant="outlined" full-width class="alloc-row">
+            <awc-card variant="outlined" full-width class="alloc-row">
               <div class="alloc-row__head">
                 <span class="with-dot">
                   <!-- label names it for assistive tech; name only supplies the
                        initials. A household is not a control and opens
                        nothing, so the avatar is presentational beside the link
                        that does. -->
-                  <md-avatar
+                  <awc-avatar
                     [attr.name]="entry.household.name"
                     [attr.label]="entry.household.name"
                     size="small"
-                  ></md-avatar>
+                  ></awc-avatar>
                   <a class="drill" [routerLink]="appPath(route.household(entry.household.id))">{{
                     entry.household.name
                   }}</a>
                 </span>
-                <md-chip awcChip kind="allocation" [value]="entry.worst.status"></md-chip>
+                <awc-chip awcChip kind="allocation" [value]="entry.worst.status"></awc-chip>
               </div>
 
               <div class="alloc-row__figures">
@@ -648,7 +648,7 @@ export class DriftPanelComponent extends ShowcaseComponent {
                   <span awcNum [value]="entry.driftedCount"></span
                 ></span>
               </div>
-            </md-card>
+            </awc-card>
           }
         </div>
       }
@@ -684,7 +684,7 @@ export class RebalancePanelComponent extends ShowcaseComponent {
  * never had.
  *
  * A custom element's `href` is the BROWSER's link, not the router's:
- * `md-list-item type="link"` renders a real anchor inside its shadow root,
+ * `awc-list-item type="link"` renders a real anchor inside its shadow root,
  * which gives the row a URL to copy and a ⌘-click that opens a tab — but a
  * plain click would walk the whole document out of the SPA. One NATIVE click
  * listener on the list intercepts it: the row is found through
@@ -705,13 +705,13 @@ export class RebalancePanelComponent extends ShowcaseComponent {
           <p>{{ t('wealth.empty.activity') }}</p>
         </div>
       } @else {
-        <!-- md-list, not a hand-rolled ul: the household screen renders this
+        <!-- awc-list, not a hand-rolled ul: the household screen renders this
              same feed as a list, and two views of one entity should not
              disagree about what an activity row looks like. type="link" rather
              than an anchor inside a cell: the household is the only
              destination the row has, so the whole row carries it. -->
-        <md-list [attr.label]="t('wealth.panel.activity')" (click)="open($event)">
-          <md-list-item
+        <awc-list [attr.label]="t('wealth.panel.activity')" (click)="open($event)">
+          <awc-list-item
             expandable
             expanded
             leading-icon="history"
@@ -723,15 +723,15 @@ export class RebalancePanelComponent extends ShowcaseComponent {
             "
           >
             @for (entry of rows; track entry.id) {
-              <!-- Hairlines are interleaved md-dividers — md-list has no
+              <!-- Hairlines are interleaved md-dividers — awc-list has no
                    dividers prop, and the list hides them from assistive tech
                    itself, because a list role may not own a separator.
                    Everything in here is slotted: expanded-content takes a FLAT
-                   run of rows, never a nested md-list chassis. -->
+                   run of rows, never a nested awc-list chassis. -->
               @if (!$first) {
-                <md-divider slot="expanded-content" inset></md-divider>
+                <awc-divider slot="expanded-content" inset></awc-divider>
               }
-              <md-list-item
+              <awc-list-item
                 slot="expanded-content"
                 type="link"
                 [attr.href]="withBase(route.household(entry.householdId))"
@@ -747,10 +747,10 @@ export class RebalancePanelComponent extends ShowcaseComponent {
                   ><time awcDate [value]="entry.date" dateStyle="short"></time> ·
                   {{ entry.actorName }}</span
                 >
-              </md-list-item>
+              </awc-list-item>
             }
-          </md-list-item>
-        </md-list>
+          </awc-list-item>
+        </awc-list>
       }
     </awc-panel>
   `,
@@ -770,7 +770,7 @@ export class ActivityPanelComponent extends ShowcaseComponent {
       .composedPath()
       .find(
         (node): node is HTMLElement =>
-          node instanceof HTMLElement && node.tagName === 'MD-LIST-ITEM',
+          node instanceof HTMLElement && node.tagName === 'AWC-LIST-ITEM',
       );
     // The disclosure header has no href — it falls through here and keeps its
     // own expand/collapse behaviour untouched.
@@ -787,11 +787,11 @@ export class ActivityPanelComponent extends ShowcaseComponent {
 /**
  * The compact-width primary action: one FAB that fans out into three.
  *
- * WHY IT IS COMPACT-ONLY. `md-fab-menu`'s manual is explicit — do not pair a
+ * WHY IT IS COMPACT-ONLY. `awc-fab-menu`'s manual is explicit — do not pair a
  * FAB menu with a toolbar or a navigation rail, and M3 says the same. Above
  * 900px this app HAS a rail, and that rail already carries the one FAB M3
  * allows there. Below 900px `app.css` takes the rail out of the DOM entirely
- * and docks `md-navigation-bar` instead, which is the surface a FAB is
+ * and docks `awc-navigation-bar` instead, which is the surface a FAB is
  * specified to sit beside. So the menu appears exactly where it is legal, and
  * the screen never shows two prominent actions at once. The breakpoint mirrors
  * the one `app.css` uses to swap the rail for the bar — quoted here rather
@@ -821,33 +821,33 @@ export class ActivityPanelComponent extends ShowcaseComponent {
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     @if (compact()) {
-      <md-fab
+      <awc-fab
         id="wealth-overview-quick-actions"
         icon="add"
         [attr.aria-label]="t('wealth.nav.toolbar')"
         style="position: fixed; inset-inline-end: var(--md-sys-spacing-inset-lg, 16px); inset-block-end: calc(var(--awc-dock-height, 0px) + 80px + var(--md-sys-spacing-inset-lg, 16px)); z-index: var(--md-sys-z-index-navigation, 200)"
-      ></md-fab>
+      ></awc-fab>
       <!-- mdClick from an item carries NO detail — the pressed row is
            event.target even from a listener on the menu, because the event
            bubbles and is composed. The route rides on a data attribute rather
-           than a prop: md-fab-menu-item has no value, and dataset reads it
+           than a prop: awc-fab-menu-item has no value, and dataset reads it
            back without coupling to the component. The menu closes itself and
            returns focus to the FAB; calling close() from here is the
            documented anti-pattern. -->
-      <md-fab-menu
+      <awc-fab-menu
         anchor="wealth-overview-quick-actions"
         placement="up"
         [attr.menu-label]="t('wealth.nav.toolbar')"
         (mdClick)="activate($event)"
       >
         @for (action of actions; track action.labelKey) {
-          <md-fab-menu-item
+          <awc-fab-menu-item
             [attr.icon]="action.icon"
             [attr.label]="t(action.labelKey)"
             [attr.data-path]="action.path"
-          ></md-fab-menu-item>
+          ></awc-fab-menu-item>
         }
-      </md-fab-menu>
+      </awc-fab-menu>
     }
   `,
 })
@@ -916,7 +916,7 @@ export class QuickActionsComponent extends ShowcaseComponent implements OnInit, 
       [crumbs]="crumbs"
       [customSkeleton]="true"
     >
-      <md-chip
+      <awc-chip
         ngProjectAs="[aside]"
         variant="assist"
         appearance="outlined"
@@ -925,12 +925,12 @@ export class QuickActionsComponent extends ShowcaseComponent implements OnInit, 
           t('wealth.common.of', { count: totals.householdCount, total: totals.clientCount })
         "
         [attr.title]="t('wealth.kpi.households') + ' / ' + t('wealth.kpi.clients')"
-      ></md-chip>
+      ></awc-chip>
 
       <!-- The body is MOUNTED from the first frame, not swapped in after the
            skeleton beat: the panels own delegated listeners and the charts own
            property bindings, and awc-screen hides the lot under
-           data-placeholder while their lazy md-* chunks load. -->
+           data-placeholder while their lazy awc-* chunks load. -->
       <awc-overview-kpis />
 
       <section class="grid-wide">
@@ -978,7 +978,7 @@ export class QuickActionsComponent extends ShowcaseComponent implements OnInit, 
         </section>
 
         <div class="table-host">
-          <md-card variant="outlined" class="panel" full-width>
+          <awc-card variant="outlined" class="panel" full-width>
             <div class="panel__inner">
               <div class="panel__head">
                 <div class="skel" style="inline-size: 120px; block-size: 16px"></div>
@@ -986,7 +986,7 @@ export class QuickActionsComponent extends ShowcaseComponent implements OnInit, 
               </div>
               <div class="skel" style="inline-size: 100%; block-size: 320px"></div>
             </div>
-          </md-card>
+          </awc-card>
         </div>
 
         <awc-panel-skeleton [lines]="8" />

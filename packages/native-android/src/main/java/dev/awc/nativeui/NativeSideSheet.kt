@@ -48,7 +48,7 @@ import kotlin.math.roundToInt
 /** `--md-side-sheet-container-shape`: a `border-radius` shorthand applied to detached sheets only. */
 typealias AWCSideSheetShape = AWCBottomSheetShape
 
-/** The nine public md-side-sheet hooks (`--md-side-sheet-*`); width fractions resolve against the containing block. */
+/** The nine public awc-side-sheet hooks (`--md-side-sheet-*`); width fractions resolve against the containing block. */
 @Immutable data class AWCSideSheetAppearance(
     val containerColor: String? = null, val containerShape: AWCSideSheetShape? = null, val headlineColor: String? = null, val contentColor: String? = null,
     val scrimColor: String? = null, val dividerColor: String? = null, val iconColor: String? = null,
@@ -69,7 +69,7 @@ typealias AWCSideSheetShape = AWCBottomSheetShape
         o.contentColor ?: contentColor, o.scrimColor ?: scrimColor, o.dividerColor ?: dividerColor, o.iconColor ?: iconColor, o.width ?: width, o.maxWidth ?: maxWidth)
 }
 
-/** The nine md-side-sheet parts (`::part(...)`; the back wrapper has none). */
+/** The nine awc-side-sheet parts (`::part(...)`; the back wrapper has none). */
 enum class AWCSideSheetPart(val source: String) {
     Scrim("scrim"), Container("container"), Header("header"), Headline("headline"), Close("close"),
     DividerTop("divider-top"), DividerBottom("divider-bottom"), Content("content"), Actions("actions")
@@ -77,14 +77,14 @@ enum class AWCSideSheetPart(val source: String) {
 internal val LocalAWCSideSheetAppearance = staticCompositionLocalOf { AWCSideSheetAppearance() }
 internal val LocalAWCSideSheetTargets = staticCompositionLocalOf<Map<String, AWCSideSheetAppearance>> { emptyMap() }
 internal val LocalAWCSideSheetParts = staticCompositionLocalOf<Map<String, AWCModalPartAppearance>> { emptyMap() }
-/** md-side-sheet hooks for every side sheet below, or only the sheet whose `id` property is [id]. */
+/** awc-side-sheet hooks for every side sheet below, or only the sheet whose `id` property is [id]. */
 @Composable fun AWCSideSheetAppearanceScope(appearance: AWCSideSheetAppearance, id: String? = null, content: @Composable () -> Unit) {
     val value = appearance.normalized()
     if (id == null) CompositionLocalProvider(LocalAWCSideSheetAppearance provides LocalAWCSideSheetAppearance.current.merge(value), content = content)
     else { val t = LocalAWCSideSheetTargets.current
         CompositionLocalProvider(LocalAWCSideSheetTargets provides t + (id to (t[id] ?: AWCSideSheetAppearance()).merge(value)), content = content) }
 }
-/** Style one md-side-sheet part (`::part(name)`) for every side sheet below, or only [id]. */
+/** Style one awc-side-sheet part (`::part(name)`) for every side sheet below, or only [id]. */
 @Composable fun AWCSideSheetPartAppearanceScope(part: AWCSideSheetPart, appearance: AWCModalPartAppearance, id: String? = null, content: @Composable () -> Unit) {
     val key = if (id == null) part.source else "$id|${part.source}"
     val parts = LocalAWCSideSheetParts.current
@@ -102,7 +102,7 @@ internal val LocalAWCSideSheetParts = staticCompositionLocalOf<Map<String, AWCMo
     suspend fun whenClosed() { do { delay(16) } while (openState() || exiting()) }
 }
 internal val LocalAWCSideSheetController = staticCompositionLocalOf<AWCSideSheetController?> { null }
-/** Binds [controller] to the md-side-sheet rendered directly below. */
+/** Binds [controller] to the awc-side-sheet rendered directly below. */
 @Composable fun AWCSideSheetControllerScope(controller: AWCSideSheetController, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCSideSheetController provides controller, content = content)
 
@@ -130,7 +130,7 @@ internal class NativeSideSheetState(id: String) {
 }
 
 /**
- * md-side-sheet: `standard` is an inline region in the authored layout (no modal resources, no focus move or trap,
+ * awc-side-sheet: `standard` is an inline region in the authored layout (no modal resources, no focus move or trap,
  * hidden when closed); `modal` is a fixed overlay in the nearest [AWCModalScope] sliding from its logical side.
  * Events: mdOpen/mdClose on every open change; the fallback close emits mdCancel then mdClose in both variants; modal
  * Escape/back and scrim emit mdCancel then mdClose only when `scrimDismissible` (protected Escape is consumed, a
@@ -284,7 +284,7 @@ private fun ModalSideShell(m: AWCSideSheetModel, s: NativeSideSheetState, sessio
             "focus" to if (s.backFocused) "back-button" else if (s.closeFocused) "close-button" else if (s.containerFocused) "container" else "") }
         SideEffect { inspector(m.p.str("id"), values) }
     }
-    Box(Modifier.fillMaxSize().then(if (layer == 1) Modifier.inspectAWCNode(inspection, "", "md-side-sheet") else Modifier)) {
+    Box(Modifier.fillMaxSize().then(if (layer == 1) Modifier.inspectAWCNode(inspection, "", "awc-side-sheet") else Modifier)) {
         val scrimColor = part(AWCSideSheetPart.Scrim).background?.let { awcColor(it, Color.Transparent) } ?: a.scrimColor?.let { awcColor(it, Color.Transparent) } ?: Color(0f, 0f, 0f, .32f)
         if (layer == 0) Box(Modifier.fillMaxSize().drawBehind { drawRect(scrimColor.copy(alpha = scrimColor.alpha * opacity.toFloat())) }
             .then(if (open) Modifier.pointerInput(m.scrimDismissible) {
@@ -382,7 +382,7 @@ private fun SideHeader(m: AWCSideSheetModel, s: NativeSideSheetState, a: AWCSide
             Box(Modifier.inspectAWCNode(inspection, "back", "back").onFocusChanged { s.backFocused = it.hasFocus }) {
                 AWCIconButtonAppearanceScope(icons) {
                     if (slots.registered("back")) slots.Render("back")
-                    else AWCComponent("md-icon-button", mapOf("icon" to "arrow_back", "variant" to "standard", "aria-label" to "Back"), onEvent = { n, _ -> if (n == "mdClick") back() })
+                    else AWCComponent("awc-icon-button", mapOf("icon" to "arrow_back", "variant" to "standard", "aria-label" to "Back"), onEvent = { n, _ -> if (n == "mdClick") back() })
                 }
             }
         }.map { it.measure(loose) }
@@ -391,7 +391,7 @@ private fun SideHeader(m: AWCSideSheetModel, s: NativeSideSheetState, a: AWCSide
                 .onFocusChanged { s.closeFocused = it.hasFocus }) {
                 AWCIconButtonAppearanceScope(icons) {
                     if (slots.registered("close")) slots.Render("close")
-                    else AWCComponent("md-icon-button", mapOf("icon" to "close", "variant" to "standard", "aria-label" to "Close side sheet"), onEvent = { n, _ -> if (n == "mdClick") close() })
+                    else AWCComponent("awc-icon-button", mapOf("icon" to "close", "variant" to "standard", "aria-label" to "Close side sheet"), onEvent = { n, _ -> if (n == "mdClick") close() })
                 }
             }
         }.map { it.measure(loose) }
@@ -443,10 +443,10 @@ private fun SideActions(slots: ModalSlots, p: AWCModalPartAppearance, d: Double,
 
 /**
  * The parity renderer presents in the nearest [AWCModalScope] (viewport, owner stack, focus trap, key routing). Outside
- * one, `md-side-sheet` keeps the previous presentation (platform dialog window, preview capture), so hosts that have not
+ * one, `awc-side-sheet` keeps the previous presentation (platform dialog window, preview capture), so hosts that have not
  * installed a modal scope are unchanged.
  */
 @Composable
 internal fun NativeSideSheet(p: Props, onEvent: EventSink, slot: Slot?) {
-    if (LocalAWCModalSession.current != null) NativeSideSheetRenderer(p, onEvent, slot) else OverlayComponent("md-side-sheet", p, onEvent, slot)
+    if (LocalAWCModalSession.current != null) NativeSideSheetRenderer(p, onEvent, slot) else OverlayComponent("awc-side-sheet", p, onEvent, slot)
 }

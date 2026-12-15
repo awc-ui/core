@@ -4,7 +4,7 @@
   The route outlet in `App.vue` renders a different component per route, so
   everything inside the outlet is unmounted and rebuilt on every click. When
   the app bar and the rail lived inside each screen (the credit-risk builds'
-  arrangement), that meant a BRAND NEW `md-navigation-rail` on each navigation —
+  arrangement), that meant a BRAND NEW `awc-navigation-rail` on each navigation —
   and a new element has nothing to animate FROM, so the active indicator jumped
   to its destination instead of sliding, and the rail's expand/collapse width
   transition never ran either. So this frame wraps the outlet, is rendered

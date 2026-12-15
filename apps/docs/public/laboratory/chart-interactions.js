@@ -4,7 +4,7 @@ const days = Object.fromEntries(['Monday', 'Tuesday', 'Wednesday', 'Thursday', '
   .map(day => [day.slice(0, 3), day]));
 
 export function prepareChartVariant(example) {
-  if (example.tag !== 'md-area-chart' || example.id !== 'md-area-chart--fan-forecast') return example;
+  if (example.tag !== 'awc-area-chart' || example.id !== 'md-area-chart--fan-forecast') return example;
 
   const actual = [18.7, 19.1, 20.4, 21.6, 19.8, 19.4, 19.9, 21.7];
   const forecast = [21.6, 24.9, 23.4, 24.2, 24.5, 26.1, 27.2, 27.6];
@@ -37,9 +37,9 @@ function element(doc, tag, css, text) {
 function chartTooltip(node, ctx) {
   const doc = node.ownerDocument;
   const rows = ctx.series;
-  const pie = node.localName === 'md-pie-chart';
-  const area = node.localName === 'md-area-chart';
-  const bar = node.localName === 'md-bar-chart';
+  const pie = node.localName === 'awc-pie-chart';
+  const area = node.localName === 'awc-area-chart';
+  const bar = node.localName === 'awc-bar-chart';
   const hasTotal = area || bar;
   if (pie && !rows[0]) return undefined;
 
@@ -133,7 +133,7 @@ function bindEventLog(node, events) {
     'No events yet. Interact with the chart to see its event payloads.');
   log.setAttribute('role', 'log');
   if (!existing) {
-    if (node.localName === 'md-sparkline') node.after(log);
+    if (node.localName === 'awc-sparkline') node.after(log);
     else {
       log.slot = 'footer';
       node.append(log);

@@ -17,12 +17,12 @@ optional icon and headline, a scrim, focus trapping, and an actions row you
 populate yourself.
 
 <ComponentDemo
-  html={`<md-button variant="filled" onclick="document.getElementById('demo-dialog-basic').show()">Open dialog</md-button>
-<md-dialog id="demo-dialog-basic" headline="Discard draft?">
+  html={`<awc-button variant="filled" onclick="document.getElementById('demo-dialog-basic').show()">Open dialog</awc-button>
+<awc-dialog id="demo-dialog-basic" headline="Discard draft?">
   <p style="margin: 0;">Your changes will be lost.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-basic').close()">Cancel</md-button>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-basic').close()">Discard</md-button>
-</md-dialog>`}
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-basic').close()">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-basic').close()">Discard</awc-button>
+</awc-dialog>`}
   label="Live preview"
   storyId="containment-dialog--playground"
 />
@@ -35,7 +35,7 @@ page it lives on.
 
 ## Install
 
-<ComponentSetup tag="md-dialog" example="" />
+<ComponentSetup tag="awc-dialog" example="" />
 
 ## When to use
 
@@ -49,13 +49,13 @@ page it lives on.
 
 | Situation | Use instead |
 |---|---|
-| Low- or medium-priority information | [`md-snackbar`](/components/snackbar/) |
-| A brief confirmation of something that already happened | [`md-snackbar`](/components/snackbar/) |
-| Explaining a control | [`md-tooltip`](/components/tooltip/) |
-| Supplementary content, mobile | [`md-bottom-sheet`](/components/bottom-sheet/) |
-| Supplementary content, desktop | [`md-side-sheet`](/components/side-sheet/) |
-| A list of actions from a trigger | [`md-menu`](/components/menu/) |
-| Content that could just live on the page | A page or [`md-card`](/components/card/) |
+| Low- or medium-priority information | [`awc-snackbar`](/components/snackbar/) |
+| A brief confirmation of something that already happened | [`awc-snackbar`](/components/snackbar/) |
+| Explaining a control | [`awc-tooltip`](/components/tooltip/) |
+| Supplementary content, mobile | [`awc-bottom-sheet`](/components/bottom-sheet/) |
+| Supplementary content, desktop | [`awc-side-sheet`](/components/side-sheet/) |
+| A list of actions from a trigger | [`awc-menu`](/components/menu/) |
+| Content that could just live on the page | A page or [`awc-card`](/components/card/) |
 | Field-level validation errors | Inline error text on the field |
 
 ## Actions are yours
@@ -66,7 +66,7 @@ slotted buttons win, so don't set both and expect them to merge.
 
 :::danger[Button order matters and the component won't fix it]
 M3 puts dismissive actions to the **leading** side of confirming actions.
-`md-dialog` renders your slotted buttons in DOM order and never reorders them —
+`awc-dialog` renders your slotted buttons in DOM order and never reorders them —
 "Cancel" before "Discard" is on you. Because leading is logical, the pair
 mirrors correctly under `dir="rtl"` automatically; don't hardcode a side.
 :::
@@ -76,29 +76,29 @@ dismissive actions are *never* disabled. That is your logic, not the
 component's.
 
 <ComponentDemo
-  html={`<md-button variant="filled" onclick="document.getElementById('demo-dialog-slotted').show()">Slotted actions</md-button>
-<md-button variant="outlined" onclick="document.getElementById('demo-dialog-fallback').show()">Fallback actions</md-button>
+  html={`<awc-button variant="filled" onclick="document.getElementById('demo-dialog-slotted').show()">Slotted actions</awc-button>
+<awc-button variant="outlined" onclick="document.getElementById('demo-dialog-fallback').show()">Fallback actions</awc-button>
 
-<md-dialog id="demo-dialog-slotted" headline="Discard draft?">
+<awc-dialog id="demo-dialog-slotted" headline="Discard draft?">
   <p style="margin: 0;">Both buttons are mine. Dismissive first in DOM order, confirming second — the component renders them exactly as written.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-slotted').close()">Cancel</md-button>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-slotted').close()">Discard</md-button>
-</md-dialog>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-slotted').close()">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-slotted').close()">Discard</awc-button>
+</awc-dialog>
 
-<md-dialog id="demo-dialog-fallback" headline="Leave without saving?" cancel-label="Stay" ok-label="Leave">
+<awc-dialog id="demo-dialog-fallback" headline="Leave without saving?" cancel-label="Stay" ok-label="Leave">
   <p style="margin: 0;">Nothing is slotted into <code>actions</code>, so the built-in pair renders instead — named by <code>cancel-label</code> and <code>ok-label</code>. Both close the dialog; the cancel one also fires <code>mdCancel</code>.</p>
-</md-dialog>`}
+</awc-dialog>`}
   htmlForCode={`<!-- You supply the pair: dismissive first, confirming second -->
-<md-dialog headline="Discard draft?">
+<awc-dialog headline="Discard draft?">
   <p>Your changes will be lost.</p>
-  <md-button slot="actions" variant="text">Cancel</md-button>
-  <md-button slot="actions" variant="filled">Discard</md-button>
-</md-dialog>
+  <awc-button slot="actions" variant="text">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled">Discard</awc-button>
+</awc-dialog>
 
 <!-- Nothing slotted: the built-in pair renders, named by cancel-label / ok-label -->
-<md-dialog headline="Leave without saving?" cancel-label="Stay" ok-label="Leave">
+<awc-dialog headline="Leave without saving?" cancel-label="Stay" ok-label="Leave">
   <p>Your changes will be lost.</p>
-</md-dialog>`}
+</awc-dialog>`}
   label="Slotted actions versus the built-in fallback pair"
   storyId="containment-dialog--basic-dialog"
 />
@@ -112,17 +112,17 @@ The [basic-dialog story](/storybook/?path=/story/containment-dialog--basic-dialo
 is the same shape without the icon.
 
 <ComponentDemo
-  html={`<md-button variant="tonal" onclick="document.getElementById('demo-dialog-icon').show()">Delete permanently</md-button>
-<md-dialog id="demo-dialog-icon" headline="Delete 3 files?" icon="delete">
+  html={`<awc-button variant="tonal" onclick="document.getElementById('demo-dialog-icon').show()">Delete permanently</awc-button>
+<awc-dialog id="demo-dialog-icon" headline="Delete 3 files?" icon="delete">
   <p style="margin: 0;">This cannot be undone.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-icon').close()">Cancel</md-button>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-icon').close()">Delete</md-button>
-</md-dialog>
-<md-button variant="tonal" onclick="document.getElementById('demo-dialog-ack').show()">Show update notice</md-button>
-<md-dialog id="demo-dialog-ack" headline="Update installed" icon="check_circle">
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-icon').close()">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-icon').close()">Delete</awc-button>
+</awc-dialog>
+<awc-button variant="tonal" onclick="document.getElementById('demo-dialog-ack').show()">Show update notice</awc-button>
+<awc-dialog id="demo-dialog-ack" headline="Update installed" icon="check_circle">
   <p style="margin: 0;">Version 2.4 is now active.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-ack').close()">Got it</md-button>
-</md-dialog>`}
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-ack').close()">Got it</awc-button>
+</awc-dialog>`}
   label="Icon header, and an acknowledgement-only dialog"
   storyId="containment-dialog--with-icon"
 />
@@ -136,14 +136,14 @@ no sense when nothing was proposed.
 a custom glyph or an SVG.
 
 <ComponentDemo
-  html={`<md-button variant="tonal" onclick="document.getElementById('demo-dialog-svgicon').show()">Slotted icon</md-button>
+  html={`<awc-button variant="tonal" onclick="document.getElementById('demo-dialog-svgicon').show()">Slotted icon</awc-button>
 
-<md-dialog id="demo-dialog-svgicon" headline="Reset your workspace?">
+<awc-dialog id="demo-dialog-svgicon" headline="Reset your workspace?">
   <svg slot="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
   <p style="margin: 0;">Every panel returns to its default position. Saved layouts are untouched.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-svgicon').close()">Cancel</md-button>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-svgicon').close()">Reset</md-button>
-</md-dialog>`}
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-svgicon').close()">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-svgicon').close()">Reset</awc-button>
+</awc-dialog>`}
   label="An SVG in the icon slot"
   storyId="containment-dialog--slotted-icon"
 />
@@ -155,12 +155,12 @@ dialog. Turn it off for destructive confirmations, where an accidental
 click-away shouldn't decide anything.
 
 <ComponentDemo
-  html={`<md-button variant="filled" onclick="document.getElementById('demo-dialog-strict').show()">Reset account</md-button>
-<md-dialog id="demo-dialog-strict" headline="Reset this account?" icon="warning" scrim-dismissible="false">
+  html={`<awc-button variant="filled" onclick="document.getElementById('demo-dialog-strict').show()">Reset account</awc-button>
+<awc-dialog id="demo-dialog-strict" headline="Reset this account?" icon="warning" scrim-dismissible="false">
   <p style="margin: 0;">Every setting returns to its default. Clicking outside will not dismiss this dialog.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-strict').close()">Cancel</md-button>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-strict').close()">Reset</md-button>
-</md-dialog>`}
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-strict').close()">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-strict').close()">Reset</awc-button>
+</awc-dialog>`}
   label="Scrim dismissal turned off"
   storyId="containment-dialog--non-dismissible"
 />
@@ -175,27 +175,27 @@ without them a scrolled body runs visually into the headline and the actions
 row.
 
 <ComponentDemo
-  html={`<md-button variant="outlined" onclick="document.getElementById('demo-dialog-divider').show()">Open terms (basic)</md-button>
-<md-button variant="outlined" onclick="document.getElementById('demo-dialog-divider-full').show()">Open terms (full-screen)</md-button>
+  html={`<awc-button variant="outlined" onclick="document.getElementById('demo-dialog-divider').show()">Open terms (basic)</awc-button>
+<awc-button variant="outlined" onclick="document.getElementById('demo-dialog-divider-full').show()">Open terms (full-screen)</awc-button>
 
-<md-dialog id="demo-dialog-divider" headline="Terms of service" divider>
+<awc-dialog id="demo-dialog-divider" headline="Terms of service" divider>
   <p style="margin: 0 0 12px;">A basic dialog takes <code>divider</code> only — the rule sits above the actions row.</p>
   <p style="margin: 0 0 12px;">Section 1. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
   <p style="margin: 0 0 12px;">Section 2. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
   <p style="margin: 0 0 12px;">Section 3. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
   <p style="margin: 0;">Section 4. Duis aute irure dolor in reprehenderit in voluptate velit.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-divider').close()">Decline</md-button>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-divider').close()">Accept</md-button>
-</md-dialog>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-divider').close()">Decline</awc-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-divider').close()">Accept</awc-button>
+</awc-dialog>
 
-<md-dialog id="demo-dialog-divider-full" fullscreen headline="Terms of service" close-label="Close" header-divider divider>
+<awc-dialog id="demo-dialog-divider-full" fullscreen headline="Terms of service" close-label="Close" header-divider divider>
   <p style="margin: 0 0 12px;">Full-screen is where <code>header-divider</code> renders — a rule under the app bar, plus the content rule from <code>divider</code>.</p>
   <p style="margin: 0 0 12px;">Section 1. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
   <p style="margin: 0 0 12px;">Section 2. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
   <p style="margin: 0;">Section 3. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-divider-full').close()">Decline</md-button>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-divider-full').close()">Accept</md-button>
-</md-dialog>`}
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-divider-full').close()">Decline</awc-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-divider-full').close()">Accept</awc-button>
+</awc-dialog>`}
   label="Content rule on a basic dialog, header plus content rules on a full-screen one"
   storyId="containment-dialog--with-divider"
 />
@@ -212,21 +212,21 @@ the content area.
 :::
 
 <ComponentDemo
-  html={`<md-button variant="filled" onclick="document.getElementById('demo-dialog-full').show()">New event</md-button>
-<md-dialog id="demo-dialog-full" fullscreen headline="New event" close-label="Close">
+  html={`<awc-button variant="filled" onclick="document.getElementById('demo-dialog-full').show()">New event</awc-button>
+<awc-dialog id="demo-dialog-full" fullscreen headline="New event" close-label="Close">
   <h2 style="margin: 0 0 12px; font-size: 20px;">Create a calendar event</h2>
   <p style="margin: 0;">Long headlines belong here in the body, not in the app bar.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-full').close()">Cancel</md-button>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-full').close()">Create</md-button>
-</md-dialog>`}
-  htmlForCode={`<md-button variant="filled" id="new-event">New event</md-button>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-full').close()">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-full').close()">Create</awc-button>
+</awc-dialog>`}
+  htmlForCode={`<awc-button variant="filled" id="new-event">New event</awc-button>
 
-<md-dialog id="event" fullscreen headline="New event" close-label="Close">
+<awc-dialog id="event" fullscreen headline="New event" close-label="Close">
   <h2>Create a calendar event</h2>
-  <md-text-field label="Title"></md-text-field>
-  <md-button slot="actions" variant="text" data-close>Cancel</md-button>
-  <md-button slot="actions" variant="filled" disabled>Create</md-button>
-</md-dialog>
+  <awc-text-field label="Title"></awc-text-field>
+  <awc-button slot="actions" variant="text" data-close>Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" disabled>Create</awc-button>
+</awc-dialog>
 
 <script type="module">
   const dialog = document.getElementById('event');
@@ -251,12 +251,12 @@ property; a scrim dismissal or Escape changes it without going through your
 button.
 
 <ComponentDemo
-  html={`<md-button variant="filled" onclick="document.getElementById('demo-dialog-ctl').open = true">Open by setting open = true</md-button>
+  html={`<awc-button variant="filled" onclick="document.getElementById('demo-dialog-ctl').open = true">Open by setting open = true</awc-button>
 
-<md-dialog id="demo-dialog-ctl" headline="Driven by the prop">
+<awc-dialog id="demo-dialog-ctl" headline="Driven by the prop">
   <p style="margin: 0;">This dialog was opened by assigning <code>open</code>, not by calling <code>show()</code> — and the action below closes it the same way.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-ctl').open = false">Set open = false</md-button>
-</md-dialog>`}
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-ctl').open = false">Set open = false</awc-button>
+</awc-dialog>`}
   label="Opened and closed through the open prop"
   storyId="containment-dialog--controlled-state"
 />
@@ -305,15 +305,15 @@ close it four different ways; the log records what fired.
 
 <ComponentDemo
   html={`<div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-  <md-button id="dlg-ev-open" variant="filled">Open the dialog</md-button>
-  <md-button id="dlg-ev-clear" variant="text">Clear log</md-button>
+  <awc-button id="dlg-ev-open" variant="filled">Open the dialog</awc-button>
+  <awc-button id="dlg-ev-clear" variant="text">Clear log</awc-button>
 </div>
 
-<md-dialog id="dlg-ev" headline="Discard draft?" icon="delete">
+<awc-dialog id="dlg-ev" headline="Discard draft?" icon="delete">
   <p style="margin: 0;">Close me with Discard, with Cancel, with Escape, or by clicking the scrim — then read the log underneath.</p>
-  <md-button slot="actions" variant="text" data-dlg-close>Cancel</md-button>
-  <md-button slot="actions" variant="filled" data-dlg-close>Discard</md-button>
-</md-dialog>
+  <awc-button slot="actions" variant="text" data-dlg-close>Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" data-dlg-close>Discard</awc-button>
+</awc-dialog>
 
 <output id="dlg-ev-log" style="display:block; margin-block-start:16px; min-block-size:4.2em; white-space:pre-line; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Nothing yet. Open the dialog, then dismiss it.</output>`}
   script={`
@@ -351,13 +351,13 @@ close it four different ways; the log records what fired.
     });
   `}
   label="Every close path, logged — mdCancel only fires for a dismissal"
-  htmlCode={`<md-button id="open" variant="filled">Open the dialog</md-button>
+  htmlCode={`<awc-button id="open" variant="filled">Open the dialog</awc-button>
 
-<md-dialog id="confirm" headline="Discard draft?" icon="delete">
+<awc-dialog id="confirm" headline="Discard draft?" icon="delete">
   <p>Your changes will be lost.</p>
-  <md-button slot="actions" variant="text" data-close>Cancel</md-button>
-  <md-button slot="actions" variant="filled" data-close>Discard</md-button>
-</md-dialog>
+  <awc-button slot="actions" variant="text" data-close>Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" data-close>Discard</awc-button>
+</awc-dialog>
 
 <script type="module">
   const dialog = document.getElementById('confirm');
@@ -401,9 +401,9 @@ export function DiscardDialog() {
 @Component({
   selector: 'app-discard-dialog',
   template: \`
-    <md-button variant="filled" (mdClick)="open = true">Open the dialog</md-button>
+    <awc-button variant="filled" (mdClick)="open = true">Open the dialog</awc-button>
 
-    <md-dialog
+    <awc-dialog
       [open]="open"
       headline="Discard draft?"
       icon="delete"
@@ -412,9 +412,9 @@ export function DiscardDialog() {
       (mdClose)="open = false"
     >
       <p>Your changes will be lost.</p>
-      <md-button slot="actions" variant="text" (mdClick)="open = false">Cancel</md-button>
-      <md-button slot="actions" variant="filled" (mdClick)="open = false">Discard</md-button>
-    </md-dialog>
+      <awc-button slot="actions" variant="text" (mdClick)="open = false">Cancel</awc-button>
+      <awc-button slot="actions" variant="filled" (mdClick)="open = false">Discard</awc-button>
+    </awc-dialog>
   \`,
 })
 export class DiscardDialogComponent {
@@ -430,9 +430,9 @@ const log = (what: string) => console.log(what);
 </script>
 
 <template>
-  <md-button variant="filled" @mdClick="open = true">Open the dialog</md-button>
+  <awc-button variant="filled" @mdClick="open = true">Open the dialog</awc-button>
 
-  <md-dialog
+  <awc-dialog
     :open="open"
     headline="Discard draft?"
     icon="delete"
@@ -441,18 +441,18 @@ const log = (what: string) => console.log(what);
     @mdClose="open = false"
   >
     <p>Your changes will be lost.</p>
-    <md-button slot="actions" variant="text" @mdClick="open = false">Cancel</md-button>
-    <md-button slot="actions" variant="filled" @mdClick="open = false">Discard</md-button>
-  </md-dialog>
+    <awc-button slot="actions" variant="text" @mdClick="open = false">Cancel</awc-button>
+    <awc-button slot="actions" variant="filled" @mdClick="open = false">Discard</awc-button>
+  </awc-dialog>
 </template>`}
   svelte={`<script lang="ts">
   let open = false;
   const log = (what: string) => console.log(what);
 </script>
 
-<md-button variant="filled" on:mdClick={() => (open = true)}>Open the dialog</md-button>
+<awc-button variant="filled" on:mdClick={() => (open = true)}>Open the dialog</awc-button>
 
-<md-dialog
+<awc-dialog
   {open}
   headline="Discard draft?"
   icon="delete"
@@ -461,22 +461,22 @@ const log = (what: string) => console.log(what);
   on:mdClose={() => (open = false)}
 >
   <p>Your changes will be lost.</p>
-  <md-button slot="actions" variant="text" on:mdClick={() => (open = false)}>Cancel</md-button>
-  <md-button slot="actions" variant="filled" on:mdClick={() => (open = false)}>Discard</md-button>
-</md-dialog>`}
+  <awc-button slot="actions" variant="text" on:mdClick={() => (open = false)}>Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" on:mdClick={() => (open = false)}>Discard</awc-button>
+</awc-dialog>`}
 />
 
 That same wiring inside a real destructive confirmation — click-away turned off,
 `open` owned by your state, and the discard branch doing actual work:
 
 <TechnologyTabs
-  html={`<md-button id="trigger" variant="filled">Discard draft</md-button>
+  html={`<awc-button id="trigger" variant="filled">Discard draft</awc-button>
 
-<md-dialog id="confirm" headline="Discard draft?" icon="delete" scrim-dismissible="false">
+<awc-dialog id="confirm" headline="Discard draft?" icon="delete" scrim-dismissible="false">
   <p>Your changes will be lost.</p>
-  <md-button slot="actions" variant="text" id="cancel">Cancel</md-button>
-  <md-button slot="actions" variant="filled" id="discard">Discard</md-button>
-</md-dialog>
+  <awc-button slot="actions" variant="text" id="cancel">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" id="discard">Discard</awc-button>
+</awc-dialog>
 
 <script type="module">
   const dlg = document.getElementById('confirm');
@@ -523,9 +523,9 @@ export function DiscardConfirm({ onDiscard }: { onDiscard: () => void }) {
 @Component({
   selector: 'app-discard-confirm',
   template: \`
-    <md-button variant="filled" (click)="open = true">Discard draft</md-button>
+    <awc-button variant="filled" (click)="open = true">Discard draft</awc-button>
 
-    <md-dialog
+    <awc-dialog
       [open]="open"
       headline="Discard draft?"
       icon="delete"
@@ -534,9 +534,9 @@ export function DiscardConfirm({ onDiscard }: { onDiscard: () => void }) {
       (mdClose)="open = false"
     >
       <p>Your changes will be lost.</p>
-      <md-button slot="actions" variant="text" (mdClick)="open = false">Cancel</md-button>
-      <md-button slot="actions" variant="filled" (mdClick)="discard()">Discard</md-button>
-    </md-dialog>
+      <awc-button slot="actions" variant="text" (mdClick)="open = false">Cancel</awc-button>
+      <awc-button slot="actions" variant="filled" (mdClick)="discard()">Discard</awc-button>
+    </awc-dialog>
   \`,
 })
 export class DiscardConfirmComponent {
@@ -551,9 +551,9 @@ const open = ref(false);
 </script>
 
 <template>
-  <md-button variant="filled" @click="open = true">Discard draft</md-button>
+  <awc-button variant="filled" @click="open = true">Discard draft</awc-button>
 
-  <md-dialog
+  <awc-dialog
     :open="open"
     headline="Discard draft?"
     icon="delete"
@@ -562,17 +562,17 @@ const open = ref(false);
     @mdClose="open = false"
   >
     <p>Your changes will be lost.</p>
-    <md-button slot="actions" variant="text" @mdClick="open = false">Cancel</md-button>
-    <md-button slot="actions" variant="filled" @mdClick="open = false">Discard</md-button>
-  </md-dialog>
+    <awc-button slot="actions" variant="text" @mdClick="open = false">Cancel</awc-button>
+    <awc-button slot="actions" variant="filled" @mdClick="open = false">Discard</awc-button>
+  </awc-dialog>
 </template>`}
   svelte={`<script lang="ts">
   let open = false;
 </script>
 
-<md-button variant="filled" on:click={() => (open = true)}>Discard draft</md-button>
+<awc-button variant="filled" on:click={() => (open = true)}>Discard draft</awc-button>
 
-<md-dialog
+<awc-dialog
   {open}
   headline="Discard draft?"
   icon="delete"
@@ -581,9 +581,9 @@ const open = ref(false);
   on:mdClose={() => (open = false)}
 >
   <p>Your changes will be lost.</p>
-  <md-button slot="actions" variant="text" on:mdClick={() => (open = false)}>Cancel</md-button>
-  <md-button slot="actions" variant="filled" on:mdClick={() => (open = false)}>Discard</md-button>
-</md-dialog>`}
+  <awc-button slot="actions" variant="text" on:mdClick={() => (open = false)}>Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" on:mdClick={() => (open = false)}>Discard</awc-button>
+</awc-dialog>`}
 />
 
 ## API Reference
@@ -620,21 +620,21 @@ actions and never reaches the page behind the scrim. Press `Escape` and focus
 lands back on the button you pressed — the component does that itself.
 
 <ComponentDemo
-  html={`<md-button variant="filled" onclick="document.getElementById('demo-dialog-a11y').show()">Open, then press Tab</md-button>
+  html={`<awc-button variant="filled" onclick="document.getElementById('demo-dialog-a11y').show()">Open, then press Tab</awc-button>
 
-<md-dialog id="demo-dialog-a11y" headline="Rename project" icon="edit">
+<awc-dialog id="demo-dialog-a11y" headline="Rename project" icon="edit">
   <p style="margin: 0 0 16px;">The field and both buttons are the whole tab cycle. Nothing behind the scrim is reachable.</p>
-  <md-text-field label="Project name" value="Untitled"></md-text-field>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-a11y').close()">Cancel</md-button>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-a11y').close()">Rename</md-button>
-</md-dialog>`}
-  htmlForCode={`<md-button variant="filled" id="rename">Rename project</md-button>
+  <awc-text-field label="Project name" value="Untitled"></awc-text-field>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-a11y').close()">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-a11y').close()">Rename</awc-button>
+</awc-dialog>`}
+  htmlForCode={`<awc-button variant="filled" id="rename">Rename project</awc-button>
 
-<md-dialog id="rename-dialog" headline="Rename project" icon="edit">
-  <md-text-field label="Project name" value="Untitled"></md-text-field>
-  <md-button slot="actions" variant="text" data-close>Cancel</md-button>
-  <md-button slot="actions" variant="filled" data-close>Rename</md-button>
-</md-dialog>
+<awc-dialog id="rename-dialog" headline="Rename project" icon="edit">
+  <awc-text-field label="Project name" value="Untitled"></awc-text-field>
+  <awc-button slot="actions" variant="text" data-close>Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" data-close>Rename</awc-button>
+</awc-dialog>
 
 <script type="module">
   const trigger = document.getElementById('rename');
@@ -654,7 +654,7 @@ lands back on the button you pressed — the component does that itself.
 />
 
 The trap reaches *into* slotted custom elements: the `<input>` inside
-`md-text-field` is a real tab stop even though it lives behind a shadow
+`awc-text-field` is a real tab stop even though it lives behind a shadow
 boundary. `role` follows the variant — a basic dialog is an `alertdialog`, a
 `fullscreen` one is a plain `dialog`.
 
@@ -670,35 +670,35 @@ covers narrow viewports.
 automatically. Don't hardcode a side. See [RTL](/behaviour/rtl/).
 
 ```html
-<md-dialog dir="rtl" headline="حذف الملف؟" icon="delete">
-  <md-button slot="actions" variant="text">إلغاء</md-button>
-  <md-button slot="actions" variant="filled">حذف</md-button>
-</md-dialog>
+<awc-dialog dir="rtl" headline="حذف الملف؟" icon="delete">
+  <awc-button slot="actions" variant="text">إلغاء</awc-button>
+  <awc-button slot="actions" variant="filled">حذف</awc-button>
+</awc-dialog>
 ```
 
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div style="display:flex;flex-wrap:wrap;gap:12px;">
-    <md-button variant="filled" onclick="document.getElementById('demo-dialog-ltr').show()">Delete file</md-button>
+    <awc-button variant="filled" onclick="document.getElementById('demo-dialog-ltr').show()">Delete file</awc-button>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" style="display:flex;flex-wrap:wrap;gap:12px;">
-    <md-button variant="filled" onclick="document.getElementById('demo-dialog-rtl').show()">حذف الملف</md-button>
+    <awc-button variant="filled" onclick="document.getElementById('demo-dialog-rtl').show()">حذف الملف</awc-button>
   </div>
 </div>
 
-<md-dialog id="demo-dialog-ltr" headline="Delete file?" icon="delete">
+<awc-dialog id="demo-dialog-ltr" headline="Delete file?" icon="delete">
   <p style="margin: 0;">This cannot be undone.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-ltr').close()">Cancel</md-button>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-ltr').close()">Delete</md-button>
-</md-dialog>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-ltr').close()">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-ltr').close()">Delete</awc-button>
+</awc-dialog>
 
-<md-dialog id="demo-dialog-rtl" dir="rtl" headline="حذف الملف؟" icon="delete">
+<awc-dialog id="demo-dialog-rtl" dir="rtl" headline="حذف الملف؟" icon="delete">
   <p style="margin: 0;">لا يمكن التراجع عن هذا الإجراء.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-rtl').close()">إلغاء</md-button>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-rtl').close()">حذف</md-button>
-</md-dialog>`}
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-rtl').close()">إلغاء</awc-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-rtl').close()">حذف</awc-button>
+</awc-dialog>`}
   label="Same markup, dir=ltr vs dir=rtl"
   storyId="containment-dialog--rtl"
 />
@@ -717,25 +717,25 @@ ends up where the dismissive one belongs.
 <div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">correct</span>
   <div dir="rtl" style="display:flex;flex-wrap:wrap;gap:12px;">
-    <md-button variant="filled" onclick="document.getElementById('demo-dialog-rtl-right').show()">DOM order only</md-button>
+    <awc-button variant="filled" onclick="document.getElementById('demo-dialog-rtl-right').show()">DOM order only</awc-button>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">wrong</span>
   <div dir="rtl" style="display:flex;flex-wrap:wrap;gap:12px;">
-    <md-button variant="outlined" onclick="document.getElementById('demo-dialog-rtl-wrong').show()">Hardcoded row-reverse</md-button>
+    <awc-button variant="outlined" onclick="document.getElementById('demo-dialog-rtl-wrong').show()">Hardcoded row-reverse</awc-button>
   </div>
 </div>
 
-<md-dialog id="demo-dialog-rtl-right" dir="rtl" headline="حذف الملف؟" icon="delete">
+<awc-dialog id="demo-dialog-rtl-right" dir="rtl" headline="حذف الملف؟" icon="delete">
   <p style="margin: 0;">الإجراء الرافض في الجهة الأمامية — تلقائياً.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-rtl-right').close()">إلغاء</md-button>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-rtl-right').close()">حذف</md-button>
-</md-dialog>
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-rtl-right').close()">إلغاء</awc-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-rtl-right').close()">حذف</awc-button>
+</awc-dialog>
 
-<md-dialog id="demo-dialog-rtl-wrong" dir="rtl" headline="حذف الملف؟" icon="delete">
+<awc-dialog id="demo-dialog-rtl-wrong" dir="rtl" headline="حذف الملف؟" icon="delete">
   <p style="margin: 0;">نفس ترتيب العناصر، لكن الصف مقلوب يدوياً — والنتيجة خاطئة.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-rtl-wrong').close()">إلغاء</md-button>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-rtl-wrong').close()">حذف</md-button>
-</md-dialog>`}
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-rtl-wrong').close()">إلغاء</awc-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-rtl-wrong').close()">حذف</awc-button>
+</awc-dialog>`}
   label="Correct vs hardcoded — both under dir=rtl"
 />
 
@@ -750,22 +750,22 @@ visible in one place:
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">default</span>
-  <div style="display:flex;flex-wrap:wrap;gap:12px;"><md-button variant="filled" onclick="document.getElementById('demo-dlg-d0').show()">Open default</md-button></div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;"><awc-button variant="filled" onclick="document.getElementById('demo-dlg-d0').show()">Open default</awc-button></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
-  <div style="display:flex;flex-wrap:wrap;gap:12px;"><md-button variant="outlined" onclick="document.getElementById('demo-dlg-d1').show()">Open rung -1</md-button></div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;"><awc-button variant="outlined" onclick="document.getElementById('demo-dlg-d1').show()">Open rung -1</awc-button></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-  <div style="display:flex;flex-wrap:wrap;gap:12px;"><md-button variant="outlined" onclick="document.getElementById('demo-dlg-d2').show()">Open rung -2</md-button></div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;"><awc-button variant="outlined" onclick="document.getElementById('demo-dlg-d2').show()">Open rung -2</awc-button></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
-  <div style="display:flex;flex-wrap:wrap;gap:12px;"><md-button variant="outlined" onclick="document.getElementById('demo-dlg-d3').show()">Open rung -3</md-button></div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;"><awc-button variant="outlined" onclick="document.getElementById('demo-dlg-d3').show()">Open rung -3</awc-button></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <div style="display:flex;flex-wrap:wrap;gap:12px;"><md-button variant="outlined" onclick="document.getElementById('demo-dlg-d4').show()">Open rung -4</md-button></div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;"><awc-button variant="outlined" onclick="document.getElementById('demo-dlg-d4').show()">Open rung -4</awc-button></div>
 </div>
 
-<md-dialog id="demo-dlg-d0" headline="Default density"><p style="margin:0;">Inset, headline size, corner radius and the actions row all taper together.</p><md-button slot="actions" variant="text" onclick="document.getElementById('demo-dlg-d0').close()">Close</md-button></md-dialog>
-<md-dialog id="demo-dlg-d1" density="-1" headline="Density -1"><p style="margin:0;">Inset, headline size, corner radius and the actions row all taper together.</p><md-button slot="actions" variant="text" onclick="document.getElementById('demo-dlg-d1').close()">Close</md-button></md-dialog>
-<md-dialog id="demo-dlg-d2" density="-2" headline="Density -2"><p style="margin:0;">Inset, headline size, corner radius and the actions row all taper together.</p><md-button slot="actions" variant="text" onclick="document.getElementById('demo-dlg-d2').close()">Close</md-button></md-dialog>
-<md-dialog id="demo-dlg-d3" density="-3" headline="Density -3"><p style="margin:0;">Inset, headline size, corner radius and the actions row all taper together.</p><md-button slot="actions" variant="text" onclick="document.getElementById('demo-dlg-d3').close()">Close</md-button></md-dialog>
-<md-dialog id="demo-dlg-d4" density="-4" headline="Density -4"><p style="margin:0;">Inset, headline size, corner radius and the actions row all taper together.</p><md-button slot="actions" variant="text" onclick="document.getElementById('demo-dlg-d4').close()">Close</md-button></md-dialog>`}
+<awc-dialog id="demo-dlg-d0" headline="Default density"><p style="margin:0;">Inset, headline size, corner radius and the actions row all taper together.</p><awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dlg-d0').close()">Close</awc-button></awc-dialog>
+<awc-dialog id="demo-dlg-d1" density="-1" headline="Density -1"><p style="margin:0;">Inset, headline size, corner radius and the actions row all taper together.</p><awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dlg-d1').close()">Close</awc-button></awc-dialog>
+<awc-dialog id="demo-dlg-d2" density="-2" headline="Density -2"><p style="margin:0;">Inset, headline size, corner radius and the actions row all taper together.</p><awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dlg-d2').close()">Close</awc-button></awc-dialog>
+<awc-dialog id="demo-dlg-d3" density="-3" headline="Density -3"><p style="margin:0;">Inset, headline size, corner radius and the actions row all taper together.</p><awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dlg-d3').close()">Close</awc-button></awc-dialog>
+<awc-dialog id="demo-dlg-d4" density="-4" headline="Density -4"><p style="margin:0;">Inset, headline size, corner radius and the actions row all taper together.</p><awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dlg-d4').close()">Close</awc-button></awc-dialog>`}
   label="Default through -4 — inset, headline and actions row all taper"
 />
 
@@ -786,27 +786,27 @@ works — `style="--md-sys-density-scale: 0"`, not `density="0"`.
 
 <ComponentDemo
   html={`<div dir="rtl" data-density="-1" style="display:flex;flex-wrap:wrap;gap:12px;">
-  <md-button variant="filled" onclick="document.getElementById('demo-dlg-rtl-dense').show()">مضغوط (‎-1 موروث)</md-button>
-  <md-button variant="outlined" onclick="document.getElementById('demo-dlg-rtl-denser').show()">أكثر ضغطاً (‎-4 محلي)</md-button>
-  <md-button variant="text" onclick="document.getElementById('demo-dlg-rtl-reset').show()">إعادة الضبط (متغير مخصص)</md-button>
+  <awc-button variant="filled" onclick="document.getElementById('demo-dlg-rtl-dense').show()">مضغوط (‎-1 موروث)</awc-button>
+  <awc-button variant="outlined" onclick="document.getElementById('demo-dlg-rtl-denser').show()">أكثر ضغطاً (‎-4 محلي)</awc-button>
+  <awc-button variant="text" onclick="document.getElementById('demo-dlg-rtl-reset').show()">إعادة الضبط (متغير مخصص)</awc-button>
 
-  <md-dialog id="demo-dlg-rtl-dense" headline="حذف الملف؟" icon="delete">
+  <awc-dialog id="demo-dlg-rtl-dense" headline="حذف الملف؟" icon="delete">
     <p style="margin:0;">يرث الرُتبة ‎-1 من العنصر الأب.</p>
-    <md-button slot="actions" variant="text" onclick="document.getElementById('demo-dlg-rtl-dense').close()">إلغاء</md-button>
-    <md-button slot="actions" variant="filled" onclick="document.getElementById('demo-dlg-rtl-dense').close()">حذف</md-button>
-  </md-dialog>
+    <awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dlg-rtl-dense').close()">إلغاء</awc-button>
+    <awc-button slot="actions" variant="filled" onclick="document.getElementById('demo-dlg-rtl-dense').close()">حذف</awc-button>
+  </awc-dialog>
 
-  <md-dialog id="demo-dlg-rtl-denser" density="-4" headline="حذف الملف؟" icon="delete">
+  <awc-dialog id="demo-dlg-rtl-denser" density="-4" headline="حذف الملف؟" icon="delete">
     <p style="margin:0;">نفس العنصر الأب، لكن الرُتبة المحلية ‎-4 تتغلب عليه.</p>
-    <md-button slot="actions" variant="text" onclick="document.getElementById('demo-dlg-rtl-denser').close()">إلغاء</md-button>
-    <md-button slot="actions" variant="filled" onclick="document.getElementById('demo-dlg-rtl-denser').close()">حذف</md-button>
-  </md-dialog>
+    <awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dlg-rtl-denser').close()">إلغاء</awc-button>
+    <awc-button slot="actions" variant="filled" onclick="document.getElementById('demo-dlg-rtl-denser').close()">حذف</awc-button>
+  </awc-dialog>
 
-  <md-dialog id="demo-dlg-rtl-reset" style="--md-sys-density-scale: 0;" headline="حذف الملف؟" icon="delete">
+  <awc-dialog id="demo-dlg-rtl-reset" style="--md-sys-density-scale: 0;" headline="حذف الملف؟" icon="delete">
     <p style="margin:0;">نفس العنصر الأب، لكن المتغير المخصص يعيد التباعد الافتراضي.</p>
-    <md-button slot="actions" variant="text" onclick="document.getElementById('demo-dlg-rtl-reset').close()">إلغاء</md-button>
-    <md-button slot="actions" variant="filled" onclick="document.getElementById('demo-dlg-rtl-reset').close()">حذف</md-button>
-  </md-dialog>
+    <awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dlg-rtl-reset').close()">إلغاء</awc-button>
+    <awc-button slot="actions" variant="filled" onclick="document.getElementById('demo-dlg-rtl-reset').close()">حذف</awc-button>
+  </awc-dialog>
 </div>`}
   label="dir=rtl with data-density=-1: inherited, overridden to -4, and reset via --md-sys-density-scale"
 />
@@ -848,11 +848,11 @@ still fits side by side or needs stacking (confirming above dismissive).
 | `--md-dialog-z-index` / `--md-dialog-scrim-z-index` | Stacking | 2147483647 / 2147483646 |
 
 <ComponentDemo
-  html={`<md-button variant="outlined" onclick="document.getElementById('demo-dialog-themed').show()">Open themed dialog</md-button>
-<md-dialog id="demo-dialog-themed" headline="Themed" icon="palette" style="--md-dialog-container-shape: 8px; --md-dialog-icon-color: var(--md-sys-color-error); --md-dialog-scrim-color: rgba(0, 0, 0, 0.6);">
+  html={`<awc-button variant="outlined" onclick="document.getElementById('demo-dialog-themed').show()">Open themed dialog</awc-button>
+<awc-dialog id="demo-dialog-themed" headline="Themed" icon="palette" style="--md-dialog-container-shape: 8px; --md-dialog-icon-color: var(--md-sys-color-error); --md-dialog-scrim-color: rgba(0, 0, 0, 0.6);">
   <p style="margin: 0;">8px corners, an error-tinted icon and a heavier scrim.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-themed').close()">Close</md-button>
-</md-dialog>`}
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-themed').close()">Close</awc-button>
+</awc-dialog>`}
   label="Themed instance"
   storyId="containment-dialog--custom-css"
 />
@@ -876,18 +876,18 @@ a silent no-op.
   #demo-dialog-parts::part(scrim) { background: color-mix(in srgb, var(--md-sys-color-primary) 28%, transparent); }
   #demo-dialog-parts::part(actions) { gap: 16px; }
 </style>
-<md-button variant="filled" onclick="document.getElementById('demo-dialog-parts').show()">Styled parts</md-button>
+<awc-button variant="filled" onclick="document.getElementById('demo-dialog-parts').show()">Styled parts</awc-button>
 
-<md-dialog id="demo-dialog-parts" headline="Styled with ::part()" icon="palette">
+<awc-dialog id="demo-dialog-parts" headline="Styled with ::part()" icon="palette">
   <p style="margin: 0;">Outlined container, italic headline, tinted scrim and a wider action gap.</p>
-  <md-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-parts').close()">Cancel</md-button>
-  <md-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-parts').close()">Apply</md-button>
-</md-dialog>`}
+  <awc-button slot="actions" variant="text" onclick="document.getElementById('demo-dialog-parts').close()">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" onclick="document.getElementById('demo-dialog-parts').close()">Apply</awc-button>
+</awc-dialog>`}
   label="::part() overrides"
 />
 
 ```css
-md-dialog::part(container) {
+awc-dialog::part(container) {
   max-inline-size: 420px;
 }
 ```
@@ -895,14 +895,14 @@ md-dialog::part(container) {
 
 ## Related
 
-[`md-snackbar`](/components/snackbar/) ·
-[`md-bottom-sheet`](/components/bottom-sheet/) ·
-[`md-side-sheet`](/components/side-sheet/) ·
-[`md-menu`](/components/menu/) ·
-[`md-card`](/components/card/) ·
-[`md-button`](/components/button/) ·
-[`md-tooltip`](/components/tooltip/)
+[`awc-snackbar`](/components/snackbar/) ·
+[`awc-bottom-sheet`](/components/bottom-sheet/) ·
+[`awc-side-sheet`](/components/side-sheet/) ·
+[`awc-menu`](/components/menu/) ·
+[`awc-card`](/components/card/) ·
+[`awc-button`](/components/button/) ·
+[`awc-tooltip`](/components/tooltip/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-dialog" />
+<LLMContext tag="awc-dialog" />

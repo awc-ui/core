@@ -14,9 +14,9 @@
  * being computed in a component.
  *
  * THE TICKET IS A REAL `<form>`, exactly as in the React build, and for the
- * same reason: `md-autocomplete`, `md-select` and `md-number-field` are all
+ * same reason: `awc-autocomplete`, `awc-select` and `awc-number-field` are all
  * form-associated through `ElementInternals`, so `required` on them genuinely
- * blocks `requestSubmit()` and reports the missing field. `md-split-button` is
+ * blocks `requestSubmit()` and reports the missing field. `awc-split-button` is
  * not form-associated and has no `type`, so it is not a submit button and never
  * pretends to be one — its `mdLeadingClick` is what calls `requestSubmit()`, in
  * the client script. There is no `action` and no `method`: this form has no
@@ -188,12 +188,12 @@ export function tradeScreen(t, locale) {
      * client calls `focusInput()` on the autocomplete — a focus call is
      * behaviour, and behaviour is the one thing a document cannot carry.
      */
-    actions: html`<md-button${attrs({
+    actions: html`<awc-button${attrs({
       'data-focus-ticket': true,
       variant: 'text',
       size: 'sm',
       icon: 'edit_note',
-    })}>${t('wealth.action.newOrder')}</md-button>`,
+    })}>${t('wealth.action.newOrder')}</awc-button>`,
     children,
   });
 }
@@ -274,9 +274,9 @@ function tradeTicket(t, locale) {
    * — a single strong-LTR run that cannot reorder under `dir="rtl"` the way a
    * hand-composed `NESN · Nestlé SA` would.
    *
-   * THE ARRAY TRAVELS AS JSON, not as `serialized:`. `md-autocomplete.options`
+   * THE ARRAY TRAVELS AS JSON, not as `serialized:`. `awc-autocomplete.options`
    * documents a JSON-string attribute as its plain-HTML contract — the same one
-   * `md-organization-chart.nodes` offers — and parses it itself, so this is the
+   * `awc-organization-chart.nodes` offers — and parses it itself, so this is the
    * component's own channel rather than the chart helpers' serialiser. The
    * React build assigns the array as a property from an effect; there is no
    * instance here.
@@ -289,7 +289,7 @@ function tradeTicket(t, locale) {
 
   /*
    * BCP-47, not the bare locale code. This is the one screen in the app that
-   * asks for it: `md-number-field` hands `locale` to `Intl.NumberFormat` to
+   * asks for it: `awc-number-field` hands `locale` to `Intl.NumberFormat` to
    * group and parse what the reader types, and `ar` alone would give it a
    * different grouping from the `ar-AE` every figure on the page is formatted
    * with. The chart elements elsewhere take the bare code, which is what they
@@ -306,19 +306,19 @@ function tradeTicket(t, locale) {
                child is how the current side is expressed, and a plain
                aria-label names the set, which carries no naming prop of its
                own. Two labelled segments is squarely inside the 2–5 M3 allows. -->
-          <md-segmented-button-set${attrs({
+          <awc-segmented-button-set${attrs({
             'data-field': 'side',
             'aria-label': t('wealth.table.side'),
           })}>
             ${SIDES.map(
-              (side) => html`<md-segmented-button${attrs({
+              (side) => html`<awc-segmented-button${attrs({
                 value: side,
                 label: t(`wealth.orderSide.${side}`),
                 icon: side === 'buy' ? 'north_east' : 'south_west',
                 selected: ticket.side === side,
-              })}></md-segmented-button>`,
+              })}></awc-segmented-button>`,
             )}
-          </md-segmented-button-set>
+          </awc-segmented-button-set>
 
           <div class="ticket__fields">
             <!-- The two empty states say different things, because they ARE
@@ -332,7 +332,7 @@ function tradeTicket(t, locale) {
                  label/supporting-text filter (which matches the security NAME,
                  not just the ticker) instead of handing matching to the WASM
                  engine. -->
-            <md-autocomplete${attrs({
+            <awc-autocomplete${attrs({
               'data-field': 'instrument',
               name: 'instrument',
               variant: 'outlined',
@@ -347,9 +347,9 @@ function tradeTicket(t, locale) {
               'data-no-results-template': t('wealth.empty.search', { query: '%query%' }),
               virtualize: 'never',
               'reserve-supporting-space': true,
-            })}></md-autocomplete>
+            })}></awc-autocomplete>
 
-            <md-select${attrs({
+            <awc-select${attrs({
               'data-field': 'portfolio',
               name: 'portfolio',
               variant: 'outlined',
@@ -365,15 +365,15 @@ function tradeTicket(t, locale) {
               'reserve-supporting-space': true,
             })}>
               ${portfolios.map(
-                (p) => html`<md-select-option${attrs({
+                (p) => html`<awc-select-option${attrs({
                   value: p.id,
                   label: p.reference,
                   'supporting-text': t(p.strategyKey),
-                })}>${p.reference}</md-select-option>`,
+                })}>${p.reference}</awc-select-option>`,
               )}
-            </md-select>
+            </awc-select>
 
-            <!-- md-number-field, never md-text-field type="number". The
+            <!-- awc-number-field, never awc-text-field type="number". The
                  steppers step by the instrument's LOT and snap-on-step keeps
                  them on that grid, so the buttons cannot produce a size the
                  security does not trade in — with nothing chosen the step is 1
@@ -381,7 +381,7 @@ function tradeTicket(t, locale) {
                  instrument. No value: an empty field is what null is, and
                  writing value="0" would put a size on a ticket nobody asked
                  for. -->
-            <md-number-field${attrs({
+            <awc-number-field${attrs({
               'data-field': 'quantity',
               name: 'quantity',
               variant: 'outlined',
@@ -404,9 +404,9 @@ function tradeTicket(t, locale) {
               // security to read one from.
               'supporting-text': '',
               'reserve-supporting-space': true,
-            })}></md-number-field>
+            })}></awc-number-field>
 
-            <md-select${attrs({
+            <awc-select${attrs({
               'data-field': 'orderType',
               name: 'orderType',
               variant: 'outlined',
@@ -416,12 +416,12 @@ function tradeTicket(t, locale) {
               'reserve-supporting-space': true,
             })}>
               ${ORDER_TYPES.map(
-                (type) => html`<md-select-option${attrs({
+                (type) => html`<awc-select-option${attrs({
                   value: type,
                   label: t(`wealth.orderType.${type}`),
-                })}>${t(`wealth.orderType.${type}`)}</md-select-option>`,
+                })}>${t(`wealth.orderType.${type}`)}</awc-select-option>`,
               )}
-            </md-select>
+            </awc-select>
 
             <!-- THE LIMIT PRICE IS NOT HERE, and its absence is the state, not
                  an omission: the ticket opens as a market order, which is struck
@@ -432,7 +432,7 @@ function tradeTicket(t, locale) {
                  the same way. Revealed, never permanently disabled — a greyed
                  field is a question the reader keeps re-reading. -->
 
-            <md-select${attrs({
+            <awc-select${attrs({
               'data-field': 'tif',
               name: 'tif',
               variant: 'outlined',
@@ -442,18 +442,18 @@ function tradeTicket(t, locale) {
               'reserve-supporting-space': true,
             })}>
               ${TIME_IN_FORCE.map(
-                (tif) => html`<md-select-option${attrs({
+                (tif) => html`<awc-select-option${attrs({
                   value: tif,
                   label: t(`wealth.timeInForce.${tif}`),
-                })}>${t(`wealth.timeInForce.${tif}`)}</md-select-option>`,
+                })}>${t(`wealth.timeInForce.${tif}`)}</awc-select-option>`,
               )}
-            </md-select>
+            </awc-select>
           </div>
 
-          <md-divider></md-divider>
+          <awc-divider></awc-divider>
 
           <div class="ticket__actions">
-            <!-- The ticket's two ancillary actions. md-button-group writes
+            <!-- The ticket's two ancillary actions. awc-button-group writes
                  toggle = true onto every child unconditionally, because its
                  usual job is a set of STATES; these are ACTIONS, so the client
                  vetoes each child's cancelable mdClick and the group's
@@ -461,16 +461,16 @@ function tradeTicket(t, locale) {
                  group at all survive: one tab stop, RTL-aware arrow-key movement
                  and the fused press flourish. The identity comes off the
                  event's own detail, which is why each button carries a value. -->
-            <md-button-group${attrs({
+            <awc-button-group${attrs({
               'data-ticket-actions': true,
               variant: 'standard',
               size: 'sm',
               'selection-mode': 'multi-select',
               'aria-label': t('wealth.trade.actions'),
             })}>
-              <md-button${attrs({ value: 'clear', variant: 'text', icon: 'restart_alt' })}>${t('wealth.trade.clear')}</md-button>
-              <md-button${attrs({ value: 'book', variant: 'text', icon: 'receipt_long' })}>${t('wealth.trade.book')}</md-button>
-            </md-button-group>
+              <awc-button${attrs({ value: 'clear', variant: 'text', icon: 'restart_alt' })}>${t('wealth.trade.clear')}</awc-button>
+              <awc-button${attrs({ value: 'book', variant: 'text', icon: 'receipt_long' })}>${t('wealth.trade.book')}</awc-button>
+            </awc-button-group>
 
             <!-- A soft-disabled control keeps tabindex="0", so a keyboard
                  reader reaches it and the tooltip tells them what is missing —
@@ -480,12 +480,12 @@ function tradeTicket(t, locale) {
                  appears the moment it is met. disabled on the TOOLTIP is what
                  switches the explanation off once there is nothing to explain —
                  it is absent here because there is. -->
-            <md-tooltip${attrs({
+            <awc-tooltip${attrs({
               'data-submit-tooltip': true,
               text: blockKey ? t(blockKey) : '',
               position: 'top-end',
             })}>
-              <md-split-button${attrs({
+              <awc-split-button${attrs({
                 id: SUBMIT_ID,
                 variant: 'filled',
                 size: 'sm',
@@ -494,8 +494,8 @@ function tradeTicket(t, locale) {
                 'menu-label': t('wealth.trade.submitOptions'),
                 controls: SUBMIT_MENU_ID,
                 'soft-disabled': blockKey !== null,
-              })}></md-split-button>
-            </md-tooltip>
+              })}></awc-split-button>
+            </awc-tooltip>
           </div>
         </form>`,
       })}
@@ -508,19 +508,19 @@ function tradeTicket(t, locale) {
          (§23): the component wires positioning and dismissal from the open
          CHANGE handler, so a menu that starts open paints unpositioned and
          cannot be clicked away. bottom-end, because a menu belongs BELOW the
-         control that opens it and md-menu flips itself when the space is short;
+         control that opens it and awc-menu flips itself when the space is short;
          vibrant to match every other menu surface in this app. -->
-    <md-menu${attrs({
+    <awc-menu${attrs({
       id: SUBMIT_MENU_ID,
       anchor: SUBMIT_ID,
       placement: 'bottom-end',
       variant: 'vibrant',
     })}>
-      <md-menu-item${attrs({
+      <awc-menu-item${attrs({
         headline: t('wealth.trade.submitDuplicate'),
         'supporting-text': t('wealth.panel.ticket'),
-      })}></md-menu-item>
-    </md-menu>
+      })}></awc-menu-item>
+    </awc-menu>
 
     <!-- ONE dialog on this screen, and nothing opens another from inside it
          (§23). The confirmation and the progress indicator share it: the
@@ -530,7 +530,7 @@ function tradeTicket(t, locale) {
          ticket is in flight — the dismissal and the Cancel button are the same
          abort. The two slotted actions do NOT close the dialog themselves: they
          are our markup, so the close is ours to perform. -->
-    <md-dialog${attrs({
+    <awc-dialog${attrs({
       'data-trade-dialog': true,
       headline: t('wealth.trade.confirm'),
       icon: 'fact_check',
@@ -542,16 +542,16 @@ function tradeTicket(t, locale) {
 
       ${confirmFacts(t, { ticket, estimate, instrument, portfolio })}
 
-      <md-button${attrs({ 'data-dialog-cancel': true, slot: 'actions', variant: 'text' })}>${t('wealth.action.cancel')}</md-button>
-      <md-button${attrs({ 'data-dialog-send': true, slot: 'actions', variant: 'filled', icon: 'send' })}>${t('wealth.action.submit')}</md-button>
-    </md-dialog>
+      <awc-button${attrs({ 'data-dialog-cancel': true, slot: 'actions', variant: 'text' })}>${t('wealth.action.cancel')}</awc-button>
+      <awc-button${attrs({ 'data-dialog-send': true, slot: 'actions', variant: 'filled', icon: 'send' })}>${t('wealth.action.submit')}</awc-button>
+    </awc-dialog>
 
     <!-- The order book for the chosen instrument, and the newest tickets on the
          whole book when nothing is chosen — both straight out of the selector,
          filtered BY it rather than by an array method here. There is no bid/ask
          depth in this console because the fixture carries none, and inventing a
          ladder of prices is the one thing this showcase is not for. -->
-    <md-bottom-sheet${attrs({
+    <awc-bottom-sheet${attrs({
       'data-trade-sheet': true,
       variant: 'detached',
       closeable: true,
@@ -560,7 +560,7 @@ function tradeTicket(t, locale) {
       'data-headline-template': t('wealth.trade.bookFor', { ticker: '%ticker%' }),
     })}>
       ${sheetChildren(t, { instrument, orders: getOrders({ limit: BOOK_SHEET_LIMIT }) })}
-    </md-bottom-sheet>
+    </awc-bottom-sheet>
 
     <!-- One snackbar, one message (§23). It opens with neither: open and
          message are written by the client when a ticket lands, and a boolean
@@ -568,13 +568,13 @@ function tradeTicket(t, locale) {
          keeps a bottom toast clear of the dock and — below 900px — the
          navigation bar is .wealth-snackbar, shared with the other two screens
          that toast so none of them can drift on where a toast lands. -->
-    <md-snackbar${attrs({
+    <awc-snackbar${attrs({
       'data-trade-snackbar': true,
       class: 'wealth-snackbar',
       position: 'bottom',
       closeable: true,
       'dismiss-label': t('wealth.action.close'),
-    })}></md-snackbar>`;
+    })}></awc-snackbar>`;
 }
 
 /* ----------------------------------------------------------------- blotter */
@@ -602,23 +602,23 @@ function blotter(t, locale, totals) {
   return panel({
     children: html`<div class="stack">
       <div class="row trade-filters">
-        <!-- md-text-field type="search", not md-search: md-search owns a
+        <!-- awc-text-field type="search", not awc-search: awc-search owns a
              results surface of its own, and this box filters a table that is
              already on screen. UNCONTROLLED, exactly as in React — nothing ever
              writes value back into a field the reader is typing in, which is
              why clearing the filters has to push the empty string in by hand. -->
-        <md-text-field${attrs({
+        <awc-text-field${attrs({
           'data-blotter-search': true,
           variant: 'outlined',
           type: 'search',
           label: t('wealth.trade.searchOrders'),
           clearable: 'internal',
-        })}></md-text-field>
+        })}></awc-text-field>
 
         <!-- value="" is written out rather than left off: with no value the
              picker would fall back to an option's own selected hint, and an
              empty value is what "every side" means here. -->
-        <md-select value=""${attrs({
+        <awc-select value=""${attrs({
           'data-blotter-side': true,
           variant: 'outlined',
           label: t('wealth.table.side'),
@@ -627,14 +627,14 @@ function blotter(t, locale, totals) {
           'clear-label': t('wealth.action.clearFilters'),
         })}>
           ${SIDES.map(
-            (value) => html`<md-select-option${attrs({
+            (value) => html`<awc-select-option${attrs({
               value,
               label: t(`wealth.orderSide.${value}`),
-            })}>${t(`wealth.orderSide.${value}`)}</md-select-option>`,
+            })}>${t(`wealth.orderSide.${value}`)}</awc-select-option>`,
           )}
-        </md-select>
+        </awc-select>
 
-        <md-select value=""${attrs({
+        <awc-select value=""${attrs({
           'data-blotter-status': true,
           variant: 'outlined',
           label: t('wealth.table.status'),
@@ -643,12 +643,12 @@ function blotter(t, locale, totals) {
           'clear-label': t('wealth.action.clearFilters'),
         })}>
           ${STATUSES.map(
-            (value) => html`<md-select-option${attrs({
+            (value) => html`<awc-select-option${attrs({
               value,
               label: t(`wealth.orderStatus.${value}`),
-            })}>${t(`wealth.orderStatus.${value}`)}</md-select-option>`,
+            })}>${t(`wealth.orderStatus.${value}`)}</awc-select-option>`,
           )}
-        </md-select>
+        </awc-select>
 
         <!-- An icon-only control and the tooltip that supplies the meaning its
              glyph lacks. The aria-label is still required — a tooltip is a
@@ -656,14 +656,14 @@ function blotter(t, locale, totals) {
              the table's toolbar so it survives the empty state, which is
              exactly when a reader wants it. Soft-disabled while nothing is
              filtered, which is how the page opens. -->
-        <md-tooltip${attrs({ text: t('wealth.action.clearFilters') })}>
-          <md-icon-button${attrs({
+        <awc-tooltip${attrs({ text: t('wealth.action.clearFilters') })}>
+          <awc-icon-button${attrs({
             'data-blotter-clear': true,
             icon: 'filter_alt_off',
             'aria-label': t('wealth.action.clearFilters'),
             'soft-disabled': true,
-          })}></md-icon-button>
-        </md-tooltip>
+          })}></awc-icon-button>
+        </awc-tooltip>
       </div>
 
       ${blotterTable(t, locale, { allRows, rows, bookTotal: totals.orderCount })}
@@ -674,7 +674,7 @@ function blotter(t, locale, totals) {
 /* ------------------------------------------------------------------- table */
 
 /**
- * `md-table-container` WRAPS `md-table`, with the toolbar in its `top` slot and
+ * `awc-table-container` WRAPS `awc-table`, with the toolbar in its `top` slot and
  * the pagination in its `bottom` slot. Neither goes inside the table, where
  * they would become children of a grid whose columns belong to the rows.
  */
@@ -725,7 +725,7 @@ function blotterTable(t, locale, { allRows, rows, bookTotal }) {
    * through the cell, so the anchor survives being marked. Marking a fifth
    * would claim the query hit something it never looked at.
    */
-  const row = (order) => html`<md-table-row${attrs({
+  const row = (order) => html`<awc-table-row${attrs({
     value: order.id,
     'data-side': order.side,
     'data-status': order.status,
@@ -736,28 +736,28 @@ function blotterTable(t, locale, { allRows, rows, bookTotal }) {
     'data-instrument': order.instrumentName,
     'data-household': order.householdName,
   })}>
-    <md-table-cell${attrs({ 'data-mark': 'id' })}>${order.id}</md-table-cell>
-    <md-table-cell>${orderSideChip(t, order.side)}</md-table-cell>
-    <md-table-cell${attrs({ 'data-mark': 'ticker' })}>${order.ticker}</md-table-cell>
-    <md-table-cell${attrs({ 'data-mark': 'instrument' })}>${order.instrumentName}</md-table-cell>
-    <md-table-cell>
+    <awc-table-cell${attrs({ 'data-mark': 'id' })}>${order.id}</awc-table-cell>
+    <awc-table-cell>${orderSideChip(t, order.side)}</awc-table-cell>
+    <awc-table-cell${attrs({ 'data-mark': 'ticker' })}>${order.ticker}</awc-table-cell>
+    <awc-table-cell${attrs({ 'data-mark': 'instrument' })}>${order.instrumentName}</awc-table-cell>
+    <awc-table-cell>
       ${drill(locale, route.household(order.householdId), order.householdName)}
-    </md-table-cell>
-    <md-table-cell numeric>${num(t, order.quantity)}</md-table-cell>
-    <md-table-cell numeric>${num(t, order.filledQuantity)}</md-table-cell>
-    <md-table-cell>${t(order.orderTypeKey)}</md-table-cell>
-    <md-table-cell numeric>${
+    </awc-table-cell>
+    <awc-table-cell numeric>${num(t, order.quantity)}</awc-table-cell>
+    <awc-table-cell numeric>${num(t, order.filledQuantity)}</awc-table-cell>
+    <awc-table-cell>${t(order.orderTypeKey)}</awc-table-cell>
+    <awc-table-cell numeric>${
       order.limitPrice === null
         ? html`<span class="muted">${t('wealth.common.na')}</span>`
         : money(t, order.limitPrice, { currency: order.currency, digits: 2 })
-    }</md-table-cell>
-    <md-table-cell>${t(order.timeInForceKey)}</md-table-cell>
+    }</awc-table-cell>
+    <awc-table-cell>${t(order.timeInForceKey)}</awc-table-cell>
     <!-- THE CURRENCY TRAP. estimatedValue is in the security's own currency
          and estimatedValueEur is the converted twin. This column compares
          orders across the book, so the EUR figure LEADS and the local one sits
          under it — the other way round would quietly report a CHF ticket as if
          it were euros. -->
-    <md-table-cell numeric>
+    <awc-table-cell numeric>
       ${money(t, order.estimatedValueEur, { compact: true })}${
         order.currency === BASE_CURRENCY
           ? null
@@ -768,23 +768,23 @@ function blotterTable(t, locale, { allRows, rows, bookTotal }) {
               notation: 'compact',
             })}</span>`
       }
-    </md-table-cell>
-    <md-table-cell>${orderStatusChip(t, order.status)}</md-table-cell>
-    <md-table-cell>${dateText(t, order.createdDate, 'short')}</md-table-cell>
-  </md-table-row>`;
+    </awc-table-cell>
+    <awc-table-cell>${orderStatusChip(t, order.status)}</awc-table-cell>
+    <awc-table-cell>${dateText(t, order.createdDate, 'short')}</awc-table-cell>
+  </awc-table-row>`;
 
   return html`<div class="table-host">
-    <md-table-container variant="outlined">
+    <awc-table-container variant="outlined">
       <!-- The toolbar goes in the CONTAINER's top slot, outside the table's
            scroll port, so it stays put while thirteen columns scroll under it.
            {shown} of {total} with the shown count left open — the client fills
            %shown% as the filters narrow, without re-translating. -->
-      <md-table-toolbar${attrs({
+      <awc-table-toolbar${attrs({
         slot: 'top',
         headline: t('wealth.panel.blotter'),
         'supporting-text': t('wealth.common.showing', { shown: total, total: bookTotal }),
         'data-count-template': t('wealth.common.showing', { shown: '%shown%', total: bookTotal }),
-      })}></md-table-toolbar>
+      })}></awc-table-toolbar>
 
       <!-- A SECOND top child, under the toolbar. The band is a flex column,
            so the chips stack beneath the headline and stay outside the scroll
@@ -800,20 +800,20 @@ function blotterTable(t, locale, { allRows, rows, bookTotal }) {
         'aria-label': t('wealth.trade.filter.group'),
       })}>
         ${FACETS.map(
-          (facet) => html`<md-chip${attrs({
+          (facet) => html`<awc-chip${attrs({
             'data-facet': facet.id,
             variant: 'filter',
             label: t(facet.labelKey),
-          })}></md-chip>`,
+          })}></awc-chip>`,
         )}
       </div>
 
-      <md-table${attrs({
+      <awc-table${attrs({
         'data-blotter-table': true,
         label: t('wealth.panel.blotter'),
         'column-template': layout.columns,
         'min-width': layout.minWidth,
-        // `md-table` ratchets its height by default so paging cannot make the
+        // `awc-table` ratchets its height by default so paging cannot make the
         // page jump, but that baseline is measured once and never recomputed —
         // a density change then strands the taller height as dead space.
         // Pagination already holds the row count steady here, so live density
@@ -826,20 +826,20 @@ function blotterTable(t, locale, { allRows, rows, bookTotal }) {
         'row-offset': 0,
         'row-count': total,
       })}>
-        <md-table-head>
-          <md-table-row rowgroup="head">
+        <awc-table-head>
+          <awc-table-row rowgroup="head">
             ${headers.map(
-              (header) => html`<md-table-cell head scope="col"${attrs({
+              (header) => html`<awc-table-cell head scope="col"${attrs({
                 numeric: header.numeric || undefined,
-              })}>${header.label}</md-table-cell>`,
+              })}>${header.label}</awc-table-cell>`,
             )}
-          </md-table-row>
-        </md-table-head>
+          </awc-table-row>
+        </awc-table-head>
 
-        <md-table-body>${rows.map(row)}</md-table-body>
-      </md-table>
+        <awc-table-body>${rows.map(row)}</awc-table-body>
+      </awc-table>
 
-      <md-table-pagination${attrs({
+      <awc-table-pagination${attrs({
         slot: 'bottom',
         count: total,
         page: 0,
@@ -853,8 +853,8 @@ function blotterTable(t, locale, { allRows, rows, bookTotal }) {
         'label-next-page': t('wealth.table.nextPage'),
         'label-last-page': t('wealth.table.lastPage'),
         'label-all': t('wealth.table.all'),
-      })}></md-table-pagination>
-    </md-table-container>
+      })}></awc-table-pagination>
+    </awc-table-container>
 
     <!-- THE WHOLE BOOK, parked where the document tree cannot see it. A
          template's content is inert, so this page holds exactly the ten live

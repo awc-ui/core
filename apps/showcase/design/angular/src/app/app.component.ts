@@ -57,12 +57,12 @@ export class AppComponent implements AfterViewInit, OnDestroy {
       .find(
         (node): node is HTMLElement =>
           node instanceof HTMLElement &&
-          (node.localName === "md-navigation-rail-tab" ||
-            node.localName === "md-navigation-tab"),
+          (node.localName === "awc-navigation-rail-tab" ||
+            node.localName === "awc-navigation-tab"),
       );
     if (!tab) return;
     if (
-      tab.localName === "md-navigation-rail-tab" &&
+      tab.localName === "awc-navigation-rail-tab" &&
       (event.button !== 0 ||
         event.metaKey ||
         event.ctrlKey ||

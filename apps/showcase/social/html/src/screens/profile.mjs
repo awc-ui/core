@@ -1,11 +1,11 @@
 /**
  * Your own profile: posts, saved, tagged.
  *
- * THREE TABS, AND `md-tabs` IS THE RIGHT COMPONENT HERE — the one place in this
+ * THREE TABS, AND `awc-tabs` IS THE RIGHT COMPONENT HERE — the one place in this
  * app it is. The house rule is that destinations are a rail or a bar and never
  * tabs; these are not destinations. They are three views of the SAME thing (the
  * viewer's relationship to a set of posts), inside one screen, with one URL,
- * which is exactly what `md-tabs` is specified for.
+ * which is exactly what `awc-tabs` is specified for.
  *
  * ALL THREE GRIDS ARE IN THE DOCUMENT and two of them are hidden. The four SPA
  * builds pick one from state; this build has none, so a client that rebuilt a
@@ -40,11 +40,11 @@ export function profileScreen(t, locale) {
     children: html`${profileHeader(t, locale, summary)}
 
       ${panel({
-        children: html`<md-tabs${attrs({ class: 'profile-tabs', variant: 'primary' })}>
-            <md-tab${attrs({ value: 'posts', label: t('social.panel.posts'), icon: 'grid_on' })}></md-tab>
-            <md-tab${attrs({ value: 'saved', label: t('social.panel.saved'), icon: 'bookmark' })}></md-tab>
-            <md-tab${attrs({ value: 'tagged', label: t('social.panel.tagged.short'), icon: 'sell' })}></md-tab>
-          </md-tabs>
+        children: html`<awc-tabs${attrs({ class: 'profile-tabs', variant: 'primary' })}>
+            <awc-tab${attrs({ value: 'posts', label: t('social.panel.posts'), icon: 'grid_on' })}></awc-tab>
+            <awc-tab${attrs({ value: 'saved', label: t('social.panel.saved'), icon: 'bookmark' })}></awc-tab>
+            <awc-tab${attrs({ value: 'tagged', label: t('social.panel.tagged.short'), icon: 'sell' })}></awc-tab>
+          </awc-tabs>
 
           ${postGrid(t, locale, summary.posts, emptyState(t('social.empty.posts')), {
             attributes: { 'data-tab-panel': 'posts' },

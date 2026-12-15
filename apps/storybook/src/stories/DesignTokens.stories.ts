@@ -251,7 +251,7 @@ export const MotionAndState: Story = {
           <h1 style="${H1}">Motion</h1>
           <p style="${SUB}; margin-bottom: 0;">Watch the tokens: each easing moves a ball + plots its bézier; each duration fills a bar. Hit replay to compare.</p>
         </div>
-        <md-button variant="filled" trailing-icon="play_arrow" @click=${replayMotion}>Replay</md-button>
+        <awc-button variant="filled" trailing-icon="play_arrow" @click=${replayMotion}>Replay</awc-button>
       </div>
 
       <div style="${H2}">Easing — <code>--md-sys-motion-easing-*</code></div>
@@ -275,9 +275,9 @@ export const MotionAndState: Story = {
 
       <div style="display: flex; align-items: center; gap: 16px; margin-top: 28px; flex-wrap: wrap;">
         <div style="${H2}; margin: 0;">Duration — <code>--md-sys-motion-duration-*</code></div>
-        <md-button class="md-dur-toggle-btn" data-paused="0" variant="tonal" size="sm" icon="pause" @click=${toggleDurations}>
+        <awc-button class="md-dur-toggle-btn" data-paused="0" variant="tonal" size="sm" icon="pause" @click=${toggleDurations}>
           <span class="md-dur-toggle-label">Stop</span>
-        </md-button>
+        </awc-button>
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px 24px; max-width: 900px;">
         ${DURATIONS.map((d) => {

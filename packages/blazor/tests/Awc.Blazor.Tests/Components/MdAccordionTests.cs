@@ -28,8 +28,8 @@ public sealed class MdAccordionTests : BunitContext
         Assert.Null(typeof(MdAccordionItem).GetCustomAttribute<ExperimentalAttribute>());
         field.WaitForAssertion(() => Assert.Equal(new AwcUiStrings().Slow, field.Find("[data-awc-catalog-status][role=status]").TextContent));
         var shell = field.Find("awc-shell");
-        Assert.NotNull(shell.QuerySelector("md-accordion[data-awc-catalog-pending]"));
-        Assert.Equal("md-accordion", shell.GetAttribute("data-awc-kind"));
+        Assert.NotNull(shell.QuerySelector("awc-accordion[data-awc-catalog-pending]"));
+        Assert.Equal("awc-accordion", shell.GetAttribute("data-awc-kind"));
         Assert.False(shell.HasAttribute("data-awc-attach"));
         Assert.DoesNotContain("details", field.Markup);
     }
@@ -53,7 +53,7 @@ public sealed class MdAccordionTests : BunitContext
             .Add(x => x.Exclusive, true)
             .Add(x => x.ChildContent, Items("overview", "details")));
         component.WaitForAssertion(() => Assert.Single(Sent(peer).OfType<ValueMessage>()));
-        Assert.Empty(component.FindAll("md-accordion-item"));
+        Assert.Empty(component.FindAll("awc-accordion-item"));
         var first = Assert.Single(Sent(peer).OfType<SnapshotMessage>());
         Assert.True(first.Presentation.GetProperty("properties").GetProperty("exclusive").GetBoolean());
         Assert.Equal(["overview", "details"], first.Children!.Select(item => item.Key));

@@ -19,8 +19,8 @@
   }
   & .home-brand { gap: 8px; color: var(--accent); font-size: 23px; letter-spacing: -.01em; }
   & .site-nav { gap: 2px; margin-inline-start: 12px; }
-  & md-button { font-weight: 600; --md-button-label-color: var(--accent); }
-  & md-button[aria-current] {
+  & awc-button { font-weight: 600; --md-button-label-color: var(--accent); }
+  & awc-button[aria-current] {
     --md-button-label-color: var(--md-sys-color-on-secondary-container);
     --md-button-container-color: var(--md-sys-color-secondary-container);
   }
@@ -37,7 +37,7 @@
     color: var(--muted); font: 600 13px/1.2 var(--sl-font);
   }
   & .project-links a:hover { background: var(--raised); color: var(--ink); }
-  & .project-links md-button:not([aria-current]) { --md-button-label-color: var(--muted); }
+  & .project-links awc-button:not([aria-current]) { --md-button-label-color: var(--muted); }
   & .roadmap-signal {
     width: 7px; height: 7px; background: var(--accent); border-radius: 50%;
     box-shadow: 0 0 0 4px var(--wash);
@@ -52,11 +52,11 @@
     & .project-links a.source span { display: none; }
     & .site-nav { margin-inline-start: 0; gap: 0; }
     & .project-links { gap: 0; }
-    & .home-bar md-button { padding-inline: 10px; }
+    & .home-bar awc-button { padding-inline: 10px; }
   }
   @media (max-width: 1150px) {
     & .home-bar { --md-app-bar-row-height: 66px; }
-    & .home-bar .site-nav, & .project-links md-button { display: none; }
+    & .home-bar .site-nav, & .project-links awc-button { display: none; }
     & .mobile-menu { display: inline-flex; }
     & .compact-nav {
       position: absolute; inset: 100% 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0,1fr));
@@ -64,7 +64,7 @@
       background: var(--panel); border-block: 1px solid var(--edge);
       box-shadow: 0 14px 28px color-mix(in srgb,var(--md-sys-color-shadow) 14%,transparent);
     }
-    & .compact-nav md-button { justify-content: flex-start; }
+    & .compact-nav awc-button { justify-content: flex-start; }
   }
   @media (max-width: 680px) {
     & .project-links .source { display: none; }

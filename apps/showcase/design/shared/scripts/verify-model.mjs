@@ -383,8 +383,8 @@ await test('Pictor shared document contracts', { concurrency: false }, async sui
     assert(!svg.includes('hidden-group'));
     assert(!svg.includes('hidden-child'));
     assert(svg.includes('Go &amp; explore'));
-    assert(!svg.includes('<md-button'), 'Static SVG export uses a vector representation of live controls');
+    assert(!svg.includes('<awc-button'), 'Static SVG export uses a vector representation of live controls');
     assert(svg.endsWith('</svg>'));
-    assert.equal(componentMarkup({ ...control, name: userText }), `<md-button variant="filled" icon="arrow_forward">A &amp; B &lt;script&gt; &quot;quote&quot; &apos;apostrophe&apos; →</md-button>`);
+    assert.equal(componentMarkup({ ...control, name: userText }), `<awc-button variant="filled" icon="arrow_forward">A &amp; B &lt;script&gt; &quot;quote&quot; &apos;apostrophe&apos; →</awc-button>`);
   });
 });

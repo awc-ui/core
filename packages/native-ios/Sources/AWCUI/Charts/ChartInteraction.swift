@@ -1,6 +1,6 @@
 import Foundation
 
-// The interaction half of md-line-chart / md-area-chart, platform-neutral: chart.ts (LineChartEngine pointer,
+// The interaction half of awc-line-chart / awc-area-chart, platform-neutral: chart.ts (LineChartEngine pointer,
 // click, focusIndex, legend self-toggle, hover emphasis) plus the host component (keyboard cursor, live region,
 // zoom window, drag band, pan, event payloads). Inputs are in plot-canvas coordinates; the SwiftUI view feeds
 // gestures in, draws `scene` / `hover` / `dragBand`, and dispatches `onEvent`. Kept in lockstep with
@@ -48,7 +48,7 @@ func awcChartDatumYValue(_ d: AWCValue?) -> Double? {
     }
 }
 
-/// md-line-chart / md-area-chart / md-bar-chart keyboard cursor (reading-direction arrows, Home / End, Escape); nil = not handled.
+/// awc-line-chart / awc-area-chart / awc-bar-chart keyboard cursor (reading-direction arrows, Home / End, Escape); nil = not handled.
 func awcChartKeyboardNext(_ key: String, current: Int, last: Int, rtl: Bool) -> Int? {
     let forward = rtl ? "ArrowLeft" : "ArrowRight", back = rtl ? "ArrowRight" : "ArrowLeft"
     switch key {
@@ -121,7 +121,7 @@ final class AWCChartCartesianInteraction: AWCChartPlotInteraction {
     var yFormatter: (Double) -> String = { awcJSNumberString($0) }
     var formatters = AWCChartFormatters()
     var renderer: ((AWCChartTooltipContext) -> AWCChartTooltipContent)? = nil
-    /// Opts a series with no reading at the hovered x into a tooltip row (the charts pass `valueFormatter`; md-sparkline none).
+    /// Opts a series with no reading at the hovered x into a tooltip row (the charts pass `valueFormatter`; awc-sparkline none).
     var missingFormatter: ((Double?) -> String)? = nil
     var locale = ""
     var labelPoint = "%x%: %values%"

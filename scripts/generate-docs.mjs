@@ -64,37 +64,37 @@ const DATA_ROOT = join(ROOT, 'apps/docs/src/data');
  */
 
 /** Explicit parent for every element that is a part of another component.
- *  Prefix matching alone is not enough (md-tab -> md-tabs, md-step ->
- *  md-stepper, md-select-option -> md-select). */
+ *  Prefix matching alone is not enough (awc-tab -> awc-tabs, awc-step ->
+ *  awc-stepper, awc-select-option -> awc-select). */
 const SUB_COMPONENT_PARENT = {
-  'md-accordion-item': 'md-accordion',
-  'md-breadcrumb-item': 'md-breadcrumbs',
-  'md-chart-series': 'md-line-chart',
-  'md-pie-slice': 'md-pie-chart',
-  'md-sparkline-point': 'md-sparkline',
-  'md-fab-menu-item': 'md-fab-menu',
-  'md-list-item': 'md-list',
-  'md-menu-item': 'md-menu',
-  'md-menu-item-group': 'md-menu',
-  'md-sub-menu-item': 'md-menu',
-  'md-navigation-rail-tab': 'md-navigation-rail',
-  'md-navigation-tab': 'md-navigation-bar',
-  'md-segmented-button': 'md-segmented-button-set',
-  'md-select-option': 'md-select',
-  'md-step': 'md-stepper',
-  'md-tab': 'md-tabs',
-  'md-tab-panel': 'md-tab-panels',
-  'md-tab-panels': 'md-tabs',
-  'md-table-body': 'md-table',
-  'md-table-cell': 'md-table',
-  'md-table-container': 'md-table',
-  'md-table-expand-toggle': 'md-table',
-  'md-table-foot': 'md-table',
-  'md-table-head': 'md-table',
-  'md-table-pagination': 'md-table',
-  'md-table-row': 'md-table',
-  'md-table-sort-label': 'md-table',
-  'md-table-toolbar': 'md-table',
+  'awc-accordion-item': 'awc-accordion',
+  'awc-breadcrumb-item': 'awc-breadcrumbs',
+  'awc-chart-series': 'awc-line-chart',
+  'awc-pie-slice': 'awc-pie-chart',
+  'awc-sparkline-point': 'awc-sparkline',
+  'awc-fab-menu-item': 'awc-fab-menu',
+  'awc-list-item': 'awc-list',
+  'awc-menu-item': 'awc-menu',
+  'awc-menu-item-group': 'awc-menu',
+  'awc-sub-menu-item': 'awc-menu',
+  'awc-navigation-rail-tab': 'awc-navigation-rail',
+  'awc-navigation-tab': 'awc-navigation-bar',
+  'awc-segmented-button': 'awc-segmented-button-set',
+  'awc-select-option': 'awc-select',
+  'awc-step': 'awc-stepper',
+  'awc-tab': 'awc-tabs',
+  'awc-tab-panel': 'awc-tab-panels',
+  'awc-tab-panels': 'awc-tabs',
+  'awc-table-body': 'awc-table',
+  'awc-table-cell': 'awc-table',
+  'awc-table-container': 'awc-table',
+  'awc-table-expand-toggle': 'awc-table',
+  'awc-table-foot': 'awc-table',
+  'awc-table-head': 'awc-table',
+  'awc-table-pagination': 'awc-table',
+  'awc-table-row': 'awc-table',
+  'awc-table-sort-label': 'awc-table',
+  'awc-table-toolbar': 'awc-table',
 };
 
 /*
@@ -104,10 +104,10 @@ const SUB_COMPONENT_PARENT = {
  * documented exception rather than a silently vanishing component.
  */
 const NO_STORY_COMPONENTS = {
-  'md-ripple': 'Containment',
+  'awc-ripple': 'Containment',
 };
 
-/** Read `title: 'Category/Name'` + `component: 'md-x'` out of every story
+/** Read `title: 'Category/Name'` + `component: 'awc-x'` out of every story
  *  file. Non-component stories (Foundations, Recipes) are ignored. */
 async function readStorybookTaxonomy() {
   const byTag = new Map();
@@ -115,7 +115,7 @@ async function readStorybookTaxonomy() {
   for (const file of (await readdir(STORIES_DIR)).filter((f) => f.endsWith('.stories.ts'))) {
     const src = await readFile(join(STORIES_DIR, file), 'utf-8');
     const title = src.match(/title:\s*['"]([^'"]+)['"]/);
-    const tag = src.match(/component:\s*['"](md-[a-z-]+)['"]/);
+    const tag = src.match(/component:\s*['"](awc-[a-z-]+)['"]/);
     if (!title || !tag) continue;
     const category = title[1].split('/')[0].trim();
     byTag.set(tag[1], category);
@@ -142,8 +142,8 @@ async function readStorybookTaxonomy() {
 let importedJsonSlugs = null;
 /**
  * Slugs whose API JSON is imported by SOME page, even though they have no page
- * of their own. Merged sub-components live here: md-fab-menu-item folded into
- * the FAB Menu page and md-segmented-button-set into Segmented Button, but both
+ * of their own. Merged sub-components live here: awc-fab-menu-item folded into
+ * the FAB Menu page and awc-segmented-button-set into Segmented Button, but both
  * parents still render the child's ApiTable. Without this they'd be skipped and
  * their JSON would quietly rot at whatever it was on merge day.
  */
@@ -406,7 +406,7 @@ function parseTsx(source) {
 
   // Brace-balanced scan, NOT /@Component\(\{([^}]+)\}\)/. That pattern stops at
   // the first `}`, so any decorator containing a nested object — e.g.
-  // `shadow: { delegatesFocus: true }` on md-text-field — failed to match and
+  // `shadow: { delegatesFocus: true }` on awc-text-field — failed to match and
   // the component was reported as having no @Component decorator at all. That
   // aborted the whole generator, which is why the docs data had been stale
   // since June while the source moved on.
@@ -433,8 +433,8 @@ function parseTsx(source) {
 
   // The scan below is line-by-line, so a @Prop whose type or default wraps onto
   // the following lines never matches -- the regex needs its `;` on the same
-  // line. That silently dropped md-chip's `color` (a union split one arm per
-  // line) and md-checkbox's `valueMissingLabel` (default on the next line).
+  // line. That silently dropped awc-chip's `color` (a union split one arm per
+  // line) and awc-checkbox's `valueMissingLabel` (default on the next line).
   // The normalizer above only rejoins the decorator-on-its-own-line shape, so
   // collapse every @Prop statement onto a single line first.
   normalized = normalized.replace(/@Prop\([^)]*\)[^;]*;/g, (stmt) =>
@@ -472,7 +472,7 @@ function parseTsx(source) {
     // `@Method()` may sit on its own line above the signature OR share the line
     // with it (`@Method() async show() {`). Only the first shape used to match,
     // and the match was made by searching the file for the line's TEXT — so an
-    // identical signature elsewhere resolved to the wrong index. md-search
+    // identical signature elsewhere resolved to the wrong index. awc-search
     // writes all six of its methods same-line and published `methods: []`,
     // which is why its docs page had to hand-maintain a Methods table.
     const methodSig = line.match(/async\s+(\w+)\s*\(([^)]*)\)/);
@@ -489,7 +489,7 @@ function parseTsx(source) {
   /*
    * Scan for slots with COMMENTS STRIPPED.
    *
-   * md-breadcrumbs.tsx carries a comment explaining why it deliberately does
+   * awc-breadcrumbs.tsx carries a comment explaining why it deliberately does
    * NOT expose `<slot name="separator">` — and the raw-source scan matched the
    * tag inside that very comment, inventing a slot the component does not
    * have. A phantom slot is worse than a missing one: it gets documented, and
@@ -525,7 +525,7 @@ function parseTsx(source) {
 
   for (const m of source.matchAll(/part="([^"]+)"/g)) {
     const name = m[1];
-    /* `part="…"` also appears inside SELECTOR strings — md-date-picker does
+    /* `part="…"` also appears inside SELECTOR strings — awc-date-picker does
        `querySelector(`[part="${part}"]`)` — and a template placeholder is never
        a real part name. Without this guard the API table advertised a part
        literally called `${part}`. */
@@ -541,8 +541,8 @@ function parseTsx(source) {
 
   /*
    * Parts forwarded from a child component with `exportparts`. These are every
-   * bit as public as the ones a component declares itself — md-area-chart
-   * re-exports md-slider's track and thumbs as `zoom-track` / `zoom-window` /
+   * bit as public as the ones a component declares itself — awc-area-chart
+   * re-exports awc-slider's track and thumbs as `zoom-track` / `zoom-window` /
    * `zoom-handle` — but they carry no `part="…"` here, so the scan above misses
    * them and they never reached the docs at all.
    *
@@ -559,7 +559,7 @@ function parseTsx(source) {
     }
   }
 
-  for (const m of source.matchAll(/<(md-[\w-]+)/g)) {
+  for (const m of source.matchAll(/<(awc-[\w-]+)/g)) {
     if (m[1] !== component.tag && !component.dependencies.includes(m[1])) {
       component.dependencies.push(m[1]);
     }
@@ -576,7 +576,7 @@ function parseTsx(source) {
    *
    * The previous per-line pattern required `@Event(...) name: EventEmitter<T>`
    * on one line with no `!`, so it silently missed the events of 22 of the 51
-   * documented components (md-button reported none at all). Empty output is
+   * documented components (awc-button reported none at all). Empty output is
    * indistinguishable from "this component has no events", which is why it
    * went unnoticed.
    *
@@ -602,7 +602,7 @@ function parseTsx(source) {
 /* ------------------------------------------------------------------ */
 
 function parseCss(source, tagName) {
-  const slug = tagName.replace(/^md-/, '');
+  const slug = tagName.replace(/^awc-/, '');
   const prefix = `--md-${slug}-`;
   const cssCustomProps = [];
   const slotDescriptions = {};
@@ -661,15 +661,17 @@ function escapeRegex(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+/** awc-button -> MdButton: wrapper and story names keep the Md* spelling. */
 function tagToReactName(tag) {
   return tag
+    .replace(/^awc-/, 'md-')
     .split('-')
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join('');
 }
 
 function tagToSlug(tag) {
-  return tag.replace(/^md-/, '');
+  return tag.replace(/^awc-/, '');
 }
 
 /**
@@ -691,7 +693,7 @@ const TITLE_ACRONYMS = new Map([
 
 function tagToTitle(tag) {
   return tag
-    .replace(/^md-/, '')
+    .replace(/^awc-/, '')
     .split('-')
     .map((w) => TITLE_ACRONYMS.get(w) ?? w.charAt(0).toUpperCase() + w.slice(1))
     .join(' ');
@@ -713,8 +715,8 @@ async function findStoryId(tag) {
   const content = await readFile(fullPath, 'utf-8');
   /*
    * Accept single OR double quotes. Story files are not linted for quote style
-   * and 4 of the 55 use double quotes — md-date-picker, md-time-picker and
-   * md-progress-indicator among them. A single-quote-only pattern returned
+   * and 4 of the 55 use double quotes — awc-date-picker, awc-time-picker and
+   * awc-progress-indicator among them. A single-quote-only pattern returned
    * null for those, which reads exactly like "this component has no story",
    * so their docs pages silently lost the Open in Storybook link.
    */
@@ -798,8 +800,8 @@ async function main() {
       errors.push(`Component dir ${dir} has TSX but no @Component({ tag: '...' }) decorator`);
       continue;
     }
-    if (!component.tag.startsWith('md-')) {
-      errors.push(`Component ${dir} has tag "${component.tag}" — expected md-* prefix`);
+    if (!component.tag.startsWith('awc-')) {
+      errors.push(`Component ${dir} has tag "${component.tag}" — expected awc-* prefix`);
       continue;
     }
 
@@ -886,7 +888,7 @@ async function main() {
   }
 
   // Components whose JSON exists only because another page imports it (a merged
-  // sub-component such as md-fab-menu-item, folded into the FAB Menu page) must
+  // sub-component such as awc-fab-menu-item, folded into the FAB Menu page) must
   // NOT reach the aggregate: it drives the left-nav, and an entry there links to
   // a page that was deliberately deleted. The per-component JSON is still
   // written for them above — that is what the parent's ApiTable reads.
@@ -976,11 +978,11 @@ async function main() {
       const value = parseFloat(m[1]);
       return /mb/i.test(m[2] || '') ? value * 1024 : value;
     };
-    // Per-component entries only: a single `dist/components/md-foo.js`
+    // Per-component entries only: a single `dist/components/awc-foo.js`
     // path. Excludes the shared Stencil runtime (`index.js`) and the
-    // `md-*.js` glob that measures the whole library's marginal sum.
+    // `awc-*.js` glob that measures the whole library's marginal sum.
     const perComponentKb = sizeLimitConfig
-      .filter((e) => /dist\/components\/md-[\w-]+\.js$/.test(e.path || ''))
+      .filter((e) => /dist\/components\/awc-[\w-]+\.js$/.test(e.path || ''))
       .map((e) => toKb(e.limit))
       .filter((kb) => !Number.isNaN(kb))
       .sort((a, b) => a - b);
@@ -1018,7 +1020,7 @@ async function main() {
       await readFile(join(ROOT, 'packages/core/.size-baseline.json'), 'utf-8'),
     );
     const measured = Object.entries(baseline)
-      .filter(([name]) => /^md-[\w-]+$/.test(name))
+      .filter(([name]) => /^awc-[\w-]+$/.test(name))
       .map(([, kb]) => kb)
       .filter((kb) => typeof kb === 'number')
       .sort((a, b) => a - b);

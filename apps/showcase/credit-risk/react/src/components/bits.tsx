@@ -56,7 +56,7 @@ export function KpiTile({
 }) {
   const { state } = useShowcase();
   return (
-    <md-card variant="filled" full-width>
+    <awc-card variant="filled" full-width>
       <div className="kpi">
         <p className="kpi__label">{label}</p>
         <p className="kpi__value">{value}</p>
@@ -82,7 +82,7 @@ export function KpiTile({
           </div>
         ) : null}
       </div>
-    </md-card>
+    </awc-card>
   );
 }
 
@@ -91,7 +91,7 @@ export function KpiTile({
 export function RatingChip({ label, band, grade }: { label: RatingLabel; band: RatingBand; grade?: number }) {
   const t = useT();
   return (
-    <md-chip
+    <awc-chip
       variant="assist"
       appearance="filled"
       color={bandColor[band]}
@@ -104,14 +104,14 @@ export function RatingChip({ label, band, grade }: { label: RatingLabel; band: R
 export function CovenantChip({ status }: { status: CovenantStatus }) {
   const t = useT();
   return (
-    <md-chip variant="assist" appearance="filled" color={covenantColor[status]} label={t(`covenantStatus.${status}`)} />
+    <awc-chip variant="assist" appearance="filled" color={covenantColor[status]} label={t(`covenantStatus.${status}`)} />
   );
 }
 
 export function FacilityStatusChip({ status }: { status: FacilityStatus }) {
   const t = useT();
   return (
-    <md-chip variant="assist" appearance="outlined" color={facilityColor[status]} label={t(`facilityStatus.${status}`)} />
+    <awc-chip variant="assist" appearance="outlined" color={facilityColor[status]} label={t(`facilityStatus.${status}`)} />
   );
 }
 
@@ -119,7 +119,7 @@ export function FacilityStatusChip({ status }: { status: FacilityStatus }) {
 export function SeverityChip({ severity }: { severity: SignalSeverity }) {
   const t = useT();
   return (
-    <md-chip variant="assist" appearance="filled" color={severityColor[severity]} label={t(`severity.${severity}`)} />
+    <awc-chip variant="assist" appearance="filled" color={severityColor[severity]} label={t(`severity.${severity}`)} />
   );
 }
 
@@ -131,18 +131,18 @@ export function SeverityChip({ severity }: { severity: SignalSeverity }) {
  * immediately beside it held the same word, so naming both announced the
  * severity twice per row. Here the dot stands alone at the other end of the
  * row, so an unlabelled one would leave its colour as the only carrier of
- * meaning — which is exactly the failure `md-status-dot`'s `label` exists to
+ * meaning — which is exactly the failure `awc-status-dot`'s `label` exists to
  * prevent.
  */
 export function SeverityDot({ severity }: { severity: SignalSeverity }) {
   const t = useT();
-  return <md-status-dot inline state={severityDot[severity]} size="small" label={t(`severity.${severity}`)} />;
+  return <awc-status-dot inline state={severityDot[severity]} size="small" label={t(`severity.${severity}`)} />;
 }
 
 /** The watchlist marker: a live dot plus its accessible name. */
 export function WatchDot({ on }: { on: boolean }) {
   const t = useT();
-  return <md-status-dot inline state={watchlistDot(on)} size="medium" label={on ? t('kpi.watchlist') : t('facilityStatus.performing')} />;
+  return <awc-status-dot inline state={watchlistDot(on)} size="medium" label={on ? t('kpi.watchlist') : t('facilityStatus.performing')} />;
 }
 
 /* ------------------------------------------------------------------- meters */
@@ -151,7 +151,7 @@ export function WatchDot({ on }: { on: boolean }) {
  * One covenant, as a headroom meter.
  *
  * `headroomPct` is a SIGNED fraction of the threshold and can be negative — a
- * breach. `md-meter` has no negative range, so the bar shows headroom clamped
+ * breach. `awc-meter` has no negative range, so the bar shows headroom clamped
  * into 0…50% of threshold and the sign is carried by the colour, the status chip
  * and the signed percentage text. Reading the bar alone never tells you a
  * breached covenant is fine: at a breach the bar is empty AND red.
@@ -169,7 +169,7 @@ export function CovenantMeter({ covenant }: { covenant: Covenant }) {
         <h3 className="covenant__name">{t(`${covenant.nameKey}.abbr`)}</h3>
         <CovenantChip status={covenant.status} />
       </div>
-      <md-meter
+      <awc-meter
         value={Math.max(0, Math.min(50, covenant.headroomPct * 100))}
         min="0"
         max="50"
@@ -213,7 +213,7 @@ export function RatioMeter({
 }) {
   const t = useT();
   return (
-    <md-meter
+    <awc-meter
       value={Math.max(0, Math.min(max, fraction)) * 100}
       min="0"
       max={max * 100}
@@ -240,5 +240,5 @@ export function Fact({ label, children }: { label: string; children: ReactNode }
 /** Also known as the covenant status dot, reused in the covenants table. */
 export function CovenantDot({ status }: { status: CovenantStatus }) {
   const t = useT();
-  return <md-status-dot inline state={covenantDot[status]} size="small" label={t(`covenantStatus.${status}`)} />;
+  return <awc-status-dot inline state={covenantDot[status]} size="small" label={t(`covenantStatus.${status}`)} />;
 }

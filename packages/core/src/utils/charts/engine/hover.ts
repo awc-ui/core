@@ -381,7 +381,7 @@ function positionTooltip(
      * Horizontal clamp, in two regimes. When the HOST CAN HOLD THE CARD, hold
      * it fully inside — the vertical escape is what this branch is for, and a
      * sideways overhang buys nothing while costing everything in a clipping
-     * ancestor: a KPI tile's `md-card` is `overflow: hidden`, so an overhanging
+     * ancestor: a KPI tile's `awc-card` is `overflow: hidden`, so an overhanging
      * card was truncated at the tile's edge mid-reading. Only when the host is
      * genuinely narrower than the card (a lone sparkline in a tight cell) is
      * the overhang allowed, centred so it splits both sides; there is no

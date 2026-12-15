@@ -48,25 +48,25 @@ export function initPreferences({ notify = () => {} } = {}) {
     host.id = "preference-overlays";
     document.body.append(host);
   }
-  host.innerHTML = `<md-side-sheet id="roam-preferences" class="roam-preferences" variant="modal" side="end" headline="Make it yours" top-divider bottom-divider>
+  host.innerHTML = `<awc-side-sheet id="roam-preferences" class="roam-preferences" variant="modal" side="end" headline="Make it yours" top-divider bottom-divider>
     <div class="roam-preference-content">
       <p>A little more you. Your preferences are saved on this browser.</p>
-      <section class="roam-preference-section" aria-labelledby="roam-color-title"><h3 id="roam-color-title">Your color</h3><p>Choose a primary color for buttons, controls, and accents.</p><md-color-picker id="roam-primary" variant="inline" format="hex" value="${prefs.primary}" presets="#006b5e,#4362a0,#82536b,#98652a,#6851a0" aria-label="Primary color"></md-color-picker></section>
+      <section class="roam-preference-section" aria-labelledby="roam-color-title"><h3 id="roam-color-title">Your color</h3><p>Choose a primary color for buttons, controls, and accents.</p><awc-color-picker id="roam-primary" variant="inline" format="hex" value="${prefs.primary}" presets="#006b5e,#4362a0,#82536b,#98652a,#6851a0" aria-label="Primary color"></awc-color-picker></section>
       <section class="roam-preference-section" aria-labelledby="roam-display-title"><h3 id="roam-display-title">Display</h3>
-        <label class="roam-preference-toggle"><span><strong>Dark mode</strong><span>A softer view after sunset.</span></span><md-switch id="roam-dark" icons aria-label="Dark mode" ${prefs.theme === "dark" ? "selected" : ""}></md-switch></label>
-        <md-select id="roam-density" label="Interface density" full-width value="${prefs.density}" supporting-text="Choose the spacing that feels right." reserve-supporting-space></md-select>
+        <label class="roam-preference-toggle"><span><strong>Dark mode</strong><span>A softer view after sunset.</span></span><awc-switch id="roam-dark" icons aria-label="Dark mode" ${prefs.theme === "dark" ? "selected" : ""}></awc-switch></label>
+        <awc-select id="roam-density" label="Interface density" full-width value="${prefs.density}" supporting-text="Choose the spacing that feels right." reserve-supporting-space></awc-select>
       </section>
-      <section class="roam-preference-section" aria-labelledby="roam-direction-title"><h3 id="roam-direction-title">Reading direction</h3><label class="roam-preference-toggle"><span><strong>Right to left</strong><span>Mirror the layout and controls.</span></span><md-switch id="roam-rtl" icons aria-label="Right to left" ${prefs.rtl ? "selected" : ""}></md-switch></label></section>
+      <section class="roam-preference-section" aria-labelledby="roam-direction-title"><h3 id="roam-direction-title">Reading direction</h3><label class="roam-preference-toggle"><span><strong>Right to left</strong><span>Mirror the layout and controls.</span></span><awc-switch id="roam-rtl" icons aria-label="Right to left" ${prefs.rtl ? "selected" : ""}></awc-switch></label></section>
     </div>
-    <md-button slot="actions" variant="text" data-preference="reset">Reset</md-button><md-button slot="actions" variant="filled" data-preference="done">Done</md-button>
-  </md-side-sheet>`;
-  const sheet = host.querySelector("md-side-sheet");
-  const color = host.querySelector("md-color-picker");
-  const density = host.querySelector("md-select");
+    <awc-button slot="actions" variant="text" data-preference="reset">Reset</awc-button><awc-button slot="actions" variant="filled" data-preference="done">Done</awc-button>
+  </awc-side-sheet>`;
+  const sheet = host.querySelector("awc-side-sheet");
+  const color = host.querySelector("awc-color-picker");
+  const density = host.querySelector("awc-select");
   const dark = host.querySelector("#roam-dark");
   const rtl = host.querySelector("#roam-rtl");
   const initialized = (async () => {
-    await Promise.all([sheet, color, density, dark, rtl, ...host.querySelectorAll("md-button")].map(async (element) => {
+    await Promise.all([sheet, color, density, dark, rtl, ...host.querySelectorAll("awc-button")].map(async (element) => {
       await customElements.whenDefined(element.localName);
       await element.componentOnReady?.();
     }));

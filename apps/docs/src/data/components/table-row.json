@@ -1,9 +1,9 @@
 {
-  "tag": "md-table-row",
+  "tag": "awc-table-row",
   "title": "Table Row",
   "slug": "table-row",
   "category": "Data Display",
-  "subComponentOf": "md-table",
+  "subComponentOf": "awc-table",
   "storyId": null,
   "props": [
     {
@@ -122,8 +122,8 @@
     }
   ],
   "dependencies": [
-    "md-table",
-    "md-table-cell"
+    "awc-table",
+    "awc-table-cell"
   ],
   "dataTypes": [],
   "callableProps": [],

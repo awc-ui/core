@@ -17,7 +17,7 @@
  * props give different architectures for that. `sticky-header` pins the header
  * inside the scroll port, which means the scroll port — and therefore the
  * scrollbar — spans the header too. `frozen-header` renders the header OUTSIDE
- * the scrolling area so the bar runs beside the rows only. md-table's readme:
+ * the scrolling area so the bar runs beside the rows only. awc-table's readme:
  * "the header is rendered OUTSIDE the vertical scroll area, so the scrollbar
  * spans only the body and runs UNDER the head."
  */
@@ -46,15 +46,15 @@ const counterpartyCount = new Set(signals.map((s) => s.counterpartyId)).size;
 
 <Panel title={t('action.filter')} subtitle={t('table.severity')}>
   <div class="row">
-    <md-segmented-button-set data-filter-severity multiselect aria-label={t('table.severity')}>
+    <awc-segmented-button-set data-filter-severity multiselect aria-label={t('table.severity')}>
       {
         SEVERITIES.map((severity) => (
-          <md-segmented-button value={severity} label={t(`severity.${severity}`)} />
+          <awc-segmented-button value={severity} label={t(`severity.${severity}`)} />
         ))
       }
-    </md-segmented-button-set>
+    </awc-segmented-button-set>
 
-    <md-select
+    <awc-select
       data-filter-sector
       label={t('table.sector')}
       placeholder={t('common.all')}
@@ -63,16 +63,16 @@ const counterpartyCount = new Set(signals.map((s) => s.counterpartyId)).size;
     >
       {
         sectors.map((sector) => (
-          <md-select-option value={sector.id} label={t(sector.nameKey)}>
+          <awc-select-option value={sector.id} label={t(sector.nameKey)}>
             {t(sector.nameKey)}
-          </md-select-option>
+          </awc-select-option>
         ))
       }
-    </md-select>
+    </awc-select>
 
-    <md-button data-filter-clear variant="text" size="sm" icon="filter_alt_off">
+    <awc-button data-filter-clear variant="text" size="sm" icon="filter_alt_off">
       {t('action.clearFilters')}
-    </md-button>
+    </awc-button>
   </div>
 </Panel>
 
@@ -91,84 +91,84 @@ const counterpartyCount = new Set(signals.map((s) => s.counterpartyId)).size;
     </div>
   </template>
 
-  <md-table-container variant="outlined" max-height="60vh">
-    <md-table
+  <awc-table-container variant="outlined" max-height="60vh">
+    <awc-table
       label={t('screen.watchlist.title')}
       column-template={TABLES.watchlist.columns}
       min-width={TABLES.watchlist.minWidth}
       frozen-header
       striped
     >
-      <md-table-head>
-        <md-table-row rowgroup="head">
-          <md-table-cell head scope="col">{t('table.counterparty')}</md-table-cell>
-          <md-table-cell head scope="col">{t('table.sector')}</md-table-cell>
-          <md-table-cell head scope="col">{t('table.rating')}</md-table-cell>
-          <md-table-cell head scope="col">{t('table.signal')}</md-table-cell>
-          <md-table-cell head scope="col">{t('table.severity')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>{t('table.ead')}</md-table-cell>
-          <md-table-cell head scope="col">{t('table.opened')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>{t('table.daysOpen')}</md-table-cell>
-          <md-table-cell head scope="col">{t('table.owner')}</md-table-cell>
-        </md-table-row>
-      </md-table-head>
-      <md-table-body>
+      <awc-table-head>
+        <awc-table-row rowgroup="head">
+          <awc-table-cell head scope="col">{t('table.counterparty')}</awc-table-cell>
+          <awc-table-cell head scope="col">{t('table.sector')}</awc-table-cell>
+          <awc-table-cell head scope="col">{t('table.rating')}</awc-table-cell>
+          <awc-table-cell head scope="col">{t('table.signal')}</awc-table-cell>
+          <awc-table-cell head scope="col">{t('table.severity')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>{t('table.ead')}</awc-table-cell>
+          <awc-table-cell head scope="col">{t('table.opened')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>{t('table.daysOpen')}</awc-table-cell>
+          <awc-table-cell head scope="col">{t('table.owner')}</awc-table-cell>
+        </awc-table-row>
+      </awc-table-head>
+      <awc-table-body>
         {
           signals.map((signal) => (
-            <md-table-row
+            <awc-table-row
               value={signal.id}
               data-severity={signal.severity}
               data-sector={signal.sectorId}
             >
-              <md-table-cell>
+              <awc-table-cell>
                 {/* The severity marker leads the row, beside the obligor's
                     name — the same shape the counterparty table uses for its
                     watchlist dot, so a reader scanning the first column sees
                     the severity without crossing a nine-column table. */}
                 <span class="row" style="gap: var(--md-sys-spacing-gap-xs, 4px)">
-                  <md-status-dot {...severityDotProps(t, signal.severity)} />
+                  <awc-status-dot {...severityDotProps(t, signal.severity)} />
                   <a class="drill" href={href(route.counterparty(signal.counterpartyId))}>
                     {signal.counterpartyName}
                   </a>
                 </span>
-              </md-table-cell>
-              <md-table-cell>
+              </awc-table-cell>
+              <awc-table-cell>
                 <a class="drill" href={href(route.sector(signal.sectorId))}>
                   {t(`sector.${signal.sectorId}`)}
                 </a>
-              </md-table-cell>
-              <md-table-cell>
+              </awc-table-cell>
+              <awc-table-cell>
                 {/* The signal row carries the grade but not the band, so the
                     band comes from the rating scale rather than from a second
                     set of thresholds invented here. */}
-                <md-chip
+                <awc-chip
                   {...ratingChip(
                     t,
                     signal.ratingLabel,
                     getRatingGrade(signal.grade)?.band ?? 'speculative',
                   )}
                 />
-              </md-table-cell>
-              <md-table-cell>{t(signal.typeKey)}</md-table-cell>
-              <md-table-cell>
-                <md-chip {...severityChip(t, signal.severity)} />
-              </md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell>{t(signal.typeKey)}</awc-table-cell>
+              <awc-table-cell>
+                <awc-chip {...severityChip(t, signal.severity)} />
+              </awc-table-cell>
+              <awc-table-cell numeric>
                 {t.formatCurrency(signal.ead, { notation: 'compact' })}
-              </md-table-cell>
-              <md-table-cell>{t.formatDate(signal.openedDate, 'medium')}</md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell>{t.formatDate(signal.openedDate, 'medium')}</awc-table-cell>
+              <awc-table-cell numeric>
                 <span title={t('signal.openFor', { days: signal.daysOpen })}>
                   {t.formatNumber(signal.daysOpen)}
                 </span>
-              </md-table-cell>
-              <md-table-cell>{signal.owner}</md-table-cell>
-            </md-table-row>
+              </awc-table-cell>
+              <awc-table-cell>{signal.owner}</awc-table-cell>
+            </awc-table-row>
           ))
         }
-      </md-table-body>
-    </md-table>
-  </md-table-container>
+      </awc-table-body>
+    </awc-table>
+  </awc-table-container>
 </Panel>
 
 <script>

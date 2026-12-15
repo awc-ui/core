@@ -1,6 +1,6 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// The fourteen md-card source hooks. Field order follows the native initializers
+// The fourteen awc-card source hooks. Field order follows the native initializers
 // (Swift requires labelled arguments in declaration order).
 const field = (name, label, suffix, kind) => appearanceField('card', name, label, suffix, kind);
 export const CARD_APPEARANCE_FIELDS = Object.freeze([

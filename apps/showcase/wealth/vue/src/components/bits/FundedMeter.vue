@@ -14,7 +14,7 @@ const t = useT();
 </script>
 
 <template>
-  <md-meter
+  <awc-meter
     :value="Math.max(0, Math.min(1, fraction)) * 100"
     min="0"
     max="100"
@@ -24,5 +24,5 @@ const t = useT();
     show-label
     show-value
     :value-text="t.formatPercent(fraction, { maximumFractionDigits: 0 })"
-  ></md-meter>
+  ></awc-meter>
 </template>

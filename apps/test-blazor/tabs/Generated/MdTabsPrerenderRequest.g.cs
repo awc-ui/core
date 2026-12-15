@@ -2,12 +2,12 @@
 #nullable enable
 namespace Awc.Blazor.Prototype.Client.TabsLab;
 
-/// <summary>The prerender request of <c>MdTabs</c> (<c>md-tabs</c>): its values when its prerender pass calls the port.</summary>
+/// <summary>The prerender request of <c>MdTabs</c> (<c>awc-tabs</c>): its values when its prerender pass calls the port.</summary>
 public sealed record MdTabsPrerenderRequest : global::Awc.Blazor.Prerendering.AwcPrerenderRequest
 {
-    /// <summary>The Core tag, <c>md-tabs</c>.</summary>
-    public override string Tag => "md-tabs";
+    /// <summary>The Core tag, <c>awc-tabs</c>.</summary>
+    public override string Tag => "awc-tabs";
 
-    /// <summary>The <see cref="global::Awc.Blazor.Prototype.Client.TabsLab.MdTabs.ActiveTabIndex"/> parameter.</summary>
+    /// <summary>The bound <c>ActiveTabIndex</c> as <c>MdTabs</c> shows it.</summary>
     public int ActiveTabIndex { get; init; }
 }

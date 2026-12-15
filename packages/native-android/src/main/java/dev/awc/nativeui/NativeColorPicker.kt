@@ -73,11 +73,11 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-// md-color-picker: dedicated Compose renderer (inline panel and popover variant) of the Web component
-// (packages/core/src/components/md-color-picker): HSV plate, hue and alpha tracks, preview, hex and channel fields, presets;
+// awc-color-picker: dedicated Compose renderer (inline panel and popover variant) of the Web component
+// (packages/core/src/components/awc-color-picker): HSV plate, hue and alpha tracks, preview, hex and channel fields, presets;
 // pointer drags with clamping, keyboard steps, events (mdInput / mdChange / mdOpenChange), hooks
 // (AWCColorPickerAppearance), density, RTL, reduced motion. A port of the SwiftUI renderer (NativeColorPicker.swift),
-// which follows md-color-picker.css / .tsx statement by statement.
+// which follows awc-color-picker.css / .tsx statement by statement.
 
 /** HSVA: h 0–360, s / v 0–100 (percent), a 0–1. */
 @Immutable data class AWCHsva(val h: Double, val s: Double, val v: Double, val a: Double)
@@ -227,7 +227,7 @@ internal object AWCColorPickerLabels {
 }
 
 /**
- * md-color-picker's public CSS custom properties (`--md-color-picker-*`). Lengths are dp; colours `#RRGGBB(AA)`;
+ * awc-color-picker's public CSS custom properties (`--md-color-picker-*`). Lengths are dp; colours `#RRGGBB(AA)`;
  * [popoverElevation] is CSS box-shadow text (`none` removes the shadow).
  */
 @Immutable data class AWCColorPickerAppearance(
@@ -389,7 +389,7 @@ private fun DrawScope.cpChecker(ox: Float, oy: Float) {
         drawRect(CPChecker, Offset(ox.dp.toPx() + i * q, oy.dp.toPx() + j * q), Size(q, q))
 }
 
-/** md-color-picker. */
+/** awc-color-picker. */
 @Composable
 internal fun NativeColorPicker(p: Props, onEvent: EventSink, slot: Slot?) {
     val emitLatest by rememberUpdatedState(onEvent)
@@ -411,7 +411,7 @@ internal fun NativeColorPicker(p: Props, onEvent: EventSink, slot: Slot?) {
     var open by awcState(p["open"]) { p.bool("open") }
     val rt = remember { AWCColorPickerRuntime().also { r -> AWCColorMath.parse(p.str("value", "#6750A4"))?.let { r.hsva = it; r.hexInput = AWCColorMath.hex(it, p.bool("alpha") && it.a < 1) } ?: run { r.hexInvalid = true } } }
     LaunchedEffect(disabled) { if(disabled) { rt.active=null;rt.hovered=null } }
-    // A picker that leaves the composition (its md-dialog closed) holds no focus.
+    // A picker that leaves the composition (its awc-dialog closed) holds no focus.
     DisposableEffect(rt) { onDispose { rt.focused = null } }
     fun role(name: String, fallback: String) = awcColor(tokens["--md-sys-color-$name"] ?: fallback, Color.Black)
     fun hook(v: String?) = v?.let { awcColor(it, Color.Black) }
@@ -426,11 +426,11 @@ internal fun NativeColorPicker(p: Props, onEvent: EventSink, slot: Slot?) {
     val focusManager = LocalFocusManager.current
     val actions = LocalAWCAction.current; val target = LocalAWCActionTarget.current; val targetID = remember { java.util.UUID.randomUUID().toString() }
     fun emit(name: String, detail: Map<String, AWCValue>) {
-        dispatchNativeAction(AWCActionEvent(name, "md-color-picker", detail, targetID = target?.id ?: targetID), actions, target?.listeners?.invoke().orEmpty())
+        dispatchNativeAction(AWCActionEvent(name, "awc-color-picker", detail, targetID = target?.id ?: targetID), actions, target?.listeners?.invoke().orEmpty())
         emitLatest(name, detail)
     }
 
-    // MARK: Behaviour (md-color-picker.tsx)
+    // MARK: Behaviour (awc-color-picker.tsx)
     fun syncHex(alphaAlways: Boolean = false) { rt.hexInput = AWCColorMath.hex(rt.hsva, alphaAlways || (withAlpha && rt.hsva.a < 1)); rt.hexInvalid = false }
     fun emitValue(commit: Boolean = false) {
         val out = AWCColorMath.format(rt.hsva, format)

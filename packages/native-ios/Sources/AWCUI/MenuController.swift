@@ -54,7 +54,7 @@ enum AWCMenuFocusTraversal {
     }
 }
 
-/// One md-menu instance: open / closing state, its rows (roving focus, typeahead, radio scopes), its flyouts,
+/// One awc-menu instance: open / closing state, its rows (roving focus, typeahead, radio scopes), its flyouts,
 /// and the source's close-the-tree rules. Nested flyout menus link to the menu of their submenu row.
 @Observable final class AWCMenuController {
     let nodeID: String
@@ -82,7 +82,7 @@ enum AWCMenuFocusTraversal {
     /// Time (ms, CACurrentMediaTime) of the last open / close request: the surface transition starts two frames later.
     @ObservationIgnored var closingAt = 0.0
     @ObservationIgnored var focusAnchorAction: (() -> Bool)?
-    /// The owner's claim on keys typed on a row before typeahead (printable characters and "Backspace"): md-autocomplete keeps
+    /// The owner's claim on keys typed on a row before typeahead (printable characters and "Backspace"): awc-autocomplete keeps
     /// typing in its input (`handleListboxKeyDown`). Returns true when the owner consumed the key.
     @ObservationIgnored var rowKeyClaim: ((String) -> Bool)?
     @ObservationIgnored var openedViaKeyboard = false
@@ -92,7 +92,7 @@ enum AWCMenuFocusTraversal {
     var listboxMode = false
     /// setComboboxElement(): the element that keeps focus while the provider's rows are navigated.
     @ObservationIgnored var comboboxID: String?
-    /// iOS md-select / md-multi-select: rows take the logical focus (focusedID + the row's focus handle) and the UIKit first
+    /// iOS awc-select / awc-multi-select: rows take the logical focus (focusedID + the row's focus handle) and the UIKit first
     /// responder stays on the trigger field, whose key router forwards the menu keys (no text-field <-> row responder hop).
     @ObservationIgnored var logicalRowFocus = false
     /// The combobox's active option (its aria-activedescendant) and the row ringed without focus (data-md-focused).
@@ -148,7 +148,7 @@ enum AWCMenuFocusTraversal {
         return children.values.contains { $0.treeContains(p, surfaces: surfaces) }
     }
 
-    // MARK: open / close (md-menu show() / close())
+    // MARK: open / close (awc-menu show() / close())
     func show(autoFocus: Bool? = nil, keyboard: Bool = false) {
         closeToken &+= 1; closing = false
         openedViaKeyboard = keyboard || keyboardModality
@@ -161,7 +161,7 @@ enum AWCMenuFocusTraversal {
         if autoFocus ?? model.autoFocus { focusFirst(ring: openedViaKeyboard || !(registry?.pointerModality ?? false)) } else { focusedID = rowOrder.first; ringed = nil }
     }
     /// Non-quick menus play the 150 ms exit before `open` turns false (mdClose fires then).
-    /// md-autocomplete under Reduce Motion: the exit snaps at the close request (Chrome shows opacity 0 at the first sample, 33 ms after the key).
+    /// awc-autocomplete under Reduce Motion: the exit snaps at the close request (Chrome shows opacity 0 at the first sample, 33 ms after the key).
     var reducedExitAtOnce = false
     func close(requestedAt: Double? = nil) {
         guard isOpen, !closing else { return }
@@ -171,13 +171,13 @@ enum AWCMenuFocusTraversal {
         closing = true; closingAt = AWCInputDelivery.time(requestedAt); closeToken &+= 1; let token = closeToken
         lingering = true
         // The exit runs from the close request (closingAt), not from when the main actor first runs these tasks: work that
-        // follows a close in the same turn (an md-autocomplete pick re-renders the field and the rows) would lengthen it.
+        // follows a close in the same turn (an awc-autocomplete pick re-renders the field and the rows) would lengthen it.
         let from = closingAt
         func left(_ ms: Double) -> UInt64 { UInt64(max(0, ms - (CACurrentMediaTime() * 1000 - from)) * 1_000_000) }
         Task { @MainActor in try? await Task.sleep(nanoseconds: left(205)); if self.closeToken == token { self.lingering = false } }
         Task { @MainActor in try? await Task.sleep(nanoseconds: left(150)); if self.closeToken == token && self.closing { self.finishClose() } }
     }
-    /// `open = false` without the exit (md-sub-menu-item `collapse()`).
+    /// `open = false` without the exit (awc-sub-menu-item `collapse()`).
     func closeNow() { guard isOpen else { return }; collapseSubmenus(); closeToken &+= 1; lingering = false; finishClose() }
     private func finishClose() {
         closing = false; isOpen = false; ringed = nil; focusedID = nil; virtualIndex = -1; virtualRing = nil; activeDescendant = nil; setOpen(false); emit("mdClose")
@@ -305,7 +305,7 @@ enum AWCMenuFocusTraversal {
         return key("Escape", from: focusedID ?? "", shift: false, modified: false)
     }
 
-    /// md-menu `handleKeyDown` for a row of this menu (focus is on the row).
+    /// awc-menu `handleKeyDown` for a row of this menu (focus is on the row).
     func key(_ key: String, from id: String, shift: Bool, modified: Bool, rtl: Bool = false) -> Bool {
         guard isOpen else { return false }
         keyboardModality = true; registry?.pointerModality = false

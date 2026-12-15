@@ -11,10 +11,10 @@ import { Build } from '@stencil/core';
  *
  * Widening the prop to `Foo[] | string` and parsing here gives both doors:
  *
- *     <md-select options='[{"value":"a","label":"Apple"}]'></md-select>   <!-- attribute -->
+ *     <awc-select options='[{"value":"a","label":"Apple"}]'></awc-select>   <!-- attribute -->
  *     el.options = [{ value: 'a', label: 'Apple' }];                      // property
  *
- * `md-organization-chart.nodes` established this contract; this is the shared
+ * `awc-organization-chart.nodes` established this contract; this is the shared
  * implementation of it.
  */
 

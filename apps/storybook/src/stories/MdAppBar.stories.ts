@@ -12,7 +12,7 @@ type AppBarEl = HTMLElement & { searchValue: string };
 
 /** First `variant="search"` bar in the canvas, once hydrated. */
 const getSearchBar = async (canvasElement: HTMLElement): Promise<AppBarEl> => {
-  const bar = canvasElement.querySelector('md-app-bar[variant="search"]') as AppBarEl;
+  const bar = canvasElement.querySelector('awc-app-bar[variant="search"]') as AppBarEl;
   await waitFor(() => expect(bar.classList.contains('hydrated')).toBe(true));
   return bar;
 };
@@ -38,7 +38,7 @@ const appBarIcon = (
   label: string,
   opts?: { compactKeep?: boolean; directional?: boolean },
 ) => html`
-  <md-icon-button
+  <awc-icon-button
     slot="${slot}"
     icon="${icon}"
     variant="standard"
@@ -47,7 +47,7 @@ const appBarIcon = (
     aria-label="${label}"
     data-compact-keep=${opts?.compactKeep ? '' : undefined}
     data-directional=${opts?.directional ? '' : undefined}
-  ></md-icon-button>
+  ></awc-icon-button>
 `;
 
 const iconButtons = (searchId: string) => html`
@@ -60,7 +60,7 @@ const iconButtons = (searchId: string) => html`
 const searchBarSlots = html`
   ${appBarIcon('leading', 'menu', 'Menu')}
   ${appBarIcon('search-trailing', 'mic', 'Voice search')}
-  <md-avatar slot="trailing" label="A"></md-avatar>
+  <awc-avatar slot="trailing" label="A"></awc-avatar>
 `;
 
 const sectionLabelStyle =
@@ -101,20 +101,20 @@ const a11yKeyStyle =
 
 /** Minimal results list for full-screen search demos opened from app-bar trailing icons. */
 const fullScreenSearchResults = html`
-  <md-list
+  <awc-list
     slot="results"
     style="--md-list-container-color: transparent; --md-list-item-container-color: transparent;"
   >
-    <md-list-item type="button" headline="Page title" supporting-text="Recent search"></md-list-item>
-    <md-list-item type="button" headline="Subtitle" supporting-text="Recent search"></md-list-item>
-  </md-list>
+    <awc-list-item type="button" headline="Page title" supporting-text="Recent search"></awc-list-item>
+    <awc-list-item type="button" headline="Subtitle" supporting-text="Recent search"></awc-list-item>
+  </awc-list>
 `;
 
 type TopVariant = 'small' | 'medium' | 'large';
 
 type MdSearchElement = HTMLElement & { show?: () => Promise<void> };
 
-/** Collapse headless `md-search` chrome when closed; expand to viewport when opened. */
+/** Collapse headless `awc-search` chrome when closed; expand to viewport when opened. */
 const resetHeadlessSearchHost = (el: HTMLElement, open: boolean) => {
   if (open) {
     el.style.cssText =
@@ -127,8 +127,8 @@ const resetHeadlessSearchHost = (el: HTMLElement, open: boolean) => {
 
 const activateFullScreenSearch = (searchId: string) => async (e: Event) => {
   e.stopPropagation();
-  if (!customElements.get('md-search')) {
-    await customElements.whenDefined('md-search');
+  if (!customElements.get('awc-search')) {
+    await customElements.whenDefined('awc-search');
   }
   const search = document.getElementById(searchId) as MdSearchElement | null;
   if (!search?.show) return;
@@ -136,9 +136,9 @@ const activateFullScreenSearch = (searchId: string) => async (e: Event) => {
   resetHeadlessSearchHost(search, true);
 };
 
-/** Trailing search glyph — opens sibling headless `md-search` full-screen view via `show()`. */
+/** Trailing search glyph — opens sibling headless `awc-search` full-screen view via `show()`. */
 const trailingSearchIcon = (searchId: string, label = 'Search') => html`
-  <md-icon-button
+  <awc-icon-button
     slot="trailing"
     icon="search"
     variant="standard"
@@ -146,12 +146,12 @@ const trailingSearchIcon = (searchId: string, label = 'Search') => html`
     button-width="narrow"
     aria-label="${label}"
     @mdClick=${activateFullScreenSearch(searchId)}
-  ></md-icon-button>
+  ></awc-icon-button>
 `;
 
 /** Slotted trailing search glyph — same full-screen wiring as `trailingSearchIcon`. */
 const trailingSlottedSearchIcon = (searchId: string, label: string, pathD: string) => html`
-  <md-icon-button
+  <awc-icon-button
     slot="trailing"
     variant="standard"
     size="md"
@@ -162,11 +162,11 @@ const trailingSlottedSearchIcon = (searchId: string, label: string, pathD: strin
     <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
       <path d="${pathD}"></path>
     </svg>
-  </md-icon-button>
+  </awc-icon-button>
 `;
 
 const headlessFullScreenSearch = (id: string) => html`
-  <md-search
+  <awc-search
     id=${id}
     layout="full-screen"
     trigger="bar"
@@ -177,7 +177,7 @@ const headlessFullScreenSearch = (id: string) => html`
     @mdClose=${(e: Event) => resetHeadlessSearchHost(e.currentTarget as HTMLElement, false)}
   >
     ${fullScreenSearchResults}
-  </md-search>
+  </awc-search>
 `;
 
 const topAppBarActions = (searchId: string) => html`
@@ -186,7 +186,7 @@ const topAppBarActions = (searchId: string) => html`
   ${appBarIcon('trailing', 'calendar_month', 'Calendar')}
 `;
 
-/** Story wrapper — one headless full-screen `md-search` per story export. */
+/** Story wrapper — one headless full-screen `awc-search` per story export. */
 const withFullScreenSearchHost = (searchId: string, content: unknown) => html`
   <div style="position: relative; width: 100%;">
     ${headlessFullScreenSearch(searchId)}
@@ -201,7 +201,7 @@ const renderTopAppBar = (
   locale: string | undefined,
   withSubtitle = true,
 ) => html`
-  <md-app-bar
+  <awc-app-bar
     variant="${variant}"
     title-alignment="${titleAlignment}"
     headline="${t(locale, 'appbar.pageTitle')}"
@@ -209,14 +209,14 @@ const renderTopAppBar = (
     style="width: 100%;"
   >
     ${topAppBarActions(searchId)}
-  </md-app-bar>
+  </awc-app-bar>
 `;
 
 const variantDemosStoryDescription =
   'Four bars per variant: centered headline + subtitle, start-aligned headline + subtitle, start-aligned headline only (no `subtitle` prop), and centered headline only. ' +
   'Each uses `arrow_back` in the `leading` slot (mirrors in RTL) and trailing `search` + `calendar_month` icon buttons. ' +
-  'The search icon does not use the inline `search` app-bar configuration — it calls `show()` on a headless sibling `<md-search layout="full-screen">` (M3 full-screen search view). ' +
-  'Alternatively, use `<md-app-bar variant="search">` and listen for `mdSearchActivate` to open the same view.';
+  'The search icon does not use the inline `search` app-bar configuration — it calls `show()` on a headless sibling `<awc-search layout="full-screen">` (M3 full-screen search view). ' +
+  'Alternatively, use `<awc-app-bar variant="search">` and listen for `mdSearchActivate` to open the same view.';
 
 const renderVariantDemos = (variant: TopVariant, searchId: string, locale: string | undefined) =>
   withFullScreenSearchHost(
@@ -251,14 +251,14 @@ const searchSvgPath =
 const micSvgPath =
   'M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20h-2v2h6v-2h-2v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z';
 
-/** SVG in md-icon-button default slot — matches MdIconButton CustomIcons story. */
+/** SVG in awc-icon-button default slot — matches MdIconButton CustomIcons story. */
 const appBarSlottedSvgButton = (
   slot: string,
   label: string,
   pathD: string,
   opts?: { compactKeep?: boolean; directional?: boolean },
 ) => html`
-  <md-icon-button
+  <awc-icon-button
     slot="${slot}"
     variant="standard"
     size="md"
@@ -270,17 +270,17 @@ const appBarSlottedSvgButton = (
     <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
       <path d="${pathD}"></path>
     </svg>
-  </md-icon-button>
+  </awc-icon-button>
 `;
 
-/** Non-SVG glyph in md-icon-button default slot (emoji, icon font). */
+/** Non-SVG glyph in awc-icon-button default slot (emoji, icon font). */
 const appBarSlottedIconButton = (
   slot: string,
   label: string,
   iconContent: ReturnType<typeof html>,
   opts?: { compactKeep?: boolean; directional?: boolean },
 ) => html`
-  <md-icon-button
+  <awc-icon-button
     slot="${slot}"
     variant="standard"
     size="md"
@@ -290,7 +290,7 @@ const appBarSlottedIconButton = (
     data-directional=${opts?.directional ? '' : undefined}
   >
     ${iconContent}
-  </md-icon-button>
+  </awc-icon-button>
 `;
 
 // ────────────────────────────────────────────────────────────────────────
@@ -299,7 +299,7 @@ const appBarSlottedIconButton = (
 
 const meta: Meta = {
   title: 'Navigation/App Bar',
-  component: 'md-app-bar',
+  component: 'awc-app-bar',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',
@@ -393,7 +393,7 @@ export const Playground: Story = {
     const searchId = 'app-bar-fs-search-playground';
 
     const bar = html`
-      <md-app-bar
+      <awc-app-bar
         variant="${args.variant}"
         title-alignment="${args.titleAlignment}"
         headline="${args.headline}"
@@ -412,7 +412,7 @@ export const Playground: Story = {
           ? html`
               ${appBarIcon('leading', 'menu', 'Menu')}
               ${appBarIcon('search-trailing', 'mic', 'Voice search')}
-              <md-avatar slot="trailing" label="A" aria-label="Account"></md-avatar>
+              <awc-avatar slot="trailing" label="A" aria-label="Account"></awc-avatar>
             `
           : args.leadingIcon
             ? html`
@@ -420,7 +420,7 @@ export const Playground: Story = {
                 ${appBarIcon('trailing', 'more_vert', 'More')}
               `
             : iconButtons(searchId)}
-      </md-app-bar>
+      </awc-app-bar>
     `;
 
     return isSearchMode ? bar : withFullScreenSearchHost(searchId, bar);
@@ -448,27 +448,27 @@ export const SearchBars: Story = {
       ${renderDemoSection(
         'Start-aligned',
         html`
-          <md-app-bar variant="search" search-placeholder="${t(globals.locale, 'search')}" style="width: 100%;">
+          <awc-app-bar variant="search" search-placeholder="${t(globals.locale, 'search')}" style="width: 100%;">
             ${searchBarSlots}
-          </md-app-bar>
+          </awc-app-bar>
         `,
       )}
       ${renderDemoSection(
         'Centered placeholder',
         html`
-          <md-app-bar variant="search" title-alignment="center" search-placeholder="${t(globals.locale, 'search')}" style="width: 100%;">
+          <awc-app-bar variant="search" title-alignment="center" search-placeholder="${t(globals.locale, 'search')}" style="width: 100%;">
             ${searchBarSlots}
-          </md-app-bar>
+          </awc-app-bar>
         `,
       )}
       ${renderDemoSection(
         'Two trailing actions',
         html`
-          <md-app-bar variant="search" search-placeholder="${t(globals.locale, 'search')}" style="width: 100%;">
+          <awc-app-bar variant="search" search-placeholder="${t(globals.locale, 'search')}" style="width: 100%;">
             ${appBarIcon('leading', 'menu', 'Menu')}
             ${appBarIcon('trailing', 'auto_awesome', 'Assistant')}
             ${appBarIcon('trailing', 'calendar_month', 'Calendar')}
-          </md-app-bar>
+          </awc-app-bar>
         `,
         true,
       )}
@@ -617,31 +617,31 @@ export const CustomIcons: Story = {
       description: {
         story:
           'Replace prop-based or Material Symbols actions with slotted custom icons. ' +
-          'Use `leading`, `trailing`, and `search-trailing` on `md-icon-button` (or raw SVG in `leading` per readme); ' +
+          'Use `leading`, `trailing`, and `search-trailing` on `awc-icon-button` (or raw SVG in `leading` per readme); ' +
           'slots take priority over `leading-icon`. Host `::slotted` rules map `--md-icon-button-container-*` to the 48px app-bar touch target. ' +
           'Compare the first section (`leading-icon` prop) with the slotted examples below.',
       },
       source: {
-        code: `<!-- SVG in leading slot (md-icon-button + slotted glyph) -->
-<md-app-bar headline="Inbox">
-  <md-icon-button slot="leading" variant="standard" size="md" button-width="narrow" aria-label="Menu">
+        code: `<!-- SVG in leading slot (awc-icon-button + slotted glyph) -->
+<awc-app-bar headline="Inbox">
+  <awc-icon-button slot="leading" variant="standard" size="md" button-width="narrow" aria-label="Menu">
     <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
       <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
     </svg>
-  </md-icon-button>
-  <md-icon-button slot="trailing" variant="standard" size="md" button-width="narrow" aria-label="Search">
+  </awc-icon-button>
+  <awc-icon-button slot="trailing" variant="standard" size="md" button-width="narrow" aria-label="Search">
     <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">…</svg>
-  </md-icon-button>
-</md-app-bar>
+  </awc-icon-button>
+</awc-app-bar>
 
 <!-- Search: emoji in-pill, avatar outside -->
-<md-app-bar variant="search" search-placeholder="Search">
-  <md-icon-button slot="leading" icon="menu" variant="standard" size="md" button-width="narrow" aria-label="Menu"></md-icon-button>
-  <md-icon-button slot="search-trailing" variant="standard" size="md" button-width="narrow" aria-label="Voice">
+<awc-app-bar variant="search" search-placeholder="Search">
+  <awc-icon-button slot="leading" icon="menu" variant="standard" size="md" button-width="narrow" aria-label="Menu"></awc-icon-button>
+  <awc-icon-button slot="search-trailing" variant="standard" size="md" button-width="narrow" aria-label="Voice">
     <span style="font-size:24px;line-height:1" aria-hidden="true">🎤</span>
-  </md-icon-button>
-  <md-avatar slot="trailing" label="A"></md-avatar>
-</md-app-bar>`,
+  </awc-icon-button>
+  <awc-avatar slot="trailing" label="A"></awc-avatar>
+</awc-app-bar>`,
       },
     },
   },
@@ -654,7 +654,7 @@ export const CustomIcons: Story = {
           ${renderDemoSection(
             'Prop-based leading icon (reference)',
             html`
-              <md-app-bar
+              <awc-app-bar
                 headline="${t(globals.locale, 'appbar.inbox')}"
                 leading-icon="menu"
                 leading-icon-label="Open navigation menu"
@@ -662,23 +662,23 @@ export const CustomIcons: Story = {
               >
                 ${trailingSearchIcon(searchId)}
                 ${appBarIcon('trailing', 'more_vert', 'More options')}
-              </md-app-bar>
+              </awc-app-bar>
             `,
           )}
           ${renderDemoSection(
             'Small — SVG in leading slot',
             html`
-              <md-app-bar headline="${t(globals.locale, 'appbar.inbox')}" subtitle="${t(globals.locale, 'appbar.unreadShort')}" style="width: 100%;">
+              <awc-app-bar headline="${t(globals.locale, 'appbar.inbox')}" subtitle="${t(globals.locale, 'appbar.unreadShort')}" style="width: 100%;">
                 ${appBarSlottedSvgButton('leading', 'Open navigation menu', menuSvgPath)}
                 ${trailingSlottedSearchIcon(searchId, 'Search mail', searchSvgPath)}
                 ${appBarIcon('trailing', 'more_vert', 'More options')}
-              </md-app-bar>
+              </awc-app-bar>
             `,
           )}
           ${renderDemoSection(
             'Medium flexible — SVG leading',
             html`
-              <md-app-bar
+              <awc-app-bar
                 variant="medium"
                 headline="${t(globals.locale, 'appbar.products')}"
                 subtitle="${t(globals.locale, 'appbar.browseCatalog')}"
@@ -691,27 +691,27 @@ export const CustomIcons: Story = {
                   { directional: true },
                 )}
                 ${trailingSlottedSearchIcon(searchId, 'Search', searchSvgPath)}
-              </md-app-bar>
+              </awc-app-bar>
             `,
           )}
           ${renderDemoSection(
             'Search — emoji in search-trailing',
             html`
-              <md-app-bar variant="search" search-placeholder="${t(globals.locale, 'appbar.searchProducts')}" style="width: 100%;">
+              <awc-app-bar variant="search" search-placeholder="${t(globals.locale, 'appbar.searchProducts')}" style="width: 100%;">
                 ${appBarIcon('leading', 'menu', 'Menu')}
                 ${appBarSlottedIconButton(
                   'search-trailing',
                   'Voice search',
                   html`<span style="font-size:24px;line-height:1" aria-hidden="true">🎤</span>`,
                 )}
-                <md-avatar slot="trailing" label="A" aria-label="Account"></md-avatar>
-              </md-app-bar>
+                <awc-avatar slot="trailing" label="A" aria-label="Account"></awc-avatar>
+              </awc-app-bar>
             `,
           )}
           ${renderDemoSection(
             'Search — SVG in-pill + icon-font & SVG trailing (max 3)',
             html`
-              <md-app-bar variant="search" search-placeholder="${t(globals.locale, 'search')}" style="width: 100%;">
+              <awc-app-bar variant="search" search-placeholder="${t(globals.locale, 'search')}" style="width: 100%;">
                 ${appBarSlottedSvgButton('leading', 'Menu', menuSvgPath)}
                 ${appBarSlottedSvgButton('search-trailing', 'Voice search', micSvgPath)}
                 ${appBarSlottedIconButton(
@@ -724,7 +724,7 @@ export const CustomIcons: Story = {
                   'Calendar',
                   'M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z',
                 )}
-              </md-app-bar>
+              </awc-app-bar>
             `,
             true,
           )}
@@ -758,29 +758,29 @@ export const RTL: Story = {
             ${renderDemoSection(
               'Small · centered title',
               html`
-                <md-app-bar title-alignment="center" headline="الرئيسية" subtitle="٣ إشعارات">
+                <awc-app-bar title-alignment="center" headline="الرئيسية" subtitle="٣ إشعارات">
                   ${appBarIcon('leading', 'arrow_back', 'رجوع', { directional: true })}
                   ${appBarIcon('trailing', 'more_vert', 'المزيد')}
-                </md-app-bar>
+                </awc-app-bar>
               `,
             )}
             ${renderDemoSection(
               'Search bar',
               html`
-                <md-app-bar variant="search" search-placeholder="بحث" style="width: 100%;">
+                <awc-app-bar variant="search" search-placeholder="بحث" style="width: 100%;">
                   ${appBarIcon('leading', 'menu', 'القائمة')}
                   ${appBarIcon('search-trailing', 'mic', 'بحث صوتي')}
-                  <md-avatar slot="trailing" label="أ" aria-label="الحساب"></md-avatar>
-                </md-app-bar>
+                  <awc-avatar slot="trailing" label="أ" aria-label="الحساب"></awc-avatar>
+                </awc-app-bar>
               `,
             )}
             ${renderDemoSection(
               'Medium flexible',
               html`
-                <md-app-bar variant="medium" headline="إعدادات" subtitle="حسابي">
+                <awc-app-bar variant="medium" headline="إعدادات" subtitle="حسابي">
                   ${appBarIcon('leading', 'arrow_back', 'رجوع', { directional: true })}
                   ${trailingSearchIcon(searchId, 'بحث')}
-                </md-app-bar>
+                </awc-app-bar>
               `,
               true,
             )}
@@ -824,19 +824,19 @@ export const DarkTheme: Story = {
           ${renderDemoSection(
             'Small — start-aligned',
             html`
-              <md-app-bar headline="${t(globals.locale, 'appbar.inbox')}" subtitle="${t(globals.locale, 'appbar.unreadMessages')}" style="width: 100%;">
+              <awc-app-bar headline="${t(globals.locale, 'appbar.inbox')}" subtitle="${t(globals.locale, 'appbar.unreadMessages')}" style="width: 100%;">
                 ${appBarIcon('leading', 'menu', 'Menu')}
                 ${trailingSearchIcon(searchId)}
                 ${appBarIcon('trailing', 'more_vert', 'More')}
-              </md-app-bar>
+              </awc-app-bar>
             `,
           )}
           ${renderDemoSection(
             'Search bar',
             html`
-              <md-app-bar variant="search" search-placeholder="${t(globals.locale, 'search')}" style="width: 100%;">
+              <awc-app-bar variant="search" search-placeholder="${t(globals.locale, 'search')}" style="width: 100%;">
                 ${searchBarSlots}
-              </md-app-bar>
+              </awc-app-bar>
             `,
             true,
           )}
@@ -907,7 +907,7 @@ export const CustomCSS: Story = {
         'Brand surface + scrolled token',
         html`
           <div style="display: flex; flex-direction: column; gap: 12px;">
-            <md-app-bar
+            <awc-app-bar
               class="ab-brand"
               variant="medium"
               headline="Resting surface"
@@ -916,8 +916,8 @@ export const CustomCSS: Story = {
             >
               ${appBarIcon('leading', 'menu', 'Menu')}
               ${appBarIcon('trailing', 'more_vert', 'More')}
-            </md-app-bar>
-            <md-app-bar
+            </awc-app-bar>
+            <awc-app-bar
               class="ab-brand"
               variant="medium"
               scrolled
@@ -927,7 +927,7 @@ export const CustomCSS: Story = {
             >
               ${appBarIcon('leading', 'menu', 'Menu')}
               ${appBarIcon('trailing', 'more_vert', 'More')}
-            </md-app-bar>
+            </awc-app-bar>
           </div>
         `,
       )}
@@ -935,14 +935,14 @@ export const CustomCSS: Story = {
         'Scrolled surface (token defaults)',
         html`
           <div style="display: flex; flex-direction: column; gap: 12px;">
-            <md-app-bar headline="Resting — surface" style="width: 100%;">
+            <awc-app-bar headline="Resting — surface" style="width: 100%;">
               ${appBarIcon('leading', 'menu', 'Menu')}
               ${appBarIcon('trailing', 'search', 'Search')}
-            </md-app-bar>
-            <md-app-bar class="ab-scrolled" scrolled headline="Scrolled — surface-container" style="width: 100%;">
+            </awc-app-bar>
+            <awc-app-bar class="ab-scrolled" scrolled headline="Scrolled — surface-container" style="width: 100%;">
               ${appBarIcon('leading', 'menu', 'Menu')}
               ${appBarIcon('trailing', 'search', 'Search')}
-            </md-app-bar>
+            </awc-app-bar>
           </div>
         `,
       )}
@@ -950,12 +950,12 @@ export const CustomCSS: Story = {
         'Search pill — resting vs scrolled',
         html`
           <div style="display: flex; flex-direction: column; gap: 12px;">
-            <md-app-bar class="ab-search-pill" variant="search" search-placeholder="Resting pill" style="width: 100%;">
+            <awc-app-bar class="ab-search-pill" variant="search" search-placeholder="Resting pill" style="width: 100%;">
               ${appBarIcon('leading', 'menu', 'Menu')}
               ${appBarIcon('search-trailing', 'mic', 'Voice search')}
-              <md-avatar slot="trailing" label="A"></md-avatar>
-            </md-app-bar>
-            <md-app-bar
+              <awc-avatar slot="trailing" label="A"></awc-avatar>
+            </awc-app-bar>
+            <awc-app-bar
               class="ab-search-pill"
               variant="search"
               scrolled
@@ -964,26 +964,26 @@ export const CustomCSS: Story = {
             >
               ${appBarIcon('leading', 'menu', 'Menu')}
               ${appBarIcon('search-trailing', 'mic', 'Voice search')}
-              <md-avatar slot="trailing" label="A"></md-avatar>
-            </md-app-bar>
+              <awc-avatar slot="trailing" label="A"></awc-avatar>
+            </awc-app-bar>
           </div>
         `,
       )}
       ${renderDemoSection(
         'Search pill shape, fill, hint inset',
         html`
-          <md-app-bar class="ab-search-pill" variant="search" search-placeholder="${t(globals.locale, 'appbar.searchProducts')}" style="width: 100%;">
+          <awc-app-bar class="ab-search-pill" variant="search" search-placeholder="${t(globals.locale, 'appbar.searchProducts')}" style="width: 100%;">
             ${appBarIcon('leading', 'menu', 'Menu')}
             ${appBarIcon('search-trailing', 'mic', 'Voice search')}
             ${appBarIcon('search-trailing', 'auto_awesome', 'AI search', { compactKeep: true })}
-            <md-avatar slot="trailing" label="A"></md-avatar>
-          </md-app-bar>
+            <awc-avatar slot="trailing" label="A"></awc-avatar>
+          </awc-app-bar>
         `,
       )}
       ${renderDemoSection(
         'Dense row padding + trailing gap',
         html`
-          <md-app-bar
+          <awc-app-bar
             class="ab-dense-row"
             headline="Compact chrome"
             style="width: 100%;"
@@ -992,13 +992,13 @@ export const CustomCSS: Story = {
             ${trailingSearchIcon(searchId)}
             ${appBarIcon('trailing', 'calendar_month', 'Calendar')}
             ${appBarIcon('trailing', 'more_vert', 'More')}
-          </md-app-bar>
+          </awc-app-bar>
         `,
       )}
       ${renderDemoSection(
         'Primary-container bar + search',
         html`
-          <md-app-bar
+          <awc-app-bar
             class="ab-ocean"
             variant="search"
             headline="Ocean preset"
@@ -1008,8 +1008,8 @@ export const CustomCSS: Story = {
           >
             ${appBarIcon('leading', 'menu', 'Menu')}
             ${appBarIcon('search-trailing', 'mic', 'Voice')}
-            <md-avatar slot="trailing" label="O"></md-avatar>
-          </md-app-bar>
+            <awc-avatar slot="trailing" label="O"></awc-avatar>
+          </awc-app-bar>
         `,
         true,
       )}
@@ -1029,7 +1029,7 @@ export const CSSParts: Story = {
       description: {
         story:
           'Every documented `::part()` target from the component readme — action row, search anatomy, and flexible expanded title block. ' +
-          'Parts on nested `md-icon-button` elements (`icon`, `state-layer`) are reachable from the host.',
+          'Parts on nested `awc-icon-button` elements (`icon`, `state-layer`) are reachable from the host.',
       },
     },
   },
@@ -1063,7 +1063,7 @@ export const CSSParts: Story = {
       ${renderDemoSection(
         'Flexible bar — title, expanded, subtitle parts',
         html`
-          <md-app-bar
+          <awc-app-bar
             class="parts-all"
             variant="large"
             headline="CSS parts tour"
@@ -1072,13 +1072,13 @@ export const CSSParts: Story = {
           >
             ${appBarIcon('leading', 'arrow_back', 'Back', { directional: true })}
             ${trailingSearchIcon(searchId)}
-          </md-app-bar>
+          </awc-app-bar>
         `,
       )}
       ${renderDemoSection(
         'Search bar: search, search-field, search-trailing',
         html`
-          <md-app-bar
+          <awc-app-bar
             class="parts-all parts-search-only"
             variant="search"
             search-placeholder="Style the pill"
@@ -1086,8 +1086,8 @@ export const CSSParts: Story = {
           >
             ${appBarIcon('leading', 'menu', 'Menu')}
             ${appBarIcon('search-trailing', 'mic', 'Voice')}
-            <md-avatar slot="trailing" label="P"></md-avatar>
-          </md-app-bar>
+            <awc-avatar slot="trailing" label="P"></awc-avatar>
+          </awc-app-bar>
         `,
         true,
       )}
@@ -1120,23 +1120,23 @@ export const Accessibility: Story = {
       ${renderDemoSection(
         'Semantic headline + labelled actions',
         html`
-          <md-app-bar variant="small" style="width: 100%;">
+          <awc-app-bar variant="small" style="width: 100%;">
             ${appBarIcon('leading', 'menu', 'Open navigation menu')}
             <h1 slot="headline" style="margin: 0; font: inherit;">${t(globals.locale, 'appbar.inbox')}</h1>
             ${trailingSearchIcon(searchId, 'Search mail')}
             ${appBarIcon('trailing', 'more_vert', 'More options')}
-          </md-app-bar>
+          </awc-app-bar>
         `,
       )}
       ${renderDemoSection(
         'Prop leading icon + leading-icon-label',
         html`
-          <md-app-bar
+          <awc-app-bar
             headline="${t(globals.locale, 'settings')}"
             leading-icon="arrow_back"
             leading-icon-label="Navigate back"
             style="width: 100%;"
-          ></md-app-bar>
+          ></awc-app-bar>
         `,
       )}
       ${renderDemoSection(
@@ -1151,21 +1151,21 @@ export const Accessibility: Story = {
             placeholder="Tab from here"
             style="margin-block-end: 12px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--md-sys-color-outline-variant); width: 100%; box-sizing: border-box;"
           />
-          <md-app-bar variant="search" search-placeholder="${t(globals.locale, 'search')}" style="width: 100%;">
+          <awc-app-bar variant="search" search-placeholder="${t(globals.locale, 'search')}" style="width: 100%;">
             ${appBarIcon('leading', 'menu', 'Menu')}
             ${appBarIcon('search-trailing', 'mic', 'Voice search')}
             ${appBarIcon('trailing', 'tune', 'Filters')}
-          </md-app-bar>
+          </awc-app-bar>
         `,
       )}
       ${renderDemoSection(
         'Focus visible on actions',
         html`
-          <md-app-bar headline="Focus ring demo" style="width: 100%;">
+          <awc-app-bar headline="Focus ring demo" style="width: 100%;">
             ${appBarIcon('leading', 'menu', 'Menu')}
             ${appBarIcon('trailing', 'favorite', 'Favorites')}
             ${appBarIcon('trailing', 'account_circle', 'Account')}
-          </md-app-bar>
+          </awc-app-bar>
           <p style="margin: 12px 0 0; font-size: 12px; color: var(--md-sys-color-on-surface-variant);">
             Icon buttons use the shared MD3 focus ring (3px secondary outline). Search field focus is on the pill input.
           </p>
@@ -1209,7 +1209,7 @@ export const Localization: Story = {
         'LTR · long German (280px — ellipsis)',
         '280px',
         html`
-          <md-app-bar
+          <awc-app-bar
             lang="de"
             variant="medium"
             headline="${longGermanHeadline}"
@@ -1218,17 +1218,17 @@ export const Localization: Story = {
           >
             ${appBarIcon('leading', 'menu', 'Menü')}
             ${trailingSearchIcon(searchId, 'Suchen')}
-          </md-app-bar>
+          </awc-app-bar>
         `,
       )}
       ${viewportFrame(
         'LTR · pseudo-localization (320px)',
         '320px',
         html`
-          <md-app-bar headline="${pseudoHeadline}" subtitle="${pseudoSubtitle}" style="width: 100%;">
+          <awc-app-bar headline="${pseudoHeadline}" subtitle="${pseudoSubtitle}" style="width: 100%;">
             ${appBarIcon('leading', 'arrow_back', 'Back', { directional: true })}
             ${appBarIcon('trailing', 'more_vert', 'More')}
-          </md-app-bar>
+          </awc-app-bar>
         `,
       )}
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
@@ -1237,14 +1237,14 @@ export const Localization: Story = {
           '100%',
           html`
             <div dir="rtl" lang="ar">
-              <md-app-bar
+              <awc-app-bar
                 headline="إعدادات الإشعارات والخصوصية لحسابك على جميع الأجهزة"
                 subtitle="إدارة البريد والدفع والرسائل القصيرة"
                 style="width: 100%;"
               >
                 ${appBarIcon('leading', 'arrow_back', 'رجوع', { directional: true })}
                 ${trailingSearchIcon(searchId, 'بحث')}
-              </md-app-bar>
+              </awc-app-bar>
             </div>
           `,
         )}
@@ -1252,14 +1252,14 @@ export const Localization: Story = {
           'LTR · English (same width)',
           '100%',
           html`
-            <md-app-bar
+            <awc-app-bar
               headline="Notification and privacy settings for your account"
               subtitle="Manage email, push, and SMS across devices"
               style="width: 100%;"
             >
               ${appBarIcon('leading', 'arrow_back', 'Back', { directional: true })}
               ${trailingSearchIcon(searchId)}
-            </md-app-bar>
+            </awc-app-bar>
           `,
         )}
       </div>
@@ -1301,13 +1301,13 @@ export const Responsiveness: Story = {
           vp.label,
           vp.width,
           html`
-            <md-app-bar variant="search" search-placeholder="${t(globals.locale, 'appbar.searchProducts')}" style="width: 100%;">
+            <awc-app-bar variant="search" search-placeholder="${t(globals.locale, 'appbar.searchProducts')}" style="width: 100%;">
               ${appBarIcon('leading', 'menu', 'Menu')}
               ${appBarIcon('search-trailing', 'mic', 'Voice search')}
               ${appBarIcon('search-trailing', 'auto_awesome', 'AI search', { compactKeep: true })}
-              <md-avatar slot="trailing" label="A"></md-avatar>
-            </md-app-bar>
-            <md-app-bar
+              <awc-avatar slot="trailing" label="A"></awc-avatar>
+            </awc-app-bar>
+            <awc-app-bar
               variant="small"
               headline="${t(globals.locale, 'appbar.pageTitle')}"
               subtitle="${t(globals.locale, 'appbar.subtitle')}"
@@ -1315,7 +1315,7 @@ export const Responsiveness: Story = {
             >
               ${appBarIcon('leading', 'arrow_back', 'Back', { directional: true })}
               ${trailingSearchIcon(searchId)}
-            </md-app-bar>
+            </awc-app-bar>
           `,
         ),
       )}
@@ -1342,16 +1342,16 @@ export const TrailingIconLimit: Story = {
     },
   },
   render: () => html`
-    <md-app-bar headline="Overflowing actions" style="width: 100%;">
+    <awc-app-bar headline="Overflowing actions" style="width: 100%;">
       ${appBarIcon('leading', 'menu', 'Menu')}
       ${appBarIcon('trailing', 'search', 'Search')}
       ${appBarIcon('trailing', 'favorite', 'Favorites')}
       ${appBarIcon('trailing', 'share', 'Share')}
       ${appBarIcon('trailing', 'more_vert', 'More')}
-    </md-app-bar>
+    </awc-app-bar>
   `,
   play: async ({ canvasElement, step }) => {
-    const bar = canvasElement.querySelector('md-app-bar') as HTMLElement;
+    const bar = canvasElement.querySelector('awc-app-bar') as HTMLElement;
     await waitFor(() => expect(bar.classList.contains('hydrated')).toBe(true));
     const trailingIcons = () => Array.from(bar.querySelectorAll('[slot="trailing"]')) as HTMLElement[];
 
@@ -1391,14 +1391,14 @@ export const DisabledSearch: Story = {
     },
   },
   render: () => html`
-    <md-app-bar variant="search" search-disabled search-placeholder="Search (disabled)" style="width: 100%;">
+    <awc-app-bar variant="search" search-disabled search-placeholder="Search (disabled)" style="width: 100%;">
       ${appBarIcon('leading', 'menu', 'Menu')}
       ${appBarIcon('search-trailing', 'mic', 'Voice search')}
-      <md-avatar slot="trailing" label="A"></md-avatar>
-    </md-app-bar>
+      <awc-avatar slot="trailing" label="A"></awc-avatar>
+    </awc-app-bar>
   `,
   play: async ({ canvasElement, step }) => {
-    const bar = canvasElement.querySelector('md-app-bar[variant="search"]') as AppBarEl;
+    const bar = canvasElement.querySelector('awc-app-bar[variant="search"]') as AppBarEl;
     await waitFor(() => expect(bar.classList.contains('hydrated')).toBe(true));
     const input = bar.shadowRoot!.querySelector('.md-app-bar__search-input') as HTMLInputElement;
 
@@ -1438,14 +1438,14 @@ export const SlottedExpandedHeadline: Story = {
     },
   },
   render: () => html`
-    <md-app-bar variant="medium" style="width: 100%;">
+    <awc-app-bar variant="medium" style="width: 100%;">
       ${appBarIcon('leading', 'arrow_back', 'Back', { directional: true })}
       <span slot="headline">Slotted headline</span>
       <span slot="subtitle">Slotted subtitle</span>
-    </md-app-bar>
+    </awc-app-bar>
   `,
   play: async ({ canvasElement }) => {
-    const bar = canvasElement.querySelector('md-app-bar[variant="medium"]') as HTMLElement;
+    const bar = canvasElement.querySelector('awc-app-bar[variant="medium"]') as HTMLElement;
     await waitFor(() => expect(bar.classList.contains('hydrated')).toBe(true));
 
     // Expanded headline uses the fallback <slot name="headline"> (no headline prop) → projects the slotted text.
@@ -1483,13 +1483,13 @@ export const DynamicSlots: Story = {
   },
   render: () => html`
     <div style="display: flex; flex-direction: column; gap: 12px; width: 100%;">
-      <md-app-bar id="dyn-top" leading-icon="menu" leading-icon-label="Menu" style="width: 100%;">
+      <awc-app-bar id="dyn-top" leading-icon="menu" leading-icon-label="Menu" style="width: 100%;">
         <span slot="subtitle">3 new</span>
         <span slot="headline">Live title</span>
-      </md-app-bar>
-      <md-app-bar id="dyn-search" variant="search" search-placeholder="Search" style="width: 100%;">
+      </awc-app-bar>
+      <awc-app-bar id="dyn-search" variant="search" search-placeholder="Search" style="width: 100%;">
         <input slot="search" aria-label="Custom search" />
-      </md-app-bar>
+      </awc-app-bar>
     </div>
   `,
   play: async ({ canvasElement, step }) => {
@@ -1562,22 +1562,22 @@ export const LeadingIconClick: Story = {
       description: {
         story:
           'When `leading-icon` is set (and no `leading` slot is provided), the bar renders a fallback ' +
-          '`md-icon-button`. Activating it emits `mdLeadingClick`, carrying the originating `MouseEvent`.',
+          '`awc-icon-button`. Activating it emits `mdLeadingClick`, carrying the originating `MouseEvent`.',
       },
     },
   },
   render: () => html`
-    <md-app-bar
+    <awc-app-bar
       headline="Prop leading icon"
       leading-icon="menu"
       leading-icon-label="Open navigation menu"
       style="width: 100%;"
     >
       ${appBarIcon('trailing', 'more_vert', 'More')}
-    </md-app-bar>
+    </awc-app-bar>
   `,
   play: async ({ canvasElement, step }) => {
-    const bar = canvasElement.querySelector('md-app-bar') as HTMLElement;
+    const bar = canvasElement.querySelector('awc-app-bar') as HTMLElement;
     await waitFor(() => expect(bar.classList.contains('hydrated')).toBe(true));
 
     const leadingButton = () =>
@@ -1624,7 +1624,7 @@ export const SearchLabelFallback: Story = {
   },
   render: () => html`
     <div style="display: flex; flex-direction: column; gap: 12px; width: 100%;">
-      <md-app-bar
+      <awc-app-bar
         id="lbl-aria"
         variant="search"
         search-aria-label="Search all mail"
@@ -1632,10 +1632,10 @@ export const SearchLabelFallback: Story = {
         style="width: 100%;"
       >
         ${appBarIcon('leading', 'menu', 'Menu')}
-      </md-app-bar>
-      <md-app-bar id="lbl-fallback" variant="search" search-placeholder="" style="width: 100%;">
+      </awc-app-bar>
+      <awc-app-bar id="lbl-fallback" variant="search" search-placeholder="" style="width: 100%;">
         ${appBarIcon('leading', 'menu', 'Menu')}
-      </md-app-bar>
+      </awc-app-bar>
     </div>
   `,
   play: async ({ canvasElement, step }) => {

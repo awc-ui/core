@@ -7,8 +7,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import kotlin.math.abs
 
-// Public native API of md-slider and md-rating: typed hook appearances (the `--md-slider-*` / `--md-rating-*` custom
-// properties, inherited like CSS — nearer values win, the host's own inline `style` wins over all) and md-rating's method
+// Public native API of awc-slider and awc-rating: typed hook appearances (the `--md-slider-*` / `--md-rating-*` custom
+// properties, inherited like CSS — nearer values win, the host's own inline `style` wins over all) and awc-rating's method
 // controller. Lengths are dp (= CSS px), durations ms.
 
 private class SrHookText { val css = LinkedHashMap<String, String>()
@@ -95,7 +95,7 @@ class AWCRatingAppearance private constructor(val css: Map<String, String>) {
     }
 }
 
-/** md-rating's method: focusRating() moves keyboard focus to the rating. */
+/** awc-rating's method: focusRating() moves keyboard focus to the rating. */
 class AWCRatingController {
     internal var focus: (() -> Unit)? = null
     /** The source's `getLabel` property: the value's text for the value label and the accessible value (null: "N Stars"). */
@@ -108,10 +108,10 @@ internal val LocalAWCSliderAppearance = staticCompositionLocalOf { AWCSliderAppe
 internal val LocalAWCRatingAppearance = staticCompositionLocalOf { AWCRatingAppearance() }
 internal val LocalAWCRatingController = staticCompositionLocalOf<AWCRatingController?> { null }
 
-/** Applies md-slider hook values to the sliders below. */
+/** Applies awc-slider hook values to the sliders below. */
 @Composable fun AWCSliderAppearanceScope(appearance: AWCSliderAppearance, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCSliderAppearance provides LocalAWCSliderAppearance.current.merging(appearance), content = content)
-/** Applies md-rating hook values to the ratings below. */
+/** Applies awc-rating hook values to the ratings below. */
 @Composable fun AWCRatingAppearanceScope(appearance: AWCRatingAppearance, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCRatingAppearance provides LocalAWCRatingAppearance.current.merging(appearance), content = content)
 /** Binds focusRating() to the rating below. */

@@ -8,7 +8,7 @@ tableOfContents:
 import ComponentDemo from "../../../components/ComponentDemo.astro";
 
 **Auth beyond the login form.** A verification step built around
-[`md-otp-field`](/components/otp-field/): six numeric cells with paste and
+[`awc-otp-field`](/components/otp-field/): six numeric cells with paste and
 autofill support, a resend button that counts down before re-enabling, a
 loading state while the code is checked, an error state that keeps layout
 stable, and a backup-codes escape hatch in a dialog. Everything participates
@@ -21,7 +21,7 @@ in a real `<form>` — `required` blocks submission until the code is complete.
     <span style="font: var(--md-sys-typescale-headline-small); color: var(--md-sys-color-on-surface);">Check your phone</span>
     <span style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);">We sent a code to +40 ••• ••• •12</span>
   </div>
-  <md-otp-field
+  <awc-otp-field
     name="code"
     length="6"
     required
@@ -30,26 +30,26 @@ in a real `<form>` — `required` blocks submission until the code is complete.
     error-text="That code didn't match. Check the latest message."
     reserve-supporting-space
     incomplete-label="Enter all six digits."
-  ></md-otp-field>
-  <md-button type="submit" variant="filled" full-width>Verify</md-button>
-  <md-loading-indicator data-verifying hidden aria-label="Verifying code" style="justify-self: center;"></md-loading-indicator>
+  ></awc-otp-field>
+  <awc-button type="submit" variant="filled" full-width>Verify</awc-button>
+  <awc-loading-indicator data-verifying hidden aria-label="Verifying code" style="justify-self: center;"></awc-loading-indicator>
   <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
-    <md-button variant="text" data-resend disabled>Resend code (30)</md-button>
-    <md-button variant="text" data-backup>Use a backup code</md-button>
+    <awc-button variant="text" data-resend disabled>Resend code (30)</awc-button>
+    <awc-button variant="text" data-backup>Use a backup code</awc-button>
   </div>
 </form>
-<md-dialog data-backup-dialog headline="Use a backup code">
+<awc-dialog data-backup-dialog headline="Use a backup code">
   <p style="margin: 0 0 12px; font: var(--md-sys-typescale-body-medium);">
     Enter one of the ten single-use recovery codes you saved when enabling
     two-factor authentication.
   </p>
-  <md-otp-field length="8" validation-type="alphanumeric" transform="uppercase" group-size="4"
-    label="Backup code" supporting-text="Format: XXXX-XXXX"></md-otp-field>
-  <md-button slot="action" variant="text" data-dialog-close>Cancel</md-button>
-  <md-button slot="action" variant="filled">Verify backup code</md-button>
-</md-dialog>`}
+  <awc-otp-field length="8" validation-type="alphanumeric" transform="uppercase" group-size="4"
+    label="Backup code" supporting-text="Format: XXXX-XXXX"></awc-otp-field>
+  <awc-button slot="action" variant="text" data-dialog-close>Cancel</awc-button>
+  <awc-button slot="action" variant="filled">Verify backup code</awc-button>
+</awc-dialog>`}
   htmlForCode={`<form>
-  <md-otp-field
+  <awc-otp-field
     name="code"
     length="6"
     required
@@ -57,13 +57,13 @@ in a real `<form>` — `required` blocks submission until the code is complete.
     supporting-text="The code expires in 10 minutes"
     error-text="That code didn't match. Check the latest message."
     reserve-supporting-space
-  ></md-otp-field>
-  <md-button type="submit" variant="filled">Verify</md-button>
-  <md-button variant="text" disabled>Resend code (30)</md-button>
+  ></awc-otp-field>
+  <awc-button type="submit" variant="filled">Verify</awc-button>
+  <awc-button variant="text" disabled>Resend code (30)</awc-button>
 </form>`}
   script={`
     const form = root.querySelector('form');
-    const otp = root.querySelector('md-otp-field[name="code"]');
+    const otp = root.querySelector('awc-otp-field[name="code"]');
     const resend = root.querySelector('[data-resend]');
     const backupBtn = root.querySelector('[data-backup]');
     const dialog = root.querySelector('[data-backup-dialog]');
@@ -97,7 +97,7 @@ in a real `<form>` — `required` blocks submission until the code is complete.
         spinner.hidden = true;
         if (otp.value === '123456') {
           otp.readOnly = true;
-          form.querySelector('md-button[type="submit"]').textContent = 'Verified ✓';
+          form.querySelector('awc-button[type="submit"]').textContent = 'Verified ✓';
         } else {
           otp.error = true;
           otp.value = '';
@@ -206,27 +206,27 @@ import { MdButton, MdDialog, MdLoadingIndicator, MdOtpField } from '@awc-ui/angu
     '    <span class="tfa-title">Check your phone</span>' +
     '    <span class="tfa-sub">We sent a code to +40 ••• ••• •12</span>' +
     '  </div>' +
-    '  <md-otp-field name="code" [length]="6" [required]="true"' +
+    '  <awc-otp-field name="code" [length]="6" [required]="true"' +
     '    label="Six-digit verification code"' +
     '    supportingText="The code expires in 10 minutes"' +
     '    errorText="That code didn\\'t match. Check the latest message."' +
     '    [reserveSupportingSpace]="true" incompleteLabel="Enter all six digits."' +
     '    [value]="code" [error]="error" [readOnly]="verified"' +
-    '    (mdInput)="onCode($event)"></md-otp-field>' +
-    '  <md-button type="submit" variant="filled" [fullWidth]="true">{{ verifyLabel }}</md-button>' +
-    '  @if (verifying) { <md-loading-indicator class="tfa-spinner" aria-label="Verifying code"></md-loading-indicator> }' +
+    '    (mdInput)="onCode($event)"></awc-otp-field>' +
+    '  <awc-button type="submit" variant="filled" [fullWidth]="true">{{ verifyLabel }}</awc-button>' +
+    '  @if (verifying) { <awc-loading-indicator class="tfa-spinner" aria-label="Verifying code"></awc-loading-indicator> }' +
     '  <div class="tfa-row">' +
-    '    <md-button variant="text" [disabled]="secondsLeft > 0" (mdClick)="resend()">{{ resendLabel }}</md-button>' +
-    '    <md-button variant="text" (mdClick)="backupOpen = true">Use a backup code</md-button>' +
+    '    <awc-button variant="text" [disabled]="secondsLeft > 0" (mdClick)="resend()">{{ resendLabel }}</awc-button>' +
+    '    <awc-button variant="text" (mdClick)="backupOpen = true">Use a backup code</awc-button>' +
     '  </div>' +
     '</form>' +
-    '<md-dialog [open]="backupOpen" headline="Use a backup code" (mdClose)="backupOpen = false">' +
+    '<awc-dialog [open]="backupOpen" headline="Use a backup code" (mdClose)="backupOpen = false">' +
     '  <p>Enter one of the ten single-use recovery codes you saved when enabling two-factor authentication.</p>' +
-    '  <md-otp-field [length]="8" validationType="alphanumeric" transform="uppercase" [groupSize]="4"' +
-    '    label="Backup code" supportingText="Format: XXXX-XXXX"></md-otp-field>' +
-    '  <md-button slot="action" variant="text" (mdClick)="backupOpen = false">Cancel</md-button>' +
-    '  <md-button slot="action" variant="filled">Verify backup code</md-button>' +
-    '</md-dialog>',
+    '  <awc-otp-field [length]="8" validationType="alphanumeric" transform="uppercase" [groupSize]="4"' +
+    '    label="Backup code" supportingText="Format: XXXX-XXXX"></awc-otp-field>' +
+    '  <awc-button slot="action" variant="text" (mdClick)="backupOpen = false">Cancel</awc-button>' +
+    '  <awc-button slot="action" variant="filled">Verify backup code</awc-button>' +
+    '</awc-dialog>',
   styles: [
     '.tfa { display: grid; gap: 20px; max-width: 360px; margin-inline: auto; text-align: center; } ' +
     '.tfa-head { display: grid; gap: 4px; } ' +
@@ -432,7 +432,7 @@ function resend() {
     <span class="tfa-title">Check your phone</span>
     <span class="tfa-sub">We sent a code to +40 ••• ••• •12</span>
   </div>
-  <md-otp-field
+  <awc-otp-field
     name="code"
     length={6}
     required
@@ -445,26 +445,26 @@ function resend() {
     error={error}
     readOnly={verified}
     on:mdInput={onCode}
-  ></md-otp-field>
-  <md-button type="submit" variant="filled" fullWidth={true}>{verified ? 'Verified ✓' : 'Verify'}</md-button>
+  ></awc-otp-field>
+  <awc-button type="submit" variant="filled" fullWidth={true}>{verified ? 'Verified ✓' : 'Verify'}</awc-button>
   {#if verifying}
-    <md-loading-indicator class="tfa-spinner" aria-label="Verifying code"></md-loading-indicator>
+    <awc-loading-indicator class="tfa-spinner" aria-label="Verifying code"></awc-loading-indicator>
   {/if}
   <div class="tfa-row">
-    <md-button variant="text" disabled={secondsLeft > 0} on:mdClick={resend}>
+    <awc-button variant="text" disabled={secondsLeft > 0} on:mdClick={resend}>
       {secondsLeft > 0 ? 'Resend code (' + secondsLeft + ')' : 'Resend code'}
-    </md-button>
-    <md-button variant="text" on:mdClick={() => (backupOpen = true)}>Use a backup code</md-button>
+    </awc-button>
+    <awc-button variant="text" on:mdClick={() => (backupOpen = true)}>Use a backup code</awc-button>
   </div>
 </form>
 
-<md-dialog open={backupOpen} headline="Use a backup code" on:mdClose={() => (backupOpen = false)}>
+<awc-dialog open={backupOpen} headline="Use a backup code" on:mdClose={() => (backupOpen = false)}>
   <p>Enter one of the ten single-use recovery codes you saved when enabling two-factor authentication.</p>
-  <md-otp-field length={8} validationType="alphanumeric" transform="uppercase" groupSize={4}
-    label="Backup code" supportingText="Format: XXXX-XXXX"></md-otp-field>
-  <md-button slot="action" variant="text" on:mdClick={() => (backupOpen = false)}>Cancel</md-button>
-  <md-button slot="action" variant="filled">Verify backup code</md-button>
-</md-dialog>
+  <awc-otp-field length={8} validationType="alphanumeric" transform="uppercase" groupSize={4}
+    label="Backup code" supportingText="Format: XXXX-XXXX"></awc-otp-field>
+  <awc-button slot="action" variant="text" on:mdClick={() => (backupOpen = false)}>Cancel</awc-button>
+  <awc-button slot="action" variant="filled">Verify backup code</awc-button>
+</awc-dialog>
 
 <style>
   .tfa { display: grid; gap: 20px; max-width: 360px; margin-inline: auto; text-align: center; }
@@ -478,10 +478,10 @@ function resend() {
 
 | Component | Role in this screen |
 |---|---|
-| [`md-otp-field`](/components/otp-field/) | The star. `required` + `incomplete-label` make a half-typed code block submission with a clear message; `reserve-supporting-space` keeps the error swap from shifting layout; `validation-type="numeric"` (the default) rejects non-digits at the keystroke. |
-| [`md-button`](/components/button/) | `type="submit"` calls the form's `requestSubmit()`, so the OTP field's constraint validation actually gates the flow. |
-| [`md-loading-indicator`](/components/loading-indicator/) | Indeterminate wait state while the server checks the code. |
-| [`md-dialog`](/components/dialog/) | The backup-code fallback — a second `md-otp-field` configured for 8-character alphanumeric recovery codes (`transform="uppercase"`, `group-size="4"`). |
+| [`awc-otp-field`](/components/otp-field/) | The star. `required` + `incomplete-label` make a half-typed code block submission with a clear message; `reserve-supporting-space` keeps the error swap from shifting layout; `validation-type="numeric"` (the default) rejects non-digits at the keystroke. |
+| [`awc-button`](/components/button/) | `type="submit"` calls the form's `requestSubmit()`, so the OTP field's constraint validation actually gates the flow. |
+| [`awc-loading-indicator`](/components/loading-indicator/) | Indeterminate wait state while the server checks the code. |
+| [`awc-dialog`](/components/dialog/) | The backup-code fallback — a second `awc-otp-field` configured for 8-character alphanumeric recovery codes (`transform="uppercase"`, `group-size="4"`). |
 
 ## The details that make it production-grade
 
@@ -493,7 +493,7 @@ function resend() {
   returns to the first cell for immediate retry.
 - **The resend countdown is a button, not a link,** and it is disabled while
   counting — screen readers announce the state change when it re-enables.
-- **Value privacy:** `md-otp-field` deliberately never reflects `value` to a
+- **Value privacy:** `awc-otp-field` deliberately never reflects `value` to a
   DOM attribute, so entered codes don't leak into the inspector or server logs
   that capture outerHTML.
 
@@ -510,5 +510,5 @@ function resend() {
 
 - Recipe: [Checkout wizard](/recipes/checkout-wizard/) — OTP as a payment
   confirmation step inside a stepper flow.
-- Component manual: [`md-otp-field`](/components/otp-field/) — full API,
+- Component manual: [`awc-otp-field`](/components/otp-field/) — full API,
   keyboard map, and the anti-patterns list.

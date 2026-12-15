@@ -171,12 +171,12 @@ const DEFAULT_BUTTON = Object.freeze({ cancelClick: false, disableEnhancedNaviga
 
 function button(value: unknown, kind: PresentationKind): ButtonPresentation {
   const member = "presentation.button";
-  if (!["md-button", "md-card", "md-fab", "md-icon-button", "md-split-button"].includes(kind.tag ?? "") || !isRecord(value)) {
+  if (!["awc-button", "awc-card", "awc-fab", "awc-icon-button", "awc-split-button"].includes(kind.tag ?? "") || !isRecord(value)) {
     fail(member, "must describe button activation");
   }
   const result = { cancelClick: false, disableEnhancedNavigation: false };
   for (const [key, flag] of Object.entries(value)) {
-    if ((key !== "cancelClick" && (key !== "disableEnhancedNavigation" || (kind.tag !== "md-button" && kind.tag !== "md-icon-button"))) ||
+    if ((key !== "cancelClick" && (key !== "disableEnhancedNavigation" || (kind.tag !== "awc-button" && kind.tag !== "awc-icon-button"))) ||
         typeof flag !== "boolean") {
       fail(member, "must contain only supported boolean activation flags");
     }
@@ -195,13 +195,13 @@ const MEMBERS: Readers = {
   events: (value) => events(value),
   slots: (value, kind) => slots(value, kind),
   button,
-  checkboxIndeterminateRevision: (value, kind) => kind.tag === "md-checkbox" &&
+  checkboxIndeterminateRevision: (value, kind) => kind.tag === "awc-checkbox" &&
     typeof value === "number" && Number.isSafeInteger(value) && value >= 0
     ? value
-    : fail("presentation.checkboxIndeterminateRevision", "must be a non-negative safe integer on md-checkbox"),
-  checkboxLabel: (value, kind) => kind.tag === "md-checkbox"
+    : fail("presentation.checkboxIndeterminateRevision", "must be a non-negative safe integer on awc-checkbox"),
+  checkboxLabel: (value, kind) => kind.tag === "awc-checkbox"
     ? text("presentation.checkboxLabel", value)
-    : fail("presentation.checkboxLabel", "belongs to md-checkbox only"),
+    : fail("presentation.checkboxLabel", "belongs to awc-checkbox only"),
   notifyInput: (value) => typeof value === "boolean"
     ? value
     : fail("presentation.notifyInput", "must be a boolean"),

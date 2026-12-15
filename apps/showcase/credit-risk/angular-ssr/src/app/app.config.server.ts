@@ -12,7 +12,7 @@ import { appConfig } from './app.config';
  *
  * Nothing about the component runtime appears here either, and for the same
  * reason it never did: it is a browser module and there is no DOM to register
- * it against. What Angular emits is the inert `md-*` markup with every figure
+ * it against. What Angular emits is the inert `awc-*` markup with every figure
  * already in it — see `components/element.md` for why every string prop is an
  * ATTRIBUTE binding rather than a property one, which is what makes that true.
  * `src/server.ts` then gives each of those tags its shadow root, and writes the

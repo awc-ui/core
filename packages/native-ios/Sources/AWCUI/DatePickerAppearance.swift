@@ -1,6 +1,6 @@
 import SwiftUI
 
-// md-date-picker hooks: the source's `--md-date-picker-*` custom properties as a CSS-name map (suffix after the prefix →
+// awc-date-picker hooks: the source's `--md-date-picker-*` custom properties as a CSS-name map (suffix after the prefix →
 // CSS value), descendant-wide or per node id, as authored `style` declarations on the host also feed it.
 
 public struct AWCDatePickerAppearance: Equatable, Sendable {
@@ -79,7 +79,7 @@ private struct AWCDatePickerAppearanceModifier: ViewModifier {
     }
 }
 public extension View {
-    /// md-date-picker hook values for descendant pickers, or for the picker with node id `id`.
+    /// awc-date-picker hook values for descendant pickers, or for the picker with node id `id`.
     func awcDatePickerAppearance(_ value: AWCDatePickerAppearance, for id: String? = nil) -> some View { modifier(AWCDatePickerAppearanceModifier(value: value, id: id)) }
     /// Pins the calendar's "today" (tests, previews, a server-supplied date).
     func awcDatePickerToday(_ day: AWCDay?) -> some View { environment(\.awcDatePickerToday, day) }

@@ -89,7 +89,7 @@ function clearFilters() {
   sectorId.value = '';
   // The custom elements own their own visual state, so the reset has to be
   // pushed back into them; Vue does not re-render an attribute it never set.
-  severitySet.value?.querySelectorAll('md-segmented-button').forEach((segment) => {
+  severitySet.value?.querySelectorAll('awc-segmented-button').forEach((segment) => {
     (segment as unknown as { selected: boolean }).selected = false;
   });
   if (sectorSelect.value) (sectorSelect.value as unknown as { value: string }).value = '';
@@ -107,32 +107,32 @@ function clearFilters() {
     "
   >
     <template #aside>
-      <md-chip
+      <awc-chip
         variant="assist"
         appearance="filled"
         color="error"
         icon="crisis_alert"
         :label="t('common.showing', { shown: rows.length, total: signals.length })"
-      ></md-chip>
+      ></awc-chip>
     </template>
 
     <Panel :title="t('action.filter')" :subtitle="t('table.severity')">
       <div class="row">
-        <md-segmented-button-set
+        <awc-segmented-button-set
           ref="severitySet"
           v-awc="{ on: severityListeners }"
           multiselect
           :aria-label="t('table.severity')"
         >
-          <md-segmented-button
+          <awc-segmented-button
             v-for="severity in SEVERITIES"
             :key="severity"
             :value="severity"
             :label="t(`severity.${severity}`)"
-          ></md-segmented-button>
-        </md-segmented-button-set>
+          ></awc-segmented-button>
+        </awc-segmented-button-set>
 
-        <md-select
+        <awc-select
           ref="sectorSelect"
           v-awc="{ on: sectorListeners }"
           :label="t('table.sector')"
@@ -140,19 +140,19 @@ function clearFilters() {
           clearable
           :clear-label="t('action.clearFilters')"
         >
-          <md-select-option
+          <awc-select-option
             v-for="sector in sectors"
             :key="sector.id"
             :value="sector.id"
             :label="t(sector.nameKey)"
           >
             {{ t(sector.nameKey) }}
-          </md-select-option>
-        </md-select>
+          </awc-select-option>
+        </awc-select>
 
-        <md-button variant="text" size="sm" icon="filter_alt_off" @click="clearFilters">
+        <awc-button variant="text" size="sm" icon="filter_alt_off" @click="clearFilters">
           {{ t('action.clearFilters') }}
-        </md-button>
+        </awc-button>
       </div>
     </Panel>
 
@@ -161,17 +161,17 @@ function clearFilters() {
       :subtitle="t('common.of', { count: counterparties, total: rows.length })"
     >
       <EmptyState v-if="rows.length === 0" :message="t('empty.signals')" hint />
-      <md-table-container v-else variant="outlined" max-height="60vh">
-        <md-table
+      <awc-table-container v-else variant="outlined" max-height="60vh">
+        <awc-table
           :label="t('screen.watchlist.title')"
           :column-template="TABLES.watchlist.columns"
           :min-width="TABLES.watchlist.minWidth"
           frozen-header
           striped
         >
-          <md-table-head>
-            <md-table-row rowgroup="head">
-              <md-table-cell
+          <awc-table-head>
+            <awc-table-row rowgroup="head">
+              <awc-table-cell
                 v-for="cell in head"
                 :key="cell.label"
                 head
@@ -179,12 +179,12 @@ function clearFilters() {
                 :numeric="cell.numeric || undefined"
               >
                 {{ cell.label }}
-              </md-table-cell>
-            </md-table-row>
-          </md-table-head>
-          <md-table-body>
-            <md-table-row v-for="signal in rows" :key="signal.id" :value="signal.id">
-              <md-table-cell>
+              </awc-table-cell>
+            </awc-table-row>
+          </awc-table-head>
+          <awc-table-body>
+            <awc-table-row v-for="signal in rows" :key="signal.id" :value="signal.id">
+              <awc-table-cell>
                 <!-- The severity marker leads the row, beside the obligor's
                      name — the same shape the counterparty table uses for its
                      watchlist dot, so a reader scanning the first column sees
@@ -195,11 +195,11 @@ function clearFilters() {
                     {{ signal.counterpartyName }}
                   </Drill>
                 </span>
-              </md-table-cell>
-              <md-table-cell>
+              </awc-table-cell>
+              <awc-table-cell>
                 <Drill :to="route.sector(signal.sectorId)">{{ t(`sector.${signal.sectorId}`) }}</Drill>
-              </md-table-cell>
-              <md-table-cell>
+              </awc-table-cell>
+              <awc-table-cell>
                 <!-- The signal row carries the grade but not the band, so the
                      band comes from the rating scale rather than from a second
                      set of thresholds invented here. -->
@@ -208,25 +208,25 @@ function clearFilters() {
                   :value="signal.ratingLabel"
                   :band="getRatingGrade(signal.grade)?.band ?? 'speculative'"
                 />
-              </md-table-cell>
-              <md-table-cell>{{ t(signal.typeKey) }}</md-table-cell>
-              <md-table-cell>
+              </awc-table-cell>
+              <awc-table-cell>{{ t(signal.typeKey) }}</awc-table-cell>
+              <awc-table-cell>
                 <SeverityChip :severity="signal.severity" />
-              </md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell numeric>
                 {{ t.formatCurrency(signal.ead, { notation: 'compact' }) }}
-              </md-table-cell>
-              <md-table-cell>{{ t.formatDate(signal.openedDate, 'medium') }}</md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell>{{ t.formatDate(signal.openedDate, 'medium') }}</awc-table-cell>
+              <awc-table-cell numeric>
                 <span :title="t('signal.openFor', { days: signal.daysOpen })">
                   {{ t.formatNumber(signal.daysOpen) }}
                 </span>
-              </md-table-cell>
-              <md-table-cell>{{ signal.owner }}</md-table-cell>
-            </md-table-row>
-          </md-table-body>
-        </md-table>
-      </md-table-container>
+              </awc-table-cell>
+              <awc-table-cell>{{ signal.owner }}</awc-table-cell>
+            </awc-table-row>
+          </awc-table-body>
+        </awc-table>
+      </awc-table-container>
     </Panel>
   </Shell>
 </template>

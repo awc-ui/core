@@ -1,21 +1,21 @@
 <!--
-  The proposal form — `md-stepper` driving a four-step advice document.
+  The proposal form — `awc-stepper` driving a four-step advice document.
 
   THE COMPOSITION RULE THIS FILE EXISTS TO OBEY (§7.3). A dialog opened from
-  inside a dialog is always wrong, so a multi-step flow is `md-stepper` inside
-  ONE `md-dialog` — at most. Here it is inside NONE, and that is forced by the
-  flow rather than by taste: step 1 opens `md-date-picker` and `md-time-picker`,
+  inside a dialog is always wrong, so a multi-step flow is `awc-stepper` inside
+  ONE `awc-dialog` — at most. Here it is inside NONE, and that is forced by the
+  flow rather than by taste: step 1 opens `awc-date-picker` and `awc-time-picker`,
   and each of those IS its own modal (§7.2). So the stepper lives on the page,
-  and the single `md-dialog` on this screen is the submit confirmation.
+  and the single `awc-dialog` on this screen is the submit confirmation.
 
   WHY EVERY CONTROL IS UNCONTROLLED. These components own their value and treat
-  a property write as a commit: `md-number-field`'s readme says a programmatic
+  a property write as a commit: `awc-number-field`'s readme says a programmatic
   write "reformats the display". So a field is authored with an INITIAL value
   that only moves when the thing it derives from moves, state is updated from
   the component's own `md*` event, and a `:key` remounts the subtree when the
   household changes and the defaults genuinely have to change with it.
 
-  VALIDATION IS REAL, and enforced where `md-stepper`'s readme says to enforce
+  VALIDATION IS REAL, and enforced where `awc-stepper`'s readme says to enforce
   it. `mdBeforeChange` is cancelable: an invalid step vetoes the forward move,
   paints itself `error` with `error-text`, and turns on the inline error of
   every field that failed. Finish is the one exception — it is gated
@@ -24,8 +24,8 @@
   after the fact.
 
   EACH STEP IS ITS OWN SFC. Vue components render no wrapper element, so
-  `<ProposalStepClient />` still yields an `md-step` that is a DIRECT child of
-  `md-stepper` — the only thing the stepper cares about (§7.1). The React
+  `<ProposalStepClient />` still yields an `awc-step` that is a DIRECT child of
+  `awc-stepper` — the only thing the stepper cares about (§7.1). The React
   source splits them so its listener hooks stay unconditional; here the split
   is simply what a multi-root SFC build requires, and it keeps the two builds
   file-for-file comparable.
@@ -184,7 +184,7 @@ const eligible = computed(() => {
 /*
  * The proposed set, pruned to what is still eligible.
  *
- * `md-transfer-list` never moves a `disabled` item in EITHER direction, so an
+ * `awc-transfer-list` never moves a `disabled` item in EITHER direction, so an
  * instrument that becomes ineligible after it was added would be stranded in
  * the proposal with no way to take it out. Deriving the value instead of
  * storing it means the pruned ones are simply re-partitioned back to the
@@ -350,7 +350,7 @@ const dialogListeners = {
   },
 };
 
-// A slotted action never closes the dialog by itself — md-dialog's readme is
+// A slotted action never closes the dialog by itself — awc-dialog's readme is
 // explicit, and M3 says a dismissive action is never disabled, so Cancel stays
 // live during the submit and abandons it.
 const cancelListeners = {
@@ -453,7 +453,7 @@ const onCode = (value: string) => {
       until the choice is made, and the OTP field beneath it says what is
       missing.
     -->
-    <md-stepper
+    <awc-stepper
       v-else
       v-awc="{ on: stepperListeners }"
       :active="active"
@@ -532,7 +532,7 @@ const onCode = (value: string) => {
         :in-error="stepError(STEP_SIGN)"
         @code="onCode"
       />
-    </md-stepper>
+    </awc-stepper>
   </Panel>
 
   <!--
@@ -543,7 +543,7 @@ const onCode = (value: string) => {
     modals too, which is exactly why the stepper is not wrapped in a dialog:
     that would have made them dialogs inside a dialog (§7.3).
   -->
-  <md-dialog
+  <awc-dialog
     v-awc="{ on: dialogListeners }"
     :open="confirmOpen"
     :headline="c('wealth.proposal.confirm.headline')"
@@ -567,7 +567,7 @@ const onCode = (value: string) => {
     <!-- The bar appears mid-flow when the submit starts, so it needs a gap of
          its own above it: the fact grid ends on a chip and the wave started
          immediately under it, reading as part of the last row. -->
-    <md-progress-indicator
+    <awc-progress-indicator
       v-if="submitting"
       class="submit-progress"
       variant="linear"
@@ -575,24 +575,24 @@ const onCode = (value: string) => {
       :max="100"
       wave
       :label="c('wealth.proposal.submitting')"
-    ></md-progress-indicator>
+    ></awc-progress-indicator>
 
     <!-- M3 puts the dismissive action on the LEADING side and the component
          does not reorder them. Neither slotted button closes the dialog on its
          own — that wiring is in the listeners above. -->
-    <md-button v-awc="{ on: cancelListeners }" slot="actions" variant="text">
+    <awc-button v-awc="{ on: cancelListeners }" slot="actions" variant="text">
       {{ c('wealth.action.cancel') }}
-    </md-button>
-    <md-button v-awc="{ on: sendListeners }" slot="actions" variant="filled" :loading="submitting">
+    </awc-button>
+    <awc-button v-awc="{ on: sendListeners }" slot="actions" variant="filled" :loading="submitting">
       {{ c('wealth.proposal.confirm.submit') }}
-    </md-button>
-  </md-dialog>
+    </awc-button>
+  </awc-dialog>
 
   <!-- Brief confirmation of something that already happened, with a single
        reversing action — the snackbar's whole remit (§5.5). Centred on the
        bottom edge like every other toast in the app, and lifted clear of the
        dock and the navigation bar by `.wealth-snackbar`. -->
-  <md-snackbar
+  <awc-snackbar
     ref="snackbar"
     v-awc="{ on: snackbarListeners }"
     class="wealth-snackbar"
@@ -601,5 +601,5 @@ const onCode = (value: string) => {
     position="bottom"
     :auto-hide-duration="6000"
     :dismiss-label="c('wealth.action.close')"
-  ></md-snackbar>
+  ></awc-snackbar>
 </template>

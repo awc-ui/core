@@ -7,5 +7,5 @@ activateDeferredFontStylesheet();
 defineCustomElements(window);
 
 const app = createApp(App);
-app.config.compilerOptions.isCustomElement = (tag) => tag.startsWith('md-');
+app.config.compilerOptions.isCustomElement = (tag) => tag.startsWith('awc-');
 app.mount('#app');

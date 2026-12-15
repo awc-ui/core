@@ -14,7 +14,7 @@
  * `@awc-ui/showcase-kit/credit-risk/app.css`
  *
  * Page furniture only, shared by all ten framework builds of the Credit Risk
- * Console. Every component on every screen is an `md-*` element that styles
+ * Console. Every component on every screen is an `awc-*` element that styles
  * itself; what is left is the grid the screens sit on, and that is written
  * entirely in `--md-sys-*` tokens so it themes, densifies and mirrors with the
  * library rather than beside it.
@@ -119,8 +119,8 @@ a {
 
 /*
  * A positioning context for a badge that sits BESIDE a control rather than
- * inside it. `md-badge` anchors absolutely and translates itself past its
- * host's corner, which needs a positioned ancestor — and `md-button` clips a
+ * inside it. `awc-badge` anchors absolutely and translates itself past its
+ * host's corner, which needs a positioned ancestor — and `awc-button` clips a
  * slotted badge, because its own box is `overflow: hidden` with no
  * accommodation for one.
  */
@@ -132,13 +132,13 @@ a {
 /*
  * Pull the badge back onto the button so it overlaps the edge.
  *
- * md-badge anchors at its parent's top/right corner and translates itself by
+ * awc-badge anchors at its parent's top/right corner and translates itself by
  * (50%, -50%), which centres it exactly ON that corner. That is right for a
  * rectangular host, but this host is a PILL: the bounding-box corner sits
  * outside the visible shape, so the default offsets leave the badge floating
  * clear of it with a visible gap. Smaller offsets put it back on the arc.
  */
-.badge-anchor md-badge {
+.badge-anchor awc-badge {
   --md-badge-offset-x: 8%;
   --md-badge-offset-y: -35%;
 }
@@ -435,28 +435,28 @@ a {
 
 /* The chart elements own their own box; this only keeps them from collapsing
    before the runtime upgrades them. */
-md-bar-chart,
-md-line-chart,
-md-area-chart,
-md-pie-chart {
+awc-bar-chart,
+awc-line-chart,
+awc-area-chart,
+awc-pie-chart {
   display: block;
   min-block-size: 240px;
 }
 
-md-organization-chart {
+awc-organization-chart {
   display: block;
   min-block-size: 200px;
 }
 /* Pin the rows-per-page select's width.
  *
- * md-table-pagination derives it from the density scale —
+ * awc-table-pagination derives it from the density scale —
  * max(56px, calc(80px + var(--md-sys-density-scale) * 4px)) — so the box
  * changes size as the rung changes while the label ("10", "25", "All") and the
  * caret do not shrink in step. Coming back from rung -4 to 0 the value could
  * end up clipped ("1(") until a reload re-measured it. A fixed width that fits
  * the longest option plus the caret at every rung sidesteps the dependency.
  */
-md-table-pagination {
+awc-table-pagination {
   --md-table-pagination-select-width: 5.5rem;
 }
 
@@ -479,4 +479,4 @@ md-table-pagination {
 }
 
 /* Application bodies own their inset; avoid adding the card host padding twice. */
-md-card.panel, md-card:has(> .kpi) { padding: 0; }
+awc-card.panel, awc-card:has(> .kpi) { padding: 0; }

@@ -67,7 +67,7 @@ export function friendsScreen(t, locale) {
                     locale,
                     person,
                     html`<span class="request-actions">
-                      <md-button${attrs({
+                      <awc-button${attrs({
                         class: 'request-accept',
                         variant: 'filled',
                         size: 'sm',
@@ -79,8 +79,8 @@ export function friendsScreen(t, locale) {
                            under the reader's hand, so the word it becomes has
                            to be written here too. */
                         'data-outcome': t('community.friendship.friend'),
-                      })}>${t('community.action.accept')}</md-button>
-                      <md-button${attrs({
+                      })}>${t('community.action.accept')}</awc-button>
+                      <awc-button${attrs({
                         class: 'request-decline',
                         variant: 'outlined',
                         size: 'sm',
@@ -89,7 +89,7 @@ export function friendsScreen(t, locale) {
                           name: person.displayName,
                         }),
                         'data-outcome': t('community.friendship.none'),
-                      })}>${t('community.action.decline')}</md-button>
+                      })}>${t('community.action.decline')}</awc-button>
                     </span>`,
                   ),
                 )}

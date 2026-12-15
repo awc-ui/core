@@ -109,13 +109,13 @@ import { ShowcaseComponent } from '../lib/screen.base';
               } @else {
                 <div class="row">
                   @for (choice of choices; track choice) {
-                    <md-button
+                    <awc-button
                       [attr.variant]="rsvp === choice ? 'filled' : 'outlined'"
                       [attr.icon]="glyph(choice)"
                       [attr.data-rsvp]="choice"
                       [attr.data-on]="rsvp === choice ? '' : null"
                       (mdClick)="answer(choice)"
-                      >{{ t('community.rsvp.' + choice) }}</md-button
+                      >{{ t('community.rsvp.' + choice) }}</awc-button
                     >
                   }
                 </div>
@@ -128,7 +128,7 @@ import { ShowcaseComponent } from '../lib/screen.base';
           <aside class="columns__rail">
             <awc-panel [title]="t('community.panel.hostedBy')">
               <a class="rail-row" [routerLink]="appPath(route.person(summary.host.handle))">
-                <awc-avatar [person]="summary.host" size="medium"></awc-avatar>
+                <awc-showcase-avatar [person]="summary.host" size="medium"></awc-showcase-avatar>
                 <span class="rail-row__text">
                   <span class="rail-row__name">{{ summary.host.displayName }}</span>
                 </span>
@@ -151,7 +151,7 @@ import { ShowcaseComponent } from '../lib/screen.base';
                 <div class="rail-block">
                   @for (person of summary.friendsGoing; track person.id) {
                     <a class="rail-row" [routerLink]="appPath(route.person(person.handle))">
-                      <awc-avatar [person]="person" size="small"></awc-avatar>
+                      <awc-showcase-avatar [person]="person" size="small"></awc-showcase-avatar>
                       <span class="rail-row__text">
                         <span class="rail-row__name">{{ person.displayName }}</span>
                       </span>
@@ -163,7 +163,7 @@ import { ShowcaseComponent } from '../lib/screen.base';
           </aside>
         </div>
 
-        <awc-snackbar [message]="message" [onClose]="close"></awc-snackbar>
+        <awc-showcase-snackbar [message]="message" [onClose]="close"></awc-showcase-snackbar>
       </awc-screen>
     }
   `,

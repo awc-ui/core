@@ -10,19 +10,19 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdTableRowCustomEvent } from "@awc-ui/core";
+import type { AwcTableRowCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdTableRow as MdTableRowElement, defineCustomElement as defineMdTableRow } from "@awc-ui/core/dist/components/md-table-row.js";
+import { AwcTableRow as AwcTableRowElement, defineCustomElement as defineAwcTableRow } from "@awc-ui/core/dist/components/awc-table-row.js";
 
 export type MdTableRowEvents = {
-    onMdRowClick: EventName<MdTableRowCustomEvent<{ value: string; row: HTMLElement }>>,
-    onMdRowSelectionChange: EventName<MdTableRowCustomEvent<{ selected: boolean; value: string }>>,
-    onMdRowExpandedChange: EventName<MdTableRowCustomEvent<{ expanded: boolean }>>
+    onMdRowClick: EventName<AwcTableRowCustomEvent<{ value: string; row: HTMLElement }>>,
+    onMdRowSelectionChange: EventName<AwcTableRowCustomEvent<{ selected: boolean; value: string }>>,
+    onMdRowExpandedChange: EventName<AwcTableRowCustomEvent<{ expanded: boolean }>>
 };
 
-export const MdTableRow: StencilReactComponent<MdTableRowElement, MdTableRowEvents, Components.MdTableRow> = /*@__PURE__*/ createComponent<MdTableRowElement, MdTableRowEvents, Components.MdTableRow>({
-    tagName: 'md-table-row',
-    elementClass: MdTableRowElement,
+export const MdTableRow: StencilReactComponent<AwcTableRowElement, MdTableRowEvents, Components.AwcTableRow> = /*@__PURE__*/ createComponent<AwcTableRowElement, MdTableRowEvents, Components.AwcTableRow>({
+    tagName: 'awc-table-row',
+    elementClass: AwcTableRowElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -30,5 +30,5 @@ export const MdTableRow: StencilReactComponent<MdTableRowElement, MdTableRowEven
         onMdRowSelectionChange: 'mdRowSelectionChange',
         onMdRowExpandedChange: 'mdRowExpandedChange'
     } as MdTableRowEvents,
-    defineCustomElement: defineMdTableRow
+    defineCustomElement: defineAwcTableRow
 });

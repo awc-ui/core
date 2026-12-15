@@ -114,7 +114,7 @@ export function exchangeScreen(t, locale) {
             <!-- Both selects carry supporting text: only one having any made
                  the row bottom-align two boxes of different heights. -->
             <div class="ticket">
-              <md-select${attrs({
+              <awc-select${attrs({
                 'data-from': true,
                 label: t('banking.table.send'),
                 value: DEFAULT_FROM,
@@ -122,35 +122,35 @@ export function exchangeScreen(t, locale) {
               })}>
                 ${held
                   .filter((code) => code !== DEFAULT_TO)
-                  .map((code) => html`<md-select-option${attrs({ value: code, label: code })}></md-select-option>`)}
-              </md-select>
+                  .map((code) => html`<awc-select-option${attrs({ value: code, label: code })}></awc-select-option>`)}
+              </awc-select>
 
-              <md-tooltip${attrs({
+              <awc-tooltip${attrs({
                 'data-swap-tooltip': true,
                 text: t('banking.hint.cannotSwap'),
                 disabled: true,
               })}>
-                <md-icon-button${attrs({
+                <awc-icon-button${attrs({
                   'data-swap': true,
                   class: 'ticket__swap',
                   icon: 'swap_horiz',
                   'aria-label': t('banking.action.swap'),
-                })}></md-icon-button>
-              </md-tooltip>
+                })}></awc-icon-button>
+              </awc-tooltip>
 
-              <md-select${attrs({
+              <awc-select${attrs({
                 'data-to': true,
                 label: t('banking.table.receive'),
                 value: DEFAULT_TO,
                 'supporting-text': balanceIn(DEFAULT_TO),
               })}>
                 ${QUOTED.filter((code) => code !== DEFAULT_FROM).map(
-                  (code) => html`<md-select-option${attrs({ value: code, label: code })}></md-select-option>`,
+                  (code) => html`<awc-select-option${attrs({ value: code, label: code })}></awc-select-option>`,
                 )}
-              </md-select>
+              </awc-select>
             </div>
 
-            <md-number-field${attrs({
+            <awc-number-field${attrs({
               'data-amount': true,
               label: t('banking.table.amount'),
               value: DEFAULT_AMOUNT,
@@ -164,7 +164,7 @@ export function exchangeScreen(t, locale) {
                 currency: DEFAULT_FROM,
                 maximumFractionDigits: 2,
               }),
-            })}></md-number-field>
+            })}></awc-number-field>
 
             ${breakdown}
 
@@ -178,17 +178,17 @@ export function exchangeScreen(t, locale) {
               re-render a list, so the currently-excluded option waits in a
               template and the client moves it between the two. In a template
               rather than hidden inside the select: an option nobody can pick is
-              not an option, and the parity census counts md-select-option like
+              not an option, and the parity census counts awc-select-option like
               every other element.
             -->
             <template data-send-options>
               ${held
                 .filter((code) => code === DEFAULT_TO)
-                .map((code) => html`<md-select-option${attrs({ value: code, label: code })}></md-select-option>`)}
+                .map((code) => html`<awc-select-option${attrs({ value: code, label: code })}></awc-select-option>`)}
             </template>
             <template data-receive-options>
               ${QUOTED.filter((code) => code === DEFAULT_FROM).map(
-                (code) => html`<md-select-option${attrs({ value: code, label: code })}></md-select-option>`,
+                (code) => html`<awc-select-option${attrs({ value: code, label: code })}></awc-select-option>`,
               )}
             </template>
 
@@ -196,14 +196,14 @@ export function exchangeScreen(t, locale) {
               <!-- The tooltip exists only while the gate does: the default
                    ticket is priced, so it ships disabled and the client turns
                    it on if the amount is cleared. -->
-              <md-tooltip${attrs({ 'data-confirm-tooltip': true, text: '', disabled: true })}>
-                <md-button${attrs({
+              <awc-tooltip${attrs({ 'data-confirm-tooltip': true, text: '', disabled: true })}>
+                <awc-button${attrs({
                   'data-confirm': true,
                   'data-message': t('banking.msg.exchanged'),
                   variant: 'filled',
                   icon: 'check',
-                })}>${t('banking.action.confirm')}</md-button>
-              </md-tooltip>
+                })}>${t('banking.action.confirm')}</awc-button>
+              </awc-tooltip>
               <template data-confirm-note><span class="muted">${t('banking.msg.exchanged')}</span></template>
             </div>
           </div>`,
@@ -246,7 +246,7 @@ export function exchangeScreen(t, locale) {
         subtitle: t('banking.screen.exchange.subtitle'),
         children: html`<div class="grid-3">
           ${pairs.map(
-            (pair) => html`<md-card variant="outlined" full-width class="surface-card">
+            (pair) => html`<awc-card variant="outlined" full-width class="surface-card">
               <div class="row row--between">
                 <span class="strong">${pair.base}/${pair.quote}</span>
                 ${signed(t, pair.thirtyDayChangePct, { kind: 'percent' })}
@@ -267,7 +267,7 @@ export function exchangeScreen(t, locale) {
                   }</dd>
                 </div>
               </dl>
-            </md-card>`,
+            </awc-card>`,
           )}
         </div>`,
       })}

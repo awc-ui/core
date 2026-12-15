@@ -25,7 +25,7 @@ export const BUTTON_APPEARANCE_FIELDS = Object.freeze([
   number('hoverOpacity', 'Hover opacity', 'state-layer', '--md-button-hover-opacity', 0, 1, 0.01),
   number('focusOpacity', 'Focus opacity', 'state-layer', '--md-button-focus-opacity', 0, 1, 0.01),
   number('pressedOpacity', 'Pressed opacity', 'state-layer', '--md-button-pressed-opacity', 0, 1, 0.01),
-  // Not a CSS custom property: `md-button::part(state-layer) { opacity }`, which outranks the per-state opacities and so
+  // Not a CSS custom property: `awc-button::part(state-layer) { opacity }`, which outranks the per-state opacities and so
   // fixes the layer's opacity in every state (native: AWCButtonAppearance.stateLayerOpacity).
   Object.assign(number('stateLayerOpacity', 'Fixed state layer opacity', 'state-layer', undefined, 0, 1, 0.01), { cssPart: Object.freeze({ part: 'state-layer', property: 'opacity' }) }),
   color('focusRingColor', 'Focus ring color', 'container', '--md-button-focus-ring-color'),

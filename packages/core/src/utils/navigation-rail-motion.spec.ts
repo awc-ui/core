@@ -8,7 +8,7 @@ import {
 
 describe('navigation rail motion registration', () => {
   it('prepares registered tabs and stops after disconnect cleanup', () => {
-    const tab = document.createElement('md-navigation-rail-tab');
+    const tab = document.createElement('awc-navigation-rail-tab');
     const capture = jest.fn();
     const unregister = registerRailTabTransition(tab, capture);
     prepareRailTabTransition(tab);
@@ -19,7 +19,7 @@ describe('navigation rail motion registration', () => {
   });
 
   it('preserves a new registration when an older connection cleans up', () => {
-    const tab = document.createElement('md-navigation-rail-tab');
+    const tab = document.createElement('awc-navigation-rail-tab');
     const previous = jest.fn();
     const current = jest.fn();
     const unregisterPrevious = registerRailTabTransition(tab, previous);
@@ -32,7 +32,7 @@ describe('navigation rail motion registration', () => {
   });
 
   it('ignores a destination without a registered transition', () => {
-    const tab = document.createElement('md-navigation-rail-tab');
+    const tab = document.createElement('awc-navigation-rail-tab');
     expect(() => prepareRailTabTransition(tab)).not.toThrow();
   });
 });
@@ -41,8 +41,8 @@ describe('navigation rail transition clock', () => {
   afterEach(() => jest.restoreAllMocks());
 
   function fixture(modal = false) {
-    const rail = document.createElement('md-navigation-rail');
-    const tab = document.createElement('md-navigation-rail-tab');
+    const rail = document.createElement('awc-navigation-rail');
+    const tab = document.createElement('awc-navigation-rail-tab');
     rail.append(tab);
     let surface: HTMLElement = rail;
     if (modal) {
@@ -88,7 +88,7 @@ describe('navigation rail transition clock', () => {
 
   it('keeps authored fallback motion for isolated tabs or an unavailable animation API', () => {
     const fallback = { duration: 140, easing: 'linear' };
-    expect(getRailTransitionTiming(document.createElement('md-navigation-rail-tab'), fallback)).toEqual(fallback);
+    expect(getRailTransitionTiming(document.createElement('awc-navigation-rail-tab'), fallback)).toEqual(fallback);
     const f = fixture();
     expect(getRailTransitionTiming(f.tab, fallback)).toEqual(fallback);
   });

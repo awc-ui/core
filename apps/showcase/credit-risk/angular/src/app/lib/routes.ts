@@ -34,7 +34,7 @@
  * Use `appPath(route.sector(id))` with `routerLink`: Angular prefixes the base
  * href itself, and passing an already-prefixed path would double the segment.
  * Use `withBase()` for raw `href` attributes on custom elements
- * (`md-breadcrumb-item`, `md-button`), where nothing prefixes anything for us.
+ * (`awc-breadcrumb-item`, `awc-button`), where nothing prefixes anything for us.
  */
 
 import { createRoutes } from '@awc-ui/showcase-kit/credit-risk';

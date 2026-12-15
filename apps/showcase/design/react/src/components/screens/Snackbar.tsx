@@ -52,7 +52,7 @@ export function SnackbarProvider({ children }: { children: ReactNode }) {
   return (
     <SnackbarContext.Provider value={value}>
       {children}
-      <md-snackbar
+      <awc-snackbar
         ref={ref}
         class="app-snackbar"
         open={message !== null || undefined}

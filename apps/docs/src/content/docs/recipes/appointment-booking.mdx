@@ -8,14 +8,14 @@ tableOfContents:
 import ComponentDemo from "../../../components/ComponentDemo.astro";
 
 **The classic wizard, done properly.** A physiotherapy clinic's booking screen
-built around [`md-stepper`](/components/stepper/): pick a service from
-interactive [`md-card`](/components/card/) tiles, choose a slot with
-[`md-date-picker`](/components/date-picker/) (September–October window,
+built around [`awc-stepper`](/components/stepper/): pick a service from
+interactive [`awc-card`](/components/card/) tiles, choose a slot with
+[`awc-date-picker`](/components/date-picker/) (September–October window,
 weekends disabled via `isDateDisabled`) and a 24-hour
-[`md-time-picker`](/components/time-picker/) snapped to 30-minute slots,
+[`awc-time-picker`](/components/time-picker/) snapped to 30-minute slots,
 review a summary, and confirm. Success lands in an
-[`md-dialog`](/components/dialog/) whose
-[`md-split-button`](/components/split-button/) downloads a real `.ics` file —
+[`awc-dialog`](/components/dialog/) whose
+[`awc-split-button`](/components/split-button/) downloads a real `.ics` file —
 or opens a menu of calendar variations. Continue stays disabled until each
 step's data exists, and `mode="linear"` keeps step headers honest.
 
@@ -26,42 +26,42 @@ step's data exists, and `mode="linear"` keeps step headers honest.
     <span style="font: var(--md-sys-typescale-headline-small); color: var(--md-sys-color-on-surface);">Book an appointment</span>
     <span style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);">Meridian Physio · Mon–Fri 09:00–17:00 · 14 Arcului St, Bucharest</span>
   </div>
-  <md-stepper data-wizard label="Booking progress" finish-label="Book appointment" next-disabled>
-    <md-step label="Service" description="What do you need?">
+  <awc-stepper data-wizard label="Booking progress" finish-label="Book appointment" next-disabled>
+    <awc-step label="Service" description="What do you need?">
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; padding-block: 12px;">
-        <md-card interactive variant="outlined" data-service="Initial assessment" data-duration="60" data-price="€70"
+        <awc-card interactive variant="outlined" data-service="Initial assessment" data-duration="60" data-price="€70"
           aria-label="Choose initial assessment, 60 minutes, 70 euro">
           <span style="font: var(--md-sys-typescale-title-medium); color: var(--md-sys-color-on-surface);">Initial assessment</span>
           <span style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Full movement screen and a treatment plan.</span>
           <span style="font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-primary);">60 min · €70</span>
-        </md-card>
-        <md-card interactive variant="outlined" data-service="Follow-up session" data-duration="30" data-price="€45"
+        </awc-card>
+        <awc-card interactive variant="outlined" data-service="Follow-up session" data-duration="30" data-price="€45"
           aria-label="Choose follow-up session, 30 minutes, 45 euro">
           <span style="font: var(--md-sys-typescale-title-medium); color: var(--md-sys-color-on-surface);">Follow-up session</span>
           <span style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Continue an existing treatment plan.</span>
           <span style="font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-primary);">30 min · €45</span>
-        </md-card>
-        <md-card interactive variant="outlined" data-service="Sports massage" data-duration="45" data-price="€55"
+        </awc-card>
+        <awc-card interactive variant="outlined" data-service="Sports massage" data-duration="45" data-price="€55"
           aria-label="Choose sports massage, 45 minutes, 55 euro">
           <span style="font: var(--md-sys-typescale-title-medium); color: var(--md-sys-color-on-surface);">Sports massage</span>
           <span style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Deep-tissue work, pre- or post-event.</span>
           <span style="font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-primary);">45 min · €55</span>
-        </md-card>
+        </awc-card>
       </div>
-    </md-step>
-    <md-step label="Date &amp; time" description="Pick a free slot">
+    </awc-step>
+    <awc-step label="Date &amp; time" description="Pick a free slot">
       <div style="display: flex; gap: 16px; flex-wrap: wrap; padding-block: 12px;">
-        <md-date-picker data-date label="Date" required clearable
+        <awc-date-picker data-date label="Date" required clearable
           min="2026-09-01" max="2026-10-30"
           locale="en-GB" first-day-of-week="1"
           supporting-text="Monday to Friday" reserve-supporting-space
-        ></md-date-picker>
-        <md-time-picker data-time label="Time" required
+        ></awc-date-picker>
+        <awc-time-picker data-time label="Time" required
           format="24h" min="09:00" max="16:30" minute-step="30"
-        ></md-time-picker>
+        ></awc-time-picker>
       </div>
-    </md-step>
-    <md-step label="Confirm" description="Review your booking">
+    </awc-step>
+    <awc-step label="Confirm" description="Review your booking">
       <div style="display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; padding-block: 12px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);">
         <span style="color: var(--md-sys-color-on-surface-variant);">Service</span><span data-sum-service>—</span>
         <span style="color: var(--md-sys-color-on-surface-variant);">When</span><span data-sum-when>—</span>
@@ -69,56 +69,56 @@ step's data exists, and `mode="linear"` keeps step headers honest.
         <span style="color: var(--md-sys-color-on-surface-variant);">Price</span><span data-sum-price>—</span>
         <span style="color: var(--md-sys-color-on-surface-variant);">Where</span><span>Meridian Physio, 14 Arcului St, Bucharest</span>
       </div>
-    </md-step>
-  </md-stepper>
+    </awc-step>
+  </awc-stepper>
 </div>
-<md-dialog data-confirm headline="Appointment booked" icon="event_available" scrim-dismissible="false">
+<awc-dialog data-confirm headline="Appointment booked" icon="event_available" scrim-dismissible="false">
   <p data-confirm-text style="margin: 0 0 16px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);"></p>
-  <md-split-button id="cal-split" variant="tonal" icon="event" label="Add to calendar"
-    menu-label="More calendar options" controls="cal-menu"></md-split-button>
+  <awc-split-button id="cal-split" variant="tonal" icon="event" label="Add to calendar"
+    menu-label="More calendar options" controls="cal-menu"></awc-split-button>
   <p data-cal-status hidden style="margin: 12px 0 0; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);"></p>
-  <md-button slot="actions" variant="text" data-dialog-done>Done</md-button>
-</md-dialog>
-<md-menu id="cal-menu" anchor="cal-split" placement="bottom-start" style="z-index: 2147483647; --md-sys-z-index-popup: 2147483647;">
-  <md-menu-item headline="Download .ics file" data-ics></md-menu-item>
-  <md-menu-item headline="Copy details" data-copy-details></md-menu-item>
-</md-menu>`}
-  htmlForCode={`<md-stepper label="Booking progress" finish-label="Book appointment" next-disabled>
-  <md-step label="Service" description="What do you need?">
-    <md-card interactive variant="outlined" aria-label="Choose initial assessment, 60 minutes, 70 euro">
+  <awc-button slot="actions" variant="text" data-dialog-done>Done</awc-button>
+</awc-dialog>
+<awc-menu id="cal-menu" anchor="cal-split" placement="bottom-start" style="z-index: 2147483647; --md-sys-z-index-popup: 2147483647;">
+  <awc-menu-item headline="Download .ics file" data-ics></awc-menu-item>
+  <awc-menu-item headline="Copy details" data-copy-details></awc-menu-item>
+</awc-menu>`}
+  htmlForCode={`<awc-stepper label="Booking progress" finish-label="Book appointment" next-disabled>
+  <awc-step label="Service" description="What do you need?">
+    <awc-card interactive variant="outlined" aria-label="Choose initial assessment, 60 minutes, 70 euro">
       <span>Initial assessment</span>
       <span>60 min · €70</span>
-    </md-card>
-  </md-step>
-  <md-step label="Date &amp; time" description="Pick a free slot">
-    <md-date-picker label="Date" required clearable
+    </awc-card>
+  </awc-step>
+  <awc-step label="Date &amp; time" description="Pick a free slot">
+    <awc-date-picker label="Date" required clearable
       min="2026-09-01" max="2026-10-30"
       locale="en-GB" first-day-of-week="1"
       supporting-text="Monday to Friday" reserve-supporting-space
-    ></md-date-picker>
-    <md-time-picker label="Time" required
+    ></awc-date-picker>
+    <awc-time-picker label="Time" required
       format="24h" min="09:00" max="16:30" minute-step="30"
-    ></md-time-picker>
-  </md-step>
-  <md-step label="Confirm" description="Review your booking">
+    ></awc-time-picker>
+  </awc-step>
+  <awc-step label="Confirm" description="Review your booking">
     Summary rows go here.
-  </md-step>
-</md-stepper>
+  </awc-step>
+</awc-stepper>
 
-<md-dialog headline="Appointment booked" icon="event_available" scrim-dismissible="false">
+<awc-dialog headline="Appointment booked" icon="event_available" scrim-dismissible="false">
   <p>Initial assessment on Tuesday 15 September 2026 at 09:30.</p>
-  <md-split-button id="cal-split" variant="tonal" icon="event" label="Add to calendar"
-    menu-label="More calendar options" controls="cal-menu"></md-split-button>
-  <md-button slot="actions" variant="text">Done</md-button>
-</md-dialog>
+  <awc-split-button id="cal-split" variant="tonal" icon="event" label="Add to calendar"
+    menu-label="More calendar options" controls="cal-menu"></awc-split-button>
+  <awc-button slot="actions" variant="text">Done</awc-button>
+</awc-dialog>
 
-<md-menu id="cal-menu" anchor="cal-split" placement="bottom-start">
-  <md-menu-item headline="Download .ics file"></md-menu-item>
-  <md-menu-item headline="Copy details"></md-menu-item>
-</md-menu>`}
+<awc-menu id="cal-menu" anchor="cal-split" placement="bottom-start">
+  <awc-menu-item headline="Download .ics file"></awc-menu-item>
+  <awc-menu-item headline="Copy details"></awc-menu-item>
+</awc-menu>`}
   script={`
     var stepper = root.querySelector('[data-wizard]');
-    var cards = Array.prototype.slice.call(root.querySelectorAll('md-card[data-service]'));
+    var cards = Array.prototype.slice.call(root.querySelectorAll('awc-card[data-service]'));
     var datePicker = root.querySelector('[data-date]');
     var timePicker = root.querySelector('[data-time]');
     var dialog = root.querySelector('[data-confirm]');
@@ -249,7 +249,7 @@ const SERVICES = [
   { name: 'Sports massage', detail: 'Deep-tissue work, pre- or post-event.', duration: 45, price: '€55' }
 ];
 
-// Function property on md-date-picker — the clinic closes on weekends.
+// Function property on awc-date-picker — the clinic closes on weekends.
 const isWeekend = (d) => d.getDay() === 0 || d.getDay() === 6;
 
 function formatDate(iso) {
@@ -357,53 +357,53 @@ export default function AppointmentBooking() {
   );
 }`}
   angular={`<!-- booking.component.html -->
-<md-stepper label="Booking progress" finishLabel="Book appointment"
+<awc-stepper label="Booking progress" finishLabel="Book appointment"
   [nextDisabled]="nextDisabled"
   (mdStepChange)="step = $event.detail.index" (mdComplete)="confirmOpen = true">
-  <md-step label="Service" description="What do you need?">
+  <awc-step label="Service" description="What do you need?">
     @for (s of services; track s.name) {
-      <md-card interactive [variant]="service === s ? 'filled' : 'outlined'"
+      <awc-card interactive [variant]="service === s ? 'filled' : 'outlined'"
         (mdClick)="service = s">
         <span>{{ s.name }}</span>
         <span>{{ s.detail }}</span>
         <span>{{ s.duration }} min · {{ s.price }}</span>
-      </md-card>
+      </awc-card>
     }
-  </md-step>
-  <md-step label="Date & time" description="Pick a free slot">
-    <md-date-picker label="Date" required clearable min="2026-09-01" max="2026-10-30"
+  </awc-step>
+  <awc-step label="Date & time" description="Pick a free slot">
+    <awc-date-picker label="Date" required clearable min="2026-09-01" max="2026-10-30"
       locale="en-GB" [firstDayOfWeek]="1" supportingText="Monday to Friday"
       [reserveSupportingSpace]="true" [isDateDisabled]="isWeekend"
-      (mdChange)="date = $event.detail.value"></md-date-picker>
-    <md-time-picker label="Time" required format="24h" min="09:00" max="16:30"
-      [minuteStep]="30" (mdChange)="time = $event.detail.value"></md-time-picker>
-  </md-step>
-  <md-step label="Confirm" description="Review your booking">
+      (mdChange)="date = $event.detail.value"></awc-date-picker>
+    <awc-time-picker label="Time" required format="24h" min="09:00" max="16:30"
+      [minuteStep]="30" (mdChange)="time = $event.detail.value"></awc-time-picker>
+  </awc-step>
+  <awc-step label="Confirm" description="Review your booking">
     <span>Service</span><span>{{ service ? service.name : '—' }}</span>
     <span>When</span><span>{{ date && time ? formatDate(date) + ', ' + time : '—' }}</span>
     <span>Duration</span><span>{{ service ? service.duration + ' minutes' : '—' }}</span>
     <span>Price</span><span>{{ service ? service.price : '—' }}</span>
-  </md-step>
-</md-stepper>
+  </awc-step>
+</awc-stepper>
 
-<md-dialog [open]="confirmOpen" headline="Appointment booked" icon="event_available"
+<awc-dialog [open]="confirmOpen" headline="Appointment booked" icon="event_available"
   [scrimDismissible]="false" (mdClose)="confirmOpen = false">
   @if (service && date) {
     <p>{{ service.name }} with Dr. Elena Rusu on {{ formatDate(date) }} at {{ time }}.</p>
   }
-  <md-split-button id="cal-split" variant="tonal" icon="event" label="Add to calendar"
+  <awc-split-button id="cal-split" variant="tonal" icon="event" label="Add to calendar"
     menuLabel="More calendar options" controls="cal-menu" [trailingChecked]="menuOpen"
     (mdLeadingClick)="downloadIcs()"
-    (mdTrailingClick)="menuOpen = $event.detail.checked"></md-split-button>
+    (mdTrailingClick)="menuOpen = $event.detail.checked"></awc-split-button>
   @if (status) { <p>{{ status }}</p> }
-  <md-button slot="actions" variant="text" (mdClick)="confirmOpen = false">Done</md-button>
-</md-dialog>
+  <awc-button slot="actions" variant="text" (mdClick)="confirmOpen = false">Done</awc-button>
+</awc-dialog>
 
-<md-menu id="cal-menu" anchor="cal-split" placement="bottom-start"
+<awc-menu id="cal-menu" anchor="cal-split" placement="bottom-start"
   [open]="menuOpen" (mdClose)="menuOpen = false">
-  <md-menu-item headline="Download .ics file" (mdClick)="downloadIcs()"></md-menu-item>
-  <md-menu-item headline="Copy details" (mdClick)="copyDetails()"></md-menu-item>
-</md-menu>
+  <awc-menu-item headline="Download .ics file" (mdClick)="downloadIcs()"></awc-menu-item>
+  <awc-menu-item headline="Copy details" (mdClick)="copyDetails()"></awc-menu-item>
+</awc-menu>
 
 // booking.component.ts
 import { Component } from '@angular/core';
@@ -432,7 +432,7 @@ export class BookingComponent {
   date = ''; time = ''; step = 0;
   confirmOpen = false; menuOpen = false; status = '';
 
-  // Function property on md-date-picker — the clinic closes on weekends.
+  // Function property on awc-date-picker — the clinic closes on weekends.
   isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 
   // Continue is gated per step: a service on step 1, a full slot on step 2.
@@ -497,7 +497,7 @@ const confirmOpen = ref(false);
 const menuOpen = ref(false);
 const status = ref('');
 
-// Function property on md-date-picker — the clinic closes on weekends.
+// Function property on awc-date-picker — the clinic closes on weekends.
 const isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 
 // Continue is gated per step: a service on step 1, a full slot on step 2.
@@ -587,7 +587,7 @@ function copyDetails() {
 </template>`}
   svelte={`<script>
   import { onMount } from 'svelte';
-  // Registers every md-* element on the client. In SvelteKit, onMount already
+  // Registers every awc-* element on the client. In SvelteKit, onMount already
   // guarantees the browser — plain SPAs can call it at module level instead.
   import { defineCustomElements } from '@awc-ui/svelte';
 
@@ -652,65 +652,65 @@ function copyDetails() {
   }
 </script>
 
-<md-stepper bind:this={stepperEl} label="Booking progress" finish-label="Book appointment"
+<awc-stepper bind:this={stepperEl} label="Booking progress" finish-label="Book appointment"
   on:mdStepChange={(e) => (step = e.detail.index)}
   on:mdComplete={() => (dialogEl.open = true)}>
-  <md-step label="Service" description="What do you need?">
+  <awc-step label="Service" description="What do you need?">
     {#each services as s (s.name)}
-      <md-card interactive variant={service === s ? 'filled' : 'outlined'}
+      <awc-card interactive variant={service === s ? 'filled' : 'outlined'}
         on:mdClick={() => (service = s)}>
         <span>{s.name}</span>
         <span>{s.detail}</span>
         <span>{s.duration} min · {s.price}</span>
-      </md-card>
+      </awc-card>
     {/each}
-  </md-step>
-  <md-step label="Date & time" description="Pick a free slot">
-    <md-date-picker bind:this={datePickerEl} label="Date" required clearable
+  </awc-step>
+  <awc-step label="Date & time" description="Pick a free slot">
+    <awc-date-picker bind:this={datePickerEl} label="Date" required clearable
       min="2026-09-01" max="2026-10-30" locale="en-GB" first-day-of-week="1"
       supporting-text="Monday to Friday" reserve-supporting-space
-      on:mdChange={(e) => (date = e.detail.value)}></md-date-picker>
-    <md-time-picker label="Time" required format="24h" min="09:00" max="16:30"
-      minute-step="30" on:mdChange={(e) => (time = e.detail.value)}></md-time-picker>
-  </md-step>
-  <md-step label="Confirm" description="Review your booking">
+      on:mdChange={(e) => (date = e.detail.value)}></awc-date-picker>
+    <awc-time-picker label="Time" required format="24h" min="09:00" max="16:30"
+      minute-step="30" on:mdChange={(e) => (time = e.detail.value)}></awc-time-picker>
+  </awc-step>
+  <awc-step label="Confirm" description="Review your booking">
     <span>Service</span><span>{service ? service.name : '—'}</span>
     <span>When</span><span>{date && time ? formatDate(date) + ', ' + time : '—'}</span>
     <span>Duration</span><span>{service ? service.duration + ' minutes' : '—'}</span>
     <span>Price</span><span>{service ? service.price : '—'}</span>
-  </md-step>
-</md-stepper>
+  </awc-step>
+</awc-stepper>
 
-<md-dialog bind:this={dialogEl} headline="Appointment booked" icon="event_available"
+<awc-dialog bind:this={dialogEl} headline="Appointment booked" icon="event_available"
   scrim-dismissible="false">
   {#if service && date}
     <p>{service.name} with Dr. Elena Rusu on {formatDate(date)} at {time}.</p>
   {/if}
-  <md-split-button bind:this={splitEl} id="cal-split" variant="tonal" icon="event"
+  <awc-split-button bind:this={splitEl} id="cal-split" variant="tonal" icon="event"
     label="Add to calendar" menu-label="More calendar options" controls="cal-menu"
     on:mdLeadingClick={downloadIcs}
-    on:mdTrailingClick={(e) => (e.detail.checked ? menuEl.show() : menuEl.close())}></md-split-button>
+    on:mdTrailingClick={(e) => (e.detail.checked ? menuEl.show() : menuEl.close())}></awc-split-button>
   {#if status}<p>{status}</p>{/if}
-  <md-button slot="actions" variant="text" on:mdClick={() => (dialogEl.open = false)}>Done</md-button>
-</md-dialog>
+  <awc-button slot="actions" variant="text" on:mdClick={() => (dialogEl.open = false)}>Done</awc-button>
+</awc-dialog>
 
-<md-menu bind:this={menuEl} id="cal-menu" anchor="cal-split" placement="bottom-start"
+<awc-menu bind:this={menuEl} id="cal-menu" anchor="cal-split" placement="bottom-start"
   on:mdClose={() => (splitEl.trailingChecked = false)}>
-  <md-menu-item headline="Download .ics file" on:mdClick={downloadIcs}></md-menu-item>
-  <md-menu-item headline="Copy details" on:mdClick={copyDetails}></md-menu-item>
-</md-menu>`}
+  <awc-menu-item headline="Download .ics file" on:mdClick={downloadIcs}></awc-menu-item>
+  <awc-menu-item headline="Copy details" on:mdClick={copyDetails}></awc-menu-item>
+</awc-menu>`}
 />
 
 ## How it's built
 
 | Component | Role in this screen |
 |---|---|
-| [`md-stepper`](/components/stepper/) + `md-step` | The spine. `mode="linear"` (the default) blocks jumping ahead via step headers, `next-disabled` gates the built-in Continue until the step's data exists, `finish-label` turns the last Continue into "Book appointment", and `mdComplete` opens the confirmation dialog. Steps are direct children — a wrapper `<div>` would make the stepper see zero steps. |
-| [`md-card`](/components/card/) | Service tiles. `interactive` with no focusable children gives each card `role="button"`, `tabindex="0"` and Enter/Space activation for free; selection toggles `variant` from `outlined` to `filled`. |
-| [`md-date-picker`](/components/date-picker/) | The slot's day. `min`/`max` bound the calendar to the Sep–Oct window and the `isDateDisabled` **property** (there is no attribute) greys out weekends. `value` and `mdChange.detail.value` are always ISO `YYYY-MM-DD`, whatever `locale` displays. |
-| [`md-time-picker`](/components/time-picker/) | The slot's time. `min="09:00" max="16:30"` match opening hours, `minute-step="30"` snaps the dial to real slot granularity, and `value` is always a 24-hour `HH:MM` string. |
-| [`md-dialog`](/components/dialog/) | The booked confirmation. `scrim-dismissible="false"` so a stray click cannot dismiss it; the slotted Done button is wired to close it (slotted actions never close automatically). |
-| [`md-split-button`](/components/split-button/) + [`md-menu`](/components/menu/) | "Add to calendar" is the default action (it saves a genuine `.ics` file); the trailing chevron opens a menu of variations. `controls="cal-menu"` wires `aria-controls`, and the menu's `mdClose` resets `trailing-checked` so the chevron never lies. |
+| [`awc-stepper`](/components/stepper/) + `awc-step` | The spine. `mode="linear"` (the default) blocks jumping ahead via step headers, `next-disabled` gates the built-in Continue until the step's data exists, `finish-label` turns the last Continue into "Book appointment", and `mdComplete` opens the confirmation dialog. Steps are direct children — a wrapper `<div>` would make the stepper see zero steps. |
+| [`awc-card`](/components/card/) | Service tiles. `interactive` with no focusable children gives each card `role="button"`, `tabindex="0"` and Enter/Space activation for free; selection toggles `variant` from `outlined` to `filled`. |
+| [`awc-date-picker`](/components/date-picker/) | The slot's day. `min`/`max` bound the calendar to the Sep–Oct window and the `isDateDisabled` **property** (there is no attribute) greys out weekends. `value` and `mdChange.detail.value` are always ISO `YYYY-MM-DD`, whatever `locale` displays. |
+| [`awc-time-picker`](/components/time-picker/) | The slot's time. `min="09:00" max="16:30"` match opening hours, `minute-step="30"` snaps the dial to real slot granularity, and `value` is always a 24-hour `HH:MM` string. |
+| [`awc-dialog`](/components/dialog/) | The booked confirmation. `scrim-dismissible="false"` so a stray click cannot dismiss it; the slotted Done button is wired to close it (slotted actions never close automatically). |
+| [`awc-split-button`](/components/split-button/) + [`awc-menu`](/components/menu/) | "Add to calendar" is the default action (it saves a genuine `.ics` file); the trailing chevron opens a menu of variations. `controls="cal-menu"` wires `aria-controls`, and the menu's `mdClose` resets `trailing-checked` so the chevron never lies. |
 
 ## The details that make it production-grade
 
@@ -745,14 +745,14 @@ function copyDetails() {
   active panel into its `content` slot, swapped on `mdStepChange` — the mobile
   bar hides the step-header row entirely.
 - **Server-driven availability:** when free slots are sparse, replace the time
-  picker with an `md-select` of the actual openings — the time picker's own
+  picker with an `awc-select` of the actual openings — the time picker's own
   guidance says a few fixed slots belong in a select, not on a dial.
 
 ## Related
 
 - Recipe: [Two-factor verification](/recipes/two-factor-verification/) —
   another gated flow: OTP entry with resend countdown and a dialog fallback.
-- Component manuals: [`md-date-picker`](/components/date-picker/) and
-  [`md-time-picker`](/components/time-picker/) — value formats, validation
-  templates, and the full keyboard maps; [`md-stepper`](/components/stepper/)
+- Component manuals: [`awc-date-picker`](/components/date-picker/) and
+  [`awc-time-picker`](/components/time-picker/) — value formats, validation
+  templates, and the full keyboard maps; [`awc-stepper`](/components/stepper/)
   — the `mdBeforeChange` validation hook this demo's simpler gating sits on.

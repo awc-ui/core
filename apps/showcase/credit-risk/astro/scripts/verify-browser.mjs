@@ -72,9 +72,9 @@ const ok = (label, pass, detail = '') => {
  * DRIVING THE DOCK, which is no longer built from native controls.
  *
  * The bar is made of `@awc-ui/core` components now, so its language picker is
- * an `md-select`, not an `HTMLSelectElement`: assigning `.value` and firing a
+ * an `awc-select`, not an `HTMLSelectElement`: assigning `.value` and firing a
  * native `change` does nothing at all. The dock hangs its state write off
- * `mdChange`, which md-select emits only from its own `selectValue()` — so the
+ * `mdChange`, which awc-select emits only from its own `selectValue()` — so the
  * picker has to be driven by opening the menu and clicking a row, which is also
  * what a reader does.
  */
@@ -90,14 +90,14 @@ const ok = (label, pass, detail = '') => {
  */
 const pickInDock = async (page, id, value) => {
   // Collapsed on a first visit. The panel keeps its controls in the DOM while
-  // hidden, so this asks the disclosure — an md-icon-button now, not the
+  // hidden, so this asks the disclosure — an awc-icon-button now, not the
   // `querySelector('button')` that used to find it — rather than inferring from
   // a missing element, and it drives a control a reader could have clicked.
   const present = await page.evaluate(() => {
     const root = document.querySelector('awc-showcase-dock')?.shadowRoot;
     if (!root) return false;
     if (root.getElementById('awc-dock-panel')?.hidden) {
-      root.querySelector('md-icon-button.toggle')?.click();
+      root.querySelector('awc-icon-button.toggle')?.click();
     }
     return true;
   });
@@ -112,7 +112,7 @@ const pickInDock = async (page, id, value) => {
   }, id);
   if (!opened) return false;
 
-  // A closed md-menu stays in the DOM but `inert`, and Stencil clears that on
+  // A closed awc-menu stays in the DOM but `inert`, and Stencil clears that on
   // its own schedule — so wait for the menu to actually be open rather than for
   // a fixed number of milliseconds.
   await page
@@ -121,7 +121,7 @@ const pickInDock = async (page, id, value) => {
         document
           .querySelector('awc-showcase-dock')
           ?.shadowRoot?.getElementById(pickerId)
-          ?.shadowRoot?.querySelector('md-menu')?.inert === false,
+          ?.shadowRoot?.querySelector('awc-menu')?.inert === false,
       { timeout: 5000 },
       id,
     )
@@ -130,7 +130,7 @@ const pickInDock = async (page, id, value) => {
   return page.evaluate(
     (pickerId, wanted) => {
       const select = document.querySelector('awc-showcase-dock')?.shadowRoot?.getElementById(pickerId);
-      const row = [...(select?.shadowRoot?.querySelectorAll('md-menu-item') ?? [])].find((item) =>
+      const row = [...(select?.shadowRoot?.querySelectorAll('awc-menu-item') ?? [])].find((item) =>
         item.id.endsWith('-opt-' + wanted),
       );
       if (!row) return false;
@@ -158,20 +158,20 @@ const pickInDock = async (page, id, value) => {
       walk(document);
       return out;
     };
-    const table = document.querySelector('md-table-container');
+    const table = document.querySelector('awc-table-container');
     const text = document.body.innerText;
     return {
       // Shadow roots attached by the PARSER, not by any script.
       shadowRoots: [...document.querySelectorAll('*')].filter((e) => e.shadowRoot).length,
-      tableHasRows: !!table?.querySelectorAll('md-table-row').length,
-      rowCount: table?.querySelectorAll('md-table-body md-table-row').length ?? 0,
+      tableHasRows: !!table?.querySelectorAll('awc-table-row').length,
+      rowCount: table?.querySelectorAll('awc-table-body awc-table-row').length ?? 0,
       hasBrand: text.includes('Aurelia'),
       hasKpi: /Expected loss/i.test(text),
       // A chart's canvas is present but unpainted — the honest limit.
       // It lives INSIDE the chart's shadow root, so a flat querySelectorAll
       // finds nothing and would report a false failure. (It did, first time.)
       canvases: deepCanvases().length,
-      chartHeading: !!document.querySelector('md-bar-chart'),
+      chartHeading: !!document.querySelector('awc-bar-chart'),
     };
   });
 
@@ -192,7 +192,7 @@ const pickInDock = async (page, id, value) => {
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
 
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle0', timeout: 90000 });
-  await page.waitForFunction(() => document.querySelector('md-table-container')?.classList.contains('hydrated'), { timeout: 60000 });
+  await page.waitForFunction(() => document.querySelector('awc-table-container')?.classList.contains('hydrated'), { timeout: 60000 });
   await new Promise((r) => setTimeout(r, 2500));
 
   const probe = await page.evaluate(() => {
@@ -205,7 +205,7 @@ const pickInDock = async (page, id, value) => {
       walk(document);
       return out;
     };
-    const els = [...document.querySelectorAll('md-card,md-chip,md-table,md-bar-chart,md-area-chart,md-sparkline,md-button,md-status-dot')];
+    const els = [...document.querySelectorAll('awc-card,awc-chip,awc-table,awc-bar-chart,awc-area-chart,awc-sparkline,awc-button,awc-status-dot')];
     const painted = deepCanvases().map((c) => {
       const ctx = c.getContext('2d');
       if (!c.width || !c.height) return false;
@@ -216,7 +216,7 @@ const pickInDock = async (page, id, value) => {
     // Per CHART, not per canvas: the invariant that matters is that every
     // chart element ends up with a painted plot. Counting canvases instead
     // conflates that with the duplicate-canvas bug below.
-    const charts = [...document.querySelectorAll('md-bar-chart,md-line-chart,md-area-chart,md-sparkline')];
+    const charts = [...document.querySelectorAll('awc-bar-chart,awc-line-chart,awc-area-chart,awc-sparkline')];
     const isPainted = (c) => {
       if (!c.width || !c.height) return false;
       const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
@@ -237,7 +237,7 @@ const pickInDock = async (page, id, value) => {
       chartCount: charts.length,
       chartsWithAPaintedPlot: perChart.filter((c) => c.painted >= 1).length,
       chartsWithSurplusCanvases: perChart.filter((c) => c.total > 1).length,
-      // The dock's controls are md-* components now, so "did it build them?"
+      // The dock's controls are awc-* components now, so "did it build them?"
       // can no longer be answered by looking for a `<select>`. Counting them
       // against the ones that upgraded is the stronger question anyway: the
       // dock creates its controls by TAG NAME, without importing the library,
@@ -246,7 +246,7 @@ const pickInDock = async (page, id, value) => {
       dock: (() => {
         const root = document.querySelector('awc-showcase-dock')?.shadowRoot;
         if (!root) return null;
-        const controls = [...root.querySelectorAll('md-select,md-segmented-button-set,md-switch,md-button,md-icon-button')];
+        const controls = [...root.querySelectorAll('awc-select,awc-segmented-button-set,awc-switch,awc-button,awc-icon-button')];
         return { total: controls.length, upgraded: controls.filter((el) => el.shadowRoot).length };
       })(),
     };
@@ -337,7 +337,7 @@ const pickInDock = async (page, id, value) => {
   const page = await browser.newPage();
   await page.goto(`${BASE}/watchlist/`, { waitUntil: 'networkidle0', timeout: 90000 });
   // Waiting for the picker to be UPGRADED, not merely present: an
-  // `<md-select>` the runtime has not reached yet is in the DOM from the
+  // `<awc-select>` the runtime has not reached yet is in the DOM from the
   // moment the dock renders, and has no menu to open.
   await page.waitForFunction(() => document.querySelector('awc-showcase-dock')?.shadowRoot?.querySelector('#awc-dock-locale')?.shadowRoot, { timeout: 30000 });
 
@@ -358,7 +358,7 @@ const pickInDock = async (page, id, value) => {
   const page = await browser.newPage();
   await page.goto(`${BASE}/ro/`, { waitUntil: 'networkidle0', timeout: 90000 });
   const firstDrill = await page.evaluate(() => {
-    const a = document.querySelector('md-table-body a.drill');
+    const a = document.querySelector('awc-table-body a.drill');
     return a ? a.getAttribute('href') : null;
   });
   console.log('\n[6] drilling in Romanian');

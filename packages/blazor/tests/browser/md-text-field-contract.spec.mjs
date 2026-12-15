@@ -5,9 +5,9 @@ import { gateBlazor } from './startup-gates.mjs';
 async function allowCore(page) {
   await page.evaluate(async () => {
     const { library } = JSON.parse(document.querySelector('meta[name="awc-compat"]').content);
-    const asset = new URL(`_content/Awc.Blazor/v/${library}/core/components/md-text-field.js`, document.baseURI);
+    const asset = new URL(`_content/Awc.Blazor/v/${library}/core/components/awc-text-field.js`, document.baseURI);
     const { defineCustomElement } = await import(asset.href);
-    if (!customElements.get('md-text-field')) defineCustomElement();
+    if (!customElements.get('awc-text-field')) defineCustomElement();
   });
 }
 

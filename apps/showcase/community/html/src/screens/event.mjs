@@ -70,7 +70,7 @@ export function eventScreen(t, locale, slug) {
                 ? html`<p class="muted">${t('community.hint.eventOver')}</p>`
                 : html`<div class="row">
                     ${RSVP_CHOICES.map(
-                      (choice) => html`<md-button${attrs({
+                      (choice) => html`<awc-button${attrs({
                         class: 'event-rsvp',
                         variant: event.rsvp === choice ? 'filled' : 'outlined',
                         icon: rsvpIcon[choice],
@@ -85,7 +85,7 @@ export function eventScreen(t, locale, slug) {
                               : 'community.msg.rsvpDeclined',
                           { name: event.name },
                         ),
-                      })}>${t(`community.rsvp.${choice}`)}</md-button>`,
+                      })}>${t(`community.rsvp.${choice}`)}</awc-button>`,
                     )}
                   </div>`}
 

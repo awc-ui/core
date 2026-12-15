@@ -105,7 +105,7 @@ private val SkeletonFont=FontFamily(Font(R.font.awc_roboto_regular,FontWeight.No
     var measuredGap by remember { mutableDoubleStateOf(0.0) }
     SubcomposeLayout(semantics.graphicsLayer {
         val motion=currentFrame();alpha=motion.opacity.toFloat();scaleX=motion.scale.toFloat();scaleY=motion.scale.toFloat()
-    }.inspectAWCNode(inspection,"","md-skeleton",AWCInspectionMetrics(
+    }.inspectAWCNode(inspection,"","awc-skeleton",AWCInspectionMetrics(
         padding=AWCInspectionInsets(),margin=AWCInspectionInsets(),border=AWCInspectionInsets(),
         gap=if(p.str("variant","text")=="text") AWCInspectionGap(measuredGap,0.0) else AWCInspectionGap(0.0,0.0),
         display=if(p.str("variant","text")=="text") "Compose column" else "Compose layout",

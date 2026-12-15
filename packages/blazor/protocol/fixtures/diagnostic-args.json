@@ -27,7 +27,7 @@
     {"kind":"member","text":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","valid":true},
     {"kind":"member","text":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","valid":false},
     {"kind":"member","text":"","valid":false},
-    {"kind":"tag","text":"md-text-field","valid":true},
+    {"kind":"tag","text":"awc-text-field","valid":true},
     {"kind":"tag","text":"md-x2","valid":true},
     {"kind":"tag","text":"md","valid":false},
     {"kind":"tag","text":"Md-text","valid":false},

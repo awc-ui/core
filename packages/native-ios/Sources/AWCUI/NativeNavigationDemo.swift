@@ -32,7 +32,7 @@ public struct AWCButtonNavigationDemo: View {
         var values = properties
         values.merge(["type": "button", "href": "next", "target": .string(target), "toggle": true,
                       "selected": .bool(selection), "variant": "filled", "size": "sm"]) { _, explicit in explicit }
-        return AWCNode(id: "navigation-go", tag: "md-button", properties: values, children: [.text("Navigate + toggle")])
+        return AWCNode(id: "navigation-go", tag: "awc-button", properties: values, children: [.text("Navigate + toggle")])
     }
     private var propagationButton: some View {
         AWCEventScope(id: "outer", onCapture: { context in

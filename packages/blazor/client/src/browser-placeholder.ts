@@ -1,18 +1,18 @@
 import type { Presentation } from "./protocol/presentation";
 
 const pending = "data-awc-browser-pending";
-const selector = ':scope > [slot="awc-browser-placeholder"][data-awc-browser-placeholder="md-text-field"]';
+const selector = ':scope > [slot="awc-browser-placeholder"][data-awc-browser-placeholder="awc-text-field"]';
 
 /** Mirrors the Core light-DOM contract used by BrowserOnlyPrerenderer. */
 export function mountTextFieldPlaceholder(host: HTMLElement, properties: Presentation["properties"], value: string | null): void {
-  mountFieldReadout(host, properties, value, "md-text-field");
+  mountFieldReadout(host, properties, value, "awc-text-field");
 }
 
 export function mountFieldReadout(
   host: HTMLElement,
   properties: Presentation["properties"],
   value: string | null,
-  tag: "md-text-field" | "md-select",
+  tag: "awc-text-field" | "awc-select",
 ): void {
   if (host.hasAttribute(pending)) return;
 
@@ -29,7 +29,7 @@ export function mountFieldReadout(
   }
 
   const requestedVariant = text("variant");
-  const variant = requestedVariant === "outlined" || requestedVariant !== "filled" && tag === "md-select"
+  const variant = requestedVariant === "outlined" || requestedVariant !== "filled" && tag === "awc-select"
     ? "outlined"
     : "filled";
   const density = properties.get("density");
@@ -69,7 +69,7 @@ export function mountFieldReadout(
     }
     placeholder.append(row);
   }
-  if (tag === "md-select" && properties.get("fullWidth") === true) host.setAttribute("full-width", "");
+  if (tag === "awc-select" && properties.get("fullWidth") === true) host.setAttribute("full-width", "");
   host.setAttribute(pending, "");
   host.append(placeholder);
 }

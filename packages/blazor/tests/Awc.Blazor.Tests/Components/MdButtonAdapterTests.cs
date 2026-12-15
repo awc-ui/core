@@ -185,10 +185,10 @@ public sealed class MdButtonAdapterTests : BunitContext
             .Add(x => x.FullWidth, true)
             .Add(x => x.Icon, "save")
             .Add(x => x.Href, "/reports"));
-        var host = button.Find("md-button[data-awc-browser-pending][size=lg][density='-3'][variant=outlined][full-width]");
+        var host = button.Find("awc-button[data-awc-browser-pending][size=lg][density='-3'][variant=outlined][full-width]");
         Assert.False(host.HasAttribute("href"));
         Assert.False(host.HasAttribute("tabindex"));
-        var readout = button.Find("[slot=awc-browser-placeholder][data-awc-browser-placeholder=md-button][aria-busy=true]");
+        var readout = button.Find("[slot=awc-browser-placeholder][data-awc-browser-placeholder=awc-button][aria-busy=true]");
         Assert.Equal("Save <em>today</em> & close", readout.TextContent);
         Assert.Empty(button.FindAll("a,button,input,em"));
         Assert.Single(button.FindAll("[data-awc-placeholder-icon]"));

@@ -16,7 +16,7 @@ const html = `<!doctype html>
 <meta name="awc-config" content='{"assetFailureMs":1800,"abandonmentMs":1000}'>
 <style>
   awc-shell { display: contents }
-  md-dialog { --md-sys-motion-duration-medium2: 300ms }
+  awc-dialog { --md-sys-motion-duration-medium2: 300ms }
 </style></head>
 <body><button id="trigger">Open overlay</button><button id="outside">Outside</button>
 <main id="mount"></main><aside id="unowned">Unowned DOM</aside>

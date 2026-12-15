@@ -4,7 +4,7 @@ namespace Awc.Blazor.Components;
 
 /// <summary>
 /// **Where the user is in a hierarchy, and the way back up.** Wraps a trail of
-/// <c>md-breadcrumb-item</c> children in a labelled navigation region, keeps their
+/// <c>awc-breadcrumb-item</c> children in a labelled navigation region, keeps their
 /// position data in sync, and can collapse the middle of a long trail behind an
 /// overflow control.
 /// </summary>
@@ -81,7 +81,7 @@ public sealed partial class MdBreadcrumbs : global::Awc.Blazor.Components.MdComp
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-breadcrumbs";
+    internal override string InteractiveOnlyTag => "awc-breadcrumbs";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {
@@ -99,7 +99,7 @@ public sealed partial class MdBreadcrumbs : global::Awc.Blazor.Components.MdComp
     }
 }
 
-/// <summary>The detail of the Core event <c>mdExpand</c> of <c>md-breadcrumbs</c>.</summary>
+/// <summary>The detail of the Core event <c>mdExpand</c> of <c>awc-breadcrumbs</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

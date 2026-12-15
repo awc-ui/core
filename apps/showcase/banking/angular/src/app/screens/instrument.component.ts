@@ -64,16 +64,16 @@ import {
         [title]="instrument()!.name"
         [subtitle]="t('banking.screen.instrument.subtitle')"
       >
-        <md-chip
+        <awc-chip
           aside
           awcChip
           [labelKey]="instrument()!.kindKey"
           [color]="kindColour()"
-        ></md-chip>
+        ></awc-chip>
 
         <awc-panel>
           <div class="instrument-head">
-            <md-avatar [attr.initials]="instrument()!.initials" size="large"></md-avatar>
+            <awc-avatar [attr.initials]="instrument()!.initials" size="large"></awc-avatar>
             <div class="stack">
               <span class="strong">{{ instrument()!.ticker }}</span>
               <span class="muted">{{ sectorLabel() }}</span>
@@ -112,7 +112,7 @@ import {
 
         <awc-panel [title]="t('banking.panel.performance')">
           <awc-chart
-            tag="md-area-chart"
+            tag="awc-area-chart"
             chartClass="chart-lg"
             [series]="priceSeries()"
             [xAxis]="priceAxis()"
@@ -161,17 +161,17 @@ import {
         }
 
         <awc-panel [title]="t('banking.panel.tradeHistory')">
-          <md-chip actions awcCount [value]="trades().length"></md-chip>
+          <awc-chip actions awcCount [value]="trades().length"></awc-chip>
           @if (trades().length === 0) {
             <awc-empty-state [message]="t('banking.empty.trades')" />
           } @else {
-            <md-list
+            <awc-list
               [attr.label]="t('banking.panel.tradeHistory')"
               interaction-mode="multi-action"
               list-style="segmented"
             >
               @for (trade of trades(); track trade.id) {
-                <md-list-item
+                <awc-list-item
                   [attr.headline]="t.formatDate(trade.date, 'medium')"
                   [attr.overline]="trade.id"
                   [attr.supporting-text]="
@@ -180,21 +180,21 @@ import {
                   lines="3"
                 >
                   <span slot="trailing" class="row">
-                    <md-chip
+                    <awc-chip
                       awcChip
                       [labelKey]="trade.sideKey"
                       [color]="sideColour(trade.side)"
-                    ></md-chip>
-                    <md-chip
+                    ></awc-chip>
+                    <awc-chip
                       awcChip
                       [labelKey]="trade.statusKey"
                       [color]="statusColour(trade.status)"
-                    ></md-chip>
+                    ></awc-chip>
                     <span awcMoney [value]="trade.amountEur"></span>
                   </span>
-                </md-list-item>
+                </awc-list-item>
               }
-            </md-list>
+            </awc-list>
           }
         </awc-panel>
       </awc-screen>

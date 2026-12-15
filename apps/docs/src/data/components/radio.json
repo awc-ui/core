@@ -1,5 +1,5 @@
 {
-  "tag": "md-radio",
+  "tag": "awc-radio",
   "title": "Radio",
   "slug": "radio",
   "category": "Selection",
@@ -173,7 +173,7 @@
     }
   ],
   "dependencies": [
-    "md-ripple"
+    "awc-ripple"
   ],
   "dataTypes": [],
   "callableProps": [],

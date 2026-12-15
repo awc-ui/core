@@ -2,7 +2,7 @@ import SwiftUI
 import Observation
 import QuartzCore
 
-// md-time-picker behaviour (md-time-picker.tsx): value model, draft / commit, the dial geometry, the HH / MM buffers, the
+// awc-time-picker behaviour (awc-time-picker.tsx): value model, draft / commit, the dial geometry, the HH / MM buffers, the
 // period group, validity and the event details. The view (NativeTimePicker.swift) renders this state.
 
 enum AWCTimePickerMode: String { case dial, input }
@@ -67,7 +67,7 @@ enum AWCTimeMath {
 }
 private extension Character { var isASCIIDigit: Bool { ("0"..."9").contains(self) } }
 
-/// The component's state (@State and private fields of md-time-picker.tsx).
+/// The component's state (@State and private fields of awc-time-picker.tsx).
 @Observable final class AWCTimePickerRuntime {
     @MainActor static var mounted: [String: Weak] = [:]
     final class Weak { weak var runtime: AWCTimePickerRuntime?; init(_ r: AWCTimePickerRuntime) { runtime = r } }
@@ -189,7 +189,7 @@ private extension Character { var isASCIIDigit: Bool { ("0"..."9").contains(self
     @MainActor func input(_ id: String) -> AWCFieldInputHandle { if let h = inputs[id] { return h }; let h = AWCFieldInputHandle(); inputs[id] = h; return h }
     /// Focuses the trigger field (close without a session to restore the opener).
     @ObservationIgnored var focusTrigger: () -> Void = {}
-    /// The trigger md-text-field's focus (bound by the field), and whether the dialog was opened from it.
+    /// The trigger awc-text-field's focus (bound by the field), and whether the dialog was opened from it.
     @ObservationIgnored private var triggerFocusTarget: AWCFieldFocusTarget?
     @MainActor var triggerFocus: AWCFieldFocusTarget { if let t = triggerFocusTarget { return t }; let t = AWCFieldFocusTarget(); triggerFocusTarget = t; return t }
     @ObservationIgnored var openedFromTrigger = false
@@ -279,7 +279,7 @@ func awcTimePickerDetail(_ h: Int, _ m: Int) -> AWCValue {
             "hours": .number(Double(h)), "minutes": .number(Double(m)), "period": .string(h >= 12 ? "PM" : "AM")]
 }
 
-/// md-time-picker's public CSS custom properties (`--md-time-picker-<name>`) as native appearance hooks, keyed by the name
+/// awc-time-picker's public CSS custom properties (`--md-time-picker-<name>`) as native appearance hooks, keyed by the name
 /// without the prefix (`"dial-bg"`, `"input-shape"`, …): colours `#RRGGBB[AA]` or `rgb[a](…)`, lengths in points / dp (a `px`
 /// suffix is accepted), durations in ms, `motion-easing` a `cubic-bezier(…)`, `dialog-elevation` a box-shadow list,
 /// `hand-length` a percentage of the dial radius. Unknown names are ignored, as an unknown custom property is.
@@ -345,11 +345,11 @@ private struct AWCTimePickerAppearanceModifier: ViewModifier {
     }
 }
 public extension View {
-    /// md-time-picker hooks for every picker below (or for the picker with `id`).
+    /// awc-time-picker hooks for every picker below (or for the picker with `id`).
     func awcTimePickerAppearance(_ value: AWCTimePickerAppearance, for id: String? = nil) -> some View { modifier(AWCTimePickerAppearanceModifier(value: value, id: id)) }
 }
 
-/// `getValidity()` of md-time-picker: validity, message and the three flags the source sets (ElementInternals).
+/// `getValidity()` of awc-time-picker: validity, message and the three flags the source sets (ElementInternals).
 public struct AWCTimePickerValidity: Equatable, Sendable {
     public let valid: Bool, validationMessage: String, valueMissing: Bool, rangeUnderflow: Bool, rangeOverflow: Bool
     public static let validState = AWCTimePickerValidity(valid: true, validationMessage: "", valueMissing: false, rangeUnderflow: false, rangeOverflow: false)
@@ -360,7 +360,7 @@ public struct AWCTimePickerValidity: Equatable, Sendable {
     }
 }
 
-/// md-time-picker's methods for a mounted picker: `show()` (opens the dialog), `hide()` (closes it as Cancel: `mdCancel`),
+/// awc-time-picker's methods for a mounted picker: `show()` (opens the dialog), `hide()` (closes it as Cancel: `mdCancel`),
 /// and constraint validation (`checkValidity()`, `reportValidity()`, `getValidity()`). Attach with
 /// `.awcTimePickerController(controller)` (every picker below) or `.awcTimePickerController(controller, for: id)`.
 @MainActor public final class AWCTimePickerController {
@@ -401,7 +401,7 @@ private struct AWCTimePickerControllerModifier: ViewModifier {
     func body(content: Content) -> some View { var c = inherited; c[id] = controller; return content.environment(\.awcTimePickerControllers, c) }
 }
 public extension View {
-    /// Binds `controller` to the md-time-picker with node id `id`, or to every picker below when `id` is nil.
+    /// Binds `controller` to the awc-time-picker with node id `id`, or to every picker below when `id` is nil.
     func awcTimePickerController(_ controller: AWCTimePickerController, for id: String? = nil) -> some View {
         modifier(AWCTimePickerControllerModifier(id: id ?? "", controller: controller))
     }

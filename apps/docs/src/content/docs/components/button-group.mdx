@@ -13,24 +13,24 @@ import LLMContext from "../../../components/LLMContext.astro";
 import apiData from "../../../data/components/button-group.json";
 
 **A set of related buttons that behave as one control.** It wraps
-[`md-button`](/components/button/) / [`md-icon-button`](/components/icon-button/)
+[`awc-button`](/components/button/) / [`awc-icon-button`](/components/icon-button/)
 children, forces them into toggle mode, and owns selection, roving tabindex,
 arrow-key navigation and — in `connected` mode — the fused container shape.
 
 <ComponentDemo
-  html={`<md-button-group variant="connected" selection-mode="single-select" required aria-label="Text alignment">
-  <md-icon-button value="left" icon="format_align_left" aria-label="Align left" selected></md-icon-button>
-  <md-icon-button value="center" icon="format_align_center" aria-label="Align center"></md-icon-button>
-  <md-icon-button value="right" icon="format_align_right" aria-label="Align right"></md-icon-button>
-  <md-icon-button value="justify" icon="format_align_justify" aria-label="Justify"></md-icon-button>
-</md-button-group>`}
+  html={`<awc-button-group variant="connected" selection-mode="single-select" required aria-label="Text alignment">
+  <awc-icon-button value="left" icon="format_align_left" aria-label="Align left" selected></awc-icon-button>
+  <awc-icon-button value="center" icon="format_align_center" aria-label="Align center"></awc-icon-button>
+  <awc-icon-button value="right" icon="format_align_right" aria-label="Align right"></awc-icon-button>
+  <awc-icon-button value="justify" icon="format_align_justify" aria-label="Justify"></awc-icon-button>
+</awc-button-group>`}
   label="Live preview"
   storyId="actions-button-group--playground"
 />
 
 ## Install
 
-<ComponentSetup tag="md-button-group" example="" />
+<ComponentSetup tag="awc-button-group" example="" />
 
 ## When to use
 
@@ -43,13 +43,13 @@ arrow-key navigation and — in `connected` mode — the fused container shape.
 
 | Situation | Use instead |
 |---|---|
-| Choosing between 2–5 exclusive **view/mode** options with labels | [`md-segmented-button`](/components/segmented-button/) |
-| A default action plus variations of it | [`md-split-button`](/components/split-button/) |
-| Unrelated actions that happen to sit near each other | Separate [`md-button`](/components/button/)s |
-| Form field selection bound to a `<form>` | [`md-radio`](/components/radio/) / [`md-checkbox`](/components/checkbox/) |
-| Many options, or options that need a menu | [`md-menu`](/components/menu/), [`md-select`](/components/select/) |
-| Navigating between destinations | [`md-tabs`](/components/tabs/), [`md-navigation-bar`](/components/navigation-bar/) |
-| A single action | [`md-button`](/components/button/) |
+| Choosing between 2–5 exclusive **view/mode** options with labels | [`awc-segmented-button`](/components/segmented-button/) |
+| A default action plus variations of it | [`awc-split-button`](/components/split-button/) |
+| Unrelated actions that happen to sit near each other | Separate [`awc-button`](/components/button/)s |
+| Form field selection bound to a `<form>` | [`awc-radio`](/components/radio/) / [`awc-checkbox`](/components/checkbox/) |
+| Many options, or options that need a menu | [`awc-menu`](/components/menu/), [`awc-select`](/components/select/) |
+| Navigating between destinations | [`awc-tabs`](/components/tabs/), [`awc-navigation-bar`](/components/navigation-bar/) |
+| A single action | [`awc-button`](/components/button/) |
 
 ## The group takes over its children
 
@@ -64,23 +64,23 @@ This is the part that surprises people.
 - Children **self-toggle on click first**, then the group reconciles. In
   `single-select` it deselects the others; with `required` it re-selects the
   clicked button if the click would have emptied the selection.
-- Only `md-button` and `md-icon-button` children are discovered. Anything else
+- Only `awc-button` and `awc-icon-button` children are discovered. Anything else
   is ignored.
 
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:4rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">loose</span>
   <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-    <md-button variant="tonal" value="a">Day</md-button>
-    <md-button variant="tonal" value="b">Week</md-button>
-    <md-button variant="tonal" value="c">Month</md-button>
+    <awc-button variant="tonal" value="a">Day</awc-button>
+    <awc-button variant="tonal" value="b">Week</awc-button>
+    <awc-button variant="tonal" value="c">Month</awc-button>
   </div>
   <span style="inline-size:4rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">grouped</span>
-  <md-button-group selection-mode="single-select" aria-label="Range">
-    <md-button variant="tonal" value="a">Day</md-button>
-    <md-button variant="tonal" value="b" selected>Week</md-button>
-    <md-button variant="tonal" value="c">Month</md-button>
-  </md-button-group>
+  <awc-button-group selection-mode="single-select" aria-label="Range">
+    <awc-button variant="tonal" value="a">Day</awc-button>
+    <awc-button variant="tonal" value="b" selected>Week</awc-button>
+    <awc-button variant="tonal" value="c">Month</awc-button>
+  </awc-button-group>
 </div>`}
   label="Identical children — the row above is loose, the row below is grouped"
 />
@@ -97,17 +97,17 @@ container and drives the inner corner radii.
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 20px;">
-  <md-button-group variant="standard" aria-label="Standard view mode">
-    <md-button value="day">Day</md-button>
-    <md-button value="week" selected>Week</md-button>
-    <md-button value="month">Month</md-button>
-  </md-button-group>
+  <awc-button-group variant="standard" aria-label="Standard view mode">
+    <awc-button value="day">Day</awc-button>
+    <awc-button value="week" selected>Week</awc-button>
+    <awc-button value="month">Month</awc-button>
+  </awc-button-group>
 
-  <md-button-group variant="connected" aria-label="Connected view mode">
-    <md-button value="day">Day</md-button>
-    <md-button value="week" selected>Week</md-button>
-    <md-button value="month">Month</md-button>
-  </md-button-group>
+  <awc-button-group variant="connected" aria-label="Connected view mode">
+    <awc-button value="day">Day</awc-button>
+    <awc-button value="week" selected>Week</awc-button>
+    <awc-button value="month">Month</awc-button>
+  </awc-button-group>
 </div>`}
   label="Standard and connected"
 />
@@ -125,17 +125,17 @@ one selection at a time. `multi-select` allows several at once and uses role
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 20px;">
-  <md-button-group selection-mode="single-select" variant="connected" required aria-label="Text alignment">
-    <md-icon-button value="left" icon="format_align_left" aria-label="Align left" selected></md-icon-button>
-    <md-icon-button value="center" icon="format_align_center" aria-label="Align center"></md-icon-button>
-    <md-icon-button value="right" icon="format_align_right" aria-label="Align right"></md-icon-button>
-  </md-button-group>
+  <awc-button-group selection-mode="single-select" variant="connected" required aria-label="Text alignment">
+    <awc-icon-button value="left" icon="format_align_left" aria-label="Align left" selected></awc-icon-button>
+    <awc-icon-button value="center" icon="format_align_center" aria-label="Align center"></awc-icon-button>
+    <awc-icon-button value="right" icon="format_align_right" aria-label="Align right"></awc-icon-button>
+  </awc-button-group>
 
-  <md-button-group selection-mode="multi-select" variant="connected" aria-label="Text style">
-    <md-icon-button value="bold" icon="format_bold" aria-label="Bold" selected></md-icon-button>
-    <md-icon-button value="italic" icon="format_italic" aria-label="Italic"></md-icon-button>
-    <md-icon-button value="underline" icon="format_underlined" aria-label="Underline" selected></md-icon-button>
-  </md-button-group>
+  <awc-button-group selection-mode="multi-select" variant="connected" aria-label="Text style">
+    <awc-icon-button value="bold" icon="format_bold" aria-label="Bold" selected></awc-icon-button>
+    <awc-icon-button value="italic" icon="format_italic" aria-label="Italic"></awc-icon-button>
+    <awc-icon-button value="underline" icon="format_underlined" aria-label="Underline" selected></awc-icon-button>
+  </awc-button-group>
 </div>`}
   label="Single-select alignment (required), multi-select text styles"
 />
@@ -151,35 +151,35 @@ with `selected` on the children, as above.
 ## Sizes
 
 Set `size` on the **group**. It assigns that size to every child on load and on
-every change — the same five rungs as [`md-button`](/components/button/), and
+every change — the same five rungs as [`awc-button`](/components/button/), and
 the same trap: **the default is `sm`, not `md`**. A per-child `size` does not
 survive; see [Group-owned child props](#api-reference).
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start;">
-  <md-button-group size="xs" variant="connected" aria-label="Extra small">
-    <md-button value="a" selected>Day</md-button>
-    <md-button value="b">Week</md-button>
-    <md-button value="c">Month</md-button>
-  </md-button-group>
+  <awc-button-group size="xs" variant="connected" aria-label="Extra small">
+    <awc-button value="a" selected>Day</awc-button>
+    <awc-button value="b">Week</awc-button>
+    <awc-button value="c">Month</awc-button>
+  </awc-button-group>
 
-  <md-button-group size="sm" variant="connected" aria-label="Small">
-    <md-button value="a" selected>Day</md-button>
-    <md-button value="b">Week</md-button>
-    <md-button value="c">Month</md-button>
-  </md-button-group>
+  <awc-button-group size="sm" variant="connected" aria-label="Small">
+    <awc-button value="a" selected>Day</awc-button>
+    <awc-button value="b">Week</awc-button>
+    <awc-button value="c">Month</awc-button>
+  </awc-button-group>
 
-  <md-button-group size="md" variant="connected" aria-label="Medium">
-    <md-button value="a" selected>Day</md-button>
-    <md-button value="b">Week</md-button>
-    <md-button value="c">Month</md-button>
-  </md-button-group>
+  <awc-button-group size="md" variant="connected" aria-label="Medium">
+    <awc-button value="a" selected>Day</awc-button>
+    <awc-button value="b">Week</awc-button>
+    <awc-button value="c">Month</awc-button>
+  </awc-button-group>
 
-  <md-button-group size="lg" variant="connected" aria-label="Large">
-    <md-button value="a" selected>Day</md-button>
-    <md-button value="b">Week</md-button>
-    <md-button value="c">Month</md-button>
-  </md-button-group>
+  <awc-button-group size="lg" variant="connected" aria-label="Large">
+    <awc-button value="a" selected>Day</awc-button>
+    <awc-button value="b">Week</awc-button>
+    <awc-button value="c">Month</awc-button>
+  </awc-button-group>
 </div>`}
   label="xs, sm (default), md, lg"
 />
@@ -192,23 +192,23 @@ reserves shape variation for genuinely key interactions, not decoration.
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 20px;">
-  <md-button-group shape="round" variant="standard" aria-label="Round standard">
-    <md-button value="a" selected>Round</md-button>
-    <md-button value="b">Round</md-button>
-    <md-button value="c">Round</md-button>
-  </md-button-group>
+  <awc-button-group shape="round" variant="standard" aria-label="Round standard">
+    <awc-button value="a" selected>Round</awc-button>
+    <awc-button value="b">Round</awc-button>
+    <awc-button value="c">Round</awc-button>
+  </awc-button-group>
 
-  <md-button-group shape="square" variant="standard" aria-label="Square standard">
-    <md-button value="a" selected>Square</md-button>
-    <md-button value="b">Square</md-button>
-    <md-button value="c">Square</md-button>
-  </md-button-group>
+  <awc-button-group shape="square" variant="standard" aria-label="Square standard">
+    <awc-button value="a" selected>Square</awc-button>
+    <awc-button value="b">Square</awc-button>
+    <awc-button value="c">Square</awc-button>
+  </awc-button-group>
 
-  <md-button-group shape="square" variant="connected" aria-label="Square connected">
-    <md-button value="a" selected>Square</md-button>
-    <md-button value="b">Square</md-button>
-    <md-button value="c">Square</md-button>
-  </md-button-group>
+  <awc-button-group shape="square" variant="connected" aria-label="Square connected">
+    <awc-button value="a" selected>Square</awc-button>
+    <awc-button value="b">Square</awc-button>
+    <awc-button value="c">Square</awc-button>
+  </awc-button-group>
 </div>`}
   label="Round and square, standard and connected"
 />
@@ -221,33 +221,33 @@ translated labels change width.
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; display: flex; flex-direction: column; gap: 20px;">
-  <md-button-group full-width variant="connected" aria-label="Full width range">
-    <md-button value="day">Day</md-button>
-    <md-button value="week" selected>Week</md-button>
-    <md-button value="month">Month</md-button>
-    <md-button value="year">Year</md-button>
-  </md-button-group>
+  <awc-button-group full-width variant="connected" aria-label="Full width range">
+    <awc-button value="day">Day</awc-button>
+    <awc-button value="week" selected>Week</awc-button>
+    <awc-button value="month">Month</awc-button>
+    <awc-button value="year">Year</awc-button>
+  </awc-button-group>
 
-  <md-button-group variant="connected" aria-label="Capped width range" style="--md-button-group-max-width: 320px;">
-    <md-button value="day">Day</md-button>
-    <md-button value="week" selected>Week</md-button>
-    <md-button value="month">Month</md-button>
-  </md-button-group>
+  <awc-button-group variant="connected" aria-label="Capped width range" style="--md-button-group-max-width: 320px;">
+    <awc-button value="day">Day</awc-button>
+    <awc-button value="week" selected>Week</awc-button>
+    <awc-button value="month">Month</awc-button>
+  </awc-button-group>
 </div>`}
   label="Full width, and a max-width cap"
 />
 
 ## Mixed children
 
-`md-button` and `md-icon-button` can sit in the same group. Every icon-only
+`awc-button` and `awc-icon-button` can sit in the same group. Every icon-only
 child needs its own `aria-label`.
 
 <ComponentDemo
-  html={`<md-button-group variant="connected" selection-mode="multi-select" aria-label="Editor tools">
-  <md-button value="preview" icon="visibility">Preview</md-button>
-  <md-icon-button value="grid" icon="grid_on" aria-label="Show grid"></md-icon-button>
-  <md-icon-button value="ruler" icon="straighten" aria-label="Show rulers"></md-icon-button>
-</md-button-group>`}
+  html={`<awc-button-group variant="connected" selection-mode="multi-select" aria-label="Editor tools">
+  <awc-button value="preview" icon="visibility">Preview</awc-button>
+  <awc-icon-button value="grid" icon="grid_on" aria-label="Show grid"></awc-icon-button>
+  <awc-icon-button value="ruler" icon="straighten" aria-label="Show rulers"></awc-icon-button>
+</awc-button-group>`}
   label="A labelled button alongside icon-only children"
 />
 
@@ -281,11 +281,11 @@ child's `mdClick`, which fires before the group reconciles.
 
 <ComponentDemo
   html={`<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;">
-  <md-button-group id="bg-ev" selection-mode="multi-select" aria-label="Text style">
-    <md-button variant="tonal" value="bold" icon="format_bold">Bold</md-button>
-    <md-button variant="tonal" value="italic" icon="format_italic" selected>Italic</md-button>
-    <md-button variant="tonal" value="underline" icon="format_underlined">Underline</md-button>
-  </md-button-group>
+  <awc-button-group id="bg-ev" selection-mode="multi-select" aria-label="Text style">
+    <awc-button variant="tonal" value="bold" icon="format_bold">Bold</awc-button>
+    <awc-button variant="tonal" value="italic" icon="format_italic" selected>Italic</awc-button>
+    <awc-button variant="tonal" value="underline" icon="format_underlined">Underline</awc-button>
+  </awc-button-group>
   <code id="bg-ev-out" style="opacity:.75;font-size:.8rem;">press a button to see the detail</code>
 </div>`}
   script={`
@@ -303,11 +303,11 @@ child's `mdClick`, which fires before the group reconciles.
     });
   `}
   label="mdSelectionChange — press a button to see values, added and removed"
-  htmlCode={`<md-button-group id="style" selection-mode="multi-select" aria-label="Text style">
-  <md-button variant="tonal" value="bold" icon="format_bold">Bold</md-button>
-  <md-button variant="tonal" value="italic" icon="format_italic" selected>Italic</md-button>
-  <md-button variant="tonal" value="underline" icon="format_underlined">Underline</md-button>
-</md-button-group>
+  htmlCode={`<awc-button-group id="style" selection-mode="multi-select" aria-label="Text style">
+  <awc-button variant="tonal" value="bold" icon="format_bold">Bold</awc-button>
+  <awc-button variant="tonal" value="italic" icon="format_italic" selected>Italic</awc-button>
+  <awc-button variant="tonal" value="underline" icon="format_underlined">Underline</awc-button>
+</awc-button-group>
 
 <script type="module">
   document.getElementById('style').addEventListener('mdSelectionChange', (e) => {
@@ -335,15 +335,15 @@ export function TextStyleGroup({ onStyles }) {
 @Component({
   selector: 'app-text-style-group',
   template: \`
-    <md-button-group
+    <awc-button-group
       selection-mode="multi-select"
       aria-label="Text style"
       (mdSelectionChange)="onStyles($event)"
     >
-      <md-button variant="tonal" value="bold" icon="format_bold">Bold</md-button>
-      <md-button variant="tonal" value="italic" icon="format_italic" selected>Italic</md-button>
-      <md-button variant="tonal" value="underline" icon="format_underlined">Underline</md-button>
-    </md-button-group>
+      <awc-button variant="tonal" value="bold" icon="format_bold">Bold</awc-button>
+      <awc-button variant="tonal" value="italic" icon="format_italic" selected>Italic</awc-button>
+      <awc-button variant="tonal" value="underline" icon="format_underlined">Underline</awc-button>
+    </awc-button-group>
   \`,
 })
 export class TextStyleGroupComponent {
@@ -360,15 +360,15 @@ function onStyles(e: CustomEvent) {
 </script>
 
 <template>
-  <md-button-group
+  <awc-button-group
     selection-mode="multi-select"
     aria-label="Text style"
     @mdSelectionChange="onStyles"
   >
-    <md-button variant="tonal" value="bold" icon="format_bold">Bold</md-button>
-    <md-button variant="tonal" value="italic" icon="format_italic" selected>Italic</md-button>
-    <md-button variant="tonal" value="underline" icon="format_underlined">Underline</md-button>
-  </md-button-group>
+    <awc-button variant="tonal" value="bold" icon="format_bold">Bold</awc-button>
+    <awc-button variant="tonal" value="italic" icon="format_italic" selected>Italic</awc-button>
+    <awc-button variant="tonal" value="underline" icon="format_underlined">Underline</awc-button>
+  </awc-button-group>
 </template>`}
   svelte={`<script lang="ts">
   function onStyles(e: CustomEvent) {
@@ -377,15 +377,15 @@ function onStyles(e: CustomEvent) {
   }
 </script>
 
-<md-button-group
+<awc-button-group
   selection-mode="multi-select"
   aria-label="Text style"
   on:mdSelectionChange={onStyles}
 >
-  <md-button variant="tonal" value="bold" icon="format_bold">Bold</md-button>
-  <md-button variant="tonal" value="italic" icon="format_italic" selected>Italic</md-button>
-  <md-button variant="tonal" value="underline" icon="format_underlined">Underline</md-button>
-</md-button-group>`}
+  <awc-button variant="tonal" value="bold" icon="format_bold">Bold</awc-button>
+  <awc-button variant="tonal" value="italic" icon="format_italic" selected>Italic</awc-button>
+  <awc-button variant="tonal" value="underline" icon="format_underlined">Underline</awc-button>
+</awc-button-group>`}
 />
 
 `values` is the **full snapshot after** the change, not a delta — apply it
@@ -405,8 +405,8 @@ receives every one of them — which is what you see in Storybook's Actions pane
 | 2 | `mdChange` | the child | `{ selected, value }` |
 | 3 | `mdSelectionChange` | **the group** | `{ values, added, removed, originalEvent }` |
 
-:::note[`md-icon-button` children are quieter]
-The table above describes `md-button` children. An `md-icon-button` child emits
+:::note[`awc-icon-button` children are quieter]
+The table above describes `awc-button` children. An `awc-icon-button` child emits
 `mdClick` with a `{ selected }` detail only, **no `mdChange` at all**, and its
 `mdClick` is **not cancelable** — it toggles itself and emits without ever
 checking `defaultPrevented`, so there is nothing to veto. A group of icon
@@ -417,11 +417,11 @@ the children are, which is one more reason to listen there.
 
 <ComponentDemo
   html={`<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;">
-  <md-button-group id="range" variant="connected" selection-mode="single-select" required aria-label="Range">
-    <md-button variant="tonal" value="day">Day</md-button>
-    <md-button variant="tonal" value="week" selected>Week</md-button>
-    <md-button variant="tonal" value="month">Month</md-button>
-  </md-button-group>
+  <awc-button-group id="range" variant="connected" selection-mode="single-select" required aria-label="Range">
+    <awc-button variant="tonal" value="day">Day</awc-button>
+    <awc-button variant="tonal" value="week" selected>Week</awc-button>
+    <awc-button variant="tonal" value="month">Month</awc-button>
+  </awc-button-group>
   <output id="range-log" style="display:block;min-block-size:4.4em;white-space:pre-line;font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Press a button you have not selected — one press, three events.</output>
 </div>`}
   script={`
@@ -452,11 +452,11 @@ the children are, which is one more reason to listen there.
     });
   `}
   label="One press, three events — switch rows and watch the deselected value appear only on line 3"
-  htmlForCode={`<md-button-group id="range" variant="connected" selection-mode="single-select" required aria-label="Range">
-  <md-button variant="tonal" value="day">Day</md-button>
-  <md-button variant="tonal" value="week" selected>Week</md-button>
-  <md-button variant="tonal" value="month">Month</md-button>
-</md-button-group>
+  htmlForCode={`<awc-button-group id="range" variant="connected" selection-mode="single-select" required aria-label="Range">
+  <awc-button variant="tonal" value="day">Day</awc-button>
+  <awc-button variant="tonal" value="week" selected>Week</awc-button>
+  <awc-button variant="tonal" value="month">Month</awc-button>
+</awc-button-group>
 <output id="range-log">Press a button you have not selected — one press, three events.</output>`}
 />
 
@@ -464,7 +464,7 @@ the children are, which is one more reason to listen there.
 Switching from `a` to `b` in `single-select` fires **three** events, not four.
 `mdChange` fires only for the button you *pressed* (`b`, `selected: true`). The
 button that was turned off emits **nothing** — the group clears it
-programmatically, and `md-button` has no watcher on `selected`, so there is no
+programmatically, and `awc-button` has no watcher on `selected`, so there is no
 event to emit.
 
 Only `mdSelectionChange` reports the full picture:
@@ -476,18 +476,18 @@ deselection.
 :::
 
 Listen to the child events only when you genuinely care about the press itself.
-On an **`md-button`** child `mdClick` is cancelable, so that is where you veto
-an activation before the group reconciles. On an **`md-icon-button`** child it
+On an **`awc-button`** child `mdClick` is cancelable, so that is where you veto
+an activation before the group reconciles. On an **`awc-icon-button`** child it
 is not — the group below is icon-only, so nothing here can be vetoed; it just
 reads the group's own selection.
 
 <ComponentDemo
   html={`<div style="display:flex;flex-direction:column;gap:12px;align-items:stretch;inline-size:100%;">
-  <md-button-group id="align" variant="connected" required aria-label="Text alignment">
-    <md-icon-button value="left" icon="format_align_left" aria-label="Align left" selected></md-icon-button>
-    <md-icon-button value="center" icon="format_align_center" aria-label="Align center"></md-icon-button>
-    <md-icon-button value="right" icon="format_align_right" aria-label="Align right"></md-icon-button>
-  </md-button-group>
+  <awc-button-group id="align" variant="connected" required aria-label="Text alignment">
+    <awc-icon-button value="left" icon="format_align_left" aria-label="Align left" selected></awc-icon-button>
+    <awc-icon-button value="center" icon="format_align_center" aria-label="Align center"></awc-icon-button>
+    <awc-icon-button value="right" icon="format_align_right" aria-label="Align right"></awc-icon-button>
+  </awc-button-group>
   <p id="align-sample" style="margin:0;text-align:left;max-inline-size:44ch;font: var(--md-sys-typescale-body-medium);">A button group is one control, so it reports one selection. Press an alignment and this paragraph follows it.</p>
 </div>`}
   script={`
@@ -500,20 +500,20 @@ reads the group's own selection.
     });
   `}
   label="The wiring below, running — press an alignment and the paragraph follows"
-  htmlForCode={`<md-button-group id="align" variant="connected" required aria-label="Text alignment">
-  <md-icon-button value="left" icon="format_align_left" aria-label="Align left" selected></md-icon-button>
-  <md-icon-button value="center" icon="format_align_center" aria-label="Align center"></md-icon-button>
-  <md-icon-button value="right" icon="format_align_right" aria-label="Align right"></md-icon-button>
-</md-button-group>
+  htmlForCode={`<awc-button-group id="align" variant="connected" required aria-label="Text alignment">
+  <awc-icon-button value="left" icon="format_align_left" aria-label="Align left" selected></awc-icon-button>
+  <awc-icon-button value="center" icon="format_align_center" aria-label="Align center"></awc-icon-button>
+  <awc-icon-button value="right" icon="format_align_right" aria-label="Align right"></awc-icon-button>
+</awc-button-group>
 <p id="align-sample">A button group is one control, so it reports one selection.</p>`}
 />
 
 <TechnologyTabs
-  html={`<md-button-group id="align" variant="connected" required aria-label="Text alignment">
-  <md-icon-button value="left" icon="format_align_left" aria-label="Align left" selected></md-icon-button>
-  <md-icon-button value="center" icon="format_align_center" aria-label="Align center"></md-icon-button>
-  <md-icon-button value="right" icon="format_align_right" aria-label="Align right"></md-icon-button>
-</md-button-group>
+  html={`<awc-button-group id="align" variant="connected" required aria-label="Text alignment">
+  <awc-icon-button value="left" icon="format_align_left" aria-label="Align left" selected></awc-icon-button>
+  <awc-icon-button value="center" icon="format_align_center" aria-label="Align center"></awc-icon-button>
+  <awc-icon-button value="right" icon="format_align_right" aria-label="Align right"></awc-icon-button>
+</awc-button-group>
 
 <script type="module">
   document.getElementById('align').addEventListener('mdSelectionChange', (e) => {
@@ -542,16 +542,16 @@ export function AlignmentGroup({ onChange }) {
 @Component({
   selector: 'app-alignment-group',
   template: \`
-    <md-button-group
+    <awc-button-group
       variant="connected"
       required
       aria-label="Text alignment"
       (mdSelectionChange)="onChange($event)"
     >
-      <md-icon-button value="left" icon="format_align_left" aria-label="Align left" selected></md-icon-button>
-      <md-icon-button value="center" icon="format_align_center" aria-label="Align center"></md-icon-button>
-      <md-icon-button value="right" icon="format_align_right" aria-label="Align right"></md-icon-button>
-    </md-button-group>
+      <awc-icon-button value="left" icon="format_align_left" aria-label="Align left" selected></awc-icon-button>
+      <awc-icon-button value="center" icon="format_align_center" aria-label="Align center"></awc-icon-button>
+      <awc-icon-button value="right" icon="format_align_right" aria-label="Align right"></awc-icon-button>
+    </awc-button-group>
   \`,
 })
 export class AlignmentGroupComponent {
@@ -568,16 +568,16 @@ function onChange(e: CustomEvent) {
 </script>
 
 <template>
-  <md-button-group
+  <awc-button-group
     variant="connected"
     required
     aria-label="Text alignment"
     @mdSelectionChange="onChange"
   >
-    <md-icon-button value="left" icon="format_align_left" aria-label="Align left" selected />
-    <md-icon-button value="center" icon="format_align_center" aria-label="Align center" />
-    <md-icon-button value="right" icon="format_align_right" aria-label="Align right" />
-  </md-button-group>
+    <awc-icon-button value="left" icon="format_align_left" aria-label="Align left" selected />
+    <awc-icon-button value="center" icon="format_align_center" aria-label="Align center" />
+    <awc-icon-button value="right" icon="format_align_right" aria-label="Align right" />
+  </awc-button-group>
 </template>`}
   svelte={`<script lang="ts">
   function onChange(e: CustomEvent) {
@@ -586,16 +586,16 @@ function onChange(e: CustomEvent) {
   }
 </script>
 
-<md-button-group
+<awc-button-group
   variant="connected"
   required
   aria-label="Text alignment"
   on:mdSelectionChange={onChange}
 >
-  <md-icon-button value="left" icon="format_align_left" aria-label="Align left" selected />
-  <md-icon-button value="center" icon="format_align_center" aria-label="Align center" />
-  <md-icon-button value="right" icon="format_align_right" aria-label="Align right" />
-</md-button-group>`}
+  <awc-icon-button value="left" icon="format_align_left" aria-label="Align left" selected />
+  <awc-icon-button value="center" icon="format_align_center" aria-label="Align center" />
+  <awc-icon-button value="right" icon="format_align_right" aria-label="Align right" />
+</awc-button-group>`}
 />
 
 ## API Reference
@@ -607,9 +607,9 @@ function onChange(e: CustomEvent) {
 listener on the group also receives the children's own
 [`mdClick`](/components/button/#events) and
 [`mdChange`](/components/button/#events), because both bubble and are composed.
-Which of those you get depends on the child: `md-button` emits both, and its
+Which of those you get depends on the child: `awc-button` emits both, and its
 `mdClick` is cancelable — that is the one place to veto an activation before the
-group reconciles. `md-icon-button` emits only `mdClick`, **not cancelable**, so
+group reconciles. `awc-icon-button` emits only `mdClick`, **not cancelable**, so
 an icon-only group has no veto hook at all. `mdChange` misses deselections
 inside a group either way; see
 [One click, three events](#one-click-three-events).
@@ -636,17 +636,17 @@ roving tabindex and the connected border trimming.
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:4rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">radiogroup</span>
-  <md-button-group selection-mode="single-select" aria-label="Text alignment">
-    <md-icon-button value="left" icon="format_align_left" aria-label="Align left" selected></md-icon-button>
-    <md-icon-button value="center" icon="format_align_center" aria-label="Align centre"></md-icon-button>
-    <md-icon-button value="right" icon="format_align_right" aria-label="Align right"></md-icon-button>
-  </md-button-group>
+  <awc-button-group selection-mode="single-select" aria-label="Text alignment">
+    <awc-icon-button value="left" icon="format_align_left" aria-label="Align left" selected></awc-icon-button>
+    <awc-icon-button value="center" icon="format_align_center" aria-label="Align centre"></awc-icon-button>
+    <awc-icon-button value="right" icon="format_align_right" aria-label="Align right"></awc-icon-button>
+  </awc-button-group>
   <span style="inline-size:4rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">group</span>
-  <md-button-group selection-mode="multi-select" aria-label="Text style">
-    <md-icon-button value="bold" icon="format_bold" aria-label="Bold"></md-icon-button>
-    <md-icon-button value="italic" icon="format_italic" aria-label="Italic" selected></md-icon-button>
-    <md-icon-button value="underline" icon="format_underlined" aria-label="Underline"></md-icon-button>
-  </md-button-group>
+  <awc-button-group selection-mode="multi-select" aria-label="Text style">
+    <awc-icon-button value="bold" icon="format_bold" aria-label="Bold"></awc-icon-button>
+    <awc-icon-button value="italic" icon="format_italic" aria-label="Italic" selected></awc-icon-button>
+    <awc-icon-button value="underline" icon="format_underlined" aria-label="Underline"></awc-icon-button>
+  </awc-button-group>
 </div>`}
   label="Tab once to enter, then arrow between children"
 />
@@ -674,7 +674,7 @@ rounding flips with the layout. Directional child icons still need their own
 
 ```html
 <div dir="rtl">
-  <md-button-group variant="connected" required aria-label="محاذاة النص">…</md-button-group>
+  <awc-button-group variant="connected" required aria-label="محاذاة النص">…</awc-button-group>
 </div>
 ```
 
@@ -682,19 +682,19 @@ rounding flips with the layout. Directional child icons still need their own
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:4rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr">
-    <md-button-group variant="connected" selection-mode="single-select" aria-label="Range">
-      <md-button variant="tonal" value="day">Day</md-button>
-      <md-button variant="tonal" value="week" selected>Week</md-button>
-      <md-button variant="tonal" value="month">Month</md-button>
-    </md-button-group>
+    <awc-button-group variant="connected" selection-mode="single-select" aria-label="Range">
+      <awc-button variant="tonal" value="day">Day</awc-button>
+      <awc-button variant="tonal" value="week" selected>Week</awc-button>
+      <awc-button variant="tonal" value="month">Month</awc-button>
+    </awc-button-group>
   </div>
   <span style="inline-size:4rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl">
-    <md-button-group variant="connected" selection-mode="single-select" aria-label="Range">
-      <md-button variant="tonal" value="day">يوم</md-button>
-      <md-button variant="tonal" value="week" selected>أسبوع</md-button>
-      <md-button variant="tonal" value="month">شهر</md-button>
-    </md-button-group>
+    <awc-button-group variant="connected" selection-mode="single-select" aria-label="Range">
+      <awc-button variant="tonal" value="day">يوم</awc-button>
+      <awc-button variant="tonal" value="week" selected>أسبوع</awc-button>
+      <awc-button variant="tonal" value="month">شهر</awc-button>
+    </awc-button-group>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl"
@@ -705,11 +705,11 @@ corners rounded in both directions, so the group never looks inside-out.
 
 <ComponentDemo
   html={`<div dir="rtl" style="inline-size: 100%;">
-  <md-button-group variant="connected" required aria-label="محاذاة النص">
-    <md-icon-button value="left" icon="format_align_left" aria-label="محاذاة لليسار" selected></md-icon-button>
-    <md-icon-button value="center" icon="format_align_center" aria-label="توسيط"></md-icon-button>
-    <md-icon-button value="right" icon="format_align_right" aria-label="محاذاة لليمين"></md-icon-button>
-  </md-button-group>
+  <awc-button-group variant="connected" required aria-label="محاذاة النص">
+    <awc-icon-button value="left" icon="format_align_left" aria-label="محاذاة لليسار" selected></awc-icon-button>
+    <awc-icon-button value="center" icon="format_align_center" aria-label="توسيط"></awc-icon-button>
+    <awc-icon-button value="right" icon="format_align_right" aria-label="محاذاة لليمين"></awc-icon-button>
+  </awc-button-group>
 </div>`}
   label="An Arabic connected icon group — tab in, then arrow through it"
 />
@@ -725,19 +725,19 @@ group reads Month → Day, and `Home` lands on Month.
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:4rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">correct</span>
   <div dir="rtl">
-    <md-button-group variant="connected" selection-mode="single-select" aria-label="Range, logical order">
-      <md-button variant="tonal" value="day">Day</md-button>
-      <md-button variant="tonal" value="week" selected>Week</md-button>
-      <md-button variant="tonal" value="month">Month</md-button>
-    </md-button-group>
+    <awc-button-group variant="connected" selection-mode="single-select" aria-label="Range, logical order">
+      <awc-button variant="tonal" value="day">Day</awc-button>
+      <awc-button variant="tonal" value="week" selected>Week</awc-button>
+      <awc-button variant="tonal" value="month">Month</awc-button>
+    </awc-button-group>
   </div>
   <span style="inline-size:4rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">wrong</span>
   <div dir="rtl">
-    <md-button-group variant="connected" selection-mode="single-select" aria-label="Range, hand-reversed">
-      <md-button variant="tonal" value="month">Month</md-button>
-      <md-button variant="tonal" value="week" selected>Week</md-button>
-      <md-button variant="tonal" value="day">Day</md-button>
-    </md-button-group>
+    <awc-button-group variant="connected" selection-mode="single-select" aria-label="Range, hand-reversed">
+      <awc-button variant="tonal" value="month">Month</awc-button>
+      <awc-button variant="tonal" value="week" selected>Week</awc-button>
+      <awc-button variant="tonal" value="day">Day</awc-button>
+    </awc-button-group>
   </div>
 </div>`}
   label="Correct: children in logical order — wrong: children hand-reversed under dir=rtl"
@@ -748,35 +748,35 @@ group reads Month → Day, and `Home` lands on Month.
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:4rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
-    <md-button-group variant="connected" selection-mode="single-select" density="0" aria-label="Range">
-      <md-button variant="tonal" value="day">Day</md-button>
-      <md-button variant="tonal" value="week" selected>Week</md-button>
-      <md-button variant="tonal" value="month">Month</md-button>
-    </md-button-group>
+    <awc-button-group variant="connected" selection-mode="single-select" density="0" aria-label="Range">
+      <awc-button variant="tonal" value="day">Day</awc-button>
+      <awc-button variant="tonal" value="week" selected>Week</awc-button>
+      <awc-button variant="tonal" value="month">Month</awc-button>
+    </awc-button-group>
   <span style="inline-size:4rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
-    <md-button-group variant="connected" selection-mode="single-select" density="-1" aria-label="Range">
-      <md-button variant="tonal" value="day">Day</md-button>
-      <md-button variant="tonal" value="week" selected>Week</md-button>
-      <md-button variant="tonal" value="month">Month</md-button>
-    </md-button-group>
+    <awc-button-group variant="connected" selection-mode="single-select" density="-1" aria-label="Range">
+      <awc-button variant="tonal" value="day">Day</awc-button>
+      <awc-button variant="tonal" value="week" selected>Week</awc-button>
+      <awc-button variant="tonal" value="month">Month</awc-button>
+    </awc-button-group>
   <span style="inline-size:4rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-    <md-button-group variant="connected" selection-mode="single-select" density="-2" aria-label="Range">
-      <md-button variant="tonal" value="day">Day</md-button>
-      <md-button variant="tonal" value="week" selected>Week</md-button>
-      <md-button variant="tonal" value="month">Month</md-button>
-    </md-button-group>
+    <awc-button-group variant="connected" selection-mode="single-select" density="-2" aria-label="Range">
+      <awc-button variant="tonal" value="day">Day</awc-button>
+      <awc-button variant="tonal" value="week" selected>Week</awc-button>
+      <awc-button variant="tonal" value="month">Month</awc-button>
+    </awc-button-group>
   <span style="inline-size:4rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
-    <md-button-group variant="connected" selection-mode="single-select" density="-3" aria-label="Range">
-      <md-button variant="tonal" value="day">Day</md-button>
-      <md-button variant="tonal" value="week" selected>Week</md-button>
-      <md-button variant="tonal" value="month">Month</md-button>
-    </md-button-group>
+    <awc-button-group variant="connected" selection-mode="single-select" density="-3" aria-label="Range">
+      <awc-button variant="tonal" value="day">Day</awc-button>
+      <awc-button variant="tonal" value="week" selected>Week</awc-button>
+      <awc-button variant="tonal" value="month">Month</awc-button>
+    </awc-button-group>
   <span style="inline-size:4rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-    <md-button-group variant="connected" selection-mode="single-select" density="-4" aria-label="Range">
-      <md-button variant="tonal" value="day">Day</md-button>
-      <md-button variant="tonal" value="week" selected>Week</md-button>
-      <md-button variant="tonal" value="month">Month</md-button>
-    </md-button-group>
+    <awc-button-group variant="connected" selection-mode="single-select" density="-4" aria-label="Range">
+      <awc-button variant="tonal" value="day">Day</awc-button>
+      <awc-button variant="tonal" value="week" selected>Week</awc-button>
+      <awc-button variant="tonal" value="month">Month</awc-button>
+    </awc-button-group>
 </div>`}
   label="density on the group cascades to every child"
 />
@@ -802,35 +802,35 @@ information-dense screens. See [Density](/behaviour/density/#accessibility).
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:5.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr · 0</span>
   <div dir="ltr">
-    <md-button-group variant="connected" selection-mode="single-select" density="0" aria-label="Range">
-      <md-button variant="tonal" value="day">Day</md-button>
-      <md-button variant="tonal" value="week" selected>Week</md-button>
-      <md-button variant="tonal" value="month">Month</md-button>
-    </md-button-group>
+    <awc-button-group variant="connected" selection-mode="single-select" density="0" aria-label="Range">
+      <awc-button variant="tonal" value="day">Day</awc-button>
+      <awc-button variant="tonal" value="week" selected>Week</awc-button>
+      <awc-button variant="tonal" value="month">Month</awc-button>
+    </awc-button-group>
   </div>
   <span style="inline-size:5.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl · 0</span>
   <div dir="rtl">
-    <md-button-group variant="connected" selection-mode="single-select" density="0" aria-label="النطاق">
-      <md-button variant="tonal" value="day">يوم</md-button>
-      <md-button variant="tonal" value="week" selected>أسبوع</md-button>
-      <md-button variant="tonal" value="month">شهر</md-button>
-    </md-button-group>
+    <awc-button-group variant="connected" selection-mode="single-select" density="0" aria-label="النطاق">
+      <awc-button variant="tonal" value="day">يوم</awc-button>
+      <awc-button variant="tonal" value="week" selected>أسبوع</awc-button>
+      <awc-button variant="tonal" value="month">شهر</awc-button>
+    </awc-button-group>
   </div>
   <span style="inline-size:5.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr · -3</span>
   <div dir="ltr">
-    <md-button-group variant="connected" selection-mode="single-select" density="-3" aria-label="Range">
-      <md-button variant="tonal" value="day">Day</md-button>
-      <md-button variant="tonal" value="week" selected>Week</md-button>
-      <md-button variant="tonal" value="month">Month</md-button>
-    </md-button-group>
+    <awc-button-group variant="connected" selection-mode="single-select" density="-3" aria-label="Range">
+      <awc-button variant="tonal" value="day">Day</awc-button>
+      <awc-button variant="tonal" value="week" selected>Week</awc-button>
+      <awc-button variant="tonal" value="month">Month</awc-button>
+    </awc-button-group>
   </div>
   <span style="inline-size:5.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl · -3</span>
   <div dir="rtl">
-    <md-button-group variant="connected" selection-mode="single-select" density="-3" aria-label="النطاق">
-      <md-button variant="tonal" value="day">يوم</md-button>
-      <md-button variant="tonal" value="week" selected>أسبوع</md-button>
-      <md-button variant="tonal" value="month">شهر</md-button>
-    </md-button-group>
+    <awc-button-group variant="connected" selection-mode="single-select" density="-3" aria-label="النطاق">
+      <awc-button variant="tonal" value="day">يوم</awc-button>
+      <awc-button variant="tonal" value="week" selected>أسبوع</awc-button>
+      <awc-button variant="tonal" value="month">شهر</awc-button>
+    </awc-button-group>
   </div>
 </div>`}
   label="dir and density are independent — the corners flip, the rungs taper"
@@ -840,21 +840,21 @@ information-dense screens. See [Density](/behaviour/density/#accessibility).
 
 <ComponentDemo
   html={`<div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;">
-  <md-button-group variant="connected" selection-mode="single-select" aria-label="Range">
-    <md-button variant="tonal" value="day">Day</md-button>
-    <md-button variant="tonal" value="week" selected>Week</md-button>
-    <md-button variant="tonal" value="month">Month</md-button>
-  </md-button-group>
-  <md-button-group variant="connected" selection-mode="single-select" aria-label="Zeitraum">
-    <md-button variant="tonal" value="day">Tag</md-button>
-    <md-button variant="tonal" value="week" selected>Woche</md-button>
-    <md-button variant="tonal" value="month">Monat</md-button>
-  </md-button-group>
-  <md-button-group variant="connected" selection-mode="single-select" full-width aria-label="Zeitraum, full width">
-    <md-button variant="tonal" value="day">Tag</md-button>
-    <md-button variant="tonal" value="week" selected>Woche</md-button>
-    <md-button variant="tonal" value="month">Monat</md-button>
-  </md-button-group>
+  <awc-button-group variant="connected" selection-mode="single-select" aria-label="Range">
+    <awc-button variant="tonal" value="day">Day</awc-button>
+    <awc-button variant="tonal" value="week" selected>Week</awc-button>
+    <awc-button variant="tonal" value="month">Month</awc-button>
+  </awc-button-group>
+  <awc-button-group variant="connected" selection-mode="single-select" aria-label="Zeitraum">
+    <awc-button variant="tonal" value="day">Tag</awc-button>
+    <awc-button variant="tonal" value="week" selected>Woche</awc-button>
+    <awc-button variant="tonal" value="month">Monat</awc-button>
+  </awc-button-group>
+  <awc-button-group variant="connected" selection-mode="single-select" full-width aria-label="Zeitraum, full width">
+    <awc-button variant="tonal" value="day">Tag</awc-button>
+    <awc-button variant="tonal" value="week" selected>Woche</awc-button>
+    <awc-button variant="tonal" value="month">Monat</awc-button>
+  </awc-button-group>
 </div>`}
   label="English, German, and German at full-width"
 />
@@ -883,44 +883,44 @@ Per-button appearance is themed with the children's own `--md-button-*` /
 `--md-icon-button-*` properties — the group exposes no CSS parts.
 
 <ComponentDemo
-  html={`<md-button-group variant="standard" aria-label="Wide gap" style="--md-button-group-gap: 20px;">
-  <md-button value="a" selected>Day</md-button>
-  <md-button value="b">Week</md-button>
-  <md-button value="c">Month</md-button>
-</md-button-group>`}
+  html={`<awc-button-group variant="standard" aria-label="Wide gap" style="--md-button-group-gap: 20px;">
+  <awc-button value="a" selected>Day</awc-button>
+  <awc-button value="b">Week</awc-button>
+  <awc-button value="c">Month</awc-button>
+</awc-button-group>`}
   label="A widened gap"
 />
 
 The group owns **layout**; colour still comes from the children, so a themed
-group is a themed set of `md-button`s inside a sized container:
+group is a themed set of `awc-button`s inside a sized container:
 
 <ComponentDemo
   html={`<style>
-  .bg-brand md-button:not(.md-button--selected) {
+  .bg-brand awc-button:not(.md-button--selected) {
     --md-button-container-color: #1B5E20;
     --md-button-label-color: #FFFFFF;
   }
-  .bg-brand md-button.md-button--selected {
+  .bg-brand awc-button.md-button--selected {
     --md-button-container-color: #A5D6A7;
     --md-button-label-color: #0B3D0F;
   }
 </style>
 <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;">
-  <md-button-group class="bg-brand" variant="connected" selection-mode="single-select" aria-label="Brand-themed">
-    <md-button variant="filled" value="a">Day</md-button>
-    <md-button variant="filled" value="b" selected>Week</md-button>
-    <md-button variant="filled" value="c">Month</md-button>
-  </md-button-group>
-  <md-button-group variant="standard" selection-mode="single-select" style="--md-button-group-gap: 2px;" aria-label="Tight gap">
-    <md-button variant="tonal" value="a">Tight</md-button>
-    <md-button variant="tonal" value="b" selected>2px</md-button>
-    <md-button variant="tonal" value="c">gap</md-button>
-  </md-button-group>
-  <md-button-group variant="connected" selection-mode="single-select" style="--md-button-group-width: 420px;" aria-label="Fixed width">
-    <md-button variant="tonal" value="a">Fixed</md-button>
-    <md-button variant="tonal" value="b" selected>420px</md-button>
-    <md-button variant="tonal" value="c">wide</md-button>
-  </md-button-group>
+  <awc-button-group class="bg-brand" variant="connected" selection-mode="single-select" aria-label="Brand-themed">
+    <awc-button variant="filled" value="a">Day</awc-button>
+    <awc-button variant="filled" value="b" selected>Week</awc-button>
+    <awc-button variant="filled" value="c">Month</awc-button>
+  </awc-button-group>
+  <awc-button-group variant="standard" selection-mode="single-select" style="--md-button-group-gap: 2px;" aria-label="Tight gap">
+    <awc-button variant="tonal" value="a">Tight</awc-button>
+    <awc-button variant="tonal" value="b" selected>2px</awc-button>
+    <awc-button variant="tonal" value="c">gap</awc-button>
+  </awc-button-group>
+  <awc-button-group variant="connected" selection-mode="single-select" style="--md-button-group-width: 420px;" aria-label="Fixed width">
+    <awc-button variant="tonal" value="a">Fixed</awc-button>
+    <awc-button variant="tonal" value="b" selected>420px</awc-button>
+    <awc-button variant="tonal" value="c">wide</awc-button>
+  </awc-button-group>
 </div>`}
   label="Child colours, group gap, and an explicit group width"
 />
@@ -929,18 +929,18 @@ group is a themed set of `md-button`s inside a sized container:
 There is no `--md-button-group-container-color`. The group's own custom
 properties are all **geometry** — `gap`, `width` / `min-width` / `max-width`,
 `height` / `min-height` / `max-height`. Colour a group by targeting its
-`md-button` children, as above.
+`awc-button` children, as above.
 :::
 
-:::danger[`md-button[selected]` does not track the selection]
+:::danger[`awc-button[selected]` does not track the selection]
 Two traps, and the demo above sidesteps both.
 
-**Match the class, not the attribute.** `selected` on `md-button` is a plain
+**Match the class, not the attribute.** `selected` on `awc-button` is a plain
 mutable prop with **no `reflect`**, so the `selected` *attribute* stays on
 whichever child you authored it on and never moves. Selection is exposed on the
 host as the class `.md-button--selected`, which does move — target that.
 
-**Colour both branches, or neither.** `md-button` reads
+**Colour both branches, or neither.** `awc-button` reads
 `var(--md-button-container-color, …)` in *every* toggle branch, so a value set
 on the bare child wins in the selected and unselected state alike and erases
 the component's own differentiation. Either scope each colour to a branch
@@ -956,7 +956,7 @@ the selected branch and let the component keep its default for the rest.
 }
 
 /* The host class tracks the selection; the `selected` attribute does not. */
-.toolbar-range md-button.md-button--selected {
+.toolbar-range awc-button.md-button--selected {
   --md-button-container-color: var(--md-sys-color-secondary-container);
   --md-button-label-color: var(--md-sys-color-on-secondary-container);
 }
@@ -965,13 +965,13 @@ the selected branch and let the component keep its default for the rest.
 
 ## Related
 
-[`md-button`](/components/button/) ·
-[`md-icon-button`](/components/icon-button/) ·
-[`md-segmented-button`](/components/segmented-button/) ·
-[`md-split-button`](/components/split-button/) ·
-[`md-toolbar`](/components/toolbar/) ·
-[`md-tabs`](/components/tabs/)
+[`awc-button`](/components/button/) ·
+[`awc-icon-button`](/components/icon-button/) ·
+[`awc-segmented-button`](/components/segmented-button/) ·
+[`awc-split-button`](/components/split-button/) ·
+[`awc-toolbar`](/components/toolbar/) ·
+[`awc-tabs`](/components/tabs/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-button-group" />
+<LLMContext tag="awc-button-group" />

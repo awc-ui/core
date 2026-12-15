@@ -26,34 +26,34 @@ import { EmptyStateComponent } from './empty-state.component';
     @if (rows.length === 0) {
       <awc-empty-state [message]="t('empty.facilities')" />
     } @else {
-      <md-table-container variant="outlined">
-        <md-table
+      <awc-table-container variant="outlined">
+        <awc-table
           [attr.label]="t('screen.facilities.title')"
           [attr.column-template]="columns"
           [attr.min-width]="minWidth"
           keep-height="false"
           striped
         >
-          <md-table-head>
-            <md-table-row rowgroup="head">
+          <awc-table-head>
+            <awc-table-row rowgroup="head">
               @for (cell of head; track cell.label) {
-                <md-table-cell head scope="col" [attr.numeric]="cell.numeric ? '' : null">
+                <awc-table-cell head scope="col" [attr.numeric]="cell.numeric ? '' : null">
                   {{ cell.label }}
-                </md-table-cell>
+                </awc-table-cell>
               }
-            </md-table-row>
-          </md-table-head>
-          <md-table-body>
+            </awc-table-row>
+          </awc-table-head>
+          <awc-table-body>
             @for (facility of rows; track facility.id) {
-              <md-table-row [attr.value]="facility.id">
-                <md-table-cell>
+              <awc-table-row [attr.value]="facility.id">
+                <awc-table-cell>
                   <a class="drill" [routerLink]="appPath(route.facility(facility.id))">
                     {{ facility.id }}
                   </a>
-                </md-table-cell>
-                <md-table-cell>{{ t(facility.typeKey) }}</md-table-cell>
-                <md-table-cell>{{ facility.currency }}</md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell>{{ t(facility.typeKey) }}</awc-table-cell>
+                <awc-table-cell>{{ facility.currency }}</awc-table-cell>
+                <awc-table-cell numeric>
                   <span class="num">
                     {{
                       t.formatCurrency(facility.commitment, {
@@ -68,25 +68,25 @@ import { EmptyStateComponent } from './empty-state.component';
                       {{ t.formatCurrency(facility.commitmentEur, { notation: 'compact' }) }}
                     </span>
                   }
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   {{ t.formatCurrency(facility.ead, { notation: 'compact' }) }}
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   {{ t.formatPercent(facility.utilisation, { maximumFractionDigits: 0 }) }}
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   {{ t('unit.bps', { value: t.formatNumber(facility.marginBps) }) }}
-                </md-table-cell>
-                <md-table-cell>{{ t.formatDate(facility.maturityDate, 'medium') }}</md-table-cell>
-                <md-table-cell>
-                  <md-chip awcChip kind="facility" [value]="facility.status"></md-chip>
-                </md-table-cell>
-              </md-table-row>
+                </awc-table-cell>
+                <awc-table-cell>{{ t.formatDate(facility.maturityDate, 'medium') }}</awc-table-cell>
+                <awc-table-cell>
+                  <awc-chip awcChip kind="facility" [value]="facility.status"></awc-chip>
+                </awc-table-cell>
+              </awc-table-row>
             }
-          </md-table-body>
-        </md-table>
-      </md-table-container>
+          </awc-table-body>
+        </awc-table>
+      </awc-table-container>
     }
   `,
 })

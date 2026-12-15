@@ -17,25 +17,25 @@ controls; rich tooltips add a subhead, body text and actions. You **wrap the
 trigger** in the default slot, and the popup auto-positions around it.
 
 <ComponentDemo
-  html={`<md-tooltip text="Save" position="top">
-  <md-icon-button icon="save" aria-label="Save"></md-icon-button>
-</md-tooltip>
-<md-tooltip text="Delete" position="bottom">
-  <md-icon-button icon="delete" aria-label="Delete"></md-icon-button>
-</md-tooltip>
-<md-tooltip variant="rich" subhead="Smart filters" text="Save a filter set and reuse it across boards." position="bottom">
-  <md-button variant="outlined">Filters</md-button>
+  html={`<awc-tooltip text="Save" position="top">
+  <awc-icon-button icon="save" aria-label="Save"></awc-icon-button>
+</awc-tooltip>
+<awc-tooltip text="Delete" position="bottom">
+  <awc-icon-button icon="delete" aria-label="Delete"></awc-icon-button>
+</awc-tooltip>
+<awc-tooltip variant="rich" subhead="Smart filters" text="Save a filter set and reuse it across boards." position="bottom">
+  <awc-button variant="outlined">Filters</awc-button>
   <div slot="actions">
-    <md-button variant="text">Learn more</md-button>
+    <awc-button variant="text">Learn more</awc-button>
   </div>
-</md-tooltip>`}
+</awc-tooltip>`}
   label="Live preview"
   storyId="communication-tooltip--playground"
 />
 
 ## Install
 
-<ComponentSetup tag="md-tooltip" example="" />
+<ComponentSetup tag="awc-tooltip" example="" />
 
 ## When to use
 
@@ -48,11 +48,11 @@ trigger** in the default slot, and the popup auto-positions around it.
 | Situation | Use instead |
 |---|---|
 | The element already has visible label text | Nothing — M3: a plain tooltip is unnecessary |
-| Critical information the user must not miss | [`md-dialog`](/components/dialog/) |
-| Validation or helper text for a field | [`md-text-field`](/components/text-field/)'s `supporting-text` / `error-text` |
-| A menu of actions | [`md-menu`](/components/menu/) |
-| Transient feedback after an action | [`md-snackbar`](/components/snackbar/) |
-| Long-form content | [`md-dialog`](/components/dialog/) or [`md-side-sheet`](/components/side-sheet/) |
+| Critical information the user must not miss | [`awc-dialog`](/components/dialog/) |
+| Validation or helper text for a field | [`awc-text-field`](/components/text-field/)'s `supporting-text` / `error-text` |
+| A menu of actions | [`awc-menu`](/components/menu/) |
+| Transient feedback after an action | [`awc-snackbar`](/components/snackbar/) |
+| Long-form content | [`awc-dialog`](/components/dialog/) or [`awc-side-sheet`](/components/side-sheet/) |
 | A persistent rich tooltip on an icon button | Nothing — M3 forbids this combination |
 
 ## Composition — wrap the trigger
@@ -61,9 +61,9 @@ The tooltip is a wrapper, not a pointer. The control you are explaining goes in
 the **default slot**; there is no `for` / `anchor` attribute.
 
 ```html
-<md-tooltip text="Download">
-  <md-icon-button icon="download" aria-label="Download"></md-icon-button>
-</md-tooltip>
+<awc-tooltip text="Download">
+  <awc-icon-button icon="download" aria-label="Download"></awc-icon-button>
+</awc-tooltip>
 ```
 
 :::danger[A tooltip is not an accessible name]
@@ -72,19 +72,19 @@ its own `aria-label`**. Set both: `aria-label` for assistive tech, the tooltip
 for sighted users.
 :::
 
-Any focusable element works as a trigger — `md-icon-button`, `md-button`, or a
+Any focusable element works as a trigger — `awc-icon-button`, `awc-button`, or a
 plain native `<button>`.
 
 <ComponentDemo
-  html={`<md-tooltip text="Wrapped md-icon-button">
-  <md-icon-button icon="download" aria-label="Download"></md-icon-button>
-</md-tooltip>
-<md-tooltip text="Wrapped md-button">
-  <md-button variant="outlined">Export</md-button>
-</md-tooltip>
-<md-tooltip text="Wrapped native button">
+  html={`<awc-tooltip text="Wrapped awc-icon-button">
+  <awc-icon-button icon="download" aria-label="Download"></awc-icon-button>
+</awc-tooltip>
+<awc-tooltip text="Wrapped awc-button">
+  <awc-button variant="outlined">Export</awc-button>
+</awc-tooltip>
+<awc-tooltip text="Wrapped native button">
   <button type="button" style="font: inherit; padding: 8px 16px; border-radius: 20px; border: 1px solid var(--md-sys-color-outline); background: transparent; color: var(--md-sys-color-on-surface); cursor: pointer;">Native button</button>
-</md-tooltip>`}
+</awc-tooltip>`}
   label="Any focusable trigger — hover each one"
   storyId="communication-tooltip--native-button-trigger"
 />
@@ -95,21 +95,21 @@ plain native `<button>`.
 words — M3 asks you to avoid wrapping past one line.
 
 <ComponentDemo
-  html={`<md-tooltip text="Save" position="top">
-  <md-icon-button icon="save" aria-label="Save"></md-icon-button>
-</md-tooltip>
-<md-tooltip text="Delete" position="bottom">
-  <md-icon-button icon="delete" aria-label="Delete"></md-icon-button>
-</md-tooltip>
-<md-tooltip text="Edit" position="left">
-  <md-icon-button icon="edit" aria-label="Edit"></md-icon-button>
-</md-tooltip>
-<md-tooltip text="Share" position="right">
-  <md-icon-button icon="share" aria-label="Share"></md-icon-button>
-</md-tooltip>
-<md-tooltip text="Favorite this item" position="top">
-  <md-icon-button icon="favorite" aria-label="Favorite"></md-icon-button>
-</md-tooltip>`}
+  html={`<awc-tooltip text="Save" position="top">
+  <awc-icon-button icon="save" aria-label="Save"></awc-icon-button>
+</awc-tooltip>
+<awc-tooltip text="Delete" position="bottom">
+  <awc-icon-button icon="delete" aria-label="Delete"></awc-icon-button>
+</awc-tooltip>
+<awc-tooltip text="Edit" position="left">
+  <awc-icon-button icon="edit" aria-label="Edit"></awc-icon-button>
+</awc-tooltip>
+<awc-tooltip text="Share" position="right">
+  <awc-icon-button icon="share" aria-label="Share"></awc-icon-button>
+</awc-tooltip>
+<awc-tooltip text="Favorite this item" position="top">
+  <awc-icon-button icon="favorite" aria-label="Favorite"></awc-icon-button>
+</awc-tooltip>`}
   label="Plain tooltips on icon buttons"
   storyId="communication-tooltip--plain-tooltips"
 />
@@ -126,12 +126,12 @@ supporting `text`, and an `actions` slot. Keep actions to a **single row** —
 M3 cautions against stacking them.
 
 <ComponentDemo
-  html={`<md-tooltip variant="rich" subhead="Auto-save" text="Changes are saved to the cloud as you type." position="bottom" show-delay="200">
-  <md-button variant="outlined">The canonical rich tooltip</md-button>
+  html={`<awc-tooltip variant="rich" subhead="Auto-save" text="Changes are saved to the cloud as you type." position="bottom" show-delay="200">
+  <awc-button variant="outlined">The canonical rich tooltip</awc-button>
   <div slot="actions">
-    <md-button variant="text">Got it</md-button>
+    <awc-button variant="text">Got it</awc-button>
   </div>
-</md-tooltip>`}
+</awc-tooltip>`}
   label="Rich tooltip"
   storyId="communication-tooltip--rich-tooltip"
 />
@@ -140,35 +140,35 @@ The five shapes M3 allows — with and without a subhead, with one action, two, 
 none:
 
 <ComponentDemo
-  html={`<md-tooltip variant="rich" subhead="Auto-save" text="Changes are saved to the cloud as you type." position="bottom">
-  <md-button variant="outlined">Subhead + text + 2 buttons</md-button>
+  html={`<awc-tooltip variant="rich" subhead="Auto-save" text="Changes are saved to the cloud as you type." position="bottom">
+  <awc-button variant="outlined">Subhead + text + 2 buttons</awc-button>
   <div slot="actions">
-    <md-button variant="text">Learn more</md-button>
-    <md-button variant="text">Got it</md-button>
+    <awc-button variant="text">Learn more</awc-button>
+    <awc-button variant="text">Got it</awc-button>
   </div>
-</md-tooltip>
-<md-tooltip variant="rich" subhead="New feature" text="Boards can now be shared with a read-only link." position="bottom">
-  <md-button variant="outlined">Subhead + text + 1 button</md-button>
+</awc-tooltip>
+<awc-tooltip variant="rich" subhead="New feature" text="Boards can now be shared with a read-only link." position="bottom">
+  <awc-button variant="outlined">Subhead + text + 1 button</awc-button>
   <div slot="actions">
-    <md-button variant="text">Got it</md-button>
+    <awc-button variant="text">Got it</awc-button>
   </div>
-</md-tooltip>
-<md-tooltip variant="rich" subhead="Keyboard shortcut" text="Press Ctrl+S to save without leaving the editor." position="bottom">
-  <md-button variant="outlined">Subhead + text</md-button>
-</md-tooltip>
-<md-tooltip variant="rich" text="This action cannot be undone once the export starts." position="bottom">
-  <md-button variant="outlined">Text + 1 button</md-button>
+</awc-tooltip>
+<awc-tooltip variant="rich" subhead="Keyboard shortcut" text="Press Ctrl+S to save without leaving the editor." position="bottom">
+  <awc-button variant="outlined">Subhead + text</awc-button>
+</awc-tooltip>
+<awc-tooltip variant="rich" text="This action cannot be undone once the export starts." position="bottom">
+  <awc-button variant="outlined">Text + 1 button</awc-button>
   <div slot="actions">
-    <md-button variant="text">Dismiss</md-button>
+    <awc-button variant="text">Dismiss</awc-button>
   </div>
-</md-tooltip>
-<md-tooltip variant="rich" text="Get notified when someone comments on your board." position="bottom">
-  <md-button variant="outlined">Text + 2 buttons</md-button>
+</awc-tooltip>
+<awc-tooltip variant="rich" text="Get notified when someone comments on your board." position="bottom">
+  <awc-button variant="outlined">Text + 2 buttons</awc-button>
   <div slot="actions">
-    <md-button variant="text">Not now</md-button>
-    <md-button variant="text">Enable</md-button>
+    <awc-button variant="text">Not now</awc-button>
+    <awc-button variant="text">Enable</awc-button>
   </div>
-</md-tooltip>`}
+</awc-tooltip>`}
   label="The five rich configurations"
   storyId="communication-tooltip--rich-configurations"
 />
@@ -180,18 +180,18 @@ rather than a plain string — an icon beside the subhead, emphasis inside the
 text. The props are the shorthand; the slots win when both are set.
 
 <ComponentDemo
-  html={`<md-tooltip variant="rich" position="bottom" show-delay="200">
-  <md-icon-button icon="help_outline" aria-label="Help"></md-icon-button>
+  html={`<awc-tooltip variant="rich" position="bottom" show-delay="200">
+  <awc-icon-button icon="help_outline" aria-label="Help"></awc-icon-button>
   <span slot="subhead" style="display: inline-flex; align-items: center; gap: 6px;">
     <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">info</span>
     Slotted subhead
   </span>
   <span slot="content">This body uses <strong>slots</strong> instead of props, so it can carry <em>formatting</em>.</span>
   <div slot="actions">
-    <md-button variant="text">Learn more</md-button>
-    <md-button variant="text">Got it</md-button>
+    <awc-button variant="text">Learn more</awc-button>
+    <awc-button variant="text">Got it</awc-button>
   </div>
-</md-tooltip>`}
+</awc-tooltip>`}
   label="Markup in the subhead and body"
   storyId="communication-tooltip--slotted-content"
 />
@@ -204,13 +204,13 @@ arm the hide, while focus leaving to anything else does. Don't shorten
 `hide-delay` enough to dismiss the popup before a user can travel into it.
 
 <ComponentDemo
-  html={`<md-tooltip variant="rich" subhead="Heads up" text="Tab from the trigger into this tooltip — it stays open. Tab past it and it closes." position="bottom" show-delay="0" hide-delay="150">
-  <md-button variant="outlined">Tab into me</md-button>
+  html={`<awc-tooltip variant="rich" subhead="Heads up" text="Tab from the trigger into this tooltip — it stays open. Tab past it and it closes." position="bottom" show-delay="0" hide-delay="150">
+  <awc-button variant="outlined">Tab into me</awc-button>
   <div slot="actions">
-    <md-button variant="text">Got it</md-button>
+    <awc-button variant="text">Got it</awc-button>
   </div>
-</md-tooltip>
-<md-button variant="text">Somewhere else</md-button>`}
+</awc-tooltip>
+<awc-button variant="text">Somewhere else</awc-button>`}
   label="Focus moving into the tooltip keeps it open"
   storyId="communication-tooltip--rich-focus-retention"
 />
@@ -228,18 +228,18 @@ arm the hide, while focus leaving to anything else does. Don't shorten
 | Right | `right`, `right-start`, `right-end` |
 
 <ComponentDemo
-  html={`<md-tooltip text="Position: top" position="top" show-delay="200"><md-button variant="outlined">top</md-button></md-tooltip>
-<md-tooltip text="Position: top-start" position="top-start" show-delay="200"><md-button variant="outlined">top-start</md-button></md-tooltip>
-<md-tooltip text="Position: top-end" position="top-end" show-delay="200"><md-button variant="outlined">top-end</md-button></md-tooltip>
-<md-tooltip text="Position: bottom" position="bottom" show-delay="200"><md-button variant="outlined">bottom</md-button></md-tooltip>
-<md-tooltip text="Position: bottom-start" position="bottom-start" show-delay="200"><md-button variant="outlined">bottom-start</md-button></md-tooltip>
-<md-tooltip text="Position: bottom-end" position="bottom-end" show-delay="200"><md-button variant="outlined">bottom-end</md-button></md-tooltip>
-<md-tooltip text="Position: left" position="left" show-delay="200"><md-button variant="outlined">left</md-button></md-tooltip>
-<md-tooltip text="Position: left-start" position="left-start" show-delay="200"><md-button variant="outlined">left-start</md-button></md-tooltip>
-<md-tooltip text="Position: left-end" position="left-end" show-delay="200"><md-button variant="outlined">left-end</md-button></md-tooltip>
-<md-tooltip text="Position: right" position="right" show-delay="200"><md-button variant="outlined">right</md-button></md-tooltip>
-<md-tooltip text="Position: right-start" position="right-start" show-delay="200"><md-button variant="outlined">right-start</md-button></md-tooltip>
-<md-tooltip text="Position: right-end" position="right-end" show-delay="200"><md-button variant="outlined">right-end</md-button></md-tooltip>`}
+  html={`<awc-tooltip text="Position: top" position="top" show-delay="200"><awc-button variant="outlined">top</awc-button></awc-tooltip>
+<awc-tooltip text="Position: top-start" position="top-start" show-delay="200"><awc-button variant="outlined">top-start</awc-button></awc-tooltip>
+<awc-tooltip text="Position: top-end" position="top-end" show-delay="200"><awc-button variant="outlined">top-end</awc-button></awc-tooltip>
+<awc-tooltip text="Position: bottom" position="bottom" show-delay="200"><awc-button variant="outlined">bottom</awc-button></awc-tooltip>
+<awc-tooltip text="Position: bottom-start" position="bottom-start" show-delay="200"><awc-button variant="outlined">bottom-start</awc-button></awc-tooltip>
+<awc-tooltip text="Position: bottom-end" position="bottom-end" show-delay="200"><awc-button variant="outlined">bottom-end</awc-button></awc-tooltip>
+<awc-tooltip text="Position: left" position="left" show-delay="200"><awc-button variant="outlined">left</awc-button></awc-tooltip>
+<awc-tooltip text="Position: left-start" position="left-start" show-delay="200"><awc-button variant="outlined">left-start</awc-button></awc-tooltip>
+<awc-tooltip text="Position: left-end" position="left-end" show-delay="200"><awc-button variant="outlined">left-end</awc-button></awc-tooltip>
+<awc-tooltip text="Position: right" position="right" show-delay="200"><awc-button variant="outlined">right</awc-button></awc-tooltip>
+<awc-tooltip text="Position: right-start" position="right-start" show-delay="200"><awc-button variant="outlined">right-start</awc-button></awc-tooltip>
+<awc-tooltip text="Position: right-end" position="right-end" show-delay="200"><awc-button variant="outlined">right-end</awc-button></awc-tooltip>`}
   label="All twelve placements — hover each button"
   storyId="communication-tooltip--all-placements"
 />
@@ -253,12 +253,12 @@ will fit there:
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 20px; align-items: flex-start;">
-  <md-tooltip text="Auto-position is on, so when the inline-start side turns out to be too small I move over to the other side" position="left" show-delay="0" style="--md-tooltip-plain-max-inline-size: min(60vw, 560px);">
-    <md-button variant="tonal">auto-position (default)</md-button>
-  </md-tooltip>
-  <md-tooltip text="Auto-position is off, so I stay on the inline-start side even when that means running off the edge of the screen" position="left" auto-position="false" show-delay="0" style="--md-tooltip-plain-max-inline-size: min(60vw, 560px);">
-    <md-button variant="tonal">auto-position=false</md-button>
-  </md-tooltip>
+  <awc-tooltip text="Auto-position is on, so when the inline-start side turns out to be too small I move over to the other side" position="left" show-delay="0" style="--md-tooltip-plain-max-inline-size: min(60vw, 560px);">
+    <awc-button variant="tonal">auto-position (default)</awc-button>
+  </awc-tooltip>
+  <awc-tooltip text="Auto-position is off, so I stay on the inline-start side even when that means running off the edge of the screen" position="left" auto-position="false" show-delay="0" style="--md-tooltip-plain-max-inline-size: min(60vw, 560px);">
+    <awc-button variant="tonal">auto-position=false</awc-button>
+  </awc-tooltip>
 </div>`}
   label="Same request, with and without auto-position"
   storyId="communication-tooltip--auto-positioning"
@@ -299,12 +299,12 @@ the rule working — it only moves when staying would clip it.
 
 <ComponentDemo
   html={`<div style="display: flex; justify-content: space-between; align-items: center; inline-size: 100%; gap: 16px;">
-  <md-tooltip text="There is not enough room on my inline-start side, so I flip to the other one" position="left" show-delay="0" style="--md-tooltip-plain-max-inline-size: min(60vw, 560px);">
-    <md-button variant="filled">position=left</md-button>
-  </md-tooltip>
-  <md-tooltip text="There is not enough room on my inline-end side, so I flip to the other one" position="right" show-delay="0" style="--md-tooltip-plain-max-inline-size: min(60vw, 560px);">
-    <md-button variant="filled">position=right</md-button>
-  </md-tooltip>
+  <awc-tooltip text="There is not enough room on my inline-start side, so I flip to the other one" position="left" show-delay="0" style="--md-tooltip-plain-max-inline-size: min(60vw, 560px);">
+    <awc-button variant="filled">position=left</awc-button>
+  </awc-tooltip>
+  <awc-tooltip text="There is not enough room on my inline-end side, so I flip to the other one" position="right" show-delay="0" style="--md-tooltip-plain-max-inline-size: min(60vw, 560px);">
+    <awc-button variant="filled">position=right</awc-button>
+  </awc-tooltip>
 </div>`}
   label="Flips when the requested side is too small"
   storyId="communication-tooltip--edge-auto-flip"
@@ -320,12 +320,12 @@ a transformed wrapper.
 
 <ComponentDemo
   html={`<div style="transform: translateZ(0); padding: 24px; border: 1px dashed var(--md-sys-color-outline); border-radius: 12px; display: inline-flex; gap: 16px;">
-  <md-tooltip text="Positioned against the transformed block" position="bottom" show-delay="200">
-    <md-button variant="filled">Transformed ancestor</md-button>
-  </md-tooltip>
-  <md-tooltip text="Same, with a filter" position="bottom" show-delay="200">
-    <md-button variant="outlined">Filtered ancestor</md-button>
-  </md-tooltip>
+  <awc-tooltip text="Positioned against the transformed block" position="bottom" show-delay="200">
+    <awc-button variant="filled">Transformed ancestor</awc-button>
+  </awc-tooltip>
+  <awc-tooltip text="Same, with a filter" position="bottom" show-delay="200">
+    <awc-button variant="outlined">Filtered ancestor</awc-button>
+  </awc-tooltip>
 </div>`}
   label="Trigger inside a transformed wrapper"
   storyId="communication-tooltip--inside-transformed-container"
@@ -350,13 +350,13 @@ in its new home:
   html={`<div data-reparent style="display: flex; flex-direction: column; gap: 16px;">
   <div style="display: flex; gap: 24px; align-items: stretch;">
     <div data-slot-a style="flex: 1; min-block-size: 64px; display: flex; align-items: center; justify-content: center; padding: 12px; border: 1px dashed var(--md-sys-color-outline); border-radius: 12px;">
-      <md-tooltip text="I keep working after the move" position="top" show-delay="0">
-        <md-button variant="filled">Hover me</md-button>
-      </md-tooltip>
+      <awc-tooltip text="I keep working after the move" position="top" show-delay="0">
+        <awc-button variant="filled">Hover me</awc-button>
+      </awc-tooltip>
     </div>
     <div data-slot-b style="flex: 1; min-block-size: 64px; display: flex; align-items: center; justify-content: center; padding: 12px; border: 1px dashed var(--md-sys-color-outline); border-radius: 12px; color: var(--md-sys-color-on-surface-variant); font: 400 13px system-ui, sans-serif;">empty</div>
   </div>
-  <md-button variant="outlined" onclick="var b=this.closest('[data-reparent]');var a=b.querySelector('[data-slot-a]');var c=b.querySelector('[data-slot-b]');var t=b.querySelector('md-tooltip');var to=t.parentElement===a?c:a;var from=to===a?c:a;to.textContent='';from.textContent='empty';to.appendChild(t)">Move the tooltip</md-button>
+  <awc-button variant="outlined" onclick="var b=this.closest('[data-reparent]');var a=b.querySelector('[data-slot-a]');var c=b.querySelector('[data-slot-b]');var t=b.querySelector('awc-tooltip');var to=t.parentElement===a?c:a;var from=to===a?c:a;to.textContent='';from.textContent='empty';to.appendChild(t)">Move the tooltip</awc-button>
 </div>`}
   label="Move the tooltip, then hover it again"
   storyId="communication-tooltip--reparented-trigger"
@@ -374,18 +374,18 @@ moves the popup toward physical right on `top` / `bottom` placements, and
 physical down on `left` / `right` ones, in both directions.
 
 <ComponentDemo
-  html={`<md-tooltip text="Default offset (8px)" position="top" show-delay="200">
-  <md-button variant="outlined">offset=8 (default)</md-button>
-</md-tooltip>
-<md-tooltip text="Large offset (24px)" position="top" offset="24" show-delay="200">
-  <md-button variant="outlined">offset=24</md-button>
-</md-tooltip>
-<md-tooltip text="Zero offset" position="top" offset="0" show-delay="200">
-  <md-button variant="outlined">offset=0</md-button>
-</md-tooltip>
-<md-tooltip text="Cross offset (20px)" position="top" cross-offset="20" show-delay="200">
-  <md-button variant="outlined">cross-offset=20</md-button>
-</md-tooltip>`}
+  html={`<awc-tooltip text="Default offset (8px)" position="top" show-delay="200">
+  <awc-button variant="outlined">offset=8 (default)</awc-button>
+</awc-tooltip>
+<awc-tooltip text="Large offset (24px)" position="top" offset="24" show-delay="200">
+  <awc-button variant="outlined">offset=24</awc-button>
+</awc-tooltip>
+<awc-tooltip text="Zero offset" position="top" offset="0" show-delay="200">
+  <awc-button variant="outlined">offset=0</awc-button>
+</awc-tooltip>
+<awc-tooltip text="Cross offset (20px)" position="top" cross-offset="20" show-delay="200">
+  <awc-button variant="outlined">cross-offset=20</awc-button>
+</awc-tooltip>`}
   label="Offset and cross-offset"
   storyId="communication-tooltip--offsets"
 />
@@ -398,15 +398,15 @@ every pointer pass. `disabled` suppresses the tooltip entirely while leaving the
 trigger interactive.
 
 <ComponentDemo
-  html={`<md-tooltip text="Instant reveal" show-delay="0" hide-delay="0">
-  <md-button variant="outlined">show-delay=0</md-button>
-</md-tooltip>
-<md-tooltip text="Default 500ms reveal">
-  <md-button variant="outlined">show-delay=500 (default)</md-button>
-</md-tooltip>
-<md-tooltip text="You will never see this" disabled>
-  <md-button variant="outlined">disabled</md-button>
-</md-tooltip>`}
+  html={`<awc-tooltip text="Instant reveal" show-delay="0" hide-delay="0">
+  <awc-button variant="outlined">show-delay=0</awc-button>
+</awc-tooltip>
+<awc-tooltip text="Default 500ms reveal">
+  <awc-button variant="outlined">show-delay=500 (default)</awc-button>
+</awc-tooltip>
+<awc-tooltip text="You will never see this" disabled>
+  <awc-button variant="outlined">disabled</awc-button>
+</awc-tooltip>`}
   label="Delays and the disabled tooltip"
 />
 
@@ -431,14 +431,14 @@ itself four seconds later:
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-  <md-tooltip id="tip-prog" variant="rich" subhead="Scheduled exports" text="Pick a cadence and we will mail this report to your team." position="bottom">
-    <md-button variant="outlined">Export</md-button>
+  <awc-tooltip id="tip-prog" variant="rich" subhead="Scheduled exports" text="Pick a cadence and we will mail this report to your team." position="bottom">
+    <awc-button variant="outlined">Export</awc-button>
     <div slot="actions">
-      <md-button variant="text">Got it</md-button>
+      <awc-button variant="text">Got it</awc-button>
     </div>
-  </md-tooltip>
-  <md-button id="tip-prog-show" variant="filled">show()</md-button>
-  <md-button id="tip-prog-hide" variant="text">hide()</md-button>
+  </awc-tooltip>
+  <awc-button id="tip-prog-show" variant="filled">show()</awc-button>
+  <awc-button id="tip-prog-hide" variant="text">hide()</awc-button>
 </div>
 <output id="tip-prog-log" style="display:block; margin-block-start:16px; min-block-size:1.6em; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Closed. Click show() to open it without hovering.</output>`}
   script={`
@@ -463,9 +463,9 @@ itself four seconds later:
     });
   `}
   label="show() and hide() — no hover required"
-  htmlCode={`<md-tooltip id="tip" variant="rich" subhead="Scheduled exports" text="Pick a cadence and we will mail this report to your team.">
-  <md-button variant="outlined">Export</md-button>
-</md-tooltip>
+  htmlCode={`<awc-tooltip id="tip" variant="rich" subhead="Scheduled exports" text="Pick a cadence and we will mail this report to your team.">
+  <awc-button variant="outlined">Export</awc-button>
+</awc-tooltip>
 
 <script type="module">
   const tip = document.getElementById('tip');
@@ -493,14 +493,14 @@ export function ExportButton({ open }: { open: boolean }) {
 @Component({
   selector: 'app-export-button',
   template: \`
-    <md-tooltip
+    <awc-tooltip
       variant="rich"
       subhead="Scheduled exports"
       text="Pick a cadence and we will mail this report to your team."
       [open]="open"
     >
-      <md-button variant="outlined">Export</md-button>
-    </md-tooltip>
+      <awc-button variant="outlined">Export</awc-button>
+    </awc-tooltip>
   \`,
 })
 export class ExportButtonComponent {
@@ -511,27 +511,27 @@ defineProps<{ open: boolean }>();
 </script>
 
 <template>
-  <md-tooltip
+  <awc-tooltip
     variant="rich"
     subhead="Scheduled exports"
     text="Pick a cadence and we will mail this report to your team."
     :open="open"
   >
-    <md-button variant="outlined">Export</md-button>
-  </md-tooltip>
+    <awc-button variant="outlined">Export</awc-button>
+  </awc-tooltip>
 </template>`}
   svelte={`<script lang="ts">
   export let open = false;
 </script>
 
-<md-tooltip
+<awc-tooltip
   variant="rich"
   subhead="Scheduled exports"
   text="Pick a cadence and we will mail this report to your team."
   {open}
 >
-  <md-button variant="outlined">Export</md-button>
-</md-tooltip>`}
+  <awc-button variant="outlined">Export</awc-button>
+</awc-tooltip>`}
 />
 
 The snippets above bind the declarative `open` prop, which is what you want when
@@ -540,9 +540,9 @@ close it on a timer, never show it again — is the imperative case, and reads
 the same way in every stack:
 
 <TechnologyTabs
-  html={`<md-tooltip id="tip" variant="rich" subhead="Scheduled exports" text="Pick a cadence and we will mail this report to your team.">
-  <md-button variant="outlined">Export</md-button>
-</md-tooltip>
+  html={`<awc-tooltip id="tip" variant="rich" subhead="Scheduled exports" text="Pick a cadence and we will mail this report to your team.">
+  <awc-button variant="outlined">Export</awc-button>
+</awc-tooltip>
 
 <script type="module">
   const tip = document.getElementById('tip');
@@ -582,14 +582,14 @@ export function ExportButton() {
 @Component({
   selector: 'app-export-button',
   template: \`
-    <md-tooltip
+    <awc-tooltip
       variant="rich"
       subhead="Scheduled exports"
       text="Pick a cadence and we will mail this report to your team."
       [open]="open"
     >
-      <md-button variant="outlined">Export</md-button>
-    </md-tooltip>
+      <awc-button variant="outlined">Export</awc-button>
+    </awc-tooltip>
   \`,
 })
 export class ExportButtonComponent implements OnInit {
@@ -616,14 +616,14 @@ onMounted(() => {
 </script>
 
 <template>
-  <md-tooltip
+  <awc-tooltip
     variant="rich"
     subhead="Scheduled exports"
     text="Pick a cadence and we will mail this report to your team."
     :open="open"
   >
-    <md-button variant="outlined">Export</md-button>
-  </md-tooltip>
+    <awc-button variant="outlined">Export</awc-button>
+  </awc-tooltip>
 </template>`}
   svelte={`<script lang="ts">
   import { onMount } from 'svelte';
@@ -639,14 +639,14 @@ onMounted(() => {
   });
 </script>
 
-<md-tooltip
+<awc-tooltip
   variant="rich"
   subhead="Scheduled exports"
   text="Pick a cadence and we will mail this report to your team."
   {open}
 >
-  <md-button variant="outlined">Export</md-button>
-</md-tooltip>`}
+  <awc-button variant="outlined">Export</awc-button>
+</awc-tooltip>`}
 />
 
 ## Events
@@ -657,7 +657,7 @@ onMounted(() => {
 | `mdClose` | yes, but inert | `void` | The popup is dismissed |
 
 Both events carry no detail, and — unusually — **neither bubbles nor crosses the
-shadow boundary**. Listen on the `md-tooltip` element itself; a delegated
+shadow boundary**. Listen on the `awc-tooltip` element itself; a delegated
 listener on an ancestor will never fire.
 
 They are dispatched `cancelable` (Stencil's default; only `bubbles` and
@@ -672,15 +672,15 @@ delegated listener on the wrapper is wired too, and never fires:
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-  <md-tooltip id="tip-ev-plain" text="Download report" position="bottom" show-delay="200">
-    <md-icon-button icon="download" aria-label="Download report"></md-icon-button>
-  </md-tooltip>
-  <md-tooltip id="tip-ev-rich" variant="rich" subhead="Share" text="Anyone with the link can view this board." position="bottom" show-delay="200">
-    <md-button variant="outlined">Share</md-button>
+  <awc-tooltip id="tip-ev-plain" text="Download report" position="bottom" show-delay="200">
+    <awc-icon-button icon="download" aria-label="Download report"></awc-icon-button>
+  </awc-tooltip>
+  <awc-tooltip id="tip-ev-rich" variant="rich" subhead="Share" text="Anyone with the link can view this board." position="bottom" show-delay="200">
+    <awc-button variant="outlined">Share</awc-button>
     <div slot="actions">
-      <md-button variant="text">Copy link</md-button>
+      <awc-button variant="text">Copy link</awc-button>
     </div>
-  </md-tooltip>
+  </awc-tooltip>
 </div>
 <output id="tip-ev-log" style="display:block; margin-block-start:16px; min-block-size:3.2em; white-space:pre-line; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">No events yet.</output>`}
   script={`
@@ -699,11 +699,11 @@ delegated listener on the wrapper is wired too, and never fires:
       push('the delegated listener fired — it should not have');
     });
 
-    var tips = root.querySelectorAll('md-tooltip');
+    var tips = root.querySelectorAll('awc-tooltip');
     Array.prototype.forEach.call(tips, function (tip) {
       var name = tip.getAttribute('variant') === 'rich' ? 'rich ' : 'plain';
       tip.addEventListener('mdOpen', function () {
-        push('mdOpen   →  ' + name + '  (listener on the md-tooltip)');
+        push('mdOpen   →  ' + name + '  (listener on the awc-tooltip)');
       });
       tip.addEventListener('mdClose', function () {
         push('mdClose  →  ' + name);
@@ -711,14 +711,14 @@ delegated listener on the wrapper is wired too, and never fires:
     });
   `}
   label="mdOpen and mdClose — listeners must sit on the tooltip itself"
-  htmlCode={`<md-tooltip id="tip" text="Download report">
-  <md-icon-button icon="download" aria-label="Download report"></md-icon-button>
-</md-tooltip>
+  htmlCode={`<awc-tooltip id="tip" text="Download report">
+  <awc-icon-button icon="download" aria-label="Download report"></awc-icon-button>
+</awc-tooltip>
 
 <script type="module">
   const tip = document.getElementById('tip');
 
-  // On the md-tooltip element — a listener on an ancestor never fires.
+  // On the awc-tooltip element — a listener on an ancestor never fires.
   tip.addEventListener('mdOpen', () => analytics.track('tooltip_shown'));
   tip.addEventListener('mdClose', () => analytics.track('tooltip_hidden'));
 </script>`}
@@ -740,13 +740,13 @@ export function DownloadButton() {
 @Component({
   selector: 'app-download-button',
   template: \`
-    <md-tooltip
+    <awc-tooltip
       text="Download report"
       (mdOpen)="onOpen()"
       (mdClose)="onClose()"
     >
-      <md-icon-button icon="download" aria-label="Download report"></md-icon-button>
-    </md-tooltip>
+      <awc-icon-button icon="download" aria-label="Download report"></awc-icon-button>
+    </awc-tooltip>
   \`,
 })
 export class DownloadButtonComponent {
@@ -759,26 +759,26 @@ function onClose() { analytics.track('tooltip_hidden'); }
 </script>
 
 <template>
-  <md-tooltip
+  <awc-tooltip
     text="Download report"
     @mdOpen="onOpen"
     @mdClose="onClose"
   >
-    <md-icon-button icon="download" aria-label="Download report" />
-  </md-tooltip>
+    <awc-icon-button icon="download" aria-label="Download report" />
+  </awc-tooltip>
 </template>`}
   svelte={`<script lang="ts">
   function onOpen() { analytics.track('tooltip_shown'); }
   function onClose() { analytics.track('tooltip_hidden'); }
 </script>
 
-<md-tooltip
+<awc-tooltip
   text="Download report"
   on:mdOpen={onOpen}
   on:mdClose={onClose}
 >
-  <md-icon-button icon="download" aria-label="Download report" />
-</md-tooltip>`}
+  <awc-icon-button icon="download" aria-label="Download report" />
+</awc-tooltip>`}
 />
 
 ## API Reference
@@ -813,12 +813,12 @@ it, and a screen reader reads the icon button's own `aria-label` as the name
 with the tooltip text as its description.
 
 <ComponentDemo
-  html={`<md-tooltip text="Download the report" position="bottom" show-delay="200">
-  <md-icon-button icon="download" aria-label="Download the report"></md-icon-button>
-</md-tooltip>
-<md-tooltip text="Extra detail the label does not repeat" position="bottom" show-delay="200">
-  <md-button variant="outlined">Labelled button</md-button>
-</md-tooltip>`}
+  html={`<awc-tooltip text="Download the report" position="bottom" show-delay="200">
+  <awc-icon-button icon="download" aria-label="Download the report"></awc-icon-button>
+</awc-tooltip>
+<awc-tooltip text="Extra detail the label does not repeat" position="bottom" show-delay="200">
+  <awc-button variant="outlined">Labelled button</awc-button>
+</awc-tooltip>`}
   label="An icon trigger keeps its own aria-label"
   storyId="communication-tooltip--accessibility"
 />
@@ -837,24 +837,24 @@ side in both. `cross-offset` is the exception: it is applied on the physical
 axis and does **not** mirror. See [RTL](/behaviour/rtl/).
 
 ```html
-<md-tooltip text="Inline-start side" position="left">
-  <md-button variant="tonal">left</md-button>
-</md-tooltip>
+<awc-tooltip text="Inline-start side" position="left">
+  <awc-button variant="tonal">left</awc-button>
+</awc-tooltip>
 ```
 
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-    <md-tooltip text="Inline-start side" position="left" show-delay="200"><md-button variant="tonal">left</md-button></md-tooltip>
-    <md-tooltip text="Inline-end side" position="right" show-delay="200"><md-button variant="tonal">right</md-button></md-tooltip>
-    <md-tooltip text="cross-offset is physical: I move right in both rows" position="bottom" cross-offset="16" show-delay="200"><md-button variant="tonal">cross-offset=16</md-button></md-tooltip>
+    <awc-tooltip text="Inline-start side" position="left" show-delay="200"><awc-button variant="tonal">left</awc-button></awc-tooltip>
+    <awc-tooltip text="Inline-end side" position="right" show-delay="200"><awc-button variant="tonal">right</awc-button></awc-tooltip>
+    <awc-tooltip text="cross-offset is physical: I move right in both rows" position="bottom" cross-offset="16" show-delay="200"><awc-button variant="tonal">cross-offset=16</awc-button></awc-tooltip>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-    <md-tooltip text="Inline-start side" position="left" show-delay="200"><md-button variant="tonal">left</md-button></md-tooltip>
-    <md-tooltip text="Inline-end side" position="right" show-delay="200"><md-button variant="tonal">right</md-button></md-tooltip>
-    <md-tooltip text="cross-offset is physical: I move right in both rows" position="bottom" cross-offset="16" show-delay="200"><md-button variant="tonal">cross-offset=16</md-button></md-tooltip>
+    <awc-tooltip text="Inline-start side" position="left" show-delay="200"><awc-button variant="tonal">left</awc-button></awc-tooltip>
+    <awc-tooltip text="Inline-end side" position="right" show-delay="200"><awc-button variant="tonal">right</awc-button></awc-tooltip>
+    <awc-tooltip text="cross-offset is physical: I move right in both rows" position="bottom" cross-offset="16" show-delay="200"><awc-button variant="tonal">cross-offset=16</awc-button></awc-tooltip>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl — the side mirrors, cross-offset does not"
@@ -880,18 +880,18 @@ the popup **down**.
 
 <ComponentDemo
   html={`<div dir="rtl" style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
-  <md-tooltip text="تلميح بالعربية" position="bottom" show-delay="200">
-    <md-button variant="outlined">bottom</md-button>
-  </md-tooltip>
-  <md-tooltip text="يتبع اتجاه القراءة" position="left" show-delay="200">
-    <md-button variant="outlined">position=left</md-button>
-  </md-tooltip>
-  <md-tooltip text="إزاحة عرضية ١٢ بكسل إلى الأسفل" position="right" cross-offset="12" show-delay="200">
-    <md-button variant="outlined">right + cross-offset (down 12px)</md-button>
-  </md-tooltip>
-  <md-tooltip text="محاذاة علوية في الاتجاهين" position="left-start" show-delay="200">
-    <md-button variant="outlined">left-start</md-button>
-  </md-tooltip>
+  <awc-tooltip text="تلميح بالعربية" position="bottom" show-delay="200">
+    <awc-button variant="outlined">bottom</awc-button>
+  </awc-tooltip>
+  <awc-tooltip text="يتبع اتجاه القراءة" position="left" show-delay="200">
+    <awc-button variant="outlined">position=left</awc-button>
+  </awc-tooltip>
+  <awc-tooltip text="إزاحة عرضية ١٢ بكسل إلى الأسفل" position="right" cross-offset="12" show-delay="200">
+    <awc-button variant="outlined">right + cross-offset (down 12px)</awc-button>
+  </awc-tooltip>
+  <awc-tooltip text="محاذاة علوية في الاتجاهين" position="left-start" show-delay="200">
+    <awc-button variant="outlined">left-start</awc-button>
+  </awc-tooltip>
 </div>`}
   label="position and cross-offset under dir=rtl"
   storyId="communication-tooltip--rtl"
@@ -904,15 +904,15 @@ layer; `lang` and `dir` are inherited from any ancestor. Nothing about the popup
 is language-specific:
 
 <ComponentDemo
-  html={`<md-tooltip text="Änderungen werden während der Eingabe automatisch in der Cloud gespeichert" position="bottom" show-delay="200">
-  <md-button variant="outlined">Deutsch</md-button>
-</md-tooltip>
-<md-tooltip text="変更は入力中に自動的にクラウドへ保存されます" position="bottom" show-delay="200">
-  <md-button variant="outlined">日本語</md-button>
-</md-tooltip>
-<md-tooltip text="يتم حفظ التغييرات تلقائيًا أثناء الكتابة" position="bottom" show-delay="200">
-  <md-button variant="outlined">العربية</md-button>
-</md-tooltip>`}
+  html={`<awc-tooltip text="Änderungen werden während der Eingabe automatisch in der Cloud gespeichert" position="bottom" show-delay="200">
+  <awc-button variant="outlined">Deutsch</awc-button>
+</awc-tooltip>
+<awc-tooltip text="変更は入力中に自動的にクラウドへ保存されます" position="bottom" show-delay="200">
+  <awc-button variant="outlined">日本語</awc-button>
+</awc-tooltip>
+<awc-tooltip text="يتم حفظ التغييرات تلقائيًا أثناء الكتابة" position="bottom" show-delay="200">
+  <awc-button variant="outlined">العربية</awc-button>
+</awc-tooltip>`}
   label="Translated copy, including a verbose language"
   storyId="communication-tooltip--localization"
 />
@@ -922,9 +922,9 @@ truncated, which is what keeps verbose languages readable:
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 260px; padding: 12px; border: 1px dashed var(--md-sys-color-outline); border-radius: 12px;">
-  <md-tooltip text="A deliberately long label that has to wrap inside the width cap instead of forcing the page to scroll sideways" position="bottom" show-delay="200">
-    <md-button variant="filled">In a narrow column</md-button>
-  </md-tooltip>
+  <awc-tooltip text="A deliberately long label that has to wrap inside the width cap instead of forcing the page to scroll sideways" position="bottom" show-delay="200">
+    <awc-button variant="filled">In a narrow column</awc-button>
+  </awc-tooltip>
 </div>`}
   label="Long text wraps within the width cap"
   storyId="communication-tooltip--responsiveness"
@@ -940,23 +940,23 @@ the row to compare them — `show-delay="0"` here so they appear instantly.
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
   <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-    <md-tooltip text="Compact padding at rung 0" density="0" position="bottom" show-delay="0"><md-button variant="outlined">density=0</md-button></md-tooltip>
+    <awc-tooltip text="Compact padding at rung 0" density="0" position="bottom" show-delay="0"><awc-button variant="outlined">density=0</awc-button></awc-tooltip>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
   <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-    <md-tooltip text="Compact padding at rung -1" density="-1" position="bottom" show-delay="0"><md-button variant="outlined">density=-1</md-button></md-tooltip>
+    <awc-tooltip text="Compact padding at rung -1" density="-1" position="bottom" show-delay="0"><awc-button variant="outlined">density=-1</awc-button></awc-tooltip>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
   <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-    <md-tooltip text="Compact padding at rung -2" density="-2" position="bottom" show-delay="0"><md-button variant="outlined">density=-2</md-button></md-tooltip>
+    <awc-tooltip text="Compact padding at rung -2" density="-2" position="bottom" show-delay="0"><awc-button variant="outlined">density=-2</awc-button></awc-tooltip>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
   <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-    <md-tooltip text="Compact padding at rung -3" density="-3" position="bottom" show-delay="0"><md-button variant="outlined">density=-3</md-button></md-tooltip>
+    <awc-tooltip text="Compact padding at rung -3" density="-3" position="bottom" show-delay="0"><awc-button variant="outlined">density=-3</awc-button></awc-tooltip>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
   <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-    <md-tooltip text="Compact padding at rung -4" density="-4" position="bottom" show-delay="0"><md-button variant="outlined">density=-4</md-button></md-tooltip>
+    <awc-tooltip text="Compact padding at rung -4" density="-4" position="bottom" show-delay="0"><awc-button variant="outlined">density=-4</awc-button></awc-tooltip>
   </div>
 </div>`}
   label="Density 0 through -4 — padding and label size taper"
@@ -985,15 +985,15 @@ both, and the third tooltip overrides the inherited rung with a local
 
 <ComponentDemo
   html={`<div dir="rtl" data-density="-2" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:16px;border:1px dashed var(--md-sys-color-outline);border-radius:12px;">
-  <md-tooltip text="يرث الكثافة -2 من الغلاف" position="bottom" show-delay="0">
-    <md-button variant="outlined">inherits -2</md-button>
-  </md-tooltip>
-  <md-tooltip text="نفس الغلاف، لكن على الجانب المبدئي" position="left" show-delay="0">
-    <md-button variant="outlined">left → mirrors</md-button>
-  </md-tooltip>
-  <md-tooltip text="This one overrides the wrapper with a local rung -4" density="-4" position="bottom" show-delay="0">
-    <md-button variant="tonal">density=-4</md-button>
-  </md-tooltip>
+  <awc-tooltip text="يرث الكثافة -2 من الغلاف" position="bottom" show-delay="0">
+    <awc-button variant="outlined">inherits -2</awc-button>
+  </awc-tooltip>
+  <awc-tooltip text="نفس الغلاف، لكن على الجانب المبدئي" position="left" show-delay="0">
+    <awc-button variant="outlined">left → mirrors</awc-button>
+  </awc-tooltip>
+  <awc-tooltip text="This one overrides the wrapper with a local rung -4" density="-4" position="bottom" show-delay="0">
+    <awc-button variant="tonal">density=-4</awc-button>
+  </awc-tooltip>
 </div>`}
   label="dir=rtl with data-density=-2, and one tooltip overriding to -4"
 />
@@ -1031,12 +1031,12 @@ tooltip where a plain one would wrap.
 | `--md-tooltip-rich-container-shape` | Rich corner radius | `corner-medium` (12px) |
 
 <ComponentDemo
-  html={`<md-tooltip text="Error-toned tooltip" show-delay="200" style="--md-tooltip-plain-container-color: var(--md-sys-color-error); --md-tooltip-plain-text-color: var(--md-sys-color-on-error);">
-  <md-icon-button icon="delete" aria-label="Delete"></md-icon-button>
-</md-tooltip>
-<md-tooltip text="Squared off" show-delay="200" style="--md-tooltip-container-shape: 0px;">
-  <md-icon-button icon="crop_square" aria-label="Square"></md-icon-button>
-</md-tooltip>`}
+  html={`<awc-tooltip text="Error-toned tooltip" show-delay="200" style="--md-tooltip-plain-container-color: var(--md-sys-color-error); --md-tooltip-plain-text-color: var(--md-sys-color-on-error);">
+  <awc-icon-button icon="delete" aria-label="Delete"></awc-icon-button>
+</awc-tooltip>
+<awc-tooltip text="Squared off" show-delay="200" style="--md-tooltip-container-shape: 0px;">
+  <awc-icon-button icon="crop_square" aria-label="Square"></awc-icon-button>
+</awc-tooltip>`}
   label="Themed tooltips"
   storyId="communication-tooltip--custom-css"
 />
@@ -1046,12 +1046,12 @@ own wrapper, so it stays dark whichever theme you are reading the page in:
 
 <ComponentDemo
   html={`<div data-theme="dark" style="padding: 20px; border-radius: 12px; background: var(--md-sys-color-surface); display: flex; gap: 16px; align-items: center;">
-  <md-tooltip text="Plain, on a dark surface" position="bottom" show-delay="200">
-    <md-button variant="filled">Plain</md-button>
-  </md-tooltip>
-  <md-tooltip variant="rich" subhead="Rich" text="Rich tooltips sit on surface-container, so they need the check more than plain ones." position="bottom" show-delay="200">
-    <md-button variant="outlined">Rich</md-button>
-  </md-tooltip>
+  <awc-tooltip text="Plain, on a dark surface" position="bottom" show-delay="200">
+    <awc-button variant="filled">Plain</awc-button>
+  </awc-tooltip>
+  <awc-tooltip variant="rich" subhead="Rich" text="Rich tooltips sit on surface-container, so they need the check more than plain ones." position="bottom" show-delay="200">
+    <awc-button variant="outlined">Rich</awc-button>
+  </awc-tooltip>
 </div>`}
   label="Pinned to the dark theme"
   storyId="communication-tooltip--dark-theme"
@@ -1070,18 +1070,18 @@ type style on the text, spacing in the action row.
   .tt-parts::part(subhead) { letter-spacing: .06em; text-transform: uppercase; }
   .tt-parts::part(actions) { gap: 16px; }
 </style>
-<md-tooltip class="tt-parts" variant="rich" subhead="Styled parts" text="Elevation, an uppercase subhead, and a wider action row." position="bottom" show-delay="0">
-  <md-button variant="outlined">::part() styled</md-button>
+<awc-tooltip class="tt-parts" variant="rich" subhead="Styled parts" text="Elevation, an uppercase subhead, and a wider action row." position="bottom" show-delay="0">
+  <awc-button variant="outlined">::part() styled</awc-button>
   <div slot="actions">
-    <md-button variant="text">Got it</md-button>
+    <awc-button variant="text">Got it</awc-button>
   </div>
-</md-tooltip>`}
+</awc-tooltip>`}
   label="::part() overrides — hover the trigger"
   storyId="communication-tooltip--css-parts"
 />
 
 ```css
-md-tooltip::part(popup) {
+awc-tooltip::part(popup) {
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
 }
 ```
@@ -1089,13 +1089,13 @@ md-tooltip::part(popup) {
 
 ## Related
 
-[`md-icon-button`](/components/icon-button/) ·
-[`md-dialog`](/components/dialog/) ·
-[`md-snackbar`](/components/snackbar/) ·
-[`md-menu`](/components/menu/) ·
-[`md-text-field`](/components/text-field/) ·
-[`md-list-item`](/components/list/#the-row--md-list-item)
+[`awc-icon-button`](/components/icon-button/) ·
+[`awc-dialog`](/components/dialog/) ·
+[`awc-snackbar`](/components/snackbar/) ·
+[`awc-menu`](/components/menu/) ·
+[`awc-text-field`](/components/text-field/) ·
+[`awc-list-item`](/components/list/#the-row--md-list-item)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-tooltip" />
+<LLMContext tag="awc-tooltip" />

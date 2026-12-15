@@ -18,10 +18,10 @@
  *      and renders at zero height.
  *   2. `@awc-ui/core/dist/components/index.js` looks like the fix (it is the
  *      `dist-custom-elements` output) but exports only utilities; it defines
- *      no elements. Importing all 79 `md-*.js` modules by hand rots instantly
+ *      no elements. Importing all 79 `awc-*.js` modules by hand rots instantly
  *      and drags every component into this app's bundle.
  *   3. A wrapper package pulls `@awc-ui/core` into the module graph, so it
- *      lands back in case 1 or case 2. This app therefore renders plain `md-*`
+ *      lands back in case 1 or case 2. This app therefore renders plain `awc-*`
  *      tags and assigns object props through a Svelte action — see
  *      `src/lib/elements.ts`.
  *

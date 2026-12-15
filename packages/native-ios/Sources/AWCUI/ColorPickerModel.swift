@@ -1,6 +1,6 @@
 import SwiftUI
 
-// md-color-picker colour model: a port of packages/core/src/components/md-color-picker/color-utils.ts with JavaScript's
+// awc-color-picker colour model: a port of packages/core/src/components/awc-color-picker/color-utils.ts with JavaScript's
 // rounding (Math.round), parsing (parseFloat, regular expressions) and number formatting, so every accepted input,
 // emitted string and channel value matches the Web component bit for bit.
 
@@ -159,7 +159,7 @@ enum AWCColorPickerLabels {
     }
 }
 
-/// md-color-picker's public CSS custom properties (`--md-color-picker-*`) as native appearance hooks.
+/// awc-color-picker's public CSS custom properties (`--md-color-picker-*`) as native appearance hooks.
 public struct AWCColorPickerAppearance: Equatable, Sendable {
     public var width: Double?, plateHeight: Double?, radius: Double?
     public var surfaceColor: String?, onSurface: String?, outlineColor: String?, outlineStrong: String?
@@ -197,6 +197,6 @@ private struct AWCColorPickerAppearanceModifier: ViewModifier {
     }
 }
 public extension View {
-    /// Applies md-color-picker hooks to every picker below (or to the picker with `id`).
+    /// Applies awc-color-picker hooks to every picker below (or to the picker with `id`).
     func awcColorPickerAppearance(_ value: AWCColorPickerAppearance, for id: String? = nil) -> some View { modifier(AWCColorPickerAppearanceModifier(value: value, id: id)) }
 }

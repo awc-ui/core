@@ -41,7 +41,7 @@ import kotlin.math.min
 import kotlin.math.sqrt
 
 /**
- * The six public md-ripple hooks (`--md-ripple-*`) as the CSS value text the source reads, so every fallback matches it:
+ * The six public awc-ripple hooks (`--md-ripple-*`) as the CSS value text the source reads, so every fallback matches it:
  * opacity follows JavaScript `Number()` (empty/invalid → 0.12, finite values clamped to 0…1); the extents accept only
  * concrete non-negative pixel values (`12`, `12px`); growDuration accepts ms, s and unitless milliseconds (invalid → 450);
  * an easing the browser rejects falls back to the standard curve. color replaces the inherited content colour.
@@ -188,7 +188,7 @@ class AWCRippleEasing private constructor(val css: String, private val f: (Doubl
 data class AWCRippleWave(val x: Double, val y: Double, val radius: Double, val scale: Double, val opacity: Double, val sinceMs: Double)
 
 /**
- * md-ripple's methods: trigger() starts a centred, self-releasing wave unless disabled or suppressed; whenSettled() waits
+ * awc-ripple's methods: trigger() starts a centred, self-releasing wave unless disabled or suppressed; whenSettled() waits
  * for the current cycle with the source's 200 ms bound (it can return while a held or long-growing wave is still visible
  * and never settles a later wave). [wave] reads the current wave for inspection.
  */
@@ -276,9 +276,9 @@ val LocalAWCRippleAppearance = staticCompositionLocalOf { AWCRippleAppearance() 
 /** The native `--md-sys-ripple-enabled`: false suppresses new waves and hides a running one. */
 val LocalAWCRippleEnabled = compositionLocalOf { true }
 val LocalAWCRippleController = compositionLocalOf<AWCRippleController?> { null }
-/** The host surface's corner radius an md-ripple node inherits for its clip. */
+/** The host surface's corner radius an awc-ripple node inherits for its clip. */
 val LocalAWCRippleHostCornerRadius = compositionLocalOf { 0.dp }
-/** The inherited content colour (currentColor) an md-ripple node paints when no colour hook is set. */
+/** The inherited content colour (currentColor) an awc-ripple node paints when no colour hook is set. */
 val LocalAWCRippleContentColor = compositionLocalOf<Color?> { null }
 /** Test-only fixed render instant (see [AWCRippleFrame]). */
 val LocalAWCRippleFrame = compositionLocalOf<AWCRippleFrame?> { null }
@@ -291,7 +291,7 @@ internal fun awcRippleHex(value: String?): Color? {
 }
 
 /**
- * Decorates this surface with an md-ripple. The host's own gestures keep working (presses are observed in the initial
+ * Decorates this surface with an awc-ripple. The host's own gestures keep working (presses are observed in the initial
  * pass and never consumed); the wave starts at the physical press point, reaches the farthest corner of the host
  * rectangle grown by the extents, grows with the hook duration/easing at constant opacity, and fades 150 ms with the
  * standard curve once the press is released and growth is complete. A new press replaces the old wave; disabling,
@@ -354,28 +354,28 @@ fun Modifier.awcRipple(disabled: Boolean = false, cornerRadius: Dp = 0.dp, conte
 }
 
 
-/** An md-ripple node: fills the area its parent gives it with the inherited host radius and content colour. */
+/** An awc-ripple node: fills the area its parent gives it with the inherited host radius and content colour. */
 @Composable
 internal fun NativeRippleNode(properties: Map<String, AWCValue>) {
     Box(Modifier.fillMaxSize().clearAndSetSemantics { }.awcRipple(disabled = properties["disabled"] == true, cornerRadius = LocalAWCRippleHostCornerRadius.current,
         controller = LocalAWCRippleController.current, hidden = properties["hidden"] == true))
 }
 
-/** Applies md-ripple hook values to descendant ripples (nearer values win, like the inherited custom properties). */
+/** Applies awc-ripple hook values to descendant ripples (nearer values win, like the inherited custom properties). */
 @Composable
 fun AWCRippleAppearanceScope(appearance: AWCRippleAppearance, content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalAWCRippleAppearance provides LocalAWCRippleAppearance.current.merging(appearance), content = content)
 }
 
-/** Binds trigger() / whenSettled() to the md-ripple nodes below. */
+/** Binds trigger() / whenSettled() to the awc-ripple nodes below. */
 @Composable
 fun AWCRippleControllerScope(controller: AWCRippleController, content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalAWCRippleController provides controller, content = content)
 }
 
 /**
- * The Laboratory's md-ripple example: a token-styled button surface ("Tap to see the ripple": label-large text, 16 × 24
- * padding, 16 radius, on-surface on surface-container-highest) decorated with the md-ripple node's disabled/hidden
+ * The Laboratory's awc-ripple example: a token-styled button surface ("Tap to see the ripple": label-large text, 16 × 24
+ * padding, 16 radius, on-surface on surface-container-highest) decorated with the awc-ripple node's disabled/hidden
  * properties and the scoped controller. The Web recipe renders the same button.
  */
 @Composable
@@ -386,7 +386,7 @@ fun AWCRippleExampleSurface(properties: Map<String, AWCValue> = emptyMap(), labe
     val shape = RoundedCornerShape(16.dp)
     val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
     Box(androidx.compose.ui.Modifier
-        .inspectAWCNode(LocalAWCInspection.current, "", "md-ripple", AWCInspectionMetrics(display = "Compose Box", direction = if (rtl) "rtl" else "ltr"))
+        .inspectAWCNode(LocalAWCInspection.current, "", "awc-ripple", AWCInspectionMetrics(display = "Compose Box", direction = if (rtl) "rtl" else "ltr"))
         .clip(shape).background(fill, shape)
         .semantics(mergeDescendants = true) { role = androidx.compose.ui.semantics.Role.Button }.focusable()
         .awcRipple(disabled = properties["disabled"] == true, cornerRadius = 16.dp, contentColor = ink, controller = LocalAWCRippleController.current, hidden = properties["hidden"] == true)

@@ -3,7 +3,7 @@ import Foundation
 import CoreText
 #endif
 
-// md-stepper / md-step geometry, paint and motion (md-stepper.css, md-step.css), as Chrome lays them out: LayoutUnit
+// awc-stepper / awc-step geometry, paint and motion (awc-stepper.css, awc-step.css), as Chrome lays them out: LayoutUnit
 // (1/64 px) snapping, the panel-mode grid, the vertical rail, the mobile bar, density, hooks and RTL. Pure: the
 // SwiftUI view draws it and the parity tests compare it with Chrome's computed boxes and styles.
 
@@ -206,7 +206,7 @@ public struct AWCStepperTheme {
 /// Resolved values for one element: its density scale and rung, tokens and hooks.
 struct AWCStepperEnv {
     let s: Double, theme: AWCStepperTheme, hooks: AWCStepperHooks
-    /// `md-step::part(...)` rules (typed): the metric ones are layout inputs.
+    /// `awc-step::part(...)` rules (typed): the metric ones are layout inputs.
     var parts: [AWCStepPart: AWCAccordionPartAppearance] = [:]
     /// Layout runs in LTR and is mirrored afterwards: a physical left / right padding swaps sides in RTL.
     var rtl = false
@@ -217,7 +217,7 @@ struct AWCStepperEnv {
         if let q = a?.padding { p = rtl ? AWCStepperInsets(t: q.top, r: q.left, b: q.bottom, l: q.right) : AWCStepperInsets(t: q.top, r: q.right, b: q.bottom, l: q.left) }
         return AWCStepperInsets(t: p.t + bw, r: p.r + bw, b: p.b + bw, l: p.l + bw)
     }
-    /// Border + padding of `md-stepper::part(mobile-progress)` (stepper part rules ride on the step environment's rtl flag).
+    /// Border + padding of `awc-stepper::part(mobile-progress)` (stepper part rules ride on the step environment's rtl flag).
     func mobileProgressInsets(_ input: AWCStepperLayoutInput) -> AWCStepperInsets {
         let a = input.stepperParts[.mobileProgress], bw = a?.borderWidth ?? 0
         guard let q = a?.padding else { return AWCStepperInsets(t: bw, r: bw, b: bw, l: bw) }
@@ -260,7 +260,7 @@ public struct AWCStepPartPaint {
     public var rect = AWCStepperRect.zero
 }
 
-/// A wrapper part's CSS box (story 5-3: md-step `inner` / `indicator` / `text`, md-stepper `mobile-progress`): the paint of the
+/// A wrapper part's CSS box (story 5-3: awc-step `inner` / `indicator` / `text`, awc-stepper `mobile-progress`): the paint of the
 /// box inside the border box the layout gives it (background under the border, both following the radius).
 public struct AWCStepperBox {
     public var background: AWCStepperRGBA? = nil, borderColor: AWCStepperRGBA? = nil
@@ -346,13 +346,13 @@ public struct AWCStepperLayoutInput {
     /// the computation from `contentHeights`.
     public var panelInnerHeights: [Int: Double] = [:]
     public var defaultContentHeight = 0.0
-    /// Viewport width for md-step.css `@media (max-width: 599px)` (the compact horizontal row).
+    /// Viewport width for awc-step.css `@media (max-width: 599px)` (the compact horizontal row).
     public var viewportWidth = 1200.0
     public var tokens: [String: String] = [:]
     public var hooks = AWCStepperHooks()
-    /// Widths of the built-in nav buttons (Back, Continue/Finish) when the host measured them; else from md-button's sm metrics.
+    /// Widths of the built-in nav buttons (Back, Continue/Finish) when the host measured them; else from awc-button's sm metrics.
     public var buttonWidths: (back: Double, next: Double)? = nil
-    /// `md-step::part(...)` / `md-stepper::part(...)` rules (typed, as AWCAccordionPartAppearance).
+    /// `awc-step::part(...)` / `awc-stepper::part(...)` rules (typed, as AWCAccordionPartAppearance).
     public var stepParts: [AWCStepPart: AWCAccordionPartAppearance] = [:]
     public var stepperParts: [AWCStepperPart: AWCAccordionPartAppearance] = [:]
     public init(width: Double) { self.width = width }
@@ -360,7 +360,7 @@ public struct AWCStepperLayoutInput {
 
 public enum AWCStepperLayout {
     public static func buttonHeight(_ s: Double) -> Double { Swift.max(24, 40 + 4 * s) }
-    /// md-button size sm: min-width max(40, 58 + 4s), padding-inline max(8, 16 + s), label-large 14 (+.5s, floor 12), letter-spacing .1.
+    /// awc-button size sm: min-width max(40, 58 + 4s), padding-inline max(8, 16 + s), label-large 14 (+.5s, floor 12), letter-spacing .1.
     public static func buttonWidth(_ label: String, _ s: Double, measure: AWCStepperMeasure) -> Double {
         let fs = Swift.max(12, 14 + 0.5 * s)
         return Swift.max(Swift.max(40, 58 + 4 * s), awcStepperLUCeil(measure(label, fs, 500, 0.1)) + 2 * Swift.max(8, 16 + s))

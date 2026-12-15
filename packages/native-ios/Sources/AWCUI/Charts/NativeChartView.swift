@@ -1,6 +1,6 @@
 import SwiftUI
 
-// The dedicated SwiftUI renderer for md-line-chart, md-area-chart, md-bar-chart, md-pie-chart and md-sparkline:
+// The dedicated SwiftUI renderer for awc-line-chart, awc-area-chart, awc-bar-chart, awc-pie-chart and awc-sparkline:
 // the ported engine's scene on a Canvas, overlay text / bar labels / glyphs, legend chips, the hover layer
 // (crosshair, markers, tooltip card), the drag-to-zoom band and zoom slider, the keyboard cursor and its live
 // announcement, the entrance / drill / follow motion, and the component events. The interaction logic is in the
@@ -229,7 +229,7 @@ final class AWCChartState: ObservableObject {
     }
     private(set) var barDrillSplit = false
 
-    /// md-bar-chart drill(): arm the next data swap to grow out of its slots (cascading on the way down).
+    /// awc-bar-chart drill(): arm the next data swap to grow out of its slots (cascading on the way down).
     func drill(_ index: Int, direction: String) {
         if kind == .pie { pie?.drill(index, direction: direction); return }
         barDrill = (direction != "up", nil, now())
@@ -299,7 +299,7 @@ final class AWCChartState: ObservableObject {
             else { let s = awcChartDrillScene(target, tt, split: barDrillSplit); return Frame(scene: rtl ? awcChartMirrorScene(s) : s, alpha: 1, labelAlpha: 1, over: nil) }
         }
         if let tr = intro.progress(t), let target = sceneLtr {
-            // md-bar-chart steps its finished (mirrored) scene (bar-chart.ts playIntro); the line/area engine sweeps in
+            // awc-bar-chart steps its finished (mirrored) scene (bar-chart.ts playIntro); the line/area engine sweeps in
             // LTR space and mirrors each frame, except the first, drawn before the loop from the un-mirrored scene (chart.ts).
             let first = intro.firstPaint
             intro.firstPaint = false
@@ -452,7 +452,7 @@ struct AWCNativeChartView: View {
                     }
                 }
                 if kind == .pie, let center = slots["center"], !center.isEmpty, let scene = ctl.pie?.scene {
-                    // md-pie-chart's centre slot: centred on the ring's computed centre (getCenter(), canvas-relative,
+                    // awc-pie-chart's centre slot: centred on the ring's computed centre (getCenter(), canvas-relative,
                     // plus the padding), capped at the hole (getHoleBox()); physical coordinates in either direction.
                     let c = scene.pieCenterSlot ?? AWCChartPt(x: scene.plot.x + scene.plot.width / 2, y: scene.plot.y + scene.plot.height / 2)
                     let holeW = scene.pieHoleSize ?? 0, holeH = scene.pieHoleHeight ?? 0
@@ -670,7 +670,7 @@ struct AWCNativeChartView: View {
                 VStack(spacing: 12) {
                     if !custom.isEmpty { ForEach(custom) { AWCNativeView(node: $0) } }
                     else {
-                        AWCNativeView(node: AWCNode(id: "\(nodeID)-spinner", tag: "md-progress-indicator", properties: ["variant": .string("circular"), "indeterminate": .bool(true), "label": .string(label)]))
+                        AWCNativeView(node: AWCNode(id: "\(nodeID)-spinner", tag: "awc-progress-indicator", properties: ["variant": .string("circular"), "indeterminate": .bool(true), "label": .string(label)]))
                             .frame(width: 40, height: 40)
                         Text(label).font(.custom("Roboto-Regular", fixedSize: lp.fontSize ?? fontSize)).accessibilityHidden(true)
                     }
@@ -702,7 +702,7 @@ struct AWCNativeChartView: View {
                 xs = awcChartNormalizeSeriesX(series.map { $0["data"].array }, axisData, props.obj("xAxis").flatMap { AWCChartScaleType(rawValue: $0["scale"].string) } ?? .category).xValues
             } else { xs = props.obj("xAxis").map { $0["data"].array.compactMap(awcChartAxisValue) } ?? [] }
             let type = kind == .bar ? "bar" : (kind == .area || props.bool("area")) ? "area" : "line"
-            // md-bar-chart builds its summary without the locale.
+            // awc-bar-chart builds its summary without the locale.
             return awcChartBuildSummary(title: props.str("label", ""), chartType: type, seriesCount: series.count, xMin: xs.first, xMax: xs.last, locale: kind == .bar ? "" : locale)
         }
     }
@@ -814,7 +814,7 @@ private struct AWCChartEmptyDescriptor: ViewModifier {
     }
 }
 
-/// The host: a labelled container (the Web host's aria-label summary), or for md-sparkline an image (role="img").
+/// The host: a labelled container (the Web host's aria-label summary), or for awc-sparkline an image (role="img").
 private struct AWCChartHostAccessibility: ViewModifier {
     let image: Bool
     let summary: String
@@ -824,7 +824,7 @@ private struct AWCChartHostAccessibility: ViewModifier {
     }
 }
 
-// MARK: Zoom slider (the md-slider range the Web chart embeds, with the pan grip over its window)
+// MARK: Zoom slider (the awc-slider range the Web chart embeds, with the pan grip over its window)
 
 private struct AWCChartZoomSlider: View {
     @ObservedObject var ctl: AWCChartState
@@ -834,7 +834,7 @@ private struct AWCChartZoomSlider: View {
     let labelStart: String
     let labelEnd: String
     let xData: [AWCValue]
-    /// ::part(zoom-slider) (the md-slider), ::part(zoom-pan) (its pan grip) and md-slider's exported track / window / handle.
+    /// ::part(zoom-slider) (the awc-slider), ::part(zoom-pan) (its pan grip) and awc-slider's exported track / window / handle.
     var parts: [AWCChartPart: AWCPartStyle] = [:]
     @State private var panning = false
     var body: some View {

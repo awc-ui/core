@@ -2,11 +2,11 @@
 #nullable enable
 namespace Awc.Blazor.Prerendering;
 
-/// <summary>The prerender request of <c>MdTextField</c> (<c>md-text-field</c>): its values when its prerender pass calls the port.</summary>
+/// <summary>The prerender request of <c>MdTextField</c> (<c>awc-text-field</c>): its values when its prerender pass calls the port.</summary>
 public sealed record MdTextFieldPrerenderRequest : global::Awc.Blazor.Prerendering.AwcPrerenderRequest
 {
-    /// <summary>The Core tag, <c>md-text-field</c>.</summary>
-    public override string Tag => "md-text-field";
+    /// <summary>The Core tag, <c>awc-text-field</c>.</summary>
+    public override string Tag => "awc-text-field";
 
     /// <summary>The bound <c>Value</c> as <c>MdTextField</c> shows it.</summary>
     public string Value { get; init; } = "";

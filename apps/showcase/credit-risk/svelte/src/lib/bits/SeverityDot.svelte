@@ -6,7 +6,7 @@
   immediately beside it held the same word, so naming both announced the
   severity twice per row. Here the dot stands alone at the other end of the row,
   so an unlabelled one would leave its colour as the only carrier of meaning —
-  exactly the failure `md-status-dot`'s `label` exists to prevent.
+  exactly the failure `awc-status-dot`'s `label` exists to prevent.
 -->
 <script lang="ts">
   import type { SignalSeverity } from '@awc-ui/showcase-kit/data';
@@ -16,9 +16,9 @@
   export let severity: SignalSeverity;
 </script>
 
-<md-status-dot
+<awc-status-dot
   inline
   state={severityDot[severity]}
   size="small"
   label={$t(`severity.${severity}`)}
-></md-status-dot>
+></awc-status-dot>

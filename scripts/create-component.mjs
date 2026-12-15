@@ -5,10 +5,11 @@ import { fileURLToPath } from 'node:url';
 import { checkEnvironment } from './check-environment.mjs';
 
 export function componentFiles(tag) {
-  if (!/^md-[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(tag)) {
-    throw new Error('Use a lowercase custom-element name such as md-my-component.');
+  if (!/^awc-[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(tag)) {
+    throw new Error('Use a lowercase custom-element name such as awc-my-component.');
   }
-  const className = tag.split('-').map(part => part[0].toUpperCase() + part.slice(1)).join('');
+  // Core classes keep the Md* spelling (awc-my-component -> MdMyComponent).
+  const className = tag.replace(/^awc-/, 'md-').split('-').map(part => part[0].toUpperCase() + part.slice(1)).join('');
   const componentDir = `packages/core/src/components/${tag}`;
   return new Map([
     [`${componentDir}/${tag}.tsx`, `import { Component, Event, EventEmitter, h, Host, Prop } from '@stencil/core';
@@ -203,7 +204,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     checkEnvironment();
     const args = process.argv.slice(2);
     if (args.includes('--help') || args.length === 0) {
-      console.log('Usage: pnpm generate:component md-my-component [--dry-run]\nCreates an action-control scaffold with native keyboard behavior, tests, manual and Storybook stories.');
+      console.log('Usage: pnpm generate:component awc-my-component [--dry-run]\nCreates an action-control scaffold with native keyboard behavior, tests, manual and Storybook stories.');
     } else {
       if (args.some(arg => arg.startsWith('--') && arg !== '--dry-run') || args.filter(arg => !arg.startsWith('--')).length !== 1) throw new Error('Expected one component name and optional --dry-run.');
       const dryRun = args.includes('--dry-run');

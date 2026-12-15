@@ -26,7 +26,7 @@ export function renderChartPicker(container, tag, pageId, onSelect) {
   let select = container.firstElementChild;
   if (select?.dataset.family !== tag) {
     const doc = container.ownerDocument;
-    select = doc.createElement('md-select');
+    select = doc.createElement('awc-select');
     select.dataset.family = tag;
     select.setAttribute('label', 'Variation');
     select.setAttribute('aria-label', 'Chart variation');
@@ -34,7 +34,7 @@ export function renderChartPicker(container, tag, pageId, onSelect) {
     select.setAttribute('filterable', '');
     select.setAttribute('search-placeholder', 'Find a variation…');
     for (const { id, title } of [{ id: tag, title: 'Playground' }, ...pages]) {
-      const option = doc.createElement('md-select-option');
+      const option = doc.createElement('awc-select-option');
       option.setAttribute('value', id);
       option.textContent = title;
       select.append(option);
@@ -70,7 +70,7 @@ export function chartRecipe(page) {
     attribute('style', styles || null) + (parts ? ' class="chart-example"' : '');
   return {
     html: `<${tag}${attrs}>${slot}</${tag}>`,
-    props, mode: tag === 'md-sparkline' ? '' : 'wide', note: page.title,
+    props, mode: tag === 'awc-sparkline' ? '' : 'wide', note: page.title,
     setup(canvas) {
       const node = canvas.querySelector(tag);
       if (!node) return;

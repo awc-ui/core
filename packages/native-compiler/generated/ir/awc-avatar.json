@@ -1,0 +1,480 @@
+{
+  "tag": "awc-avatar",
+  "className": "MdAvatar",
+  "properties": [
+    {
+      "name": "src",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "src",
+      "optional": false,
+      "description": "Image URL. When set, the avatar renders as an `<img>` element."
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "alt",
+      "optional": false,
+      "description": "Alternative text for the image. When empty, the image is exposed to\nAT as decorative (`aria-hidden`); the host carries the accessible\nlabel instead (see `label`)."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "name",
+      "optional": false,
+      "description": "Full name. The component derives initials automatically:\n  - `\"Ada Lovelace\"` → `\"AL\"`\n  - `\"Cher\"`         → `\"C\"`\n  - `\"  john   doe\"` → `\"JD\"`\n\nHonored only when `src` is not set (or fails to load) and\n`initials` is empty."
+    },
+    {
+      "name": "initials",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "initials",
+      "optional": false,
+      "description": "Explicit initials override. Bypasses the `name` parsing entirely.\nTruncated to the first 3 grapheme clusters at render time so a\nstray \"WXYZ\" can't blow out the layout."
+    },
+    {
+      "name": "size",
+      "type": "MdAvatarSize",
+      "default": "'medium'",
+      "defaultValue": "medium",
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "size",
+      "optional": false,
+      "description": "Avatar size. Accepts either a named preset or any CSS length.\n\nPresets:\n- `small`   — 24×24 (typography: label-medium)\n- `medium`  — 40×40 (typography: title-medium)  [default]\n- `large`   — 56×56 (typography: title-large)\n\nCustom values:\n- Unitless number → pixels (`size=\"72\"` → 72px)\n- Any CSS length  → passes through (`size=\"4rem\"`, `size=\"10vw\"`,\n  `size=\"clamp(28px, 4vw, 72px)\"`)\n\nThe public `--md-avatar-size` CSS custom property overrides both\npreset and custom Size values when set."
+    },
+    {
+      "name": "shape",
+      "type": "MdAvatarShape",
+      "default": "'circle'",
+      "defaultValue": "circle",
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "shape",
+      "optional": false,
+      "description": "Container shape.\n- `circle`  — fully rounded (`50%`)             [default]\n- `rounded` — `--md-sys-shape-corner-medium` (12px)\n- `square`  — sharp corners (`0`)"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "label",
+      "optional": false,
+      "description": "Accessible label for the avatar. When empty:\n  - if `alt` is set, that is exposed instead\n  - if `name` is set, that is exposed instead\n  - otherwise the avatar is hidden from AT (`role=\"presentation\"`)\n    so it doesn't add noise next to a labelled control."
+    },
+    {
+      "name": "colorFromName",
+      "type": "boolean",
+      "default": "true",
+      "defaultValue": true,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "color-from-name",
+      "optional": false,
+      "description": "When `true` the avatar background is deterministically picked from a\ntonal palette using the initials/name as a hash seed. When `false`,\nthe avatar uses the neutral on-surface tone."
+    },
+    {
+      "name": "loading",
+      "type": "'eager' | 'lazy'",
+      "default": "'lazy'",
+      "defaultValue": "lazy",
+      "options": [
+        "eager",
+        "lazy"
+      ],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "loading",
+      "optional": false,
+      "description": "`<img>` `loading` attribute."
+    },
+    {
+      "name": "crossorigin",
+      "type": "'' | 'anonymous' | 'use-credentials'",
+      "default": "''",
+      "defaultValue": "",
+      "options": [
+        "",
+        "anonymous",
+        "use-credentials"
+      ],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "crossorigin",
+      "optional": false,
+      "description": "`<img>` `crossorigin` attribute (forwarded only when set)."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "imageFailed",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdLoad",
+      "detail": "{ src: string }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdError",
+      "detail": "{ src: string }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": ""
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "image",
+      "description": "The `<img>` element (image mode)"
+    },
+    {
+      "name": "initials",
+      "description": "The initials text element"
+    },
+    {
+      "name": "icon",
+      "description": "The fallback person icon"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-avatar-size",
+      "description": "Square size of the host"
+    },
+    {
+      "name": "--md-avatar-container-color",
+      "description": "Container fill (initials/icon mode)"
+    },
+    {
+      "name": "--md-avatar-container-shape",
+      "description": "Border-radius override"
+    },
+    {
+      "name": "--md-avatar-label-color",
+      "description": "Initials / icon color"
+    },
+    {
+      "name": "--md-avatar-label-font-family",
+      "description": "Initials font family"
+    },
+    {
+      "name": "--md-avatar-label-font-size",
+      "description": "Initials font size"
+    },
+    {
+      "name": "--md-avatar-label-font-weight",
+      "description": "Initials font weight"
+    },
+    {
+      "name": "--md-avatar-icon-size",
+      "description": "Icon glyph size"
+    },
+    {
+      "name": "--md-avatar-outline-color",
+      "description": "Optional outline color"
+    },
+    {
+      "name": "--md-avatar-outline-width",
+      "description": "Optional outline width (default 0)"
+    },
+    {
+      "name": "--md-avatar-label-letter-spacing"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-avatar': true,\n          [`md-avatar--${this.size}`]: isPresetSize,\n          'md-avatar--custom-size': !isPresetSize && !!customSize,\n          [`md-avatar--${this.shape}`]: true,\n          [`md-avatar--mode-${fallbackMode}`]: true,\n          [`md-avatar--palette-${palette}`]: palette > 0 && fallbackMode !== 'image',\n          'md-avatar--has-image': hasImage,\n        }"
+      },
+      {
+        "name": "style",
+        "value": "hostStyle"
+      },
+      {
+        "name": "role",
+        "value": "a11yLabel ? 'img' : 'presentation'"
+      },
+      {
+        "name": "aria-label",
+        "value": "a11yLabel"
+      },
+      {
+        "name": "aria-hidden",
+        "value": "this.hasAuthoredAriaHidden ? ariaHidden : a11yLabel ? null : 'true'"
+      },
+      {
+        "name": "data-md-avatar-auto-hidden",
+        "value": "!this.hasAuthoredAriaHidden && !a11yLabel ? '' : null"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "fallbackMode === 'image' && (\n          <img\n            key={imageRequestRevision}\n            class=\"md-avatar__image\"\n            part=\"image\"\n            crossorigin={crossorigin || undefined}\n            loading={this.loading}\n            src={src}\n            alt={this.alt || ''}\n            aria-hidden=\"true\"\n            draggable={false}\n            onLoad={event => this.handleImageResult(event, imageRequestRevision, src, true)}\n            onError={event => this.handleImageResult(event, imageRequestRevision, src, false)}\n          />\n        )"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "fallbackMode === 'initials' && (\n          <span class=\"md-avatar__initials\" part=\"initials\" aria-hidden=\"true\">\n            {computedInitials}\n          </span>\n        )"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "fallbackMode === 'slot' && (\n          <slot>\n            <span class=\"md-avatar__icon material-symbols-outlined\" part=\"icon\" aria-hidden=\"true\">\n              person\n            </span>\n          </slot>\n        )"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 255
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 58
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/awc-avatar/awc-avatar.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "cc271ff2180d306c684fdb2edc51013d9c481fca9352e54ec141f87df393c386"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Avatar",
+  "category": "Data Display",
+  "parent": null,
+  "description": "A person or entity, as an image, initials, or a fallback glyph. It resolves one source from a fixed chain — image, then initials, then slotted content, then a person icon — with a deterministic container colour hashed from the identity.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/awc-avatar.json",
+  "sources": {
+    "stencil": "packages/core/src/components/awc-avatar/awc-avatar.tsx",
+    "css": "packages/core/src/components/awc-avatar/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "src",
+        "alt",
+        "name",
+        "initials",
+        "size",
+        "shape",
+        "label",
+        "colorFromName",
+        "loading",
+        "crossorigin",
+        "density"
+      ],
+      "events": [
+        "mdLoad",
+        "mdError"
+      ],
+      "methods": [],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native avatar: all eleven properties (image → initials → default slot → person icon; size presets with density 0…−4 and custom CSS lengths: unitless px, px, rem, em, vw, vh, vmin, vmax, pt, pc, in, cm, mm, q with calc/min/max/clamp; circle, rounded and square shapes with physical corners), mdLoad/mdError with { src }, the default slot, twenty-five appearance hooks and three typed part targets.",
+        "Identity as in the source: explicit initials (trimmed, three graphemes, locale upper-case) or the first and last name tokens; the name palette bucket uses the source's JavaScript hash; role img with the label, alt or name, otherwise hidden from assistive technology.",
+        "As in the source, a name palette wins over containerColor/labelColor (they color neutral avatars); the fourteen palette hooks recolor their own bucket.",
+        "Images decode natively from data:, file: and http(s) sources; loading=lazy has no viewport deferral and crossorigin has no CORS semantics (a crossorigin change re-requests a displayed image, as Chrome does). Inline SVG slot content has no native equivalent; native views go in the slot.",
+        "macOS SwiftUI/AppKit, iOS simulator (iPhone and iPad on iOS 26.3, iPhone on iOS 18.6; docs/native-parity/ios-harness.md) and Android emulator renderers are verified against the Chrome oracles; their accessibility trees are compared with Chrome's on all three platforms by tools/ax (docs/native-parity/accessibility.md). Spoken VoiceOver/TalkBack output is not automated."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "image",
+        "initials",
+        "icon"
+      ],
+      "appearance": {
+        "api": ".awcAvatarAppearance(AWCAvatarAppearance)",
+        "fields": [
+          "size",
+          "containerColor",
+          "containerShape",
+          "labelColor",
+          "labelFontFamily",
+          "labelFontSize",
+          "labelFontWeight",
+          "labelLetterSpacing",
+          "iconSize",
+          "outlineColor",
+          "outlineWidth",
+          "palette1Container",
+          "palette1Label",
+          "palette2Container",
+          "palette2Label",
+          "palette3Container",
+          "palette3Label",
+          "palette4Container",
+          "palette4Label",
+          "palette5Container",
+          "palette5Label",
+          "palette6Container",
+          "palette6Label",
+          "palette7Container",
+          "palette7Label"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "src",
+        "alt",
+        "name",
+        "initials",
+        "size",
+        "shape",
+        "label",
+        "colorFromName",
+        "loading",
+        "crossorigin",
+        "density"
+      ],
+      "events": [
+        "mdLoad",
+        "mdError"
+      ],
+      "methods": [],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native avatar: all eleven properties (image → initials → default slot → person icon; size presets with density 0…−4 and custom CSS lengths: unitless px, px, rem, em, vw, vh, vmin, vmax, pt, pc, in, cm, mm, q with calc/min/max/clamp; circle, rounded and square shapes with physical corners), mdLoad/mdError with { src }, the default slot, twenty-five appearance hooks and three typed part targets.",
+        "Identity as in the source: explicit initials (trimmed, three graphemes, locale upper-case) or the first and last name tokens; the name palette bucket uses the source's JavaScript hash; role img with the label, alt or name, otherwise hidden from assistive technology.",
+        "As in the source, a name palette wins over containerColor/labelColor (they color neutral avatars); the fourteen palette hooks recolor their own bucket.",
+        "Images decode natively from data:, file: and http(s) sources; loading=lazy has no viewport deferral and crossorigin has no CORS semantics (a crossorigin change re-requests a displayed image, as Chrome does). Inline SVG slot content has no native equivalent; native views go in the slot.",
+        "macOS SwiftUI/AppKit, iOS simulator (iPhone and iPad on iOS 26.3, iPhone on iOS 18.6; docs/native-parity/ios-harness.md) and Android emulator renderers are verified against the Chrome oracles; their accessibility trees are compared with Chrome's on all three platforms by tools/ax (docs/native-parity/accessibility.md). Spoken VoiceOver/TalkBack output is not automated."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "image",
+        "initials",
+        "icon"
+      ],
+      "appearance": {
+        "api": "AWCAvatarAppearanceScope(AWCAvatarAppearance)",
+        "fields": [
+          "size",
+          "containerColor",
+          "containerShape",
+          "labelColor",
+          "labelFontFamily",
+          "labelFontSize",
+          "labelFontWeight",
+          "labelLetterSpacing",
+          "iconSize",
+          "outlineColor",
+          "outlineWidth",
+          "palette1Container",
+          "palette1Label",
+          "palette2Container",
+          "palette2Label",
+          "palette3Container",
+          "palette3Label",
+          "palette4Container",
+          "palette4Label",
+          "palette5Container",
+          "palette5Label",
+          "palette6Container",
+          "palette6Label",
+          "palette7Container",
+          "palette7Label"
+        ]
+      }
+    }
+  }
+}

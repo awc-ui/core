@@ -11,17 +11,17 @@ const change = (event: CustomEvent) => {
 };
 </script>
 <template>
-  <md-segmented-button-set
+  <awc-segmented-button-set
     class="studio-segments"
     v-awc="{ on: { mdChange: change } }"
     :aria-label="label"
     :density="-2"
-    ><md-segmented-button
+    ><awc-segmented-button
       v-for="option in options"
       :key="option.value"
       :value="option.value"
       :label="option.label"
       :icon="option.icon"
       v-awc="{ props: { selected: value === option.value } }"
-  /></md-segmented-button-set>
+  /></awc-segmented-button-set>
 </template>

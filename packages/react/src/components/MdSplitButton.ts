@@ -10,23 +10,23 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdSplitButtonCustomEvent } from "@awc-ui/core";
+import type { AwcSplitButtonCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdSplitButton as MdSplitButtonElement, defineCustomElement as defineMdSplitButton } from "@awc-ui/core/dist/components/md-split-button.js";
+import { AwcSplitButton as AwcSplitButtonElement, defineCustomElement as defineAwcSplitButton } from "@awc-ui/core/dist/components/awc-split-button.js";
 
 export type MdSplitButtonEvents = {
-    onMdLeadingClick: EventName<MdSplitButtonCustomEvent<void>>,
-    onMdTrailingClick: EventName<MdSplitButtonCustomEvent<{ checked: boolean }>>
+    onMdLeadingClick: EventName<AwcSplitButtonCustomEvent<void>>,
+    onMdTrailingClick: EventName<AwcSplitButtonCustomEvent<{ checked: boolean }>>
 };
 
-export const MdSplitButton: StencilReactComponent<MdSplitButtonElement, MdSplitButtonEvents, Components.MdSplitButton> = /*@__PURE__*/ createComponent<MdSplitButtonElement, MdSplitButtonEvents, Components.MdSplitButton>({
-    tagName: 'md-split-button',
-    elementClass: MdSplitButtonElement,
+export const MdSplitButton: StencilReactComponent<AwcSplitButtonElement, MdSplitButtonEvents, Components.AwcSplitButton> = /*@__PURE__*/ createComponent<AwcSplitButtonElement, MdSplitButtonEvents, Components.AwcSplitButton>({
+    tagName: 'awc-split-button',
+    elementClass: AwcSplitButtonElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
         onMdLeadingClick: 'mdLeadingClick',
         onMdTrailingClick: 'mdTrailingClick'
     } as MdSplitButtonEvents,
-    defineCustomElement: defineMdSplitButton
+    defineCustomElement: defineAwcSplitButton
 });

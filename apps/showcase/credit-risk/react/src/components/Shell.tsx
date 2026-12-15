@@ -58,7 +58,7 @@ function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
   );
 
   return (
-    <md-breadcrumbs
+    <awc-breadcrumbs
       ref={ref}
       label={t('nav.breadcrumb')}
       max-items="4"
@@ -66,11 +66,11 @@ function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
       items-after-collapse="2"
     >
       {crumbs.map((crumb, index) => (
-        <md-breadcrumb-item key={`${crumb.label}-${index}`} href={crumb.href ? withBase(crumb.href) : undefined}>
+        <awc-breadcrumb-item key={`${crumb.label}-${index}`} href={crumb.href ? withBase(crumb.href) : undefined}>
           {crumb.label}
-        </md-breadcrumb-item>
+        </awc-breadcrumb-item>
       ))}
-    </md-breadcrumbs>
+    </awc-breadcrumbs>
   );
 }
 
@@ -135,7 +135,7 @@ function SectionNav() {
       {sections.map((section) => {
         const active = current(section.path);
         return (
-          <md-button
+          <awc-button
             key={section.path}
             variant={active ? 'tonal' : 'text'}
             size="sm"
@@ -144,7 +144,7 @@ function SectionNav() {
             aria-current={active ? 'page' : undefined}
           >
             {section.label}
-          </md-button>
+          </awc-button>
         );
       })}
     </nav>
@@ -226,12 +226,12 @@ export function Panel({
    * On a custom element it passes the prop through under the name it was given,
    * so `className="panel"` emits a literal `className="panel"` attribute and the
    * `.panel` rule never matches. It went unnoticed because `.panel` only sets
-   * `display: block`, which `md-card` already is — but the other five builds all
+   * `display: block`, which `awc-card` already is — but the other five builds all
    * emit `class`, and this is the reference build the parity check measures them
    * against, so the odd one out has to be the one that is fixed.
    */
   return (
-    <md-card variant={variant} class="panel" full-width>
+    <awc-card variant={variant} class="panel" full-width>
       <div className="panel__inner">
         {title ? (
           <div className="panel__head">
@@ -244,7 +244,7 @@ export function Panel({
         ) : null}
         {children}
       </div>
-    </md-card>
+    </awc-card>
   );
 }
 

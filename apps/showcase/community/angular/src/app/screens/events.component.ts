@@ -55,7 +55,7 @@ import { ShowcaseComponent } from '../lib/screen.base';
         }
       }
 
-      <awc-snackbar [message]="message" [onClose]="close"></awc-snackbar>
+      <awc-showcase-snackbar [message]="message" [onClose]="close"></awc-showcase-snackbar>
     </awc-screen>
   `,
 })

@@ -120,13 +120,13 @@
             <div class="project-card__text">
               <h2 class="release-head__title">{project.title}</h2>
               <div class="row">
-                <md-chip
+                <awc-chip
                   variant="assist"
                   appearance="outlined"
                   color={projectStateTone[project.state]}
                   icon={projectStateIcon[project.state]}
                   label={$t(project.stateKey)}
-                ></md-chip>
+                ></awc-chip>
                 <span class="person-row__meta">{project.bpm} {$t('music.label.bpm')}</span>
                 <span class="person-row__meta">{project.bars} {$t('music.label.bars')}</span>
                 <span class="person-row__meta">{$t('music.hint.updated', { date: '' })}<DateText at={project.updatedAt} /></span>
@@ -137,7 +137,7 @@
           <div class="studio-head__tools">
             <!-- Undo NAMES what it will reverse. "Undo" alone makes a reader
                  press it to find out. -->
-            <md-button
+            <awc-button
               class="studio__undo"
               variant="text"
               icon="undo"
@@ -147,8 +147,8 @@
                 ? `${$t('music.action.undo')}: ${$t(nextUndo($player.history)?.labelKey ?? '')}`
                 : $t('music.action.undo')}
               on:click={doUndo}
-            >{$t('music.action.undo')}</md-button>
-            <md-button
+            >{$t('music.action.undo')}</awc-button>
+            <awc-button
               class="studio__redo"
               variant="text"
               icon="redo"
@@ -158,23 +158,23 @@
                 ? `${$t('music.action.redo')}: ${$t(nextRedo($player.history)?.labelKey ?? '')}`
                 : $t('music.action.redo')}
               on:click={doRedo}
-            >{$t('music.action.redo')}</md-button>
-            <md-icon-button
+            >{$t('music.action.redo')}</awc-button>
+            <awc-icon-button
               class="studio__zoom-out"
               icon="zoom_out"
               size="sm"
               soft-disabled={zoom === 'sm' || undefined}
               aria-label={$t('music.action.zoomOut')}
               on:click={() => (zoom = ZOOMS[Math.max(0, ZOOMS.indexOf(zoom) - 1)])}
-            ></md-icon-button>
-            <md-icon-button
+            ></awc-icon-button>
+            <awc-icon-button
               class="studio__zoom-in"
               icon="zoom_in"
               size="sm"
               soft-disabled={zoom === 'lg' || undefined}
               aria-label={$t('music.action.zoomIn')}
               on:click={() => (zoom = ZOOMS[Math.min(ZOOMS.length - 1, ZOOMS.indexOf(zoom) + 1)])}
-            ></md-icon-button>
+            ></awc-icon-button>
           </div>
         </div>
       </Panel>
@@ -183,21 +183,21 @@
         <span class="row" slot="actions">
           <Count value={clips.length} />
           {#if selectedClip}
-            <md-icon-button class="studio__nudge-back" icon="chevron_left" size="sm"
+            <awc-icon-button class="studio__nudge-back" icon="chevron_left" size="sm"
               aria-label={`${$t('music.edit.clipMove')}: ${$t(selectedClip.labelKey)}`}
-              on:click={() => selectedClip && nudge(selectedClip, -1)}></md-icon-button>
-            <md-icon-button class="studio__nudge-forward" icon="chevron_right" size="sm"
+              on:click={() => selectedClip && nudge(selectedClip, -1)}></awc-icon-button>
+            <awc-icon-button class="studio__nudge-forward" icon="chevron_right" size="sm"
               aria-label={`${$t('music.edit.clipMove')}: ${$t(selectedClip.labelKey)}`}
-              on:click={() => selectedClip && nudge(selectedClip, 1)}></md-icon-button>
-            <md-icon-button class="studio__shrink" icon="compress" size="sm"
+              on:click={() => selectedClip && nudge(selectedClip, 1)}></awc-icon-button>
+            <awc-icon-button class="studio__shrink" icon="compress" size="sm"
               aria-label={`${$t('music.edit.clipResize')}: ${$t(selectedClip.labelKey)}`}
-              on:click={() => selectedClip && stretch(selectedClip, -1)}></md-icon-button>
-            <md-icon-button class="studio__grow" icon="expand" size="sm"
+              on:click={() => selectedClip && stretch(selectedClip, -1)}></awc-icon-button>
+            <awc-icon-button class="studio__grow" icon="expand" size="sm"
               aria-label={`${$t('music.edit.clipResize')}: ${$t(selectedClip.labelKey)}`}
-              on:click={() => selectedClip && stretch(selectedClip, 1)}></md-icon-button>
-            <md-icon-button class="studio__delete" icon="delete" size="sm" color="error"
+              on:click={() => selectedClip && stretch(selectedClip, 1)}></awc-icon-button>
+            <awc-icon-button class="studio__delete" icon="delete" size="sm" color="error"
               aria-label={`${$t('music.edit.clipRemove')}: ${$t(selectedClip.labelKey)}`}
-              on:click={() => selectedClip && drop(selectedClip)}></md-icon-button>
+              on:click={() => selectedClip && drop(selectedClip)}></awc-icon-button>
           {/if}
         </span>
 

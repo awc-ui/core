@@ -8,24 +8,24 @@ import { t } from '../i18n';
  *  be driven (the anchor click-toggle is wired in `componentDidLoad`). */
 type FabMenuEl = HTMLElement & { open: boolean };
 const getMenu = async (canvasElement: HTMLElement): Promise<FabMenuEl> => {
-  const menu = canvasElement.querySelector('md-fab-menu') as FabMenuEl;
+  const menu = canvasElement.querySelector('awc-fab-menu') as FabMenuEl;
   await waitFor(() => expect(menu.classList.contains('hydrated')).toBe(true));
   return menu;
 };
 const getFab = async (canvasElement: HTMLElement): Promise<HTMLElement> => {
-  const fab = canvasElement.querySelector('md-fab') as HTMLElement;
+  const fab = canvasElement.querySelector('awc-fab') as HTMLElement;
   await waitFor(() => expect(fab.classList.contains('hydrated')).toBe(true));
   return fab;
 };
 /** Menu items are slotted into the light DOM (not the shadow root). */
 const itemsOf = (menu: FabMenuEl) =>
-  Array.from(menu.querySelectorAll('md-fab-menu-item')) as HTMLElement[];
+  Array.from(menu.querySelectorAll('awc-fab-menu-item')) as HTMLElement[];
 const key = (target: Element, k: string) =>
   target.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, composed: true }));
 
 const meta: Meta = {
   title: 'Actions/FAB Menu',
-  component: 'md-fab-menu',
+  component: 'awc-fab-menu',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -72,12 +72,12 @@ export const Playground: Story = {
   render: (args, { globals }) => html`
     <div style=${WRAPPER}>
       <div style="position: relative;">
-        <md-fab id="playground-fab" icon="add" aria-label="${t(globals.locale, 'fabMenu.actions')}" size=${args.fabSize}></md-fab>
-        <md-fab-menu anchor="playground-fab" variant=${args.variant} placement=${args.placement} ?quick=${args.quick}>
-          <md-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="delete" label="${t(globals.locale, 'delete')}"></md-fab-menu-item>
-        </md-fab-menu>
+        <awc-fab id="playground-fab" icon="add" aria-label="${t(globals.locale, 'fabMenu.actions')}" size=${args.fabSize}></awc-fab>
+        <awc-fab-menu anchor="playground-fab" variant=${args.variant} placement=${args.placement} ?quick=${args.quick}>
+          <awc-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="delete" label="${t(globals.locale, 'delete')}"></awc-fab-menu-item>
+        </awc-fab-menu>
       </div>
     </div>
   `,
@@ -202,30 +202,30 @@ export const AllVariants: Story = {
     <div style="display: flex; gap: 120px; justify-content: center; align-items: end; min-height: 400px; padding: 48px;">
       <div style="position: relative; text-align: center;">
         <span style="display: block; margin-bottom: 8px; font-size: 12px; color: var(--md-sys-color-on-surface-variant);">Primary</span>
-        <md-fab id="fab-primary" icon="add" variant="primary" aria-label="${t(globals.locale, 'fabMenu.actions')}"></md-fab>
-        <md-fab-menu anchor="fab-primary" variant="primary">
-          <md-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="delete" label="${t(globals.locale, 'delete')}"></md-fab-menu-item>
-        </md-fab-menu>
+        <awc-fab id="fab-primary" icon="add" variant="primary" aria-label="${t(globals.locale, 'fabMenu.actions')}"></awc-fab>
+        <awc-fab-menu anchor="fab-primary" variant="primary">
+          <awc-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="delete" label="${t(globals.locale, 'delete')}"></awc-fab-menu-item>
+        </awc-fab-menu>
       </div>
       <div style="position: relative; text-align: center;">
         <span style="display: block; margin-bottom: 8px; font-size: 12px; color: var(--md-sys-color-on-surface-variant);">Secondary</span>
-        <md-fab id="fab-secondary" icon="add" variant="secondary" aria-label="${t(globals.locale, 'fabMenu.actions')}"></md-fab>
-        <md-fab-menu anchor="fab-secondary" variant="secondary">
-          <md-fab-menu-item icon="photo_camera" label="${t(globals.locale, 'fabMenu.photo')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="videocam" label="${t(globals.locale, 'fabMenu.video')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="mic" label="${t(globals.locale, 'fabMenu.audio')}"></md-fab-menu-item>
-        </md-fab-menu>
+        <awc-fab id="fab-secondary" icon="add" variant="secondary" aria-label="${t(globals.locale, 'fabMenu.actions')}"></awc-fab>
+        <awc-fab-menu anchor="fab-secondary" variant="secondary">
+          <awc-fab-menu-item icon="photo_camera" label="${t(globals.locale, 'fabMenu.photo')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="videocam" label="${t(globals.locale, 'fabMenu.video')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="mic" label="${t(globals.locale, 'fabMenu.audio')}"></awc-fab-menu-item>
+        </awc-fab-menu>
       </div>
       <div style="position: relative; text-align: center;">
         <span style="display: block; margin-bottom: 8px; font-size: 12px; color: var(--md-sys-color-on-surface-variant);">Tertiary</span>
-        <md-fab id="fab-tertiary" icon="add" variant="tertiary" aria-label="${t(globals.locale, 'fabMenu.actions')}"></md-fab>
-        <md-fab-menu anchor="fab-tertiary" variant="tertiary">
-          <md-fab-menu-item icon="note_add" label="${t(globals.locale, 'fabMenu.note')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="create_new_folder" label="${t(globals.locale, 'fabMenu.folder')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="upload" label="${t(globals.locale, 'fabMenu.upload')}"></md-fab-menu-item>
-        </md-fab-menu>
+        <awc-fab id="fab-tertiary" icon="add" variant="tertiary" aria-label="${t(globals.locale, 'fabMenu.actions')}"></awc-fab>
+        <awc-fab-menu anchor="fab-tertiary" variant="tertiary">
+          <awc-fab-menu-item icon="note_add" label="${t(globals.locale, 'fabMenu.note')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="create_new_folder" label="${t(globals.locale, 'fabMenu.folder')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="upload" label="${t(globals.locale, 'fabMenu.upload')}"></awc-fab-menu-item>
+        </awc-fab-menu>
       </div>
     </div>
   `,
@@ -236,27 +236,27 @@ export const FabSizes: Story = {
     <div style="display: flex; gap: 120px; justify-content: center; align-items: end; min-height: 500px; padding: 48px;">
       <div style="position: relative; text-align: center;">
         <span style="display: block; margin-bottom: 8px; font-size: 12px; color: var(--md-sys-color-on-surface-variant);">Standard (56px)</span>
-        <md-fab id="fab-std" icon="add" size="standard" aria-label="${t(globals.locale, 'fabMenu.actions')}"></md-fab>
-        <md-fab-menu anchor="fab-std" variant="primary">
-          <md-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></md-fab-menu-item>
-        </md-fab-menu>
+        <awc-fab id="fab-std" icon="add" size="standard" aria-label="${t(globals.locale, 'fabMenu.actions')}"></awc-fab>
+        <awc-fab-menu anchor="fab-std" variant="primary">
+          <awc-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></awc-fab-menu-item>
+        </awc-fab-menu>
       </div>
       <div style="position: relative; text-align: center;">
         <span style="display: block; margin-bottom: 8px; font-size: 12px; color: var(--md-sys-color-on-surface-variant);">Medium (80px)</span>
-        <md-fab id="fab-med" icon="add" size="medium" aria-label="${t(globals.locale, 'fabMenu.actions')}"></md-fab>
-        <md-fab-menu anchor="fab-med" variant="primary">
-          <md-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></md-fab-menu-item>
-        </md-fab-menu>
+        <awc-fab id="fab-med" icon="add" size="medium" aria-label="${t(globals.locale, 'fabMenu.actions')}"></awc-fab>
+        <awc-fab-menu anchor="fab-med" variant="primary">
+          <awc-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></awc-fab-menu-item>
+        </awc-fab-menu>
       </div>
       <div style="position: relative; text-align: center;">
         <span style="display: block; margin-bottom: 8px; font-size: 12px; color: var(--md-sys-color-on-surface-variant);">Large (96px)</span>
-        <md-fab id="fab-lg" icon="add" size="large" aria-label="${t(globals.locale, 'fabMenu.actions')}"></md-fab>
-        <md-fab-menu anchor="fab-lg" variant="primary">
-          <md-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></md-fab-menu-item>
-        </md-fab-menu>
+        <awc-fab id="fab-lg" icon="add" size="large" aria-label="${t(globals.locale, 'fabMenu.actions')}"></awc-fab>
+        <awc-fab-menu anchor="fab-lg" variant="primary">
+          <awc-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></awc-fab-menu-item>
+        </awc-fab-menu>
       </div>
     </div>
   `,
@@ -266,15 +266,15 @@ export const MaxItems: Story = {
   render: (_args, { globals }) => html`
     <div style=${WRAPPER}>
       <div style="position: relative;">
-        <md-fab id="fab-max" icon="add" aria-label="${t(globals.locale, 'fabMenu.actions')}"></md-fab>
-        <md-fab-menu anchor="fab-max" variant="primary">
-          <md-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="content_copy" label="${t(globals.locale, 'fabMenu.copy')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="download" label="${t(globals.locale, 'fabMenu.download')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="bookmark" label="${t(globals.locale, 'fabMenu.bookmark')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="delete" label="${t(globals.locale, 'delete')}"></md-fab-menu-item>
-        </md-fab-menu>
+        <awc-fab id="fab-max" icon="add" aria-label="${t(globals.locale, 'fabMenu.actions')}"></awc-fab>
+        <awc-fab-menu anchor="fab-max" variant="primary">
+          <awc-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="content_copy" label="${t(globals.locale, 'fabMenu.copy')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="download" label="${t(globals.locale, 'fabMenu.download')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="bookmark" label="${t(globals.locale, 'fabMenu.bookmark')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="delete" label="${t(globals.locale, 'delete')}"></awc-fab-menu-item>
+        </awc-fab-menu>
       </div>
     </div>
   `,
@@ -284,12 +284,12 @@ export const WithDisabledItems: Story = {
   render: (_args, { globals }) => html`
     <div style=${WRAPPER}>
       <div style="position: relative;">
-        <md-fab id="fab-disabled" icon="add" aria-label="${t(globals.locale, 'fabMenu.actions')}"></md-fab>
-        <md-fab-menu anchor="fab-disabled" variant="primary">
-          <md-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}" disabled></md-fab-menu-item>
-          <md-fab-menu-item icon="delete" label="${t(globals.locale, 'delete')}"></md-fab-menu-item>
-        </md-fab-menu>
+        <awc-fab id="fab-disabled" icon="add" aria-label="${t(globals.locale, 'fabMenu.actions')}"></awc-fab>
+        <awc-fab-menu anchor="fab-disabled" variant="primary">
+          <awc-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}" disabled></awc-fab-menu-item>
+          <awc-fab-menu-item icon="delete" label="${t(globals.locale, 'delete')}"></awc-fab-menu-item>
+        </awc-fab-menu>
       </div>
     </div>
   `,
@@ -362,12 +362,12 @@ export const PlacementDown: Story = {
   render: (_args, { globals }) => html`
     <div style="display: flex; justify-content: center; align-items: start; min-height: 500px; padding: 48px;">
       <div style="position: relative;">
-        <md-fab id="fab-down" icon="add" aria-label="${t(globals.locale, 'fabMenu.actions')}"></md-fab>
-        <md-fab-menu anchor="fab-down" variant="primary" placement="down">
-          <md-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="delete" label="${t(globals.locale, 'delete')}"></md-fab-menu-item>
-        </md-fab-menu>
+        <awc-fab id="fab-down" icon="add" aria-label="${t(globals.locale, 'fabMenu.actions')}"></awc-fab>
+        <awc-fab-menu anchor="fab-down" variant="primary" placement="down">
+          <awc-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="delete" label="${t(globals.locale, 'delete')}"></awc-fab-menu-item>
+        </awc-fab-menu>
       </div>
     </div>
   `,
@@ -432,24 +432,24 @@ export const RTL: Story = {
       <p style="${HEADING}">Arabic (العربية)</p>
       <div dir="rtl" lang="ar" style="${WRAPPER}">
         <div style="position: relative;">
-          <md-fab id="fab-rtl-ar" icon="add" aria-label="إنشاء"></md-fab>
-          <md-fab-menu anchor="fab-rtl-ar" variant="primary">
-            <md-fab-menu-item icon="edit" label="تحرير"></md-fab-menu-item>
-            <md-fab-menu-item icon="share" label="مشاركة"></md-fab-menu-item>
-            <md-fab-menu-item icon="delete" label="حذف"></md-fab-menu-item>
-          </md-fab-menu>
+          <awc-fab id="fab-rtl-ar" icon="add" aria-label="إنشاء"></awc-fab>
+          <awc-fab-menu anchor="fab-rtl-ar" variant="primary">
+            <awc-fab-menu-item icon="edit" label="تحرير"></awc-fab-menu-item>
+            <awc-fab-menu-item icon="share" label="مشاركة"></awc-fab-menu-item>
+            <awc-fab-menu-item icon="delete" label="حذف"></awc-fab-menu-item>
+          </awc-fab-menu>
         </div>
       </div>
 
       <p style="${HEADING}">Hebrew (עברית)</p>
       <div dir="rtl" lang="he" style="${WRAPPER}">
         <div style="position: relative;">
-          <md-fab id="fab-rtl-he" icon="add" aria-label="הוסף"></md-fab>
-          <md-fab-menu anchor="fab-rtl-he" variant="secondary">
-            <md-fab-menu-item icon="edit" label="עריכה"></md-fab-menu-item>
-            <md-fab-menu-item icon="share" label="שיתוף"></md-fab-menu-item>
-            <md-fab-menu-item icon="delete" label="מחיקה"></md-fab-menu-item>
-          </md-fab-menu>
+          <awc-fab id="fab-rtl-he" icon="add" aria-label="הוסף"></awc-fab>
+          <awc-fab-menu anchor="fab-rtl-he" variant="secondary">
+            <awc-fab-menu-item icon="edit" label="עריכה"></awc-fab-menu-item>
+            <awc-fab-menu-item icon="share" label="שיתוף"></awc-fab-menu-item>
+            <awc-fab-menu-item icon="delete" label="מחיקה"></awc-fab-menu-item>
+          </awc-fab-menu>
         </div>
       </div>
     </div>
@@ -474,7 +474,7 @@ export const RTL: Story = {
     await step('Escape closes the RTL menu', async () => {
       let closed = false;
       menu.addEventListener('mdClose', () => (closed = true), { once: true });
-      key(menu.querySelector('md-fab-menu-item') as Element, 'Escape');
+      key(menu.querySelector('awc-fab-menu-item') as Element, 'Escape');
       await waitFor(() => expect(menu.open).toBe(false));
       expect(closed).toBe(true);
       await new Promise((r) => setTimeout(r, 300));
@@ -492,7 +492,7 @@ export const Localization: Story = {
         story:
           'Set a localized <code>aria-label</code> on the anchor FAB and ' +
           'localized <code>label</code> props on each ' +
-          '<code>md-fab-menu-item</code>. Wrap rows in ' +
+          '<code>awc-fab-menu-item</code>. Wrap rows in ' +
           '<code>lang</code> and <code>dir</code> so screen readers ' +
           'pronounce labels correctly and layout mirrors in RTL locales.',
       },
@@ -553,12 +553,12 @@ export const Localization: Story = {
               </div>
               <div class="demo">
                 <div style="position: relative;">
-                  <md-fab id="l10n-fab-${r.code}" icon="add" aria-label="${r.fab}"></md-fab>
-                  <md-fab-menu anchor="l10n-fab-${r.code}" variant="primary" ?open=${viewMode !== 'docs'} quick>
-                    <md-fab-menu-item icon="edit" label="${r.edit}"></md-fab-menu-item>
-                    <md-fab-menu-item icon="share" label="${r.share}"></md-fab-menu-item>
-                    <md-fab-menu-item icon="delete" label="${r.del}"></md-fab-menu-item>
-                  </md-fab-menu>
+                  <awc-fab id="l10n-fab-${r.code}" icon="add" aria-label="${r.fab}"></awc-fab>
+                  <awc-fab-menu anchor="l10n-fab-${r.code}" variant="primary" ?open=${viewMode !== 'docs'} quick>
+                    <awc-fab-menu-item icon="edit" label="${r.edit}"></awc-fab-menu-item>
+                    <awc-fab-menu-item icon="share" label="${r.share}"></awc-fab-menu-item>
+                    <awc-fab-menu-item icon="delete" label="${r.del}"></awc-fab-menu-item>
+                  </awc-fab-menu>
                 </div>
               </div>
             </div>
@@ -573,12 +573,12 @@ export const DarkTheme: Story = {
   render: (_args, { globals }) => html`
     <div style=${WRAPPER}>
       <div style="position: relative;">
-        <md-fab id="fab-dark" icon="add" aria-label="${t(globals.locale, 'fabMenu.actions')}"></md-fab>
-        <md-fab-menu anchor="fab-dark" variant="primary">
-          <md-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="delete" label="${t(globals.locale, 'delete')}"></md-fab-menu-item>
-        </md-fab-menu>
+        <awc-fab id="fab-dark" icon="add" aria-label="${t(globals.locale, 'fabMenu.actions')}"></awc-fab>
+        <awc-fab-menu anchor="fab-dark" variant="primary">
+          <awc-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="delete" label="${t(globals.locale, 'delete')}"></awc-fab-menu-item>
+        </awc-fab-menu>
       </div>
     </div>
   `,
@@ -603,14 +603,14 @@ export const CustomCSS: Story = {
     </style>
     <div style=${WRAPPER}>
       <div style="position: relative;">
-        <md-fab id="fab-custom" icon="warning" aria-label="${t(globals.locale, 'fabMenu.dangerActions')}"
+        <awc-fab id="fab-custom" icon="warning" aria-label="${t(globals.locale, 'fabMenu.dangerActions')}"
           style="--md-fab-container-color: var(--md-sys-color-error); --md-fab-icon-color: var(--md-sys-color-on-error);">
-        </md-fab>
-        <md-fab-menu anchor="fab-custom" class="custom-fab-menu">
-          <md-fab-menu-item icon="block" label="${t(globals.locale, 'fabMenu.block')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="report" label="${t(globals.locale, 'fabMenu.report')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="delete_forever" label="${t(globals.locale, 'fabMenu.deleteForever')}"></md-fab-menu-item>
-        </md-fab-menu>
+        </awc-fab>
+        <awc-fab-menu anchor="fab-custom" class="custom-fab-menu">
+          <awc-fab-menu-item icon="block" label="${t(globals.locale, 'fabMenu.block')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="report" label="${t(globals.locale, 'fabMenu.report')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="delete_forever" label="${t(globals.locale, 'fabMenu.deleteForever')}"></awc-fab-menu-item>
+        </awc-fab-menu>
       </div>
     </div>
   `,
@@ -620,18 +620,18 @@ export const SlottedIcons: Story = {
   render: (_args, { globals }) => html`
     <div style=${WRAPPER}>
       <div style="position: relative;">
-        <md-fab id="fab-slotted" icon="add" aria-label="${t(globals.locale, 'fabMenu.actions')}"></md-fab>
-        <md-fab-menu anchor="fab-slotted" variant="tertiary">
-          <md-fab-menu-item label="${t(globals.locale, 'fabMenu.star')}">
+        <awc-fab id="fab-slotted" icon="add" aria-label="${t(globals.locale, 'fabMenu.actions')}"></awc-fab>
+        <awc-fab-menu anchor="fab-slotted" variant="tertiary">
+          <awc-fab-menu-item label="${t(globals.locale, 'fabMenu.star')}">
             <svg slot="icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
               <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
             </svg>
-          </md-fab-menu-item>
-          <md-fab-menu-item label="${t(globals.locale, 'fabMenu.rocket')}">
+          </awc-fab-menu-item>
+          <awc-fab-menu-item label="${t(globals.locale, 'fabMenu.rocket')}">
             <span slot="icon" style="font-size: 20px;">🚀</span>
-          </md-fab-menu-item>
-          <md-fab-menu-item icon="favorite" label="${t(globals.locale, 'fabMenu.heart')}"></md-fab-menu-item>
-        </md-fab-menu>
+          </awc-fab-menu-item>
+          <awc-fab-menu-item icon="favorite" label="${t(globals.locale, 'fabMenu.heart')}"></awc-fab-menu-item>
+        </awc-fab-menu>
       </div>
     </div>
   `,
@@ -645,13 +645,13 @@ export const BottomRightPlacement: Story = {
         This demonstrates the typical placement of a FAB menu in an application.
       </p>
       <div style=${BOTTOM_RIGHT}>
-        <md-fab id="fab-br" icon="add" aria-label="${t(globals.locale, 'fabMenu.createNew')}"></md-fab>
-        <md-fab-menu anchor="fab-br" variant="primary">
-          <md-fab-menu-item icon="description" label="${t(globals.locale, 'fabMenu.document')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="image" label="${t(globals.locale, 'fabMenu.image')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="folder" label="${t(globals.locale, 'fabMenu.folder')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="link" label="${t(globals.locale, 'fabMenu.link')}"></md-fab-menu-item>
-        </md-fab-menu>
+        <awc-fab id="fab-br" icon="add" aria-label="${t(globals.locale, 'fabMenu.createNew')}"></awc-fab>
+        <awc-fab-menu anchor="fab-br" variant="primary">
+          <awc-fab-menu-item icon="description" label="${t(globals.locale, 'fabMenu.document')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="image" label="${t(globals.locale, 'fabMenu.image')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="folder" label="${t(globals.locale, 'fabMenu.folder')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="link" label="${t(globals.locale, 'fabMenu.link')}"></awc-fab-menu-item>
+        </awc-fab-menu>
       </div>
     </div>
   `,
@@ -729,12 +729,12 @@ export const Responsiveness: Story = {
                   Tap the + button to open the speed-dial menu.
                 </div>
                 <div class="fm-resp-corner">
-                  <md-fab id="fm-resp-${vp.suffix}" icon="add" aria-label="${t(globals.locale, 'fabMenu.createNew')}"></md-fab>
-                  <md-fab-menu anchor="fm-resp-${vp.suffix}" placement="auto" variant="primary">
-                    <md-fab-menu-item icon="description" label="${t(globals.locale, 'fabMenu.document')}"></md-fab-menu-item>
-                    <md-fab-menu-item icon="image" label="${t(globals.locale, 'fabMenu.image')}"></md-fab-menu-item>
-                    <md-fab-menu-item icon="folder" label="${t(globals.locale, 'fabMenu.folder')}"></md-fab-menu-item>
-                  </md-fab-menu>
+                  <awc-fab id="fm-resp-${vp.suffix}" icon="add" aria-label="${t(globals.locale, 'fabMenu.createNew')}"></awc-fab>
+                  <awc-fab-menu anchor="fm-resp-${vp.suffix}" placement="auto" variant="primary">
+                    <awc-fab-menu-item icon="description" label="${t(globals.locale, 'fabMenu.document')}"></awc-fab-menu-item>
+                    <awc-fab-menu-item icon="image" label="${t(globals.locale, 'fabMenu.image')}"></awc-fab-menu-item>
+                    <awc-fab-menu-item icon="folder" label="${t(globals.locale, 'fabMenu.folder')}"></awc-fab-menu-item>
+                  </awc-fab-menu>
                 </div>
               </div>
             </div>
@@ -750,12 +750,12 @@ export const Responsiveness: Story = {
         <div class="fm-resp-vp fm-resp-live">
           <div class="fm-resp-scaffold">Resize this frame and open the menu.</div>
           <div class="fm-resp-corner">
-            <md-fab id="fm-resp-live" icon="add" aria-label="${t(globals.locale, 'fabMenu.createNew')}"></md-fab>
-            <md-fab-menu anchor="fm-resp-live" placement="auto" variant="secondary">
-              <md-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></md-fab-menu-item>
-              <md-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></md-fab-menu-item>
-              <md-fab-menu-item icon="delete" label="${t(globals.locale, 'delete')}"></md-fab-menu-item>
-            </md-fab-menu>
+            <awc-fab id="fm-resp-live" icon="add" aria-label="${t(globals.locale, 'fabMenu.createNew')}"></awc-fab>
+            <awc-fab-menu anchor="fm-resp-live" placement="auto" variant="secondary">
+              <awc-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></awc-fab-menu-item>
+              <awc-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></awc-fab-menu-item>
+              <awc-fab-menu-item icon="delete" label="${t(globals.locale, 'delete')}"></awc-fab-menu-item>
+            </awc-fab-menu>
           </div>
         </div>
       </section>
@@ -771,12 +771,12 @@ export const OpenOnMount: Story = {
   render: (_args, { globals, viewMode }) => html`
     <div style=${WRAPPER}>
       <div style="position: relative;">
-        <md-fab id="fab-open-mount" icon="add" aria-label="${t(globals.locale, 'fabMenu.actions')}"></md-fab>
-        <md-fab-menu anchor="fab-open-mount" variant="primary" ?open=${viewMode !== 'docs'}>
-          <md-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="delete" label="${t(globals.locale, 'delete')}"></md-fab-menu-item>
-        </md-fab-menu>
+        <awc-fab id="fab-open-mount" icon="add" aria-label="${t(globals.locale, 'fabMenu.actions')}"></awc-fab>
+        <awc-fab-menu anchor="fab-open-mount" variant="primary" ?open=${viewMode !== 'docs'}>
+          <awc-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="delete" label="${t(globals.locale, 'delete')}"></awc-fab-menu-item>
+        </awc-fab-menu>
       </div>
     </div>
   `,
@@ -817,12 +817,12 @@ export const KeyboardNavigation: Story = {
   render: (_args, { globals }) => html`
     <div style=${WRAPPER}>
       <div style="position: relative;">
-        <md-fab id="fab-kbd" icon="add" aria-label="${t(globals.locale, 'fabMenu.actions')}"></md-fab>
-        <md-fab-menu anchor="fab-kbd" variant="primary" placement="up">
-          <md-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></md-fab-menu-item>
-          <md-fab-menu-item icon="delete" label="${t(globals.locale, 'delete')}"></md-fab-menu-item>
-        </md-fab-menu>
+        <awc-fab id="fab-kbd" icon="add" aria-label="${t(globals.locale, 'fabMenu.actions')}"></awc-fab>
+        <awc-fab-menu anchor="fab-kbd" variant="primary" placement="up">
+          <awc-fab-menu-item icon="edit" label="${t(globals.locale, 'edit')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="share" label="${t(globals.locale, 'fabMenu.share')}"></awc-fab-menu-item>
+          <awc-fab-menu-item icon="delete" label="${t(globals.locale, 'delete')}"></awc-fab-menu-item>
+        </awc-fab-menu>
       </div>
     </div>
   `,

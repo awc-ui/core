@@ -2,13 +2,13 @@ import { test, expect } from '@playwright/test';
 import { allEngineOptions } from './scenario.mjs';
 
 const path = '/md-navigation-bar-experimental';
-const shell = page => page.locator('awc-shell[data-awc-kind=md-navigation-bar]');
+const shell = page => page.locator('awc-shell[data-awc-kind=awc-navigation-bar]');
 const bar = page => page.getByRole('navigation', { name: 'Preview destinations' });
 const link = (page, name) => bar(page).getByRole('link', { name, exact: true });
 
 async function ready(page) {
   await expect(shell(page)).toHaveAttribute('data-awc-ready', /\battached\b/);
-  await expect(bar(page).locator(':scope > md-navigation-tab')).toHaveCount(7);
+  await expect(bar(page).locator(':scope > awc-navigation-tab')).toHaveCount(7);
 }
 
 test('matches current routes exactly and preserves native modifiers and router history', allEngineOptions, async ({ page }) => {
@@ -74,7 +74,7 @@ test('retains keyed direct nodes on reorder, wraps at narrow width, and honors n
   await page.setViewportSize({ width: 238, height: 900 });
   await page.goto(path + '/orders');
   await ready(page);
-  const items = bar(page).locator(':scope > md-navigation-tab');
+  const items = bar(page).locator(':scope > awc-navigation-tab');
   const orders = bar(page).locator('#nav-orders');
   await expect(link(page, 'Orders')).toHaveAttribute('aria-current', 'page');
   await orders.evaluate(node => { window.retainedOrder = node; });
@@ -194,7 +194,7 @@ test('installs Core property changes on the actual native anchor', allEngineOpti
   await page.goto(path);
   await ready(page);
   await page.evaluate(() => {
-    const tab = document.body.appendChild(document.createElement('md-navigation-tab'));
+    const tab = document.body.appendChild(document.createElement('awc-navigation-tab'));
     tab.id = 'independent-core-navigation-tab';
     tab.label = 'Independent Core destination';
     tab.href = '/native-route';
@@ -208,7 +208,7 @@ test('installs Core property changes on the actual native anchor', allEngineOpti
 });
 
 test('exposes visible Retry when the child Core module fails', allEngineOptions, async ({ page }) => {
-  const entry = /\/core\/components\/md-navigation-tab(?:\.[^/.]+)?\.js$/;
+  const entry = /\/core\/components\/awc-navigation-tab(?:\.[^/.]+)?\.js$/;
   const reject = route => route.fulfill({ status: 404, contentType: 'text/javascript', body: '' });
   await page.route(entry, reject);
   await Promise.all([

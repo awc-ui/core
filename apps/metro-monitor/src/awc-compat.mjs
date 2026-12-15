@@ -1,4 +1,4 @@
-import { MdTextField } from "@awc-ui/core/dist/components/md-text-field.js";
+import { AwcTextField as MdTextField } from "@awc-ui/core/dist/components/awc-text-field.js";
 import { bridgeFormatterProps } from "./awc-formatter-bridge.mjs";
 
 // Apply before mounting any React wrappers. Remove when the local AWC build

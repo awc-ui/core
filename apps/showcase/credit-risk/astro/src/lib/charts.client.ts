@@ -46,7 +46,7 @@ export function configureCharts(root: ParentNode = document): void {
    * moment; that is the same trade the plot itself already makes.
    */
   for (const chart of root.querySelectorAll<HTMLElement>(
-    'md-bar-chart,md-line-chart,md-area-chart',
+    'awc-bar-chart,awc-line-chart,awc-area-chart',
   )) {
     if (!chart.hasAttribute('label-plot')) {
       chart.setAttribute('label-plot', t.t('chart.plotHint'));

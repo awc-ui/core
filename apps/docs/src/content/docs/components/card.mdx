@@ -18,25 +18,25 @@ drag reporting. The host is a `display: flex; flex-direction: column` box with
 its own padding and gap — you compose the inside freely.
 
 <ComponentDemo
-  html={`<md-card variant="elevated" style="inline-size: 220px;">
+  html={`<awc-card variant="elevated" style="inline-size: 220px;">
   <h3 style="margin: 0; font-size: 16px;">Elevated</h3>
   <p style="margin: 0; font-size: 14px;">The default. A shadow separates it from the background.</p>
-</md-card>
-<md-card variant="filled" style="inline-size: 220px;">
+</awc-card>
+<awc-card variant="filled" style="inline-size: 220px;">
   <h3 style="margin: 0; font-size: 16px;">Filled</h3>
   <p style="margin: 0; font-size: 14px;">A flat tonal surface, no shadow.</p>
-</md-card>
-<md-card variant="outlined" style="inline-size: 220px;">
+</awc-card>
+<awc-card variant="outlined" style="inline-size: 220px;">
   <h3 style="margin: 0; font-size: 16px;">Outlined</h3>
   <p style="margin: 0; font-size: 14px;">A defined edge, no shadow.</p>
-</md-card>`}
+</awc-card>`}
   label="Live preview"
   storyId="containment-card--playground"
 />
 
 ## Install
 
-<ComponentSetup tag="md-card" example="Card content" />
+<ComponentSetup tag="awc-card" example="Card content" />
 
 ## When to use
 
@@ -49,13 +49,13 @@ its own padding and gap — you compose the inside freely.
 
 | Situation | Use instead |
 |---|---|
-| A vertical list of records | [`md-list`](/components/list/) + [`md-list-item`](/components/list/#the-row--md-list-item) |
-| Tabular, comparable data | [`md-table`](/components/table/) |
-| A blocking decision | [`md-dialog`](/components/dialog/) |
-| A transient message | [`md-snackbar`](/components/snackbar/) |
+| A vertical list of records | [`awc-list`](/components/list/) + [`awc-list-item`](/components/list/#the-row--md-list-item) |
+| Tabular, comparable data | [`awc-table`](/components/table/) |
+| A blocking decision | [`awc-dialog`](/components/dialog/) |
+| A transient message | [`awc-snackbar`](/components/snackbar/) |
 | Content that spacing or a heading would organise better | Nothing — M3 warns against forcing content into cards |
-| Collapsible sections | [`md-accordion`](/components/accordion/) |
-| A single action | [`md-button`](/components/button/) |
+| Collapsible sections | [`awc-accordion`](/components/accordion/) |
+| A single action | [`awc-button`](/components/button/) |
 
 ## Variants
 
@@ -66,18 +66,18 @@ its own padding and gap — you compose the inside freely.
 | `outlined` | Border | A defined edge where shadows would be noisy |
 
 <ComponentDemo
-  html={`<md-card variant="elevated" style="inline-size: 200px;">
+  html={`<awc-card variant="elevated" style="inline-size: 200px;">
   <h3 style="margin: 0; font-size: 16px;">Weekly report</h3>
   <p style="margin: 0; font-size: 14px;">Generated 2 hours ago.</p>
-</md-card>
-<md-card variant="filled" style="inline-size: 200px;">
+</awc-card>
+<awc-card variant="filled" style="inline-size: 200px;">
   <h3 style="margin: 0; font-size: 16px;">Weekly report</h3>
   <p style="margin: 0; font-size: 14px;">Generated 2 hours ago.</p>
-</md-card>
-<md-card variant="outlined" style="inline-size: 200px;">
+</awc-card>
+<awc-card variant="outlined" style="inline-size: 200px;">
   <h3 style="margin: 0; font-size: 16px;">Weekly report</h3>
   <p style="margin: 0; font-size: 14px;">Generated 2 hours ago.</p>
-</md-card>`}
+</awc-card>`}
   label="All three variants"
   storyId="containment-card--all-variants"
 />
@@ -94,16 +94,16 @@ them, so they compute to nothing until you set one; the built-in fallbacks are
 wrapper.
 
 <ComponentDemo
-  html={`<md-card variant="outlined" style="inline-size: 280px;">
+  html={`<awc-card variant="outlined" style="inline-size: 280px;">
   <span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--md-sys-color-on-surface-variant);">Reports</span>
   <h3 style="margin: 0; font-size: 16px;">Weekly report</h3>
   <p style="margin: 0; font-size: 14px;">Generated 2 hours ago from 1,204 events.</p>
-  <md-divider></md-divider>
+  <awc-divider></awc-divider>
   <div style="display: flex; gap: 8px;">
-    <md-button variant="text">Open</md-button>
-    <md-button variant="text">Share</md-button>
+    <awc-button variant="text">Open</awc-button>
+    <awc-button variant="text">Share</awc-button>
   </div>
-</md-card>`}
+</awc-card>`}
   label="Composed content — heading, body, divider, actions"
 />
 
@@ -114,7 +114,7 @@ the media reaches the corners, which is the one piece of plumbing a slot-based
 card would have done for you.
 
 <ComponentDemo
-  html={`<md-card variant="elevated" style="max-inline-size: 400px;">
+  html={`<awc-card variant="elevated" style="max-inline-size: 400px;">
   <img src="https://picsum.photos/seed/complex/400/180" alt="" style="inline-size: calc(100% + 32px); max-inline-size: none; block-size: 180px; object-fit: cover; display: block; margin: -16px -16px 0;">
   <div style="display: flex; align-items: center; gap: 12px;">
     <div style="inline-size: 40px; block-size: 40px; border-radius: 50%; background: var(--md-sys-color-primary-container); display: flex; align-items: center; justify-content: center;">
@@ -129,10 +129,10 @@ card would have done for you.
     A card is a container, not a template — media, a header row, body copy and actions are all just slotted children stacked by the card's own column flexbox.
   </p>
   <div style="display: flex; gap: 8px; justify-content: flex-end;">
-    <md-button variant="outlined">Cancel</md-button>
-    <md-button variant="filled">Share</md-button>
+    <awc-button variant="outlined">Cancel</awc-button>
+    <awc-button variant="filled">Share</awc-button>
   </div>
-</md-card>`}
+</awc-card>`}
   label="A fully composed card"
   storyId="containment-card--complex-content"
 />
@@ -144,18 +144,18 @@ card would have done for you.
 a ripple, and emits `mdClick`.
 
 <ComponentDemo
-  html={`<md-card variant="elevated" interactive aria-label="Open weekly report" style="inline-size: 220px;">
+  html={`<awc-card variant="elevated" interactive aria-label="Open weekly report" style="inline-size: 220px;">
   <h3 style="margin: 0; font-size: 16px;">Weekly report</h3>
   <p style="margin: 0; font-size: 14px;">The whole card is the control.</p>
-</md-card>
-<md-card variant="filled" interactive aria-label="Open monthly report" style="inline-size: 220px;">
+</awc-card>
+<awc-card variant="filled" interactive aria-label="Open monthly report" style="inline-size: 220px;">
   <h3 style="margin: 0; font-size: 16px;">Monthly report</h3>
   <p style="margin: 0; font-size: 14px;">Tab to it, then press Enter.</p>
-</md-card>
-<md-card variant="outlined" interactive aria-label="Open annual report" style="inline-size: 220px;">
+</awc-card>
+<awc-card variant="outlined" interactive aria-label="Open annual report" style="inline-size: 220px;">
   <h3 style="margin: 0; font-size: 16px;">Annual report</h3>
   <p style="margin: 0; font-size: 14px;">Ripple and state layer included.</p>
-</md-card>`}
+</awc-card>`}
   label="Interactive cards — click, or tab and press Enter"
   storyId="containment-card--interactive-cards"
 />
@@ -164,7 +164,7 @@ a ripple, and emits `mdClick`.
 A `button` may not contain focusable content (WAI-ARIA *children
 presentational*), so the card defends itself: when the default slot contains
 its own focusable controls — native controls, elements with an interactive ARIA
-role, or the library's own interactive `md-*` components — the host **silently
+role, or the library's own interactive `awc-*` components — the host **silently
 drops `role="button"` and `tabindex`** and keeps a plain container role. It
 stays mouse-clickable and still ripples, but the keyboard affordance you think
 you added is gone.
@@ -187,16 +187,16 @@ with negative margins, and remember M3's contrast rule: text over a busy image
 needs a scrim or a bounding shape.
 
 <ComponentDemo
-  html={`<md-card variant="elevated" style="inline-size: 300px;">
+  html={`<awc-card variant="elevated" style="inline-size: 300px;">
   <img src="https://picsum.photos/seed/md3card/400/200" alt="" style="inline-size: calc(100% + 32px); max-inline-size: none; block-size: 160px; object-fit: cover; display: block; margin: -16px -16px 0;">
   <h3 style="margin: 0; font-size: 16px;">Mountain pass</h3>
   <p style="margin: 0; font-size: 14px; color: var(--md-sys-color-on-surface-variant);">Text sits below the image, not on it.</p>
-</md-card>
-<md-card variant="outlined" style="inline-size: 300px;">
+</awc-card>
+<awc-card variant="outlined" style="inline-size: 300px;">
   <video muted loop autoplay playsinline preload="auto" aria-label="Sample clip" style="inline-size: calc(100% + 32px); max-inline-size: none; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #000; margin: -16px -16px 0;" src="https://www.w3schools.com/html/mov_bbb.mp4"></video>
   <h3 style="margin: 0; font-size: 16px;">Clip preview</h3>
   <p style="margin: 0; font-size: 14px; color: var(--md-sys-color-on-surface-variant);">A video behaves exactly like an image.</p>
-</md-card>`}
+</awc-card>`}
   label="Image and video media"
   storyId="containment-card--with-image"
 />
@@ -216,18 +216,18 @@ Both only mean anything on an `interactive` (or `drag-enabled`) card — a plain
 container has nothing to disable.
 
 <ComponentDemo
-  html={`<md-card variant="filled" interactive aria-label="Available report" style="inline-size: 200px;">
+  html={`<awc-card variant="filled" interactive aria-label="Available report" style="inline-size: 200px;">
   <h3 style="margin: 0; font-size: 16px;">Enabled</h3>
   <p style="margin: 0; font-size: 14px;">Clickable and focusable.</p>
-</md-card>
-<md-card variant="filled" interactive disabled aria-label="Unavailable report" style="inline-size: 200px;">
+</awc-card>
+<awc-card variant="filled" interactive disabled aria-label="Unavailable report" style="inline-size: 200px;">
   <h3 style="margin: 0; font-size: 16px;">Disabled</h3>
   <p style="margin: 0; font-size: 14px;">Out of the tab order.</p>
-</md-card>
-<md-card variant="filled" interactive soft-disabled aria-label="Locked report" style="inline-size: 200px;">
+</awc-card>
+<awc-card variant="filled" interactive soft-disabled aria-label="Locked report" style="inline-size: 200px;">
   <h3 style="margin: 0; font-size: 16px;">Soft-disabled</h3>
   <p style="margin: 0; font-size: 14px;">Still reachable by keyboard.</p>
-</md-card>`}
+</awc-card>`}
   label="States — try tabbing through them"
   storyId="containment-card--states"
 />
@@ -242,18 +242,18 @@ changes their length. For anything more specific there are
 
 <ComponentDemo
   html={`<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; inline-size: 100%;">
-  <md-card variant="outlined" full-width full-height>
+  <awc-card variant="outlined" full-width full-height>
     <h3 style="margin: 0; font-size: 16px;">Short</h3>
     <p style="margin: 0; font-size: 14px;">One line.</p>
-  </md-card>
-  <md-card variant="outlined" full-width full-height>
+  </awc-card>
+  <awc-card variant="outlined" full-width full-height>
     <h3 style="margin: 0; font-size: 16px;">Longer</h3>
     <p style="margin: 0; font-size: 14px;">Several more words of supporting text that wrap onto extra lines.</p>
-  </md-card>
-  <md-card variant="outlined" full-width full-height>
+  </awc-card>
+  <awc-card variant="outlined" full-width full-height>
     <h3 style="margin: 0; font-size: 16px;">Medium</h3>
     <p style="margin: 0; font-size: 14px;">A middling amount of text.</p>
-  </md-card>
+  </awc-card>
 </div>`}
   label="A grid of equal-height cards"
   storyId="containment-card--card-grid"
@@ -264,18 +264,18 @@ directly:
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap;">
-  <md-card variant="outlined" style="--md-card-width: 220px;">
+  <awc-card variant="outlined" style="--md-card-width: 220px;">
     <h3 style="margin: 0; font-size: 16px;">Fixed width</h3>
     <p style="margin: 0; font-size: 14px;">220px regardless of the container.</p>
-  </md-card>
-  <md-card variant="outlined" style="--md-card-width: 220px; --md-card-height: 160px;">
+  </awc-card>
+  <awc-card variant="outlined" style="--md-card-width: 220px; --md-card-height: 160px;">
     <h3 style="margin: 0; font-size: 16px;">Fixed box</h3>
     <p style="margin: 0; font-size: 14px;">220 × 160, content clipped to fit.</p>
-  </md-card>
-  <md-card variant="outlined" style="--md-card-max-width: 260px;">
+  </awc-card>
+  <awc-card variant="outlined" style="--md-card-max-width: 260px;">
     <h3 style="margin: 0; font-size: 16px;">Capped</h3>
     <p style="margin: 0; font-size: 14px;">Grows with its content up to 260px, then wraps instead of stretching.</p>
-  </md-card>
+  </awc-card>
 </div>`}
   label="Fixed width, fixed box, and a cap"
   storyId="containment-card--width-and-height"
@@ -308,14 +308,14 @@ never picks up the dragged visuals — and a real drag suppresses the click that
 would otherwise follow it.
 
 <ComponentDemo
-  html={`<md-card variant="elevated" drag-enabled style="inline-size: 180px;">
+  html={`<awc-card variant="elevated" drag-enabled style="inline-size: 180px;">
   <h3 style="margin: 0; font-size: 16px;">Tile A</h3>
   <p style="margin: 0; font-size: 14px;">Press and drag.</p>
-</md-card>
-<md-card variant="elevated" drag-enabled style="inline-size: 180px;">
+</awc-card>
+<awc-card variant="elevated" drag-enabled style="inline-size: 180px;">
   <h3 style="margin: 0; font-size: 16px;">Tile B</h3>
   <p style="margin: 0; font-size: 14px;">Let go — it snaps back.</p>
-</md-card>`}
+</awc-card>`}
   label="Drag-enabled tiles — the card follows the pointer, then returns"
   storyId="containment-card--draggable"
 />
@@ -336,24 +336,24 @@ it looks at where the pointer landed and moves the tile in the DOM.
 
 <ComponentDemo
   html={`<div id="card-reorder-strip" style="display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start;">
-  <md-card variant="elevated" drag-enabled data-label="A" style="inline-size: 150px;">
+  <awc-card variant="elevated" drag-enabled data-label="A" style="inline-size: 150px;">
     <h3 style="margin: 0; font-size: 16px;">Tile A</h3>
     <p style="margin: 0; font-size: 14px;">Drag me sideways.</p>
-  </md-card>
-  <md-card variant="elevated" drag-enabled data-label="B" style="inline-size: 150px;">
+  </awc-card>
+  <awc-card variant="elevated" drag-enabled data-label="B" style="inline-size: 150px;">
     <h3 style="margin: 0; font-size: 16px;">Tile B</h3>
     <p style="margin: 0; font-size: 14px;">Drop me on a neighbour.</p>
-  </md-card>
-  <md-card variant="elevated" drag-enabled data-label="C" style="inline-size: 150px;">
+  </awc-card>
+  <awc-card variant="elevated" drag-enabled data-label="C" style="inline-size: 150px;">
     <h3 style="margin: 0; font-size: 16px;">Tile C</h3>
     <p style="margin: 0; font-size: 14px;">The order is real DOM order.</p>
-  </md-card>
+  </awc-card>
 </div>
 <output id="card-reorder-log" style="display:block; margin-block-start:16px; min-block-size:2.4em; white-space:pre-line; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Drag a tile onto one of its neighbours and let go.</output>`}
   htmlForCode={`<div id="strip" style="display: flex; gap: 12px;">
-  <md-card variant="elevated" drag-enabled>Tile A</md-card>
-  <md-card variant="elevated" drag-enabled>Tile B</md-card>
-  <md-card variant="elevated" drag-enabled>Tile C</md-card>
+  <awc-card variant="elevated" drag-enabled>Tile A</awc-card>
+  <awc-card variant="elevated" drag-enabled>Tile B</awc-card>
+  <awc-card variant="elevated" drag-enabled>Tile C</awc-card>
 </div>`}
   script={`
     var strip = root.querySelector('#card-reorder-strip');
@@ -391,9 +391,9 @@ travelled:
 
 <TechnologyTabs
   html={`<div id="strip" style="display: flex; gap: 12px;">
-  <md-card variant="elevated" drag-enabled>Tile A</md-card>
-  <md-card variant="elevated" drag-enabled>Tile B</md-card>
-  <md-card variant="elevated" drag-enabled>Tile C</md-card>
+  <awc-card variant="elevated" drag-enabled>Tile A</awc-card>
+  <awc-card variant="elevated" drag-enabled>Tile B</awc-card>
+  <awc-card variant="elevated" drag-enabled>Tile C</awc-card>
 </div>
 
 <script type="module">
@@ -452,12 +452,12 @@ const TILE_PITCH = 162; // tile inline-size + gap
   selector: 'app-reorderable-tiles',
   template: \`
     <div style="display: flex; gap: 12px;">
-      <md-card
+      <awc-card
         *ngFor="let label of tiles; let i = index"
         variant="elevated"
         drag-enabled
         (mdDragEnd)="move(i, $event)"
-      >{{ label }}</md-card>
+      >{{ label }}</awc-card>
     </div>
   \`,
 })
@@ -490,13 +490,13 @@ function move(from: number, e: CustomEvent<MdCardDragDetail>) {
 
 <template>
   <div style="display: flex; gap: 12px;">
-    <md-card
+    <awc-card
       v-for="(label, i) in tiles"
       :key="label"
       variant="elevated"
       drag-enabled
       @mdDragEnd="move(i, $event)"
-    >{{ label }}</md-card>
+    >{{ label }}</awc-card>
   </div>
 </template>`}
   svelte={`<script lang="ts">
@@ -518,9 +518,9 @@ function move(from: number, e: CustomEvent<MdCardDragDetail>) {
 
 <div style="display: flex; gap: 12px;">
   {#each tiles as label, i (label)}
-    <md-card variant="elevated" drag-enabled on:mdDragEnd={(e) => move(i, e)}>
+    <awc-card variant="elevated" drag-enabled on:mdDragEnd={(e) => move(i, e)}>
       {label}
-    </md-card>
+    </awc-card>
   {/each}
 </div>`}
 />
@@ -555,14 +555,14 @@ right-hand tile and click the left-hand card:
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start;">
-  <md-card id="card-ev-click" variant="elevated" interactive aria-label="Open weekly report" style="inline-size: 200px;">
+  <awc-card id="card-ev-click" variant="elevated" interactive aria-label="Open weekly report" style="inline-size: 200px;">
     <h3 style="margin: 0; font-size: 16px;">Click me</h3>
     <p style="margin: 0; font-size: 14px;">Or tab here and press Enter.</p>
-  </md-card>
-  <md-card id="card-ev-tile" variant="elevated" drag-enabled style="inline-size: 200px;">
+  </awc-card>
+  <awc-card id="card-ev-tile" variant="elevated" drag-enabled style="inline-size: 200px;">
     <h3 style="margin: 0; font-size: 16px;">Drag me</h3>
     <p style="margin: 0; font-size: 14px;">Past 5px, then the trio fires.</p>
-  </md-card>
+  </awc-card>
 </div>
 <output id="card-ev-log" style="display:block; margin-block-start:16px; min-block-size:4.2em; white-space:pre-line; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">One listener on the wrapper is logging both cards.</output>`}
   script={`
@@ -596,10 +596,10 @@ right-hand tile and click the left-hand card:
     });
   `}
   label="One delegated listener catches both cards"
-  htmlCode={`<md-card id="report" variant="elevated" interactive aria-label="Open weekly report">
+  htmlCode={`<awc-card id="report" variant="elevated" interactive aria-label="Open weekly report">
   <h3>Weekly report</h3>
   <p>Generated 2 hours ago.</p>
-</md-card>
+</awc-card>
 
 <script type="module">
   const card = document.getElementById('report');
@@ -633,7 +633,7 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-report-card',
   template: \`
-    <md-card
+    <awc-card
       variant="elevated"
       interactive
       aria-label="Open weekly report"
@@ -641,7 +641,7 @@ import { Router } from '@angular/router';
     >
       <h3>Weekly report</h3>
       <p>Generated 2 hours ago.</p>
-    </md-card>
+    </awc-card>
   \`,
 })
 export class ReportCardComponent {
@@ -663,7 +663,7 @@ function open(e: CustomEvent<MouseEvent>) {
 </script>
 
 <template>
-  <md-card
+  <awc-card
     variant="elevated"
     interactive
     aria-label="Open weekly report"
@@ -671,7 +671,7 @@ function open(e: CustomEvent<MouseEvent>) {
   >
     <h3>Weekly report</h3>
     <p>Generated 2 hours ago.</p>
-  </md-card>
+  </awc-card>
 </template>`}
   svelte={`<script lang="ts">
   import { goto } from '$app/navigation';
@@ -682,7 +682,7 @@ function open(e: CustomEvent<MouseEvent>) {
   }
 </script>
 
-<md-card
+<awc-card
   variant="elevated"
   interactive
   aria-label="Open weekly report"
@@ -690,7 +690,7 @@ function open(e: CustomEvent<MouseEvent>) {
 >
   <h3>Weekly report</h3>
   <p>Generated 2 hours ago.</p>
-</md-card>`}
+</awc-card>`}
 />
 
 ## API Reference
@@ -721,26 +721,26 @@ than nesting focusables inside a `button`. The third is skipped entirely; the
 fourth still takes focus and announces its disabled visuals.
 
 <ComponentDemo
-  html={`<md-card variant="outlined" interactive aria-label="Open the weekly report" style="inline-size: 220px;">
+  html={`<awc-card variant="outlined" interactive aria-label="Open the weekly report" style="inline-size: 220px;">
   <h3 style="margin: 0; font-size: 16px;">Card is the control</h3>
   <p style="margin: 0; font-size: 14px;">role=button, one tab stop, Enter activates.</p>
-</md-card>
-<md-card variant="outlined" interactive style="inline-size: 220px;">
+</awc-card>
+<awc-card variant="outlined" interactive style="inline-size: 220px;">
   <h3 style="margin: 0; font-size: 16px;">Card holds controls</h3>
   <p style="margin: 0; font-size: 14px;">The buttons are the tab stops.</p>
   <div style="display: flex; gap: 8px;">
-    <md-button variant="text">Open</md-button>
-    <md-button variant="text">Share</md-button>
+    <awc-button variant="text">Open</awc-button>
+    <awc-button variant="text">Share</awc-button>
   </div>
-</md-card>
-<md-card variant="outlined" interactive disabled aria-label="Report unavailable" style="inline-size: 220px;">
+</awc-card>
+<awc-card variant="outlined" interactive disabled aria-label="Report unavailable" style="inline-size: 220px;">
   <h3 style="margin: 0; font-size: 16px;">disabled</h3>
   <p style="margin: 0; font-size: 14px;">Out of the tab order entirely.</p>
-</md-card>
-<md-card variant="outlined" interactive soft-disabled aria-label="Report locked" style="inline-size: 220px;">
+</awc-card>
+<awc-card variant="outlined" interactive soft-disabled aria-label="Report locked" style="inline-size: 220px;">
   <h3 style="margin: 0; font-size: 16px;">soft-disabled</h3>
   <p style="margin: 0; font-size: 14px;">Still focusable, so still discoverable.</p>
-</md-card>`}
+</awc-card>`}
   label="Keyboard and screen-reader behaviour"
   storyId="containment-card--accessibility"
 />
@@ -763,7 +763,7 @@ See [RTL](/behaviour/rtl/).
 
 ```html
 <div dir="rtl">
-  <md-card variant="outlined">…</md-card>
+  <awc-card variant="outlined">…</awc-card>
 </div>
 ```
 
@@ -773,35 +773,35 @@ The same composed card in both directions. Only `dir` changes between the rows:
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:start;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr" style="display:flex;gap:16px;flex-wrap:wrap;">
-    <md-card variant="outlined" style="inline-size: 260px;">
+    <awc-card variant="outlined" style="inline-size: 260px;">
       <h3 style="margin: 0; font-size: 16px;">Weekly report</h3>
       <p style="margin: 0; font-size: 14px;">Padding, gap and flow are logical, so the card mirrors on its own.</p>
-      <md-divider></md-divider>
+      <awc-divider></awc-divider>
       <div style="display: flex; gap: 8px; justify-content: flex-end;">
-        <md-button variant="text">Cancel</md-button>
-        <md-button variant="filled">Save</md-button>
+        <awc-button variant="text">Cancel</awc-button>
+        <awc-button variant="filled">Save</awc-button>
       </div>
-    </md-card>
-    <md-card variant="elevated" interactive aria-label="Open weekly report" style="inline-size: 200px;">
+    </awc-card>
+    <awc-card variant="elevated" interactive aria-label="Open weekly report" style="inline-size: 200px;">
       <h3 style="margin: 0; font-size: 16px;">Clickable</h3>
       <p style="margin: 0; font-size: 14px;">Same behaviour in either direction.</p>
-    </md-card>
+    </awc-card>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" style="display:flex;gap:16px;flex-wrap:wrap;">
-    <md-card variant="outlined" style="inline-size: 260px;">
+    <awc-card variant="outlined" style="inline-size: 260px;">
       <h3 style="margin: 0; font-size: 16px;">التقرير الأسبوعي</h3>
       <p style="margin: 0; font-size: 14px;">الحشو والتدفق منطقيان، لذا تنعكس البطاقة تلقائيًا.</p>
-      <md-divider></md-divider>
+      <awc-divider></awc-divider>
       <div style="display: flex; gap: 8px; justify-content: flex-end;">
-        <md-button variant="text">إلغاء</md-button>
-        <md-button variant="filled">حفظ</md-button>
+        <awc-button variant="text">إلغاء</awc-button>
+        <awc-button variant="filled">حفظ</awc-button>
       </div>
-    </md-card>
-    <md-card variant="elevated" interactive aria-label="فتح التقرير الأسبوعي" style="inline-size: 200px;">
+    </awc-card>
+    <awc-card variant="elevated" interactive aria-label="فتح التقرير الأسبوعي" style="inline-size: 200px;">
       <h3 style="margin: 0; font-size: 16px;">قابلة للنقر</h3>
       <p style="margin: 0; font-size: 14px;">نفس السلوك في الاتجاهين.</p>
-    </md-card>
+    </awc-card>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl"
@@ -821,25 +821,25 @@ action row's CSS differs:
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:start;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">correct</span>
   <div dir="rtl" style="display:flex;gap:16px;flex-wrap:wrap;">
-    <md-card variant="outlined" style="inline-size: 280px;">
+    <awc-card variant="outlined" style="inline-size: 280px;">
       <h3 style="margin: 0; font-size: 16px;">حفظ التغييرات</h3>
       <p style="margin: 0; font-size: 14px;">justify-content: flex-end — الأزرار على الحافة اللاحقة.</p>
       <div style="display: flex; gap: 8px; justify-content: flex-end;">
-        <md-button variant="text">إلغاء</md-button>
-        <md-button variant="filled">حفظ</md-button>
+        <awc-button variant="text">إلغاء</awc-button>
+        <awc-button variant="filled">حفظ</awc-button>
       </div>
-    </md-card>
+    </awc-card>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">wrong</span>
   <div dir="rtl" style="display:flex;gap:16px;flex-wrap:wrap;">
-    <md-card variant="outlined" style="inline-size: 280px;">
+    <awc-card variant="outlined" style="inline-size: 280px;">
       <h3 style="margin: 0; font-size: 16px;">حفظ التغييرات</h3>
       <p style="margin: 0; font-size: 14px;">justify-content: right — الأزرار على الحافة الأمامية.</p>
       <div style="display: flex; gap: 8px; justify-content: right;">
-        <md-button variant="text">إلغاء</md-button>
-        <md-button variant="filled">حفظ</md-button>
+        <awc-button variant="text">إلغاء</awc-button>
+        <awc-button variant="filled">حفظ</awc-button>
       </div>
-    </md-card>
+    </awc-card>
   </div>
 </div>`}
   label="Action-row alignment — flex-end vs right, both under dir=rtl"
@@ -861,15 +861,15 @@ jump:
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
-  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;"><md-card variant="outlined" style="inline-size: 200px;"><h3 style="margin: 0; font-size: 15px;">Weekly report</h3><p style="margin: 0;">Generated 2 hours ago.</p></md-card><md-card variant="filled" style="inline-size: 200px;"><h3 style="margin: 0; font-size: 15px;">Weekly report</h3><p style="margin: 0;">Generated 2 hours ago.</p></md-card></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;"><awc-card variant="outlined" style="inline-size: 200px;"><h3 style="margin: 0; font-size: 15px;">Weekly report</h3><p style="margin: 0;">Generated 2 hours ago.</p></awc-card><awc-card variant="filled" style="inline-size: 200px;"><h3 style="margin: 0; font-size: 15px;">Weekly report</h3><p style="margin: 0;">Generated 2 hours ago.</p></awc-card></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
-  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;"><md-card variant="outlined" density="-1" style="inline-size: 200px;"><h3 style="margin: 0; font-size: 15px;">Weekly report</h3><p style="margin: 0;">Generated 2 hours ago.</p></md-card><md-card variant="filled" density="-1" style="inline-size: 200px;"><h3 style="margin: 0; font-size: 15px;">Weekly report</h3><p style="margin: 0;">Generated 2 hours ago.</p></md-card></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;"><awc-card variant="outlined" density="-1" style="inline-size: 200px;"><h3 style="margin: 0; font-size: 15px;">Weekly report</h3><p style="margin: 0;">Generated 2 hours ago.</p></awc-card><awc-card variant="filled" density="-1" style="inline-size: 200px;"><h3 style="margin: 0; font-size: 15px;">Weekly report</h3><p style="margin: 0;">Generated 2 hours ago.</p></awc-card></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;"><md-card variant="outlined" density="-2" style="inline-size: 200px;"><h3 style="margin: 0; font-size: 15px;">Weekly report</h3><p style="margin: 0;">Generated 2 hours ago.</p></md-card><md-card variant="filled" density="-2" style="inline-size: 200px;"><h3 style="margin: 0; font-size: 15px;">Weekly report</h3><p style="margin: 0;">Generated 2 hours ago.</p></md-card></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;"><awc-card variant="outlined" density="-2" style="inline-size: 200px;"><h3 style="margin: 0; font-size: 15px;">Weekly report</h3><p style="margin: 0;">Generated 2 hours ago.</p></awc-card><awc-card variant="filled" density="-2" style="inline-size: 200px;"><h3 style="margin: 0; font-size: 15px;">Weekly report</h3><p style="margin: 0;">Generated 2 hours ago.</p></awc-card></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
-  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;"><md-card variant="outlined" density="-3" style="inline-size: 200px;"><h3 style="margin: 0; font-size: 15px;">Weekly report</h3><p style="margin: 0;">Generated 2 hours ago.</p></md-card><md-card variant="filled" density="-3" style="inline-size: 200px;"><h3 style="margin: 0; font-size: 15px;">Weekly report</h3><p style="margin: 0;">Generated 2 hours ago.</p></md-card></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;"><awc-card variant="outlined" density="-3" style="inline-size: 200px;"><h3 style="margin: 0; font-size: 15px;">Weekly report</h3><p style="margin: 0;">Generated 2 hours ago.</p></awc-card><awc-card variant="filled" density="-3" style="inline-size: 200px;"><h3 style="margin: 0; font-size: 15px;">Weekly report</h3><p style="margin: 0;">Generated 2 hours ago.</p></awc-card></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;"><md-card variant="outlined" density="-4" style="inline-size: 200px;"><h3 style="margin: 0; font-size: 15px;">Weekly report</h3><p style="margin: 0;">Generated 2 hours ago.</p></md-card><md-card variant="filled" density="-4" style="inline-size: 200px;"><h3 style="margin: 0; font-size: 15px;">Weekly report</h3><p style="margin: 0;">Generated 2 hours ago.</p></md-card></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;"><awc-card variant="outlined" density="-4" style="inline-size: 200px;"><h3 style="margin: 0; font-size: 15px;">Weekly report</h3><p style="margin: 0;">Generated 2 hours ago.</p></awc-card><awc-card variant="filled" density="-4" style="inline-size: 200px;"><h3 style="margin: 0; font-size: 15px;">Weekly report</h3><p style="margin: 0;">Generated 2 hours ago.</p></awc-card></div>
 </div>`}
   label="Density 0 through -4 — padding, gap and type taper; the 12px radius holds"
 />
@@ -888,22 +888,22 @@ can set its own `density`, which wins over the rung it inherited:
 
 <ComponentDemo
   html={`<div dir="rtl" data-density="-2" style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;">
-  <md-card variant="outlined" style="inline-size: 220px;">
+  <awc-card variant="outlined" style="inline-size: 220px;">
     <h3 style="margin: 0; font-size: 16px;">كثافة موروثة</h3>
     <p style="margin: 0;">حشو أضيق من الحاوية.</p>
     <div style="display: flex; gap: 8px; justify-content: flex-end;">
-      <md-button variant="text">إلغاء</md-button>
-      <md-button variant="filled">حفظ</md-button>
+      <awc-button variant="text">إلغاء</awc-button>
+      <awc-button variant="filled">حفظ</awc-button>
     </div>
-  </md-card>
-  <md-card variant="elevated" interactive aria-label="بطاقة قابلة للنقر" style="inline-size: 220px;">
+  </awc-card>
+  <awc-card variant="elevated" interactive aria-label="بطاقة قابلة للنقر" style="inline-size: 220px;">
     <h3 style="margin: 0; font-size: 16px;">قابلة للنقر</h3>
     <p style="margin: 0;">نفس الرونغ، مع طبقة الحالة.</p>
-  </md-card>
-  <md-card variant="outlined" density="-4" style="inline-size: 220px;">
+  </awc-card>
+  <awc-card variant="outlined" density="-4" style="inline-size: 220px;">
     <h3 style="margin: 0; font-size: 16px;">رونغ محلي ‎-4</h3>
     <p style="margin: 0;">الرونغ المحلي يتجاوز الموروث.</p>
-  </md-card>
+  </awc-card>
 </div>`}
   label="dir=rtl with data-density=-2, and one card overriding to -4"
 />
@@ -939,14 +939,14 @@ shows a translated set). Translated text changes card height; in a grid, prefer
 | `--md-card-padding` / `--md-card-gap` | Internal spacing | 16px / 8px |
 
 <ComponentDemo
-  html={`<md-card variant="filled" style="inline-size: 220px; --md-card-container-shape: 4px; --md-card-padding: 24px;">
+  html={`<awc-card variant="filled" style="inline-size: 220px; --md-card-container-shape: 4px; --md-card-padding: 24px;">
   <h3 style="margin: 0; font-size: 16px;">Squared off</h3>
   <p style="margin: 0; font-size: 14px;">4px radius, 24px padding.</p>
-</md-card>
-<md-card variant="outlined" style="inline-size: 220px; --md-card-outline-color: var(--md-sys-color-primary); --md-card-outline-width: 2px;">
+</awc-card>
+<awc-card variant="outlined" style="inline-size: 220px; --md-card-outline-color: var(--md-sys-color-primary); --md-card-outline-width: 2px;">
   <h3 style="margin: 0; font-size: 16px;">Primary outline</h3>
   <p style="margin: 0; font-size: 14px;">2px primary border.</p>
-</md-card>`}
+</awc-card>`}
   label="Themed instances"
   storyId="containment-card--custom-css"
 />
@@ -964,21 +964,21 @@ cannot express: a gradient state layer, a dashed or thicker outline.
   .card-parts-b::part(state-layer) { background: linear-gradient(135deg, var(--md-sys-color-primary), var(--md-sys-color-tertiary)); opacity: .18; }
 </style>
 <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-  <md-card variant="outlined" class="card-parts-a" style="inline-size: 220px;">
+  <awc-card variant="outlined" class="card-parts-a" style="inline-size: 220px;">
     <h3 style="margin: 0; font-size: 16px;">Dashed outline</h3>
     <p style="margin: 0; font-size: 14px;">::part(outline) restyled.</p>
-  </md-card>
-  <md-card variant="filled" interactive class="card-parts-b" style="inline-size: 220px;">
+  </awc-card>
+  <awc-card variant="filled" interactive class="card-parts-b" style="inline-size: 220px;">
     <h3 style="margin: 0; font-size: 16px;">Gradient state layer</h3>
     <p style="margin: 0; font-size: 14px;">Hover me — ::part(state-layer).</p>
-  </md-card>
+  </awc-card>
 </div>`}
   label="::part() overrides"
   storyId="containment-card--css-parts"
 />
 
 ```css
-md-card::part(outline) {
+awc-card::part(outline) {
   border-style: dashed;
 }
 ```
@@ -986,14 +986,14 @@ md-card::part(outline) {
 
 ## Related
 
-[`md-list`](/components/list/) ·
-[`md-list-item`](/components/list/#the-row--md-list-item) ·
-[`md-dialog`](/components/dialog/) ·
-[`md-accordion`](/components/accordion/) ·
-[`md-divider`](/components/divider/) ·
-[`md-button`](/components/button/) ·
-[`md-ripple`](/components/ripple/)
+[`awc-list`](/components/list/) ·
+[`awc-list-item`](/components/list/#the-row--md-list-item) ·
+[`awc-dialog`](/components/dialog/) ·
+[`awc-accordion`](/components/accordion/) ·
+[`awc-divider`](/components/divider/) ·
+[`awc-button`](/components/button/) ·
+[`awc-ripple`](/components/ripple/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-card" />
+<LLMContext tag="awc-card" />

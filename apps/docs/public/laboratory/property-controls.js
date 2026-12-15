@@ -83,7 +83,7 @@ function resolve(type, definitions, visited = new Set()) {
 /** The choices of a literal editor are actual JS values, not their labels. */
 function genericPropertyEditor(component = {}, prop = {}, value) {
   const type = typeText(prop.type), definitions = component.dataTypes || [];
-  if (component.tag === 'md-meter' && prop.name === 'formatOptions') return {
+  if (component.tag === 'awc-meter' && prop.name === 'formatOptions') return {
     kind: 'json', type, optional: true, schema: [{ kind: 'object' }],
     validate: normalizeMeterFormatOptions,
     note: 'Leave blank for a localized percentage of the range. {} formats the raw clamped number. Supports Intl number, currency and unit options; locale uses the separate locale property.',
@@ -169,6 +169,6 @@ export function parsePropertyInput(editor, raw, checked) {
 /** Explain dependencies without altering the component's public semantics. */
 export function propertyEditor(component = {}, prop = {}, value) {
   const editor = genericPropertyEditor(component, prop, value);
-  const note = component.tag === 'md-table' && TABLE_PROPERTY_NOTES[prop.name];
+  const note = component.tag === 'awc-table' && TABLE_PROPERTY_NOTES[prop.name];
   return note ? { ...editor, note: [note, editor.note].filter(Boolean).join(' ') } : editor;
 }

@@ -32,8 +32,8 @@ export function Composer({
   const [audience, setAudience] = useState<Audience>('friends');
   const bodyRef = useRef<HTMLElement | null>(null);
 
-  /* `md-text-field`'s `mdInput` detail IS the bare string — unlike
-     `md-search`, which carries `{ value }`. Two components, two shapes. */
+  /* `awc-text-field`'s `mdInput` detail IS the bare string — unlike
+     `awc-search`, which carries `{ value }`. Two components, two shapes. */
   useCustomEvent<CustomEvent<string>>(bodyRef, 'mdInput', (event) =>
     setBody(String(event.detail ?? '')),
   );
@@ -71,7 +71,7 @@ export function Composer({
         </span>
       </div>
 
-      <md-text-field
+      <awc-text-field
         ref={bodyRef}
         variant="outlined"
         label={t('community.panel.compose')}
@@ -86,7 +86,7 @@ export function Composer({
             sentence of explanation, and a select hides the explanations behind
             the one that happens to be chosen. */}
         {AUDIENCES.map((option) => (
-          <md-chip
+          <awc-chip
             key={option.value}
             variant="filter"
             appearance="outlined"
@@ -97,10 +97,10 @@ export function Composer({
           />
         ))}
         <span className="composer__spacer" />
-        <md-button variant="text" onClick={() => { setOpen(false); setBody(''); }}>
+        <awc-button variant="text" onClick={() => { setOpen(false); setBody(''); }}>
           {t('community.action.cancel')}
-        </md-button>
-        <md-button
+        </awc-button>
+        <awc-button
           variant="filled"
           icon="send"
           soft-disabled={body.trim() === '' || undefined}
@@ -115,7 +115,7 @@ export function Composer({
           }}
         >
           {t('community.action.post')}
-        </md-button>
+        </awc-button>
       </div>
     </div>
   );

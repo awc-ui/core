@@ -24,7 +24,7 @@ function inspectComponents(): Entry[] {
   const entries = new Map<string, Entry>();
   for (const element of document.querySelectorAll(".shell *")) {
     if (
-      !element.localName.startsWith("md-") ||
+      !element.localName.startsWith("awc-") ||
       !customElements.get(element.localName) ||
       element.closest("[data-component-lens]")
     )
@@ -93,7 +93,7 @@ watchLifecycle(() => {
     const snapshot = inspectComponents();
     setEntries(snapshot);
     setSelected(
-      snapshot.find((entry) => entry.tag === "md-button")?.tag ??
+      snapshot.find((entry) => entry.tag === "awc-button")?.tag ??
         snapshot[0]?.tag ??
         "",
     );
@@ -108,12 +108,12 @@ const current = computed(() =>
   entries.value.find((entry) => entry.tag === selected.value),
 );
 const componentName = (tag: string) => {
-  const name = tag.slice(3).replace(/-/g, " ");
+  const name = tag.slice(4).replace(/-/g, " ");
   return name[0].toUpperCase() + name.slice(1);
 };
 const componentSearch = (entry: Entry) => {
   const live = LIVE_COMPONENTS.find(
-    (item) => item.id === "awc:" + entry.tag.slice(3),
+    (item) => item.id === "awc:" + entry.tag.slice(4),
   );
   return pictorSearchText(
     [
@@ -198,7 +198,7 @@ const { navigator } = globalThis;
               :tabindex="0"
             ><code><template v-if="current.markup.length > 5000">{{ `${current.markup.slice(0, 5000)}\n… ${t('Preview truncated; copy includes the complete element.')}` }}</template><template v-else>{{ current.markup }}</template></code></pre>
             <div class="component-lens__actions">
-              <md-button
+              <awc-button
                 variant="tonal"
                 icon="content_copy"
                 @click="
@@ -213,19 +213,19 @@ const { navigator } = globalThis;
                     }
                   }
                 "
-                >{{ t("Copy HTML") }}</md-button
-              ><md-button
+                >{{ t("Copy HTML") }}</awc-button
+              ><awc-button
                 variant="text"
                 icon="open_in_new"
                 target="_blank"
                 rel="noopener noreferrer"
                 v-awc="{
                   props: {
-                    href: `https://awc-ui.dev/components/${current.tag.slice(3)}/`,
+                    href: `https://awc-ui.dev/components/${current.tag.slice(4)}/`,
                   },
                   on: {},
                 }"
-                >{{ t("Component API") }}</md-button
+                >{{ t("Component API") }}</awc-button
               >
             </div>
             <span role="status">{{ t(copyStatus) }}</span>
@@ -243,9 +243,9 @@ const { navigator } = globalThis;
         >
       </div>
       <template #actions
-        ><md-button variant="text" @click="() => setOpen(false)">{{
+        ><awc-button variant="text" @click="() => setOpen(false)">{{
           t("Back to Pictor")
-        }}</md-button></template
+        }}</awc-button></template
       ></StudioDialog
     >
   </div>

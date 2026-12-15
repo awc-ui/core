@@ -2,9 +2,12 @@
 // Data only: per tag, the ownership mode, the binding, each property's ownership class, the Core value null stands
 // for on each enum property that has one, each event's class (or deferred), each slot's parameter, and the class,
 // attribute, and inline declaration names the Library script never writes on the Core element (a trailing * marks a prefix).
+export const coreComponentTags = ["awc-tab","awc-tabs"] as const;
 export const metadata = {
-  "md-tab": {
+  "awc-tab": {
     mode: "registration-only",
+    parent: "awc-tabs",
+    discovery: "direct",
     binding: null,
     properties: {
       active: "parent-owned",
@@ -20,26 +23,26 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-tab", "md-tab--*", "sc-md-*"],
+      classes: ["hydrated", "md-tab", "md-tab--*", "sc-awc-*"],
       attributes: ["active", "badge", "controls", "density", "disabled", "icon", "inline-icon", "label", "variant", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-tabs": {
+  "awc-tabs": {
     mode: "shell",
-    binding: null,
+    binding: { property: "activeTabIndex", event: "mdTabChange", wire: "number" },
     properties: {
-      activeTabIndex: "consumer",
+      activeTabIndex: "bound",
     },
     falsy: {
     },
     events: {
-      mdTabChange: { class: "command", bubbles: true, composed: true, cancel: "none" },
+      mdTabChange: { class: "value", bubbles: true, composed: true, cancel: "none" },
     },
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-tabs", "md-tabs--*", "sc-md-*"],
+      classes: ["hydrated", "md-tabs", "md-tabs--*", "sc-awc-*"],
       attributes: ["active-tab-index", "aria-label", "divider", "tab-width", "variant", "width", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },

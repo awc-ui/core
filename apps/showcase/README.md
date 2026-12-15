@@ -61,7 +61,7 @@ inside an app, it belongs in the kit instead.
 
 **And the same rule applies to the rendered document.** React is the reference,
 and `pnpm verify:showcase-parity` diffs every other build against it on every
-screen — the visible text, the census of `md-*` elements, the live row count,
+screen — the visible text, the census of `awc-*` elements, the live row count,
 whether a pagination control exists. A build that renders the whole book where
 React renders a page of ten, or three stress scenarios where React renders one,
 fails. It is worth being strict about: those divergences each looked like a

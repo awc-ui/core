@@ -29,7 +29,7 @@ enum NativeFabCases {
             check(palette.container == (variant == "surface" ? (lowered ? "surface-container-low":"surface-container-high"):variant),"\(variant) lowered palette source role")
             check(palette.ink == (variant == "surface" ? "primary":"on-"+variant),"\(variant) actual foreground role")
         }}
-        var node=AWCNode(id:"fab",tag:"md-fab",properties:["icon":"add"],children:[.text(" ",slot:"icon")])
+        var node=AWCNode(id:"fab",tag:"awc-fab",properties:["icon":"add"],children:[.text(" ",slot:"icon")])
         check(AWCNativeFabSlots(node:node,properties:node.properties,menuIcon:nil).glyph == "add","Raw whitespace text does not count as assigned element")
         for text in [""," ","X"] {
             node=try! AWCPreviewSlots.applying(["icon":text],to:node)

@@ -1,4 +1,4 @@
-# Binding to the `md-*` elements from Angular
+# Binding to the `awc-*` elements from Angular
 
 The house rules, carried over from the credit-risk Angular build, plus the
 wealth-specific traps the React reference build documents. Read this before
@@ -14,7 +14,7 @@ React (which only maps known DOM events) and Vue (whose `@mdSortChange`
 hyphenates to `md-sort-change` and silently listens for an event that is never
 emitted). Read the payload as `(event as CustomEvent<T>).detail`.
 
-The ONE exception is the capture phase: `md-navigation-tab` reads
+The ONE exception is the capture phase: `awc-navigation-tab` reads
 `event.defaultPrevented` before it acts, and Angular templates cannot attach a
 capture-phase listener — see `bar.component.ts` for the `ngAfterViewInit`
 pattern. Nothing else in this app needs it.
@@ -29,7 +29,7 @@ element upgraded, and hands them to the component when it does. So in this
 build — which renders nowhere but the browser — either spelling would put the
 right thing on the screen. It is still the attribute form everywhere because
 **the parity check reads attributes**: `scripts/verify-showcase-parity.mjs`
-fingerprints every `md-*` element by tag plus a hand-picked list of attributes
+fingerprints every `awc-*` element by tag plus a hand-picked list of attributes
 and compares the sequence against the React reference build. A property that
 Stencil does not reflect back is invisible to `getAttribute`, so property
 bindings would empty out the fingerprint and fail the comparison on every
@@ -46,7 +46,7 @@ For attributes whose mere presence is the signal — `disabled` on a
 form-associated element above all — bind `''` or `null`, never a boolean:
 
 ```html
-<md-table-cell head [attr.numeric]="isNumeric ? '' : null">
+<awc-table-cell head [attr.numeric]="isNumeric ? '' : null">
 ```
 
 `disabled="false"` is a disabled button that looks enabled: the platform
@@ -56,8 +56,8 @@ helper.
 
 ## Object props are the exception
 
-`series`, `data`, `nodes`, `items`, `value` on `md-multi-select` /
-`md-transfer-list` / `md-autocomplete`, `getLabel` on `md-rating`, and every
+`series`, `data`, `nodes`, `items`, `value` on `awc-multi-select` /
+`awc-transfer-list` / `awc-autocomplete`, `getLabel` on `awc-rating`, and every
 `valueFormatter` have no attribute form at all, so they stay property
 bindings — `[series]="series"`. Being property bindings, they are dirty-checked
 by REFERENCE, which is why `ShowcaseComponent.memo()` exists: an object literal
@@ -66,7 +66,7 @@ handed a fresh `series` redraws its plot. Build them in `memo('key', () => …)`
 — keyed per locale, because `valueFormatter` closes over the translator and
 must be re-created when the language changes.
 
-`md-pie-chart` takes `data`, NOT `series` — the one member of the chart family
+`awc-pie-chart` takes `data`, NOT `series` — the one member of the chart family
 with a different shape.
 
 ## Wealth-specific traps (from the React reference, `Shell.tsx`/screens)
@@ -75,14 +75,14 @@ with a different shape.
   class list wipes Stencil's `hydrated` flag and the element goes
   `visibility: hidden` permanently. A CHANGING selected state rides on a
   `data-*` attribute (`[attr.data-selected]`); a constant `class="…"` is safe.
-- **Element ids are literals, unique per document.** `md-menu` resolves its
+- **Element ids are literals, unique per document.** `awc-menu` resolves its
   `anchor` with `getElementById`; render a screen's content once, never twice.
-- **Popups (`md-menu`, `md-search`'s panel) never inside `md-card`;** never
-  render `md-menu` open in initial markup; one snackbar per screen with
+- **Popups (`awc-menu`, `awc-search`'s panel) never inside `awc-card`;** never
+  render `awc-menu` open in initial markup; one snackbar per screen with
   `class="wealth-snackbar"`; one dialog max, never nested (the date/time
   pickers are modals themselves).
-- **Uncontrolled fields stay uncontrolled.** `md-text-field` / `md-search` /
-  `md-number-field` own their value; never bind the value back each pass —
+- **Uncontrolled fields stay uncontrolled.** `awc-text-field` / `awc-search` /
+  `awc-number-field` own their value; never bind the value back each pass —
   clear them imperatively via `@ViewChild` (`element.value = ''`), which is
   also the credit-risk reset idiom.
 - **`mdClose` neither bubbles nor composes** (menus, snackbars): listen on the

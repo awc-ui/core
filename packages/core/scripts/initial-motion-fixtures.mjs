@@ -2,65 +2,65 @@ const image = 'data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%2
 
 export const interactionFixture = `
   <section>
-    <md-button id="button-default">Default</md-button>
-    <md-button id="button-filled" variant="filled">Filled</md-button>
-    <md-button id="button-selected" toggle selected>Selected</md-button>
-    <md-checkbox id="check" aria-label="Agree"></md-checkbox>
-    <md-checkbox id="check-on" checked aria-label="Checked"></md-checkbox>
-    <md-checkbox id="check-mixed" indeterminate aria-label="Mixed"></md-checkbox>
-    <md-button-group variant="standard" aria-label="Sort options">
-      <md-button id="group-first">Name</md-button><md-button>Date</md-button>
-    </md-button-group>
+    <awc-button id="button-default">Default</awc-button>
+    <awc-button id="button-filled" variant="filled">Filled</awc-button>
+    <awc-button id="button-selected" toggle selected>Selected</awc-button>
+    <awc-checkbox id="check" aria-label="Agree"></awc-checkbox>
+    <awc-checkbox id="check-on" checked aria-label="Checked"></awc-checkbox>
+    <awc-checkbox id="check-mixed" indeterminate aria-label="Mixed"></awc-checkbox>
+    <awc-button-group variant="standard" aria-label="Sort options">
+      <awc-button id="group-first">Name</awc-button><awc-button>Date</awc-button>
+    </awc-button-group>
   </section>
   <section>
-    <md-list selection-mode="single-select" aria-label="Photos">
-      <md-list-item id="list-selected" selected leading-image="${image}">Selected photo</md-list-item>
-      <md-list-item>Another photo</md-list-item>
-    </md-list>
-    <md-table-toolbar id="toolbar-selected" num-selected="3"></md-table-toolbar>
-    <md-skeleton id="skeleton-none" animation="none" width="100px" height="30px"></md-skeleton>
+    <awc-list selection-mode="single-select" aria-label="Photos">
+      <awc-list-item id="list-selected" selected leading-image="${image}">Selected photo</awc-list-item>
+      <awc-list-item>Another photo</awc-list-item>
+    </awc-list>
+    <awc-table-toolbar id="toolbar-selected" num-selected="3"></awc-table-toolbar>
+    <awc-skeleton id="skeleton-none" animation="none" width="100px" height="30px"></awc-skeleton>
   </section>
 `;
 
 export const publicMotionFixture = `
   <section>
     <button id="snapshot-trigger" type="button">Apply snapshot</button>
-    <md-text-field id="snapshot-field" class="consumer-field" label="Name"></md-text-field>
-    <md-button-group id="snapshot-owner" variant="connected" aria-label="Sort options">
-      <md-button id="snapshot-child" variant="filled">Name</md-button>
-      <md-button variant="filled">Date</md-button>
-    </md-button-group>
+    <awc-text-field id="snapshot-field" class="consumer-field" label="Name"></awc-text-field>
+    <awc-button-group id="snapshot-owner" variant="connected" aria-label="Sort options">
+      <awc-button id="snapshot-child" variant="filled">Name</awc-button>
+      <awc-button variant="filled">Date</awc-button>
+    </awc-button-group>
   </section>
 `;
 
 export const ambientFixture = `
   <section>
-    <md-loading-indicator id="loading" label="Loading items"></md-loading-indicator>
-    <md-progress-indicator id="progress-indeterminate" variant="circular" indeterminate></md-progress-indicator>
-    <md-skeleton id="skeleton-pulse" animation="pulse" width="100px" height="18px"></md-skeleton>
-    <md-skeleton id="skeleton-wave" animation="wave" width="100px" height="18px"></md-skeleton>
-    <md-status-dot id="live" state="online" inline live label="Live"></md-status-dot>
+    <awc-loading-indicator id="loading" label="Loading items"></awc-loading-indicator>
+    <awc-progress-indicator id="progress-indeterminate" variant="circular" indeterminate></awc-progress-indicator>
+    <awc-skeleton id="skeleton-pulse" animation="pulse" width="100px" height="18px"></awc-skeleton>
+    <awc-skeleton id="skeleton-wave" animation="wave" width="100px" height="18px"></awc-skeleton>
+    <awc-status-dot id="live" state="online" inline live label="Live"></awc-status-dot>
   </section>
 `;
 
 export const externalSearchFixture = `
   <button id="overlay-anchor" type="button">Search contacts</button>
-  <md-search id="external-search" layout="full-screen" trigger-for="#overlay-anchor" value="Ada">
+  <awc-search id="external-search" layout="full-screen" trigger-for="#overlay-anchor" value="Ada">
     <p slot="results">Ada Lovelace</p>
-  </md-search>
+  </awc-search>
 `;
 
 export const openPickerFixtures = [
   {
     label: 'color popover',
-    html: '<md-color-picker id="picker" variant="popover" open value="#426617"><button type="button" slot="trigger">Accent color</button></md-color-picker>',
+    html: '<awc-color-picker id="picker" variant="popover" open value="#426617"><button type="button" slot="trigger">Accent color</button></awc-color-picker>',
     panel: '[part="popover"]',
     close: 'close',
     entrance: 'md-color-picker-pop-in',
   },
   ...['modal', 'modal-input', 'docked'].map((variant) => ({
     label: `date ${variant}`,
-    html: `<md-date-picker id="picker" variant="${variant}" label="Due date" open value="2026-06-20"></md-date-picker>`,
+    html: `<awc-date-picker id="picker" variant="${variant}" label="Due date" open value="2026-06-20"></awc-date-picker>`,
     panel: '[part="panel"]',
     initialMode: '[part="calendar"]',
     close: 'close',
@@ -69,7 +69,7 @@ export const openPickerFixtures = [
   })),
   ...['dial', 'input'].map((variant) => ({
     label: `time ${variant}`,
-    html: `<md-time-picker id="picker" variant="${variant}" label="Due time" open value="09:30"></md-time-picker>`,
+    html: `<awc-time-picker id="picker" variant="${variant}" label="Due time" open value="09:30"></awc-time-picker>`,
     panel: '[part="dialog"]',
     initialMode: variant === 'dial' ? '[part="dial"]' : '[part="input-hour"]',
     close: 'hide',
@@ -84,135 +84,135 @@ export const catalogFixture = `
   ${interactionFixture}
   ${ambientFixture}
   <section>
-    <md-app-bar headline="Workspace"><md-icon-button slot="leading" icon="menu" aria-label="Menu"></md-icon-button></md-app-bar>
-    <md-toolbar variant="floating"><md-icon-button icon="edit" aria-label="Edit"></md-icon-button></md-toolbar>
+    <awc-app-bar headline="Workspace"><awc-icon-button slot="leading" icon="menu" aria-label="Menu"></awc-icon-button></awc-app-bar>
+    <awc-toolbar variant="floating"><awc-icon-button icon="edit" aria-label="Edit"></awc-icon-button></awc-toolbar>
   </section>
   <section>
-    <md-avatar initials="AL" label="Ada Lovelace"></md-avatar>
-    <md-badge value="3"></md-badge>
-    <md-card variant="filled"><h2>Project</h2><p>Project details</p></md-card>
-    <md-chip variant="filter" selected>Assigned to me</md-chip>
-    <md-divider></md-divider>
-    <md-icon-button variant="filled" toggle selected icon="star" aria-label="Favourite"></md-icon-button>
-    <md-meter value="72" label="CPU"></md-meter>
-    <md-progress-indicator value="72" label="Download"></md-progress-indicator>
-    <md-rating value="3" rating-label="Rating"></md-rating>
-    <md-slider value="70" step="10" aria-label="Volume"></md-slider>
-    <md-split-button label="Save" icon="save"><md-menu-item slot="menu" headline="Save copy"></md-menu-item></md-split-button>
-    <button type="button" style="position:relative">Ripple target<md-ripple></md-ripple></button>
+    <awc-avatar initials="AL" label="Ada Lovelace"></awc-avatar>
+    <awc-badge value="3"></awc-badge>
+    <awc-card variant="filled"><h2>Project</h2><p>Project details</p></awc-card>
+    <awc-chip variant="filter" selected>Assigned to me</awc-chip>
+    <awc-divider></awc-divider>
+    <awc-icon-button variant="filled" toggle selected icon="star" aria-label="Favourite"></awc-icon-button>
+    <awc-meter value="72" label="CPU"></awc-meter>
+    <awc-progress-indicator value="72" label="Download"></awc-progress-indicator>
+    <awc-rating value="3" rating-label="Rating"></awc-rating>
+    <awc-slider value="70" step="10" aria-label="Volume"></awc-slider>
+    <awc-split-button label="Save" icon="save"><awc-menu-item slot="menu" headline="Save copy"></awc-menu-item></awc-split-button>
+    <button type="button" style="position:relative">Ripple target<awc-ripple></awc-ripple></button>
   </section>
   <section>
-    <md-accordion default-expanded="0">
-      <md-accordion-item id="details" headline="Details" expanded><p>Project details</p></md-accordion-item>
-      <md-accordion-item id="history" headline="History"><p>Recent changes</p></md-accordion-item>
-    </md-accordion>
-    <md-breadcrumbs max-items="3">
-      <md-breadcrumb-item href="#root">Home</md-breadcrumb-item>
-      <md-breadcrumb-item href="#team">Team</md-breadcrumb-item>
-      <md-breadcrumb-item href="#work">Work</md-breadcrumb-item>
-      <md-breadcrumb-item current>Project</md-breadcrumb-item>
-    </md-breadcrumbs>
-    <md-stepper active="1" orientation="vertical">
-      <md-step label="Pick a project" completed><p>Choose a project.</p></md-step>
-      <md-step label="Review" error error-text="Missing document"><p>Review details.</p></md-step>
-    </md-stepper>
-    <md-navigation-bar active-index="1">
-      <md-navigation-tab label="Home" icon="home"></md-navigation-tab>
-      <md-navigation-tab label="Files" icon="folder"></md-navigation-tab>
-    </md-navigation-bar>
-    <md-navigation-rail active-index="1">
-      <md-navigation-rail-tab label="Home" icon="home" value="home"></md-navigation-rail-tab>
-      <md-navigation-rail-tab label="Files" icon="folder" value="files"></md-navigation-rail-tab>
-    </md-navigation-rail>
-    <md-segmented-button-set aria-label="File view">
-      <md-segmented-button value="list" selected>List</md-segmented-button>
-      <md-segmented-button value="grid">Grid</md-segmented-button>
-    </md-segmented-button-set>
-    <md-tabs id="workspace-tabs" active-tab-index="1" aria-label="Project views">
-      <md-tab label="Overview"></md-tab><md-tab label="Activity"></md-tab>
-    </md-tabs>
-    <md-tab-panels for="workspace-tabs" sizing="active">
-      <md-tab-panel>Overview details</md-tab-panel><md-tab-panel>Activity details</md-tab-panel>
-    </md-tab-panels>
+    <awc-accordion default-expanded="0">
+      <awc-accordion-item id="details" headline="Details" expanded><p>Project details</p></awc-accordion-item>
+      <awc-accordion-item id="history" headline="History"><p>Recent changes</p></awc-accordion-item>
+    </awc-accordion>
+    <awc-breadcrumbs max-items="3">
+      <awc-breadcrumb-item href="#root">Home</awc-breadcrumb-item>
+      <awc-breadcrumb-item href="#team">Team</awc-breadcrumb-item>
+      <awc-breadcrumb-item href="#work">Work</awc-breadcrumb-item>
+      <awc-breadcrumb-item current>Project</awc-breadcrumb-item>
+    </awc-breadcrumbs>
+    <awc-stepper active="1" orientation="vertical">
+      <awc-step label="Pick a project" completed><p>Choose a project.</p></awc-step>
+      <awc-step label="Review" error error-text="Missing document"><p>Review details.</p></awc-step>
+    </awc-stepper>
+    <awc-navigation-bar active-index="1">
+      <awc-navigation-tab label="Home" icon="home"></awc-navigation-tab>
+      <awc-navigation-tab label="Files" icon="folder"></awc-navigation-tab>
+    </awc-navigation-bar>
+    <awc-navigation-rail active-index="1">
+      <awc-navigation-rail-tab label="Home" icon="home" value="home"></awc-navigation-rail-tab>
+      <awc-navigation-rail-tab label="Files" icon="folder" value="files"></awc-navigation-rail-tab>
+    </awc-navigation-rail>
+    <awc-segmented-button-set aria-label="File view">
+      <awc-segmented-button value="list" selected>List</awc-segmented-button>
+      <awc-segmented-button value="grid">Grid</awc-segmented-button>
+    </awc-segmented-button-set>
+    <awc-tabs id="workspace-tabs" active-tab-index="1" aria-label="Project views">
+      <awc-tab label="Overview"></awc-tab><awc-tab label="Activity"></awc-tab>
+    </awc-tabs>
+    <awc-tab-panels for="workspace-tabs" sizing="active">
+      <awc-tab-panel>Overview details</awc-tab-panel><awc-tab-panel>Activity details</awc-tab-panel>
+    </awc-tab-panels>
   </section>
   <section>
-    <md-text-field label="Name" value="Ada" error error-text="Name is reserved"></md-text-field>
-    <md-number-field label="Quantity" value="6" min="1" max="10"></md-number-field>
-    <md-otp-field label="Code" value="123456"></md-otp-field>
-    <md-radio name="period" value="week" checked aria-label="Week"></md-radio>
-    <md-radio name="period" value="month" aria-label="Month"></md-radio>
-    <md-switch selected aria-label="Notifications"></md-switch>
-    <md-select value="de" label="Country">
-      <md-select-option value="fr">France</md-select-option><md-select-option value="de">Germany</md-select-option>
-    </md-select>
-    <md-multi-select label="Countries">
-      <md-select-option value="fr">France</md-select-option><md-select-option value="de">Germany</md-select-option>
-    </md-multi-select>
-    <md-autocomplete label="Search contacts" value="Ada"></md-autocomplete>
-    <md-color-picker aria-label="Accent colour" value="#426617"></md-color-picker>
-    <md-date-picker label="Due date" value="2026-06-20"></md-date-picker>
-    <md-time-picker label="Due time" value="09:30"></md-time-picker>
-    <md-transfer-list source-title="Available" target-title="Selected" items='[{"value":"one","label":"First choice"}]'></md-transfer-list>
+    <awc-text-field label="Name" value="Ada" error error-text="Name is reserved"></awc-text-field>
+    <awc-number-field label="Quantity" value="6" min="1" max="10"></awc-number-field>
+    <awc-otp-field label="Code" value="123456"></awc-otp-field>
+    <awc-radio name="period" value="week" checked aria-label="Week"></awc-radio>
+    <awc-radio name="period" value="month" aria-label="Month"></awc-radio>
+    <awc-switch selected aria-label="Notifications"></awc-switch>
+    <awc-select value="de" label="Country">
+      <awc-select-option value="fr">France</awc-select-option><awc-select-option value="de">Germany</awc-select-option>
+    </awc-select>
+    <awc-multi-select label="Countries">
+      <awc-select-option value="fr">France</awc-select-option><awc-select-option value="de">Germany</awc-select-option>
+    </awc-multi-select>
+    <awc-autocomplete label="Search contacts" value="Ada"></awc-autocomplete>
+    <awc-color-picker aria-label="Accent colour" value="#426617"></awc-color-picker>
+    <awc-date-picker label="Due date" value="2026-06-20"></awc-date-picker>
+    <awc-time-picker label="Due time" value="09:30"></awc-time-picker>
+    <awc-transfer-list source-title="Available" target-title="Selected" items='[{"value":"one","label":"First choice"}]'></awc-transfer-list>
   </section>
   <section>
     <button id="menu-anchor" type="button">Options</button>
-    <md-menu anchor="menu-anchor" variant="standard" layout="grouped">
-      <md-menu-item-group label="Sort by">
-        <md-menu-item type="radio" headline="Name" selected></md-menu-item>
-        <md-menu-item type="radio" headline="Date"></md-menu-item>
-      </md-menu-item-group>
-      <md-sub-menu-item headline="More actions">
-        <md-menu slot="submenu"><md-menu-item headline="Archive"></md-menu-item></md-menu>
-      </md-sub-menu-item>
-    </md-menu>
-    <md-fab id="create-fab" icon="add" aria-label="Create"></md-fab>
-    <md-fab-menu anchor="create-fab" menu-label="Create">
-      <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-    </md-fab-menu>
-    <md-bottom-sheet headline="Files"><p>New files</p></md-bottom-sheet>
-    <md-dialog headline="Save project"><p>Save changes?</p><button slot="actions" type="button">Save</button></md-dialog>
+    <awc-menu anchor="menu-anchor" variant="standard" layout="grouped">
+      <awc-menu-item-group label="Sort by">
+        <awc-menu-item type="radio" headline="Name" selected></awc-menu-item>
+        <awc-menu-item type="radio" headline="Date"></awc-menu-item>
+      </awc-menu-item-group>
+      <awc-sub-menu-item headline="More actions">
+        <awc-menu slot="submenu"><awc-menu-item headline="Archive"></awc-menu-item></awc-menu>
+      </awc-sub-menu-item>
+    </awc-menu>
+    <awc-fab id="create-fab" icon="add" aria-label="Create"></awc-fab>
+    <awc-fab-menu anchor="create-fab" menu-label="Create">
+      <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+    </awc-fab-menu>
+    <awc-bottom-sheet headline="Files"><p>New files</p></awc-bottom-sheet>
+    <awc-dialog headline="Save project"><p>Save changes?</p><button slot="actions" type="button">Save</button></awc-dialog>
     ${externalSearchFixture}
-    <md-side-sheet headline="Filters"><p>Labels</p></md-side-sheet>
-    <md-snackbar message="Changes saved"></md-snackbar>
-    <md-tooltip text="Help with the project"><md-icon-button icon="help" aria-label="Help"></md-icon-button></md-tooltip>
+    <awc-side-sheet headline="Filters"><p>Labels</p></awc-side-sheet>
+    <awc-snackbar message="Changes saved"></awc-snackbar>
+    <awc-tooltip text="Help with the project"><awc-icon-button icon="help" aria-label="Help"></awc-icon-button></awc-tooltip>
   </section>
   <section>
-    <md-table-container style="width: min(680px, 100%)">
-      <md-table label="Invoices" column-template="80px 2fr 1fr">
-        <md-table-head>
-          <md-table-row>
-            <md-table-cell head scope="col">Details</md-table-cell>
-            <md-table-cell head scope="col"><md-table-sort-label active order="desc">Project</md-table-sort-label></md-table-cell>
-            <md-table-cell head scope="col">Total</md-table-cell>
-          </md-table-row>
-        </md-table-head>
-        <md-table-body>
-          <md-table-row expandable expanded selected value="invoice">
-            <md-table-cell><md-table-expand-toggle></md-table-expand-toggle></md-table-cell>
-            <md-table-cell>Project</md-table-cell>
-            <md-table-cell>$38</md-table-cell>
+    <awc-table-container style="width: min(680px, 100%)">
+      <awc-table label="Invoices" column-template="80px 2fr 1fr">
+        <awc-table-head>
+          <awc-table-row>
+            <awc-table-cell head scope="col">Details</awc-table-cell>
+            <awc-table-cell head scope="col"><awc-table-sort-label active order="desc">Project</awc-table-sort-label></awc-table-cell>
+            <awc-table-cell head scope="col">Total</awc-table-cell>
+          </awc-table-row>
+        </awc-table-head>
+        <awc-table-body>
+          <awc-table-row expandable expanded selected value="invoice">
+            <awc-table-cell><awc-table-expand-toggle></awc-table-expand-toggle></awc-table-cell>
+            <awc-table-cell>Project</awc-table-cell>
+            <awc-table-cell>$38</awc-table-cell>
             <p slot="expanded">Invoice details</p>
-          </md-table-row>
-        </md-table-body>
-        <md-table-foot><md-table-row><md-table-cell>Total</md-table-cell><md-table-cell></md-table-cell><md-table-cell>$38</md-table-cell></md-table-row></md-table-foot>
-      </md-table>
-    </md-table-container>
-    <md-table-pagination count="30" page="1"></md-table-pagination>
+          </awc-table-row>
+        </awc-table-body>
+        <awc-table-foot><awc-table-row><awc-table-cell>Total</awc-table-cell><awc-table-cell></awc-table-cell><awc-table-cell>$38</awc-table-cell></awc-table-row></awc-table-foot>
+      </awc-table>
+    </awc-table-container>
+    <awc-table-pagination count="30" page="1"></awc-table-pagination>
   </section>
   <section>
-    <md-area-chart style="width:300px;height:180px" label="Area chart"></md-area-chart>
-    <md-bar-chart style="width:300px;height:180px" label="Bar chart"></md-bar-chart>
-    <md-line-chart style="width:300px;height:180px" label="Line chart"></md-line-chart>
-    <md-pie-chart style="width:300px;height:180px" label="Pie chart"></md-pie-chart>
-    <md-sparkline style="width:180px" height="80px"></md-sparkline>
+    <awc-area-chart style="width:300px;height:180px" label="Area chart"></awc-area-chart>
+    <awc-bar-chart style="width:300px;height:180px" label="Bar chart"></awc-bar-chart>
+    <awc-line-chart style="width:300px;height:180px" label="Line chart"></awc-line-chart>
+    <awc-pie-chart style="width:300px;height:180px" label="Pie chart"></awc-pie-chart>
+    <awc-sparkline style="width:180px" height="80px"></awc-sparkline>
     <!-- Data-only elements mount independently without changing the existing chart fixtures. -->
-    <md-chart-series label="Weekly totals" data="[2,4,3]"></md-chart-series>
-    <md-pie-slice label="Completed" value="3"></md-pie-slice>
-    <md-sparkline-point label="Missing value" value="null"></md-sparkline-point>
-    <md-organization-chart nodes='[{"id":"lead","name":"Ada Lovelace","children":[{"id":"eng","name":"Grace Hopper"}]}]'></md-organization-chart>
+    <awc-chart-series label="Weekly totals" data="[2,4,3]"></awc-chart-series>
+    <awc-pie-slice label="Completed" value="3"></awc-pie-slice>
+    <awc-sparkline-point label="Missing value" value="null"></awc-sparkline-point>
+    <awc-organization-chart nodes='[{"id":"lead","name":"Ada Lovelace","children":[{"id":"eng","name":"Grace Hopper"}]}]'></awc-organization-chart>
   </section>
 `;
 
 export function fixtureTags(html) {
-  return [...new Set(Array.from(html.matchAll(/<(md-[a-z0-9-]+)\b/g), ([, tag]) => tag))].sort();
+  return [...new Set(Array.from(html.matchAll(/<(awc-[a-z0-9-]+)\b/g), ([, tag]) => tag))].sort();
 }

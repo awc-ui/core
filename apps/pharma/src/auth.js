@@ -221,36 +221,36 @@ function storyMarkup() {
       <p class="auth-eyebrow">The pharmaceutical testing workspace</p>
       <h2>Good science.<br>Clear evidence.<br><em>Shared progress.</em></h2>
       <p class="auth-story-intro">A considered space for your studies, samples, and the people behind every result.</p>
-      <md-card class="auth-workflow" variant="outlined">
+      <awc-card class="auth-workflow" variant="outlined">
         <div><span class="auth-workflow-icon">${icon("biotech")}</span><div><strong>From sample to insight</strong><p>Track each test, review the evidence, and keep your research moving.</p></div></div>
         <ol><li>Register a sample</li><li>Run and track tests</li><li>Review the results</li></ol>
-      </md-card>
+      </awc-card>
     </div>
     <div class="auth-story-footer"><span>Vela / Research operations</span><span>Built with AWC UI</span></div>
   </section>`;
 }
 
 function field(name, label, type = "text", extra = "") {
-  return `<md-text-field name="${escape(name)}" label="${escape(label)}" type="${escape(type)}" variant="outlined" required reserve-supporting-space ${type === "password" ? 'password-toggle="internal" dir="ltr"' : ""} ${type === "email" ? 'dir="ltr" inputmode="email" autocapitalize="none" spellcheck="false"' : ""} ${extra}></md-text-field>`;
+  return `<awc-text-field name="${escape(name)}" label="${escape(label)}" type="${escape(type)}" variant="outlined" required reserve-supporting-space ${type === "password" ? 'password-toggle="internal" dir="ltr"' : ""} ${type === "email" ? 'dir="ltr" inputmode="email" autocapitalize="none" spellcheck="false"' : ""} ${extra}></awc-text-field>`;
 }
 
 function formMarkup(mode, challenge) {
   if (mode === "mfa")
     return `<form id="auth-form" class="auth-fields auth-verification">
-    <md-card variant="filled" class="auth-code-card"><span>Sample verification code</span><strong class="auth-code" dir="ltr">${DEMO_CREDENTIALS.code}</strong><p>No message was sent. Use this code to try MFA.</p></md-card>
-    <md-otp-field name="code" label="Six-digit verification code" length="6" group-size="3" validation-type="numeric" inputmode="numeric" required incomplete-label="Enter all six digits." value-missing-label="Enter your verification code." reserve-supporting-space supporting-text="Your code expires five minutes after sign-in." cell-label-template="Digit {index} of {length}"></md-otp-field>
+    <awc-card variant="filled" class="auth-code-card"><span>Sample verification code</span><strong class="auth-code" dir="ltr">${DEMO_CREDENTIALS.code}</strong><p>No message was sent. Use this code to try MFA.</p></awc-card>
+    <awc-otp-field name="code" label="Six-digit verification code" length="6" group-size="3" validation-type="numeric" inputmode="numeric" required incomplete-label="Enter all six digits." value-missing-label="Enter your verification code." reserve-supporting-space supporting-text="Your code expires five minutes after sign-in." cell-label-template="Digit {index} of {length}"></awc-otp-field>
     <p id="auth-error" class="auth-error" role="alert"></p>
-    <md-button variant="filled" full-width size="md" type="submit">Verify and continue</md-button>
-    <div class="auth-mfa-controls"><span id="auth-mfa-note">Verifying ${escape(challenge.email)}</span><md-button variant="text" data-auth-action="resend" soft-disabled>Resend in 30s</md-button></div>
+    <awc-button variant="filled" full-width size="md" type="submit">Verify and continue</awc-button>
+    <div class="auth-mfa-controls"><span id="auth-mfa-note">Verifying ${escape(challenge.email)}</span><awc-button variant="text" data-auth-action="resend" soft-disabled>Resend in 30s</awc-button></div>
   </form>`;
   const signup = mode === "signup";
   return `<form id="auth-form" class="auth-fields">
     ${signup ? field("name", "Full name", "text", 'autocomplete="name" max-length="80"') : ""}
     ${field("email", "Work email", "email", 'autocomplete="username"')}
     ${field("password", "Password", "password", signup ? 'autocomplete="new-password" min-length="12" supporting-text="At least 12 characters. Use a sample password."' : 'autocomplete="current-password"')}
-    ${signup ? field("confirm", "Confirm password", "password", 'autocomplete="new-password"') + '<label class="auth-consent"><md-checkbox name="consent" value="yes" required value-missing-label="Confirm that you will use fictional details." aria-label="I will use fictional details in this demo"></md-checkbox><span>I will use fictional details in this demo.</span></label>' : ""}
+    ${signup ? field("confirm", "Confirm password", "password", 'autocomplete="new-password"') + '<label class="auth-consent"><awc-checkbox name="consent" value="yes" required value-missing-label="Confirm that you will use fictional details." aria-label="I will use fictional details in this demo"></awc-checkbox><span>I will use fictional details in this demo.</span></label>' : ""}
     <p id="auth-error" class="auth-error" role="alert"></p>
-    <md-button variant="filled" full-width size="md" type="submit">${signup ? "Create demo account" : "Sign in"}</md-button>
+    <awc-button variant="filled" full-width size="md" type="submit">${signup ? "Create demo account" : "Sign in"}</awc-button>
   </form>`;
 }
 
@@ -258,7 +258,7 @@ function pageMarkup(mode, challenge, notice = "", canExplore = false) {
   const signup = mode === "signup";
   const mfa = mode === "mfa";
   return `<div class="auth-page">${storyMarkup()}<main id="main" class="auth-form-area" tabindex="-1">
-    <div class="auth-topline">${mode === "login" ? "<span>Vela research workspace</span>" : '<md-button variant="text" icon="arrow_back" mirror-icon data-auth-action="login">Back to sign in</md-button>'}<span>Interactive demo</span></div>
+    <div class="auth-topline">${mode === "login" ? "<span>Vela research workspace</span>" : '<awc-button variant="text" icon="arrow_back" mirror-icon data-auth-action="login">Back to sign in</awc-button>'}<span>Interactive demo</span></div>
     <div class="auth-form-content${signup ? " auth-signup" : ""}">
       <span class="auth-form-symbol">${icon(mfa ? "phonelink_lock" : signup ? "person_add" : "fingerprint")}</span>
       <p class="auth-eyebrow">${mfa ? "Step 2 of 2 · Verification" : signup ? "Your next discovery starts here" : "Welcome to your workspace"}</p>
@@ -266,9 +266,9 @@ function pageMarkup(mode, challenge, notice = "", canExplore = false) {
       <p class="auth-intro">${mfa ? `Verify the demo profile for ${escape(challenge.name)} to open your workspace.` : signup ? "Create a sample profile for your pharmaceutical testing workspace." : "Sign in to bring your research into focus."}</p>
       ${notice ? `<p class="auth-error" role="alert">${escape(notice)}</p>` : ""}
       ${formMarkup(mode, challenge)}
-      ${mfa ? "" : `<div class="auth-links"><span>${signup ? "Already have an account?" : "New to Vela?"}</span><md-button variant="text" data-auth-action="${signup ? "login" : "signup"}">${signup ? "Sign in" : "Create an account"}</md-button></div>`}
-      ${mode === "login" ? `<md-card class="auth-demo-card" variant="filled"><strong>Take a look around</strong><p>A sample account, ready for your next discovery.</p><dl class="auth-credentials"><div><dt>Email</dt><dd dir="ltr">${DEMO_CREDENTIALS.email}</dd></div><div><dt>Password</dt><dd dir="ltr">${DEMO_CREDENTIALS.password}</dd></div></dl><md-button variant="outlined" full-width icon="science" data-auth-action="fill">Use demo credentials</md-button></md-card>` : ""}
-      ${canExplore ? '<md-button variant="text" data-auth-action="explore">Explore the sample workspace</md-button>' : ""}
+      ${mfa ? "" : `<div class="auth-links"><span>${signup ? "Already have an account?" : "New to Vela?"}</span><awc-button variant="text" data-auth-action="${signup ? "login" : "signup"}">${signup ? "Sign in" : "Create an account"}</awc-button></div>`}
+      ${mode === "login" ? `<awc-card class="auth-demo-card" variant="filled"><strong>Take a look around</strong><p>A sample account, ready for your next discovery.</p><dl class="auth-credentials"><div><dt>Email</dt><dd dir="ltr">${DEMO_CREDENTIALS.email}</dd></div><div><dt>Password</dt><dd dir="ltr">${DEMO_CREDENTIALS.password}</dd></div></dl><awc-button variant="outlined" full-width icon="science" data-auth-action="fill">Use demo credentials</awc-button></awc-card>` : ""}
+      ${canExplore ? '<awc-button variant="text" data-auth-action="explore">Explore the sample workspace</awc-button>' : ""}
       <p class="auth-disclosure">${icon("info")}<span>Fictional data · simulated authentication. No identity service is connected. Passwords are discarded.</span></p>
     </div>
     <footer class="auth-form-footer"><span>Built for the work of discovery.</span><span>AWC UI component showcase</span></footer>
@@ -277,7 +277,7 @@ function pageMarkup(mode, challenge, notice = "", canExplore = false) {
 
 async function ready(root) {
   const elements = [...root.querySelectorAll("*")].filter((element) =>
-    element.localName.startsWith("md-"),
+    element.localName.startsWith("awc-"),
   );
   await Promise.all(
     elements.map(async (element) => {
@@ -307,7 +307,7 @@ export function createAuth({ root, onAuthenticated, onExplore } = {}) {
   const showError = (message, name) => {
     const control = name && root.querySelector(`[name="${name}"]`);
     const alert = root.querySelector("#auth-error");
-    if (control && control.localName !== "md-checkbox") {
+    if (control && control.localName !== "awc-checkbox") {
       control.error = true;
       control.errorText = message;
       if (alert) alert.textContent = "";
@@ -334,8 +334,8 @@ export function createAuth({ root, onAuthenticated, onExplore } = {}) {
     if (!status.ok) {
       clearTimer();
       showError(status.message);
-      const field = root.querySelector("md-otp-field");
-      const submit = root.querySelector('md-button[type="submit"]');
+      const field = root.querySelector("awc-otp-field");
+      const submit = root.querySelector('awc-button[type="submit"]');
       if (field) field.readOnly = true;
       if (submit) submit.softDisabled = true;
     }
@@ -345,7 +345,7 @@ export function createAuth({ root, onAuthenticated, onExplore } = {}) {
     if (busy || disposed) return;
     busy = true;
     const form = root.querySelector("#auth-form");
-    const controls = [...root.querySelectorAll("md-button")];
+    const controls = [...root.querySelectorAll("awc-button")];
     const oldText = button.textContent;
     const priorStates = controls.map((control) => [
       control,
@@ -410,7 +410,7 @@ export function createAuth({ root, onAuthenticated, onExplore } = {}) {
       event.preventDefault();
       if (busy || disposed) return;
       const data = Object.fromEntries(new FormData(form));
-      const button = form.querySelector('md-button[type="submit"]');
+      const button = form.querySelector('awc-button[type="submit"]');
       if (mode === "login" || mode === "signup") {
         if (mode === "login" && !validateLogin(data))
           return showError(
@@ -459,7 +459,7 @@ export function createAuth({ root, onAuthenticated, onExplore } = {}) {
       });
     });
     form
-      .querySelectorAll("md-text-field, md-otp-field, md-checkbox")
+      .querySelectorAll("awc-text-field, awc-otp-field, awc-checkbox")
       .forEach((control) => {
         const clearError = () => {
           control.error = false;
@@ -499,7 +499,7 @@ export function createAuth({ root, onAuthenticated, onExplore } = {}) {
             await control.setCustomValidity?.("");
           }
           form.querySelector("#auth-error").textContent = "";
-          form.querySelector('md-button[type="submit"]')?.focus();
+          form.querySelector('awc-button[type="submit"]')?.focus();
         } else if (action === "resend") {
           const result = renewChallenge(challenge);
           if (!result.ok) {
@@ -508,7 +508,7 @@ export function createAuth({ root, onAuthenticated, onExplore } = {}) {
           }
           await runAction(button, "Preparing code…", async () => {
             challenge = result.challenge;
-            const otp = form.querySelector("md-otp-field");
+            const otp = form.querySelector("awc-otp-field");
             await otp.clear();
             otp.error = false;
             otp.errorText = "";

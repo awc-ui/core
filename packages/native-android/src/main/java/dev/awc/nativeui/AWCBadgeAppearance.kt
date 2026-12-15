@@ -17,7 +17,7 @@ data class AWCBadgePadding(val top: Double = 0.0, val right: Double = 0.0, val b
     internal val valid get() = values.all { it.isFinite() && it >= 0.0 }
 }
 
-/** The ten public md-badge style hooks, using resolved native lengths. */
+/** The ten public awc-badge style hooks, using resolved native lengths. */
 @Immutable
 data class AWCBadgeAppearance(
     val containerColor: String? = null,

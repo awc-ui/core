@@ -18,21 +18,21 @@ import { newE2EPage } from '@stencil/core/testing';
  * take.
  */
 const SAMPLE = [
-  'md-skeleton',
-  'md-button',
-  'md-card',
-  'md-list',
-  'md-list-item',
-  'md-chip',
-  'md-avatar',
-  'md-badge',
-  'md-divider',
-  'md-status-dot',
-  'md-text-field',
-  'md-checkbox',
-  'md-step',
-  'md-meter',
-  'md-tabs',
+  'awc-skeleton',
+  'awc-button',
+  'awc-card',
+  'awc-list',
+  'awc-list-item',
+  'awc-chip',
+  'awc-avatar',
+  'awc-badge',
+  'awc-divider',
+  'awc-status-dot',
+  'awc-text-field',
+  'awc-checkbox',
+  'awc-step',
+  'awc-meter',
+  'awc-tabs',
 ];
 
 describe('hidden attribute · every component honours it', () => {

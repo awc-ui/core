@@ -6,8 +6,8 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-// md-transfer-list: data, logic and CSS metrics for the Compose renderer and its parity tests
-// (packages/core/src/components/md-transfer-list/md-transfer-list.{tsx,css}).
+// awc-transfer-list: data, logic and CSS metrics for the Compose renderer and its parity tests
+// (packages/core/src/components/awc-transfer-list/awc-transfer-list.{tsx,css}).
 
 /** One item (`{value, label, description?, disabled?}`). */
 data class AWCTransferItem(val value: String, val label: String, val description: String, val disabled: Boolean) {
@@ -71,7 +71,7 @@ data class AWCTransferListAppearance(
         inner.controlsGap ?: controlsGap, inner.emptyIconSize ?: emptyIconSize, inner.controlSize ?: controlSize, inner.controlIconSize ?: controlIconSize)
 }
 
-/** One `::part()` rule of md-transfer-list in typed form: what the part's own box paints (`#RRGGBB[AA]` colours, px lengths as dp).
+/** One `::part()` rule of awc-transfer-list in typed form: what the part's own box paints (`#RRGGBB[AA]` colours, px lengths as dp).
  *  A part value wins over the hooks and every state rule (hover, checked, focus, disabled), as a `::part()` declaration of the outer
  *  tree does. A property the part does not paint is ignored ([AWCTransferListPartAppearance] lists them per part).
  *  [backgroundColor] `background-color`; [color] `color` (count text; empty text and icon; empty-icon glyph); [borderColor] `border-color`
@@ -97,7 +97,7 @@ data class AWCTransferListPartStyle(val backgroundColor: String? = null, val col
     }
 }
 
-/** Typed counterparts of md-transfer-list's ten `::part()` names. What each part paints: column (backgroundColor, borderColor, shape),
+/** Typed counterparts of awc-transfer-list's ten `::part()` names. What each part paints: column (backgroundColor, borderColor, shape),
  *  header (backgroundColor, borderColor: the divider under it), headerTitle (backgroundColor), count (backgroundColor, color, shape),
  *  search (backgroundColor: the field's padded box), list (backgroundColor), item (backgroundColor, which replaces the hover / checked /
  *  focus layers as `::part(item) { background-color }` does; shape: the row's corners, its focus ring and ripple), empty (backgroundColor,

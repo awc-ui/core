@@ -34,9 +34,9 @@ The reconciler never replaces `className` or the whole inline style, never write
 
 The reconciler never writes, adopts, or removes a name that Core reserves:
 
-- **Classes** follow Core's own rule, `reserved()` in `packages/core/ssr/classes-internal.mjs`: `hydrated`, the tag itself (`md-text-field`), any `<tag>--*` modifier (`md-text-field--error`), and any `sc-md-*` scoping class. The generator writes this rule for every kind, and a test checks it against Core's `reserved()`; it is not read from Core's metadata.
+- **Classes** follow Core's own rule, `reserved()` in `packages/core/ssr/classes-internal.mjs`: `hydrated`, the internal host class (`md-text-field` on `<awc-text-field>`), any `<host class>--*` modifier (`md-text-field--error`), and any `sc-awc-*` scoping class. The generator writes this rule for every kind, and a test checks it against Core's `reserved()`; it is not read from Core's metadata.
 - **Attributes** are every attribute of a Core property of the kind, read from Core's metadata (`label`, `disabled`, `supporting-text`, and so on), Stencil's hydration annotations `s-id` and `c-id`, `slot`, the Library's own `data-awc-*` namespace, and inline handlers `on*`. A name that is not a valid ASCII attribute name is not written either. `class` and `style` are members of their own, never attributes.
-- **Declarations** are the inline declarations Core writes on its host, listed by hand in the kind's generator override and checked by a test against the Core component's source. For `md-text-field` they are `--md-text-field-focus-border-width` and `--md-text-field-focus-inset`, which Core writes when `FocusBorderWidth` is not 3. Set them through that parameter.
+- **Declarations** are the inline declarations Core writes on its host, listed by hand in the kind's generator override and checked by a test against the Core component's source. For `awc-text-field` they are `--md-text-field-focus-border-width` and `--md-text-field-focus-inset`, which Core writes when `FocusBorderWidth` is not 3. Set them through that parameter.
 
 The generator emits the three lists for every kind as `reserved: { classes, attributes, declarations }` in `packages/blazor/client/src/generated/metadata.ts`, where a trailing `*` marks a prefix. That table is the list; regenerate it with `pnpm --filter @awc-ui/blazor generate`, never by hand.
 
@@ -50,20 +50,20 @@ Each name is reported once per control: a problem that goes away and comes back 
 
 ## Selectors: the Shell sits between a container and the Core element
 
-`awc-shell` is layout-neutral. The Library stylesheet (`packages/blazor/client/src/awc-blazor.css`, shipped as `awc-blazor.css` beside the Library script under `_content/Awc.Blazor/v/<version>/`) holds one rule, `awc-shell { display: contents }`. With it, the Shell generates no box and the Core element lays out as a child of the Shell's parent, so grid and flex containers place each field exactly as they place a raw `md-text-field`. The Library's head component links the stylesheet (Story 1.11). Without that link, `awc-shell` is an ordinary inline element (`display: inline`), and a grid or flex container lays out the Shell instead of the field.
+`awc-shell` is layout-neutral. The Library stylesheet (`packages/blazor/client/src/awc-blazor.css`, shipped as `awc-blazor.css` beside the Library script under `_content/Awc.Blazor/v/<version>/`) holds one rule, `awc-shell { display: contents }`. With it, the Shell generates no box and the Core element lays out as a child of the Shell's parent, so grid and flex containers place each field exactly as they place a raw `awc-text-field`. The Library's head component links the stylesheet (Story 1.11). Without that link, `awc-shell` is an ordinary inline element (`display: inline`), and a grid or flex container lays out the Shell instead of the field.
 
 The DOM still has the Shell between the container and the Core element, which is a deviation from a page that writes Core elements directly. Selectors that depend on the parent or on siblings change:
 
-| Selector | Raw `md-text-field` | Inside `awc-shell` |
+| Selector | Raw `awc-text-field` | Inside `awc-shell` |
 | --- | --- | --- |
-| `.form > md-text-field` | matches | **does not match** |
-| `.form > awc-shell > md-text-field` | does not match | matches |
-| `.form md-text-field` | matches | matches |
-| `md-text-field + md-text-field`, `md-text-field ~ md-text-field` | match the later fields | **do not match**: the fields are not siblings |
-| `md-text-field:first-child`, `:last-child`, `:only-child`, `:nth-child()`, `:first-of-type` | match by position in the container | **match every field**: each one is the only child of its Shell |
-| a Core parent's `::slotted(md-*)` rules and `slot.assignedElements()` | see the field | **see `awc-shell`**, not the field |
+| `.form > awc-text-field` | matches | **does not match** |
+| `.form > awc-shell > awc-text-field` | does not match | matches |
+| `.form awc-text-field` | matches | matches |
+| `awc-text-field + awc-text-field`, `awc-text-field ~ awc-text-field` | match the later fields | **do not match**: the fields are not siblings |
+| `awc-text-field:first-child`, `:last-child`, `:only-child`, `:nth-child()`, `:first-of-type` | match by position in the container | **match every field**: each one is the only child of its Shell |
+| a Core parent's `::slotted(awc-*)` rules and `slot.assignedElements()` | see the field | **see `awc-shell`**, not the field |
 
-Write a descendant selector (`.form md-text-field`), or name the Shell (`.form > awc-shell > md-text-field`, `awc-shell + awc-shell > md-text-field`). Style the Md component through its `class` and `style`, which land on the Core host. Styles on `awc-shell` itself have no box to apply to: width, margin, padding, borders, and backgrounds on the Shell do nothing, while inherited properties such as `color` and `font` still reach the Core element. Placing a Shell-hosted field in a Core parent's slot is not supported yet (Epic 4).
+Write a descendant selector (`.form awc-text-field`), or name the Shell (`.form > awc-shell > awc-text-field`, `awc-shell + awc-shell > awc-text-field`). Style the Md component through its `class` and `style`, which land on the Core host. Styles on `awc-shell` itself have no box to apply to: width, margin, padding, borders, and backgrounds on the Shell do nothing, while inherited properties such as `color` and `font` still reach the Core element. Placing a Shell-hosted field in a Core parent's slot is not supported yet (Epic 4).
 
 ## Limits
 

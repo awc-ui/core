@@ -83,7 +83,7 @@ from the router. Paths crossing the router's surface are unprefixed
 the way back from `location`, which is what `basePath` used to do.
 
 Two things a router library would not have supplied anyway: the section nav and
-the breadcrumb trail are `md-button[href]` and `md-breadcrumb-item[href]` —
+the breadcrumb trail are `awc-button[href]` and `awc-breadcrumb-item[href]` —
 custom elements containing real anchors — so they are routed by vetoing their
 `mdClick` / `mdSelect` events, not by a `<Link>` component.
 
@@ -121,14 +121,14 @@ to defaults on someone else's machine. Here the params ride along.
 `pnpm verify` starts `scripts/serve-dist.mjs` — deliberately without a history
 fallback, so "the deep link works" means the files are really on disk — and
 drives 31 assertions in a real browser: every route resolves on a cold load, the
-`md-*` elements have shadow roots (so the runtime loaded from the right URL),
+`awc-*` elements have shadow roots (so the runtime loaded from the right URL),
 the section nav and the drill anchors and the back button all route without
 tearing down the document, the dock switches locale in place without touching
 the path, the state query survives a hop, and the dock renders exactly once with
 all seven framework ids.
 
 At the repo root, `pnpm verify:showcase-parity` compares the other five builds
-against this one on visible text, an ordered `md-*` fingerprint, the element
+against this one on visible text, an ordered `awc-*` fingerprint, the element
 census, live table rows, document height and block gaps. **A change to this
 build's DOM is not one failure, it is five.**
 

@@ -1,11 +1,11 @@
 <!--
   Your own profile: posts, saved, tagged.
 
-  THREE TABS, AND `md-tabs` IS THE RIGHT COMPONENT HERE — the one place in this
+  THREE TABS, AND `awc-tabs` IS THE RIGHT COMPONENT HERE — the one place in this
   app it is. The house rule is that destinations are a rail or a bar and never
   tabs; these are not destinations. They are three views of the SAME thing (the
   viewer's relationship to a set of posts), inside one screen, with one URL,
-  which is exactly what `md-tabs` is specified for.
+  which is exactly what `awc-tabs` is specified for.
 
   SAVED IS THE ONLY TAB THAT MOVES. Its contents come from the engagement store
   rather than the fixture, so a post saved on the feed appears here without a
@@ -59,11 +59,11 @@ const tabListeners = {
     <ProfileHeader :summary="summary" />
 
     <Panel>
-      <md-tabs v-awc="{ on: tabListeners }" variant="primary">
-        <md-tab value="posts" :label="t('social.panel.posts')" icon="grid_on"></md-tab>
-        <md-tab value="saved" :label="t('social.panel.saved')" icon="bookmark"></md-tab>
-        <md-tab value="tagged" :label="t('social.panel.tagged.short')" icon="sell"></md-tab>
-      </md-tabs>
+      <awc-tabs v-awc="{ on: tabListeners }" variant="primary">
+        <awc-tab value="posts" :label="t('social.panel.posts')" icon="grid_on"></awc-tab>
+        <awc-tab value="saved" :label="t('social.panel.saved')" icon="bookmark"></awc-tab>
+        <awc-tab value="tagged" :label="t('social.panel.tagged.short')" icon="sell"></awc-tab>
+      </awc-tabs>
 
       <PostGrid :posts="shown">
         <template #empty>

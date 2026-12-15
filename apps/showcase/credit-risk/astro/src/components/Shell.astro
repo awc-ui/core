@@ -80,7 +80,7 @@ const isCurrent = (path: string) => (path === '/' ? here === '/' : here.startsWi
     <nav class="shell__nav" aria-label={t('nav.label')}>
       {
         SECTIONS.map((section) => (
-          <md-button
+          <awc-button
             variant={isCurrent(section.path) ? 'tonal' : 'text'}
             size="sm"
             icon={section.icon}
@@ -88,7 +88,7 @@ const isCurrent = (path: string) => (path === '/' ? here === '/' : here.startsWi
             aria-current={isCurrent(section.path) ? 'page' : undefined}
           >
             {section.label}
-          </md-button>
+          </awc-button>
         ))
       }
     </nav>
@@ -113,18 +113,18 @@ const isCurrent = (path: string) => (path === '/' ? here === '/' : here.startsWi
   <div class="shell__trail">
     {
       crumbs.length > 1 && (
-        <md-breadcrumbs
+        <awc-breadcrumbs
           label={t('nav.breadcrumb')}
           max-items="4"
           items-before-collapse="1"
           items-after-collapse="2"
         >
           {crumbs.map((crumb) => (
-            <md-breadcrumb-item href={crumb.href ? href(crumb.href) : undefined}>
+            <awc-breadcrumb-item href={crumb.href ? href(crumb.href) : undefined}>
               {crumb.label}
-            </md-breadcrumb-item>
+            </awc-breadcrumb-item>
           ))}
-        </md-breadcrumbs>
+        </awc-breadcrumbs>
       )
     }
   </div>

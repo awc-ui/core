@@ -3,10 +3,10 @@ import SwiftUI
 import AppKit
 #endif
 
-/// md-menu `setVirtualProvider()`: the menu's virtual data model (the source's `VirtualMenuProvider`). With a provider the
+/// awc-menu `setVirtualProvider()`: the menu's virtual data model (the source's `VirtualMenuProvider`). With a provider the
 /// menu's keyboard navigation runs against the provider's (filtered) indices instead of its rendered rows: ArrowUp / ArrowDown
 /// wrap past disabled rows, Home / End, typeahead through `findPrefix`, and Enter activates the active option in combobox mode.
-/// Only the windowed rows exist as md-menu-item nodes: `ensureVisible(_:)` brings an index into the app's window before the
+/// Only the windowed rows exist as awc-menu-item nodes: `ensureVisible(_:)` brings an index into the app's window before the
 /// menu focuses its row (or, with a combobox, marks it active). The surface is a listbox while a provider is set.
 /// The menu calls it on the main thread.
 public protocol AWCMenuVirtualProvider: AnyObject {
@@ -18,7 +18,7 @@ public protocol AWCMenuVirtualProvider: AnyObject {
     func isDisabled(at index: Int) -> Bool
     /// Scroll `index` into the rendered window; return once the window shows it (isolate it to the main actor when it updates views).
     func ensureVisible(_ index: Int) async
-    /// The node ID of the rendered md-menu-item for `index` while it is windowed, else nil (the source's `domItemForIndex`).
+    /// The node ID of the rendered awc-menu-item for `index` while it is windowed, else nil (the source's `domItemForIndex`).
     func rowID(at index: Int) -> String?
     /// Typeahead: the first index at or after `from` whose label starts with `buffer` (wrapping), or -1.
     func findPrefix(_ buffer: String, from: Int) -> Int
@@ -46,7 +46,7 @@ public extension AWCMenuHandle {
     /// The surface's role: listbox (the `listbox` property or a registered provider), else menu.
     var isListbox: Bool { (c?.model.listbox ?? false) || (c?.listboxMode ?? false) }
     /// The menu's keydown handling for a key typed in a combobox that holds focus (the source's keydown bubbles from the
-    /// header input to md-menu): "ArrowDown", "ArrowUp", "Home", "End", "Enter", "Escape", "Tab" or one character.
+    /// header input to awc-menu): "ArrowDown", "ArrowUp", "Home", "End", "Enter", "Escape", "Tab" or one character.
     /// Returns true when the menu handled it. The header slot routes its focused descendants' keys here itself.
     @discardableResult func handleKey(_ key: String, shift: Bool = false, modified: Bool = false) -> Bool {
         guard let c, c.isOpen else { return false }
@@ -62,7 +62,7 @@ struct AWCMenuVirtualKeysIf: ViewModifier {
     }
 }
 /// Keys pressed in the header slot (the combobox's search field) reach the menu's virtual navigation, as the source's keydown
-/// bubbles from the header input to md-menu. Without a provider the header keeps its own keys. SwiftUI focus (onKeyPress) and,
+/// bubbles from the header input to awc-menu. Without a provider the header keeps its own keys. SwiftUI focus (onKeyPress) and,
 /// on macOS, an AppKit text field in the header (its field editor consumes arrow keys before SwiftUI sees them: a local key
 /// monitor routes the keys typed in a field inside the header).
 struct AWCMenuVirtualKeys: ViewModifier {
@@ -123,7 +123,7 @@ import UIKit
 /// iOS: a hardware key typed in a UIKit text field of a menu's header (declared with `.awcMenuHeader`) reaches SwiftUI's key
 /// handling at the scope, not at the surface's header slot (the menus render through the scope's preference overlay). The scope
 /// routes it to an open menu with a virtual provider when the focused text input lies in that menu's header, or while a
-/// combobox is registered — the source's keydown bubbling from the header input to md-menu. Other keys and menus pass through.
+/// combobox is registered — the source's keydown bubbling from the header input to awc-menu. Other keys and menus pass through.
 struct AWCMenuScopeVirtualKeys: ViewModifier {
     let registry: AWCMenuRegistry
     func body(content: Content) -> some View {

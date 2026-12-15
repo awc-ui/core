@@ -13,7 +13,7 @@ const routes = [
 type ReferenceAttribute = typeof routes[number][0];
 type ReferenceKind = typeof routes[number][1];
 type References = Record<ReferenceKind, readonly Element[]>;
-const supported = new Set(["md-text-field", "md-select", "md-checkbox", "md-button", "md-split-button"]);
+const supported = new Set(["awc-text-field", "awc-select", "awc-checkbox", "awc-button", "awc-split-button"]);
 
 const roots = new WeakMap<ReferenceRoot, {
   observer: MutationObserver;
@@ -26,7 +26,7 @@ export function isRoutedAriaAttribute(tag: string, attribute: string): boolean {
   if (attribute === "aria-describedby" || attribute === "aria-errormessage") return true;
   // Checkbox's role-bearing node is always the host, whose native label and
   // same-tree aria-labelledby are already managed by its Shell adapter.
-  return (tag === "md-button" || tag === "md-split-button") && attribute === "aria-labelledby";
+  return (tag === "awc-button" || tag === "awc-split-button") && attribute === "aria-labelledby";
 }
 
 /** Uses live routing only for the browser adapter; the metadata writer can also run before an upgrade. */
@@ -131,7 +131,7 @@ export function createAriaRouting(host: HTMLElement, Observer: typeof MutationOb
       if (released) return;
       tokens = new Map();
       for (const [attribute] of routes) {
-        if (attribute === "aria-labelledby" && host.localName === "md-checkbox") continue;
+        if (attribute === "aria-labelledby" && host.localName === "awc-checkbox") continue;
         const value = attributes.get(attribute);
         if (!value) continue;
         const ids = [...new Set(value.split(/[\t\n\f\r ]+/).filter(Boolean))];

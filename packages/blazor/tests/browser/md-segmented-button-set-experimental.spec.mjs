@@ -14,7 +14,7 @@ async function openLab(page) {
   await expect(page.getByTestId('runtime')).toHaveText('Server', { timeout: 120_000 });
   const shell = region.locator('awc-shell');
   await expect(shell).toHaveAttribute('data-awc-ready', /\battached\b/, { timeout: 120_000 });
-  return shell.locator(':scope > md-segmented-button-set');
+  return shell.locator(':scope > awc-segmented-button-set');
 }
 
 function expectSelection(set, keys, selected) {
@@ -22,7 +22,7 @@ function expectSelection(set, keys, selected) {
     const children = [...element.children];
     return {
       keys: children.map(child => child.value),
-      segments: children.every((child, index) => child.localName === 'md-segmented-button'
+      segments: children.every((child, index) => child.localName === 'awc-segmented-button'
         && child.segmentIndex === index && child.segmentTotal === children.length),
       selected: children.filter(child => child.getAttribute('aria-checked') === 'true').map(child => child.value),
     };
@@ -200,8 +200,8 @@ scenario('Experimental MdSegmentedButtonSet submits the latest pending selection
     const set = await openLab(page);
     const before = transport.measure();
     await set.evaluate(element => {
-      element.querySelector('md-segmented-button[value="two"]').click();
-      element.querySelector('md-segmented-button[value="three"]').click();
+      element.querySelector('awc-segmented-button[value="two"]').click();
+      element.querySelector('awc-segmented-button[value="three"]').click();
       element.closest('form').requestSubmit();
     });
     await expectModel(page, ['three']);

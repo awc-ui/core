@@ -1,6 +1,6 @@
 /**
- * `WasmOptionStore` — the single integration point both `md-select` and
- * `md-multi-select` use for virtualized, WASM-backed option data.
+ * `WasmOptionStore` — the single integration point both `awc-select` and
+ * `awc-multi-select` use for virtualized, WASM-backed option data.
  *
  * It hides the engine ABI entirely (see `wasm/engine-abi.ts`): the dataset is
  * packed into WASM linear memory at `load()` time and JS keeps no copy, so a

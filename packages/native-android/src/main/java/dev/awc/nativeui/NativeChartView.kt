@@ -58,7 +58,7 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
-// Dedicated Compose renderer for md-line-chart, md-area-chart, md-bar-chart, md-pie-chart and md-sparkline
+// Dedicated Compose renderer for awc-line-chart, awc-area-chart, awc-bar-chart, awc-pie-chart and awc-sparkline
 // (lockstep with NativeChartView.swift): the ported engine's scene on a Canvas (1 CSS px = 1 dp), overlay text / bar
 // labels / glyphs, legend chips, the hover layer (crosshair, markers, tooltip card), the drag-to-zoom band and zoom
 // slider, the keyboard cursor and its live announcement, the entrance / drill / follow motion, and the component
@@ -221,7 +221,7 @@ private fun chartKeyName(e: KeyEvent): String? = when (e.key) {
         Box((if (kind == ChartKind.SPARKLINE) Modifier.requiredSize(w.dp, h.dp) else Modifier.size(w.dp, h.dp)).background(chartCssColor(host.background), RoundedCornerShape(host.shape.dp))
             .inspectAWCNode(LocalAWCInspection.current, "", tag, AWCInspectionMetrics(padding = AWCInspectionInsets(host.padding, host.padding, host.padding, host.padding),
                 display = "Compose Box", direction = if (rtl) "rtl" else "ltr"))
-            // md-sparkline is an image (role="img"): one leaf node, so TalkBack and the hierarchy report an ImageView.
+            // awc-sparkline is an image (role="img"): one leaf node, so TalkBack and the hierarchy report an ImageView.
             .then(if (kind == ChartKind.SPARKLINE) Modifier.clearAndSetSemantics { contentDescription = chartSummary(kind, pr, formatters); role = Role.Image }
                   else Modifier.semantics { contentDescription = chartSummary(kind, pr, formatters) })) {
             // header / footer slots: in-flow blocks (margin-block 8px, collapsing) inside the padding, under the absolutely
@@ -241,7 +241,7 @@ private fun chartKeyName(e: KeyEvent): String? = when (e.key) {
             // The screen-reader data table (the Web's visually hidden table after the plot): TalkBack's table of the chart's data.
             if (!isEmpty) chartDataTable(kind, pr, formatters)?.let { ChartDataTableNodes(it, Modifier.offset(host.padding.dp, max(0.0, h - host.padding - 1).dp)) }
             if (kind == ChartKind.PIE && slot != null) ctl.pie?.scene?.let { scene ->
-                // md-pie-chart's centre slot: centred on the ring's computed centre (getCenter(), canvas-relative, plus the
+                // awc-pie-chart's centre slot: centred on the ring's computed centre (getCenter(), canvas-relative, plus the
                 // padding), capped at the hole (getHoleBox()); physical coordinates in either direction.
                 val c = scene.pieCenterSlot ?: ChartPt(scene.plot.x + scene.plot.width / 2, scene.plot.y + scene.plot.height / 2)
                 val holeW = scene.pieHoleSize ?: 0.0; val holeH = scene.pieHoleHeight ?: 0.0
@@ -451,7 +451,7 @@ private fun chartActionKey(action: String, rtl: Boolean) = when {
         }
         if (m.customText != null || m.rows.isNotEmpty()) {
             val o = p.tooltipOrigin(tw, th, true) ?: (0.0 to 0.0)
-            // md-bar-chart's card never takes the host direction (Web behaviour); line / area cards do.
+            // awc-bar-chart's card never takes the host direction (Web behaviour); line / area cards do.
             val cardDir = if (ctl.kind == ChartKind.BAR) LayoutDirection.Ltr else LocalLayoutDirection.current
             CompositionLocalProvider(LocalLayoutDirection provides cardDir) {
             TooltipCard(m, hs.scene.texts.firstOrNull()?.fontSize ?: 12.0, tokens, Modifier.awcAt(o.first.dp, o.second.dp).alpha(if (tip == IntSize.Zero) 0f else 1f).onSizeChanged(onTip))
@@ -537,7 +537,7 @@ private fun chartActionKey(action: String, rtl: Boolean) = when {
     }
 }
 
-/** The md-slider range the Web chart embeds as its zoom slider, with the pan grip over its window. */
+/** The awc-slider range the Web chart embeds as its zoom slider, with the pan grip over its window. */
 @Composable private fun ChartZoomSlider(ctl: ChartController, version: Int, tokens: Map<String, String>, prefix: String, rtl: Boolean, pr: ChartProps, perform: (() -> Unit) -> Unit, modifier: Modifier,
                                          parts: Map<AWCChartPart, AWCTablePartStyle> = emptyMap()) {
     @Suppress("UNUSED_VARIABLE") val changed = version   // see HoverLayer

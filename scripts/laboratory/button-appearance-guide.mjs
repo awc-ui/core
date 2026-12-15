@@ -8,7 +8,7 @@ import AWCUI
 struct StyledButtonExample: View {
     var body: some View {
         VStack {
-            AWCNativeView(tag: "md-button", children: [.text("Continue")])
+            AWCNativeView(tag: "awc-button", children: [.text("Continue")])
                 .awcButtonAppearance(.init(iconSize: 24, cornerRadius: 12))
         }
         .awcButtonAppearance(.init(containerColor: "#6750A4", labelColor: "#FFFFFF"))

@@ -53,15 +53,15 @@ export function TrackScreen({ trackId }: { trackId: string }) {
               </div>
               <Peaks peaks={track.peaks} />
               <div className="row">
-                <md-button
+                <awc-button
                   class="track__play"
                   variant="filled"
                   icon={current && player.transport.state === 'playing' ? 'pause' : 'play_arrow'}
                   onClick={() => (current ? player.toggle() : player.play(track))}
                 >
                   {t(current && player.transport.state === 'playing' ? 'music.action.pause' : 'music.action.play')}
-                </md-button>
-                <md-button
+                </awc-button>
+                <awc-button
                   class="track__like"
                   variant={liked ? 'tonal' : 'outlined'}
                   icon={liked ? 'favorite' : 'favorite_border'}
@@ -72,8 +72,8 @@ export function TrackScreen({ trackId }: { trackId: string }) {
                   }}
                 >
                   {t(liked ? 'music.action.unlike' : 'music.action.like')}
-                </md-button>
-                <md-button
+                </awc-button>
+                <awc-button
                   class="track__queue"
                   variant="text"
                   icon="queue_music"
@@ -83,7 +83,7 @@ export function TrackScreen({ trackId }: { trackId: string }) {
                   }}
                 >
                   {t('music.action.addToQueue')}
-                </md-button>
+                </awc-button>
               </div>
             </div>
           </div>

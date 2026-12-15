@@ -60,8 +60,8 @@ public sealed class PrerenderPassTests : BunitContext
         var html = await PrerenderTextFieldAsync(services);
 
         var document = new HtmlParser().ParseDocument(html);
-        Assert.Equal("Ada", document.QuerySelector("awc-shell > md-text-field [data-awc-placeholder-value]")?.TextContent);
-        Assert.NotNull(document.QuerySelector("awc-shell > md-text-field [aria-busy=true]"));
+        Assert.Equal("Ada", document.QuerySelector("awc-shell > awc-text-field [data-awc-placeholder-value]")?.TextContent);
+        Assert.NotNull(document.QuerySelector("awc-shell > awc-text-field [aria-busy=true]"));
     }
 
     [Theory]
@@ -76,12 +76,12 @@ public sealed class PrerenderPassTests : BunitContext
 
         var request = Assert.IsType<MdTextFieldPrerenderRequest>(Assert.Single(port.Requests));
         Assert.Equal(new MdTextFieldPrerenderRequest { Value = expected, Label = "Name", LeadingIcon = "search", Variant = MdTextFieldVariant.Outlined }, request);
-        Assert.Equal("md-text-field", request.Tag);
+        Assert.Equal("awc-text-field", request.Tag);
         Assert.Empty(request.Children);
         Assert.Equal(CancellationToken.None, Assert.Single(port.Tokens));
 
         var text = request.ToString();
-        Assert.Equal("MdTextFieldPrerenderRequest { Tag = md-text-field }", text);
+        Assert.Equal("MdTextFieldPrerenderRequest { Tag = awc-text-field }", text);
         foreach (var member in new[] { "Ada", "Name", "search", "Outlined" }) Assert.DoesNotContain(member, text, StringComparison.Ordinal);
     }
 
@@ -91,7 +91,7 @@ public sealed class PrerenderPassTests : BunitContext
         var pending = new TaskCompletionSource<AwcPrerenderResult>(TaskCreationOptions.RunContinuationsAsynchronously);
         var port = UseFake(_ => new ValueTask<AwcPrerenderResult>(pending.Task));
         SetRendererInfo(Static);
-        const string Host = "<md-text-field></md-text-field>";
+        const string Host = "<awc-text-field></awc-text-field>";
 
         var cut = RenderTextField();
         Assert.Equal(EmptyShell, ShellContract.WithoutIdentity(cut.Markup));
@@ -117,7 +117,7 @@ public sealed class PrerenderPassTests : BunitContext
         var cut = RenderTextField();
 
         Assert.Equal(1, cut.RenderCount);
-        Assert.Equal("Ada", cut.Find("awc-shell > md-text-field [data-awc-placeholder-value]").TextContent);
+        Assert.Equal("Ada", cut.Find("awc-shell > awc-text-field [data-awc-placeholder-value]").TextContent);
     }
 
     [Fact]
@@ -126,13 +126,13 @@ public sealed class PrerenderPassTests : BunitContext
         UseFake(async _ =>
         {
             await Task.Yield();
-            return AwcPrerenderResult.Placeholder("<md-text-field></md-text-field>");
+            return AwcPrerenderResult.Placeholder("<awc-text-field></awc-text-field>");
         });
         SetRendererInfo(Static);
 
         var cut = RenderTextField();
 
-        cut.WaitForAssertion(() => Assert.Equal("<awc-shell><md-text-field></md-text-field></awc-shell>", ShellContract.WithoutIdentity(cut.Markup)));
+        cut.WaitForAssertion(() => Assert.Equal("<awc-shell><awc-text-field></awc-text-field></awc-shell>", ShellContract.WithoutIdentity(cut.Markup)));
         Assert.Equal(2, cut.RenderCount);
     }
 
@@ -142,7 +142,7 @@ public sealed class PrerenderPassTests : BunitContext
     [MemberData(nameof(Rendered))]
     public async Task HostOrPlaceholderHtmlIsTheShellsOnlyContentUnchanged(AwcPrerenderResultKind kind)
     {
-        const string Html = "<md-text-field label=\"A &amp; B\" data-x='1'><span slot=\"leading-icon\">search</span>&lt;b&gt;</md-text-field><!-- kept -->";
+        const string Html = "<awc-text-field label=\"A &amp; B\" data-x='1'><span slot=\"leading-icon\">search</span>&lt;b&gt;</awc-text-field><!-- kept -->";
         var result = kind == AwcPrerenderResultKind.Host ? AwcPrerenderResult.Host(Html) : AwcPrerenderResult.Placeholder(Html);
         await using var services = BuildServices(new CapturingPrerenderer(result));
 
@@ -159,7 +159,7 @@ public sealed class PrerenderPassTests : BunitContext
     public async Task AnUnusableResultLeavesTheShellEmptyAndNothingIsThrownOrLogged(AwcPrerenderResultKind kind)
     {
         var result = kind == AwcPrerenderResultKind.ShadowRoot
-            ? AwcPrerenderResult.ShadowRoot("<md-text-field></md-text-field>")
+            ? AwcPrerenderResult.ShadowRoot("<awc-text-field></awc-text-field>")
             : AwcPrerenderResult.Failure(kind);
         var logs = new LogCapture();
         await using var services = BuildServices(new CapturingPrerenderer(result), logs);
@@ -245,7 +245,7 @@ public sealed class PrerenderPassTests : BunitContext
     [InlineData("WebAssembly")]
     public void AnInteractiveRenderIsTheEmptyShellAndNeverCallsThePort(string renderer)
     {
-        var port = UseFake(_ => ValueTask.FromResult(AwcPrerenderResult.Host("<md-text-field></md-text-field>")));
+        var port = UseFake(_ => ValueTask.FromResult(AwcPrerenderResult.Host("<awc-text-field></awc-text-field>")));
         // This assertion isolates Razor ownership and the prerender port.
         // The component lifecycle suite exercises the browser channel separately.
         Services.RemoveAll<AwcLibraryModule>();

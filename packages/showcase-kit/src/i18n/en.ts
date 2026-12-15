@@ -825,7 +825,7 @@ const wealth = {
   'wealth.proposal.field.weight': 'Proposed weight',
   'wealth.proposal.field.code': 'Confirmation code',
   'wealth.proposal.field.codeHint': 'Six digits from your authenticator',
-  // `{index}` / `{length}` belong to md-otp-field, which substitutes them.
+  // `{index}` / `{length}` belong to awc-otp-field, which substitutes them.
   'wealth.proposal.field.codeCell': 'Digit {index} of {length}',
 
   /* --------------------------------------------------------- the allocation */
@@ -842,7 +842,7 @@ const wealth = {
   'wealth.proposal.transfer.target': 'Proposed holdings',
   'wealth.proposal.transfer.searchSource': 'Search the universe',
   'wealth.proposal.transfer.searchTarget': 'Search the proposal',
-  // `{checked}` / `{total}` belong to md-transfer-list, which substitutes them
+  // `{checked}` / `{total}` belong to awc-transfer-list, which substitutes them
   // itself. Passed through with no params so `interpolate` leaves them alone.
   'wealth.proposal.transfer.count': '{checked}/{total} selected',
   'wealth.proposal.transfer.empty': 'Nothing here',
@@ -925,7 +925,7 @@ const wealth = {
   'wealth.proposal.trail.value': 'Moves {value}, quarterly fee {fee}',
   'wealth.proposal.currentStep': 'At {name}',
 
-  /* ------------------------------------------------------ md-date-picker i18n */
+  /* ------------------------------------------------------ awc-date-picker i18n */
 
   'wealth.proposal.date.headline': 'Choose the meeting date',
   'wealth.proposal.date.selectDate': 'Choose a date',
@@ -946,7 +946,7 @@ const wealth = {
   'wealth.proposal.date.toggleText': 'Switch to typing',
   'wealth.proposal.date.yearGrid': 'Year',
 
-  /* ------------------------------------------------------ md-time-picker i18n */
+  /* ------------------------------------------------------ awc-time-picker i18n */
 
   'wealth.proposal.time.headlineInput': 'Type the meeting time',
   'wealth.proposal.time.headlineDial': 'Choose the meeting time',
@@ -1492,7 +1492,7 @@ const social = {
   'social.hint.postedRelative': 'Posted {when}',
   'social.hint.gridSpan': 'Featured',
 
-  /* THE STEPPER'S OWN WORDS. `md-stepper` defaults every one of these to
+  /* THE STEPPER'S OWN WORDS. `awc-stepper` defaults every one of these to
      English — "Continue", "Back", "Step", "of" — and they are rendered inside
      its shadow root, so an untranslated stepper shows English buttons under a
      Romanian heading. Same trap as a chart's `label-plot`. */

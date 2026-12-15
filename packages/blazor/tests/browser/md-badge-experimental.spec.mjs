@@ -4,7 +4,7 @@ import { engines, scenario } from './scenario.mjs';
 async function openBadgeLab(page) {
   await page.goto('/md-badge-experimental');
   await expect(page.getByTestId('runtime')).toHaveText('Server', { timeout: 120_000 });
-  await expect(page.locator('awc-shell[data-awc-kind="md-badge"][data-awc-ready~="attached"]'))
+  await expect(page.locator('awc-shell[data-awc-kind="awc-badge"][data-awc-ready~="attached"]'))
     .toHaveCount(2, { timeout: 120_000 });
 }
 
@@ -14,7 +14,7 @@ scenario('Experimental MdBadge updates count, threshold, icon, variant and densi
     const page = await context.newPage();
     await openBadgeLab(page);
     const anchor = page.getByTestId('badge-rectangle');
-    const badge = anchor.locator('md-badge');
+    const badge = anchor.locator('awc-badge');
     const label = badge.locator('[part="label"]');
     const icon = badge.locator('[part="icon"]');
     const control = name => page.getByRole('button', { name, exact: true });
@@ -78,7 +78,7 @@ scenario('Experimental MdBadge anchors to rectangles and circles and leaves the 
     const circle = page.getByTestId('badge-circle');
     const inbox = rect.getByRole('button', { name: 'Inbox, 98 unread' });
     const shapePosition = async (target, shape) => target.evaluate((anchor, shape) => {
-      const badge = anchor.querySelector('md-badge');
+      const badge = anchor.querySelector('awc-badge');
       const badgeBox = badge.getBoundingClientRect();
       const bounds = anchor.getBoundingClientRect();
       const x = badgeBox.left + badgeBox.width / 2;
@@ -91,7 +91,7 @@ scenario('Experimental MdBadge anchors to rectangles and circles and leaves the 
     await expect(circle.getByRole('status', { name: 'Ada has an unread notification' })).toBeVisible();
     await expect.poll(() => shapePosition(rect, 'rect')).toBe(true);
     await expect.poll(() => shapePosition(circle, 'circle')).toBe(true);
-    await expect(rect.locator('md-badge')).toHaveCSS('pointer-events', 'none');
+    await expect(rect.locator('awc-badge')).toHaveCSS('pointer-events', 'none');
     const hit = await inbox.boundingBox();
     await page.mouse.click(hit.x + hit.width - 4, hit.y + 5);
     await expect(page.getByTestId('inbox-activations')).toHaveText('1');
@@ -112,7 +112,7 @@ scenario('Experimental MdBadge anchors to rectangles and circles and leaves the 
 scenario('Experimental MdBadge keeps its anchor usable while the Core entry loads', engines, async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
-  const entry = url => /\/core\/components\/md-badge(?:\.[^/.]+)?\.js$/.test(url.pathname);
+  const entry = url => /\/core\/components\/awc-badge(?:\.[^/.]+)?\.js$/.test(url.pathname);
   const started = Promise.withResolvers();
   const load = Promise.withResolvers();
 
@@ -130,11 +130,11 @@ scenario('Experimental MdBadge keeps its anchor usable while the Core entry load
     await inbox.click();
     await inbox.focus();
     await expect(page.getByTestId('inbox-activations')).toHaveText('1');
-    await expect(page.getByTestId('badge-rectangle').locator('md-badge[role="status"]')).toHaveCount(0);
+    await expect(page.getByTestId('badge-rectangle').locator('awc-badge[role="status"]')).toHaveCount(0);
 
     load.resolve();
     await expect(page.getByRole('status', { name: '98', exact: true })).toBeVisible();
-    await expect(page.getByTestId('badge-rectangle').locator('md-badge')).toHaveAttribute('data-awc-motion-ready', '');
+    await expect(page.getByTestId('badge-rectangle').locator('awc-badge')).toHaveAttribute('data-awc-motion-ready', '');
     expect(await inbox.boundingBox()).toEqual(initial);
     await expect(inbox).toBeFocused();
   } finally {
@@ -147,7 +147,7 @@ scenario('Experimental MdBadge keeps its anchor usable while the Core entry load
 scenario('Experimental MdBadge offers recovery after a failed Core download', engines, async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
-  const entry = url => /\/core\/components\/md-badge(?:\.[^/.]+)?\.js$/.test(url.pathname);
+  const entry = url => /\/core\/components\/awc-badge(?:\.[^/.]+)?\.js$/.test(url.pathname);
   try {
     await page.route(entry, route => route.fulfill({ status: 404, contentType: 'text/javascript', body: '' }));
     await page.goto('/md-badge-experimental', { waitUntil: 'commit' });

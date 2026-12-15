@@ -6,7 +6,7 @@
   `partially-filled`) and what a search matches (ticker, security name,
   household, id). Re-deciding either in this file is how two ports end up
   disagreeing about which rows a filter keeps. Paging is the one thing this
-  component does own — `md-table-pagination` renders the readout and the
+  component does own — `awc-table-pagination` renders the readout and the
   controls and emits a REQUEST, exactly like a sort header, and taking the slice
   is ours.
 
@@ -16,7 +16,7 @@
   ordering the kit knows nothing about, so the headers stay plain and the
   missing filter fields are reported upward instead.
 
-  §7.1's table rule: `md-table-container` WRAPS `md-table`, with the toolbar in
+  §7.1's table rule: `awc-table-container` WRAPS `awc-table`, with the toolbar in
   its `top` slot and the pagination in its `bottom` slot. Neither goes inside
   the table, where they would become children of a grid whose columns belong to
   the rows.
@@ -146,12 +146,12 @@ const statusListeners = {
  * desynchronise the two.
  *
  * One listener for the whole set: `mdSelect` bubbles and is composed, so it
- * retargets to the `md-chip` host and its `data-facet` reads straight off
+ * retargets to the `awc-chip` host and its `data-facet` reads straight off
  * `event.target`.
  */
 const facetListeners = {
   mdSelect(event: Event) {
-    const chip = (event.target as HTMLElement | null)?.closest?.('md-chip') as HTMLElement | null;
+    const chip = (event.target as HTMLElement | null)?.closest?.('awc-chip') as HTMLElement | null;
     const id = chip?.dataset.facet as FacetId | undefined;
     if (!id) return;
     facets.value = {
@@ -209,7 +209,7 @@ function clearFilters(): void {
 /*
  * `mdClick`, not a native `@click`.
  *
- * `md-icon-button`'s soft-disabled path calls `preventDefault()` and returns —
+ * `awc-icon-button`'s soft-disabled path calls `preventDefault()` and returns —
  * it does NOT stop propagation — so the native click still reaches a plain
  * handler and would "clear" filters that are already clear. `mdClick` is
  * emitted only when the control is genuinely live, which leaves the guard with
@@ -222,7 +222,7 @@ const paginationListeners = {
     page.value = (event as CustomEvent<{ page: number }>).detail.page;
   },
   mdRowsPerPageChange(event: Event) {
-    // No `page = 0` here: `md-table-pagination` has already reset the page and
+    // No `page = 0` here: `awc-table-pagination` has already reset the page and
     // emitted `mdPageChange`, which the handler above consumes. Resetting
     // again is that component's documented anti-pattern.
     rowsPerPage.value = (event as CustomEvent<{ rowsPerPage: number }>).detail.rowsPerPage;
@@ -258,20 +258,20 @@ const headers = computed<{ key: string; label: string; numeric?: boolean }[]>(()
     <div class="stack">
       <div class="row trade-filters">
         <!--
-          `md-text-field type="search"`, not `md-search`: `md-search` owns a
+          `awc-text-field type="search"`, not `awc-search`: `awc-search` owns a
           results surface of its own, and this box filters a table that is
           already on screen (§5.2).
         -->
-        <md-text-field
+        <awc-text-field
           ref="searchEl"
           v-awc="{ on: searchListeners }"
           variant="outlined"
           type="search"
           :label="tx('wealth.trade.searchOrders')"
           clearable="internal"
-        ></md-text-field>
+        ></awc-text-field>
 
-        <md-select
+        <awc-select
           v-awc="{ on: sideListeners }"
           variant="outlined"
           :label="t('wealth.table.side')"
@@ -280,15 +280,15 @@ const headers = computed<{ key: string; label: string; numeric?: boolean }[]>(()
           clearable
           :clear-label="t('wealth.action.clearFilters')"
         >
-          <md-select-option
+          <awc-select-option
             v-for="value in SIDES"
             :key="value"
             :value="value"
             :label="t(`wealth.orderSide.${value}`)"
-          >{{ t(`wealth.orderSide.${value}`) }}</md-select-option>
-        </md-select>
+          >{{ t(`wealth.orderSide.${value}`) }}</awc-select-option>
+        </awc-select>
 
-        <md-select
+        <awc-select
           v-awc="{ on: statusListeners }"
           variant="outlined"
           :label="t('wealth.table.status')"
@@ -297,13 +297,13 @@ const headers = computed<{ key: string; label: string; numeric?: boolean }[]>(()
           clearable
           :clear-label="t('wealth.action.clearFilters')"
         >
-          <md-select-option
+          <awc-select-option
             v-for="value in STATUSES"
             :key="value"
             :value="value"
             :label="t(`wealth.orderStatus.${value}`)"
-          >{{ t(`wealth.orderStatus.${value}`) }}</md-select-option>
-        </md-select>
+          >{{ t(`wealth.orderStatus.${value}`) }}</awc-select-option>
+        </awc-select>
 
         <!--
           §7.2: an icon-only control and the tooltip that supplies the meaning
@@ -312,30 +312,30 @@ const headers = computed<{ key: string; label: string; numeric?: boolean }[]>(()
           the table's toolbar so it survives the empty state, which is exactly
           when a reader wants it.
         -->
-        <md-tooltip :text="t('wealth.action.clearFilters')">
-          <md-icon-button
+        <awc-tooltip :text="t('wealth.action.clearFilters')">
+          <awc-icon-button
             v-awc="{ on: clearListeners }"
             icon="filter_alt_off"
             :aria-label="t('wealth.action.clearFilters')"
             :soft-disabled="!filtered || undefined"
-          ></md-icon-button>
-        </md-tooltip>
+          ></awc-icon-button>
+        </awc-tooltip>
       </div>
 
       <EmptyState v-if="rows.length === 0" :message="t('wealth.empty.orders')" :hint="filtered" />
       <div v-else class="table-host">
-        <md-table-container variant="outlined">
+        <awc-table-container variant="outlined">
           <!--
             The toolbar goes in the CONTAINER's `top` slot, outside the table's
             scroll port, so it stays put while thirteen columns scroll under it.
           -->
-          <md-table-toolbar
+          <awc-table-toolbar
             slot="top"
             :headline="t('wealth.panel.blotter')"
             :supporting-text="
               t('wealth.common.showing', { shown: allRows.length, total: totals.orderCount })
             "
-          ></md-table-toolbar>
+          ></awc-table-toolbar>
 
           <!--
             A SECOND `top` child, under the toolbar. The band is a flex column,
@@ -350,18 +350,18 @@ const headers = computed<{ key: string; label: string; numeric?: boolean }[]>(()
             role="group"
             :aria-label="tx('wealth.trade.filter.group')"
           >
-            <md-chip
+            <awc-chip
               v-for="facet in FACETS"
               :key="facet.id"
               :data-facet="facet.id"
               variant="filter"
               :label="tx(facet.labelKey)"
               :selected="facets[facet.id]"
-            ></md-chip>
+            ></awc-chip>
           </div>
 
           <!--
-            `md-table` ratchets its height by default so paging cannot make the
+            `awc-table` ratchets its height by default so paging cannot make the
             page jump, but that baseline is measured once and never recomputed —
             a density change then strands the taller height as dead space.
             Pagination already holds the row count steady here, so live density
@@ -372,7 +372,7 @@ const headers = computed<{ key: string; label: string; numeric?: boolean }[]>(()
             blotter. `row-count` takes the BODY total; the table adds the head
             and foot rows itself.
           -->
-          <md-table
+          <awc-table
             :label="t('wealth.panel.blotter')"
             :column-template="TABLES.orders.columns"
             :min-width="TABLES.orders.minWidth"
@@ -381,51 +381,51 @@ const headers = computed<{ key: string; label: string; numeric?: boolean }[]>(()
             :row-offset="safePage * rowsPerPage"
             :row-count="allRows.length"
           >
-            <md-table-head>
-              <md-table-row rowgroup="head">
-                <md-table-cell
+            <awc-table-head>
+              <awc-table-row rowgroup="head">
+                <awc-table-cell
                   v-for="header in headers"
                   :key="header.key"
                   head
                   scope="col"
                   :numeric="header.numeric || undefined"
-                >{{ header.label }}</md-table-cell>
-              </md-table-row>
-            </md-table-head>
+                >{{ header.label }}</awc-table-cell>
+              </awc-table-row>
+            </awc-table-head>
 
-            <md-table-body>
-              <md-table-row v-for="order in rows" :key="order.id" :value="order.id">
-                <md-table-cell>
+            <awc-table-body>
+              <awc-table-row v-for="order in rows" :key="order.id" :value="order.id">
+                <awc-table-cell>
                   <Highlight :text="order.id" :query="search" />
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <OrderSideChip :side="order.side" />
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <Highlight :text="order.ticker" :query="search" />
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <Highlight :text="order.instrumentName" :query="search" />
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <Drill :to="route.household(order.householdId)">
                     <Highlight :text="order.householdName" :query="search" />
                   </Drill>
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <Num :value="order.quantity" />
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <Num :value="order.filledQuantity" />
-                </md-table-cell>
-                <md-table-cell>{{ t(order.orderTypeKey) }}</md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell>{{ t(order.orderTypeKey) }}</awc-table-cell>
+                <awc-table-cell numeric>
                   <span v-if="order.limitPrice === null" class="muted">
                     {{ t('wealth.common.na') }}
                   </span>
                   <Money v-else :value="order.limitPrice" :currency="order.currency" :digits="2" />
-                </md-table-cell>
-                <md-table-cell>{{ t(order.timeInForceKey) }}</md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>{{ t(order.timeInForceKey) }}</awc-table-cell>
                 <!--
                   THE CURRENCY TRAP. `estimatedValue` is in the security's own
                   currency and `estimatedValueEur` is the converted twin. This
@@ -433,7 +433,7 @@ const headers = computed<{ key: string; label: string; numeric?: boolean }[]>(()
                   and the local one sits under it — the other way round would
                   quietly report a CHF ticket as if it were euros.
                 -->
-                <md-table-cell numeric>
+                <awc-table-cell numeric>
                   <Money :value="order.estimatedValueEur" compact />
                   <template v-if="order.currency !== 'EUR'">
                     <br />
@@ -447,18 +447,18 @@ const headers = computed<{ key: string; label: string; numeric?: boolean }[]>(()
                       })
                     }}</span>
                   </template>
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <OrderStatusChip :status="order.status" />
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <DateText :value="order.createdDate" date-style="short" />
-                </md-table-cell>
-              </md-table-row>
-            </md-table-body>
-          </md-table>
+                </awc-table-cell>
+              </awc-table-row>
+            </awc-table-body>
+          </awc-table>
 
-          <md-table-pagination
+          <awc-table-pagination
             v-awc="{ on: paginationListeners }"
             slot="bottom"
             :count="allRows.length"
@@ -473,8 +473,8 @@ const headers = computed<{ key: string; label: string; numeric?: boolean }[]>(()
             :label-next-page="t('wealth.table.nextPage')"
             :label-last-page="t('wealth.table.lastPage')"
             :label-all="t('wealth.table.all')"
-          ></md-table-pagination>
-        </md-table-container>
+          ></awc-table-pagination>
+        </awc-table-container>
       </div>
     </div>
   </Panel>

@@ -26,25 +26,25 @@ export interface ChartDemoProps {
   /**
    * Custom-element tag. Originally just chart tags, but reused for any
    * MD3 component whose realistic demo needs JS property injection
-   * after upgrade (e.g. md-rating with a getLabel function,
-   * md-autocomplete with an options array, md-multi-select with a
-   * value array, md-transfer-list with items + value, etc.). All such
+   * after upgrade (e.g. awc-rating with a getLabel function,
+   * awc-autocomplete with an options array, awc-multi-select with a
+   * value array, awc-transfer-list with items + value, etc.). All such
    * cases share the same "render shell → wait for upgrade → assign
    * fixture as properties" boot dance, so a single component covers
    * them. The previous string-union restriction is widened to the
    * broader set we now support.
    */
   tag:
-    | "md-line-chart"
-    | "md-area-chart"
-    | "md-bar-chart"
-    | "md-pie-chart"
-    | "md-sparkline"
-    | "md-organization-chart"
-    | "md-rating"
-    | "md-autocomplete"
-    | "md-multi-select"
-    | "md-transfer-list";
+    | "awc-line-chart"
+    | "awc-area-chart"
+    | "awc-bar-chart"
+    | "awc-pie-chart"
+    | "awc-sparkline"
+    | "awc-organization-chart"
+    | "awc-rating"
+    | "awc-autocomplete"
+    | "awc-multi-select"
+    | "awc-transfer-list";
   /** Optional label above the demo (defaults to "Live Preview"). */
   label?: string;
   /** Optional Storybook story id for the "Open in Storybook" link. */
@@ -251,12 +251,12 @@ const bootAt = (indent: string) =>
     .map((l) => (l.trim() ? indent + l : ""))
     .join("\n");
 
-const pascal = tag.replace(/(^|-)([a-z])/g, (_m, _d, c) => c.toUpperCase());
+const pascal = tag.replace(/^awc-/, 'md-').replace(/(^|-)([a-z])/g, (_m, _d, c) => c.toUpperCase());
 
 // Data hoisted to consts so the markup stays readable, and passed as DIRECT
 // PROPS rather than assigned through a ref. Every wrapper here sets a complex
 // value as an element property for you: the React proxy is createComponent(...,
-// Components.MdAreaChart), Vue's `:prop` and Angular's `[prop]` both do a
+// Components.AwcAreaChart), Vue's `:prop` and Angular's `[prop]` both do a
 // property binding on a custom element, and Svelte assigns properties on
 // upgraded elements. A ref + useEffect is only needed without a wrapper.
 const dataConsts = (kw: string, sep = ' = ') =>

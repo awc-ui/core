@@ -205,7 +205,7 @@ for (const vertical of verticals) {
       // A page that never booted cannot violate anything, so liveness is asserted
       // alongside — see the note at the top.
       const upgraded = await page.evaluate(
-        () => document.querySelectorAll('md-card.hydrated, md-table.hydrated, md-list.hydrated, [data-editor] md-toolbar.hydrated').length,
+        () => document.querySelectorAll('awc-card.hydrated, awc-table.hydrated, awc-list.hydrated, [data-editor] awc-toolbar.hydrated').length,
       );
       if (upgraded > 0) booted += 1;
       screens += 1;

@@ -15,9 +15,9 @@
  */
 
 export interface TableLayout {
-  /** `column-template` for `md-table`. */
+  /** `column-template` for `awc-table`. */
   columns: string;
-  /** `min-width` for `md-table` — where horizontal scrolling starts. */
+  /** `min-width` for `awc-table` — where horizontal scrolling starts. */
   minWidth: string;
 }
 

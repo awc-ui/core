@@ -31,7 +31,7 @@ function LayerTree() {
   const rows=treeRows(doc.layers).filter(({layer}) => query ? layer.name.toLowerCase().includes(query.toLowerCase()) : ![...ancestorIds(doc.layers,layer.id)].some(id=>collapsed.has(id)));
   const locked=lockedLayers(doc.layers), visible=visibleLayers(doc.layers);
   const pick=(e:MouseEvent,id:string)=> { if (!locked.has(id)) e.shiftKey || e.metaKey || e.ctrlKey ? doc.toggleInSelection(id) : doc.select([id]); };
-  return <div class="studio-layers"><div class="studio-panel-heading"><div><h3>{p("Layers")} <span>{doc.layers.length}</span></h3><p>{p("Your composition, piece by piece.")}</p></div><md-icon-button icon="add" aria-label={p("Insert a layer")} onClick={()=>showInsert()} /></div><TextControl live label={p("Find a layer")} value={query} onValue={setQuery}/><div class="tree" role="tree" aria-label={p("Canvas layers")} data-layer-tree>{rows.map(({layer,level}) =>
+  return <div class="studio-layers"><div class="studio-panel-heading"><div><h3>{p("Layers")} <span>{doc.layers.length}</span></h3><p>{p("Your composition, piece by piece.")}</p></div><awc-icon-button icon="add" aria-label={p("Insert a layer")} onClick={()=>showInsert()} /></div><TextControl live label={p("Find a layer")} value={query} onValue={setQuery}/><div class="tree" role="tree" aria-label={p("Canvas layers")} data-layer-tree>{rows.map(({layer,level}) =>
     <div class="tree__row" role="treeitem" aria-level={level+1} aria-selected={doc.selection.includes(layer.id)} aria-expanded={isContainer(layer) ? !collapsed.has(layer.id):undefined} tabIndex={0} data-layer={layer.id} data-level={level} data-selected={doc.selection.includes(layer.id)?'':undefined} data-tone={!visible.has(layer.id)?'hidden':locked.has(layer.id)?'locked':undefined} draggable={!locked.has(layer.id)}
       onClick={(e:MouseEvent)=>pick(e,layer.id)}
       onKeyDown={(e:KeyboardEvent)=>{ if(e.target!==e.currentTarget)return; if(e.key==='Enter'||e.key===' '){e.preventDefault();doc.select([layer.id]);} if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();e.stopPropagation();const all=[...(e.currentTarget as Element).parentElement!.children] as HTMLElement[];all[Math.max(0,Math.min(all.length-1,all.indexOf(e.currentTarget as HTMLElement)+(e.key==='ArrowDown'?1:-1)))]?.focus();} if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();e.key==='ArrowLeft'?collapsed.add(layer.id):collapsed.delete(layer.id);requestRender();}}}
@@ -41,8 +41,8 @@ function LayerTree() {
       onDragEnd={()=>{dragging=null;}}>
       {isContainer(layer)?<button class="tree__expand" aria-label={p(collapsed.has(layer.id)?'Expand {name}':'Collapse {name}',{name:layer.name})} onClick={(e:MouseEvent)=>{e.stopPropagation();collapsed.has(layer.id)?collapsed.delete(layer.id):collapsed.add(layer.id);requestRender();}}><span class="material-symbols-outlined" aria-hidden="true">{collapsed.has(layer.id)?'chevron_right':'expand_more'}</span></button>:<span class="tree__expand-spacer"/>}
       <span class="material-symbols-outlined tree__icon" aria-hidden="true">{layerIcon(layer.kind)}</span><span class="tree__name" title={layer.name}>{layer.name}</span>
-      <md-icon-button class="tree__toggle" size="x-small" icon={layer.visible?'visibility':'visibility_off'} aria-label={p(layer.visible?'Hide {name}':'Show {name}',{name:layer.name})} data-visibility={layer.id} onClick={(e:MouseEvent)=>{e.stopPropagation();doc.toggleVisible(layer.id);}}/>
-      <md-icon-button class="tree__toggle" size="x-small" icon={layer.locked?'lock':'lock_open'} aria-label={p(layer.locked?'Unlock {name}':'Lock {name}',{name:layer.name})} data-lock={layer.id} onClick={(e:MouseEvent)=>{e.stopPropagation();doc.toggleLocked(layer.id);}}/>
+      <awc-icon-button class="tree__toggle" size="x-small" icon={layer.visible?'visibility':'visibility_off'} aria-label={p(layer.visible?'Hide {name}':'Show {name}',{name:layer.name})} data-visibility={layer.id} onClick={(e:MouseEvent)=>{e.stopPropagation();doc.toggleVisible(layer.id);}}/>
+      <awc-icon-button class="tree__toggle" size="x-small" icon={layer.locked?'lock':'lock_open'} aria-label={p(layer.locked?'Unlock {name}':'Lock {name}',{name:layer.name})} data-lock={layer.id} onClick={(e:MouseEvent)=>{e.stopPropagation();doc.toggleLocked(layer.id);}}/>
     </div>)}</div>{!rows.length?<p class="studio-description">{p("No matching layers. Try another name.")}</p>:null}<p class="studio-panel-footnote">{p("Shift-click to select more. Drag rows to reorder or nest.")}</p></div>;
 }
 
@@ -65,8 +65,8 @@ export function mountEditor(main: HTMLElement, openExport:()=>void, openPresent:
     canvas.render();
   };
   root.addEventListener('keydown',(e:KeyboardEvent)=>{
-    if(document.querySelector('md-dialog[open]'))return;
-    if(e.composedPath().some(target=>target instanceof HTMLElement&&(target.matches('input,textarea,select,[contenteditable="true"],md-text-field,md-number-field,md-select,md-color-picker,md-slider')||target.isContentEditable)))return;
+    if(document.querySelector('awc-dialog[open]'))return;
+    if(e.composedPath().some(target=>target instanceof HTMLElement&&(target.matches('input,textarea,select,[contenteditable="true"],awc-text-field,awc-number-field,awc-select,awc-color-picker,awc-slider')||target.isContentEditable)))return;
     const doc=getDocument(),key=e.key.toLowerCase(),command=e.metaKey||e.ctrlKey;
     if(command&&key==='z'){e.preventDefault();e.shiftKey?doc.redo():doc.undo();return;}
     if(command&&key==='d'){e.preventDefault();doc.duplicate();return;}
@@ -76,7 +76,7 @@ export function mountEditor(main: HTMLElement, openExport:()=>void, openPresent:
     if(key==='delete'||key==='backspace'){if(doc.selection.length){e.preventDefault();doc.remove();}return;}
     const modes:Record<string,ToolMode>={v:'select',f:'frame',r:'rect',o:'ellipse',t:'text',i:'image',h:'hand'};
     if(modes[key]){doc.setTool(modes[key]);return;}
-    if(key.startsWith('arrow')&&doc.selection.length&&!(e.target as HTMLElement).closest('button,md-icon-button,md-toolbar,[role="treeitem"]')){
+    if(key.startsWith('arrow')&&doc.selection.length&&!(e.target as HTMLElement).closest('button,awc-icon-button,awc-toolbar,[role="treeitem"]')){
       e.preventDefault();const step=e.shiftKey?5:1;
       doc.commitLayers('move',layers=>{
         const locked=lockedLayers(layers),ids=new Set(doc.selection);doc.selection.forEach(id=>descendantIds(layers,id).forEach(child=>ids.add(child)));

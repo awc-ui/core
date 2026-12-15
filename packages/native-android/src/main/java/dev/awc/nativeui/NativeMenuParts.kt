@@ -14,19 +14,19 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 
-/** md-menu's CSS parts (CEM order). */
+/** awc-menu's CSS parts (CEM order). */
 enum class AWCMenuPart(val source:String) { EmptyText("empty-text"), Surface("surface"), MenuViewport("menu-viewport") }
-/** md-menu-item's CSS parts (CEM order). */
+/** awc-menu-item's CSS parts (CEM order). */
 enum class AWCMenuItemPart(val source:String) {
     StateLayer("state-layer"), LeadingIcon("leading-icon"), Content("content"), Headline("headline"), SupportingText("supporting-text"), Badge("badge"), Trailing("trailing")
 }
-/** md-sub-menu-item's CSS parts (CEM order). */
+/** awc-sub-menu-item's CSS parts (CEM order). */
 enum class AWCSubMenuItemPart(val source:String) {
     StateLayer("state-layer"), LeadingIcon("leading-icon"), Content("content"), Headline("headline"), SupportingText("supporting-text"), Badge("badge")
 }
 
 /**
- * The `::part()` declarations with native meaning on the md-menu family's parts. Part rules come from the outer tree, so a
+ * The `::part()` declarations with native meaning on the awc-menu family's parts. Part rules come from the outer tree, so a
  * declared field wins over the hooks and every internal state rule (a state-layer [opacity] holds in every interaction state;
  * disabled rows still multiply their own 0.38). Colours are #RRGGBB or #RRGGBBAA, lengths dp; invalid values are ignored.
  * - [background]: the part's fill. Surface, state layer and badge: replaces the role colour; other parts paint it behind their box.
@@ -75,19 +75,19 @@ enum class AWCSubMenuItemPart(val source:String) {
 internal val LocalAWCMenuParts=staticCompositionLocalOf { AWCMenuPartStyles() }
 private fun MutableMap<String,AWCMenuPartAppearance>.add(key:String,value:AWCMenuPartAppearance) { this[key]=(this[key] ?: AWCMenuPartAppearance()).merged(value) }
 
-/** `md-menu::part(<part>)` styling for descendant menus (flyouts included), or `#menuID::part(<part>)` for one menu. */
+/** `awc-menu::part(<part>)` styling for descendant menus (flyouts included), or `#menuID::part(<part>)` for one menu. */
 @Composable fun AWCMenuPartAppearanceScope(part:AWCMenuPart,appearance:AWCMenuPartAppearance,menuID:String?=null,content:@Composable ()->Unit) {
     val outer=LocalAWCMenuParts.current
     val styles=remember(outer,part,appearance,menuID) { outer.copy(menu=outer.menu.toMutableMap().apply { add(AWCMenuPartStyles.key(part.source,menuID),appearance) }) }
     CompositionLocalProvider(LocalAWCMenuParts provides styles,content=content)
 }
-/** `md-menu-item::part(<part>)` styling for descendant rows, or `#itemID::part(<part>)` for one row. */
+/** `awc-menu-item::part(<part>)` styling for descendant rows, or `#itemID::part(<part>)` for one row. */
 @Composable fun AWCMenuItemPartAppearanceScope(part:AWCMenuItemPart,appearance:AWCMenuPartAppearance,itemID:String?=null,content:@Composable ()->Unit) {
     val outer=LocalAWCMenuParts.current
     val styles=remember(outer,part,appearance,itemID) { outer.copy(item=outer.item.toMutableMap().apply { add(AWCMenuPartStyles.key(part.source,itemID),appearance) }) }
     CompositionLocalProvider(LocalAWCMenuParts provides styles,content=content)
 }
-/** `md-sub-menu-item::part(<part>)` styling for descendant submenu rows, or `#itemID::part(<part>)` for one row. */
+/** `awc-sub-menu-item::part(<part>)` styling for descendant submenu rows, or `#itemID::part(<part>)` for one row. */
 @Composable fun AWCSubMenuItemPartAppearanceScope(part:AWCSubMenuItemPart,appearance:AWCMenuPartAppearance,itemID:String?=null,content:@Composable ()->Unit) {
     val outer=LocalAWCMenuParts.current
     val styles=remember(outer,part,appearance,itemID) { outer.copy(sub=outer.sub.toMutableMap().apply { add(AWCMenuPartStyles.key(part.source,itemID),appearance) }) }
@@ -109,7 +109,7 @@ internal fun Modifier.menuPartBox(part:AWCMenuPartAppearance?,fill:Boolean=true,
 
 internal val LocalAWCMenuInlineFill=staticCompositionLocalOf { false }
 /**
- * The inline-fill embedding (the source's `md-menu--inline-fill` host class, md-date-picker's docked panel): descendant anchorless
+ * The inline-fill embedding (the source's `md-menu--inline-fill` host class, awc-date-picker's docked panel): descendant anchorless
  * menus fill this scope's bounds without shadow, padding or corner radius except the end corners
  * (`--md-menu-inline-fill-radius-end`, [AWCMenuAppearance.inlineFillRadiusEnd]), on `--md-menu-inline-surface-color`
  * ([AWCMenuAppearance.inlineSurfaceColor], transparent by default), bounded by the scope instead of the height cap.

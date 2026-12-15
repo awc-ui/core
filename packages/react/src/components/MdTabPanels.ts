@@ -11,15 +11,15 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdTabPanels as MdTabPanelsElement, defineCustomElement as defineMdTabPanels } from "@awc-ui/core/dist/components/md-tab-panels.js";
+import { AwcTabPanels as AwcTabPanelsElement, defineCustomElement as defineAwcTabPanels } from "@awc-ui/core/dist/components/awc-tab-panels.js";
 
 export type MdTabPanelsEvents = NonNullable<unknown>;
 
-export const MdTabPanels: StencilReactComponent<MdTabPanelsElement, MdTabPanelsEvents, Components.MdTabPanels> = /*@__PURE__*/ createComponent<MdTabPanelsElement, MdTabPanelsEvents, Components.MdTabPanels>({
-    tagName: 'md-tab-panels',
-    elementClass: MdTabPanelsElement,
+export const MdTabPanels: StencilReactComponent<AwcTabPanelsElement, MdTabPanelsEvents, Components.AwcTabPanels> = /*@__PURE__*/ createComponent<AwcTabPanelsElement, MdTabPanelsEvents, Components.AwcTabPanels>({
+    tagName: 'awc-tab-panels',
+    elementClass: AwcTabPanelsElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as MdTabPanelsEvents,
-    defineCustomElement: defineMdTabPanels
+    defineCustomElement: defineAwcTabPanels
 });

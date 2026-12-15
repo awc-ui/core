@@ -19,10 +19,10 @@ class AWCFormField internal constructor(var name: String, initialValue: AWCValue
     internal var tag: String? = null
     internal var properties: Props = emptyMap()
     internal var resetVersion by mutableIntStateOf(0)
-    /** A control that owns its constraint validation (md-text-field) answers for the form: null = valid. */
+    /** A control that owns its constraint validation (awc-text-field) answers for the form: null = valid. */
     internal var validityOverride: (() -> String?)? = null
     internal fun reset() {
-        value = if (tag == "md-otp-field") "" else copyFormValue(initial)
+        value = if (tag == "awc-otp-field") "" else copyFormValue(initial)
         error = null
         resetVersion++
     }
@@ -63,12 +63,12 @@ class AWCFormState(
     fun unregister(field: AWCFormField) { fields.removeAll { it === field } }
     internal fun selectRadio(field: AWCFormField) {
         if (field.value != true || field.name.isEmpty()) return
-        fields.filter { it !== field && it.tag == "md-radio" && it.name == field.name }.forEach { it.value = false }
+        fields.filter { it !== field && it.tag == "awc-radio" && it.name == field.name }.forEach { it.value = false }
     }
     private fun validationError(field: AWCFormField): String? = when {
                 field.disabled -> null
-                field.tag == "md-radio" && field.name.isNotEmpty() && fields.any { it.tag == "md-radio" && it.name == field.name && it.properties.bool("required") } ->
-                    if (fields.any { it.tag == "md-radio" && it.name == field.name && it.value == true }) null else "Choose an option"
+                field.tag == "awc-radio" && field.name.isNotEmpty() && fields.any { it.tag == "awc-radio" && it.name == field.name && it.properties.bool("required") } ->
+                    if (fields.any { it.tag == "awc-radio" && it.name == field.name && it.value == true }) null else "Choose an option"
                 else -> field.validityOverride.let { if (it != null) it() else field.validator(field.value) }
             }
     internal fun refreshErrors() { fields.filter { it.error != null }.forEach { it.error = validationError(it) } }
@@ -76,7 +76,7 @@ class AWCFormState(
         fields.toList().forEach { it.error = validationError(it) }
         return errors.isEmpty()
     }
-    /** Explicit submitter entries are a native API; source md-button has no name and supplies none. */
+    /** Explicit submitter entries are a native API; source awc-button has no name and supplies none. */
     fun submit(submitter: Map<String, AWCValue> = emptyMap(), submitterEntry: AWCFormEntry? = null): Boolean {
         if (!validate()) { onInvalid(errors); return false }
         val event = AWCActionEvent("mdSubmit", "form", mapOf("values" to values, "entries" to entries.map { mapOf("name" to it.name, "value" to it.value) }))
@@ -91,7 +91,7 @@ class AWCFormState(
         val event = AWCActionEvent("mdReset", "form", mapOf("values" to values))
         onResetEvent(event)
         if (event.defaultPrevented) return false
-        fields.toList().forEach { it.reset(); if (it.tag == "md-radio") selectRadio(it) }
+        fields.toList().forEach { it.reset(); if (it.tag == "awc-radio") selectRadio(it) }
         onReset(values)
         return true
     }

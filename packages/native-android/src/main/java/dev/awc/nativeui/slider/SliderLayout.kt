@@ -6,13 +6,13 @@ import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.max
 
-// md-slider.css as a geometry + colour model: every box the Web component paints (host, track and its clip, the
+// awc-slider.css as a geometry + colour model: every box the Web component paints (host, track and its clip, the
 // inactive / active / second-inactive segments with their inside corners, stops, thumbs and knobs, value
 // indicators, the inset icon), in host-local px, resolved the way Blink lays them out (calc() in float, absolute
 // offsets and sizes as LayoutUnits = 1/64 px truncated toward zero, text widths ceiled to 1/64). The Compose and
 // SwiftUI views draw exactly these boxes; the paint harness compares them with the Chrome capture.
 
-/** The md-sys tokens md-slider reads (CSS colour strings; px). */
+/** The md-sys tokens awc-slider reads (CSS colour strings; px). */
 data class SliderTheme(
     val primary: String, val onPrimary: String, val secondary: String,
     val secondaryContainer: String, val onSecondaryContainer: String,
@@ -291,7 +291,7 @@ object SliderLayout {
                 val bottom = pos(pct, -thumbInline / 2, railH)
                 SliderRect(x, railH - bottom - thumbInline, thumbBlock, thumbInline)
             }
-            // The pressing class follows pressingThumb alone; the knob morph is off while disabled (md-slider.css).
+            // The pressing class follows pressingThumb alone; the knob morph is off while disabled (awc-slider.css).
             val pressingClass = s.pressingThumb == which; val pressing = pressingClass && !s.disabled
             // The press morph: 2 px wide, 1.05 × tall (short2 / standard easing both ways).
             var kw = if (!pressing) box.width else if (!vertical) 2.0 else thumbBlock * 1.05

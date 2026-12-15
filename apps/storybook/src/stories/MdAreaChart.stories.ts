@@ -15,7 +15,7 @@ const trafficSeries = (locale: string | undefined) => [
 
 const meta: Meta = {
   title: 'Charts/Area Chart',
-  component: 'md-area-chart',
+  component: 'awc-area-chart',
   tags: ['autodocs'],
   // Charts size fluidly to their container width (aspect-ratio driven); the
   // global 'centered' layout shrink-wraps the wrapper to the chart's minimum,
@@ -77,10 +77,10 @@ type AreaChartEl = HTMLElement & {
   toDataURL: () => Promise<string>;
   getInstance: () => Promise<unknown | null>;
 };
-/** First `md-area-chart` in the canvas — hydrated + with a live engine. */
+/** First `awc-area-chart` in the canvas — hydrated + with a live engine. */
 const getChart = async (
   canvasElement: HTMLElement,
-  selector = 'md-area-chart',
+  selector = 'awc-area-chart',
 ): Promise<AreaChartEl> => {
   const el = canvasElement.querySelector(selector) as AreaChartEl;
   await waitFor(() => expect(el.classList.contains('hydrated')).toBe(true));
@@ -91,7 +91,7 @@ const getChart = async (
 export const Playground: Story = {
   render: (args, { globals }) => html`
     <div style="max-width: 720px;">
-      <md-area-chart
+      <awc-area-chart
         label="${t(globals.locale, 'areaChart.trafficSources')}"
         .series=${trafficSeries(globals.locale)}
         .xAxis=${{ data: months }}
@@ -112,7 +112,7 @@ export const Playground: Story = {
         ?show-labels=${args.showLabels}
         ?connect-nulls=${args.connectNulls}
         ?loading=${args.loading}
-      ></md-area-chart>
+      ></awc-area-chart>
     </div>
   `,
   /** Exercises the public @Method surface, the @Watch reaction, and the
@@ -207,12 +207,12 @@ export const StackingModes: Story = {
         (stack) => html`
           <div>
             <p style="margin: 0 0 4px; font-size: 12px; opacity: 0.7;">stack="${stack}"</p>
-            <md-area-chart
+            <awc-area-chart
               stack=${stack}
               .series=${trafficSeries(globals.locale)}
               .xAxis=${{ data: months }}
               style="--md-area-chart-aspect-ratio: 16 / 6;"
-            ></md-area-chart>
+            ></awc-area-chart>
           </div>
         `,
       )}
@@ -224,7 +224,7 @@ export const StackingModes: Story = {
 export const Streamgraph: Story = {
   render: () => html`
     <div style="max-width: 720px;">
-      <md-area-chart
+      <awc-area-chart
         label="Streamgraph (silhouette)"
         stack="silhouette"
         curve="smooth"
@@ -237,7 +237,7 @@ export const Streamgraph: Story = {
         ]}
         .xAxis=${{ data: months, hideTicks: true }}
         .yAxis=${{ hidden: true }}
-      ></md-area-chart>
+      ></awc-area-chart>
     </div>
   `,
   play: chartPlay(),
@@ -246,13 +246,13 @@ export const Streamgraph: Story = {
 export const Overlapping: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 720px;">
-      <md-area-chart
+      <awc-area-chart
         label="Translucent overlapping areas"
         stack="none"
         fill-opacity="0.35"
         .series=${trafficSeries(globals.locale)}
         .xAxis=${{ data: months }}
-      ></md-area-chart>
+      ></awc-area-chart>
     </div>
   `,
   play: chartPlay(),
@@ -264,11 +264,11 @@ export const DarkTheme: Story = {
       data-theme="dark"
       style="background: var(--md-sys-color-surface); padding: 16px; border-radius: 16px; max-width: 720px;"
     >
-      <md-area-chart
+      <awc-area-chart
         label="${t(globals.locale, 'areaChart.traffic')}"
         .series=${trafficSeries(globals.locale)}
         .xAxis=${{ data: months }}
-      ></md-area-chart>
+      ></awc-area-chart>
     </div>
   `,
   play: chartPlay(),
@@ -284,12 +284,12 @@ export const CustomCSS: Story = {
       }
     </style>
     <div style="max-width: 720px;">
-      <md-area-chart
+      <awc-area-chart
         class="surface-card"
         label="Wrapped surface"
         .series=${trafficSeries(globals.locale)}
         .xAxis=${{ data: months }}
-      ></md-area-chart>
+      ></awc-area-chart>
     </div>
   `,
   play: chartPlay(),
@@ -298,7 +298,7 @@ export const CustomCSS: Story = {
 export const ColorFormats: Story = {
   render: () => html`
     <div style="max-width: 720px;">
-      <md-area-chart
+      <awc-area-chart
         label="Explicit rgb / rgba / named fill colors"
         stack="none"
         fill-opacity="0.4"
@@ -308,7 +308,7 @@ export const ColorFormats: Story = {
           { label: 'named', data: [8, 12, 14, 22, 30, 28], color: 'goldenrod' },
         ]}
         .xAxis=${{ data: months.slice(0, 6) }}
-      ></md-area-chart>
+      ></awc-area-chart>
     </div>
   `,
   /** Series whose colors are already rgb()/rgba()/named strings — exercises the
@@ -354,7 +354,7 @@ export const NuclearStockpiles: Story = {
   parameters: { visual: { skip: true } },
   render: (_args, { globals }) => html`
     <div style="max-width: 940px;">
-      <md-area-chart
+      <awc-area-chart
         style="height: 460px;"
         locale=${globals.locale}
         label=${t(globals.locale, 'area-chart.stockpiles')}
@@ -374,7 +374,7 @@ export const NuclearStockpiles: Story = {
         .yAxis=${{ label: t(globals.locale, 'area-chart.axis.warheads'), min: 0,
                    valueFormatter: (v: number) => (v >= 1000 ? `${v / 1000}k` : String(v)) }}
         .valueFormatter=${(v: number | null) => (v == null ? '—' : v.toLocaleString(globals.locale))}
-      ></md-area-chart>
+      ></awc-area-chart>
     </div>
   `,
   play: chartPlay(),
@@ -408,7 +408,7 @@ export const PercentageStacked: Story = {
   parameters: { visual: { skip: true } },
   render: (_args, { globals }) => html`
     <div style="max-width: 940px;">
-      <md-area-chart
+      <awc-area-chart
         style="height: 440px;"
         locale=${globals.locale}
         label=${t(globals.locale, 'area-chart.co2-share')}
@@ -427,7 +427,7 @@ export const PercentageStacked: Story = {
         .xAxis=${{ data: CO2_YEARS, scale: 'value', valueFormatter: (v: number) => String(v) }}
         .yAxis=${{ label: t(globals.locale, 'area-chart.axis.share') }}
         .valueFormatter=${(v: number | null) => (v == null ? '—' : `${v} Gt`)}
-      ></md-area-chart>
+      ></awc-area-chart>
     </div>
   `,
   play: chartPlay(),
@@ -526,7 +526,7 @@ export const AreaRange: Story = {
   parameters: { visual: { skip: true } },
   render: (_args, { globals }) => html`
     <div style="max-width: 940px;">
-      <md-area-chart
+      <awc-area-chart
         style="height: 460px;"
         locale=${globals.locale}
         label=${t(globals.locale, 'area-chart.temp-variation')}
@@ -548,7 +548,7 @@ export const AreaRange: Story = {
         }}
         .yAxis=${{ label: '°C' }}
         .valueFormatter=${(v: number | null) => (v == null ? '—' : `${v}°C`)}
-      ></md-area-chart>
+      ></awc-area-chart>
     </div>
   `,
   play: chartPlay(),
@@ -572,7 +572,7 @@ export const RangeWithLine: Story = {
   parameters: { visual: { skip: true } },
   render: (_args, { globals }) => html`
     <div style="max-width: 940px;">
-      <md-area-chart
+      <awc-area-chart
         style="height: 420px;"
         locale=${globals.locale}
         label=${t(globals.locale, 'area-chart.april-nesbyen')}
@@ -601,7 +601,7 @@ export const RangeWithLine: Story = {
         }}
         .yAxis=${{ label: '°C' }}
         .valueFormatter=${(v: number | null) => (v == null ? '—' : `${v}°C`)}
-      ></md-area-chart>
+      ></awc-area-chart>
     </div>
   `,
   play: chartPlay(),
@@ -679,7 +679,7 @@ export const FanChart: Story = {
   parameters: { visual: { skip: true } },
   render: (_args, { globals }) => html`
     <div style="max-width: 940px;">
-      <md-area-chart
+      <awc-area-chart
         style="height: 420px;"
         locale=${globals.locale}
         label=${t(globals.locale, 'area-chart.predicted-income')}
@@ -714,7 +714,7 @@ export const FanChart: Story = {
         .yAxis=${{ min: 0 }}
         .valueFormatter=${(v: number | null) =>
           v == null ? '—' : `${v.toLocaleString(globals.locale, { maximumFractionDigits: 1 })}M`}
-      ></md-area-chart>
+      ></awc-area-chart>
     </div>
   `,
   play: chartPlay(),
@@ -732,7 +732,7 @@ export const FanChart: Story = {
 export const AreaSpline: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 940px;">
-      <md-area-chart
+      <awc-area-chart
         style="height: 420px;"
         locale=${globals.locale}
         label=${t(globals.locale, 'area-chart.renewables')}
@@ -752,7 +752,7 @@ export const AreaSpline: Story = {
         .yAxis=${{ label: 'TWh' }}
         .valueFormatter=${(v: number | null) =>
           v == null ? '—' : `${v.toLocaleString(globals.locale)} TWh`}
-      ></md-area-chart>
+      ></awc-area-chart>
     </div>
   `,
   play: chartPlay(),
@@ -771,7 +771,7 @@ export const AreaSpline: Story = {
 export const InvertedAxis: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 720px;">
-      <md-area-chart
+      <awc-area-chart
         style="height: 520px;"
         locale=${globals.locale}
         inverted
@@ -794,7 +794,7 @@ export const InvertedAxis: Story = {
         }}
         .yAxis=${{ label: 'Gt CO₂' }}
         .valueFormatter=${(v: number | null) => (v == null ? '—' : `${v} Gt`)}
-      ></md-area-chart>
+      ></awc-area-chart>
     </div>
   `,
   play: chartPlay(),
@@ -839,7 +839,7 @@ const MSIS_H = [0, 0, 0, 0.02, 0.31, 1.2, 3.0, 7.8, 15.2, 25.0, 37.6, 53.19];
 export const StackedInverted: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 620px;">
-      <md-area-chart
+      <awc-area-chart
         style="height: 620px;"
         locale=${globals.locale}
         inverted
@@ -901,7 +901,7 @@ export const StackedInverted: Story = {
           valueFormatter: (v: number) => String(v),
         }}
         .yAxis=${{ label: t(globals.locale, 'area-chart.volume-fraction') }}
-      ></md-area-chart>
+      ></awc-area-chart>
     </div>
   `,
   play: chartPlay(),
@@ -917,7 +917,7 @@ export const StackedInverted: Story = {
 export const NegativeValues: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 940px;">
-      <md-area-chart
+      <awc-area-chart
         style="height: 400px;"
         locale=${globals.locale}
         label=${t(globals.locale, 'area-chart.monthly-temp')}
@@ -936,7 +936,7 @@ export const NegativeValues: Story = {
         .xAxis=${{ data: monthsOf(globals.locale) }}
         .yAxis=${{ label: '°C' }}
         .valueFormatter=${(v: number | null) => (v == null ? '—' : `${v}°C`)}
-      ></md-area-chart>
+      ></awc-area-chart>
     </div>
   `,
   play: chartPlay(),
@@ -993,7 +993,7 @@ const md3Ramp = (n: number): string[] => {
 export const DataLabels: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 940px;">
-      <md-area-chart
+      <awc-area-chart
         style="height: 420px;"
         locale=${globals.locale}
         label=${t(globals.locale, 'area-chart.monthly-temp')}
@@ -1011,7 +1011,7 @@ export const DataLabels: Story = {
         .xAxis=${{ data: monthsOf(globals.locale) }}
         .yAxis=${{ label: '°C' }}
         .valueFormatter=${(v: number | null) => (v == null ? '—' : `${v}°C`)}
-      ></md-area-chart>
+      ></awc-area-chart>
     </div>
   `,
   play: chartPlay(),
@@ -1037,7 +1037,7 @@ export const DataLabels: Story = {
 export const StreamgraphRegions: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 940px;">
-      <md-area-chart
+      <awc-area-chart
         style="height: 460px;"
         locale=${globals.locale}
         label=${t(globals.locale, 'area-chart.co2-regions')}
@@ -1060,7 +1060,7 @@ export const StreamgraphRegions: Story = {
         .xAxis=${{ data: REGION_YEARS, scale: 'value', valueFormatter: (v: number) => String(v) }}
         .yAxis=${{ hidden: true }}
         .valueFormatter=${(v: number | null) => (v == null ? '—' : `${v} Gt`)}
-      ></md-area-chart>
+      ></awc-area-chart>
     </div>
   `,
   play: chartPlay(),
@@ -1079,7 +1079,7 @@ export const MissingPoints: Story = {
     const gapped = RENEW_SOLAR.map((v, i) => (RENEW_YEARS[i] === 2012 ? null : v));
     return html`
       <div style="max-width: 940px;">
-        <md-area-chart
+        <awc-area-chart
           style="height: 380px;"
           locale=${globals.locale}
           label=${t(globals.locale, 'area-chart.missing-title')}
@@ -1096,7 +1096,7 @@ export const MissingPoints: Story = {
           .xAxis=${{ data: RENEW_YEARS, scale: 'value', valueFormatter: (v: number) => String(v) }}
           .yAxis=${{ label: 'TWh' }}
           .valueFormatter=${(v: number | null) => (v == null ? '—' : `${v} TWh`)}
-        ></md-area-chart>
+        ></awc-area-chart>
         <p style="margin: 8px 0 0; font-size: 12px; opacity: 0.7; text-align: end;">
           ${t(globals.locale, 'area-chart.missing-note')}
         </p>
@@ -1118,7 +1118,7 @@ export const ConnectedNulls: Story = {
     const gapped = RENEW_SOLAR.map((v, i) => (RENEW_YEARS[i] === 2012 ? null : v));
     return html`
       <div style="max-width: 940px;">
-        <md-area-chart
+        <awc-area-chart
           style="height: 380px;"
           locale=${globals.locale}
           connect-nulls
@@ -1136,7 +1136,7 @@ export const ConnectedNulls: Story = {
           .xAxis=${{ data: RENEW_YEARS, scale: 'value', valueFormatter: (v: number) => String(v) }}
           .yAxis=${{ label: 'TWh' }}
           .valueFormatter=${(v: number | null) => (v == null ? '—' : `${v} TWh`)}
-        ></md-area-chart>
+        ></awc-area-chart>
       </div>
     `;
   },
@@ -1253,7 +1253,7 @@ export const AreaRace: Story = {
       </style>
       <div style="max-width: 940px;">
         <div style="display:flex; align-items:center; gap:16px; margin-bottom:12px;">
-          <md-icon-button
+          <awc-icon-button
             class="area-race-play"
             variant="filled"
             shape="round"
@@ -1263,8 +1263,8 @@ export const AreaRace: Story = {
               btnEl = el as typeof btnEl;
             })}
             @click=${() => (raf ? stop() : play())}
-          ></md-icon-button>
-          <md-slider
+          ></awc-icon-button>
+          <awc-slider
             min=${FIRST_YEAR}
             max=${LAST_YEAR}
             step="0.1"
@@ -1286,9 +1286,9 @@ export const AreaRace: Story = {
               progress = (e as CustomEvent<{ value: number }>).detail.value;
               apply();
             }}
-          ></md-slider>
+          ></awc-slider>
         </div>
-        <md-area-chart
+        <awc-area-chart
           style="height: 440px;"
           locale=${globals.locale}
           label=${t(globals.locale, 'area-chart.energy-race')}
@@ -1306,7 +1306,7 @@ export const AreaRace: Story = {
             chartEl = el as typeof chartEl;
             if (el) requestAnimationFrame(apply);
           })}
-        ></md-area-chart>
+        ></awc-area-chart>
       </div>
     `;
   },
@@ -1315,8 +1315,8 @@ export const AreaRace: Story = {
     // nothing either way. What it is FOR is asserted below.
     settling: true,
     extra: async ({ charts, canvasElement }) => {
-      const button = canvasElement.querySelector('md-icon-button') as HTMLElement & { icon: string };
-      const slider = canvasElement.querySelector('md-slider') as (HTMLElement & { value: number }) | null;
+      const button = canvasElement.querySelector('awc-icon-button') as HTMLElement & { icon: string };
+      const slider = canvasElement.querySelector('awc-slider') as (HTMLElement & { value: number }) | null;
 
       // The transport is what this story adds, and it is the part with state:
       // play latches to pause and back. Neither the pixels nor `series` are
@@ -1345,7 +1345,7 @@ export const AreaRace: Story = {
 export const AxisBreaks: Story = {
   render: () => html`
     <div style="max-width: 720px;">
-      <md-area-chart
+      <awc-area-chart
         style="height: 360px;"
         label="Monthly active users"
         subtitle="An axis break keeps the pre-launch months readable next to the post-launch plateau"
@@ -1354,7 +1354,7 @@ export const AxisBreaks: Story = {
         .series=${[{ label: 'MAU (k)', color: '#6750A4', data: [8, 12, 18, 25, 1150, 1320, 1280, 1400] }]}
         .xAxis=${{ data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'] }}
         .yAxis=${{ label: 'MAU (k)', breaks: 'auto' }}
-      ></md-area-chart>
+      ></awc-area-chart>
     </div>
   `,
   play: chartPlay(),

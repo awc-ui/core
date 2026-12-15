@@ -11,15 +11,15 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdPieSlice as MdPieSliceElement, defineCustomElement as defineMdPieSlice } from "@awc-ui/core/dist/components/md-pie-slice.js";
+import { AwcPieSlice as AwcPieSliceElement, defineCustomElement as defineAwcPieSlice } from "@awc-ui/core/dist/components/awc-pie-slice.js";
 
 export type MdPieSliceEvents = NonNullable<unknown>;
 
-export const MdPieSlice: StencilReactComponent<MdPieSliceElement, MdPieSliceEvents, Components.MdPieSlice> = /*@__PURE__*/ createComponent<MdPieSliceElement, MdPieSliceEvents, Components.MdPieSlice>({
-    tagName: 'md-pie-slice',
-    elementClass: MdPieSliceElement,
+export const MdPieSlice: StencilReactComponent<AwcPieSliceElement, MdPieSliceEvents, Components.AwcPieSlice> = /*@__PURE__*/ createComponent<AwcPieSliceElement, MdPieSliceEvents, Components.AwcPieSlice>({
+    tagName: 'awc-pie-slice',
+    elementClass: AwcPieSliceElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as MdPieSliceEvents,
-    defineCustomElement: defineMdPieSlice
+    defineCustomElement: defineAwcPieSlice
 });

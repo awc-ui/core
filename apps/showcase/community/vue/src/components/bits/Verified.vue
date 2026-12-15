@@ -7,9 +7,9 @@ const t = useT();
 </script>
 
 <template>
-  <md-tooltip v-if="props.person.verified" :text="t('community.verified')">
+  <awc-tooltip v-if="props.person.verified" :text="t('community.verified')">
     <span class="verified material-symbols-outlined" role="img" :aria-label="t('community.verified')"
       >verified</span
     >
-  </md-tooltip>
+  </awc-tooltip>
 </template>

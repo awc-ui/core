@@ -16,7 +16,7 @@ request and the existing project. The sections below cover setup, component
 selection, composition, and verification; read the sections relevant to the
 task. Per-component detail lives in
 `./packages/core/src/components/<tag>/readme.md` — e.g.
-[`md-button`](./packages/core/src/components/md-button/readme.md).
+[`awc-button`](./packages/core/src/components/awc-button/readme.md).
 
 1. **Match the task's scope** (§1). Reuse decisions from the project and
    conversation. A focused edit does not need a product interview or scaffold.
@@ -26,7 +26,7 @@ task. Per-component detail lives in
    infer behavior from a similar library or sibling component.
 3. **Use the existing integration.** For a new app or a requested setup change,
    use §2–§4. For composition, consult §7 and the relevant recipes in §8.
-4. **Follow the API and accessibility rules** (§9). Do not invent an `md-*`
+4. **Follow the API and accessibility rules** (§9). Do not invent an `awc-*`
    tag, prop, event, slot, CSS part, or token. If the documented API cannot
    satisfy the request, explain the gap and resolve the consequential choice.
 5. **Verify the affected behavior** using the applicable checks in §10.
@@ -93,7 +93,7 @@ new app, not instructions to override an existing project.
 ### 1.4 Data and forms
 
 15. **Is there significant tabular data?** How many rows, and is it
-    server-paged? (Drives how you page `md-table` — it holds the state, you
+    server-paged? (Drives how you page `awc-table` — it holds the state, you
     supply each page of rows.)
 16. **Are there charts?** Which questions should they answer?
 17. **How heavy are the forms?** Validation rules, async validation, multi-step?
@@ -120,17 +120,17 @@ an existing project's choices for unrelated work.
 |---|---|
 | Admin console / data-heavy | `data-density="-1"` or `-2` on `<html>`; prefer `size="xs"`/`"sm"` on actions |
 | Consumer / marketing | leave density alone (`0` is the default); larger button sizes (`md`/`lg`) for CTAs |
-| Mobile-first | `md-navigation-bar` + `md-fab`; avoid `md-navigation-rail`, `md-transfer-list`, wide tables |
-| Desktop-first | `md-navigation-rail` or `md-app-bar`; rail over bottom bar |
+| Mobile-first | `awc-navigation-bar` + `awc-fab`; avoid `awc-navigation-rail`, `awc-transfer-list`, wide tables |
+| Desktop-first | `awc-navigation-rail` or `awc-app-bar`; rail over bottom bar |
 | Dark mode | `data-theme="dark"` on `<html>`; wire a toggle, and mirror OS via `prefers-color-scheme` |
 | Both themes with toggle | persist the choice; set the attribute before first paint to avoid a flash |
 | Brand color | override the `--md-sys-color-*` roles in your own stylesheet, loaded after the tokens (§4.2) |
 | Flat / utilitarian | `data-ripple="off"` and `data-shape-morph="off"` on `<html>` |
-| Any RTL locale | `dir="rtl"` on `<html>`; add `mirror-icon` to `md-button`s with directional glyphs; swap the glyph name yourself everywhere else (§4.5) |
+| Any RTL locale | `dir="rtl"` on `<html>`; add `mirror-icon` to `awc-button`s with directional glyphs; swap the glyph name yourself everywhere else (§4.5) |
 | Multiple locales | build a dictionary in the consumer layer and feed component text props from it; never hardcode strings in markup |
 | `Intl`-formatted values | pass a `locale` prop where a component exposes one; format everything else before it reaches the component |
 | SSR | import from `@awc-ui/core/hydrate` on the server; use the client/server wrappers in `@awc-ui/react` |
-| Heavy forms | components are form-associated via `ElementInternals` — use a real `<form>`, `md-button type="submit"`, and native `required` (§4.7) |
+| Heavy forms | components are form-associated via `ElementInternals` — use a real `<form>`, `awc-button type="submit"`, and native `required` (§4.7) |
 | Rich text | integrate a third-party editor; there is no `md-rich-text` |
 
 ### 2.1 Global switches — the complete set
@@ -160,8 +160,8 @@ for one subtree, reset the scale directly:
 
 Per-component overrides beat the global one: a `density` prop, or
 `ripple="off"` / `shape-morph="off"` on the element. **53 of the 57 top-level
-components expose a `density` prop.** The four that don't: `md-divider`,
-`md-ripple`, `md-sparkline`, `md-tabs`. (Nine sub-components also lack one —
+components expose a `density` prop.** The four that don't: `awc-divider`,
+`awc-ripple`, `awc-sparkline`, `awc-tabs`. (Nine sub-components also lack one —
 they inherit density from the parent that owns their layout.)
 
 ---
@@ -203,8 +203,8 @@ sheet once yourself:
 
 ```ts
 import '@awc-ui/core/css/tokens.css';
-import '@awc-ui/core/components/md-button';
-import '@awc-ui/core/components/md-text-field';
+import '@awc-ui/core/components/awc-button';
+import '@awc-ui/core/components/awc-text-field';
 ```
 
 **Framework wrappers** — use these instead of raw elements; they handle
@@ -283,8 +283,8 @@ matching `on-` role for content drawn on top of it.
 
 **Semantic status roles** — beyond the baseline M3 palette, the library adds
 `success`, `warning` and `info`, each with `on-`, `-container` and
-`on-…-container` companions, in both themes, AA-verified. Used by `md-chip`,
-`md-badge`, `md-meter`, `md-status-dot`.
+`on-…-container` companions, in both themes, AA-verified. Used by `awc-chip`,
+`awc-badge`, `awc-meter`, `awc-status-dot`.
 
 | Token | Light | Dark |
 |---|---|---|
@@ -427,7 +427,7 @@ Two details that bite:
 
 - **`density="0"` does nothing** — see §2 for why, and for the
   `--md-sys-density-scale: 0` escape hatch.
-- **`md-table` accepts two vocabularies**: the semantic `compact` / `standard` /
+- **`awc-table` accepts two vocabularies**: the semantic `compact` / `standard` /
   `comfortable` (row heights 36 / 52 / 60px) *and* the numeric rungs. They
   compose — `density="compact"` inside a `data-density="-2"` region condenses
   further.
@@ -445,13 +445,13 @@ Layout is written with CSS logical properties, so it flips with `dir="rtl"`
 without extra work. Two things still need you:
 
 - **Directional glyphs do not flip.** Material Symbols are not auto-mirrored.
-  `md-button` has a `mirror-icon` prop that mirrors its own leading/trailing
+  `awc-button` has a `mirror-icon` prop that mirrors its own leading/trailing
   glyph — set it on buttons using arrows, chevrons, `send`, `reply`, and leave
   it off for `add`, `search`, `favorite`. **`mirror-icon` exists only on
-  `md-button`.** Everywhere else — `md-icon-button icon="…"`, `md-list-item`
-  leading/trailing icons, `md-app-bar leading-icon` — swap the glyph name
+  `awc-button`.** Everywhere else — `awc-icon-button icon="…"`, `awc-list-item`
+  leading/trailing icons, `awc-app-bar leading-icon` — swap the glyph name
   yourself (`arrow_back` ↔ `arrow_forward`).
-- **Icon props you supply yourself** — e.g. `md-transfer-list`'s
+- **Icon props you supply yourself** — e.g. `awc-transfer-list`'s
   `move-right-icon` / `move-left-icon` / `move-all-*-icon` — must be swapped by
   you when the direction flips.
 
@@ -464,19 +464,19 @@ Components are **i18n-engine-agnostic by design**. Every user-visible string is
 either slotted content or a prop. Localize in the consumer layer: resolve your
 dictionary to plain strings, then pass them in. Do not add a translation engine
 inside a component. `locale` props exist only where a component computes an
-`Intl`-formatted value itself: `md-date-picker`, `md-number-field`,
-`md-meter`, `md-dialog`, and the charts (`md-bar-chart`, `md-line-chart`,
-`md-area-chart`, `md-pie-chart`). `md-time-picker` has no
+`Intl`-formatted value itself: `awc-date-picker`, `awc-number-field`,
+`awc-meter`, `awc-dialog`, and the charts (`awc-bar-chart`, `awc-line-chart`,
+`awc-area-chart`, `awc-pie-chart`). `awc-time-picker` has no
 `locale` prop — it takes `format="12h" | "24h"` instead.
 
 Templated strings keep their placeholder tokens when translated — translate
 around the braces, don't remove them:
 
 ```html
-<md-transfer-list count-template="{checked} / {total} ausgewählt"></md-transfer-list>
+<awc-transfer-list count-template="{checked} / {total} ausgewählt"></awc-transfer-list>
 ```
 
-Other templated props: `md-autocomplete status-template`, `md-otp-field
+Other templated props: `awc-autocomplete status-template`, `awc-otp-field
 cell-label-template`. Default prop values are English (`Search`, `Dismiss`,
 `No results`, `Move selected to target`, …) — every one of them needs
 translating in a localized app.
@@ -486,17 +486,17 @@ translating in a localized app.
 Fourteen components are form-associated via `ElementInternals`, so they
 participate in `FormData` and constraint validation like native controls:
 
-`md-text-field` · `md-number-field` · `md-otp-field` · `md-select` ·
-`md-multi-select` · `md-autocomplete` · `md-checkbox` · `md-radio` ·
-`md-switch` · `md-slider` · `md-rating` · `md-date-picker` · `md-time-picker` ·
-`md-button`
+`awc-text-field` · `awc-number-field` · `awc-otp-field` · `awc-select` ·
+`awc-multi-select` · `awc-autocomplete` · `awc-checkbox` · `awc-radio` ·
+`awc-switch` · `awc-slider` · `awc-rating` · `awc-date-picker` · `awc-time-picker` ·
+`awc-button`
 
 Rules:
 
-- Use a real `<form>`. `md-button type="submit"` calls `form.requestSubmit()`
+- Use a real `<form>`. `awc-button type="submit"` calls `form.requestSubmit()`
   (not `submit()`), so the `submit` event fires **and** built-in constraint
   validation runs. `required` genuinely blocks submit.
-  `md-button type="reset"` calls `form.reset()`.
+  `awc-button type="reset"` calls `form.reset()`.
 - Give every control a `name`, or it will not appear in `FormData`.
 - Do **not** add hidden `<input>`s to mirror values — that's the old pattern and
   it double-submits.
@@ -507,8 +507,8 @@ Rules:
   for app-provided messages and take precedence over generated messages.
   `checkValidity()` checks silently; `reportValidity()` shows inline errors and
   focuses the first invalid control. Core submit buttons and Enter do the same.
-- Boolean state props differ by control — `md-checkbox` uses `checked`,
-  `md-switch` uses **`selected`**, `md-select-option` uses `selected`. Check the
+- Boolean state props differ by control — `awc-checkbox` uses `checked`,
+  `awc-switch` uses **`selected`**, `awc-select-option` uses `selected`. Check the
   manual; guessing `checked` on a switch silently does nothing.
 
 ---
@@ -522,94 +522,94 @@ and read that component's `When NOT to use`.
 
 | Need | Use | Don't use |
 |---|---|---|
-| Discrete labelled action | `md-button` | `md-chip`, raw `<button>` |
-| Icon-only action | `md-icon-button` | `md-button` with no label |
-| A destructive action | `md-button` + `md-dialog` to confirm | an unconfirmed `filled` button |
-| The single most prominent screen action (mobile) | `md-fab` | a second `filled` `md-button` |
-| One prominent action that expands to several | `md-fab-menu` + `md-fab-menu-item` | a stack of FABs |
-| Primary action + variants of it | `md-split-button` | button + separate menu |
-| 2–5 related actions as one unit | `md-button-group` | loose adjacent buttons |
-| Mutually exclusive view/mode switch | `md-segmented-button-set` + `md-segmented-button` | radio buttons, tabs |
-| Overflow / contextual actions | `md-menu` + `md-menu-item` | a row of text buttons |
+| Discrete labelled action | `awc-button` | `awc-chip`, raw `<button>` |
+| Icon-only action | `awc-icon-button` | `awc-button` with no label |
+| A destructive action | `awc-button` + `awc-dialog` to confirm | an unconfirmed `filled` button |
+| The single most prominent screen action (mobile) | `awc-fab` | a second `filled` `awc-button` |
+| One prominent action that expands to several | `awc-fab-menu` + `awc-fab-menu-item` | a stack of FABs |
+| Primary action + variants of it | `awc-split-button` | button + separate menu |
+| 2–5 related actions as one unit | `awc-button-group` | loose adjacent buttons |
+| Mutually exclusive view/mode switch | `awc-segmented-button-set` + `awc-segmented-button` | radio buttons, tabs |
+| Overflow / contextual actions | `awc-menu` + `awc-menu-item` | a row of text buttons |
 
 ### 5.2 Text input
 
 | Need | Use | Don't use |
 |---|---|---|
-| Any single-line or multi-line text entry | `md-text-field` | raw `<input>` |
-| A number with steppers and locale formatting | `md-number-field` | `md-text-field type="number"` |
-| A one-time code / PIN | `md-otp-field` | a row of text fields |
-| Text entry with suggestions | `md-autocomplete` | `md-select` |
-| Site/app-wide search with a results surface | `md-search` | `md-text-field` with an icon |
+| Any single-line or multi-line text entry | `awc-text-field` | raw `<input>` |
+| A number with steppers and locale formatting | `awc-number-field` | `awc-text-field type="number"` |
+| A one-time code / PIN | `awc-otp-field` | a row of text fields |
+| Text entry with suggestions | `awc-autocomplete` | `awc-select` |
+| Site/app-wide search with a results surface | `awc-search` | `awc-text-field` with an icon |
 
 ### 5.3 Selection
 
 | Need | Use | Don't use |
 |---|---|---|
-| One of many, from a list | `md-select` + `md-select-option` | radio group over ~7 options |
-| One of few (2–5), all visible | `md-radio` | `md-select` |
-| Several of many | `md-multi-select` | many `md-checkbox`es |
-| Several of few, all visible | `md-checkbox` | `md-multi-select` |
-| Instant on/off setting | `md-switch` | `md-checkbox` |
-| A value in a numeric range | `md-slider` | `md-text-field type=number` |
-| Subjective score | `md-rating` | slider |
-| A color | `md-color-picker` | `<input type=color>` |
-| Assign a subset from a bounded pool, side by side | `md-transfer-list` | two lists + buttons |
-| Filter / attribute / removable entry | `md-chip` | small buttons |
-| A date | `md-date-picker` | three selects |
-| A time | `md-time-picker` | text field |
+| One of many, from a list | `awc-select` + `awc-select-option` | radio group over ~7 options |
+| One of few (2–5), all visible | `awc-radio` | `awc-select` |
+| Several of many | `awc-multi-select` | many `awc-checkbox`es |
+| Several of few, all visible | `awc-checkbox` | `awc-multi-select` |
+| Instant on/off setting | `awc-switch` | `awc-checkbox` |
+| A value in a numeric range | `awc-slider` | `awc-text-field type=number` |
+| Subjective score | `awc-rating` | slider |
+| A color | `awc-color-picker` | `<input type=color>` |
+| Assign a subset from a bounded pool, side by side | `awc-transfer-list` | two lists + buttons |
+| Filter / attribute / removable entry | `awc-chip` | small buttons |
+| A date | `awc-date-picker` | three selects |
+| A time | `awc-time-picker` | text field |
 
 ### 5.4 Navigation
 
 | Need | Use | Don't use |
 |---|---|---|
-| Top-level destinations, mobile | `md-navigation-bar` + `md-navigation-tab` | tabs |
-| Top-level destinations, desktop | `md-navigation-rail` + `md-navigation-rail-tab` | bottom bar |
-| App header: title, actions, search | `md-app-bar` | a custom `<header>` |
-| A dense action strip | `md-toolbar` | app bar |
-| Sibling views **within** one screen | `md-tabs` + `md-tab` + `md-tab-panels` + `md-tab-panel` | navigation bar |
-| Hierarchy / where-am-I | `md-breadcrumbs` + `md-breadcrumb-item` | text links |
-| A linear multi-step flow | `md-stepper` + `md-step` | tabs |
-| Contextual popup actions | `md-menu` + `md-menu-item`, `md-menu-item-group`, `md-sub-menu-item` | dialog |
-| Hierarchical command menu (File → Export → PDF) | `md-menu` + `md-sub-menu-item` | nested dialogs |
+| Top-level destinations, mobile | `awc-navigation-bar` + `awc-navigation-tab` | tabs |
+| Top-level destinations, desktop | `awc-navigation-rail` + `awc-navigation-rail-tab` | bottom bar |
+| App header: title, actions, search | `awc-app-bar` | a custom `<header>` |
+| A dense action strip | `awc-toolbar` | app bar |
+| Sibling views **within** one screen | `awc-tabs` + `awc-tab` + `awc-tab-panels` + `awc-tab-panel` | navigation bar |
+| Hierarchy / where-am-I | `awc-breadcrumbs` + `awc-breadcrumb-item` | text links |
+| A linear multi-step flow | `awc-stepper` + `awc-step` | tabs |
+| Contextual popup actions | `awc-menu` + `awc-menu-item`, `awc-menu-item-group`, `awc-sub-menu-item` | dialog |
+| Hierarchical command menu (File → Export → PDF) | `awc-menu` + `awc-sub-menu-item` | nested dialogs |
 
 ### 5.5 Containment and feedback
 
 | Need | Use | Don't use |
 |---|---|---|
-| Group related content | `md-card` | a bare `<div>` with a border |
-| Blocking decision or focused task | `md-dialog` | a new page |
-| Critical error the user must acknowledge | `md-dialog` | `md-snackbar` |
-| Supplementary content from the bottom (mobile) | `md-bottom-sheet` | dialog |
-| Supplementary content from the side (desktop) | `md-side-sheet` | dialog |
-| Brief confirmation of an action, optionally undoable | `md-snackbar` | dialog, alert |
-| Explain a control on hover/focus | `md-tooltip` | a dialog or inline hint |
-| Progressive disclosure of sections | `md-accordion` + `md-accordion-item` | tabs |
-| Visual separation | `md-divider` | a styled `<hr>` |
-| A vertical set of records | `md-list` + `md-list-item` | a table |
-| Determinate/indeterminate progress | `md-progress-indicator` | spinner GIF |
-| Brand-consistent page/content loading | `md-loading-indicator` | custom spinner |
-| Content-shaped loading placeholder | `md-skeleton` | a spinner over the whole page |
-| Count or status on an element | `md-badge` | superscript text |
-| Compact status dot | `md-status-dot` | a colored emoji |
-| Read-only value within a known range (quota, battery) | `md-meter` | `md-progress-indicator` |
-| A person or entity image/initials | `md-avatar` | a raw `<img>` |
-| Touch feedback inside a custom control | `md-ripple` | custom CSS animation |
+| Group related content | `awc-card` | a bare `<div>` with a border |
+| Blocking decision or focused task | `awc-dialog` | a new page |
+| Critical error the user must acknowledge | `awc-dialog` | `awc-snackbar` |
+| Supplementary content from the bottom (mobile) | `awc-bottom-sheet` | dialog |
+| Supplementary content from the side (desktop) | `awc-side-sheet` | dialog |
+| Brief confirmation of an action, optionally undoable | `awc-snackbar` | dialog, alert |
+| Explain a control on hover/focus | `awc-tooltip` | a dialog or inline hint |
+| Progressive disclosure of sections | `awc-accordion` + `awc-accordion-item` | tabs |
+| Visual separation | `awc-divider` | a styled `<hr>` |
+| A vertical set of records | `awc-list` + `awc-list-item` | a table |
+| Determinate/indeterminate progress | `awc-progress-indicator` | spinner GIF |
+| Brand-consistent page/content loading | `awc-loading-indicator` | custom spinner |
+| Content-shaped loading placeholder | `awc-skeleton` | a spinner over the whole page |
+| Count or status on an element | `awc-badge` | superscript text |
+| Compact status dot | `awc-status-dot` | a colored emoji |
+| Read-only value within a known range (quota, battery) | `awc-meter` | `awc-progress-indicator` |
+| A person or entity image/initials | `awc-avatar` | a raw `<img>` |
+| Touch feedback inside a custom control | `awc-ripple` | custom CSS animation |
 
 ### 5.6 Data
 
 | Need | Use | Don't use |
 |---|---|---|
-| Any table | `md-table-container` wrapping `md-table`, with `-head`/`-body`/`-row`/`-cell`/`-foot` inside the table and `-toolbar`/`-pagination` beside it in the container (§7.1) | a native `<table>` |
-| Sorting, selection, paging on that table | the same parts — `md-table` carries the STATE (`sort-by`, `sort-order`, `selection`, `row-offset`, `row-count`, `loading`) and emits events; you own the data and do the actual sorting/paging | expecting it to sort an array for you |
-| Hierarchy / reporting lines | `md-organization-chart` | nested lists |
-| Compare categories | `md-bar-chart` | pie chart |
-| Trend over time | `md-line-chart` | bar chart |
-| Trend with cumulative volume | `md-area-chart` | line chart |
-| Parts of a whole (≤ ~6 slices) | `md-pie-chart` | bar chart |
-| Inline micro-trend in a cell or card | `md-sparkline` | a full chart |
+| Any table | `awc-table-container` wrapping `awc-table`, with `-head`/`-body`/`-row`/`-cell`/`-foot` inside the table and `-toolbar`/`-pagination` beside it in the container (§7.1) | a native `<table>` |
+| Sorting, selection, paging on that table | the same parts — `awc-table` carries the STATE (`sort-by`, `sort-order`, `selection`, `row-offset`, `row-count`, `loading`) and emits events; you own the data and do the actual sorting/paging | expecting it to sort an array for you |
+| Hierarchy / reporting lines | `awc-organization-chart` | nested lists |
+| Compare categories | `awc-bar-chart` | pie chart |
+| Trend over time | `awc-line-chart` | bar chart |
+| Trend with cumulative volume | `awc-area-chart` | line chart |
+| Parts of a whole (≤ ~6 slices) | `awc-pie-chart` | bar chart |
+| Inline micro-trend in a cell or card | `awc-sparkline` | a full chart |
 
-> **There is no data-driven table component.** `md-table` is composable: you
+> **There is no data-driven table component.** `awc-table` is composable: you
 > render the rows. It tracks and announces sort, selection and pagination state
 > and emits events when the user changes them, but the sorting, filtering and
 > slicing of your data is yours to perform. Render rows from your own array in
@@ -622,37 +622,37 @@ real enum member — anything not listed here is not a valid value.
 
 | Component | Prop | Values, and when |
 |---|---|---|
-| `md-button` | `variant` | `filled` the one primary action · `tonal` a strong secondary · `outlined` secondary, and the safe choice for a destructive action behind a confirm · `text` low emphasis, dialog Cancel · `elevated` when it sits on a busy or coloured background (default `filled`) |
-| `md-button` / `md-icon-button` / `md-button-group` | `size` | `xs` `sm` `md` `lg` `xl` — default `sm`; go `md`/`lg` for consumer CTAs, `xs`/`sm` for dense admin UI |
-| `md-icon-button` | `variant` | `standard` (default) · `filled` · `tonal` · `outlined` |
-| `md-button-group` | `variant` | `standard` spaced · `connected` fused into one bar |
-| `md-fab` | `size` | `standard` (default) · `medium` · `large` |
-| `md-fab` | `variant` | `primary-container` (default) · `secondary-container` · `tertiary-container` · `surface` · `primary` · `secondary` · `tertiary` |
-| `md-card` | `variant` | `filled` for a group of comparable items · `elevated` (default) for a hero or featured item · `outlined` for a settings or form section |
-| `md-text-field` / `md-select` | `variant` | `outlined` for forms on a surface · `filled` for dense or tinted layouts (`md-text-field` defaults to `filled`, `md-select` to `outlined`) — pick one and use it for every field on the screen |
-| `md-text-field` | `type` | any native input type: `password`, `email`, `tel`, `url`, `search`, … (default `text`) |
-| `md-text-field` | `multiline` | `"auto-grow"` grows with content · `"fixed"` with `rows` for a fixed comment box · `false` (default) single line |
-| `md-search` | `variant` | `contained` (default) · `divided` |
-| `md-app-bar` | `variant` | `small` (default) · `medium` · `large` for a prominent headline · `search` for a bar that hosts a field |
-| `md-chip` | `variant` | `assist` (default) · `filter` for toggleable facets · `input` for user-entered removable values · `suggestion` |
-| `md-chip` | `appearance` | `outlined` (default) · `filled` · `elevated` |
-| `md-badge` | `variant` | `small` a bare dot · `large` (default) a count |
-| `md-tooltip` | `variant` | `plain` (default) a short label on an icon control · `rich` an explanatory popover that may hold a link or action |
-| `md-divider` | — | **no `variant`** — use the booleans `inset`, `inset-start`, `inset-end` |
-| `md-side-sheet` | `variant` | `standard` coexists with page content · `modal` overlays with a scrim |
-| `md-bottom-sheet` | `variant` | `standard` (default) · `detached` floating above the edge |
-| `md-dialog` | `fullscreen` | boolean — a full-screen dialog for a long mobile task |
-| `md-date-picker` | `variant` | `modal-input` (default) calendar plus a typed field · `modal` calendar only · `docked` inline, anchored to the field |
-| `md-time-picker` | `variant` | `dial` · `input` (default) |
-| `md-progress-indicator` | `variant` | `linear` (default) · `circular`; add `indeterminate` when the total is unknown |
-| `md-list-item` | `lines` | `1` · `2` · `3` — must match how much supporting text you pass |
-| `md-navigation-bar` | — | 3–5 destinations. Fewer than three: use `md-tabs`. More than five: a rail or a menu |
-| `md-navigation-rail` | — | 3–7 destinations; cap the overflow with `max-visible` |
+| `awc-button` | `variant` | `filled` the one primary action · `tonal` a strong secondary · `outlined` secondary, and the safe choice for a destructive action behind a confirm · `text` low emphasis, dialog Cancel · `elevated` when it sits on a busy or coloured background (default `filled`) |
+| `awc-button` / `awc-icon-button` / `awc-button-group` | `size` | `xs` `sm` `md` `lg` `xl` — default `sm`; go `md`/`lg` for consumer CTAs, `xs`/`sm` for dense admin UI |
+| `awc-icon-button` | `variant` | `standard` (default) · `filled` · `tonal` · `outlined` |
+| `awc-button-group` | `variant` | `standard` spaced · `connected` fused into one bar |
+| `awc-fab` | `size` | `standard` (default) · `medium` · `large` |
+| `awc-fab` | `variant` | `primary-container` (default) · `secondary-container` · `tertiary-container` · `surface` · `primary` · `secondary` · `tertiary` |
+| `awc-card` | `variant` | `filled` for a group of comparable items · `elevated` (default) for a hero or featured item · `outlined` for a settings or form section |
+| `awc-text-field` / `awc-select` | `variant` | `outlined` for forms on a surface · `filled` for dense or tinted layouts (`awc-text-field` defaults to `filled`, `awc-select` to `outlined`) — pick one and use it for every field on the screen |
+| `awc-text-field` | `type` | any native input type: `password`, `email`, `tel`, `url`, `search`, … (default `text`) |
+| `awc-text-field` | `multiline` | `"auto-grow"` grows with content · `"fixed"` with `rows` for a fixed comment box · `false` (default) single line |
+| `awc-search` | `variant` | `contained` (default) · `divided` |
+| `awc-app-bar` | `variant` | `small` (default) · `medium` · `large` for a prominent headline · `search` for a bar that hosts a field |
+| `awc-chip` | `variant` | `assist` (default) · `filter` for toggleable facets · `input` for user-entered removable values · `suggestion` |
+| `awc-chip` | `appearance` | `outlined` (default) · `filled` · `elevated` |
+| `awc-badge` | `variant` | `small` a bare dot · `large` (default) a count |
+| `awc-tooltip` | `variant` | `plain` (default) a short label on an icon control · `rich` an explanatory popover that may hold a link or action |
+| `awc-divider` | — | **no `variant`** — use the booleans `inset`, `inset-start`, `inset-end` |
+| `awc-side-sheet` | `variant` | `standard` coexists with page content · `modal` overlays with a scrim |
+| `awc-bottom-sheet` | `variant` | `standard` (default) · `detached` floating above the edge |
+| `awc-dialog` | `fullscreen` | boolean — a full-screen dialog for a long mobile task |
+| `awc-date-picker` | `variant` | `modal-input` (default) calendar plus a typed field · `modal` calendar only · `docked` inline, anchored to the field |
+| `awc-time-picker` | `variant` | `dial` · `input` (default) |
+| `awc-progress-indicator` | `variant` | `linear` (default) · `circular`; add `indeterminate` when the total is unknown |
+| `awc-list-item` | `lines` | `1` · `2` · `3` — must match how much supporting text you pass |
+| `awc-navigation-bar` | — | 3–5 destinations. Fewer than three: use `awc-tabs`. More than five: a rail or a menu |
+| `awc-navigation-rail` | — | 3–7 destinations; cap the overflow with `max-visible` |
 
 ### 5.8 Not in the library
 
 Rich text editor · file upload/dropzone · calendar/scheduler view · map ·
-toast stack manager (use `md-snackbar` and manage the queue yourself) ·
+toast stack manager (use `awc-snackbar` and manage the queue yourself) ·
 data grid with virtualized columns. If the user needs one, say so plainly and
 integrate a third-party component styled with the MD3 tokens.
 
@@ -670,8 +670,8 @@ source folder:**
 ./packages/core/src/components/<tag>/readme.md
 ```
 
-e.g. [`md-select`](./packages/core/src/components/md-select/readme.md),
-[`md-button`](./packages/core/src/components/md-button/readme.md).
+e.g. [`awc-select`](./packages/core/src/components/awc-select/readme.md),
+[`awc-button`](./packages/core/src/components/awc-button/readme.md).
 
 **Load that file before you use the component.** There is no second, shorter
 summary to rely on — this readme is the single source, so anything you do not
@@ -695,15 +695,15 @@ and §7 below summarises the nesting.
 
 | Category | Components |
 |---|---|
-| Actions | `md-button` `md-icon-button` `md-fab` `md-fab-menu` `md-fab-menu-item` `md-split-button` `md-button-group` `md-segmented-button` `md-segmented-button-set` |
-| Text input | `md-text-field` `md-number-field` `md-otp-field` `md-autocomplete` `md-search` |
-| Selection | `md-select` `md-select-option` `md-multi-select` `md-checkbox` `md-radio` `md-switch` `md-slider` `md-rating` `md-color-picker` `md-transfer-list` `md-chip` |
-| Pickers | `md-date-picker` `md-time-picker` |
-| Navigation | `md-app-bar` `md-toolbar` `md-navigation-bar` `md-navigation-tab` `md-navigation-rail` `md-navigation-rail-tab` `md-tabs` `md-tab` `md-tab-panels` `md-tab-panel` `md-breadcrumbs` `md-breadcrumb-item` `md-menu` `md-menu-item` `md-menu-item-group` `md-sub-menu-item` `md-stepper` `md-step` |
-| Containment | `md-card` `md-dialog` `md-bottom-sheet` `md-side-sheet` `md-snackbar` `md-tooltip` `md-accordion` `md-accordion-item` `md-divider` `md-list` `md-list-item` |
-| Data | `md-table` `md-table-container` `md-table-head` `md-table-body` `md-table-row` `md-table-cell` `md-table-foot` `md-table-toolbar` `md-table-pagination` `md-table-sort-label` `md-table-expand-toggle` `md-organization-chart` |
-| Charts | `md-bar-chart` `md-line-chart` `md-area-chart` `md-pie-chart` `md-sparkline` |
-| Status & feedback | `md-progress-indicator` `md-loading-indicator` `md-skeleton` `md-badge` `md-status-dot` `md-meter` `md-avatar` `md-ripple` |
+| Actions | `awc-button` `awc-icon-button` `awc-fab` `awc-fab-menu` `awc-fab-menu-item` `awc-split-button` `awc-button-group` `awc-segmented-button` `awc-segmented-button-set` |
+| Text input | `awc-text-field` `awc-number-field` `awc-otp-field` `awc-autocomplete` `awc-search` |
+| Selection | `awc-select` `awc-select-option` `awc-multi-select` `awc-checkbox` `awc-radio` `awc-switch` `awc-slider` `awc-rating` `awc-color-picker` `awc-transfer-list` `awc-chip` |
+| Pickers | `awc-date-picker` `awc-time-picker` |
+| Navigation | `awc-app-bar` `awc-toolbar` `awc-navigation-bar` `awc-navigation-tab` `awc-navigation-rail` `awc-navigation-rail-tab` `awc-tabs` `awc-tab` `awc-tab-panels` `awc-tab-panel` `awc-breadcrumbs` `awc-breadcrumb-item` `awc-menu` `awc-menu-item` `awc-menu-item-group` `awc-sub-menu-item` `awc-stepper` `awc-step` |
+| Containment | `awc-card` `awc-dialog` `awc-bottom-sheet` `awc-side-sheet` `awc-snackbar` `awc-tooltip` `awc-accordion` `awc-accordion-item` `awc-divider` `awc-list` `awc-list-item` |
+| Data | `awc-table` `awc-table-container` `awc-table-head` `awc-table-body` `awc-table-row` `awc-table-cell` `awc-table-foot` `awc-table-toolbar` `awc-table-pagination` `awc-table-sort-label` `awc-table-expand-toggle` `awc-organization-chart` |
+| Charts | `awc-bar-chart` `awc-line-chart` `awc-area-chart` `awc-pie-chart` `awc-sparkline` |
+| Status & feedback | `awc-progress-indicator` `awc-loading-indicator` `awc-skeleton` `awc-badge` `awc-status-dot` `awc-meter` `awc-avatar` `awc-ripple` |
 
 ---
 
@@ -717,31 +717,31 @@ because the parent is what wires roving tabindex, ARIA ids and selection.
 
 | Parent | Children it manages |
 |---|---|
-| `md-button-group` | `md-button`, `md-icon-button` |
-| `md-segmented-button-set` | `md-segmented-button` |
-| `md-fab-menu` | `md-fab-menu-item` (anchored to an `md-fab` via `anchor="<id>"`) |
-| `md-menu` | `md-menu-item`, `md-sub-menu-item`, `md-menu-item-group` — **not** `md-divider`; separate rows with `md-menu-item`'s own `divider` (or `gap`) prop |
-| `md-menu-item-group` | `md-menu-item` |
-| `md-sub-menu-item` | a nested `md-menu` in `slot="submenu"` — the items go in *that* menu. There is no default slot, so anything else you nest renders nothing |
-| `md-select`, `md-multi-select`, `md-autocomplete` | `md-select-option` |
-| `md-list` | `md-list-item`, `md-divider` |
-| `md-tabs` | `md-tab` |
-| `md-tab-panels` | `md-tab-panel` (one per tab, in tab order) |
-| `md-navigation-bar` | `md-navigation-tab` |
-| `md-navigation-rail` | `md-navigation-rail-tab`, plus an `md-fab` in `slot="fab"` |
-| `md-accordion` | `md-accordion-item` |
-| `md-stepper` | `md-step` (horizontal steppers also take `slot="content"`) |
-| `md-breadcrumbs` | `md-breadcrumb-item` |
-| `md-table-container` | `md-table` — **it wraps the table, not the other way round** — plus `md-table-toolbar` in `slot="top"` and `md-table-pagination` in `slot="bottom"`, which sit outside the scroll region |
-| `md-table` | `md-table-head`, `md-table-body`, `md-table-foot` (and bare `md-table-row`). It does **not** accept the container, toolbar or pagination |
-| `md-table-head` / `-body` / `-foot` | `md-table-row` |
-| `md-table-row` | `md-table-cell`, plus `md-table-expand-toggle` for an expandable row |
-| `md-table-cell` | `md-table-sort-label` in a header cell |
-| `md-tooltip` | **its trigger** — the tooltip wraps the element it describes in its default slot |
-| `md-dialog` | body content in the default slot; `md-button` in `slot="actions"` |
-| `md-bottom-sheet` / `md-side-sheet` | content in the default slot; `md-button` in `slot="actions"`; headline in `slot="headline"` |
-| `md-app-bar` | `md-icon-button` in `slot="leading"` and `slot="trailing"`; `md-menu` for overflow; a field in `slot="search"` on `variant="search"` |
-| `md-toolbar` | `md-icon-button`, `md-button`, `md-button-group`; an `md-fab` in `slot="fab"`; `slot="leading"` / `slot="trailing"` for the end clusters |
+| `awc-button-group` | `awc-button`, `awc-icon-button` |
+| `awc-segmented-button-set` | `awc-segmented-button` |
+| `awc-fab-menu` | `awc-fab-menu-item` (anchored to an `awc-fab` via `anchor="<id>"`) |
+| `awc-menu` | `awc-menu-item`, `awc-sub-menu-item`, `awc-menu-item-group` — **not** `awc-divider`; separate rows with `awc-menu-item`'s own `divider` (or `gap`) prop |
+| `awc-menu-item-group` | `awc-menu-item` |
+| `awc-sub-menu-item` | a nested `awc-menu` in `slot="submenu"` — the items go in *that* menu. There is no default slot, so anything else you nest renders nothing |
+| `awc-select`, `awc-multi-select`, `awc-autocomplete` | `awc-select-option` |
+| `awc-list` | `awc-list-item`, `awc-divider` |
+| `awc-tabs` | `awc-tab` |
+| `awc-tab-panels` | `awc-tab-panel` (one per tab, in tab order) |
+| `awc-navigation-bar` | `awc-navigation-tab` |
+| `awc-navigation-rail` | `awc-navigation-rail-tab`, plus an `awc-fab` in `slot="fab"` |
+| `awc-accordion` | `awc-accordion-item` |
+| `awc-stepper` | `awc-step` (horizontal steppers also take `slot="content"`) |
+| `awc-breadcrumbs` | `awc-breadcrumb-item` |
+| `awc-table-container` | `awc-table` — **it wraps the table, not the other way round** — plus `awc-table-toolbar` in `slot="top"` and `awc-table-pagination` in `slot="bottom"`, which sit outside the scroll region |
+| `awc-table` | `awc-table-head`, `awc-table-body`, `awc-table-foot` (and bare `awc-table-row`). It does **not** accept the container, toolbar or pagination |
+| `awc-table-head` / `-body` / `-foot` | `awc-table-row` |
+| `awc-table-row` | `awc-table-cell`, plus `awc-table-expand-toggle` for an expandable row |
+| `awc-table-cell` | `awc-table-sort-label` in a header cell |
+| `awc-tooltip` | **its trigger** — the tooltip wraps the element it describes in its default slot |
+| `awc-dialog` | body content in the default slot; `awc-button` in `slot="actions"` |
+| `awc-bottom-sheet` / `awc-side-sheet` | content in the default slot; `awc-button` in `slot="actions"`; headline in `slot="headline"` |
+| `awc-app-bar` | `awc-icon-button` in `slot="leading"` and `slot="trailing"`; `awc-menu` for overflow; a field in `slot="search"` on `variant="search"` |
+| `awc-toolbar` | `awc-icon-button`, `awc-button`, `awc-button-group`; an `awc-fab` in `slot="fab"`; `slot="leading"` / `slot="trailing"` for the end clusters |
 
 ### 7.2 Pairs that belong together
 
@@ -750,35 +750,35 @@ one usually means you want the other.
 
 | This | Goes with | Why |
 |---|---|---|
-| `md-icon-button` | `md-tooltip` | The tooltip supplies the visible meaning the icon lacks |
-| `md-button` (`soft-disabled`) | `md-tooltip` | Explains *why* the action is unavailable |
-| `md-fab` | `md-fab-menu` | The FAB is the menu's anchor |
-| `md-split-button` | `md-menu` | The trailing half opens it |
-| `md-card` | `md-button`, `md-icon-button`, `md-divider` | Footer actions, corner action, internal sections |
-| `md-list-item` | `md-checkbox`, `md-switch`, `md-icon-button` | Trailing controls in a selectable or settings row |
-| `md-bottom-sheet` / `md-side-sheet` | `md-list` | Action menus and filter panels inside the sheet |
-| `md-search` | `md-list`, `md-avatar`, `md-icon-button` | Results in the panel; account and voice/filter affordances in the trailing slot |
-| `md-date-picker` | `md-time-picker` | Date + time row for booking and scheduling forms |
-| `md-time-picker` | `md-button` | The trigger, when `hide-trigger` is set. The picker **is** its own dialog — don't nest it in another one |
-| `md-text-field` | `md-button` | Submit / cancel in the form footer |
-| `md-multi-select` / `md-autocomplete` | `md-text-field`, `md-menu`, `md-chip` | The field is the trigger (and inherits its variant, density and error state), the menu is the option surface, chips are the selected values |
-| `md-autocomplete` | `md-progress-indicator` | The loading row while suggestions are fetched |
-| `md-transfer-list` | `md-checkbox`, `md-text-field`, `md-icon-button` | Per-row select, per-side search, mover controls |
-| `md-number-field` | `md-text-field` hooks, `md-icon-button` | It *is* an `md-text-field` internally — every `--md-text-field-*` custom property passes through — and its steppers are `md-icon-button`s |
-| `md-otp-field` | `md-button` | Verify action (`auto-submit` covers the no-button flow) |
-| Any chart | `md-card` | Charts belong on a dashboard tile |
-| `md-line-chart` | `md-segmented-button-set` | Period picker (1W / 1M / 1Y) driving the range |
-| `md-sparkline` | `md-list-item`, `md-table-cell` | Trend column beside a value |
-| `md-skeleton` | `md-card`, `md-list` | Render N placeholders in the real layout while fetching |
-| `md-meter` | `md-chip`, `md-card` | Same semantic status colour on both; quota and usage summaries live on a card |
-| `md-color-picker` | `md-text-field`, `md-button` | Label and helper text beside it in a form; save / cancel in the surrounding popover or dialog |
-| `md-rating` | `md-text-field`, `md-card` | A rating row in a review form; aggregate scores on a review card |
-| `md-accordion` | `md-divider` | Optional inner dividers inside long item content |
-| `md-stepper` | `md-button` | Next / back / submit adjacent to the stepper |
+| `awc-icon-button` | `awc-tooltip` | The tooltip supplies the visible meaning the icon lacks |
+| `awc-button` (`soft-disabled`) | `awc-tooltip` | Explains *why* the action is unavailable |
+| `awc-fab` | `awc-fab-menu` | The FAB is the menu's anchor |
+| `awc-split-button` | `awc-menu` | The trailing half opens it |
+| `awc-card` | `awc-button`, `awc-icon-button`, `awc-divider` | Footer actions, corner action, internal sections |
+| `awc-list-item` | `awc-checkbox`, `awc-switch`, `awc-icon-button` | Trailing controls in a selectable or settings row |
+| `awc-bottom-sheet` / `awc-side-sheet` | `awc-list` | Action menus and filter panels inside the sheet |
+| `awc-search` | `awc-list`, `awc-avatar`, `awc-icon-button` | Results in the panel; account and voice/filter affordances in the trailing slot |
+| `awc-date-picker` | `awc-time-picker` | Date + time row for booking and scheduling forms |
+| `awc-time-picker` | `awc-button` | The trigger, when `hide-trigger` is set. The picker **is** its own dialog — don't nest it in another one |
+| `awc-text-field` | `awc-button` | Submit / cancel in the form footer |
+| `awc-multi-select` / `awc-autocomplete` | `awc-text-field`, `awc-menu`, `awc-chip` | The field is the trigger (and inherits its variant, density and error state), the menu is the option surface, chips are the selected values |
+| `awc-autocomplete` | `awc-progress-indicator` | The loading row while suggestions are fetched |
+| `awc-transfer-list` | `awc-checkbox`, `awc-text-field`, `awc-icon-button` | Per-row select, per-side search, mover controls |
+| `awc-number-field` | `awc-text-field` hooks, `awc-icon-button` | It *is* an `awc-text-field` internally — every `--md-text-field-*` custom property passes through — and its steppers are `awc-icon-button`s |
+| `awc-otp-field` | `awc-button` | Verify action (`auto-submit` covers the no-button flow) |
+| Any chart | `awc-card` | Charts belong on a dashboard tile |
+| `awc-line-chart` | `awc-segmented-button-set` | Period picker (1W / 1M / 1Y) driving the range |
+| `awc-sparkline` | `awc-list-item`, `awc-table-cell` | Trend column beside a value |
+| `awc-skeleton` | `awc-card`, `awc-list` | Render N placeholders in the real layout while fetching |
+| `awc-meter` | `awc-chip`, `awc-card` | Same semantic status colour on both; quota and usage summaries live on a card |
+| `awc-color-picker` | `awc-text-field`, `awc-button` | Label and helper text beside it in a form; save / cancel in the surrounding popover or dialog |
+| `awc-rating` | `awc-text-field`, `awc-card` | A rating row in a review form; aggregate scores on a review card |
+| `awc-accordion` | `awc-divider` | Optional inner dividers inside long item content |
+| `awc-stepper` | `awc-button` | Next / back / submit adjacent to the stepper |
 
 ### 7.3 Reusable interaction patterns
 
-- **One footer for a dialog wizard.** Set `md-stepper.nav = false` and put
+- **One footer for a dialog wizard.** Set `awc-stepper.nav = false` and put
   Back / Continue in the dialog's `actions` slot. Keep the steps in the body;
   the dialog owns scrolling and keeps its header/footer visible. In fullscreen
   mode use the header close button for dismissal. Use a real form and submit
@@ -790,14 +790,14 @@ one usually means you want the other.
 - **Appearance controls fill their allocated space.** For an inline color picker
   in settings, set `--md-color-picker-width: 100%`. Its compact default remains
   appropriate for a popover. No shadow-DOM width overrides or extra tabindex.
-- **Loading belongs to the operation.** Use `md-button.loading` for the initiating
-  action and `md-skeleton` with `announce=false` for the content being replaced.
+- **Loading belongs to the operation.** Use `awc-button.loading` for the initiating
+  action and `awc-skeleton` with `announce=false` for the content being replaced.
   Preserve the content layout, expose one live status, and guard repeated submits.
   Abort or ignore stale responses when the owner closes or a newer request wins.
   Provide inline error/retry and preserve entered values; do not add artificial waits.
-- **Separate routing intent from selection synchronization.** `md-navigation-bar`
+- **Separate routing intent from selection synchronization.** `awc-navigation-bar`
   emits `mdChange` for both user and programmatic changes. For a controlled router,
-  use each `md-navigation-tab`'s `mdTabClick` for user intent, `manual-activation`
+  use each `awc-navigation-tab`'s `mdTabClick` for user intent, `manual-activation`
   on the bar, and synchronize `activeIndex` from the confirmed route. Avoid routing
   again merely because browser Back/Forward updated the selected index.
 - **Keep table chrome outside the column scroller.** Use `slot="top"` and
@@ -807,13 +807,13 @@ one usually means you want the other.
 
 ### 7.4 Nesting that is always wrong
 
-- A dialog opened from inside a dialog. Use `md-stepper` inside **one**
-  `md-dialog`.
+- A dialog opened from inside a dialog. Use `awc-stepper` inside **one**
+  `awc-dialog`.
 - A component inside a native interactive element (`<button>`, `<a>`) — it
   nests interactive controls and destroys the accessibility tree. Use the
   component's own `href` / `type` props.
-- `md-tabs` used for top-level app navigation. Tabs switch sibling views of the
-  same data; destinations are `md-navigation-bar` / `md-navigation-rail`.
+- `awc-tabs` used for top-level app navigation. Tabs switch sibling views of the
+  same data; destinations are `awc-navigation-bar` / `awc-navigation-rail`.
 
 ---
 
@@ -831,19 +831,19 @@ placeholder identifiers, no helper functions to write.
 ```html
 <main style="display: grid; place-items: center; min-block-size: 100dvh; padding: 24px;">
   <form id="login-form" style="inline-size: min(420px, 100%);">
-    <md-card variant="elevated" style="padding: 32px; display: flex; flex-direction: column; gap: 20px;">
+    <awc-card variant="elevated" style="padding: 32px; display: flex; flex-direction: column; gap: 20px;">
       <h1 style="margin: 0; font: var(--md-sys-typescale-headline-medium-font);">Sign in</h1>
 
-      <md-text-field
+      <awc-text-field
         variant="outlined"
         label="Email"
         type="email"
         name="email"
         autocomplete="username"
         required
-      ></md-text-field>
+      ></awc-text-field>
 
-      <md-text-field
+      <awc-text-field
         variant="outlined"
         label="Password"
         type="password"
@@ -851,11 +851,11 @@ placeholder identifiers, no helper functions to write.
         autocomplete="current-password"
         password-toggle="internal"
         required
-      ></md-text-field>
+      ></awc-text-field>
 
-      <md-button variant="filled" type="submit" full-width>Sign in</md-button>
-      <md-button variant="text" href="/forgot-password">Forgot password?</md-button>
-    </md-card>
+      <awc-button variant="filled" type="submit" full-width>Sign in</awc-button>
+      <awc-button variant="text" href="/forgot-password">Forgot password?</awc-button>
+    </awc-card>
   </form>
 </main>
 
@@ -870,38 +870,38 @@ placeholder identifiers, no helper functions to write.
 
 ### 8.2 Settings page (mobile)
 
-Top app bar + grouped rows of instant-apply switches. `md-switch` uses
+Top app bar + grouped rows of instant-apply switches. `awc-switch` uses
 **`selected`**, not `checked`. The rows are `type="text"` (non-interactive), so
 the switch is the only control — one tab stop per setting.
 
 ```html
-<md-app-bar variant="small" headline="Settings">
-  <md-icon-button slot="leading" icon="arrow_back" aria-label="Back"></md-icon-button>
-</md-app-bar>
+<awc-app-bar variant="small" headline="Settings">
+  <awc-icon-button slot="leading" icon="arrow_back" aria-label="Back"></awc-icon-button>
+</awc-app-bar>
 
 <main style="padding: 16px; display: flex; flex-direction: column; gap: 16px;">
-  <md-card variant="outlined">
-    <md-list>
-      <md-list-item headline="Notifications" supporting-text="Push, email, in-app" lines="2">
-        <md-switch slot="trailing" selected aria-label="Enable notifications" data-setting="notifications"></md-switch>
-      </md-list-item>
-      <md-divider></md-divider>
-      <md-list-item headline="Dark mode" supporting-text="Match system" lines="2">
-        <md-switch slot="trailing" aria-label="Enable dark mode" data-setting="dark"></md-switch>
-      </md-list-item>
-      <md-divider></md-divider>
-      <md-list-item headline="Sync over cellular">
-        <md-switch slot="trailing" selected aria-label="Sync over cellular" data-setting="cellular"></md-switch>
-      </md-list-item>
-    </md-list>
-  </md-card>
+  <awc-card variant="outlined">
+    <awc-list>
+      <awc-list-item headline="Notifications" supporting-text="Push, email, in-app" lines="2">
+        <awc-switch slot="trailing" selected aria-label="Enable notifications" data-setting="notifications"></awc-switch>
+      </awc-list-item>
+      <awc-divider></awc-divider>
+      <awc-list-item headline="Dark mode" supporting-text="Match system" lines="2">
+        <awc-switch slot="trailing" aria-label="Enable dark mode" data-setting="dark"></awc-switch>
+      </awc-list-item>
+      <awc-divider></awc-divider>
+      <awc-list-item headline="Sync over cellular">
+        <awc-switch slot="trailing" selected aria-label="Sync over cellular" data-setting="cellular"></awc-switch>
+      </awc-list-item>
+    </awc-list>
+  </awc-card>
 </main>
 
-<md-snackbar id="settings-toast" message="Setting saved"></md-snackbar>
+<awc-snackbar id="settings-toast" message="Setting saved"></awc-snackbar>
 
 <script type="module">
   const toast = document.getElementById('settings-toast');
-  document.querySelectorAll('md-switch[data-setting]').forEach((sw) => {
+  document.querySelectorAll('awc-switch[data-setting]').forEach((sw) => {
     sw.addEventListener('mdChange', (e) => {
       if (sw.dataset.setting === 'dark') {
         document.documentElement.setAttribute('data-theme', e.detail.selected ? 'dark' : 'light');
@@ -920,40 +920,40 @@ form. `required` blocks the submit; every control needs a `name` to reach
 
 ```html
 <form id="profile-form" style="max-inline-size: 560px; margin: 24px auto; padding: 0 16px;">
-  <md-card variant="outlined" style="padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+  <awc-card variant="outlined" style="padding: 24px; display: flex; flex-direction: column; gap: 20px;">
     <h2 style="margin: 0; font: var(--md-sys-typescale-title-large-font);">Profile</h2>
 
-    <md-text-field
+    <awc-text-field
       variant="outlined"
       label="Display name"
       name="displayName"
       required
       supporting-text="Shown on your public profile"
-    ></md-text-field>
+    ></awc-text-field>
 
-    <md-select variant="outlined" label="Language" name="language" value="en" required>
-      <md-select-option value="en" label="English"></md-select-option>
-      <md-select-option value="de" label="Deutsch"></md-select-option>
-      <md-select-option value="ar" label="العربية"></md-select-option>
-    </md-select>
+    <awc-select variant="outlined" label="Language" name="language" value="en" required>
+      <awc-select-option value="en" label="English"></awc-select-option>
+      <awc-select-option value="de" label="Deutsch"></awc-select-option>
+      <awc-select-option value="ar" label="العربية"></awc-select-option>
+    </awc-select>
 
-    <!-- md-checkbox has NO label slot. It is a labelable, form-associated
+    <!-- awc-checkbox has NO label slot. It is a labelable, form-associated
          element: wrap it in a native <label> (which names it AND forwards
          clicks), or give the host an aria-label. Text between the tags is
          NOT rendered. -->
     <label style="display: inline-flex; align-items: center; gap: 12px; cursor: pointer;">
-      <md-checkbox name="newsletter" value="yes" supporting-text="Monthly, no more"></md-checkbox>
+      <awc-checkbox name="newsletter" value="yes" supporting-text="Monthly, no more"></awc-checkbox>
       <span>Send me product news</span>
     </label>
 
     <div style="display: flex; gap: 8px; justify-content: flex-end;">
-      <md-button variant="text" type="reset">Reset</md-button>
-      <md-button variant="filled" type="submit">Save changes</md-button>
+      <awc-button variant="text" type="reset">Reset</awc-button>
+      <awc-button variant="filled" type="submit">Save changes</awc-button>
     </div>
-  </md-card>
+  </awc-card>
 </form>
 
-<md-snackbar id="saved-toast" message="Changes saved" action="Undo"></md-snackbar>
+<awc-snackbar id="saved-toast" message="Changes saved" action="Undo"></awc-snackbar>
 
 <script type="module">
   const form = document.getElementById('profile-form');
@@ -973,27 +973,27 @@ form. `required` blocks the submit; every control needs a `name` to reach
 ### 8.4 Dashboard with a FAB
 
 ```html
-<md-app-bar variant="medium" headline="Inbox">
-  <md-icon-button slot="trailing" icon="search" aria-label="Search"></md-icon-button>
-  <md-icon-button slot="trailing" icon="filter_list" aria-label="Filter"></md-icon-button>
-</md-app-bar>
+<awc-app-bar variant="medium" headline="Inbox">
+  <awc-icon-button slot="trailing" icon="search" aria-label="Search"></awc-icon-button>
+  <awc-icon-button slot="trailing" icon="filter_list" aria-label="Filter"></awc-icon-button>
+</awc-app-bar>
 
 <main style="padding: 16px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
-  <md-card variant="filled" interactive style="padding: 16px;">
+  <awc-card variant="filled" interactive style="padding: 16px;">
     <strong>Acme contract</strong>
     <p style="margin: 4px 0 0; color: var(--md-sys-color-on-surface-variant);">Renewal due in 5 days</p>
-  </md-card>
-  <md-card variant="filled" interactive style="padding: 16px;">
+  </awc-card>
+  <awc-card variant="filled" interactive style="padding: 16px;">
     <strong>Q4 report draft</strong>
     <p style="margin: 4px 0 0; color: var(--md-sys-color-on-surface-variant);">Shared by Alex</p>
-  </md-card>
+  </awc-card>
 </main>
 
-<md-fab
+<awc-fab
   icon="add"
   aria-label="New item"
   style="position: fixed; inset-block-end: 16px; inset-inline-end: 16px; z-index: var(--md-sys-z-index-navigation);"
-></md-fab>
+></awc-fab>
 ```
 
 `inset-inline-end` (not `right`) is what keeps the FAB in the correct corner
@@ -1001,27 +1001,27 @@ under `dir="rtl"`.
 
 ### 8.5 Destructive confirmation dialog
 
-`md-dialog` traps focus and returns it to the trigger on close — do not add your
+`awc-dialog` traps focus and returns it to the trigger on close — do not add your
 own focus management. The error colouring goes through the button's own custom
 properties, never a hex.
 
 ```html
-<md-button id="open-delete" variant="outlined">Delete account</md-button>
+<awc-button id="open-delete" variant="outlined">Delete account</awc-button>
 
-<md-dialog id="confirm-delete" headline="Delete account?" icon="warning">
+<awc-dialog id="confirm-delete" headline="Delete account?" icon="warning">
   <p style="margin: 0;">
     This will permanently delete your account and all associated data.
     This action cannot be undone.
   </p>
-  <md-button id="cancel-delete" slot="actions" variant="text">Cancel</md-button>
-  <md-button
+  <awc-button id="cancel-delete" slot="actions" variant="text">Cancel</awc-button>
+  <awc-button
     id="do-delete"
     slot="actions"
     variant="filled"
     style="--md-button-container-color: var(--md-sys-color-error);
            --md-button-label-color: var(--md-sys-color-on-error);"
-  >Delete</md-button>
-</md-dialog>
+  >Delete</awc-button>
+</awc-dialog>
 
 <script type="module">
   const dialog = document.getElementById('confirm-delete');
@@ -1034,34 +1034,34 @@ properties, never a hex.
 </script>
 ```
 
-If you omit `slot="actions"` entirely, `md-dialog` renders its own Cancel / OK
+If you omit `slot="actions"` entirely, `awc-dialog` renders its own Cancel / OK
 pair (labels via `cancel-label` / `ok-label`) and closes itself.
 
 ### 8.6 Tabbed content page
 
-`md-tab-panels` finds the nearest preceding `md-tabs` (or the one named by
+`awc-tab-panels` finds the nearest preceding `awc-tabs` (or the one named by
 `for`), follows its `mdTabChange`, and wires `aria-controls` /
-`aria-labelledby` both ways. **No JavaScript is required**, and `md-tab` has no
-`value` or `selected` prop — selection lives on `md-tabs` as `active-tab-index`.
+`aria-labelledby` both ways. **No JavaScript is required**, and `awc-tab` has no
+`value` or `selected` prop — selection lives on `awc-tabs` as `active-tab-index`.
 
 ```html
-<md-tabs id="profile-tabs" aria-label="Profile sections" active-tab-index="0">
-  <md-tab label="Posts"></md-tab>
-  <md-tab label="Replies"></md-tab>
-  <md-tab label="Likes" badge="3"></md-tab>
-</md-tabs>
+<awc-tabs id="profile-tabs" aria-label="Profile sections" active-tab-index="0">
+  <awc-tab label="Posts"></awc-tab>
+  <awc-tab label="Replies"></awc-tab>
+  <awc-tab label="Likes" badge="3"></awc-tab>
+</awc-tabs>
 
-<md-tab-panels for="profile-tabs">
-  <md-tab-panel style="padding: 16px;">
+<awc-tab-panels for="profile-tabs">
+  <awc-tab-panel style="padding: 16px;">
     <p style="margin: 0;">Your posts appear here.</p>
-  </md-tab-panel>
-  <md-tab-panel style="padding: 16px;">
+  </awc-tab-panel>
+  <awc-tab-panel style="padding: 16px;">
     <p style="margin: 0;">Your replies appear here.</p>
-  </md-tab-panel>
-  <md-tab-panel style="padding: 16px;">
+  </awc-tab-panel>
+  <awc-tab-panel style="padding: 16px;">
     <p style="margin: 0;">Posts you liked appear here.</p>
-  </md-tab-panel>
-</md-tab-panels>
+  </awc-tab-panel>
+</awc-tab-panels>
 ```
 
 To react to the switch (lazy-loading a panel, for example), listen on the tabs:
@@ -1121,16 +1121,16 @@ Apply to every component. Component-specific rules live in each manual.
 | Use logical CSS (`margin-inline-start`, `inset-inline-end`) | Use `margin-left`, `right`, `padding-right` |
 | Set `data-density` / `data-theme` / `dir` once, globally | Set them per component unless you mean a local exception |
 | Listen to the component's `md*` events | Rely on native `click` — it fires even when the component's `disabled` / `loading` guard suppressed the action |
-| Check the manual for the state prop name | Assume `checked`; `md-switch` uses `selected` |
+| Check the manual for the state prop name | Assume `checked`; `awc-switch` uses `selected` |
 | Render the element, then call its `@Method` | Call `.show()` on an element not yet in the DOM |
 
 Toggling components flip their own state on activation and *then* emit. On
-`md-button`, `mdClick` is cancelable — `preventDefault()` on it vetoes the
+`awc-button`, `mdClick` is cancelable — `preventDefault()` on it vetoes the
 toggle and any navigation. `mdChange` fires after the flip and is not
 cancelable. If a controlled parent rejects a change it must revert the child
 explicitly.
 
-`md-button` has a **toggle mode**: set `toggle` and the button flips its own
+`awc-button` has a **toggle mode**: set `toggle` and the button flips its own
 `selected` on each activation and exposes `aria-pressed`. `selected` is the
 state, not the switch — set it for the initial pressed state and read it back
 from `mdClick`'s `detail.selected`. Setting `toggle` and then styling
@@ -1143,14 +1143,14 @@ from `mdClick`'s `detail.selected`. Setting `toggle` and then styling
 |---|---|
 | Use sentence case for all labels | Uppercase or title-case UI text |
 | Keep one high-emphasis action per screen region | Compete `filled` buttons against each other |
-| Use `soft-disabled` + `md-tooltip` for contextually-unavailable actions | Use `disabled` and remove it from tab order with no explanation |
+| Use `soft-disabled` + `awc-tooltip` for contextually-unavailable actions | Use `disabled` and remove it from tab order with no explanation |
 | Localize every text prop and `aria-label` | Leave default English prop values in a translated app |
 
 **`disabled` vs `soft-disabled`.** Both render the disabled appearance, but
 `disabled` also removes the control from the tab order, so a keyboard or screen
 reader user can never find out *why* it is off. `soft-disabled` keeps the
 control focusable and announced while still blocking activation — which is what
-lets an `md-tooltip` on it explain the gate. Use it whenever the reason is
+lets an `awc-tooltip` on it explain the gate. Use it whenever the reason is
 informative rather than obvious.
 
 Nesting rules — dialog inside a dialog, a component inside a native
@@ -1161,21 +1161,21 @@ Nesting rules — dialog inside a dialog, a component inside a native
 The library ships WCAG 2.1 AA keyboard and ARIA wiring by default. These are the
 rules you must not break:
 
-1. **Every icon-only control gets an accessible name.** `md-icon-button`,
-   `md-fab`, and icon-only `md-tab` are nameless without `aria-label` (or
-   `aria-labelledby`). `md-fab` will also accept `label`, and warns in the
+1. **Every icon-only control gets an accessible name.** `awc-icon-button`,
+   `awc-fab`, and icon-only `awc-tab` are nameless without `aria-label` (or
+   `aria-labelledby`). `awc-fab` will also accept `label`, and warns in the
    console when it has neither.
 2. **Every form field gets a `label` prop.** `placeholder` is not a label — it
    disappears on type.
 3. **Don't break the tab order.** Every interactive control must be reachable by
    Tab and operable by Enter/Space. If you add `tabindex="-1"` to anything,
    have a reason.
-4. **Don't write your own focus trap.** `md-dialog`, `md-bottom-sheet` and
-   `md-side-sheet` trap focus while open and restore it to the trigger on
+4. **Don't write your own focus trap.** `awc-dialog`, `awc-bottom-sheet` and
+   `awc-side-sheet` trap focus while open and restore it to the trigger on
    close — including across shadow boundaries. Adding your own fights theirs.
-5. **Don't wrap components in your own live regions.** `md-snackbar` announces
+5. **Don't wrap components in your own live regions.** `awc-snackbar` announces
    itself (`politeness="polite"` by default, `"assertive"` when the message must
-   interrupt). For an error that blocks the task, use `md-dialog`.
+   interrupt). For an error that blocks the task, use `awc-dialog`.
 6. **Don't disable motion yourself.** Components honour
    `prefers-reduced-motion: reduce` internally.
 7. **Directional icons do not auto-flip in RTL** — see §4.5.
@@ -1212,7 +1212,7 @@ full-app audit.
 10. **SSR**: if server-rendered, confirm no hydration mismatch and that content
     is present with JS disabled.
 11. **No shadow-internal CSS** — only tokens, custom properties, and `::part()`.
-12. **Every `md-*` tag you emitted appears in §6.** If it doesn't, it doesn't
+12. **Every `awc-*` tag you emitted appears in §6.** If it doesn't, it doesn't
     exist.
 
 

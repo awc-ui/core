@@ -110,7 +110,7 @@ export function limitSupportingText(t, instrument) {
  * which is also exactly what the React build renders first.
  */
 export function limitFieldMarkup(t, { locale, instrument }) {
-  return html`<md-number-field${attrs({
+  return html`<awc-number-field${attrs({
     name: 'limit',
     variant: 'outlined',
     required: true,
@@ -126,13 +126,13 @@ export function limitFieldMarkup(t, { locale, instrument }) {
     'format-options': limitFormatOptions(instrument),
     'supporting-text': limitSupportingText(t, instrument),
     'reserve-supporting-space': true,
-  })}></md-number-field>`;
+  })}></awc-number-field>`;
 }
 
 /* ---------------------------------------------------------------- estimate */
 
 /**
- * The live readout beside the ticket. The whole `md-card`, marked
+ * The live readout beside the ticket. The whole `awc-card`, marked
  * `data-trade-estimate` so the client can find and replace it.
  *
  * The sparkline element carries only its display attributes here; the client
@@ -164,13 +164,13 @@ export function estimatePanel(t, { estimate, instrument, portfolio, typedQuantit
       </div>
 
       <div class="estimate__spark">
-        <md-sparkline${attrs({
+        <awc-sparkline${attrs({
           variant: 'line',
           color: 'primary',
           curve: 'monotone',
           'show-marks': 'extremes',
           height: '56px',
-        })}></md-sparkline>
+        })}></awc-sparkline>
       </div>
 
       <dl class="dl">
@@ -233,11 +233,11 @@ export function confirmFacts(t, { ticket, estimate, instrument, portfolio }) {
  * component's own default is the English word "Progress".
  */
 export function progressMarkup(t) {
-  return html`<md-progress-indicator${attrs({
+  return html`<awc-progress-indicator${attrs({
     variant: 'linear',
     indeterminate: true,
     label: t('wealth.trade.submitting'),
-  })}></md-progress-indicator>`;
+  })}></awc-progress-indicator>`;
 }
 
 /* -------------------------------------------------------------------- book */
@@ -260,9 +260,9 @@ export function sheetChildren(t, { instrument, orders }) {
     : null}
   ${orders.length === 0
     ? html`<p class="muted">${t('wealth.trade.bookEmpty')}</p>`
-    : html`<md-list${attrs({ label: t('wealth.panel.blotter') })}>
+    : html`<awc-list${attrs({ label: t('wealth.panel.blotter') })}>
         ${orders.map(
-          (order) => html`<md-list-item${attrs({
+          (order) => html`<awc-list-item${attrs({
             lines: '3',
             overline: order.id,
             headline: order.instrumentName,
@@ -276,8 +276,8 @@ export function sheetChildren(t, { instrument, orders }) {
           })}>
             <span slot="leading">${orderSideChip(t, order.side)}</span>
             <span slot="trailing">${orderStatusChip(t, order.status)}</span>
-          </md-list-item>`,
+          </awc-list-item>`,
         )}
-      </md-list>`}
-  <md-button slot="actions" variant="text" data-sheet-close>${t('wealth.action.close')}</md-button>`;
+      </awc-list>`}
+  <awc-button slot="actions" variant="text" data-sheet-close>${t('wealth.action.close')}</awc-button>`;
 }

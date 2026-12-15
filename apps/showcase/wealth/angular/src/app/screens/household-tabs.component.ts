@@ -44,19 +44,19 @@ import {
 /**
  * Four sibling views of ONE household: members, mandate, documents, activity.
  *
- * THIS IS THE LEGITIMATE USE OF `md-tabs` (§7.3). The tabs do not navigate —
+ * THIS IS THE LEGITIMATE USE OF `awc-tabs` (§7.3). The tabs do not navigate —
  * every panel describes the same household from a different angle, the reader
  * may move between them in any order, and the URL does not change. App
  * destinations remain the rail and the bar, which `AppComponent` owns and this
  * file never touches.
  *
  * PANELS ARE MOUNTED BEFORE THEY ARE ASKED FOR, but never up front.
- * `md-tab-panels` is explicit that nothing is lazily rendered — inactive panel
+ * `awc-tab-panels` is explicit that nothing is lazily rendered — inactive panel
  * content stays in the DOM — and it tells you to mount expensive content
  * yourself. So the first panel is built with the screen, and the other three
  * are built one at a time during idle periods once it has painted; see
  * `opened` below for what that buys and why the idle wait is the whole point.
- * The panel ELEMENTS are always present, because `md-tab-panels` pairs panels
+ * The panel ELEMENTS are always present, because `awc-tab-panels` pairs panels
  * to tabs BY POSITION and a missing panel would shift every one after it.
  *
  * `sizing="active"` rather than the default `stable`: with `stable` the region
@@ -74,17 +74,17 @@ import {
 /* ------------------------------------------------------------------ shared */
 
 /**
- * An `md-button` that reports through `mdClick`.
+ * An `awc-button` that reports through `mdClick`.
  *
  * §9.1: listen to the component's own event, never the native `click` — the
  * native one fires even when the component's `disabled` / `soft-disabled` /
  * `loading` guard has already suppressed the action. An ATTRIBUTE selector on
- * `md-button` itself, because an `md-toolbar` wires roving focus over its
+ * `awc-button` itself, because an `awc-toolbar` wires roving focus over its
  * DIRECT children: a wrapper element around the button would break that, and
  * this renders none.
  */
 @Component({
-  selector: 'md-button[awcAction]',
+  selector: 'awc-button[awcAction]',
   standalone: true,
   host: {
     size: 'sm',
@@ -110,7 +110,7 @@ export class ActionButtonComponent {
 /**
  * Initials for a DECORATIVE avatar.
  *
- * `md-avatar` derives initials from `name` itself — but setting `name` also
+ * `awc-avatar` derives initials from `name` itself — but setting `name` also
  * gives the avatar `role="img"` and an `aria-label`, and the row it sits in
  * already announces that same name as its headline. Passing `initials` and
  * leaving `name` / `label` / `alt` empty is the documented way to make the
@@ -192,7 +192,7 @@ const PANEL_COUNT = 4;
     NumComponent,
   ],
   template: `
-    <md-card variant="outlined" full-width class="surface-card fact-card">
+    <awc-card variant="outlined" full-width class="surface-card fact-card">
       <!--
         NESTED RATHER THAN A FOUR-BRANCH CHAIN. Angular 17 allows the "; as"
         alias only on the PRIMARY @if — "@else if (goal; as goal)" is a
@@ -205,9 +205,9 @@ const PANEL_COUNT = 4;
       @if (client; as client) {
         <div class="stack">
           <div class="row">
-            <md-chip awcChip kind="clientRole" [value]="client.role"></md-chip>
-            <md-chip awcChip kind="kyc" [value]="client.kycStatus"></md-chip>
-            <md-chip awcChip kind="riskTolerance" [value]="client.riskTolerance"></md-chip>
+            <awc-chip awcChip kind="clientRole" [value]="client.role"></awc-chip>
+            <awc-chip awcChip kind="kyc" [value]="client.kycStatus"></awc-chip>
+            <awc-chip awcChip kind="riskTolerance" [value]="client.riskTolerance"></awc-chip>
           </div>
           <dl class="dl">
             <div awcFact [label]="t('wealth.table.client')">{{ client.name }}</div>
@@ -230,8 +230,8 @@ const PANEL_COUNT = 4;
         @if (goal; as goal) {
           <div class="stack">
             <div class="row">
-              <md-chip awcChip kind="priority" [value]="goal.priority"></md-chip>
-              <md-chip awcChip kind="goal" [value]="goal.status"></md-chip>
+              <awc-chip awcChip kind="priority" [value]="goal.priority"></awc-chip>
+              <awc-chip awcChip kind="goal" [value]="goal.status"></awc-chip>
             </div>
             <awc-funded-meter [fraction]="goal.fundedPct" [status]="goal.status" />
             <dl class="dl">
@@ -251,7 +251,7 @@ const PANEL_COUNT = 4;
           @if (portfolio; as portfolio) {
             <div class="stack">
               <div class="row">
-                <md-chip awcChip kind="strategy" [value]="portfolio.strategy"></md-chip>
+                <awc-chip awcChip kind="strategy" [value]="portfolio.strategy"></awc-chip>
               </div>
               <dl class="dl">
                 <div awcFact [label]="t('wealth.table.id')">{{ portfolio.reference }}</div>
@@ -275,8 +275,8 @@ const PANEL_COUNT = 4;
           } @else {
             <div class="stack">
               <div class="row">
-                <md-chip awcChip kind="segment" [value]="household.segment"></md-chip>
-                <md-chip awcChip kind="mandate" [value]="household.mandate"></md-chip>
+                <awc-chip awcChip kind="segment" [value]="household.segment"></awc-chip>
+                <awc-chip awcChip kind="mandate" [value]="household.mandate"></awc-chip>
               </div>
               <dl class="dl">
                 <div awcFact [label]="t('wealth.table.household')">{{ household.name }}</div>
@@ -298,7 +298,7 @@ const PANEL_COUNT = 4;
           }
         }
       }
-    </md-card>
+    </awc-card>
   `,
 })
 export class NodeDetailComponent extends ShowcaseComponent {
@@ -360,7 +360,7 @@ export class NodeDetailComponent extends ShowcaseComponent {
             every branch the reader had opened each time they clicked a node;
             selectedIds is property-only and written imperatively instead.
           -->
-          <md-organization-chart
+          <awc-organization-chart
             #chart
             class="table-host"
             selection-mode="single"
@@ -372,12 +372,12 @@ export class NodeDetailComponent extends ShowcaseComponent {
             (mdSelectionChange)="onSelection($event)"
           >
             <div slot="empty">{{ t('wealth.empty.clients') }}</div>
-          </md-organization-chart>
+          </awc-organization-chart>
 
           <awc-node-detail [nodeId]="focusId" [household]="household" />
         </div>
 
-        <md-divider></md-divider>
+        <awc-divider></awc-divider>
 
         <div class="row row--between">
           <h3 class="panel__title">{{ t('wealth.panel.members') }}</h3>
@@ -402,14 +402,14 @@ export class NodeDetailComponent extends ShowcaseComponent {
             [attr.aria-hidden]="selected.length > 0 ? null : 'true'"
             [style.visibility]="selected.length > 0 ? null : 'hidden'"
           >
-            <md-chip awcCount [value]="selected.length"></md-chip>
-            <md-button
+            <awc-chip awcCount [value]="selected.length"></awc-chip>
+            <awc-button
               awcAction
               icon="mail"
               (activate)="notify.emit(t('wealth.activity.client-contacted'))"
             >
               {{ t('wealth.action.contact') }}
-            </md-button>
+            </awc-button>
           </span>
         </div>
 
@@ -419,10 +419,10 @@ export class NodeDetailComponent extends ShowcaseComponent {
           selection-mode — the checkbox IS the selection here, and a listbox
           mode would put a second, competing selected state on the row itself.
           Both listeners are delegated: mdChange and mdClick bubble and are
-          composed, and the retargeted event.target is the md-* host carrying
+          composed, and the retargeted event.target is the awc-* host carrying
           the data-id.
         -->
-        <md-list
+        <awc-list
           [attr.label]="t('wealth.panel.members')"
           interaction-mode="multi-action"
           (mdChange)="onMemberChange($event)"
@@ -432,13 +432,13 @@ export class NodeDetailComponent extends ShowcaseComponent {
             <!--
               THE KYC STATE IS IN THE SUPPORTING TEXT, not in a trailing chip,
               and that is a layout decision made by looking at the rendered
-              row. md-list-item lays its trailing slot out as a column, so a
+              row. awc-list-item lays its trailing slot out as a column, so a
               chip pair plus the two controls became three stacked lines and a
               140px row. The trailing edge is for CONTROLS (§7.2 pairs the row
               with a checkbox, a switch or an icon button); the facts belong in
               the row's own text, where they also stay readable at density -4.
             -->
-            <md-list-item
+            <awc-list-item
               [attr.headline]="client.name"
               [attr.overline]="t(client.roleKey)"
               [attr.supporting-text]="
@@ -452,7 +452,7 @@ export class NodeDetailComponent extends ShowcaseComponent {
               "
               lines="3"
             >
-              <!-- The avatar + corner dot pattern from md-status-dot's manual:
+              <!-- The avatar + corner dot pattern from awc-status-dot's manual:
                    the dot positions itself absolutely, so it needs a
                    positioned ancestor, and .badge-anchor is the one this app
                    already has. Both are decorative — the headline carries the
@@ -460,12 +460,12 @@ export class NodeDetailComponent extends ShowcaseComponent {
                    so the dot's colour repeats it rather than being its only
                    carrier. -->
               <span slot="leading" class="badge-anchor">
-                <md-avatar [attr.initials]="initialsOf(client.name)" size="small"></md-avatar>
-                <md-status-dot
+                <awc-avatar [attr.initials]="initialsOf(client.name)" size="small"></awc-avatar>
+                <awc-status-dot
                   shape="circle"
                   [attr.state]="kycDot[client.kycStatus]"
                   size="small"
-                ></md-status-dot>
+                ></awc-status-dot>
               </span>
 
               <!-- ONE trailing element holding two controls, not two trailing
@@ -474,23 +474,23 @@ export class NodeDetailComponent extends ShowcaseComponent {
                    .row they sit side by side and each keeps its own tab stop,
                    because both are still light-DOM elements. -->
               <span slot="trailing" class="row">
-                <md-icon-button
+                <awc-icon-button
                   [attr.data-id]="client.id"
                   icon="mail"
                   [attr.aria-label]="t('wealth.action.contact') + ' — ' + client.name"
-                ></md-icon-button>
-                <!-- md-checkbox renders no slot at all, so a label cannot be
+                ></awc-icon-button>
+                <!-- awc-checkbox renders no slot at all, so a label cannot be
                      slotted into it — aria-label is the only accessible name a
                      checkbox inside a row can have. -->
-                <md-checkbox
+                <awc-checkbox
                   [attr.data-id]="client.id"
                   [attr.checked]="selected.includes(client.id) ? '' : null"
                   [attr.aria-label]="client.name"
-                ></md-checkbox>
+                ></awc-checkbox>
               </span>
-            </md-list-item>
+            </awc-list-item>
           }
-        </md-list>
+        </awc-list>
       </div>
     }
   `,
@@ -605,18 +605,18 @@ export class MembersPanelComponent
 /**
  * The mandate: its terms as facts, its clauses as an accordion.
  *
- * `md-accordion` and not a second tab strip — these are independent sections a
+ * `awc-accordion` and not a second tab strip — these are independent sections a
  * reader opens on demand, which is §5.5's "progressive disclosure of sections",
  * where tabs are peer views of one thing. `exclusive` is off, because comparing
  * the fee clause against the rebalancing clause means having both open, and
  * `heading-level="3"` puts the clause headers under the panel's own `h2`
- * (`md-accordion-item` renders a REAL `<h3>`, not an ARIA role).
+ * (`awc-accordion-item` renders a REAL `<h3>`, not an ARIA role).
  *
- * THE RATING IS A CONTROL, NOT A READOUT. `md-rating` is §5.3's "subjective
+ * THE RATING IS A CONTROL, NOT A READOUT. `awc-rating` is §5.3's "subjective
  * score", and the score an advisor records at a review is exactly that — it is
  * not in the fixture, because it is a judgement made here rather than a fact
  * about the book. It gates the review action through `soft-disabled` plus an
- * `md-tooltip` (§9.2: keep a contextually-unavailable control focusable and say
+ * `awc-tooltip` (§9.2: keep a contextually-unavailable control focusable and say
  * what is missing, rather than dropping it out of the tab order in silence).
  */
 @Component({
@@ -661,8 +661,8 @@ export class MembersPanelComponent
           </div>
         </dl>
 
-        <md-accordion variant="outlined" heading-level="3" default-expanded="0">
-          <md-accordion-item [attr.headline]="t('wealth.table.strategy')" icon="pie_chart">
+        <awc-accordion variant="outlined" heading-level="3" default-expanded="0">
+          <awc-accordion-item [attr.headline]="t('wealth.table.strategy')" icon="pie_chart">
             <div class="stack">
               <!--
                 THREE LABELLED FACTS, not a bare row of chips.
@@ -681,13 +681,13 @@ export class MembersPanelComponent
               -->
               <dl class="dl">
                 <div awcFact [label]="t('wealth.table.strategy')">
-                  <md-chip awcChip kind="strategy" [value]="portfolio.strategy"></md-chip>
+                  <awc-chip awcChip kind="strategy" [value]="portfolio.strategy"></awc-chip>
                 </div>
                 <div awcFact [label]="t('wealth.table.riskProfile')">
-                  <md-chip awcChip kind="riskProfile" [value]="household.riskProfile"></md-chip>
+                  <awc-chip awcChip kind="riskProfile" [value]="household.riskProfile"></awc-chip>
                 </div>
                 <div awcFact [label]="t('wealth.table.mandate')">
-                  <md-chip awcChip kind="mandate" [value]="household.mandate"></md-chip>
+                  <awc-chip awcChip kind="mandate" [value]="household.mandate"></awc-chip>
                 </div>
               </dl>
               <dl class="dl">
@@ -698,9 +698,9 @@ export class MembersPanelComponent
                 }
               </dl>
             </div>
-          </md-accordion-item>
+          </awc-accordion-item>
 
-          <md-accordion-item [attr.headline]="t('wealth.table.fee')" icon="receipt_long">
+          <awc-accordion-item [attr.headline]="t('wealth.table.fee')" icon="receipt_long">
             <dl class="dl">
               <div awcFact [label]="t('wealth.table.fee')">
                 {{ t('wealth.unit.bps', { value: t.formatNumber(portfolio.feeBps) }) }}
@@ -718,9 +718,9 @@ export class MembersPanelComponent
                 <bdi awcSigned [value]="portfolio.unrealisedPlPct" kind="percent"></bdi>
               </div>
             </dl>
-          </md-accordion-item>
+          </awc-accordion-item>
 
-          <md-accordion-item [attr.headline]="t('wealth.panel.rebalance')" icon="balance">
+          <awc-accordion-item [attr.headline]="t('wealth.panel.rebalance')" icon="balance">
             <dl class="dl">
               <div awcFact [label]="t('wealth.table.lastRebalance')">
                 <time awcDate [value]="portfolio.lastRebalanceDate"></time>
@@ -735,9 +735,9 @@ export class MembersPanelComponent
                 <span awcNum [value]="breachCount"></span>
               </div>
             </dl>
-          </md-accordion-item>
+          </awc-accordion-item>
 
-          <md-accordion-item [attr.headline]="t('wealth.table.riskProfile')" icon="shield">
+          <awc-accordion-item [attr.headline]="t('wealth.table.riskProfile')" icon="shield">
             <div class="stack">
               <dl class="dl">
                 <div awcFact [label]="t('wealth.kpi.maxDrawdown')">
@@ -761,9 +761,9 @@ export class MembersPanelComponent
                   than through a template literal, and it is memoised per
                   locale because it closes over the translator.
 
-                  md-rating's mdChange carries the value itself, not an object.
+                  awc-rating's mdChange carries the value itself, not an object.
                 -->
-                <md-rating
+                <awc-rating
                   [getLabel]="ratingLabel"
                   [attr.value]="score"
                   max="5"
@@ -772,7 +772,7 @@ export class MembersPanelComponent
                   show-value-label
                   [attr.rating-label]="t('wealth.table.riskTolerance')"
                   (mdChange)="onRate($event)"
-                ></md-rating>
+                ></awc-rating>
               </div>
 
               <div class="row">
@@ -780,11 +780,11 @@ export class MembersPanelComponent
                      is recorded the button is live, and an explanation of why
                      it is off would be a lie. A tooltip is a DESCRIPTION and
                      never a name — the button's own label is its name. -->
-                <md-tooltip
+                <awc-tooltip
                   [attr.text]="t('wealth.table.riskTolerance')"
                   [attr.disabled]="score > 0 ? '' : null"
                 >
-                  <md-button
+                  <awc-button
                     awcAction
                     icon="task_alt"
                     variant="tonal"
@@ -792,15 +792,15 @@ export class MembersPanelComponent
                     (activate)="completed.emit()"
                   >
                     {{ t('wealth.action.review') }}
-                  </md-button>
-                </md-tooltip>
+                  </awc-button>
+                </awc-tooltip>
                 @if (reviewed) {
                   <span class="muted">{{ t('wealth.activity.review-completed') }}</span>
                 }
               </div>
             </div>
-          </md-accordion-item>
-        </md-accordion>
+          </awc-accordion-item>
+        </awc-accordion>
       </div>
     } @else {
       <awc-empty-state [message]="t('wealth.common.na')" />
@@ -837,9 +837,9 @@ export class MandatePanelComponent extends ShowcaseComponent {
  *
  * A proposal IS the document in this domain — a draft advice paper moving
  * through five review steps — so this list is `getProposalsFor()` and not a
- * second, invented entity. `md-list` rather than a table (§5.5: a short
+ * second, invented entity. `awc-list` rather than a table (§5.5: a short
  * vertical set of records), rows are text rows, and the drill is the trailing
- * `md-icon-button`: routing from the icon button's own `mdClick` keeps the
+ * `awc-icon-button`: routing from the icon button's own `mdClick` keeps the
  * navigation in the SPA, where a row-level `href` would hand it to
  * `window.location` and reload the whole application.
  */
@@ -853,14 +853,14 @@ export class MandatePanelComponent extends ShowcaseComponent {
     @if (proposals.length === 0) {
       <awc-empty-state [message]="t('wealth.empty.proposals')" />
     } @else {
-      <md-list
+      <awc-list
         [attr.label]="t('wealth.kpi.proposals')"
         interaction-mode="multi-action"
         list-style="segmented"
         (mdClick)="onListClick($event)"
       >
         @for (proposal of proposals; track proposal.id) {
-          <md-list-item
+          <awc-list-item
             [attr.headline]="t(proposal.typeKey)"
             [attr.overline]="proposal.id"
             [attr.supporting-text]="
@@ -878,17 +878,17 @@ export class MandatePanelComponent extends ShowcaseComponent {
                  the slot stacks its children, so the chips and the drill would
                  sit on two lines and double the row height. -->
             <span slot="trailing" class="row">
-              <md-chip awcChip kind="proposalType" [value]="proposal.type"></md-chip>
-              <md-chip awcChip kind="proposalStatus" [value]="proposal.status"></md-chip>
-              <md-icon-button
+              <awc-chip awcChip kind="proposalType" [value]="proposal.type"></awc-chip>
+              <awc-chip awcChip kind="proposalStatus" [value]="proposal.status"></awc-chip>
+              <awc-icon-button
                 [attr.data-id]="proposal.id"
                 icon="open_in_new"
                 [attr.aria-label]="t('wealth.action.review') + ' — ' + proposal.id"
-              ></md-icon-button>
+              ></awc-icon-button>
             </span>
-          </md-list-item>
+          </awc-list-item>
         }
-      </md-list>
+      </awc-list>
     }
   `,
 })
@@ -917,9 +917,9 @@ export class DocumentsPanelComponent extends ShowcaseComponent {
     @if (activity.length === 0) {
       <awc-empty-state [message]="t('wealth.empty.activity')" />
     } @else {
-      <md-list [attr.label]="t('wealth.panel.activity')">
+      <awc-list [attr.label]="t('wealth.panel.activity')">
         @for (entry of activity; track entry.id) {
-          <md-list-item
+          <awc-list-item
             [attr.headline]="t(entry.actionKey)"
             [attr.overline]="t(entry.targetTypeKey) + ' · ' + entry.targetLabel"
             [attr.supporting-text]="entry.actorName"
@@ -927,14 +927,14 @@ export class DocumentsPanelComponent extends ShowcaseComponent {
             lines="3"
           >
             <span slot="trailing" class="row">
-              <md-chip awcChip kind="activityCategory" [value]="entry.category"></md-chip>
+              <awc-chip awcChip kind="activityCategory" [value]="entry.category"></awc-chip>
             </span>
             <span slot="trailing-supporting-text">
               <time awcDate [value]="entry.date" dateStyle="short"></time>
             </span>
-          </md-list-item>
+          </awc-list-item>
         }
-      </md-list>
+      </awc-list>
     }
   `,
 })
@@ -975,9 +975,9 @@ export class ActivityPanelComponent extends ShowcaseComponent {
         English and more of them in a longer language. Every tab carries an
         icon — M3 forbids mixing icon+text tabs with text-only ones in the same
         set. variant and active are stamped onto the children by the strip, and
-        md-tabs has no density prop, so none of the three appears below.
+        awc-tabs has no density prop, so none of the three appears below.
       -->
-      <md-tabs
+      <awc-tabs
         id="household-tabs"
         [attr.aria-label]="t('wealth.nav.household')"
         [attr.active-tab-index]="active"
@@ -985,17 +985,17 @@ export class ActivityPanelComponent extends ShowcaseComponent {
         (mdTabChange)="onTabChange($event)"
       >
         @for (tab of tabs; track tab.labelKey) {
-          <md-tab
+          <awc-tab
             [attr.label]="t(tab.labelKey)"
             [attr.icon]="tab.icon"
             inline-icon
             [attr.badge]="tab.badge ?? null"
-          ></md-tab>
+          ></awc-tab>
         }
-      </md-tabs>
+      </awc-tabs>
 
-      <md-tab-panels for="household-tabs" sizing="active">
-        <md-tab-panel>
+      <awc-tab-panels for="household-tabs" sizing="active">
+        <awc-tab-panel>
           @if (opened.has(0)) {
             <awc-household-members
               [household]="household"
@@ -1007,9 +1007,9 @@ export class ActivityPanelComponent extends ShowcaseComponent {
               (notify)="notify.emit($event)"
             />
           }
-        </md-tab-panel>
+        </awc-tab-panel>
 
-        <md-tab-panel>
+        <awc-tab-panel>
           @if (opened.has(1)) {
             <awc-household-mandate
               [household]="household"
@@ -1022,20 +1022,20 @@ export class ActivityPanelComponent extends ShowcaseComponent {
               (completed)="onReviewed()"
             />
           }
-        </md-tab-panel>
+        </awc-tab-panel>
 
-        <md-tab-panel>
+        <awc-tab-panel>
           @if (opened.has(2)) {
             <awc-household-documents [proposals]="proposals" />
           }
-        </md-tab-panel>
+        </awc-tab-panel>
 
-        <md-tab-panel>
+        <awc-tab-panel>
           @if (opened.has(3)) {
             <awc-household-activity [activity]="activity" />
           }
-        </md-tab-panel>
-      </md-tab-panels>
+        </awc-tab-panel>
+      </awc-tab-panels>
     </div>
   `,
 })
@@ -1058,7 +1058,7 @@ export class HouseholdTabsComponent
   protected active = 0;
   /*
    * Which panels have been BUILT. A panel in here has its children mounted and
-   * keeps them; one outside it is an empty `md-tab-panel`.
+   * keeps them; one outside it is an empty `awc-tab-panel`.
    *
    * Panels used to render their children only while active, so leaving a tab
    * destroyed its contents and returning rebuilt them. Mounting on first
@@ -1129,13 +1129,13 @@ export class HouseholdTabsComponent
    * the mount-on-activation path above is still there and still correct.
    *
    * BUILDING A PANEL WHILE IT IS HIDDEN IS SAFE FOR WHAT IS IN THESE THREE,
-   * and that is a checked claim rather than a hopeful one: `md-accordion-item`
-   * expands with `grid-template-rows: 0fr↔1fr`, and `md-rating` and
-   * `md-tooltip` only measure from a pointer or a show — none of them reads a
-   * box at build time. `md-list-item` is the one that does, for its truncation
+   * and that is a checked claim rather than a hopeful one: `awc-accordion-item`
+   * expands with `grid-template-rows: 0fr↔1fr`, and `awc-rating` and
+   * `awc-tooltip` only measure from a pointer or a show — none of them reads a
+   * box at build time. `awc-list-item` is the one that does, for its truncation
    * tooltip, and it re-runs that from its own ResizeObserver the moment the
    * panel gets a size; it toggles a tooltip's `disabled` and never layout.
-   * `md-organization-chart`, the component that would have to be argued about,
+   * `awc-organization-chart`, the component that would have to be argued about,
    * is in panel 0 and is never warmed — it is built with the screen, in the
    * panel the reader is already looking at.
    *

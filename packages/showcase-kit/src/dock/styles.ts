@@ -6,7 +6,7 @@
  *
  * RESERVING SPACE BEFORE UPGRADE — the rule that keeps the page still.
  *
- * The controls are `md-*` custom elements, and an un-upgraded custom element is
+ * The controls are `awc-*` custom elements, and an un-upgraded custom element is
  * `display: inline` with no box: zero width, zero height. The dock publishes its
  * own height as `--awc-dock-height` and the page reserves its bottom padding
  * from that, so a bar that started short and grew when the runtime registered
@@ -19,7 +19,7 @@
  *
  *   - `--_row` is the height of a control row, and every cluster carries it as
  *     `min-block-size`. It is 48px because that is where the dock's pinned
- *     density (-2) puts `md-select`, and where `md-switch`'s touch-target floor
+ *     density (-2) puts `awc-select`, and where `awc-switch`'s touch-target floor
  *     puts it at every density.
  *   - each control declares an explicit `inline-size` (or `min-inline-size` for
  *     the ones whose text sets their width). The dock's labels are frozen to
@@ -39,7 +39,7 @@ export const DOCK_STYLES = /* css */ `
   --_muted: var(--md-sys-color-on-surface-variant, #49454F);
   --_line: var(--md-sys-color-outline-variant, #CAC4D0);
   /* Selection, accent and radius tokens used to live here for the hand-styled
-     select/button rules. The md-* controls bring their own, from the same token
+     select/button rules. The awc-* controls bring their own, from the same token
      sheet, so the dock no longer restates them. */
 
   /*
@@ -108,7 +108,7 @@ export const DOCK_STYLES = /* css */ `
  *
  * This is a layout choice in service of the height contract, not just taste.
  * When the panel competed for row 1 the bar's row COUNT depended on how wide
- * the controls happened to be — which is zero until the md-* runtime registers,
+ * the controls happened to be — which is zero until the awc-* runtime registers,
  * so the bar would have started one row short and grown. Giving the panel its
  * own row takes the control widths out of the question entirely.
  */
@@ -129,7 +129,7 @@ export const DOCK_STYLES = /* css */ `
   gap: 4px;
   padding-inline: 5px;
   border-inline-start: 1px solid var(--_line);
-  /* Holds the row open while the md-* controls inside are still un-upgraded. */
+  /* Holds the row open while the awc-* controls inside are still un-upgraded. */
   min-block-size: var(--_row);
 }
 
@@ -151,7 +151,7 @@ export const DOCK_STYLES = /* css */ `
  *
  * Nothing here declares display, and that is deliberate: a rule in this (outer)
  * tree beats a component's :host rule at equal specificity, so a stray
- * display would silently REPLACE the component's. md-segmented-button-set is
+ * display would silently REPLACE the component's. awc-segmented-button-set is
  * the cautionary case — its :host is inline-grid with grid-auto-columns:
  * 1fr, which is precisely what makes its segments equal width, and overriding
  * it to flex leaves them ragged. The pre-upgrade reservations below do need a
@@ -159,20 +159,20 @@ export const DOCK_STYLES = /* css */ `
  * rule to contradict.
  */
 .picker {
-  /* A constraint, not a reservation, and it applies at every moment: md-select
+  /* A constraint, not a reservation, and it applies at every moment: awc-select
      sizes to its longest option (219px, set by "Angular (SSR)"), which is more
      of the bar than a picker showing four characters deserves.
 
-     KNOWN COST, recorded rather than papered over. md-select renders its value
-     in an <input> inside md-text-field, and an <input> clips — text-overflow
+     KNOWN COST, recorded rather than papered over. awc-select renders its value
+     in an <input> inside awc-text-field, and an <input> clips — text-overflow
      does not apply to it — so past this width the value is cut mid-glyph with
      no ellipsis. At 132px the input's content box is 69px, which is enough for
      every framework name except "Angular (SSR)" (99px), so the angular-ssr
      build alone shows "Angular (S". Neither half of that is reachable from
-     here: md-select exports only container:field-container, so ::part cannot
+     here: awc-select exports only container:field-container, so ::part cannot
      style the input, and the width cannot grow — at 1280px the control row
      fits with 0.5px to spare and one more pixel wraps the bar from 101px to
-     157px. It needs md-select to ellipsize its own field. */
+     157px. It needs awc-select to ellipsize its own field. */
   inline-size: 132px;
 }
 
@@ -237,16 +237,16 @@ export const DOCK_STYLES = /* css */ `
  * .dock, .panel and every .group and hand each of them display: inline-block.
  * The tags are therefore listed.
  */
-md-select:not(.hydrated),
-md-segmented-button-set:not(.hydrated),
-md-icon-button:not(.hydrated),
-md-switch:not(.hydrated),
-md-button:not(.hydrated) {
+awc-select:not(.hydrated),
+awc-segmented-button-set:not(.hydrated),
+awc-icon-button:not(.hydrated),
+awc-switch:not(.hydrated),
+awc-button:not(.hydrated) {
   display: inline-block;
 }
 
-/* md-select: width comes from .picker, which applies in both states. */
-md-select:not(.hydrated) { block-size: var(--_row); }
+/* awc-select: width comes from .picker, which applies in both states. */
+awc-select:not(.hydrated) { block-size: var(--_row); }
 
 /* The two sets, at the dock's pinned density. The density set is reserved at
    its rung-0 size, the widest and the default; at tighter rungs it renders

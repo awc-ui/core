@@ -54,11 +54,11 @@ import { TransactionsFiltersComponent } from './transactions-filters.component';
       [title]="t('banking.screen.transactions.title')"
       [subtitle]="t('banking.screen.transactions.subtitle')"
     >
-      <md-chip aside awcCount [value]="rows().length"></md-chip>
+      <awc-chip aside awcCount [value]="rows().length"></awc-chip>
 
       @if (phone()) {
-        <md-accordion variant="outlined" heading-level="2">
-          <md-accordion-item
+        <awc-accordion variant="outlined" heading-level="2">
+          <awc-accordion-item
             [attr.headline]="t('banking.action.filter')"
             icon="filter_list"
             [attr.supporting-text]="
@@ -88,8 +88,8 @@ import { TransactionsFiltersComponent } from './transactions-filters.component';
               (searchChange)="search.set($event)"
               (cleared)="clear()"
             />
-          </md-accordion-item>
-        </md-accordion>
+          </awc-accordion-item>
+        </awc-accordion>
       } @else {
         <awc-panel [title]="t('banking.action.filter')">
           <awc-transactions-filters
@@ -126,15 +126,15 @@ import { TransactionsFiltersComponent } from './transactions-filters.component';
                 <span><time awcDate [value]="day.date" format="long"></time></span>
                 <bdi awcFlow [value]="day.netEur"></bdi>
               </div>
-              <md-list
+              <awc-list
                 [attr.label]="t.formatDate(day.date, 'long')"
                 interaction-mode="multi-action"
                 list-style="segmented"
               >
                 @for (txn of day.rows; track txn.id) {
-                  <md-list-item awcStatementRow [txn]="txn" [showDate]="false"></md-list-item>
+                  <awc-list-item awcStatementRow [txn]="txn" [showDate]="false"></awc-list-item>
                 }
-              </md-list>
+              </awc-list>
             </div>
           }
         </awc-panel>

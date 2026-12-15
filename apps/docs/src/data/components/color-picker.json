@@ -1,5 +1,5 @@
 {
-  "tag": "md-color-picker",
+  "tag": "awc-color-picker",
   "title": "Color Picker",
   "slug": "color-picker",
   "category": "Selection",
@@ -278,7 +278,7 @@
     }
   ],
   "dependencies": [
-    "md-button"
+    "awc-button"
   ],
   "dataTypes": [],
   "callableProps": [],

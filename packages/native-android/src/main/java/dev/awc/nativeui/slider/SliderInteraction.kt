@@ -9,7 +9,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.round
 
-// md-slider's value model and interaction, platform-neutral: the component (md-slider.tsx: live vs committed
+// awc-slider's value model and interaction, platform-neutral: the component (awc-slider.tsx: live vs committed
 // values, controlled mode, range push and hand-over, the rail gestures for range / vertical, event details and
 // order) and the native <input type=range> it embeds for the single horizontal slider and for every keyboard step
 // (Blink's RangeInputType / SliderThumbElement: step snapping in decimal, the page step, the reading-direction
@@ -24,7 +24,7 @@ fun sliderNumberString(v: Double): String = srJsNumberString(v)
 /** Blink `Decimal::FromDouble`: the double's shortest decimal form, as an exact decimal. */
 private fun dec(v: Double): BigDecimal = BigDecimal(sliderNumberString(v))
 
-/** md-slider's host properties as the component reads them (one render's worth). */
+/** awc-slider's host properties as the component reads them (one render's worth). */
 data class SliderProps(
     val min: Double = 0.0, val max: Double = 100.0, val step: Double = 1.0, val value: Double = 50.0, val valueStart: Double = 0.0, val valueEnd: Double = 100.0,
     val disabled: Boolean = false, val variant: String = "standard", val range: Boolean = false, val stops: Boolean = false, val size: String = "xs",

@@ -48,8 +48,8 @@ for (const { route, runtime, visit } of modes) {
         await page.evaluate(async identity => {
           const meta = document.querySelector('meta[name="awc-compat"]');
           const compatibility = JSON.parse(meta.content);
-          const url = new URL('_content/Awc.Blazor/v/' + compatibility.library + '/core/components/md-text-field.js', document.baseURI);
-          const tag = 'md-text-field';
+          const url = new URL('_content/Awc.Blazor/v/' + compatibility.library + '/core/components/awc-text-field.js', document.baseURI);
+          const tag = 'awc-text-field';
           const marker = Symbol.for('@awc-ui/core:definition-version:v1');
           const registry = customElements;
           const ownDefine = Object.getOwnPropertyDescriptor(registry, 'define');
@@ -65,7 +65,7 @@ for (const { route, runtime, visit } of modes) {
           try {
             const core = await import(url.href);
             if (identity === 'matching') core.defineCustomElement();
-            constructor = core.MdTextField;
+            constructor = core.AwcTextField;
           } finally {
             if (identity !== 'matching') {
               if (ownDefine) Object.defineProperty(registry, 'define', ownDefine);
@@ -91,16 +91,16 @@ for (const { route, runtime, visit } of modes) {
         if (identity === 'mismatched') {
           await expect(shell).toHaveAttribute('data-awc-ready', /\bfailed\b/);
           await expect(shell.getByRole('button', { name: 'Retry' })).toBeVisible();
-          await expect(shell.locator('md-text-field')).toHaveJSProperty('inert', true);
+          await expect(shell.locator('awc-text-field')).toHaveJSProperty('inert', true);
           const toggle = page.getByTestId('class-toggle');
           await toggle.click();
           await expect(toggle).toHaveAttribute('aria-pressed', 'true');
         } else {
           await expect(shell).toHaveAttribute('data-awc-ready', /\battached\b/);
-          await shell.locator('md-text-field input').fill('Retained Core constructor');
+          await shell.locator('awc-text-field input').fill('Retained Core constructor');
           await expect(page.getByTestId('text-model')).toHaveText('Retained Core constructor');
         }
-        expect(await page.evaluate(() => customElements.get('md-text-field') === window.preloadedTextFieldDefinition)).toBe(true);
+        expect(await page.evaluate(() => customElements.get('awc-text-field') === window.preloadedTextFieldDefinition)).toBe(true);
         expect(warnings.filter(message => message.includes('AWC2013'))).toHaveLength(identity === 'unverified' ? 1 : 0);
         expect(warnings.filter(message => message.includes('AWC2001'))).toHaveLength(identity === 'mismatched' ? 1 : 0);
         expect(errors).toEqual([]);

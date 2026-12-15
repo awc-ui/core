@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// md-stepper's exported shadow parts. `md-stepper::part(<name>)` rules come from the outer tree, so they win over the
-/// component's own rules; natively the same fields are typed (`AWCAccordionPartAppearance`, as md-list / md-accordion) and
+/// awc-stepper's exported shadow parts. `awc-stepper::part(<name>)` rules come from the outer tree, so they win over the
+/// component's own rules; natively the same fields are typed (`AWCAccordionPartAppearance`, as awc-list / awc-accordion) and
 /// applied with the source's CSS semantics:
 /// - `list`, `nav`, `mobile-nav`: background colour; `nav` / `mobile-nav` padding (the bar grows by it and its buttons sit
 ///   inside it — flex-end / space-between as the source).
@@ -12,7 +12,7 @@ public enum AWCStepperPart: String, CaseIterable, Sendable, Hashable {
     case list, content, nav, mobileNav = "mobile-nav", mobileProgress = "mobile-progress"
 }
 
-/// md-step's exported shadow parts (applied to every step of the stepper they are declared on):
+/// awc-step's exported shadow parts (applied to every step of the stepper they are declared on):
 /// - `bubble` (numbered indicator): background colour, text colour, corner radius (uniform: the top-left corner's value);
 ///   `dot`: background colour, corner radius. They win over the active / completed / error colours, as `::part` rules do.
 /// - `label`, `optional`, `description`: colour, font size / weight / line height, letter spacing (the text boxes are
@@ -52,11 +52,11 @@ private struct AWCStepPartModifier: ViewModifier {
     }
 }
 public extension View {
-    /// `md-stepper::part(<part>)` styling for descendant steppers (nearer values win).
+    /// `awc-stepper::part(<part>)` styling for descendant steppers (nearer values win).
     func awcStepperPartAppearance(_ value: AWCAccordionPartAppearance, part: AWCStepperPart) -> some View {
         modifier(AWCStepperPartModifier(part: part, value: value))
     }
-    /// `md-step::part(<part>)` styling for the steps of descendant steppers and standalone steps (nearer values win).
+    /// `awc-step::part(<part>)` styling for the steps of descendant steppers and standalone steps (nearer values win).
     func awcStepPartAppearance(_ value: AWCAccordionPartAppearance, part: AWCStepPart) -> some View {
         modifier(AWCStepPartModifier(part: part, value: value))
     }

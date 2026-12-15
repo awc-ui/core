@@ -17,7 +17,7 @@ const authState = (state) =>
   (state.auth ||= { pending: null, profile: null, recoveryUsed: false });
 const txt = (source, params) => esc(t(source, params));
 const field = (name, label, type = "text", extra = "") =>
-  `<md-text-field variant="outlined" name="${esc(name)}" label="${txt(label)}" type="${esc(type)}" ${type === "email" || type === "password" ? 'dir="ltr"' : ""} required reserve-supporting-space ${extra}>${type === "password" ? `<md-icon-button slot="trailing-icon" variant="standard" icon="visibility" data-auth-password="${esc(name)}" aria-label="${txt(name === "confirm" ? "Show confirm password" : "Show password")}"></md-icon-button>` : ""}</md-text-field>`;
+  `<awc-text-field variant="outlined" name="${esc(name)}" label="${txt(label)}" type="${esc(type)}" ${type === "email" || type === "password" ? 'dir="ltr"' : ""} required reserve-supporting-space ${extra}>${type === "password" ? `<awc-icon-button slot="trailing-icon" variant="standard" icon="visibility" data-auth-password="${esc(name)}" aria-label="${txt(name === "confirm" ? "Show confirm password" : "Show password")}"></awc-icon-button>` : ""}</awc-text-field>`;
 
 // Validation functions retain their English contracts; localization happens only
 // at the presentation boundary, including English messages with dynamic counts.
@@ -157,11 +157,11 @@ function authStory() {
       <p class="auth-eyebrow">${txt("The care coordination workspace")}</p>
       <h2>${txt("Every patient.")}<br>${txt("Every team.")}<br><em>${txt("One shared view.")}</em></h2>
       <p class="auth-story-intro">${txt("Bring patient cases, care teams, and the next right step together. More clarity for your team. More time for care.")}</p>
-      <md-card variant="outlined" class="auth-care-preview">
+      <awc-card variant="outlined" class="auth-care-preview">
         <div class="auth-preview-header"><span>${icon("hub")} ${txt("Connected care")}</span><small>${txt("Illustrative workflow")}</small></div>
         <div class="auth-care-graphic" aria-hidden="true"><svg viewBox="0 0 380 90" fill="none"><path class="auth-flow-line" d="M48 45H330" stroke="currentColor" stroke-width="2" stroke-dasharray="4 6"/><circle cx="48" cy="45" r="29" fill="currentColor"/><circle cx="190" cy="45" r="29" fill="currentColor"/><circle cx="332" cy="45" r="29" fill="currentColor"/><path class="auth-flow-icon" d="M41 33h14v24H41zM44 38h8M44 43h8M44 48h5M184 45a6 6 0 1 0 12 0a6 6 0 1 0-12 0M178 58c2-9 22-9 24 0M185 33h10M327 44l4 4 9-11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="auth-care-labels"><div><strong>${txt("Patient cases")}</strong><span>${txt("All the context")}</span></div><div><strong>${txt("Care teams")}</strong><span>${txt("The right people")}</span></div><div><strong>${txt("Clear next steps")}</strong><span>${txt("Nothing missed")}</span></div></div>
-      </md-card>
+      </awc-card>
       <div class="auth-story-caption">${icon("favorite")} ${txt("Designed around the people who care.")}</div>
     </div>
     <div class="auth-story-footer"><span>${txt("Medflow / Enterprise")}</span><span>${txt("Built with AWC UI")}</span></div>
@@ -169,27 +169,27 @@ function authStory() {
 }
 
 function credentialsCard() {
-  return `<md-card variant="filled" class="auth-demo-card"><div class="row between"><strong>${icon("science")} ${txt("Explore the demo")}</strong><span class="auth-demo-tag">${txt("Sample account")}</span></div><dl class="auth-credentials"><div><dt>${txt("Email")}</dt><dd dir="ltr">${esc(DEMO_EMAIL)}</dd></div><div><dt>${txt("Password")}</dt><dd class="mono" dir="ltr">${esc(DEMO_PASSWORD)}</dd></div></dl><md-button variant="outlined" full-width data-action="auth-fill-demo" icon="auto_awesome">${txt("Use demo credentials")}</md-button></md-card>`;
+  return `<awc-card variant="filled" class="auth-demo-card"><div class="row between"><strong>${icon("science")} ${txt("Explore the demo")}</strong><span class="auth-demo-tag">${txt("Sample account")}</span></div><dl class="auth-credentials"><div><dt>${txt("Email")}</dt><dd dir="ltr">${esc(DEMO_EMAIL)}</dd></div><div><dt>${txt("Password")}</dt><dd class="mono" dir="ltr">${esc(DEMO_PASSWORD)}</dd></div></dl><awc-button variant="outlined" full-width data-action="auth-fill-demo" icon="auto_awesome">${txt("Use demo credentials")}</awc-button></awc-card>`;
 }
 
 function verificationForm(recovery, auth) {
   const code = recovery ? RECOVERY_CODE : DEMO_CODE;
   const used = recovery && auth.recoveryUsed;
   return `<form id="${recovery ? "recovery" : "mfa"}-form" class="auth-fields">
-    <md-card variant="filled" class="auth-code-card"><div class="row between"><span>${txt(recovery ? "Sample recovery code" : "Sample verification code")}</span><strong class="mono" dir="ltr">${esc(code)}</strong></div><p>${txt(used ? "Already used in this demo. Return to the six-digit code." : recovery ? "Single use during this demo session." : "No message was sent. Use this code to try MFA.")}</p></md-card>
-    <md-otp-field name="code" label="${txt(recovery ? "Eight-character recovery code" : "Six-digit verification code")}" cell-label-template="${txt("Character {index} of {length}", { index: "{index}", length: "{length}" })}" length="${recovery ? 8 : 6}" group-size="${recovery ? 4 : 3}" validation-type="${getLanguage() === "ar" ? "none" : recovery ? "alphanumeric" : "numeric"}" inputmode="${recovery ? "text" : "numeric"}" ${recovery ? 'transform="uppercase"' : ""} required incomplete-label="${txt(recovery ? "Enter all eight characters." : "Enter all six digits.")}" value-missing-label="${txt("Enter the complete code.")}" reserve-supporting-space supporting-text="${txt("Verification expires five minutes after sign-in.")}"></md-otp-field>
+    <awc-card variant="filled" class="auth-code-card"><div class="row between"><span>${txt(recovery ? "Sample recovery code" : "Sample verification code")}</span><strong class="mono" dir="ltr">${esc(code)}</strong></div><p>${txt(used ? "Already used in this demo. Return to the six-digit code." : recovery ? "Single use during this demo session." : "No message was sent. Use this code to try MFA.")}</p></awc-card>
+    <awc-otp-field name="code" label="${txt(recovery ? "Eight-character recovery code" : "Six-digit verification code")}" cell-label-template="${txt("Character {index} of {length}", { index: "{index}", length: "{length}" })}" length="${recovery ? 8 : 6}" group-size="${recovery ? 4 : 3}" validation-type="${getLanguage() === "ar" ? "none" : recovery ? "alphanumeric" : "numeric"}" inputmode="${recovery ? "text" : "numeric"}" ${recovery ? 'transform="uppercase"' : ""} required incomplete-label="${txt(recovery ? "Enter all eight characters." : "Enter all six digits.")}" value-missing-label="${txt("Enter the complete code.")}" reserve-supporting-space supporting-text="${txt("Verification expires five minutes after sign-in.")}"></awc-otp-field>
     <p class="auth-error" id="auth-error" role="alert"></p>
-    <md-button variant="filled" type="submit" full-width size="md">${txt("Verify and continue")}</md-button>
-    <div class="auth-links"><md-button variant="text" data-action="${recovery ? "auth-mfa" : "auth-recovery"}">${txt(recovery ? "Use verification code" : "Use a recovery code")}</md-button></div>
+    <awc-button variant="filled" type="submit" full-width size="md">${txt("Verify and continue")}</awc-button>
+    <div class="auth-links"><awc-button variant="text" data-action="${recovery ? "auth-mfa" : "auth-recovery"}">${txt(recovery ? "Use verification code" : "Use a recovery code")}</awc-button></div>
   </form>`;
 }
 
 function languageSelect() {
-  return `<md-select id="auth-language" class="auth-language" name="language" variant="outlined" label="${txt("Language")}" value="${esc(getLanguage())}" clear-label="${txt("Clear selection")}" loading-text="${txt("Loading…")}" search-placeholder="${txt("Search…")}" filter-label="${txt("Filter languages")}" no-results-text="${txt("No results")}" no-options-text="${txt("No options")}" searching-label="${txt("Searching")}" value-missing-label="${txt("Please select an item in the list.")}"><md-select-option value="en" label="English"></md-select-option><md-select-option value="ar" label="العربية"></md-select-option></md-select>`;
+  return `<awc-select id="auth-language" class="auth-language" name="language" variant="outlined" label="${txt("Language")}" value="${esc(getLanguage())}" clear-label="${txt("Clear selection")}" loading-text="${txt("Loading…")}" search-placeholder="${txt("Search…")}" filter-label="${txt("Filter languages")}" no-results-text="${txt("No results")}" no-options-text="${txt("No options")}" searching-label="${txt("Searching")}" value-missing-label="${txt("Please select an item in the list.")}"><awc-select-option value="en" label="English"></awc-select-option><awc-select-option value="ar" label="العربية"></awc-select-option></awc-select>`;
 }
 
 function verificationSteps() {
-  return `<md-stepper class="auth-steps" label="${txt("Sign-in progress")}" active="1" readonly nav="false" auto-complete="false" step-word="${txt("Step")}" of-word="${txt("of")}" completed-word="${txt("completed")}" current-word="${txt("current")}" error-word="${txt("error")}" optional-word="${txt("Optional")}" next-label="${txt("Continue")}" back-label="${txt("Back")}" finish-label="${txt("Finish")}"><md-step label="${txt("Account")}" completed></md-step><md-step label="${txt("Verification")}"></md-step></md-stepper>`;
+  return `<awc-stepper class="auth-steps" label="${txt("Sign-in progress")}" active="1" readonly nav="false" auto-complete="false" step-word="${txt("Step")}" of-word="${txt("of")}" completed-word="${txt("completed")}" current-word="${txt("current")}" error-word="${txt("error")}" optional-word="${txt("Optional")}" next-label="${txt("Continue")}" back-label="${txt("Back")}" finish-label="${txt("Finish")}"><awc-step label="${txt("Account")}" completed></awc-step><awc-step label="${txt("Verification")}"></awc-step></awc-stepper>`;
 }
 
 export function authView(route, state) {
@@ -219,7 +219,7 @@ export function authView(route, state) {
           : "Sign in to keep your care teams moving together.",
       );
   return `<div class="auth-page">${authStory()}<main id="main" tabindex="-1" class="auth-form-area">
-    <div class="auth-topline">${verification || signup ? `<md-button variant="text" icon="arrow_back" mirror-icon data-action="auth-back">${txt("Back to sign in")}</md-button>` : `<span class="auth-hospital">${icon("local_hospital")} ${txt("St. Catherine medical center")}</span>`}<div class="auth-locale-controls"><md-chip class="auth-environment" variant="assist" appearance="filled" label="${txt("Demo workspace")}"></md-chip>${languageSelect()}</div></div>
+    <div class="auth-topline">${verification || signup ? `<awc-button variant="text" icon="arrow_back" mirror-icon data-action="auth-back">${txt("Back to sign in")}</awc-button>` : `<span class="auth-hospital">${icon("local_hospital")} ${txt("St. Catherine medical center")}</span>`}<div class="auth-locale-controls"><awc-chip class="auth-environment" variant="assist" appearance="filled" label="${txt("Demo workspace")}"></awc-chip>${languageSelect()}</div></div>
     <div class="auth-form-content ${signup ? "auth-signup" : ""}">
       ${verification ? verificationSteps() : ""}
       <span class="auth-form-symbol">${icon(verification ? "phonelink_lock" : signup ? "person_add" : "stethoscope")}</span>
@@ -232,10 +232,10 @@ export function authView(route, state) {
         ${signup ? field("name", "Full name", "text", 'autocomplete="name" max-length="80"') : ""}
         ${field("email", "Work email", "email", 'autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false"')}
         ${field("password", "Password", "password", `autocomplete="${signup ? "new-password" : "current-password"}" ${signup ? `min-length="12" supporting-text="${txt("Use at least 12 characters. Choose a sample password.")}"` : ""}`)}
-        ${signup ? field("confirm", "Confirm password", "password", 'autocomplete="new-password"') + `<label class="auth-consent"><md-checkbox name="consent" value="yes" required aria-label="${txt("I will use fictional details in this demo")}" value-missing-label="${txt("Confirm you will use fictional details.")}"></md-checkbox><span>${txt("I will use fictional details in this demo.")}</span></label>` : ""}
-        <p class="auth-error" id="auth-error" role="alert"></p><md-button variant="filled" type="submit" full-width size="md">${txt(signup ? "Create demo profile" : "Sign in")}</md-button>
+        ${signup ? field("confirm", "Confirm password", "password", 'autocomplete="new-password"') + `<label class="auth-consent"><awc-checkbox name="consent" value="yes" required aria-label="${txt("I will use fictional details in this demo")}" value-missing-label="${txt("Confirm you will use fictional details.")}"></awc-checkbox><span>${txt("I will use fictional details in this demo.")}</span></label>` : ""}
+        <p class="auth-error" id="auth-error" role="alert"></p><awc-button variant="filled" type="submit" full-width size="md">${txt(signup ? "Create demo profile" : "Sign in")}</awc-button>
       </form>
-      ${signup ? `<div class="auth-links"><span>${txt("Already have an account?")}</span><md-button variant="text" data-action="auth-login">${txt("Sign in")}</md-button></div>` : `<div class="auth-links"><span>${txt("New to Medflow?")}</span><md-button variant="text" data-action="auth-signup">${txt("Create an account")}</md-button></div>` + credentialsCard()}`
+      ${signup ? `<div class="auth-links"><span>${txt("Already have an account?")}</span><awc-button variant="text" data-action="auth-login">${txt("Sign in")}</awc-button></div>` : `<div class="auth-links"><span>${txt("New to Medflow?")}</span><awc-button variant="text" data-action="auth-signup">${txt("Create an account")}</awc-button></div>` + credentialsCard()}`
       }
       <p class="auth-disclosure">${icon("info")}<span>${txt("Interactive demo · fictional data · no identity service connected. Passwords are discarded.")} ${txt(verification ? "MFA is simulated." : "Use sample details only.")}</span></p>
     </div><footer class="auth-form-footer"><span>${txt("Care coordination, thoughtfully connected.")}</span><span>${txt("AWC UI component showcase")}</span></footer>
@@ -246,11 +246,11 @@ function showError(form, message, name) {
   message = authMessage(message);
   const alert = form.querySelector("#auth-error");
   const control = name && form.querySelector(`[name="${name}"]`);
-  if (control && control.localName !== "md-checkbox") {
+  if (control && control.localName !== "awc-checkbox") {
     control.error = true;
     control.errorText = message;
     if (alert) alert.textContent = "";
-    if (control.localName === "md-otp-field") control.value = "";
+    if (control.localName === "awc-otp-field") control.value = "";
     void control.setFocus?.();
   } else if (alert) alert.textContent = message;
 }
@@ -274,11 +274,11 @@ export function wireAuth(state, { navigate, toast, complete }) {
     }
   };
   document
-    .querySelectorAll("md-icon-button[data-auth-password]")
+    .querySelectorAll("awc-icon-button[data-auth-password]")
     .forEach((button) => {
       button.addEventListener("mdClick", async (event) => {
         event.stopPropagation();
-        const control = button.closest("md-text-field");
+        const control = button.closest("awc-text-field");
         if (!control || control.disabled || control.readOnly) return;
         const input = await control.getInputElement();
         const start = input?.selectionStart;
@@ -315,7 +315,7 @@ export function wireAuth(state, { navigate, toast, complete }) {
     });
   // AWC's numeric sanitizer accepts ASCII. Let Arabic input reach this boundary
   // first, then normalize Arabic/Persian numerals and enforce the same whitelist.
-  document.querySelectorAll(".auth-fields md-otp-field").forEach((otp) => {
+  document.querySelectorAll(".auth-fields awc-otp-field").forEach((otp) => {
     otp.addEventListener("mdInput", (event) => {
       const recovery = otp.closest("form")?.id === "recovery-form";
       const normalized = normalizeDigits(String(event.detail || ""))
@@ -403,7 +403,7 @@ export function wireAuth(state, { navigate, toast, complete }) {
   }
   document
     .querySelectorAll(
-      ".auth-fields md-text-field,.auth-fields md-otp-field,.auth-fields md-checkbox",
+      ".auth-fields awc-text-field,.auth-fields awc-otp-field,.auth-fields awc-checkbox",
     )
     .forEach((control) => {
       const clearError = () => {
@@ -419,20 +419,20 @@ export function wireAuth(state, { navigate, toast, complete }) {
         // English-only balloon with the component's translated inline error.
         if (getLanguage() === "ar") event.preventDefault();
         control.error = true;
-        if (control.localName === "md-checkbox") {
+        if (control.localName === "awc-checkbox") {
           const alert = document.querySelector("#auth-error");
           if (alert)
             alert.textContent = t("Confirm you will use fictional details.");
         } else
           control.errorText =
-            control.localName === "md-otp-field"
+            control.localName === "awc-otp-field"
               ? t("Enter the complete code.")
               : t("Check {field} and try again.", {
                   field: control.label.toLowerCase(),
                 });
         if (getLanguage() === "ar")
           void control.setCustomValidity?.(
-            control.localName === "md-checkbox"
+            control.localName === "awc-checkbox"
               ? t("Confirm you will use fictional details.")
               : control.errorText,
           );
@@ -448,13 +448,13 @@ export function handleAuthAction(action, state, { navigate, toast }) {
     if (form) {
       form.querySelector('[name="email"]').value = DEMO_EMAIL;
       form.querySelector('[name="password"]').value = DEMO_PASSWORD;
-      form.querySelectorAll("md-text-field").forEach((control) => {
+      form.querySelectorAll("awc-text-field").forEach((control) => {
         control.error = false;
         control.errorText = "";
         void control.setCustomValidity?.("");
       });
       form.querySelector("#auth-error").textContent = "";
-      form.querySelector('md-button[type="submit"]')?.focus();
+      form.querySelector('awc-button[type="submit"]')?.focus();
     }
   } else if (
     ["auth-login", "auth-back", "auth-signout", "auth-signup"].includes(action)

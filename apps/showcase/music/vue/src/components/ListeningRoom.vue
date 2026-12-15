@@ -33,20 +33,20 @@ const playing = computed(() => loaded.value && player.transport.value.state === 
 </script>
 <template>
   <section class="listening-room" :aria-label="copy.choose">
-    <md-card class="listening-room__card" variant="filled" full-width
+    <awc-card class="listening-room__card" variant="filled" full-width
       ><div class="listening-room__feature">
         <div class="listening-room__copy">
           <span class="listening-room__eyebrow">{{ copy.eyebrow }}</span>
           <h2>{{ copy.title }}</h2>
           <p>{{ copy.description }}</p>
-          <md-button-group
+          <awc-button-group
             class="listening-room__modes"
             variant="standard"
             selection-mode="single-select"
             required
             :aria-label="copy.choose"
           >
-            <md-button
+            <awc-button
               v-for="(value, index) in SESSION_MODES"
               :key="value"
               variant="tonal"
@@ -55,9 +55,9 @@ const playing = computed(() => loaded.value && player.transport.value.state === 
               :selected="mode === value || undefined"
               :aria-pressed="mode === value"
               @click="mode = value"
-              >{{ copy.modes[index] }}</md-button
+              >{{ copy.modes[index] }}</awc-button
             >
-          </md-button-group>
+          </awc-button-group>
           <div class="listening-room__session" aria-live="polite">
             <h3>{{ copy.names[at] }}</h3>
             <p>{{ copy.notes[at] }}</p>
@@ -66,12 +66,12 @@ const playing = computed(() => loaded.value && player.transport.value.state === 
               ><span>{{ clock(session.duration) }} {{ copy.duration }}</span>
             </div>
           </div>
-          <md-button
+          <awc-button
             class="listening-room__play"
             variant="filled"
             :icon="playing ? 'pause' : 'play_arrow'"
             @click="loaded ? player.toggle() : player.playSession(session.tracks)"
-            >{{ playing ? copy.pause : loaded ? copy.resume : copy.play }}</md-button
+            >{{ playing ? copy.pause : loaded ? copy.resume : copy.play }}</awc-button
           >
           <small class="listening-room__demo">{{ copy.demo }}</small>
         </div>
@@ -85,8 +85,8 @@ const playing = computed(() => loaded.value && player.transport.value.state === 
           </div>
           <div class="listening-room__record" />
         </div>
-      </div> </md-card
-    ><md-card
+      </div> </awc-card
+    ><awc-card
       variant="outlined"
       role="complementary"
       class="listening-queue"
@@ -102,7 +102,7 @@ const playing = computed(() => loaded.value && player.transport.value.state === 
           class="listening-queue__row"
           :data-current="track.id === player.transport.value.trackId || undefined"
         >
-          <md-icon-button
+          <awc-icon-button
             :icon="
               track.id === player.transport.value.trackId &&
               player.transport.value.state === 'playing'
@@ -119,7 +119,7 @@ const playing = computed(() => loaded.value && player.transport.value.state === 
             <strong>{{ track.title }}</strong
             ><span>{{ artistById(track.artistId)?.name }} · {{ clock(track.durationSec) }}</span>
           </div>
-          <md-icon-button
+          <awc-icon-button
             icon="close"
             size="sm"
             :disabled="track.id === player.transport.value.trackId || undefined"
@@ -128,6 +128,6 @@ const playing = computed(() => loaded.value && player.transport.value.state === 
           />
         </div>
       </div>
-    </md-card>
+    </awc-card>
   </section>
 </template>

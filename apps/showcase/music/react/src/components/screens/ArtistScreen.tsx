@@ -47,7 +47,7 @@ export function ArtistScreen({ handle }: { handle: string }) {
               </p>
               <p>{t(artist.bioKey)}</p>
               <div className="row">
-                <md-button
+                <awc-button
                   class="artist__follow"
                   variant={followed ? 'outlined' : 'filled'}
                   icon={followed ? 'check' : 'person_add'}
@@ -60,7 +60,7 @@ export function ArtistScreen({ handle }: { handle: string }) {
                   }}
                 >
                   {t(followed ? 'music.action.unfollow' : 'music.action.follow')}
-                </md-button>
+                </awc-button>
               </div>
             </div>
           </div>

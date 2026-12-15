@@ -1,9 +1,9 @@
 {
-  "tag": "md-menu-item",
+  "tag": "awc-menu-item",
   "title": "Menu Item",
   "slug": "menu-item",
   "category": "Navigation",
-  "subComponentOf": "md-menu",
+  "subComponentOf": "awc-menu",
   "storyId": null,
   "props": [
     {
@@ -197,7 +197,7 @@
     }
   ],
   "dependencies": [
-    "md-ripple"
+    "awc-ripple"
   ],
   "dataTypes": [],
   "callableProps": [],

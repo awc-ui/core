@@ -18,7 +18,7 @@ const change = (event: CustomEvent) => {
 };
 </script>
 <template>
-  <md-text-field
+  <awc-text-field
     v-awc="{ props: { value }, on: { mdInput: input, mdChange: change } }"
     :label="label"
     :placeholder="placeholder"

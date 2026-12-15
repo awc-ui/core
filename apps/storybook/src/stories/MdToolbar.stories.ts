@@ -7,20 +7,20 @@ import { t } from '../i18n';
 /** Shadow-piercing helpers for play(): testing-library queries can't cross
  *  shadow roots, so interactions address the real internals directly. The roving
  *  controls are LIGHT-DOM children of the toolbar, so focus lands on the
- *  md-icon-button host itself — `document.activeElement` resolves straight to it. */
+ *  awc-icon-button host itself — `document.activeElement` resolves straight to it. */
 const getToolbar = async (canvasElement: HTMLElement): Promise<HTMLElement> => {
-  const toolbar = canvasElement.querySelector('md-toolbar') as HTMLElement;
+  const toolbar = canvasElement.querySelector('awc-toolbar') as HTMLElement;
   await waitFor(() => expect(toolbar.classList.contains('hydrated')).toBe(true));
   return toolbar;
 };
 const buttonsOf = (toolbar: HTMLElement) =>
-  [...toolbar.querySelectorAll('md-icon-button')] as HTMLElement[];
+  [...toolbar.querySelectorAll('awc-icon-button')] as HTMLElement[];
 const key = (target: Element, k: string) =>
   target.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, composed: true }));
 
 const meta: Meta = {
   title: 'Navigation/Toolbar',
-  component: 'md-toolbar',
+  component: 'awc-toolbar',
   tags: ['autodocs'],
   parameters: {
     docs: { source: { language: 'html' } },
@@ -69,7 +69,7 @@ type Story = StoryObj;
 
 export const Playground: Story = {
   render: (args) => html`
-    <md-toolbar
+    <awc-toolbar
       variant=${args.variant}
       color=${args.color}
       layout=${args.layout}
@@ -77,11 +77,11 @@ export const Playground: Story = {
       container-semantics=${args.containerSemantics}
       aria-label="Playground toolbar"
     >
-      <md-icon-button icon="search" aria-label="Search"></md-icon-button>
-      <md-icon-button icon="delete" aria-label="Delete"></md-icon-button>
-      <md-icon-button icon="archive" aria-label="Archive"></md-icon-button>
-      <md-icon-button icon="bookmark" aria-label="Bookmark"></md-icon-button>
-    </md-toolbar>
+      <awc-icon-button icon="search" aria-label="Search"></awc-icon-button>
+      <awc-icon-button icon="delete" aria-label="Delete"></awc-icon-button>
+      <awc-icon-button icon="archive" aria-label="Archive"></awc-icon-button>
+      <awc-icon-button icon="bookmark" aria-label="Bookmark"></awc-icon-button>
+    </awc-toolbar>
   `,
   /** The WAI-ARIA toolbar model, scripted: one roving Tab stop, click emits
    *  mdClick, arrows move focus along the bar (see the Interactions panel). */
@@ -169,10 +169,10 @@ export const Playground: Story = {
       await waitFor(() => expect(document.activeElement).toBe(buttons[2])); // the remembered stop
     });
 
-    await step('Runtime toolbar→generic tears down md-* roving; →toolbar re-roves (group path)', async () => {
+    await step('Runtime toolbar→generic tears down awc-* roving; →toolbar re-roves (group path)', async () => {
       const buttons = buttonsOf(toolbar);
       toolbar.setAttribute('container-semantics', 'generic');
-      // role drops AND the roving stamp is undone: each md-icon-button has its cooperative
+      // role drops AND the roving stamp is undone: each awc-icon-button has its cooperative
       // groupTabindex reset to null, so every one renders its natural tabindex="0" — no lone
       // Tab stop survives in a generic (non-roving) container.
       await waitFor(() => expect(toolbar.getAttribute('role')).toBe(null));
@@ -206,13 +206,13 @@ export const DockedConfigurations: Story = {
           1 &nbsp;Default margins and padding (start-aligned, 32px gap)
         </p>
         <div style="border: 1px solid var(--md-sys-color-outline-variant, #CAC4D0); border-radius: 16px; overflow: hidden; height: 140px; position: relative;">
-          <md-toolbar aria-label="Default layout">
-            <md-icon-button icon="download" aria-label="Download"></md-icon-button>
-            <md-icon-button icon="delete" aria-label="Delete"></md-icon-button>
-            <md-icon-button icon="mail" aria-label="Mail"></md-icon-button>
-            <md-icon-button icon="autorenew" aria-label="Refresh"></md-icon-button>
-            <md-icon-button icon="star_outline" aria-label="Add to favorites"></md-icon-button>
-          </md-toolbar>
+          <awc-toolbar aria-label="Default layout">
+            <awc-icon-button icon="download" aria-label="Download"></awc-icon-button>
+            <awc-icon-button icon="delete" aria-label="Delete"></awc-icon-button>
+            <awc-icon-button icon="mail" aria-label="Mail"></awc-icon-button>
+            <awc-icon-button icon="autorenew" aria-label="Refresh"></awc-icon-button>
+            <awc-icon-button icon="star_outline" aria-label="Add to favorites"></awc-icon-button>
+          </awc-toolbar>
         </div>
       </div>
 
@@ -221,12 +221,12 @@ export const DockedConfigurations: Story = {
           2 &nbsp;Margins and padding with leading, middle, and trailing content (Fill)
         </p>
         <div style="border: 1px solid var(--md-sys-color-outline-variant, #CAC4D0); border-radius: 16px; overflow: hidden; height: 140px; position: relative;">
-          <md-toolbar alignment="space-between" aria-label="Leading and trailing layout">
-            <md-icon-button icon="download" aria-label="Download"></md-icon-button>
-            <md-icon-button icon="delete" aria-label="Delete"></md-icon-button>
-            <md-icon-button icon="mail" aria-label="Mail"></md-icon-button>
-            <md-icon-button icon="star_outline" aria-label="Add to favorites"></md-icon-button>
-          </md-toolbar>
+          <awc-toolbar alignment="space-between" aria-label="Leading and trailing layout">
+            <awc-icon-button icon="download" aria-label="Download"></awc-icon-button>
+            <awc-icon-button icon="delete" aria-label="Delete"></awc-icon-button>
+            <awc-icon-button icon="mail" aria-label="Mail"></awc-icon-button>
+            <awc-icon-button icon="star_outline" aria-label="Add to favorites"></awc-icon-button>
+          </awc-toolbar>
         </div>
       </div>
 
@@ -235,10 +235,10 @@ export const DockedConfigurations: Story = {
           1 &nbsp;Left and right alignment (Back / Next)
         </p>
         <div style="border: 1px solid var(--md-sys-color-outline-variant, #CAC4D0); border-radius: 16px; overflow: hidden; height: 140px; position: relative;">
-          <md-toolbar alignment="space-between" aria-label="Navigation">
-            <md-button slot="leading" variant="text">${t(globals.locale, 'back')}</md-button>
-            <md-button slot="trailing" variant="filled">${t(globals.locale, 'next')}</md-button>
-          </md-toolbar>
+          <awc-toolbar alignment="space-between" aria-label="Navigation">
+            <awc-button slot="leading" variant="text">${t(globals.locale, 'back')}</awc-button>
+            <awc-button slot="trailing" variant="filled">${t(globals.locale, 'next')}</awc-button>
+          </awc-toolbar>
         </div>
       </div>
 
@@ -247,13 +247,13 @@ export const DockedConfigurations: Story = {
           2 &nbsp;Center-aligned, 8px padding between items
         </p>
         <div style="border: 1px solid var(--md-sys-color-outline-variant, #CAC4D0); border-radius: 16px; overflow: hidden; height: 140px; position: relative;">
-          <md-toolbar alignment="center" aria-label="Center actions">
-            <md-button variant="filled" icon="videocam">${t(globals.locale, 'toolbar.yes')}</md-button>
-            <md-icon-button icon="expand_more" aria-label="More options"></md-icon-button>
-            <md-button variant="outlined">${t(globals.locale, 'next')}</md-button>
-            <md-button variant="outlined">${t(globals.locale, 'toolbar.maybe')}</md-button>
-            <md-icon-button icon="expand_more" aria-label="More options"></md-icon-button>
-          </md-toolbar>
+          <awc-toolbar alignment="center" aria-label="Center actions">
+            <awc-button variant="filled" icon="videocam">${t(globals.locale, 'toolbar.yes')}</awc-button>
+            <awc-icon-button icon="expand_more" aria-label="More options"></awc-icon-button>
+            <awc-button variant="outlined">${t(globals.locale, 'next')}</awc-button>
+            <awc-button variant="outlined">${t(globals.locale, 'toolbar.maybe')}</awc-button>
+            <awc-icon-button icon="expand_more" aria-label="More options"></awc-icon-button>
+          </awc-toolbar>
         </div>
       </div>
 
@@ -271,13 +271,13 @@ export const DockedWithFAB: Story = {
       <div style="padding: 24px; font-family: Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);">
         <p>Docked toolbar with paired FAB, anchored to the bottom.</p>
       </div>
-      <md-toolbar aria-label="Primary actions">
-        <md-icon-button icon="search" aria-label="Search"></md-icon-button>
-        <md-icon-button icon="delete" aria-label="Delete"></md-icon-button>
-        <md-icon-button icon="archive" aria-label="Archive"></md-icon-button>
-        <md-icon-button icon="bookmark" aria-label="Bookmark"></md-icon-button>
-        <md-fab slot="fab" icon="add" aria-label="Create new"></md-fab>
-      </md-toolbar>
+      <awc-toolbar aria-label="Primary actions">
+        <awc-icon-button icon="search" aria-label="Search"></awc-icon-button>
+        <awc-icon-button icon="delete" aria-label="Delete"></awc-icon-button>
+        <awc-icon-button icon="archive" aria-label="Archive"></awc-icon-button>
+        <awc-icon-button icon="bookmark" aria-label="Bookmark"></awc-icon-button>
+        <awc-fab slot="fab" icon="add" aria-label="Create new"></awc-fab>
+      </awc-toolbar>
     </div>
   `,
 };
@@ -292,12 +292,12 @@ export const DockedVibrant: Story = {
       <div style="padding: 24px; font-family: Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);">
         <p>Vibrant docked toolbar with primary container background.</p>
       </div>
-      <md-toolbar color="vibrant" aria-label="Vibrant actions">
-        <md-icon-button icon="favorite" aria-label="Favorite"></md-icon-button>
-        <md-icon-button icon="share" aria-label="Share"></md-icon-button>
-        <md-icon-button icon="comment" aria-label="Comment"></md-icon-button>
-        <md-fab slot="fab" icon="edit" aria-label="Edit"></md-fab>
-      </md-toolbar>
+      <awc-toolbar color="vibrant" aria-label="Vibrant actions">
+        <awc-icon-button icon="favorite" aria-label="Favorite"></awc-icon-button>
+        <awc-icon-button icon="share" aria-label="Share"></awc-icon-button>
+        <awc-icon-button icon="comment" aria-label="Comment"></awc-icon-button>
+        <awc-fab slot="fab" icon="edit" aria-label="Edit"></awc-fab>
+      </awc-toolbar>
     </div>
   `,
 };
@@ -311,21 +311,21 @@ export const ColorSchemes: Story = {
     <div style="display: flex; flex-direction: column; gap: 24px;">
       <div>
         <p style="font-family: Roboto, sans-serif; margin: 0 0 8px; font-size: 14px; color: var(--md-sys-color-on-surface-variant, #49454F);">Standard</p>
-        <md-toolbar variant="floating" aria-label="Standard">
-          <md-icon-button icon="format_bold" aria-label="Bold"></md-icon-button>
-          <md-icon-button icon="format_italic" aria-label="Italic"></md-icon-button>
-          <md-icon-button icon="format_underlined" aria-label="Underline"></md-icon-button>
-          <md-icon-button icon="format_list_bulleted" aria-label="Bulleted list"></md-icon-button>
-        </md-toolbar>
+        <awc-toolbar variant="floating" aria-label="Standard">
+          <awc-icon-button icon="format_bold" aria-label="Bold"></awc-icon-button>
+          <awc-icon-button icon="format_italic" aria-label="Italic"></awc-icon-button>
+          <awc-icon-button icon="format_underlined" aria-label="Underline"></awc-icon-button>
+          <awc-icon-button icon="format_list_bulleted" aria-label="Bulleted list"></awc-icon-button>
+        </awc-toolbar>
       </div>
       <div>
         <p style="font-family: Roboto, sans-serif; margin: 0 0 8px; font-size: 14px; color: var(--md-sys-color-on-surface-variant, #49454F);">Vibrant</p>
-        <md-toolbar variant="floating" color="vibrant" aria-label="Vibrant">
-          <md-icon-button icon="format_bold" aria-label="Bold"></md-icon-button>
-          <md-icon-button icon="format_italic" aria-label="Italic"></md-icon-button>
-          <md-icon-button icon="format_underlined" aria-label="Underline"></md-icon-button>
-          <md-icon-button icon="format_list_bulleted" aria-label="Bulleted list"></md-icon-button>
-        </md-toolbar>
+        <awc-toolbar variant="floating" color="vibrant" aria-label="Vibrant">
+          <awc-icon-button icon="format_bold" aria-label="Bold"></awc-icon-button>
+          <awc-icon-button icon="format_italic" aria-label="Italic"></awc-icon-button>
+          <awc-icon-button icon="format_underlined" aria-label="Underline"></awc-icon-button>
+          <awc-icon-button icon="format_list_bulleted" aria-label="Bulleted list"></awc-icon-button>
+        </awc-toolbar>
       </div>
     </div>
   `,
@@ -339,27 +339,27 @@ export const IconButtonTypes: Story = {
   render: () => html`
     <div style="display: flex; flex-direction: column; gap: 32px; font-family: Roboto, sans-serif;">
       <p style="margin: 0; font-size: 12px; color: var(--md-sys-color-on-surface-variant, #49454F); max-width: 640px;">
-        Token pairs below are <strong>toolbar-only</strong> (applied by <code>md-toolbar</code> to slotted <code>md-icon-button</code>). The same icon buttons outside a toolbar use default icon-button colors.
+        Token pairs below are <strong>toolbar-only</strong> (applied by <code>awc-toolbar</code> to slotted <code>awc-icon-button</code>). The same icon buttons outside a toolbar use default icon-button colors.
       </p>
       <div>
         <p style="margin: 0 0 12px; font-size: 14px; font-weight: 500; color: var(--md-sys-color-on-surface-variant, #49454F);">
           Standard — surface container bar; standard = on-surface-variant; filled = primary/on-primary; tonal toggle on = secondary container/on-secondary-container
         </p>
-        <md-toolbar variant="floating" color="standard" aria-label="Standard icon types">
-          <md-icon-button icon="format_bold" aria-label="Standard"></md-icon-button>
-          <md-icon-button variant="filled" icon="star" aria-label="Filled"></md-icon-button>
-          <md-icon-button variant="tonal" toggle selected icon="format_italic" aria-label="Tonal toggle on"></md-icon-button>
-        </md-toolbar>
+        <awc-toolbar variant="floating" color="standard" aria-label="Standard icon types">
+          <awc-icon-button icon="format_bold" aria-label="Standard"></awc-icon-button>
+          <awc-icon-button variant="filled" icon="star" aria-label="Filled"></awc-icon-button>
+          <awc-icon-button variant="tonal" toggle selected icon="format_italic" aria-label="Tonal toggle on"></awc-icon-button>
+        </awc-toolbar>
       </div>
       <div>
         <p style="margin: 0 0 12px; font-size: 14px; font-weight: 500; color: var(--md-sys-color-on-surface-variant, #49454F);">
           Vibrant — primary container bar; standard = on-surface; filled = primary/on-primary; tonal toggle = surface-container/on-surface
         </p>
-        <md-toolbar variant="floating" color="vibrant" aria-label="Vibrant icon types">
-          <md-icon-button icon="format_bold" aria-label="Standard"></md-icon-button>
-          <md-icon-button variant="filled" icon="star" aria-label="Filled"></md-icon-button>
-          <md-icon-button variant="tonal" toggle selected icon="format_italic" aria-label="Tonal toggle on"></md-icon-button>
-        </md-toolbar>
+        <awc-toolbar variant="floating" color="vibrant" aria-label="Vibrant icon types">
+          <awc-icon-button icon="format_bold" aria-label="Standard"></awc-icon-button>
+          <awc-icon-button variant="filled" icon="star" aria-label="Filled"></awc-icon-button>
+          <awc-icon-button variant="tonal" toggle selected icon="format_italic" aria-label="Tonal toggle on"></awc-icon-button>
+        </awc-toolbar>
       </div>
     </div>
   `,
@@ -371,14 +371,14 @@ export const IconButtonTypes: Story = {
 
 export const FloatingHorizontal: Story = {
   render: () => html`
-    <md-toolbar variant="floating" aria-label="Text formatting">
-      <md-icon-button icon="format_bold" aria-label="Bold"></md-icon-button>
-      <md-icon-button icon="format_italic" aria-label="Italic"></md-icon-button>
-      <md-icon-button icon="format_underlined" aria-label="Underline"></md-icon-button>
-      <md-icon-button icon="format_strikethrough" aria-label="Strikethrough"></md-icon-button>
-      <md-icon-button icon="format_color_text" aria-label="Text color"></md-icon-button>
-      <md-icon-button icon="link" aria-label="Insert link"></md-icon-button>
-    </md-toolbar>
+    <awc-toolbar variant="floating" aria-label="Text formatting">
+      <awc-icon-button icon="format_bold" aria-label="Bold"></awc-icon-button>
+      <awc-icon-button icon="format_italic" aria-label="Italic"></awc-icon-button>
+      <awc-icon-button icon="format_underlined" aria-label="Underline"></awc-icon-button>
+      <awc-icon-button icon="format_strikethrough" aria-label="Strikethrough"></awc-icon-button>
+      <awc-icon-button icon="format_color_text" aria-label="Text color"></awc-icon-button>
+      <awc-icon-button icon="link" aria-label="Insert link"></awc-icon-button>
+    </awc-toolbar>
   `,
 };
 
@@ -388,13 +388,13 @@ export const FloatingHorizontal: Story = {
 
 export const FloatingVertical: Story = {
   render: () => html`
-    <md-toolbar variant="floating" layout="vertical" aria-label="Drawing tools">
-      <md-icon-button icon="brush" aria-label="Brush"></md-icon-button>
-      <md-icon-button icon="edit" aria-label="Edit"></md-icon-button>
-      <md-icon-button icon="palette" aria-label="Palette"></md-icon-button>
-      <md-icon-button icon="crop" aria-label="Crop"></md-icon-button>
-      <md-icon-button icon="straighten" aria-label="Straighten"></md-icon-button>
-    </md-toolbar>
+    <awc-toolbar variant="floating" layout="vertical" aria-label="Drawing tools">
+      <awc-icon-button icon="brush" aria-label="Brush"></awc-icon-button>
+      <awc-icon-button icon="edit" aria-label="Edit"></awc-icon-button>
+      <awc-icon-button icon="palette" aria-label="Palette"></awc-icon-button>
+      <awc-icon-button icon="crop" aria-label="Crop"></awc-icon-button>
+      <awc-icon-button icon="straighten" aria-label="Straighten"></awc-icon-button>
+    </awc-toolbar>
   `,
   /** A floating+vertical toolbar swaps the nav axis: ArrowUp/Down rove (not Left/Right). */
   play: async ({ canvasElement, step }) => {
@@ -428,12 +428,12 @@ export const FloatingVertical: Story = {
 
 export const FloatingWithFAB: Story = {
   render: () => html`
-    <md-toolbar variant="floating" color="vibrant" aria-label="Actions">
-      <md-icon-button icon="search" aria-label="Search"></md-icon-button>
-      <md-icon-button icon="favorite" aria-label="Favorite"></md-icon-button>
-      <md-icon-button icon="share" aria-label="Share"></md-icon-button>
-      <md-fab slot="fab" icon="add" aria-label="Add"></md-fab>
-    </md-toolbar>
+    <awc-toolbar variant="floating" color="vibrant" aria-label="Actions">
+      <awc-icon-button icon="search" aria-label="Search"></awc-icon-button>
+      <awc-icon-button icon="favorite" aria-label="Favorite"></awc-icon-button>
+      <awc-icon-button icon="share" aria-label="Share"></awc-icon-button>
+      <awc-fab slot="fab" icon="add" aria-label="Add"></awc-fab>
+    </awc-toolbar>
   `,
 };
 
@@ -448,24 +448,24 @@ export const FloatingConfigurations: Story = {
         <p style="margin: 0 0 8px; font-size: 13px; font-weight: 500; color: var(--md-sys-color-on-surface-variant, #49454F);">
           Default floating — pill shape, 8px padding, 4px gap
         </p>
-        <md-toolbar variant="floating" aria-label="Quick actions">
-          <md-icon-button icon="check_box" aria-label="Checkbox"></md-icon-button>
-          <md-icon-button icon="edit" aria-label="Edit"></md-icon-button>
-          <md-icon-button icon="mic" aria-label="Microphone"></md-icon-button>
-          <md-icon-button icon="image" aria-label="Image"></md-icon-button>
-        </md-toolbar>
+        <awc-toolbar variant="floating" aria-label="Quick actions">
+          <awc-icon-button icon="check_box" aria-label="Checkbox"></awc-icon-button>
+          <awc-icon-button icon="edit" aria-label="Edit"></awc-icon-button>
+          <awc-icon-button icon="mic" aria-label="Microphone"></awc-icon-button>
+          <awc-icon-button icon="image" aria-label="Image"></awc-icon-button>
+        </awc-toolbar>
       </div>
       <div>
         <p style="margin: 0 0 8px; font-size: 13px; font-weight: 500; color: var(--md-sys-color-on-surface-variant, #49454F);">
           Floating with separate FAB (56px height, 8px gap)
         </p>
-        <md-toolbar variant="floating" aria-label="Actions with FAB">
-          <md-icon-button icon="check_box" aria-label="Checkbox"></md-icon-button>
-          <md-icon-button icon="edit" aria-label="Edit"></md-icon-button>
-          <md-icon-button icon="mic" aria-label="Microphone"></md-icon-button>
-          <md-icon-button icon="image" aria-label="Image"></md-icon-button>
-          <md-fab slot="fab" icon="add" aria-label="Add"></md-fab>
-        </md-toolbar>
+        <awc-toolbar variant="floating" aria-label="Actions with FAB">
+          <awc-icon-button icon="check_box" aria-label="Checkbox"></awc-icon-button>
+          <awc-icon-button icon="edit" aria-label="Edit"></awc-icon-button>
+          <awc-icon-button icon="mic" aria-label="Microphone"></awc-icon-button>
+          <awc-icon-button icon="image" aria-label="Image"></awc-icon-button>
+          <awc-fab slot="fab" icon="add" aria-label="Add"></awc-fab>
+        </awc-toolbar>
       </div>
       <div>
         <p style="margin: 0 0 8px; font-size: 13px; font-weight: 500; color: var(--md-sys-color-on-surface-variant, #49454F);">
@@ -476,14 +476,14 @@ export const FloatingConfigurations: Story = {
             Content area — the floating toolbar sits above with 16px margins on each side.
           </div>
           <div style="position: absolute; inset-block-end: 40px; inset-inline: 0; display: flex; justify-content: center;">
-            <md-toolbar variant="floating" aria-label="Text formatting">
-              <md-icon-button icon="format_bold" aria-label="Bold"></md-icon-button>
-              <md-icon-button icon="format_italic" aria-label="Italic"></md-icon-button>
-              <md-icon-button icon="format_underlined" aria-label="Underline"></md-icon-button>
-              <md-icon-button icon="format_color_text" aria-label="Text color"></md-icon-button>
-              <md-icon-button icon="format_color_fill" aria-label="Fill color"></md-icon-button>
-              <md-icon-button icon="more_vert" aria-label="More options"></md-icon-button>
-            </md-toolbar>
+            <awc-toolbar variant="floating" aria-label="Text formatting">
+              <awc-icon-button icon="format_bold" aria-label="Bold"></awc-icon-button>
+              <awc-icon-button icon="format_italic" aria-label="Italic"></awc-icon-button>
+              <awc-icon-button icon="format_underlined" aria-label="Underline"></awc-icon-button>
+              <awc-icon-button icon="format_color_text" aria-label="Text color"></awc-icon-button>
+              <awc-icon-button icon="format_color_fill" aria-label="Fill color"></awc-icon-button>
+              <awc-icon-button icon="more_vert" aria-label="More options"></awc-icon-button>
+            </awc-toolbar>
           </div>
         </div>
       </div>
@@ -500,19 +500,19 @@ export const MixedContent: Story = {
     <div style="display: flex; flex-direction: column; gap: 24px;">
       <div>
         <p style="font-family: Roboto, sans-serif; margin: 0 0 8px; font-size: 14px; color: var(--md-sys-color-on-surface-variant, #49454F);">Icon buttons + text button</p>
-        <md-toolbar variant="floating" aria-label="Actions">
-          <md-icon-button icon="undo" aria-label="Undo"></md-icon-button>
-          <md-icon-button icon="redo" aria-label="Redo"></md-icon-button>
-          <md-button variant="filled">${t(globals.locale, 'save')}</md-button>
-        </md-toolbar>
+        <awc-toolbar variant="floating" aria-label="Actions">
+          <awc-icon-button icon="undo" aria-label="Undo"></awc-icon-button>
+          <awc-icon-button icon="redo" aria-label="Redo"></awc-icon-button>
+          <awc-button variant="filled">${t(globals.locale, 'save')}</awc-button>
+        </awc-toolbar>
       </div>
       <div>
         <p style="font-family: Roboto, sans-serif; margin: 0 0 8px; font-size: 14px; color: var(--md-sys-color-on-surface-variant, #49454F);">Multiple buttons</p>
-        <md-toolbar variant="floating" aria-label="Quick actions">
-          <md-button variant="tonal">${t(globals.locale, 'toolbar.cut')}</md-button>
-          <md-button variant="tonal">${t(globals.locale, 'toolbar.copy')}</md-button>
-          <md-button variant="tonal">${t(globals.locale, 'toolbar.paste')}</md-button>
-        </md-toolbar>
+        <awc-toolbar variant="floating" aria-label="Quick actions">
+          <awc-button variant="tonal">${t(globals.locale, 'toolbar.cut')}</awc-button>
+          <awc-button variant="tonal">${t(globals.locale, 'toolbar.copy')}</awc-button>
+          <awc-button variant="tonal">${t(globals.locale, 'toolbar.paste')}</awc-button>
+        </awc-toolbar>
       </div>
     </div>
   `,
@@ -525,12 +525,12 @@ export const MixedContent: Story = {
 export const RTL: Story = {
   render: () => html`
     <div dir="rtl">
-      <md-toolbar aria-label="الإجراءات">
-        <md-icon-button icon="search" aria-label="بحث"></md-icon-button>
-        <md-icon-button icon="delete" aria-label="حذف"></md-icon-button>
-        <md-icon-button icon="archive" aria-label="أرشفة"></md-icon-button>
-        <md-fab slot="fab" icon="add" aria-label="إضافة"></md-fab>
-      </md-toolbar>
+      <awc-toolbar aria-label="الإجراءات">
+        <awc-icon-button icon="search" aria-label="بحث"></awc-icon-button>
+        <awc-icon-button icon="delete" aria-label="حذف"></awc-icon-button>
+        <awc-icon-button icon="archive" aria-label="أرشفة"></awc-icon-button>
+        <awc-fab slot="fab" icon="add" aria-label="إضافة"></awc-fab>
+      </awc-toolbar>
     </div>
   `,
   /** In an RTL toolbar the horizontal arrow axis flips: ArrowLeft advances to the next
@@ -561,16 +561,16 @@ export const DarkTheme: Story = {
   render: () => html`
     <div data-theme="dark" style="background: var(--md-sys-color-surface, #1C1B1F); padding: 24px; border-radius: 16px;">
       <div style="display: flex; flex-direction: column; gap: 24px;">
-        <md-toolbar variant="floating" aria-label="Standard dark">
-          <md-icon-button icon="format_bold" aria-label="Bold"></md-icon-button>
-          <md-icon-button icon="format_italic" aria-label="Italic"></md-icon-button>
-          <md-icon-button icon="format_underlined" aria-label="Underline"></md-icon-button>
-        </md-toolbar>
-        <md-toolbar variant="floating" color="vibrant" aria-label="Vibrant dark">
-          <md-icon-button icon="search" aria-label="Search"></md-icon-button>
-          <md-icon-button icon="favorite" aria-label="Favorite"></md-icon-button>
-          <md-icon-button icon="share" aria-label="Share"></md-icon-button>
-        </md-toolbar>
+        <awc-toolbar variant="floating" aria-label="Standard dark">
+          <awc-icon-button icon="format_bold" aria-label="Bold"></awc-icon-button>
+          <awc-icon-button icon="format_italic" aria-label="Italic"></awc-icon-button>
+          <awc-icon-button icon="format_underlined" aria-label="Underline"></awc-icon-button>
+        </awc-toolbar>
+        <awc-toolbar variant="floating" color="vibrant" aria-label="Vibrant dark">
+          <awc-icon-button icon="search" aria-label="Search"></awc-icon-button>
+          <awc-icon-button icon="favorite" aria-label="Favorite"></awc-icon-button>
+          <awc-icon-button icon="share" aria-label="Share"></awc-icon-button>
+        </awc-toolbar>
       </div>
     </div>
   `,
@@ -604,19 +604,19 @@ export const CustomCSS: Story = {
     <div style="display: flex; flex-direction: column; gap: 24px;">
       <div>
         <p style="font-family: Roboto, sans-serif; margin: 0 0 8px; font-size: 14px; color: var(--md-sys-color-on-surface-variant, #49454F);">Brand color</p>
-        <md-toolbar variant="floating" class="brand-toolbar" aria-label="Brand">
-          <md-icon-button icon="format_bold" aria-label="Bold"></md-icon-button>
-          <md-icon-button icon="format_italic" aria-label="Italic"></md-icon-button>
-          <md-icon-button icon="link" aria-label="Insert link"></md-icon-button>
-        </md-toolbar>
+        <awc-toolbar variant="floating" class="brand-toolbar" aria-label="Brand">
+          <awc-icon-button icon="format_bold" aria-label="Bold"></awc-icon-button>
+          <awc-icon-button icon="format_italic" aria-label="Italic"></awc-icon-button>
+          <awc-icon-button icon="link" aria-label="Insert link"></awc-icon-button>
+        </awc-toolbar>
       </div>
       <div>
         <p style="font-family: Roboto, sans-serif; margin: 0 0 8px; font-size: 14px; color: var(--md-sys-color-on-surface-variant, #49454F);">Compact</p>
-        <md-toolbar variant="floating" class="compact-toolbar" aria-label="Compact">
-          <md-icon-button icon="undo" aria-label="Undo"></md-icon-button>
-          <md-icon-button icon="redo" aria-label="Redo"></md-icon-button>
-          <md-icon-button icon="format_bold" aria-label="Bold"></md-icon-button>
-        </md-toolbar>
+        <awc-toolbar variant="floating" class="compact-toolbar" aria-label="Compact">
+          <awc-icon-button icon="undo" aria-label="Undo"></awc-icon-button>
+          <awc-icon-button icon="redo" aria-label="Redo"></awc-icon-button>
+          <awc-icon-button icon="format_bold" aria-label="Bold"></awc-icon-button>
+        </awc-toolbar>
       </div>
     </div>
   `,
@@ -638,12 +638,12 @@ export const CSSParts: Story = {
         padding: 4px;
       }
     </style>
-    <md-toolbar variant="floating" class="styled-parts" aria-label="Styled parts">
-      <md-icon-button icon="format_bold" aria-label="Bold"></md-icon-button>
-      <md-icon-button icon="format_italic" aria-label="Italic"></md-icon-button>
-      <md-icon-button icon="link" aria-label="Insert link"></md-icon-button>
-      <md-fab slot="fab" icon="add" aria-label="Add"></md-fab>
-    </md-toolbar>
+    <awc-toolbar variant="floating" class="styled-parts" aria-label="Styled parts">
+      <awc-icon-button icon="format_bold" aria-label="Bold"></awc-icon-button>
+      <awc-icon-button icon="format_italic" aria-label="Italic"></awc-icon-button>
+      <awc-icon-button icon="link" aria-label="Insert link"></awc-icon-button>
+      <awc-fab slot="fab" icon="add" aria-label="Add"></awc-fab>
+    </awc-toolbar>
   `,
 };
 
@@ -745,10 +745,10 @@ export const TextEditor: Story = {
         /* Full-width recipe: the floating pill hugs its content by default (MD3
            free-placed). Embedded edge-to-edge in the shell: host takes the full
            width (inline style), margins off, and the pill part grows to fill. */
-        .editor-shell md-toolbar {
+        .editor-shell awc-toolbar {
           margin: 0;
         }
-        .editor-shell md-toolbar::part(container) {
+        .editor-shell awc-toolbar::part(container) {
           flex: 1;
         }
       </style>
@@ -757,66 +757,66 @@ export const TextEditor: Story = {
           Select text in the area below, then use the toolbar: Tab through each control, or use arrow keys
           between buttons. Link and image ask for a URL.
         </p>
-        <md-toolbar
+        <awc-toolbar
           variant="floating"
           style="width: 100%; --md-toolbar-container-shape: 0;"
           aria-labelledby="text-editor-toolbar-label"
         >
-          <md-icon-button
+          <awc-icon-button
             icon="format_bold"
             aria-label="Bold"
             @mousedown=${preventToolbarFocusSteal}
             @click=${applyExec('bold')}
-          ></md-icon-button>
-          <md-icon-button
+          ></awc-icon-button>
+          <awc-icon-button
             icon="format_italic"
             aria-label="Italic"
             @mousedown=${preventToolbarFocusSteal}
             @click=${applyExec('italic')}
-          ></md-icon-button>
-          <md-icon-button
+          ></awc-icon-button>
+          <awc-icon-button
             icon="format_underlined"
             aria-label="Underline"
             @mousedown=${preventToolbarFocusSteal}
             @click=${applyExec('underline')}
-          ></md-icon-button>
-          <md-icon-button
+          ></awc-icon-button>
+          <awc-icon-button
             icon="format_strikethrough"
             aria-label="Strikethrough"
             @mousedown=${preventToolbarFocusSteal}
             @click=${applyExec('strikeThrough')}
-          ></md-icon-button>
-          <md-icon-button
+          ></awc-icon-button>
+          <awc-icon-button
             icon="format_list_bulleted"
             aria-label="Bulleted list"
             @mousedown=${preventToolbarFocusSteal}
             @click=${applyExec('insertUnorderedList')}
-          ></md-icon-button>
-          <md-icon-button
+          ></awc-icon-button>
+          <awc-icon-button
             icon="format_list_numbered"
             aria-label="Numbered list"
             @mousedown=${preventToolbarFocusSteal}
             @click=${applyExec('insertOrderedList')}
-          ></md-icon-button>
-          <md-icon-button
+          ></awc-icon-button>
+          <awc-icon-button
             icon="link"
             aria-label="Insert link"
             @mousedown=${preventToolbarFocusSteal}
             @click=${applyLink}
-          ></md-icon-button>
-          <md-icon-button
+          ></awc-icon-button>
+          <awc-icon-button
             icon="image"
             aria-label="Insert image"
             @mousedown=${preventToolbarFocusSteal}
             @click=${applyImage}
-          ></md-icon-button>
-          <md-icon-button
+          ></awc-icon-button>
+          <awc-icon-button
             icon="code"
             aria-label="Code block"
             @mousedown=${preventToolbarFocusSteal}
             @click=${applyExec('formatBlock', 'pre')}
-          ></md-icon-button>
-        </md-toolbar>
+          ></awc-icon-button>
+        </awc-toolbar>
         <div
           class="editor-area"
           id="text-editor-demo-body"
@@ -859,16 +859,16 @@ export const DrawingApp: Story = {
       }
     </style>
     <div class="canvas-shell">
-      <md-toolbar variant="floating" layout="vertical" color="vibrant" aria-label="Drawing tools">
-        <md-icon-button icon="brush" aria-label="Brush"></md-icon-button>
-        <md-icon-button icon="edit" aria-label="Edit"></md-icon-button>
-        <md-icon-button icon="format_color_fill" aria-label="Fill color"></md-icon-button>
-        <md-icon-button icon="crop" aria-label="Crop"></md-icon-button>
-        <md-icon-button icon="straighten" aria-label="Straighten"></md-icon-button>
-        <md-icon-button icon="text_fields" aria-label="Text"></md-icon-button>
-        <md-icon-button icon="undo" aria-label="Undo"></md-icon-button>
-        <md-icon-button icon="redo" aria-label="Redo"></md-icon-button>
-      </md-toolbar>
+      <awc-toolbar variant="floating" layout="vertical" color="vibrant" aria-label="Drawing tools">
+        <awc-icon-button icon="brush" aria-label="Brush"></awc-icon-button>
+        <awc-icon-button icon="edit" aria-label="Edit"></awc-icon-button>
+        <awc-icon-button icon="format_color_fill" aria-label="Fill color"></awc-icon-button>
+        <awc-icon-button icon="crop" aria-label="Crop"></awc-icon-button>
+        <awc-icon-button icon="straighten" aria-label="Straighten"></awc-icon-button>
+        <awc-icon-button icon="text_fields" aria-label="Text"></awc-icon-button>
+        <awc-icon-button icon="undo" aria-label="Undo"></awc-icon-button>
+        <awc-icon-button icon="redo" aria-label="Redo"></awc-icon-button>
+      </awc-toolbar>
       <div class="canvas-area">Canvas area</div>
     </div>
   `,
@@ -946,12 +946,12 @@ export const EmailApp: Story = {
           </div>
         </div>
       </div>
-      <md-toolbar alignment="space-between" aria-label="Mail actions">
-        <md-icon-button icon="menu" aria-label="Open menu"></md-icon-button>
-        <md-icon-button icon="search" aria-label="Search"></md-icon-button>
-        <md-icon-button icon="person" aria-label="Account"></md-icon-button>
-        <md-fab slot="fab" icon="edit" aria-label="Compose"></md-fab>
-      </md-toolbar>
+      <awc-toolbar alignment="space-between" aria-label="Mail actions">
+        <awc-icon-button icon="menu" aria-label="Open menu"></awc-icon-button>
+        <awc-icon-button icon="search" aria-label="Search"></awc-icon-button>
+        <awc-icon-button icon="person" aria-label="Account"></awc-icon-button>
+        <awc-fab slot="fab" icon="edit" aria-label="Compose"></awc-fab>
+      </awc-toolbar>
     </div>
   `,
 };

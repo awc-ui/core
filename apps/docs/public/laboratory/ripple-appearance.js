@@ -1,6 +1,6 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// md-ripple's six typed hooks. Field order follows the native initializers (Swift requires labelled arguments in order).
+// awc-ripple's six typed hooks. Field order follows the native initializers (Swift requires labelled arguments in order).
 // Colour #RRGGBB or #RRGGBBAA (alpha kept); opacity 0…1; extents in px (points on SwiftUI, dp on Android);
 // grow duration in ms; grow easing as CSS easing text (keywords, cubic-bezier(), steps() or linear()).
 const rp = (name, label, suffix, kind) => appearanceField('ripple', name, label, suffix, kind);

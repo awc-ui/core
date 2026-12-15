@@ -9,9 +9,9 @@ const { createListLibrary, metadata } = await loadModules([
 ]);
 
 test("List sends one keyed command per native row event and resolves methods against current order", async t => {
-  const { window } = new JSDOM("<awc-shell><md-list></md-list></awc-shell>", { pretendToBeVisual: true });
+  const { window } = new JSDOM("<awc-shell><awc-list></awc-list></awc-shell>", { pretendToBeVisual: true });
   t.after(() => window.close());
-  const host = window.document.querySelector("md-list");
+  const host = window.document.querySelector("awc-list");
   class NativeRow extends window.HTMLElement {
     get disabled() { return this.hasAttribute("disabled"); }
     get softDisabled() { return this.hasAttribute("soft-disabled"); }
@@ -25,7 +25,7 @@ test("List sends one keyed command per native row event and resolves methods aga
       this.focus();
     }
   }
-  window.customElements.define("md-list-item", NativeRow);
+  window.customElements.define("awc-list-item", NativeRow);
   class NativeList extends window.HTMLElement {
     #mode = "none";
     lastSelection;
@@ -37,7 +37,7 @@ test("List sends one keyed command per native row event and resolves methods aga
     }
     async selectItem(index) { this.lastSelection = this.children[index].getAttribute("data-awc-child-key"); }
   }
-  window.customElements.define("md-list", NativeList);
+  window.customElements.define("awc-list", NativeList);
   let attached = false;
   const library = createListLibrary({
     scope: window,
@@ -46,7 +46,7 @@ test("List sends one keyed command per native row event and resolves methods aga
       host.setAttribute("data-awc-motion-ready", "");
       apply();
     } },
-  }, { tag: "md-list", ...metadata["md-list"] });
+  }, { tag: "awc-list", ...metadata["awc-list"] });
   const control = "a".repeat(32);
   const channel = "b".repeat(32);
   let stateVersion = 1;

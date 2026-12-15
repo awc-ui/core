@@ -1,13 +1,13 @@
 <!--
   One wrapper for all four plot types.
 
-  `<svelte:element>` picks the tag, so `md-bar-chart`, `md-line-chart`,
-  `md-area-chart` and `md-pie-chart` share one implementation rather than four
+  `<svelte:element>` picks the tag, so `awc-bar-chart`, `awc-line-chart`,
+  `awc-area-chart` and `awc-pie-chart` share one implementation rather than four
   files that would drift. Everything structured — series, axes, the value
   formatter — goes through the `objectProps` action; everything else spreads as
   an attribute.
 
-  NOTE ON `md-pie-chart`: it takes `data`, not `series` — pass it through the
+  NOTE ON `awc-pie-chart`: it takes `data`, not `series` — pass it through the
   `data` prop here (the overview's donut also slots its own centre content, so
   a screen may bypass this wrapper and wire `use:objectProps` by hand exactly
   as the React build hand-wires its donut).
@@ -22,10 +22,10 @@
   import { t } from '$lib/showcase';
   import { objectProps, type ChartSeries } from '$lib/elements';
 
-  export let tag: 'md-bar-chart' | 'md-line-chart' | 'md-area-chart' | 'md-pie-chart' =
-    'md-bar-chart';
+  export let tag: 'awc-bar-chart' | 'awc-line-chart' | 'awc-area-chart' | 'awc-pie-chart' =
+    'awc-bar-chart';
   export let series: ChartSeries[] = [];
-  /** `md-pie-chart` only — it takes `data`, not `series`. */
+  /** `awc-pie-chart` only — it takes `data`, not `series`. */
   export let data: Record<string, unknown>[] | undefined = undefined;
   export let xAxis: Record<string, unknown> | undefined = undefined;
   export let yAxis: Record<string, unknown> | undefined = undefined;

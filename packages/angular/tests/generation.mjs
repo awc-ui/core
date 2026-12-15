@@ -39,28 +39,28 @@ try {
       valueAccessorConfigs: [
         {
           elementSelectors: [
-            "md-text-field",
-            "md-autocomplete",
-            "md-otp-field",
+            "awc-text-field",
+            "awc-autocomplete",
+            "awc-otp-field",
           ],
           event: "mdInput",
           targetAttr: "value",
           type: "text",
         },
         {
-          elementSelectors: ["md-select", "md-date-picker", "md-time-picker"],
+          elementSelectors: ["awc-select", "awc-date-picker", "awc-time-picker"],
           event: "mdChange",
           targetAttr: "value",
           type: "select",
         },
         {
-          elementSelectors: ["md-checkbox"],
+          elementSelectors: ["awc-checkbox"],
           event: "mdChange",
           targetAttr: "checked",
           type: "boolean",
         },
         {
-          elementSelectors: ["md-number-field", "md-slider", "md-rating"],
+          elementSelectors: ["awc-number-field", "awc-slider", "awc-rating"],
           event: "mdChange",
           targetAttr: "value",
           type: "number",
@@ -80,18 +80,18 @@ try {
   const context = {
     components: [
       {
-        tagName: "md-text-field",
+        tagName: "awc-text-field",
         properties: [
           { name: "value", attribute: "value" },
           { name: "readOnly", attribute: "read-only" },
         ],
       },
       {
-        tagName: "md-side-sheet",
+        tagName: "awc-side-sheet",
         properties: [{ name: "sheetAriaLabel", attribute: "aria-label" }],
       },
       {
-        tagName: "md-multi-select",
+        tagName: "awc-multi-select",
         properties: [
           { name: "value" },
           { name: "options", attribute: "options" },

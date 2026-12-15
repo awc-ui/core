@@ -6,7 +6,7 @@
   `partially-filled`) and what a search matches (ticker, security name,
   household, id). Re-deciding either in this file is how two ports end up
   disagreeing about which rows a filter keeps. Paging is the one thing this
-  component does own — `md-table-pagination` renders the readout and the
+  component does own — `awc-table-pagination` renders the readout and the
   controls and emits a REQUEST, exactly like a sort header, and taking the
   slice is ours.
 
@@ -16,7 +16,7 @@
   second ordering the kit knows nothing about, so the headers stay plain and
   the missing filter fields are reported upward instead.
 
-  §7.1's table rule: `md-table-container` WRAPS `md-table`, with the toolbar in
+  §7.1's table rule: `awc-table-container` WRAPS `awc-table`, with the toolbar in
   its `top` slot and the pagination in its `bottom` slot. Neither goes inside
   the table, where they would become children of a grid whose columns belong to
   the rows.
@@ -28,7 +28,7 @@
   the empty state came back with a dead pagination listener. Svelte's `on:`
   attaches when the `{#if}` branch creates the element, so nothing strands.
   Second, the facet row must carry a DOM `slot="top"` attribute INTO
-  `md-table-container`'s top band while its state stays with the filters — and
+  `awc-table-container`'s top band while its state stays with the filters — and
   Svelte reserves the `slot` attribute on anything passed through a component
   boundary, so the row can only keep both (its band and its delegated handler
   in this scope) if the container is in this scope too. The DOM that results is
@@ -139,11 +139,11 @@
    * desynchronise the two.
    *
    * One listener for the whole set: `mdSelect` bubbles and is composed, so it
-   * retargets to the `md-chip` host and its `data-facet` reads straight off
+   * retargets to the `awc-chip` host and its `data-facet` reads straight off
    * `event.target`.
    */
   function onFacetSelect(event: Event) {
-    const chip = (event.target as HTMLElement | null)?.closest?.('md-chip') as HTMLElement | null;
+    const chip = (event.target as HTMLElement | null)?.closest?.('awc-chip') as HTMLElement | null;
     const id = chip?.dataset.facet as FacetId | undefined;
     if (!id) return;
     facets = {
@@ -205,7 +205,7 @@
     page = (event as CustomEvent<{ page: number }>).detail.page;
   }
   function onRowsPerPageChange(event: Event) {
-    // No `page = 0` here: `md-table-pagination` has already reset the page and
+    // No `page = 0` here: `awc-table-pagination` has already reset the page and
     // emitted `mdPageChange`, which the handler above consumes. Resetting
     // again is that component's documented anti-pattern.
     rowsPerPage = (event as CustomEvent<{ rowsPerPage: number }>).detail.rowsPerPage;
@@ -216,11 +216,11 @@
   <div class="stack">
     <div class="row trade-filters">
       <!--
-        `md-text-field type="search"`, not `md-search`: `md-search` owns a
+        `awc-text-field type="search"`, not `awc-search`: `awc-search` owns a
         results surface of its own, and this box filters a table that is
         already on screen (§5.2).
       -->
-      <md-text-field
+      <awc-text-field
         bind:this={searchEl}
         variant="outlined"
         type="search"
@@ -228,9 +228,9 @@
         clearable="internal"
         on:mdInput={onSearchInput}
         on:mdClear={onSearchClear}
-      ></md-text-field>
+      ></awc-text-field>
 
-      <md-select
+      <awc-select
         variant="outlined"
         label={$t('wealth.table.side')}
         placeholder={$t('wealth.common.all')}
@@ -240,13 +240,13 @@
         on:mdChange={onSideChange}
       >
         {#each SIDES as value (value)}
-          <md-select-option {value} label={$t(`wealth.orderSide.${value}`)}>
+          <awc-select-option {value} label={$t(`wealth.orderSide.${value}`)}>
             {$t(`wealth.orderSide.${value}`)}
-          </md-select-option>
+          </awc-select-option>
         {/each}
-      </md-select>
+      </awc-select>
 
-      <md-select
+      <awc-select
         variant="outlined"
         label={$t('wealth.table.status')}
         placeholder={$t('wealth.common.all')}
@@ -256,11 +256,11 @@
         on:mdChange={onStatusChange}
       >
         {#each STATUSES as value (value)}
-          <md-select-option {value} label={$t(`wealth.orderStatus.${value}`)}>
+          <awc-select-option {value} label={$t(`wealth.orderStatus.${value}`)}>
             {$t(`wealth.orderStatus.${value}`)}
-          </md-select-option>
+          </awc-select-option>
         {/each}
-      </md-select>
+      </awc-select>
 
       <!--
         §7.2: an icon-only control and the tooltip that supplies the meaning its
@@ -269,40 +269,40 @@
         table's toolbar so it survives the empty state, which is exactly when a
         reader wants it.
 
-        `mdClick`, not a native `on:click`: `md-icon-button`'s soft-disabled
+        `mdClick`, not a native `on:click`: `awc-icon-button`'s soft-disabled
         path calls `preventDefault()` and returns — it does NOT stop
         propagation — so the native click would still reach a handler and
         "clear" filters that are already clear. `mdClick` is emitted only when
         the control is genuinely live, which leaves the guard with the
         component instead of duplicating it here where it could drift.
       -->
-      <md-tooltip text={$t('wealth.action.clearFilters')}>
-        <md-icon-button
+      <awc-tooltip text={$t('wealth.action.clearFilters')}>
+        <awc-icon-button
           icon="filter_alt_off"
           aria-label={$t('wealth.action.clearFilters')}
           soft-disabled={!filtered || undefined}
           on:mdClick={clearFilters}
-        ></md-icon-button>
-      </md-tooltip>
+        ></awc-icon-button>
+      </awc-tooltip>
     </div>
 
     {#if rows.length === 0}
       <EmptyState message={$t('wealth.empty.orders')} hint={filtered} />
     {:else}
       <div class="table-host">
-        <md-table-container variant="outlined">
+        <awc-table-container variant="outlined">
           <!--
             The toolbar goes in the CONTAINER's `top` slot, outside the table's
             scroll port, so it stays put while thirteen columns scroll under it.
           -->
-          <md-table-toolbar
+          <awc-table-toolbar
             slot="top"
             headline={$t('wealth.panel.blotter')}
             supporting-text={$t('wealth.common.showing', {
               shown: allRows.length,
               total: totals.orderCount,
             })}
-          ></md-table-toolbar>
+          ></awc-table-toolbar>
 
           <!--
             A SECOND `top` child, under the toolbar. The band is a flex column,
@@ -319,17 +319,17 @@
             on:mdSelect={onFacetSelect}
           >
             {#each FACETS as facet (facet.id)}
-              <md-chip
+              <awc-chip
                 data-facet={facet.id}
                 variant="filter"
                 label={$tx(facet.labelKey)}
                 selected={facets[facet.id]}
-              ></md-chip>
+              ></awc-chip>
             {/each}
           </div>
 
           <!--
-            `keep-height="false"`: `md-table` ratchets its height by default so
+            `keep-height="false"`: `awc-table` ratchets its height by default so
             paging cannot make the page jump, but that baseline is measured once
             and never recomputed — a density change then strands the taller
             height as dead space. Pagination already holds the row count steady
@@ -340,7 +340,7 @@
             whole blotter. `row-count` takes the BODY total; the table adds the
             head and foot rows itself.
           -->
-          <md-table
+          <awc-table
             label={$t('wealth.panel.blotter')}
             column-template={TABLES.orders.columns}
             min-width={TABLES.orders.minWidth}
@@ -349,20 +349,20 @@
             row-offset={safePage * rowsPerPage}
             row-count={allRows.length}
           >
-            <md-table-head>
-              <md-table-row rowgroup="head">
+            <awc-table-head>
+              <awc-table-row rowgroup="head">
                 {#each headers as header (header.key)}
-                  <md-table-cell head scope="col" numeric={header.numeric || undefined}>
+                  <awc-table-cell head scope="col" numeric={header.numeric || undefined}>
                     {header.label}
-                  </md-table-cell>
+                  </awc-table-cell>
                 {/each}
-              </md-table-row>
-            </md-table-head>
+              </awc-table-row>
+            </awc-table-head>
 
-            <md-table-body>
+            <awc-table-body>
               {#each rows as order (order.id)}
-                <md-table-row value={order.id}>
-                  <md-table-cell>
+                <awc-table-row value={order.id}>
+                  <awc-table-cell>
                     <!-- `search` is the live query, so the rows can mark what
                          it hit — the state, not the element's value: this is
                          the string the selector was given. `getOrders` matches
@@ -371,36 +371,36 @@
                          others; marking a fifth would claim the query hit
                          something it never looked at. -->
                     <Highlight text={order.id} query={search} />
-                  </md-table-cell>
-                  <md-table-cell>
+                  </awc-table-cell>
+                  <awc-table-cell>
                     <Chips kind="orderSide" value={order.side} />
-                  </md-table-cell>
-                  <md-table-cell>
+                  </awc-table-cell>
+                  <awc-table-cell>
                     <Highlight text={order.ticker} query={search} />
-                  </md-table-cell>
-                  <md-table-cell>
+                  </awc-table-cell>
+                  <awc-table-cell>
                     <Highlight text={order.instrumentName} query={search} />
-                  </md-table-cell>
-                  <md-table-cell>
+                  </awc-table-cell>
+                  <awc-table-cell>
                     <Drill href={route.household(order.householdId)}>
                       <Highlight text={order.householdName} query={search} />
                     </Drill>
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     <Num value={order.quantity} />
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     <Num value={order.filledQuantity} />
-                  </md-table-cell>
-                  <md-table-cell>{$t(order.orderTypeKey)}</md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell>{$t(order.orderTypeKey)}</awc-table-cell>
+                  <awc-table-cell numeric>
                     {#if order.limitPrice === null}
                       <span class="muted">{$t('wealth.common.na')}</span>
                     {:else}
                       <Money value={order.limitPrice} currency={order.currency} digits={2} />
                     {/if}
-                  </md-table-cell>
-                  <md-table-cell>{$t(order.timeInForceKey)}</md-table-cell>
+                  </awc-table-cell>
+                  <awc-table-cell>{$t(order.timeInForceKey)}</awc-table-cell>
                   <!--
                     THE CURRENCY TRAP. `estimatedValue` is in the security's own
                     currency and `estimatedValueEur` is the converted twin. This
@@ -408,7 +408,7 @@
                     leads and the local one sits under it — the other way round
                     would quietly report a CHF ticket as if it were euros.
                   -->
-                  <md-table-cell numeric>
+                  <awc-table-cell numeric>
                     <Money value={order.estimatedValueEur} compact />
                     {#if order.currency !== 'EUR'}
                       <br />
@@ -422,19 +422,19 @@
                         })}
                       </span>
                     {/if}
-                  </md-table-cell>
-                  <md-table-cell>
+                  </awc-table-cell>
+                  <awc-table-cell>
                     <Chips kind="orderStatus" value={order.status} />
-                  </md-table-cell>
-                  <md-table-cell>
+                  </awc-table-cell>
+                  <awc-table-cell>
                     <DateText value={order.createdDate} style="short" />
-                  </md-table-cell>
-                </md-table-row>
+                  </awc-table-cell>
+                </awc-table-row>
               {/each}
-            </md-table-body>
-          </md-table>
+            </awc-table-body>
+          </awc-table>
 
-          <md-table-pagination
+          <awc-table-pagination
             slot="bottom"
             count={allRows.length}
             page={safePage}
@@ -450,8 +450,8 @@
             label-all={$t('wealth.table.all')}
             on:mdPageChange={onPageChange}
             on:mdRowsPerPageChange={onRowsPerPageChange}
-          ></md-table-pagination>
-        </md-table-container>
+          ></awc-table-pagination>
+        </awc-table-container>
       </div>
     {/if}
   </div>

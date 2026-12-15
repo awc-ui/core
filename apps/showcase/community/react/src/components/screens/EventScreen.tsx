@@ -90,7 +90,7 @@ export function EventScreen({ slug }: { slug: string }) {
             ) : (
               <div className="row">
                 {RSVP_CHOICES.map((choice) => (
-                  <md-button
+                  <awc-button
                     key={choice}
                     variant={rsvp === choice ? 'filled' : 'outlined'}
                     icon={rsvpIcon[choice]}
@@ -112,7 +112,7 @@ export function EventScreen({ slug }: { slug: string }) {
                     }}
                   >
                     {t(`community.rsvp.${choice}`)}
-                  </md-button>
+                  </awc-button>
                 ))}
               </div>
             )}

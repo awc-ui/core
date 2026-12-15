@@ -1,7 +1,7 @@
 import type { ChildEntry } from "./protocol/messages";
 import { childKeyAttribute as keyAttribute, createKeyedChildren } from "./keyed-children";
 
-const tag = "md-select-option";
+const tag = "awc-select-option";
 
 
 const stringAttributes = {

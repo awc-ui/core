@@ -20,8 +20,8 @@ public sealed class MdTableTests : BunitContext
         Services.AddAwcTestDiagnostics(development: false);
         SetRendererInfo(new RendererInfo("Static", isInteractive: false));
         var table = Render<MdTable>(p => p.Add(x => x.ChildContent, Sections(("a", "Atlas"))));
-        table.WaitForAssertion(() => Assert.NotNull(table.Find("awc-shell > md-table[data-awc-catalog-pending]")));
-        Assert.Equal("md-table", table.Find("awc-shell").GetAttribute("data-awc-kind"));
+        table.WaitForAssertion(() => Assert.NotNull(table.Find("awc-shell > awc-table[data-awc-catalog-pending]")));
+        Assert.Equal("awc-table", table.Find("awc-shell").GetAttribute("data-awc-kind"));
         Assert.Equal(new AwcUiStrings().Slow, table.Find("[data-awc-catalog-status][role=status]").TextContent);
         Assert.DoesNotContain("Atlas", table.Markup);
         var types = new[] { typeof(MdTable), typeof(MdTableHead), typeof(MdTableBody), typeof(MdTableFoot),
@@ -34,7 +34,7 @@ public sealed class MdTableTests : BunitContext
     {
         var peer = StartServer();
         var table = Render<MdTable>(p => p.Add(x => x.ChildContent, Sections(("a", "Atlas"), ("b", "Boreal"))));
-        Assert.Empty(table.FindAll("md-table-row"));
+        Assert.Empty(table.FindAll("awc-table-row"));
         table.WaitForAssertion(() =>
         {
             Assert.Equal(["head", "body"], Snapshot(peer).Children!.Select(child => child.Key));

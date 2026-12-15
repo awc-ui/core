@@ -2,7 +2,7 @@ import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
 const pagePath = '/md-breadcrumbs-experimental';
-const keyed = (trail, key) => trail.locator('md-breadcrumb-item[data-awc-child-key="' + key + '"]');
+const keyed = (trail, key) => trail.locator('awc-breadcrumb-item[data-awc-child-key="' + key + '"]');
 
 function breadcrumbScenario(title, run) {
   scenario(title, engines, async ({ browser, browserName }, testInfo) => {
@@ -18,7 +18,7 @@ function breadcrumbScenario(title, run) {
 async function open(page) {
   await page.goto(pagePath);
   await expect(page.getByTestId('runtime')).toHaveText('Server');
-  await expect(page.locator('awc-shell[data-awc-kind="md-breadcrumbs"][data-awc-ready~="attached"]')).toHaveCount(2);
+  await expect(page.locator('awc-shell[data-awc-kind="awc-breadcrumbs"][data-awc-ready~="attached"]')).toHaveCount(2);
   return {
     workspace: page.getByRole('navigation', { name: 'Workspace', exact: true }),
     projects: page.getByRole('navigation', { name: 'Project trail', exact: true }),

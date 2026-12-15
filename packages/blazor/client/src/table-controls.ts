@@ -38,22 +38,22 @@ function control(tag: string, value: JsonObject, fields: readonly string[], text
 export function readCellControl(data: JsonObject): TableControl | undefined {
   if (data.sort) {
     const sort = readTableObject(data.sort);
-    return control("md-table-sort-label", sort, [
+    return control("awc-table-sort-label", sort, [
       "column", "defaultOrder", "iconPosition", "icon", "inactiveIcon", "disabled",
       "sortedAscendingLabel", "sortedDescendingLabel", "density",
     ], readTableText(sort.label));
   }
-  if (data.expand) return control("md-table-expand-toggle", readTableObject(data.expand), ["buttonLabel", "icon"]);
+  if (data.expand) return control("awc-table-expand-toggle", readTableObject(data.expand), ["buttonLabel", "icon"]);
   if (data.select) return {
-    tag: "md-checkbox",
+    tag: "awc-checkbox",
     attributes: new Map([["aria-label", readTableText(data.select)]]),
   };
 }
 
 export function readChrome(name: "toolbar" | "pagination", data: JsonObject): TableControl {
   const config = name === "toolbar"
-    ? control("md-table-toolbar", data, ["headline", "supportingText", "labelSelected", "compact", "density"])
-    : control("md-table-pagination", data, [
+    ? control("awc-table-toolbar", data, ["headline", "supportingText", "labelSelected", "compact", "density"])
+    : control("awc-table-pagination", data, [
       "count", "page", "rowsPerPage", "rowsPerPageOptions", "showFirstLast", "compact", "disabled", "density",
       "labelDisplayedRows", "labelRowsPerPage", "labelFirstPage", "labelPreviousPage", "labelNextPage", "labelLastPage",
     ]);
@@ -89,7 +89,7 @@ export function createTableControlWriter() {
 }
 
 export function selectedKeys(table: HTMLElement): string[] {
-  return Array.from(table.querySelectorAll<HTMLElement & { selected?: boolean }>("md-table-body > md-table-row"))
+  return Array.from(table.querySelectorAll<HTMLElement & { selected?: boolean }>("awc-table-body > awc-table-row"))
     .filter(row => row.selected === true && !row.matches("[disabled],[selectable=false]"))
     .map(row => row.getAttribute(childKeyAttribute))
     .filter((key): key is string => key !== null);

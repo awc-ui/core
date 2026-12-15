@@ -6,13 +6,13 @@
  *   node server.mjs --dev [port]  # dev
  *
  * It exists for one reason: to run the rendered HTML through the AWC UI hydrate
- * module before it leaves the process, so `md-*` elements arrive with their
+ * module before it leaves the process, so `awc-*` elements arrive with their
  * shadow DOM already painted.
  *
  * WHY A CUSTOM SERVER AND NOT `next start`
  *
  * `next start` serves whatever the App Router produced, and the App Router
- * produces `<md-card class="panel">…</md-card>` — a bare custom-element tag with
+ * produces `<awc-card class="panel">…</awc-card>` — a bare custom-element tag with
  * no shadow root, because a custom element is only upgraded by a browser. First
  * paint is therefore unstyled until Stencil's runtime loads and builds every
  * shadow root client-side. Server rendering the components fixes that, and the

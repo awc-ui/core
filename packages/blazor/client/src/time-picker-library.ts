@@ -41,7 +41,7 @@ export function createTimePickerLibrary(options: LibraryOptions, kind: Reconcile
         waitForPresentation(_snapshot, signal, superseded) {
           return waitForReadoutHandoff(options.scope, signal, readAssetFailureMs(host.ownerDocument), () => {
             if (superseded()) return true;
-            const trigger = host.shadowRoot?.querySelector("md-text-field");
+            const trigger = host.shadowRoot?.querySelector("awc-text-field");
             if (!trigger?.hasAttribute("data-awc-motion-ready") || !host.hasAttribute("data-awc-motion-ready")) return false;
             const input = trigger.shadowRoot?.querySelector<HTMLInputElement>('input[part="input"]');
             let display = expected;

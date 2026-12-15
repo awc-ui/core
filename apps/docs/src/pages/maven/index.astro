@@ -46,15 +46,15 @@ const steps = [
       <p>AWC UI is available on <a href={central}>Maven Central</a>. Check that your project includes Google’s Maven repository and Maven Central. Add the dependency to your app module and sync Gradle.</p>
       {steps.map(([file, code]) => <section>
         <h2>{file}</h2>
-        <md-card variant="outlined" full-width>
+        <awc-card variant="outlined" full-width>
           <pre><code>{code}</code></pre>
-          <md-button data-command={code} variant="tonal" aria-label={'Copy ' + file}>
+          <awc-button data-command={code} variant="tonal" aria-label={'Copy ' + file}>
             <span slot="leading-icon"><Icon name="content_copy" size={16}/></span>Copy
-          </md-button>
-        </md-card>
+          </awc-button>
+        </awc-card>
       </section>)}
       <p id="copy-result" role="status"></p>
-      <md-button variant="filled" href="/laboratory/?technology=android&section=start&guide=getting-started-installation">Android setup guide <span slot="trailing-icon"><Icon name="arrow_forward" size={18}/></span></md-button>
+      <awc-button variant="filled" href="/laboratory/?technology=android&section=start&guide=getting-started-installation">Android setup guide <span slot="trailing-icon"><Icon name="arrow_forward" size={18}/></span></awc-button>
       <nav aria-label="Maven artifacts">
         <a href={artifact + '.aar'}>Android library</a>
         <a href={artifact + '-sources.jar'}>Sources</a>
@@ -83,7 +83,7 @@ const steps = [
   h2 { font-size: 1rem; margin: 1.5rem 0 .5rem; }
   a, h1 span { color: var(--md-sys-color-primary); }
   pre { margin: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; }
-  md-card md-button { margin: 0 1rem 1rem; align-self: flex-start; }
+  awc-card awc-button { margin: 0 1rem 1rem; align-self: flex-start; }
   nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 2rem; }
   #copy-result { min-height: 1.6em; margin: .5rem 0; }
 </style>

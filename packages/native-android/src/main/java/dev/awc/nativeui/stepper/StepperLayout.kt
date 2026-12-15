@@ -9,7 +9,7 @@ import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
 
-// md-stepper / md-step geometry, paint and motion (md-stepper.css, md-step.css) as Chrome lays them out — lockstep with
+// awc-stepper / awc-step geometry, paint and motion (awc-stepper.css, awc-step.css) as Chrome lays them out — lockstep with
 // Swift's AWCStepperLayout: LayoutUnit (1/64 px) snapping, the panel-mode grid, the vertical rail, the mobile bar,
 // density, hooks and RTL. Pure (CSS px): the Compose view draws it and the parity tests compare it with Chrome.
 
@@ -175,7 +175,7 @@ class StepperTheme(val tokens: Map<String, String>) {
 }
 
 internal class StepperEnv(val s: Double, val theme: StepperTheme, val hooks: StepperHooks,
-                          /** `md-step::part(...)` rules (typed): the metric ones are layout inputs. */
+                          /** `awc-step::part(...)` rules (typed): the metric ones are layout inputs. */
                           val parts: Map<AWCStepPart, AWCAccordionPartAppearance> = emptyMap(),
                           /** Layout runs in LTR and is mirrored afterwards: a physical left / right padding swaps sides in RTL. */
                           val rtl: Boolean = false) {
@@ -205,7 +205,7 @@ data class StepLine(val part: String, val rect: SRect, val color: SRGBA, val fon
                     val letterSpacing: Double = 0.0)
 /** Physical edges (CSS padding). */
 data class StepInset(val top: Double, val right: Double, val bottom: Double, val left: Double) { companion object { val ZERO = StepInset(0.0, 0.0, 0.0, 0.0) } }
-/** A wrapper part's CSS box (story 5-3: md-step inner / indicator / text, md-stepper mobile-progress): the paint of the box inside the border box the layout gives it. */
+/** A wrapper part's CSS box (story 5-3: awc-step inner / indicator / text, awc-stepper mobile-progress): the paint of the box inside the border box the layout gives it. */
 class StepBox(var background: SRGBA? = null, var borderWidth: Double = 0.0, var borderColor: SRGBA? = null, var radius: Double = 0.0)
 /** Border + padding per physical edge (the distance from a wrapper's border box to its content box). */
 internal class StepInsets(val t: Double = 0.0, val r: Double = 0.0, val b: Double = 0.0, val l: Double = 0.0) { val h get() = l + r; val v get() = t + b }
@@ -269,12 +269,12 @@ data class StepperLayoutInput(
     val contentHeights: Map<Int, Double> = emptyMap(), val defaultContentHeight: Double = 0.0,
     /** Each rendered panel's natural inner height as the host measured it (overrides the computation). */
     val panelInnerHeights: Map<Int, Double> = emptyMap(),
-    /** Viewport width for md-step.css `@media (max-width: 599px)` (the compact horizontal row). */
+    /** Viewport width for awc-step.css `@media (max-width: 599px)` (the compact horizontal row). */
     val viewportWidth: Double = 1200.0,
     val tokens: Map<String, String> = emptyMap(), val hooks: StepperHooks = StepperHooks(),
-    /** Widths of the built-in nav buttons (Back, Continue/Finish) when the host measured them; else md-button sm metrics. */
+    /** Widths of the built-in nav buttons (Back, Continue/Finish) when the host measured them; else awc-button sm metrics. */
     val buttonWidths: Pair<Double, Double>? = null,
-    /** `md-step::part(...)` / `md-stepper::part(...)` rules (typed, as AWCAccordionPartAppearance). */
+    /** `awc-step::part(...)` / `awc-stepper::part(...)` rules (typed, as AWCAccordionPartAppearance). */
     val stepParts: Map<AWCStepPart, AWCAccordionPartAppearance> = emptyMap(),
     val stepperParts: Map<AWCStepperPart, AWCAccordionPartAppearance> = emptyMap(),
 )
@@ -292,7 +292,7 @@ object StepperLayout {
         return max(0.0, input.width - (8 + ind.h + 2 * ind.ring + e.sp("gap-md", 12.0)) - padX)
     }
     fun buttonHeight(s: Double) = max(24.0, 40 + 4 * s)
-    /** md-button size sm: min-width max(40, 58 + 4s), padding-inline max(8, 16 + s), label-large 14 (+.5s, floor 12), letter-spacing .1. */
+    /** awc-button size sm: min-width max(40, 58 + 4s), padding-inline max(8, 16 + s), label-large 14 (+.5s, floor 12), letter-spacing .1. */
     fun buttonWidth(label: String, s: Double, measure: StepperMeasure): Double {
         val fs = max(12.0, 14 + 0.5 * s)
         return max(max(40.0, 58 + 4 * s), stepperLUCeil(measure.width(label, fs, 500.0, 0.1)) + 2 * max(8.0, 16 + s))

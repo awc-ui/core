@@ -2,14 +2,14 @@
 #nullable enable
 namespace Awc.Blazor.Prerendering;
 
-/// <summary>The prerender request of <c>MdMeter</c> (<c>md-meter</c>): its values when its prerender pass calls the port.</summary>
+/// <summary>The prerender request of <c>MdMeter</c> (<c>awc-meter</c>): its values when its prerender pass calls the port.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
 public sealed record MdMeterPrerenderRequest : global::Awc.Blazor.Prerendering.AwcPrerenderRequest
 {
-    /// <summary>The Core tag, <c>md-meter</c>.</summary>
-    public override string Tag => "md-meter";
+    /// <summary>The Core tag, <c>awc-meter</c>.</summary>
+    public override string Tag => "awc-meter";
 
     /// <summary>The <see cref="global::Awc.Blazor.Components.MdMeter.Color"/> parameter.</summary>
     public string Color { get; init; } = "primary";

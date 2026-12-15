@@ -59,13 +59,13 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-// md-time-picker: dedicated Compose renderer of the Web component (packages/core/src/components/md-time-picker): a read-only
-// md-text-field trigger and a modal dialog with the HH / MM tiles, the AM / PM group, the dial (dial variant) and the footer
-// (mode toggle, Cancel, OK), hosted by the nearest AWCModalScope (viewport, scrim, Escape / back / Tab routing) as md-dialog is.
-// A port of the SwiftUI renderer (NativeTimePicker.swift / TimePickerModel.swift), which follows md-time-picker.css / .tsx.
+// awc-time-picker: dedicated Compose renderer of the Web component (packages/core/src/components/awc-time-picker): a read-only
+// awc-text-field trigger and a modal dialog with the HH / MM tiles, the AM / PM group, the dial (dial variant) and the footer
+// (mode toggle, Cancel, OK), hosted by the nearest AWCModalScope (viewport, scrim, Escape / back / Tab routing) as awc-dialog is.
+// A port of the SwiftUI renderer (NativeTimePicker.swift / TimePickerModel.swift), which follows awc-time-picker.css / .tsx.
 
 /**
- * md-time-picker's public CSS custom properties (`--md-time-picker-<name>`) as native appearance hooks, keyed by the name
+ * awc-time-picker's public CSS custom properties (`--md-time-picker-<name>`) as native appearance hooks, keyed by the name
  * without the prefix (`"dial-bg"`, `"input-shape"`, …): colours `#RRGGBB[AA]` or `rgb[a](…)`, lengths in dp (a `px` suffix is
  * accepted), durations in ms, `motion-easing` a `cubic-bezier(…)`, `dialog-elevation` a box-shadow list, `hand-length` a
  * percentage of the dial radius. Unknown names are ignored, as an unknown custom property is.
@@ -119,11 +119,11 @@ internal val LocalAWCTimePickerAppearance = staticCompositionLocalOf { AWCTimePi
 internal val LocalAWCTimePickerAppearanceTargets = staticCompositionLocalOf<Map<String, AWCTimePickerAppearance>> { emptyMap() }
 internal val LocalAWCTimePickerInspector = staticCompositionLocalOf<((AWCTimePickerRuntime) -> Unit)?> { null }
 internal val LocalAWCTimePickerController = staticCompositionLocalOf<AWCTimePickerController?> { null }
-/** Binds `controller` to the md-time-picker(s) below. */
+/** Binds `controller` to the awc-time-picker(s) below. */
 @Composable fun AWCTimePickerControllerScope(controller: AWCTimePickerController, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCTimePickerController provides controller, content = content)
 
-/** `getValidity()` of md-time-picker: validity, message and the three flags the source sets (ElementInternals). */
+/** `getValidity()` of awc-time-picker: validity, message and the three flags the source sets (ElementInternals). */
 data class AWCTimePickerValidity(val valid: Boolean, val validationMessage: String, val valueMissing: Boolean, val rangeUnderflow: Boolean, val rangeOverflow: Boolean) {
     /** As AWCConstraintValidity.value: `{ valid, validationMessage, flags: { valueMissing, rangeUnderflow, rangeOverflow } }`. */
     val value: Map<String, AWCValue> get() = mapOf("valid" to valid, "validationMessage" to validationMessage,
@@ -131,7 +131,7 @@ data class AWCTimePickerValidity(val valid: Boolean, val validationMessage: Stri
     companion object { val VALID = AWCTimePickerValidity(true, "", false, false, false) }
 }
 
-/** md-time-picker's methods for a mounted picker: `show()` (opens the dialog), `hide()` (closes it as Cancel: `mdCancel`) and
+/** awc-time-picker's methods for a mounted picker: `show()` (opens the dialog), `hide()` (closes it as Cancel: `mdCancel`) and
  *  constraint validation (`checkValidity()`, `reportValidity()`, `getValidity()`). Attach with AWCTimePickerControllerScope. */
 class AWCTimePickerController {
     internal var runtime: AWCTimePickerRuntime? = null
@@ -154,7 +154,7 @@ class AWCTimePickerController {
         r.revealed = true; r.validationMessage = v.validationMessage; r.focusLater("trigger"); return false
     }
 }
-/** md-time-picker hooks for every picker below (or for the picker whose `id` is [id]). */
+/** awc-time-picker hooks for every picker below (or for the picker whose `id` is [id]). */
 @Composable fun AWCTimePickerAppearanceScope(appearance: AWCTimePickerAppearance, id: String? = null, content: @Composable () -> Unit) {
     if (id != null) {
         val t = LocalAWCTimePickerAppearanceTargets.current
@@ -255,7 +255,7 @@ internal class TPTrack(initial: List<Double>) {
     fun isRunning(now: Double) = pending != null || channels.any { it.isRunning(now) }
 }
 
-/** The component's state (@State and private fields of md-time-picker.tsx), its presented motion and focus handles. */
+/** The component's state (@State and private fields of awc-time-picker.tsx), its presented motion and focus handles. */
 @Stable
 class AWCTimePickerRuntime internal constructor() {
     var isOpen by mutableStateOf(false); internal set
@@ -411,7 +411,7 @@ internal class TPMetrics(private val a: AWCTimePickerAppearance, d: Double, r: D
     val footerGap = n("footer-gap") ?: gapSm; val actionsGap = n("actions-gap") ?: gapSm
     val dialogWidth = if (horizontal) (if (twelve) n("dialog-horizontal-width-12h") ?: 572.0 else n("dialog-horizontal-width-24h") ?: 608.0) else n("dialog-min-width") ?: 328.0
     val dialogShape = n("dialog-shape") ?: 28.0; val inputShape = n("input-shape") ?: 8.0; val periodShape = n("period-shape") ?: 8.0
-    // `trigger-icon-size` has no visible effect in Chrome (md-text-field's own leading-icon size wins; Gate-1 finding).
+    // `trigger-icon-size` has no visible effect in Chrome (awc-text-field's own leading-icon size wins; Gate-1 finding).
     val triggerWidth = n("trigger-min-width") ?: 240.0
     val enter = n("dialog-enter-duration") ?: 500.0; val modeSwap = n("mode-swap-duration") ?: 450.0
     val easing = a.easing ?: listOf(.05, .7, .1, 1.0)
@@ -444,7 +444,7 @@ private fun tpText(size: Double, weight: Double, line: Double, color: Color, spa
 
 private data class TPNumber(val label: String, val angle: Double, val inner: Boolean, val value: Int, val active: Boolean)
 
-/** md-time-picker. */
+/** awc-time-picker. */
 @Composable
 internal fun NativeTimePicker(p: Props, onEvent: EventSink) {
     val emitLatest by rememberUpdatedState(onEvent)
@@ -492,7 +492,7 @@ internal fun NativeTimePicker(p: Props, onEvent: EventSink) {
         val periodHorizontal = rt.mode != "input" && (horizontalDialog || p.str("periodLayout", "vertical") == "horizontal")
         val m = TPMetrics(appearance, scale, rung, twelve, horizontalDialog)
 
-        // MARK: Behaviour (md-time-picker.tsx)
+        // MARK: Behaviour (awc-time-picker.tsx)
         fun validity(): Triple<Boolean, String, Map<String, Boolean>> {
             val current = AWCTimeMath.parse(rt.committedValue); val lo = AWCTimeMath.parse(p.str("min")); val hi = AWCTimeMath.parse(p.str("max"))
             fun msg(t: String) = t.replace("{min}", p.str("min")).replace("{max}", p.str("max"))
@@ -772,7 +772,7 @@ internal fun NativeTimePicker(p: Props, onEvent: EventSink) {
                     AWCTextFieldAppearanceScope(AWCTextFieldAppearance(activeIndicatorColor = a.color("trigger-focus-color"), containerShape = a.number("trigger-shape"),
                         iconColor = a.color("trigger-icon-color"), inputColor = a.color("trigger-color"), labelColor = a.color("trigger-icon-color"),
                         outlineColor = a.color("trigger-outline-color"))) {
-                        AWCComponent("md-text-field", fieldProps, Modifier.fillMaxWidth()) { slot -> if (slot == "leading-icon") AWCMaterialSymbol("schedule") }
+                        AWCComponent("awc-text-field", fieldProps, Modifier.fillMaxWidth()) { slot -> if (slot == "leading-icon") AWCMaterialSymbol("schedule") }
                     }
                 }
             }
@@ -1100,21 +1100,21 @@ private fun TPDialog(rt: AWCTimePickerRuntime, owner: AWCModalOwner, session: AW
             }
         }
     }
-    // The picker's density reaches its own md-button / md-icon-button children (they read the `density` property).
+    // The picker's density reaches its own awc-button / awc-icon-button children (they read the `density` property).
     val density: Map<String, AWCValue> = LocalAWCNativeDensity.current.let { d -> if (d != 0.0) mapOf("density" to d) else emptyMap() }
     @Composable fun Footer() {
         Row(Modifier.fillMaxWidth().inspectAWCNode(inspection, "footer", "footer"), horizontalArrangement = Arrangement.spacedBy(m.footerGap.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.inspectAWCNode(inspection, "toggle-mode", "toggle-mode").onFocusChanged { if (it.hasFocus) { rt.focused = "toggle-mode" } else if (rt.focused == "toggle-mode") rt.focused = null }) {
-                AWCComponent("md-icon-button", mapOf("variant" to "standard", "size" to "sm", "icon" to if (isInput) "schedule" else "keyboard",
+                AWCComponent("awc-icon-button", mapOf("variant" to "standard", "size" to "sm", "icon" to if (isInput) "schedule" else "keyboard",
                     "aria-label" to if (isInput) labels.toggleDial else labels.toggleInput) + density, onEvent = { n, _ -> if (n == "mdClick") toggleMode() })
             }
             Spacer(Modifier.weight(1f))
             Row(Modifier.inspectAWCNode(inspection, "actions", "actions"), horizontalArrangement = Arrangement.spacedBy(m.actionsGap.dp)) {
                 Box(Modifier.inspectAWCNode(inspection, "cancel-button", "cancel-button").onFocusChanged { if (it.hasFocus) rt.focused = "cancel-button" else if (rt.focused == "cancel-button") rt.focused = null }) {
-                    AWCComponent("md-button", mapOf("variant" to "text", "size" to "sm", "label" to labels.cancel) + density, onEvent = { n, _ -> if (n == "mdClick") cancel() })
+                    AWCComponent("awc-button", mapOf("variant" to "text", "size" to "sm", "label" to labels.cancel) + density, onEvent = { n, _ -> if (n == "mdClick") cancel() })
                 }
                 Box(Modifier.inspectAWCNode(inspection, "confirm-button", "confirm-button").onFocusChanged { if (it.hasFocus) rt.focused = "confirm-button" else if (rt.focused == "confirm-button") rt.focused = null }) {
-                    AWCComponent("md-button", mapOf("variant" to "text", "size" to "sm", "label" to labels.ok) + density, onEvent = { n, _ -> if (n == "mdClick") confirm() })
+                    AWCComponent("awc-button", mapOf("variant" to "text", "size" to "sm", "label" to labels.ok) + density, onEvent = { n, _ -> if (n == "mdClick") confirm() })
                 }
             }
         }

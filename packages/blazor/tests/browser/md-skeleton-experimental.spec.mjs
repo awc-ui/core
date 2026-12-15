@@ -2,8 +2,8 @@ import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
 const path = '/md-skeleton-experimental';
-const shellSelector = 'awc-shell[data-awc-kind="md-skeleton"]';
-const entry = url => /\/core\/components\/md-skeleton(?:\.[^/.]+)?\.js$/.test(url.pathname);
+const shellSelector = 'awc-shell[data-awc-kind="awc-skeleton"]';
+const entry = url => /\/core\/components\/awc-skeleton(?:\.[^/.]+)?\.js$/.test(url.pathname);
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 const press = (page, name) => button(page, name).click();
 
@@ -12,7 +12,7 @@ scenario('Experimental MdSkeleton updates all variants, sizes and density in pla
   try {
     await page.goto(path);
     const shell = page.locator(shellSelector);
-    const host = shell.locator('md-skeleton');
+    const host = shell.locator('awc-skeleton');
     const lines = host.locator('[part~="line"]');
     const shape = host.locator('[part="shape"]');
     await expect(shell).toHaveAttribute('data-awc-ready', /\battached\b/);
@@ -71,7 +71,7 @@ scenario('Experimental MdSkeleton toggles announcements and replaces the loading
   try {
     await page.goto(path);
     const shell = page.locator(shellSelector);
-    const host = shell.locator('md-skeleton');
+    const host = shell.locator('awc-skeleton');
     const loading = page.getByRole('status', { name: 'Loading article' });
     await expect(loading).toBeVisible();
     await expect(host).toHaveAttribute('aria-live', 'polite');
@@ -112,7 +112,7 @@ scenario('Experimental MdSkeleton keeps loading motion distinct from host entran
   const page = await browser.newPage({ reducedMotion: 'no-preference' });
   try {
     await page.goto(path);
-    const host = page.locator(shellSelector).locator('md-skeleton');
+    const host = page.locator(shellSelector).locator('awc-skeleton');
     const line = host.locator('[part~="line"]').first();
     const shimmer = () => line.evaluate(element => getComputedStyle(element, '::after').animationName);
     await expect(line).toHaveCSS('animation-name', 'md-skeleton-pulse');
@@ -153,7 +153,7 @@ scenario('Experimental MdSkeleton paints the current decorative shape at full op
     await expect(button(page, 'Wave')).toHaveAttribute('aria-pressed', 'true');
     await page.evaluate(() => {
       const sample = () => {
-        const host = document.querySelector('md-skeleton');
+        const host = document.querySelector('awc-skeleton');
         const hostStyle = host && getComputedStyle(host);
         if (!hostStyle || hostStyle.visibility !== 'visible' || !host.getBoundingClientRect().width) {
           requestAnimationFrame(sample);
@@ -194,7 +194,7 @@ scenario('Packaged Core refreshes reduced motion when the same skeleton reconnec
     await page.goto(path);
     await expect(page.locator(shellSelector)).toHaveAttribute('data-awc-ready', /\battached\b/);
     const probe = await page.evaluateHandle(() => {
-      const host = document.createElement('md-skeleton');
+      const host = document.createElement('awc-skeleton');
       host.animation = 'wave';
       host.announce = false;
       document.body.append(host);

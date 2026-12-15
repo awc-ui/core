@@ -47,7 +47,7 @@ const album = computed(() => albumById(props.track.albumId));
       <!-- `toggle` + `selected`, and the FILL comes from the font axis in
            `app.css` — swapping the ligature name alone leaves the heart an
            outline, because the Outlined face draws both names the same. -->
-      <md-icon-button
+      <awc-icon-button
         class="track-row__like"
         toggle
         :selected="liked || undefined"
@@ -57,7 +57,7 @@ const album = computed(() => albumById(props.track.albumId));
         :aria-label="`${t(liked ? 'music.action.unlike' : 'music.action.like')}: ${track.title}`"
         @click="player.toggleLike(track)"
       />
-      <md-icon-button
+      <awc-icon-button
         class="track-row__play"
         :icon="current && player.transport.value.state === 'playing' ? 'pause' : 'play_arrow'"
         size="sm"

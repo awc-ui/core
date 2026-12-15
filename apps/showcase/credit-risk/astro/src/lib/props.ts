@@ -11,7 +11,7 @@
  * string, and a component reads that back out of its own attribute — it is the
  * same encoder the hydrate runtime uses when it serializes a rendered tree, so
  * what we write and what the component parses cannot drift apart. Verified
- * end-to-end: a `<md-bar-chart>` given `series` this way server-renders with
+ * end-to-end: a `<awc-bar-chart>` given `series` this way server-renders with
  * its heading, legend and accessible data-table description intact.
  *
  * WHAT THIS CANNOT CARRY: functions, and — for reasons that are the

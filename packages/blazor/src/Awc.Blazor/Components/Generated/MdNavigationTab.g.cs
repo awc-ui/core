@@ -2,7 +2,7 @@
 #nullable enable
 namespace Awc.Blazor.Components;
 
-/// <summary><c>md-navigation-tab</c> — a single destination inside <c>md-navigation-bar</c>.</summary>
+/// <summary><c>awc-navigation-tab</c> — a single destination inside <c>awc-navigation-bar</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// <para>The following Core members remain deferred:</para>
@@ -71,7 +71,7 @@ public sealed partial class MdNavigationTab : global::Microsoft.AspNetCore.Compo
 
     /// <summary>
     /// <para>Label visibility for this tab. Inherits from the parent
-    /// <c>md-navigation-bar</c>'s <c>label-behavior</c> when not set.</para>
+    /// <c>awc-navigation-bar</c>'s <c>label-behavior</c> when not set.</para>
     /// <para>Not reflected as an attribute — the parent bar uses
     /// <c>getAttribute('label-behavior')</c> to detect *explicit* author
     /// overrides, so reflecting the default would defeat that signal.</para>
@@ -91,7 +91,7 @@ public sealed partial class MdNavigationTab : global::Microsoft.AspNetCore.Compo
 
     /// <summary>
     /// Fired when the tab is activated by an ordinary click, Enter or Space
-    /// while enabled. Modified link clicks keep native browser behavior. The parent <c>md-navigation-bar</c> listens for this to drive
+    /// while enabled. Modified link clicks keep native browser behavior. The parent <c>awc-navigation-bar</c> listens for this to drive
     /// selection; external code may also listen to detect per-tab activation
     /// (including a re-click of the already-active tab, which does not emit
     /// <c>mdChange</c> on the bar).
@@ -99,7 +99,7 @@ public sealed partial class MdNavigationTab : global::Microsoft.AspNetCore.Compo
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Microsoft.AspNetCore.Components.EventCallback<global::Awc.Blazor.Components.MdNavigationTabTabClickEventArgs> OnMdTabClick { get; set; }
 }
 
-/// <summary>The detail of the Core event <c>mdTabClick</c> of <c>md-navigation-tab</c>.</summary>
+/// <summary>The detail of the Core event <c>mdTabClick</c> of <c>awc-navigation-tab</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

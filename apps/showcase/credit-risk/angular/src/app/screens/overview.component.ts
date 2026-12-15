@@ -48,22 +48,22 @@ import { KpiTileComponent } from '../components/bits.component';
       [subtitle]="t('screen.overview.subtitle', { date: t.formatDate(reportingDate, 'long') })"
     >
       <ng-container aside>
-        <md-chip
+        <awc-chip
           variant="assist"
           appearance="outlined"
           icon="account_balance"
           [attr.label]="t('common.of', { count: totals.counterpartyCount, total: totals.facilityCount })"
           [attr.title]="t('kpi.counterparties') + ' / ' + t('kpi.facilities')"
-        ></md-chip>
+        ></awc-chip>
         <!--
-          The badge is a SIBLING of the button, not slotted into it. md-badge
+          The badge is a SIBLING of the button, not slotted into it. awc-badge
           anchors absolutely and translates itself past its host's corner;
-          md-button sets overflow: hidden with no accommodation for that, so a
+          awc-button sets overflow: hidden with no accommodation for that, so a
           slotted badge is sliced in half. With the badge outside, the button no
           longer contains the count, so it needs an explicit accessible name.
         -->
         <span class="badge-anchor">
-          <md-button
+          <awc-button
             variant="tonal"
             size="sm"
             icon="warning"
@@ -71,8 +71,8 @@ import { KpiTileComponent } from '../components/bits.component';
             [attr.aria-label]="t('kpi.watchlist') + ', ' + totals.watchlistCount"
           >
             {{ t('kpi.watchlist') }}
-          </md-button>
-          <md-badge [attr.value]="totals.watchlistCount"></md-badge>
+          </awc-button>
+          <awc-badge [attr.value]="totals.watchlistCount"></awc-badge>
         </span>
       </ng-container>
 
@@ -83,7 +83,7 @@ import { KpiTileComponent } from '../components/bits.component';
           [hint]="t('kpi.ead.help')"
           [trend]="monthEad"
         >
-          <awc-sparkline
+          <awc-showcase-sparkline
             spark
             [data]="monthEad"
             [labels]="monthLabels"
@@ -102,7 +102,7 @@ import { KpiTileComponent } from '../components/bits.component';
           "
           [trend]="quarterEl"
         >
-          <awc-sparkline
+          <awc-showcase-sparkline
             spark
             [data]="quarterEl"
             [labels]="quarterLabels"
@@ -119,7 +119,7 @@ import { KpiTileComponent } from '../components/bits.component';
           "
           [trend]="quarterRwa"
         >
-          <awc-sparkline
+          <awc-showcase-sparkline
             spark
             [data]="quarterRwa"
             [labels]="quarterLabels"
@@ -138,7 +138,7 @@ import { KpiTileComponent } from '../components/bits.component';
           "
           [trend]="quarterPd"
         >
-          <awc-sparkline
+          <awc-showcase-sparkline
             spark
             [data]="quarterPd"
             [labels]="quarterLabels"
@@ -155,7 +155,7 @@ import { KpiTileComponent } from '../components/bits.component';
       <section class="grid-2">
         <awc-panel>
           <awc-chart
-            tag="md-bar-chart"
+            tag="awc-bar-chart"
             [series]="sectorSeries"
             [xAxis]="sectorAxis"
             [yAxis]="eadAxis"
@@ -174,7 +174,7 @@ import { KpiTileComponent } from '../components/bits.component';
 
         <awc-panel>
           <awc-chart
-            tag="md-bar-chart"
+            tag="awc-bar-chart"
             [series]="gradeSeries"
             [xAxis]="gradeAxis"
             [yAxis]="eadAxis"
@@ -190,7 +190,7 @@ import { KpiTileComponent } from '../components/bits.component';
 
       <awc-panel>
         <awc-chart
-          tag="md-area-chart"
+          tag="awc-area-chart"
           [series]="bandSeries"
           [xAxis]="quarterAxis"
           [yAxis]="eadAxisFromZero"

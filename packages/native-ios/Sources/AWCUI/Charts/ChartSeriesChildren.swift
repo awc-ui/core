@@ -3,7 +3,7 @@ import Foundation
 /// Direct default-slot descriptors override their chart's legacy data arrays only
 /// while matching children exist. Normalization never mutates authored fallbacks.
 enum AWCChartSeriesChildren {
-    static let parents: Set<String> = ["md-line-chart", "md-area-chart", "md-bar-chart"]
+    static let parents: Set<String> = ["awc-line-chart", "awc-area-chart", "awc-bar-chart"]
     // id and hidden belong to the element itself; the series API uses aliases.
     static let fields: [(property: String, seriesKey: String)] = [
         ("label", "label"), ("data", "data"), ("stroke", "stroke"), ("fill", "fill"),
@@ -16,10 +16,10 @@ enum AWCChartSeriesChildren {
         ("markSize", "markSize"),
     ]
     static func properties(tag: String, properties: [String: AWCValue], children: [AWCNode]) -> [String: AWCValue] {
-        if tag == "md-pie-chart" { return pieProperties(properties, children) }
-        if tag == "md-sparkline" { return sparkProperties(properties, children) }
+        if tag == "awc-pie-chart" { return pieProperties(properties, children) }
+        if tag == "awc-sparkline" { return sparkProperties(properties, children) }
         guard parents.contains(tag) else { return properties }
-        let direct = children.filter { $0.tag == "md-chart-series" && ($0.slot ?? "").isEmpty }
+        let direct = children.filter { $0.tag == "awc-chart-series" && ($0.slot ?? "").isEmpty }
         guard !direct.isEmpty else { return properties }
         var effective = properties
         effective["series"] = .array(direct.map { child in
@@ -36,7 +36,7 @@ enum AWCChartSeriesChildren {
         children.filter { $0.tag == tag && ($0.slot ?? "").isEmpty }
     }
     private static func pieProperties(_ properties: [String: AWCValue], _ children: [AWCNode]) -> [String: AWCValue] {
-        let slices = direct(children, tag: "md-pie-slice")
+        let slices = direct(children, tag: "awc-pie-slice")
         guard !slices.isEmpty else { return properties }
         var effective = properties
         effective["data"] = .array(slices.map(pieDatum))
@@ -49,12 +49,12 @@ enum AWCChartSeriesChildren {
                                 ("sliceHidden", "hidden"), ("childSlices", "children")] {
             if let value = node.properties[property] { datum[key] = value }
         }
-        let nested = direct(node.children, tag: "md-pie-slice")
+        let nested = direct(node.children, tag: "awc-pie-slice")
         if !nested.isEmpty { datum["children"] = .array(nested.map(pieDatum)) }
         return .object(datum)
     }
     private static func sparkProperties(_ properties: [String: AWCValue], _ children: [AWCNode]) -> [String: AWCValue] {
-        let points = direct(children, tag: "md-sparkline-point")
+        let points = direct(children, tag: "awc-sparkline-point")
         guard !points.isEmpty else { return properties }
         var effective = properties
         // A missing value is a gap, never a removed point. Event indices stay aligned.

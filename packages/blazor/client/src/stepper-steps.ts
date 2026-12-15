@@ -3,7 +3,7 @@ import { readAssetFailureMs } from "./head-config";
 import { childKeyAttribute, createKeyedChildren, type KeyedChild } from "./keyed-children";
 import type { ChildEntry } from "./protocol/messages";
 
-const stepTag = "md-step";
+const stepTag = "awc-step";
 const attributes = [
   childKeyAttribute, "value", "label", "description", "error-text", "disabled",
   "optional", "editable", "icon", "completed-icon", "error-icon", "accessible-name",

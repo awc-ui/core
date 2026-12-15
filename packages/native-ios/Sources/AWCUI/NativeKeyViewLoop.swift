@@ -74,7 +74,7 @@ import UIKit
             let rtl = row.items.first?.view.effectiveUserInterfaceLayoutDirection == .rightToLeft
             return row.items.sorted { rtl ? $0.frame.maxX > $1.frame.maxX : $0.frame.minX < $1.frame.minX }.map { $0.view }
         }
-        // Composites laid out in columns (AWCKeyViewGroup, md-transfer-list: text inputs carry no document token) keep their source order.
+        // Composites laid out in columns (AWCKeyViewGroup, awc-transfer-list: text inputs carry no document token) keep their source order.
         return AWCKeyViewGroup.reorderAll(AWCDocumentTabOrder.fill(geometric, token: { ($0 as? AWCNativeButtonFocusView)?.documentToken }, frame: { $0.convert($0.bounds, to: window) })) { $0 as UIView }
     }
     /// AppKit `selectNextKeyView` / `selectPreviousKeyView` from `current` (nil: from the document).

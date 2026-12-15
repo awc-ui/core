@@ -27,7 +27,7 @@ public sealed class MdMeterTests : BunitContext
     {
         var meter = Render<MdMeter>();
         var shell = meter.Find("awc-shell");
-        Assert.Equal("md-meter", shell.GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-meter", shell.GetAttribute("data-awc-kind"));
         Assert.Equal("shell", shell.GetAttribute("data-awc-mode"));
         var attachId = shell.GetAttribute("data-awc-attach");
         Assert.NotEmpty(attachId!);

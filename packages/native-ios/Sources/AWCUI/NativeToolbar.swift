@@ -3,7 +3,7 @@ import Observation
 
 // MARK: - Hooks
 
-/// md-toolbar's eleven public hooks (`--md-toolbar-*`). Colours are `#RRGGBB(AA)`, lengths points (the container shape
+/// awc-toolbar's eleven public hooks (`--md-toolbar-*`). Colours are `#RRGGBB(AA)`, lengths points (the container shape
 /// one corner radius; 9999 = full). The overflow hooks are the source's opt-in scrolling/wrapping keywords:
 /// `overflowX` / `overflowY` (visible | hidden | clip | scroll | auto), `flexWrap` (nowrap | wrap | wrap-reverse) and
 /// `scrollbarWidth` (thin | auto | none). Unset hooks keep the source defaults (density ladder, variant, colour scheme).
@@ -56,7 +56,7 @@ func awcToolbarRGBA(_ hex: String) -> AWCValue {
 }
 
 private struct AWCToolbarAppearanceKey: EnvironmentKey { static let defaultValue = AWCToolbarAppearance() }
-/// `::part(container)` of md-toolbar: the container's background-color (floating: the pill's fill, its elevation kept; docked: a
+/// `::part(container)` of awc-toolbar: the container's background-color (floating: the pill's fill, its elevation kept; docked: a
 /// fill over the content box, above the bar's own background). Part rules come from the outer tree, so they win over the
 /// `--md-toolbar-container-color` hook and the standard / vibrant colours. `fab-container` — the wrapper of the slotted FAB — takes a
 /// box (`AWCPartBox`: background, border, radius, padding; the bar and the host grow around it as in Chrome; gate-7 R6-17).
@@ -78,7 +78,7 @@ private struct AWCToolbarPartAppearanceModifier: ViewModifier {
     func body(content: Content) -> some View { content.environment(\.awcToolbarPartAppearance, inherited.merging(value)) }
 }
 public extension View {
-    /// Applies md-toolbar `::part(container)` styling to descendant toolbars.
+    /// Applies awc-toolbar `::part(container)` styling to descendant toolbars.
     func awcToolbarPartAppearance(_ value: AWCToolbarPartAppearance) -> some View { modifier(AWCToolbarPartAppearanceModifier(value: value)) }
 }
 /// setFocus(): focuses the toolbar's roving Tab stop (the remembered member, else the preferred one); no-op when the
@@ -89,7 +89,7 @@ public extension View {
     @discardableResult public func setFocus() -> Bool { focusHandler?() ?? false }
 }
 private struct AWCToolbarControllerKey: EnvironmentKey { static let defaultValue: AWCToolbarController? = nil }
-/// The toolbar-only md-icon-button token map a container supplies to its direct icon buttons (md-toolbar section 7).
+/// The toolbar-only awc-icon-button token map a container supplies to its direct icon buttons (awc-toolbar section 7).
 public struct AWCIconButtonScheme: Equatable, Sendable {
     /// The bar ink for standard / outlined unselected buttons (the icon hook, else on-surface-variant / on-surface).
     let ink: String
@@ -118,7 +118,7 @@ private struct AWCToolbarAppearanceModifier: ViewModifier {
     func body(content: Content) -> some View { content.environment(\.awcToolbarAppearance, inherited.merging(appearance)) }
 }
 public extension View {
-    /// The md-toolbar hooks for this subtree; nearer values win field by field.
+    /// The awc-toolbar hooks for this subtree; nearer values win field by field.
     func awcToolbarAppearance(_ appearance: AWCToolbarAppearance) -> some View { modifier(AWCToolbarAppearanceModifier(appearance: appearance)) }
     /// Binds setFocus() for the toolbars below.
     func awcToolbarController(_ controller: AWCToolbarController) -> some View { environment(\.awcToolbarController, controller) }
@@ -138,7 +138,7 @@ extension AWCNativeView {
 
 // MARK: - Model
 
-/// The md-toolbar.css geometry for one configuration. Density follows the source: the calc-based height, item gap and icon
+/// The awc-toolbar.css geometry for one configuration. Density follows the source: the calc-based height, item gap and icon
 /// sizes read the density scale (a local -1…-4 rung, else the inherited one); the spacing tokens (insets, the small and
 /// large gaps) read the global rung, which only a -2…-4 rung replaces (`[density]` rules in tokens.css).
 struct AWCToolbarMetrics: Equatable {
@@ -162,9 +162,9 @@ struct AWCToolbarMetrics: Equatable {
     }
 }
 
-/// One authored child and its roles: the section it sits in, roving membership (md-icon-button / md-button that is
+/// One authored child and its roles: the section it sits in, roving membership (awc-icon-button / awc-button that is
 /// visible, not hard-disabled, not aria-hidden — the source's ROVING members; composites and independent controls such
-/// as md-chip, md-fab or md-text-field keep their own Tab stop) and whether it is soft-disabled (reachable by arrows,
+/// as awc-chip, awc-fab or awc-text-field keep their own Tab stop) and whether it is soft-disabled (reachable by arrows,
 /// not the default stop).
 struct AWCToolbarChild: Identifiable {
     let node: AWCNode
@@ -175,7 +175,7 @@ struct AWCToolbarChild: Identifiable {
         let p = node.properties
         slot = node.slot == "leading" ? .leading : node.slot == "trailing" ? .trailing : node.slot == "fab" ? .fab : .content
         let hidden = p["aria-hidden"]?.string == "true" || p["ariaHidden"]?.string == "true" || p["aria-hidden"]?.bool == true
-        member = slot != .fab && ["md-icon-button", "md-button"].contains(node.tag) && p["disabled"]?.bool != true && !hidden
+        member = slot != .fab && ["awc-icon-button", "awc-button"].contains(node.tag) && p["disabled"]?.bool != true && !hidden
         soft = p["softDisabled"]?.bool == true
     }
 }
@@ -372,7 +372,7 @@ struct AWCToolbarClip: Shape {
 
 // MARK: - View
 
-/// md-toolbar: the docked bar (full width, surface-container, elevation 2, square corners) or the floating pill
+/// awc-toolbar: the docked bar (full width, surface-container, elevation 2, square corners) or the floating pill
 /// (corner-full, elevation 2, the FAB beside it) with standard/vibrant chrome, sections, alignment, density, the eleven
 /// hooks, the toolbar-only icon-button tints, the roving Tab stop over its activators (arrows on the bar's axis, wrap,
 /// Home/End, soft-disabled members reachable, modifier arrows ignored, the stop remembered), setFocus() and generic mode.
@@ -439,7 +439,7 @@ struct AWCNativeToolbarView: View {
         let stop = c.member && toolbar && runtime.group.activeID == c.id
         AWCNativeView(node: c.node, onEvent: onEvent)
             .environment(\.awcButtonFocusGroup, c.member && toolbar ? runtime.group : nil)
-            .environment(\.awcIconButtonScheme, c.node.tag == "md-icon-button" && c.slot != .fab ? scheme : nil)
+            .environment(\.awcIconButtonScheme, c.node.tag == "awc-icon-button" && c.slot != .fab ? scheme : nil)
             .environment(\.awcFabFlatElevation, c.slot == .fab && !metrics.floating)
             .environment(\.layoutDirection, rtl ? .rightToLeft : .leftToRight)
             .environment(\.awcNativeFocusChanged) { id, focused in
@@ -449,7 +449,7 @@ struct AWCNativeToolbarView: View {
             .awcInspect(nodeID: c.id, part: "toolbar-item", name: "toolbar-item") { _ in
                 var out: [String: AWCValue] = ["slot": .string(["leading", "default", "trailing", "fab"][c.slot.rawValue]), "member": .bool(c.member && toolbar),
                                                "tabStop": .bool(stop)]
-                if c.node.tag == "md-icon-button", c.slot != .fab, let a = scheme.appearance(variant: c.node.properties["variant"]?.string ?? "standard",
+                if c.node.tag == "awc-icon-button", c.slot != .fab, let a = scheme.appearance(variant: c.node.properties["variant"]?.string ?? "standard",
                     toggle: c.node.properties["toggle"]?.bool == true, selected: c.node.properties["selected"]?.bool == true) {
                     if let v = a.iconColor { out["iconColor"] = awcToolbarRGBA(v) }; if let v = a.stateLayerColor { out["stateLayerColor"] = awcToolbarRGBA(v) }
                     if let v = a.containerColor { out["containerColor"] = awcToolbarRGBA(v) }
@@ -513,11 +513,11 @@ struct AWCNativeToolbarView: View {
         .environment(\.layoutDirection, .leftToRight)
         .background { AWCToolbarSurface(color: containerHex, radius: { _ in m.shape }, tokens: tokens).opacity(m.floating ? 0 : 1) }
         .zIndex(m.floating ? 0 : 100)
-        .awcInspect(nodeID: node.id, name: "md-toolbar") { _ in
+        .awcInspect(nodeID: node.id, name: "awc-toolbar") { _ in
             ["role": .string(toolbar ? "toolbar" : "generic"), "orientation": .string(toolbar ? (m.vertical ? "vertical" : "horizontal") : ""), "label": .string(toolbar ? label : ""),
              "background": m.floating ? awcToolbarRGBA("#00000000") : awcToolbarRGBA(containerHex), "radius": .number(m.floating ? 0 : m.shape),
              "elevation": .number(m.floating ? 0 : 2), "ink": awcToolbarRGBA(inkHex), "height": .number(m.height),
-             // docked: padding-inline; floating: margin-inline (source md-toolbar.css), as four-edge arrays [top, right, bottom, left].
+             // docked: padding-inline; floating: margin-inline (source awc-toolbar.css), as four-edge arrays [top, right, bottom, left].
              "padding": .array([0, .number(m.floating ? 0 : m.padding), 0, .number(m.floating ? 0 : m.padding)]), "paddingInline": .number(m.floating ? 0 : m.padding),
              "margin": .array([0, .number(m.margin), 0, .number(m.margin)]), "marginInline": .number(m.margin), "fabGap": .number(m.fabGap), "zIndex": .number(m.floating ? 0 : 100),
              "members": .array(members.map { .string($0.id) }), "activeID": .string(toolbar ? runtime.group.activeID ?? "" : ""), "density": .number(localScale)]
@@ -617,7 +617,7 @@ private struct AWCToolbarWheel: View {
 }
 #endif
 
-/// The authored text of every rendered node by id (registered by AWCNativeView), observed so an IDREF label (md-toolbar
+/// The authored text of every rendered node by id (registered by AWCNativeView), observed so an IDREF label (awc-toolbar
 /// aria-labelledby) follows the referenced node however the two are ordered.
 @Observable final class AWCLabelTexts {
     var texts: [String: String] = [:]

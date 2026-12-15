@@ -14,12 +14,12 @@
   function ready() {
     if (document.readyState === 'loading') return false;
     if (lab && document.querySelector('#preview-content .load-error, #component-list .load-error')) return true;
-    if (!document.querySelector('md-app-bar.hydrated')) return false;
+    if (!document.querySelector('awc-app-bar.hydrated')) return false;
     if (lab) {
       return !!document.querySelector('#component-frame:not([aria-busy]), #laboratory-guides:not([hidden]) > *');
     }
-    return !!document.querySelector('.hero-actions md-button.hydrated') &&
-      !document.querySelector('.home-header md-button:not(.hydrated), .intro md-button:not(.hydrated)');
+    return !!document.querySelector('.hero-actions awc-button.hydrated') &&
+      !document.querySelector('.home-header awc-button:not(.hydrated), .intro awc-button:not(.hydrated)');
   }
   if (ready()) return loader.remove();
 

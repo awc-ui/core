@@ -44,8 +44,8 @@ export function ExploreScreen() {
   );
 
   const searchRef = useRef<HTMLElement | null>(null);
-  /* `md-search` carries `{ value }` on every one of its events — unlike
-     `md-text-field`, whose `mdInput` detail IS the bare string. Different
+  /* `awc-search` carries `{ value }` on every one of its events — unlike
+     `awc-text-field`, whose `mdInput` detail IS the bare string. Different
      components, different shapes; assuming one from the other has cost this
      repo two silent bugs. `mdSearch` rather than `mdInput` because it is
      debounced and distinct-until-changed. */
@@ -74,11 +74,11 @@ export function ExploreScreen() {
           {/* `trigger="bar"` and `full-width`: the default trigger is an icon
               that opens the field, which in a filter panel renders as a lone
               magnifying glass and reads as broken. */}
-          {/* The wrapper is what makes it fill the panel: `md-search` carries a
+          {/* The wrapper is what makes it fill the panel: `awc-search` carries a
               360px minimum and centres itself in a wider parent, so `full-width`
               alone left it marooned in the middle of the card. */}
           <div className="explore-search">
-            <md-search
+            <awc-search
               ref={searchRef}
               layout="docked"
               trigger="bar"
@@ -104,7 +104,7 @@ export function ExploreScreen() {
             {/* The reset exists only while there is something to reset; a
                 permanently-inert control in a filter bar is furniture. */}
             {filtered ? (
-              <md-button
+              <awc-button
                 variant="text"
                 size="sm"
                 icon="restart_alt"
@@ -114,7 +114,7 @@ export function ExploreScreen() {
                 }}
               >
                 {t('social.action.clearFilters')}
-              </md-button>
+              </awc-button>
             ) : null}
           </div>
         </div>

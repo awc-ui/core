@@ -53,8 +53,8 @@ const counts = computed(() =>
   post.value ? engagement(post.value, liked.value, saved.value) : null,
 );
 
-/* `md-text-field` reports through `mdInput` and its detail IS the bare string —
-   unlike `md-search`, which carries `{ value }`. */
+/* `awc-text-field` reports through `mdInput` and its detail IS the bare string —
+   unlike `awc-search`, which carries `{ value }`. */
 const draftListeners = {
   mdInput: (event: CustomEvent<string>) => {
     draft.value = String(event.detail ?? '');
@@ -107,14 +107,14 @@ const onSave = () =>
           <p class="post-card__caption">{{ t(post.captionKey) }}</p>
 
           <div class="row">
-            <md-chip
+            <awc-chip
               v-for="id in post.topics"
               :key="id"
               variant="assist"
               appearance="outlined"
               color="secondary"
               :label="t(`social.topic.${id}`)"
-            ></md-chip>
+            ></awc-chip>
           </div>
 
           <PostActions
@@ -154,7 +154,7 @@ const onSave = () =>
             <p>{{ t('social.empty.comments') }}</p>
             <p>{{ t('social.empty.commentsHint') }}</p>
           </div>
-          <md-list
+          <awc-list
             v-else
             :label="t('social.panel.comments')"
             interaction-mode="multi-action"
@@ -165,7 +165,7 @@ const onSave = () =>
                  visually-hidden text, because a drawn line tells a screen
                  reader nothing. No overline: it cost a whole line, so a reply
                  stood taller than the comment it answered. -->
-            <md-list-item
+            <awc-list-item
               v-for="comment in comments"
               :key="comment.id"
               :data-reply="comment.replyToId ? '' : undefined"
@@ -187,23 +187,23 @@ const onSave = () =>
                   <span class="visually-hidden">{{ t('social.count.likes') }}</span>
                 </span>
               </span>
-            </md-list-item>
+            </awc-list-item>
 
-            <md-list-item
+            <awc-list-item
               v-for="(body, index) in added"
               :key="`added-${index}`"
               data-mine=""
               :headline="t('social.common.you')"
               :supporting-text="body"
               lines="2"
-            ></md-list-item>
-          </md-list>
+            ></awc-list-item>
+          </awc-list>
 
           <div v-if="!post.commentsDisabled" class="comment-compose">
             <!-- OUTLINED, not the default filled. A filled field reserves a band
                  at the top for its label to float into — 28px against 8px below,
                  measured — and on a single-line box that band is simply empty. -->
-            <md-text-field
+            <awc-text-field
               v-awc="{ on: draftListeners }"
               variant="outlined"
               :label="t('social.action.comment')"
@@ -211,15 +211,15 @@ const onSave = () =>
               multiline="auto-grow"
               :rows="1"
               full-width
-            ></md-text-field>
-            <md-button
+            ></awc-text-field>
+            <awc-button
               v-awc="{ on: postListeners }"
               variant="filled"
               icon="send"
               :soft-disabled="draft.trim() === '' || undefined"
             >
               {{ t('social.action.post') }}
-            </md-button>
+            </awc-button>
           </div>
         </Panel>
       </div>

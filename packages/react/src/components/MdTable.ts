@@ -10,21 +10,21 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdTableCustomEvent, MdTableSelectionState, MdTableSortState } from "@awc-ui/core";
+import type { AwcTableCustomEvent, MdTableSelectionState, MdTableSortState } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdTable as MdTableElement, defineCustomElement as defineMdTable } from "@awc-ui/core/dist/components/md-table.js";
+import { AwcTable as AwcTableElement, defineCustomElement as defineAwcTable } from "@awc-ui/core/dist/components/awc-table.js";
 
 export type MdTableEvents = {
-    onMdSortChange: EventName<MdTableCustomEvent<MdTableSortState>>,
-    onMdSelectionChange: EventName<MdTableCustomEvent<MdTableSelectionState>>,
-    onMdPinChange: EventName<MdTableCustomEvent<{ column: number; side: 'start' | 'end' | null }>>,
-    onMdColumnVisibilityChange: EventName<MdTableCustomEvent<{ column: number; visible: boolean; hidden: number[] }>>,
-    onMdScroll: EventName<MdTableCustomEvent<{ scrollLeft: number; scrollTop: number }>>
+    onMdSortChange: EventName<AwcTableCustomEvent<MdTableSortState>>,
+    onMdSelectionChange: EventName<AwcTableCustomEvent<MdTableSelectionState>>,
+    onMdPinChange: EventName<AwcTableCustomEvent<{ column: number; side: 'start' | 'end' | null }>>,
+    onMdColumnVisibilityChange: EventName<AwcTableCustomEvent<{ column: number; visible: boolean; hidden: number[] }>>,
+    onMdScroll: EventName<AwcTableCustomEvent<{ scrollLeft: number; scrollTop: number }>>
 };
 
-export const MdTable: StencilReactComponent<MdTableElement, MdTableEvents, Components.MdTable> = /*@__PURE__*/ createComponent<MdTableElement, MdTableEvents, Components.MdTable>({
-    tagName: 'md-table',
-    elementClass: MdTableElement,
+export const MdTable: StencilReactComponent<AwcTableElement, MdTableEvents, Components.AwcTable> = /*@__PURE__*/ createComponent<AwcTableElement, MdTableEvents, Components.AwcTable>({
+    tagName: 'awc-table',
+    elementClass: AwcTableElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -34,5 +34,5 @@ export const MdTable: StencilReactComponent<MdTableElement, MdTableEvents, Compo
         onMdColumnVisibilityChange: 'mdColumnVisibilityChange',
         onMdScroll: 'mdScroll'
     } as MdTableEvents,
-    defineCustomElement: defineMdTable
+    defineCustomElement: defineAwcTable
 });

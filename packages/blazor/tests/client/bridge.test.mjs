@@ -14,12 +14,12 @@ function deferred() {
 }
 
 function fixture(t, { kind = "text", epoch = 0, sequence = 0, empty = false } = {}) {
-  const tags = { text: "md-text-field", checkbox: "md-checkbox", select: "md-select" };
+  const tags = { text: "awc-text-field", checkbox: "awc-checkbox", select: "awc-select" };
   const tag = tags[kind];
   const dom = new JSDOM(`<!doctype html><div id="root">
     <awc-blazor-host data-bridge-id="control" data-kind="${kind}" data-epoch="${epoch}"
       data-ack-sequence="${sequence}" data-consumer-class="user-old">
-      ${empty ? "" : `<${tag} class="${tag} hydrated user-old" value="initial"></${tag}>`}
+      ${empty ? "" : `<${tag} class="${tag.replace("awc-", "md-")} hydrated user-old" value="initial"></${tag}>`}
     </awc-blazor-host></div>`, { url: "http://localhost/" });
   const { window } = dom;
   const bridge = createBridge(window);
@@ -384,13 +384,13 @@ test("client-navigation fallback materializes nested DSD before attaching the Co
     shadowOptions.push(options);
     return originalAttach.call(this, options);
   };
-  bridge.connect("control", dotnet, snapshot(), `<md-text-field value="initial">
-    <template shadowrootmode="open" shadowrootdelegatesfocus><input value="initial"><md-checkbox>
+  bridge.connect("control", dotnet, snapshot(), `<awc-text-field value="initial">
+    <template shadowrootmode="open" shadowrootdelegatesfocus><input value="initial"><awc-checkbox>
       <template shadowrootmode="open"><span>check</span></template>
-    </md-checkbox></template></md-text-field>`);
+    </awc-checkbox></template></awc-text-field>`);
   const host = shell.firstElementChild;
   assert.equal(host.shadowRoot.querySelector("input").value, "initial");
-  assert.equal(host.shadowRoot.querySelector("md-checkbox").shadowRoot.textContent, "check");
+  assert.equal(host.shadowRoot.querySelector("awc-checkbox").shadowRoot.textContent, "check");
   // JSDOM does not expose ShadowRoot.delegatesFocus; assert the platform option.
   assert.deepEqual(shadowOptions, [{ mode: "open", delegatesFocus: true }, { mode: "open", delegatesFocus: false }]);
 });
@@ -402,10 +402,10 @@ test("captures native text input typed before Core upgrade and before Blazor con
   const dom = new JSDOM(`<!doctype html><div id="root">
     <awc-blazor-host data-bridge-id="control" data-kind="text" data-epoch="0"
       data-ack-sequence="0" data-consumer-class="user-old">
-      <md-text-field class="md-text-field user-old" value="initial"></md-text-field>
+      <awc-text-field class="md-text-field user-old" value="initial"></awc-text-field>
     </awc-blazor-host></div>`, { url: "http://localhost/" });
   const { window } = dom;
-  const host = window.document.querySelector("md-text-field");
+  const host = window.document.querySelector("awc-text-field");
   // Core SSR emits DSD; the custom element itself is not yet registered.
   const shadow = host.attachShadow({ mode: "open" });
   shadow.innerHTML = '<input type="text" value="initial">';
@@ -423,7 +423,7 @@ test("captures native text input typed before Core upgrade and before Blazor con
 
   bridge.prepare();
 
-  // User types before customElements.define(md-text-field) runs.
+  // User types before customElements.define(awc-text-field) runs.
   nativeInput.value = "typed before Core";
   nativeInput.dispatchEvent(new window.Event("input", { bubbles: true, composed: true }));
 
@@ -433,7 +433,7 @@ test("captures native text input typed before Core upgrade and before Blazor con
     get value() { return this.getAttribute("value") ?? ""; }
     set value(v) { this.setAttribute("value", v); }
   }
-  window.customElements.define("md-text-field", MdTextField);
+  window.customElements.define("awc-text-field", MdTextField);
   await tick();
 
   bridge.connect("control", dotnet, {
@@ -451,12 +451,12 @@ test("captures native text input typed before Core upgrade and before Blazor con
 // double-advance per keystroke.
 test("stops capturing native input once Core is upgraded", async (t) => {
   const { window, bridge, host, snapshot, dotnet, edit, calls } = fixture(t);
-  // Register Core so customElements.get(md-text-field) is truthy.
+  // Register Core so customElements.get(awc-text-field) is truthy.
   class MdTextField extends window.HTMLElement {
     get value() { return this.getAttribute("value") ?? ""; }
     set value(v) { this.setAttribute("value", v); }
   }
-  window.customElements.define("md-text-field", MdTextField);
+  window.customElements.define("awc-text-field", MdTextField);
   bridge.connect("control", dotnet, snapshot(), null);
 
   // A stray native input event (e.g. autofill into the shadow <input>) must

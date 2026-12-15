@@ -1,5 +1,5 @@
 {
-  "tag": "md-date-picker",
+  "tag": "awc-date-picker",
   "title": "Date Picker",
   "slug": "date-picker",
   "category": "Selection",
@@ -492,15 +492,15 @@
     },
     {
       "name": "month-menu",
-      "description": "Docked inline baseline md-menu (month selection)"
+      "description": "Docked inline baseline awc-menu (month selection)"
     },
     {
       "name": "year-menu",
-      "description": "Docked inline baseline md-menu (year selection)"
+      "description": "Docked inline baseline awc-menu (year selection)"
     },
     {
       "name": "entry-input",
-      "description": "In-dialog outlined md-text-field (single modal input)"
+      "description": "In-dialog outlined awc-text-field (single modal input)"
     },
     {
       "name": "field",
@@ -798,12 +798,12 @@
     }
   ],
   "dependencies": [
-    "md-text-field",
-    "md-icon-button",
-    "md-tooltip",
-    "md-button",
-    "md-menu",
-    "md-menu-item"
+    "awc-text-field",
+    "awc-icon-button",
+    "awc-tooltip",
+    "awc-button",
+    "awc-menu",
+    "awc-menu-item"
   ],
   "dataTypes": [],
   "callableProps": [

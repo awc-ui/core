@@ -59,15 +59,15 @@ type ControlKey = (typeof CONTROLS)[number]['key'];
       [title]="t('banking.screen.cards.title')"
       [subtitle]="t('banking.screen.cards.subtitle')"
     >
-      <md-chip aside awcCount [value]="totals.activeCardCount"></md-chip>
+      <awc-chip aside awcCount [value]="totals.activeCardCount"></awc-chip>
 
       @if (!card()) {
         <awc-empty-state [message]="t('banking.empty.cards')" />
       } @else {
         <div class="grid-2">
           <awc-panel [title]="t('banking.panel.cards')">
-            <md-chip actions awcCount [value]="cards.length"></md-chip>
-            <md-list
+            <awc-chip actions awcCount [value]="cards.length"></awc-chip>
+            <awc-list
               [attr.label]="t('banking.panel.cards')"
               interaction-mode="navigation"
               selection-mode="single"
@@ -75,7 +75,7 @@ type ControlKey = (typeof CONTROLS)[number]['key'];
               (mdClick)="onListClick($event)"
             >
               @for (c of cards; track c.id) {
-                <md-list-item
+                <awc-list-item
                   [attr.data-card]="c.id"
                   type="button"
                   [attr.selected]="c.id === card()!.id ? '' : null"
@@ -88,15 +88,15 @@ type ControlKey = (typeof CONTROLS)[number]['key'];
                   leading-icon="credit_card"
                 >
                   <span slot="trailing">
-                    <md-chip
+                    <awc-chip
                       awcChip
                       [labelKey]="'banking.cardState.' + stateOf(c.id)"
                       [color]="colourOf(c.id)"
-                    ></md-chip>
+                    ></awc-chip>
                   </span>
-                </md-list-item>
+                </awc-list-item>
               }
-            </md-list>
+            </awc-list>
           </awc-panel>
 
           <awc-panel [title]="card()!.label" [subtitle]="account()?.nickname">
@@ -121,17 +121,17 @@ type ControlKey = (typeof CONTROLS)[number]['key'];
                 <div>
                   <dt>{{ t('banking.table.status') }}</dt>
                   <dd>
-                    <md-chip
+                    <awc-chip
                       awcChip
                       [labelKey]="'banking.cardState.' + state()"
                       [color]="stateColour()"
-                    ></md-chip>
+                    ></awc-chip>
                   </dd>
                 </div>
                 <div>
                   <dt>{{ t('banking.table.kind') }}</dt>
                   <dd>
-                    <md-chip awcChip [labelKey]="card()!.kindKey" color="secondary"></md-chip>
+                    <awc-chip awcChip [labelKey]="card()!.kindKey" color="secondary"></awc-chip>
                   </dd>
                 </div>
                 <div>
@@ -155,7 +155,7 @@ type ControlKey = (typeof CONTROLS)[number]['key'];
 
         <div class="grid-2">
           <awc-panel [title]="t('banking.panel.controls')">
-            <md-list
+            <awc-list
               [attr.label]="t('banking.panel.controls')"
               class="table-host"
               interaction-mode="multi-action"
@@ -163,36 +163,36 @@ type ControlKey = (typeof CONTROLS)[number]['key'];
             >
               <!-- Freeze first: the control someone opens this screen to find,
                    and it gates the meaning of the three below it. -->
-              <md-list-item
+              <awc-list-item
                 [attr.headline]="t('banking.action.freeze')"
                 leading-icon="ac_unit"
                 lines="1"
               >
-                <md-switch
+                <awc-switch
                   slot="trailing"
                   data-control="freeze"
                   [attr.selected]="state() === 'frozen' ? '' : null"
                   [attr.disabled]="terminal() ? '' : null"
                   [attr.aria-label]="t('banking.action.freeze')"
-                ></md-switch>
-              </md-list-item>
+                ></awc-switch>
+              </awc-list-item>
 
               @for (control of CONTROLS; track control.key) {
-                <md-list-item
+                <awc-list-item
                   [attr.headline]="t(control.labelKey)"
                   [attr.leading-icon]="control.icon"
                   lines="1"
                 >
-                  <md-switch
+                  <awc-switch
                     slot="trailing"
                     [attr.data-control]="control.key"
                     [attr.selected]="controlOf(control.key) ? '' : null"
                     [attr.disabled]="terminal() || state() === 'frozen' ? '' : null"
                     [attr.aria-label]="t(control.labelKey)"
-                  ></md-switch>
-                </md-list-item>
+                  ></awc-switch>
+                </awc-list-item>
               }
-            </md-list>
+            </awc-list>
           </awc-panel>
 
           <awc-panel [title]="t('banking.panel.limits')">
@@ -234,19 +234,19 @@ type ControlKey = (typeof CONTROLS)[number]['key'];
           @if (rows().length === 0) {
             <awc-empty-state [message]="t('banking.empty.transactions')" />
           } @else {
-            <md-list
+            <awc-list
               [attr.label]="t('banking.panel.recent')"
               interaction-mode="multi-action"
               list-style="segmented"
             >
               @for (txn of rows(); track txn.id) {
-                <md-list-item awcStatementRow [txn]="txn"></md-list-item>
+                <awc-list-item awcStatementRow [txn]="txn"></awc-list-item>
               }
-            </md-list>
+            </awc-list>
           }
         </awc-panel>
 
-        <md-snackbar
+        <awc-snackbar
           class="app-snackbar"
           position="bottom"
           closeable
@@ -255,7 +255,7 @@ type ControlKey = (typeof CONTROLS)[number]['key'];
           [attr.message]="message() ?? ''"
           [attr.dismiss-label]="t('banking.action.close')"
           (mdClose)="message.set(null)"
-        ></md-snackbar>
+        ></awc-snackbar>
       }
     </awc-screen>
   `,
@@ -309,12 +309,12 @@ export class CardsScreen extends ShowcaseComponent {
   }
 
   protected onListClick(event: Event): void {
-    const row = (event.target as HTMLElement | null)?.closest?.('md-list-item');
+    const row = (event.target as HTMLElement | null)?.closest?.('awc-list-item');
     const id = (row as HTMLElement | null)?.dataset?.['card'];
     if (id) this.selectedId.set(id);
   }
 
-  /* `md-switch` emits `mdChange` AFTER it has flipped itself, so the element's
+  /* `awc-switch` emits `mdChange` AFTER it has flipped itself, so the element's
      own state is already right and only this screen has to follow. Freeze and
      the three toggles share one delegated listener, keyed by `data-control`. */
   protected onControl(event: Event): void {

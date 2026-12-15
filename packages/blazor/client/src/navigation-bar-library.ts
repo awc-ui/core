@@ -5,7 +5,7 @@ import type { LibraryOptions } from "./library";
 import type { ChildEntry } from "./protocol/messages";
 import type { ReconcileKind } from "./reconcile";
 
-const tag = "md-navigation-tab";
+const tag = "awc-navigation-tab";
 const instanceAttribute = "data-awc-navigation-instance";
 const optOutAttribute = "data-awc-navigation-native";
 const stringAttributes = {

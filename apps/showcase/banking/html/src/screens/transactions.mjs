@@ -54,13 +54,13 @@ function dayGroup(t, day) {
       <span>${dateText(t, day.date, 'long')}</span>
       ${flow(t, day.netEur, { attributes: { 'data-day-net': true } })}
     </div>
-    <md-list${attrs({
+    <awc-list${attrs({
       label: t.formatDate(day.date, 'long'),
       'interaction-mode': 'multi-action',
       'list-style': 'segmented',
     })}>
       ${day.rows.map((txn) => statementRow(t, txn, { showDate: false }))}
-    </md-list>
+    </awc-list>
   </div>`;
 }
 
@@ -68,7 +68,7 @@ function dayGroup(t, day) {
  * The rows for one month, with the filter keys the client matches on.
  *
  * The keys go on a wrapper rather than on the row itself because a row is an
- * `md-list-item` whose own attributes the component owns — and because the
+ * `awc-list-item` whose own attributes the component owns — and because the
  * client hides whole rows, not cells.
  */
 function monthGroups(t, month) {
@@ -97,7 +97,7 @@ export function transactionsScreen(t, locale) {
     <!-- trigger="bar" and full-width: the default trigger is an icon that
          opens the field, which in a filter panel is a lone magnifying glass and
          reads as broken. -->
-    <md-search${attrs({
+    <awc-search${attrs({
       'data-search': true,
       layout: 'docked',
       trigger: 'bar',
@@ -106,38 +106,38 @@ export function transactionsScreen(t, locale) {
       debounce: '250',
       label: t('banking.action.search'),
       placeholder: t('banking.table.merchant'),
-    })}></md-search>
+    })}></awc-search>
 
     ${facet(
       t('banking.facet.month'),
       { 'data-facet': 'month' },
       html`${months.map(
-          (value) => html`<md-chip${attrs({
+          (value) => html`<awc-chip${attrs({
             'data-month': value,
             variant: 'filter',
             appearance: 'outlined',
             selected: value === REPORTING_MONTH || undefined,
             label: t.formatDate(`${value}-01`, 'monthYear'),
-          })}></md-chip>`,
+          })}></awc-chip>`,
         )}
-        <md-chip${attrs({
+        <awc-chip${attrs({
           'data-month': ALL_MONTHS,
           variant: 'filter',
           appearance: 'outlined',
           label: t('banking.common.all'),
-        })}></md-chip>`,
+        })}></awc-chip>`,
     )}
 
     ${facet(
       t('banking.facet.account'),
       { 'data-facet': 'account' },
       accounts.map(
-        (account) => html`<md-chip${attrs({
+        (account) => html`<awc-chip${attrs({
           'data-account': account.id,
           variant: 'filter',
           appearance: 'outlined',
           label: account.nickname,
-        })}></md-chip>`,
+        })}></awc-chip>`,
       ),
     )}
 
@@ -145,12 +145,12 @@ export function transactionsScreen(t, locale) {
       t('banking.facet.category'),
       { 'data-facet': 'category' },
       categories.map(
-        (row) => html`<md-chip${attrs({
+        (row) => html`<awc-chip${attrs({
           'data-category': row.category,
           variant: 'filter',
           appearance: 'outlined',
           label: t(row.categoryKey),
-        })}></md-chip>`,
+        })}></awc-chip>`,
       ),
     )}
 
@@ -158,12 +158,12 @@ export function transactionsScreen(t, locale) {
       t('banking.facet.status'),
       { 'data-facet': 'status' },
       STATUSES.map(
-        (value) => html`<md-chip${attrs({
+        (value) => html`<awc-chip${attrs({
           'data-status': value,
           variant: 'filter',
           appearance: 'outlined',
           label: t(`banking.txnStatus.${value}`),
-        })}></md-chip>`,
+        })}></awc-chip>`,
       ),
     )}
 
@@ -181,11 +181,11 @@ export function transactionsScreen(t, locale) {
            querySelectorAll, in the accessibility tree, and in the parity
            census, where React renders none. -->
       <template data-clear>
-        <md-button${attrs({
+        <awc-button${attrs({
           variant: 'text',
           size: 'sm',
           icon: 'restart_alt',
-        })}>${t('banking.action.clearFilters')}</md-button>
+        })}>${t('banking.action.clearFilters')}</awc-button>
       </template>
     </div>
   </div>`;
@@ -221,9 +221,9 @@ export function transactionsScreen(t, locale) {
       })}
 
       <template data-filter-sheet>
-        <md-accordion${attrs({ variant: 'outlined', 'heading-level': '2' })}>
-          <md-accordion-item${attrs({ headline: t('banking.action.filter'), icon: 'filter_list' })}></md-accordion-item>
-        </md-accordion>
+        <awc-accordion${attrs({ variant: 'outlined', 'heading-level': '2' })}>
+          <awc-accordion-item${attrs({ headline: t('banking.action.filter'), icon: 'filter_list' })}></awc-accordion-item>
+        </awc-accordion>
       </template>
 
       ${panel({

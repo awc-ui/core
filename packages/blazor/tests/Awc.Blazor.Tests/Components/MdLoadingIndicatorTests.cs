@@ -23,7 +23,7 @@ public sealed class MdLoadingIndicatorTests : BunitContext
 
         var indicator = Render<MdLoadingIndicator>();
         var shell = indicator.Find("awc-shell");
-        Assert.Equal("md-loading-indicator", shell.GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-loading-indicator", shell.GetAttribute("data-awc-kind"));
         var attachId = shell.GetAttribute("data-awc-attach");
         Assert.NotEmpty(attachId!);
 

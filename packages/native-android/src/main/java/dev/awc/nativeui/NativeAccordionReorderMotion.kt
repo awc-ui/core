@@ -144,7 +144,7 @@ data class AWCAccordionMotionTransition(
 ) { val animated:Boolean get()=duration>0 }
 
 /**
- * Read-only view of one md-accordion group's reorder motion (opt-in inspection,
+ * Read-only view of one awc-accordion group's reorder motion (opt-in inspection,
  * see [AWCAccordionReorderInspectionScope]). Item keys are the group's item order.
  */
 class AWCAccordionReorderInspection internal constructor(private val owner:NativeAccordionOwner) {
@@ -183,7 +183,7 @@ class AWCAccordionReorderInspection internal constructor(private val owner:Nativ
     val glideCurve:List<Double> get()=owner.glideTiming.curve
 }
 internal val LocalAWCAccordionReorderInspector=androidx.compose.runtime.staticCompositionLocalOf<((AWCAccordionReorderInspection)->Unit)?> { null }
-/** Opt-in: reports the reorder motion of each md-accordion group composed in [content]. */
+/** Opt-in: reports the reorder motion of each awc-accordion group composed in [content]. */
 @androidx.compose.runtime.Composable
 fun AWCAccordionReorderInspectionScope(onGroup:(AWCAccordionReorderInspection)->Unit,content:@androidx.compose.runtime.Composable ()->Unit) {
     androidx.compose.runtime.CompositionLocalProvider(LocalAWCAccordionReorderInspector provides onGroup,content=content)

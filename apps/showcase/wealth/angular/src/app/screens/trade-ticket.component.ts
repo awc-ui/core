@@ -53,16 +53,16 @@ import {
  * quantity would be a second formula, and five ports would eventually disagree
  * about what a ticket is worth.
  *
- * WHY THE FORM IS A REAL `<form>`. `md-autocomplete`, `md-select` and
- * `md-number-field` are all form-associated through `ElementInternals`, so
+ * WHY THE FORM IS A REAL `<form>`. `awc-autocomplete`, `awc-select` and
+ * `awc-number-field` are all form-associated through `ElementInternals`, so
  * `required` on them genuinely blocks `requestSubmit()` and reports the missing
- * field. `md-split-button` is not form-associated and has no `type`, so its
+ * field. `awc-split-button` is not form-associated and has no `type`, so its
  * `mdLeadingClick` calls `requestSubmit()` on the form rather than pretending
  * to be a submit button. The flow therefore has two independent gates that
  * agree: the soft-disabled state PREDICTS the block (and a tooltip says why),
  * and constraint validation ENFORCES it.
  *
- * WHY THE NUMBER FIELDS ARE NOT BOUND. `md-number-field` treats a programmatic
+ * WHY THE NUMBER FIELDS ARE NOT BOUND. `awc-number-field` treats a programmatic
  * `value` write as a commit: it reformats the display. A value binding
  * re-written each change-detection pass would regroup the digits under the
  * caret while the user types `1234` into `1,234`. So no template binding
@@ -73,11 +73,11 @@ import {
  * the `seed` input in `ngOnChanges`.
  *
  * THREE COMPOSITION RULES THIS FILE IS BUILT AROUND (§7 of `main-llm.md`):
- *   - `md-split-button` renders no menu. The trailing half emits
- *     `mdTrailingClick`; this file owns the `md-menu`, anchors it by id, and
+ *   - `awc-split-button` renders no menu. The trailing half emits
+ *     `mdTrailingClick`; this file owns the `awc-menu`, anchors it by id, and
  *     puts `trailingChecked` back to false from the menu's own `mdClose` —
  *     which neither bubbles nor composes, so the listener sits on the menu.
- *   - A soft-disabled action is paired with an `md-tooltip` that says WHY
+ *   - A soft-disabled action is paired with an `awc-tooltip` that says WHY
  *     (§7.2). `disabled` on the tooltip switches the explanation off once the
  *     block clears, so a usable button never carries a description of its own
  *     unavailability.
@@ -91,7 +91,7 @@ export interface Ticket {
   side: OrderSide;
   instrumentId: string;
   portfolioId: string;
-  /** `null` is an empty field — the value `md-number-field` reports. */
+  /** `null` is an empty field — the value `awc-number-field` reports. */
   quantity: number | null;
   orderType: OrderType;
   limitPrice: number | null;
@@ -136,7 +136,7 @@ type NumberFieldElement = HTMLElement & { value: number | null };
  * into the element (a field that appears after a trip through `market` must
  * show the price in state, which for a fresh mount is `null`), and a `seed`
  * bump from the parent re-writes it. `value` is seeded rather than bound — see
- * the note at the top of this file about `md-number-field` treating a
+ * the note at the top of this file about `awc-number-field` treating a
  * programmatic write as a commit.
  */
 @Component({
@@ -153,7 +153,7 @@ type NumberFieldElement = HTMLElement & { value: number | null };
       the commit listener the estimate would go on pricing a quantity nothing
       on screen displays.
     -->
-    <md-number-field
+    <awc-number-field
       #field
       name="limit"
       variant="outlined"
@@ -172,7 +172,7 @@ type NumberFieldElement = HTMLElement & { value: number | null };
       reserve-supporting-space
       (mdInput)="onValue($event)"
       (mdChange)="onValue($event)"
-    ></md-number-field>
+    ></awc-number-field>
   `,
 })
 export class LimitFieldComponent extends ShowcaseComponent implements AfterViewInit, OnChanges {
@@ -279,7 +279,7 @@ export class LimitFieldComponent extends ShowcaseComponent implements AfterViewI
             pass would redraw the plot on every keystroke.
           -->
           <div class="estimate__spark">
-            <md-sparkline
+            <awc-sparkline
               [data]="instrument.priceSeries"
               [labels]="sparkLabels"
               [valueFormatter]="sparkFormatter"
@@ -288,7 +288,7 @@ export class LimitFieldComponent extends ShowcaseComponent implements AfterViewI
               curve="monotone"
               show-marks="extremes"
               height="56px"
-            ></md-sparkline>
+            ></awc-sparkline>
           </div>
 
           <dl class="dl">
@@ -409,24 +409,24 @@ export class EstimatePanelComponent extends ShowcaseComponent {
             set, which carries no naming prop of its own. Two labelled segments
             is squarely inside the 2–5 M3 allows.
           -->
-          <md-segmented-button-set
+          <awc-segmented-button-set
             [attr.aria-label]="t('wealth.table.side')"
             (mdChange)="onSide($event)"
           >
             @for (side of sides; track side) {
-              <md-segmented-button
+              <awc-segmented-button
                 [attr.value]="side"
                 [attr.label]="t('wealth.orderSide.' + side)"
                 [attr.icon]="side === 'buy' ? 'north_east' : 'south_west'"
                 [attr.selected]="ticket.side === side ? '' : null"
-              ></md-segmented-button>
+              ></awc-segmented-button>
             }
-          </md-segmented-button-set>
+          </awc-segmented-button-set>
 
           <div class="ticket__fields">
             <!--
               options is a JS PROPERTY — an array has no attribute form — and
-              md-autocomplete deliberately IGNORES the selected hint on its
+              awc-autocomplete deliberately IGNORES the selected hint on its
               option rows: setting value (the commitment) and input-value (the
               visible text) is the whole of its preselection contract. Both are
               attribute bindings whose expressions only change when the
@@ -452,7 +452,7 @@ export class EstimatePanelComponent extends ShowcaseComponent {
               matches the security NAME, not just the ticker) instead of
               handing matching to the WASM engine.
             -->
-            <md-autocomplete
+            <awc-autocomplete
               #instrumentField
               name="instrument"
               variant="outlined"
@@ -470,9 +470,9 @@ export class EstimatePanelComponent extends ShowcaseComponent {
               reserve-supporting-space
               (mdInput)="onInstrumentInput($event)"
               (mdChange)="onInstrumentChange($event)"
-            ></md-autocomplete>
+            ></awc-autocomplete>
 
-            <md-select
+            <awc-select
               name="portfolio"
               variant="outlined"
               required
@@ -490,16 +490,16 @@ export class EstimatePanelComponent extends ShowcaseComponent {
               (mdChange)="onPortfolio($event)"
             >
               @for (p of portfolios; track p.id) {
-                <md-select-option
+                <awc-select-option
                   [attr.value]="p.id"
                   [attr.label]="p.reference"
                   [attr.supporting-text]="t(p.strategyKey)"
-                >{{ p.reference }}</md-select-option>
+                >{{ p.reference }}</awc-select-option>
               }
-            </md-select>
+            </awc-select>
 
             <!--
-              md-number-field, never md-text-field type="number" (§5.2). The
+              awc-number-field, never awc-text-field type="number" (§5.2). The
               steppers step by the instrument's LOT and snap-on-step keeps them
               on that grid, so the buttons cannot produce a size the security
               does not trade in. error here is display-only — the block itself
@@ -509,7 +509,7 @@ export class EstimatePanelComponent extends ShowcaseComponent {
               reported figure — every number this screen SHOWS comes from the
               kit. NO value binding — see the seeding note at the top.
             -->
-            <md-number-field
+            <awc-number-field
               #quantityField
               name="quantity"
               variant="outlined"
@@ -530,9 +530,9 @@ export class EstimatePanelComponent extends ShowcaseComponent {
               reserve-supporting-space
               (mdInput)="onQuantity($event)"
               (mdChange)="onQuantity($event)"
-            ></md-number-field>
+            ></awc-number-field>
 
-            <md-select
+            <awc-select
               name="orderType"
               variant="outlined"
               required
@@ -542,12 +542,12 @@ export class EstimatePanelComponent extends ShowcaseComponent {
               (mdChange)="onOrderType($event)"
             >
               @for (type of orderTypes; track type) {
-                <md-select-option
+                <awc-select-option
                   [attr.value]="type"
                   [attr.label]="t('wealth.orderType.' + type)"
-                >{{ t('wealth.orderType.' + type) }}</md-select-option>
+                >{{ t('wealth.orderType.' + type) }}</awc-select-option>
               }
-            </md-select>
+            </awc-select>
 
             <!--
               Revealed, not permanently disabled. A market order has no limit
@@ -566,7 +566,7 @@ export class EstimatePanelComponent extends ShowcaseComponent {
               />
             }
 
-            <md-select
+            <awc-select
               name="tif"
               variant="outlined"
               required
@@ -576,19 +576,19 @@ export class EstimatePanelComponent extends ShowcaseComponent {
               (mdChange)="onTif($event)"
             >
               @for (tif of timeInForce; track tif) {
-                <md-select-option
+                <awc-select-option
                   [attr.value]="tif"
                   [attr.label]="t('wealth.timeInForce.' + tif)"
-                >{{ t('wealth.timeInForce.' + tif) }}</md-select-option>
+                >{{ t('wealth.timeInForce.' + tif) }}</awc-select-option>
               }
-            </md-select>
+            </awc-select>
           </div>
 
-          <md-divider></md-divider>
+          <awc-divider></awc-divider>
 
           <div class="ticket__actions">
             <!--
-              The ticket's two ancillary actions. md-button-group's
+              The ticket's two ancillary actions. awc-button-group's
               syncChildren writes toggle = true onto every child
               unconditionally, because its usual job is a set of STATES. These
               are actions, so each child's mdClick — cancelable, and reaching
@@ -601,28 +601,28 @@ export class EstimatePanelComponent extends ShowcaseComponent {
               which is why the identity comes off mdClick's own detail instead.
 
               ONE WART REMAINS, and it is worth naming rather than hiding:
-              md-button renders aria-pressed whenever toggle is on, so both of
+              awc-button renders aria-pressed whenever toggle is on, so both of
               these announce as unpressed toggle buttons. The visual state
               never lies — the veto sees to that — but the accessible one calls
               an action a state. There is no way to opt out from here (toggle
               is re-written on every sync), so this is reported upward as a gap
-              in md-button-group rather than worked around with a fight against
+              in awc-button-group rather than worked around with a fight against
               the component.
             -->
-            <md-button-group
+            <awc-button-group
               variant="standard"
               size="sm"
               selection-mode="multi-select"
               [attr.aria-label]="t('wealth.trade.actions')"
               (mdClick)="onGroupClick($event)"
             >
-              <md-button value="clear" variant="text" icon="restart_alt">
+              <awc-button value="clear" variant="text" icon="restart_alt">
                 {{ t('wealth.trade.clear') }}
-              </md-button>
-              <md-button value="book" variant="text" icon="receipt_long">
+              </awc-button>
+              <awc-button value="book" variant="text" icon="receipt_long">
                 {{ t('wealth.trade.book') }}
-              </md-button>
-            </md-button-group>
+              </awc-button>
+            </awc-button-group>
 
             <!--
               §7.2's pairing, and the reason it is in the manual: a
@@ -632,12 +632,12 @@ export class EstimatePanelComponent extends ShowcaseComponent {
               what switches the explanation off once there is nothing to
               explain.
             -->
-            <md-tooltip
+            <awc-tooltip
               [attr.text]="blockKey ? t(blockKey) : ''"
               [attr.disabled]="blocked ? null : ''"
               position="top-end"
             >
-              <md-split-button
+              <awc-split-button
                 #split
                 id="trade-submit"
                 variant="filled"
@@ -649,8 +649,8 @@ export class EstimatePanelComponent extends ShowcaseComponent {
                 [attr.soft-disabled]="blocked ? '' : null"
                 (mdLeadingClick)="requestSubmit('clear')"
                 (mdTrailingClick)="onTrailing($event)"
-              ></md-split-button>
-            </md-tooltip>
+              ></awc-split-button>
+            </awc-tooltip>
           </div>
         </form>
       </awc-panel>
@@ -669,18 +669,18 @@ export class EstimatePanelComponent extends ShowcaseComponent {
       component wires positioning and dismissal from the open CHANGE handler,
       so a menu that starts open paints unpositioned and cannot be clicked
       away. bottom-end, not top-end: a menu belongs BELOW the control that
-      opens it unless there is no room, and md-menu already flips itself when
+      opens it unless there is no room, and awc-menu already flips itself when
       the space is short. vibrant to match every other menu surface in this
       app.
 
-      md-menu's own open/close events do NOT bubble and are NOT composed: they
+      awc-menu's own open/close events do NOT bubble and are NOT composed: they
       fire on the menu element itself, which is where this binding listens.
       Without it the split button's chevron stays rotated after an outside
       click or an Escape, because the button cannot see a close it did not
-      cause. md-menu-item's mdClick bubbles and is composed, so one listener on
+      cause. awc-menu-item's mdClick bubbles and is composed, so one listener on
       the menu covers every row; the menu closes itself.
     -->
-    <md-menu
+    <awc-menu
       #submitMenu
       id="trade-submit-menu"
       anchor="trade-submit"
@@ -689,18 +689,18 @@ export class EstimatePanelComponent extends ShowcaseComponent {
       (mdClose)="onMenuClose()"
       (mdClick)="requestSubmit('keep')"
     >
-      <md-menu-item
+      <awc-menu-item
         [attr.headline]="t('wealth.trade.submitDuplicate')"
         [attr.supporting-text]="t('wealth.panel.ticket')"
-      ></md-menu-item>
-    </md-menu>
+      ></awc-menu-item>
+    </awc-menu>
 
     <!-- --------------------------------------------------------- confirm -->
     <!--
       Escape and the scrim emit mdCancel as well as mdClose; only mdCancel is
       handled, so a dismissal is not processed twice.
     -->
-    <md-dialog
+    <awc-dialog
       [attr.open]="confirmOpen ? '' : null"
       [attr.headline]="t('wealth.trade.confirm')"
       icon="fact_check"
@@ -713,7 +713,7 @@ export class EstimatePanelComponent extends ShowcaseComponent {
 
       <dl class="dl">
         <div awcFact [label]="t('wealth.table.side')">
-          <md-chip awcChip kind="orderSide" [value]="ticket.side"></md-chip>
+          <awc-chip awcChip kind="orderSide" [value]="ticket.side"></awc-chip>
         </div>
         <div awcFact [label]="t('wealth.table.instrument')">
           {{ instrument ? instrument.name : t('wealth.common.na') }}
@@ -757,11 +757,11 @@ export class EstimatePanelComponent extends ShowcaseComponent {
         aria-label; the component's own default is the English word "Progress".
       -->
       @if (sending) {
-        <md-progress-indicator
+        <awc-progress-indicator
           variant="linear"
           indeterminate
           [attr.label]="t('wealth.trade.submitting')"
-        ></md-progress-indicator>
+        ></awc-progress-indicator>
       }
 
       <!--
@@ -772,16 +772,16 @@ export class EstimatePanelComponent extends ShowcaseComponent {
 
         Cancel stays LIVE while the ticket is in flight, because it is the
         abort, and it is the same abort Escape and the scrim perform. Confirm
-        goes loading, which is not merely cosmetic — md-button counts it as
+        goes loading, which is not merely cosmetic — awc-button counts it as
         disabled — and the events are read through mdClick rather than a native
         (click) because the disabled path calls preventDefault() without
         stopping propagation: the native click would still reach a handler and
         start a second submission over the first.
       -->
-      <md-button slot="actions" variant="text" (mdClick)="abortSend()">
+      <awc-button slot="actions" variant="text" (mdClick)="abortSend()">
         {{ t('wealth.action.cancel') }}
-      </md-button>
-      <md-button
+      </awc-button>
+      <awc-button
         slot="actions"
         variant="filled"
         icon="send"
@@ -789,11 +789,11 @@ export class EstimatePanelComponent extends ShowcaseComponent {
         (mdClick)="confirmSend()"
       >
         {{ t('wealth.action.submit') }}
-      </md-button>
-    </md-dialog>
+      </awc-button>
+    </awc-dialog>
 
     <!-- ------------------------------------------------------------ book -->
-    <md-bottom-sheet
+    <awc-bottom-sheet
       [attr.open]="sheetOpen ? '' : null"
       variant="detached"
       closeable
@@ -825,9 +825,9 @@ export class EstimatePanelComponent extends ShowcaseComponent {
       @if (bookOrders.length === 0) {
         <p class="muted">{{ t('wealth.trade.bookEmpty') }}</p>
       } @else {
-        <md-list [attr.label]="t('wealth.panel.blotter')">
+        <awc-list [attr.label]="t('wealth.panel.blotter')">
           @for (order of bookOrders; track order.id) {
-            <md-list-item
+            <awc-list-item
               lines="3"
               [attr.overline]="order.id"
               [attr.headline]="order.instrumentName"
@@ -842,24 +842,24 @@ export class EstimatePanelComponent extends ShowcaseComponent {
               "
             >
               <span slot="leading">
-                <md-chip awcChip kind="orderSide" [value]="order.side"></md-chip>
+                <awc-chip awcChip kind="orderSide" [value]="order.side"></awc-chip>
               </span>
               <span slot="trailing">
-                <md-chip awcChip kind="orderStatus" [value]="order.status"></md-chip>
+                <awc-chip awcChip kind="orderStatus" [value]="order.status"></awc-chip>
               </span>
-            </md-list-item>
+            </awc-list-item>
           }
-        </md-list>
+        </awc-list>
       }
 
       <!--
         A slotted close element is NOT wired by the sheet — only the built-in
         closeable icon-button is — so this one closes it itself.
       -->
-      <md-button slot="actions" variant="text" (mdClick)="sheetOpen = false">
+      <awc-button slot="actions" variant="text" (mdClick)="sheetOpen = false">
         {{ t('wealth.action.close') }}
-      </md-button>
-    </md-bottom-sheet>
+      </awc-button>
+    </awc-bottom-sheet>
 
     <!-- ---------------------------------------------------------- report -->
     <!--
@@ -868,7 +868,7 @@ export class EstimatePanelComponent extends ShowcaseComponent {
       has gone. Without this handler Angular would still believe it open, and
       the next attribute write would re-show a stale message.
     -->
-    <md-snackbar
+    <awc-snackbar
       class="wealth-snackbar"
       [attr.open]="snackOpen ? '' : null"
       [attr.message]="snackMessage"
@@ -876,7 +876,7 @@ export class EstimatePanelComponent extends ShowcaseComponent {
       closeable
       [attr.dismiss-label]="t('wealth.action.close')"
       (mdClose)="snackOpen = false"
-    ></md-snackbar>
+    ></awc-snackbar>
   `,
 })
 export class TradeTicketComponent
@@ -1152,7 +1152,7 @@ export class TradeTicketComponent
   protected onSubmit(event: Event): void {
     event.preventDefault();
     // The soft-disabled split button stops the pointer path; this stops the
-    // keyboard one. md-number-field calls requestSubmit() on Enter, and
+    // keyboard one. awc-number-field calls requestSubmit() on Enter, and
     // exceedsCash is not a constraint the platform knows anything about.
     if (this.blocked) {
       this.pendingMode = 'clear';

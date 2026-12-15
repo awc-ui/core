@@ -83,7 +83,7 @@ export function initThemeStudio(sheet: HTMLElement) {
     }
     for (const role of seedRoles) {
       const field = get(`[data-role="${role}"]`);
-      const trigger = field.querySelector('md-button')!;
+      const trigger = field.querySelector('awc-button')!;
       const seed = config[`${role}Hex`];
       const hex = seed ?? palette.roles.light[role];
       field.setAttribute('value', hex);

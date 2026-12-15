@@ -89,7 +89,7 @@ import Observation
 final class AWCInteractionStore {
     var radioValues: [String: String] = [:]
     var tabIndices: [String: Int] = [:]
-    /// The accessible names of each md-tabs' tabs (a panel is named by its tab).
+    /// The accessible names of each awc-tabs' tabs (a panel is named by its tab).
     var tabLabels: [String: [String]] = [:]
     /// Authored text by node id (aria-labelledby resolution).
     let labelTexts = AWCLabelTexts()
@@ -112,7 +112,7 @@ public struct AWCNativeScope<Content: View>: View {
 }
 
 extension AWCTheme {
-    /// The theme as forced colours paint md-accordion(+item): foreground roles (on-*, outline*, accent inks) become CanvasText,
+    /// The theme as forced colours paint awc-accordion(+item): foreground roles (on-*, outline*, accent inks) become CanvasText,
     /// backgrounds (surfaces, containers) Canvas, `secondary` (the focus rings, `outline-color: Highlight` in the source)
     /// Highlight, and elevation shadows none.
     func awcForced(_ palette: AWCForcedColorPalette?) -> AWCTheme {

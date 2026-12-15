@@ -15,16 +15,16 @@ import androidx.compose.ui.unit.sp
 import dev.awc.nativeui.charts.chartCssColor
 
 /**
- * The exported `::part()` targets of md-line-chart / md-area-chart / md-bar-chart (header, canvas, empty, loading, footer and
- * the zoom strip: zoom, zoom-slider, zoom-pan, zoom-band and md-slider's zoom-track / zoom-window / zoom-handle),
- * md-pie-chart (header, canvas, center, empty, loading, footer) and md-sparkline (canvas).
+ * The exported `::part()` targets of awc-line-chart / awc-area-chart / awc-bar-chart (header, canvas, empty, loading, footer and
+ * the zoom strip: zoom, zoom-slider, zoom-pan, zoom-band and awc-slider's zoom-track / zoom-window / zoom-handle),
+ * awc-pie-chart (header, canvas, center, empty, loading, footer) and awc-sparkline (canvas).
  */
 enum class AWCChartPart(val part: String) {
     HEADER("header"), CANVAS("canvas"), EMPTY("empty"), LOADING("loading"), FOOTER("footer"), CENTER("center"),
     ZOOM("zoom"), ZOOM_SLIDER("zoom-slider"), ZOOM_PAN("zoom-pan"), ZOOM_BAND("zoom-band"), ZOOM_TRACK("zoom-track"), ZOOM_WINDOW("zoom-window"), ZOOM_HANDLE("zoom-handle");
     companion object { fun of(name: String): AWCChartPart? = entries.firstOrNull { it.part == name } }
 }
-/** The shared sparse part vocabulary (the md-table family's AWCTablePartStyle): a chart part's `::part()` declarations. */
+/** The shared sparse part vocabulary (the awc-table family's AWCTablePartStyle): a chart part's `::part()` declarations. */
 typealias AWCPartStyle = AWCTablePartStyle
 typealias AWCChartPartAppearance = AWCTablePartStyle
 /** A `::part()` rule body (`color:#B71C1C;padding:6px 12px`). */

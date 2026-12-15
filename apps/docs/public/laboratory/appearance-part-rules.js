@@ -1,5 +1,5 @@
 /**
- * `::part()` declarations of a component appearance (fields that are not custom properties, such as md-button's fixed
+ * `::part()` declarations of a component appearance (fields that are not custom properties, such as awc-button's fixed
  * state-layer opacity). The Web preview keeps one stylesheet per styled element in that element's root (document or
  * shadow root); usage examples print the same rules.
  */

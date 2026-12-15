@@ -1,19 +1,19 @@
 /**
  * Four sibling views of ONE household: members, mandate, documents, activity.
  *
- * THIS IS THE LEGITIMATE USE OF `md-tabs` (§7.3). The tabs do not navigate —
+ * THIS IS THE LEGITIMATE USE OF `awc-tabs` (§7.3). The tabs do not navigate —
  * every panel describes the same household from a different angle, the reader
  * may move between them in any order, and the URL does not change. App
  * destinations remain the rail and the bar, which `Shell.tsx` owns and this
  * file never touches.
  *
  * PANELS ARE MOUNTED BEFORE THEY ARE ASKED FOR, but never up front.
- * `md-tab-panels` is explicit that nothing is lazily rendered — inactive panel
+ * `awc-tab-panels` is explicit that nothing is lazily rendered — inactive panel
  * content stays in the DOM — and it tells you to mount expensive content
  * yourself. So the first panel is built with the screen, and the other three
  * are built one at a time during idle periods once it has painted; see
  * `opened` below for what that buys and why the idle wait is the whole point.
- * The panel ELEMENTS are always present, because `md-tab-panels` pairs panels
+ * The panel ELEMENTS are always present, because `awc-tab-panels` pairs panels
  * to tabs BY POSITION and a missing panel would shift every one after it.
  *
  * `sizing="active"` rather than the default `stable`: with `stable` the region
@@ -74,13 +74,13 @@ import {
 /* ------------------------------------------------------------------ shared */
 
 /**
- * An `md-button` that reports through `mdClick`.
+ * An `awc-button` that reports through `mdClick`.
  *
  * §9.1: listen to the component's own event, never the native `click` — the
  * native one fires even when the component's `disabled` / `soft-disabled` /
  * `loading` guard has already suppressed the action. Written as a component
  * because a `ref` is the only way to attach an `md*` listener in React 18, and
- * because an `md-toolbar` wires roving focus over its DIRECT children: a
+ * because an `awc-toolbar` wires roving focus over its DIRECT children: a
  * wrapper element around the button would break that, and this renders none.
  */
 export function ActionButton({
@@ -102,7 +102,7 @@ export function ActionButton({
     onActivate();
   });
   return (
-    <md-button
+    <awc-button
       ref={ref}
       variant={variant}
       size="sm"
@@ -110,14 +110,14 @@ export function ActionButton({
       soft-disabled={softDisabled || undefined}
     >
       {children}
-    </md-button>
+    </awc-button>
   );
 }
 
 /**
  * Initials for a DECORATIVE avatar.
  *
- * `md-avatar` derives initials from `name` itself — but setting `name` also
+ * `awc-avatar` derives initials from `name` itself — but setting `name` also
  * gives the avatar `role="img"` and an `aria-label`, and the row it sits in
  * already announces that same name as its headline. Passing `initials` and
  * leaving `name` / `label` / `alt` empty is the documented way to make the
@@ -193,7 +193,7 @@ export function HouseholdTabs({
   const [active, setActive] = useState(0);
   /*
    * Which panels have been BUILT. A panel in here has its children mounted and
-   * keeps them; one outside it is an empty `md-tab-panel`.
+   * keeps them; one outside it is an empty `awc-tab-panel`.
    *
    * Panels used to render their children only while active, so leaving a tab
    * destroyed its contents and returning rebuilt them. Mounting on first
@@ -258,13 +258,13 @@ export function HouseholdTabs({
    * the mount-on-activation path below is still there and still correct.
    *
    * BUILDING A PANEL WHILE IT IS HIDDEN IS SAFE FOR WHAT IS IN THESE THREE,
-   * and that is a checked claim rather than a hopeful one: `md-accordion-item`
-   * expands with `grid-template-rows: 0fr↔1fr`, and `md-rating` and
-   * `md-tooltip` only measure from a pointer or a show — none of them reads a
-   * box at build time. `md-list-item` is the one that does, for its truncation
+   * and that is a checked claim rather than a hopeful one: `awc-accordion-item`
+   * expands with `grid-template-rows: 0fr↔1fr`, and `awc-rating` and
+   * `awc-tooltip` only measure from a pointer or a show — none of them reads a
+   * box at build time. `awc-list-item` is the one that does, for its truncation
    * tooltip, and it re-runs that from its own ResizeObserver the moment the
    * panel gets a size; it toggles a tooltip's `disabled` and never layout.
-   * `md-organization-chart`, the component that would have to be argued about,
+   * `awc-organization-chart`, the component that would have to be argued about,
    * is in panel 0 and is never warmed — it is built with the screen, in the
    * panel the reader is already looking at.
    */
@@ -301,9 +301,9 @@ export function HouseholdTabs({
         English and more of them in a longer language. Every tab carries an icon
         — M3 forbids mixing icon+text tabs with text-only ones in the same set.
         `variant` and `active` are stamped onto the children by the strip, and
-        `md-tabs` has no `density` prop, so none of the three appears below.
+        `awc-tabs` has no `density` prop, so none of the three appears below.
       */}
-      <md-tabs
+      <awc-tabs
         ref={tabsRef}
         id="household-tabs"
         aria-label={t('wealth.nav.household')}
@@ -311,7 +311,7 @@ export function HouseholdTabs({
         tab-width="auto"
       >
         {tabs.map((tab) => (
-          <md-tab
+          <awc-tab
             key={tab.labelKey}
             label={t(tab.labelKey)}
             icon={tab.icon}
@@ -319,10 +319,10 @@ export function HouseholdTabs({
             badge={tab.badge}
           />
         ))}
-      </md-tabs>
+      </awc-tabs>
 
-      <md-tab-panels for="household-tabs" sizing="active">
-        <md-tab-panel>
+      <awc-tab-panels for="household-tabs" sizing="active">
+        <awc-tab-panel>
           {opened.has(0) ? (
             <MembersPanel
               household={household}
@@ -334,9 +334,9 @@ export function HouseholdTabs({
               onNotify={onNotify}
             />
           ) : null}
-        </md-tab-panel>
+        </awc-tab-panel>
 
-        <md-tab-panel>
+        <awc-tab-panel>
           {opened.has(1) ? (
             <MandatePanel
               household={household}
@@ -352,12 +352,12 @@ export function HouseholdTabs({
               }}
             />
           ) : null}
-        </md-tab-panel>
+        </awc-tab-panel>
 
-        <md-tab-panel>{opened.has(2) ? <DocumentsPanel proposals={proposals} /> : null}</md-tab-panel>
+        <awc-tab-panel>{opened.has(2) ? <DocumentsPanel proposals={proposals} /> : null}</awc-tab-panel>
 
-        <md-tab-panel>{opened.has(3) ? <ActivityPanel activity={activity} /> : null}</md-tab-panel>
-      </md-tab-panels>
+        <awc-tab-panel>{opened.has(3) ? <ActivityPanel activity={activity} /> : null}</awc-tab-panel>
+      </awc-tab-panels>
     </div>
   );
 }
@@ -481,7 +481,7 @@ function MembersPanel({
   return (
     <div className="stack">
       <div className="grid-wide">
-        <md-organization-chart
+        <awc-organization-chart
           ref={chartRef}
           class="table-host"
           selection-mode="single"
@@ -495,12 +495,12 @@ function MembersPanel({
           collapse-label={t('action.collapse')}
         >
           <div slot="empty">{t('wealth.empty.clients')}</div>
-        </md-organization-chart>
+        </awc-organization-chart>
 
         <NodeDetail id={focusId} household={household} />
       </div>
 
-      <md-divider />
+      <awc-divider />
 
       <div className="row row--between">
         <h3 className="panel__title">{t('wealth.panel.members')}</h3>
@@ -538,16 +538,16 @@ function MembersPanel({
         `selection-mode` — the checkbox IS the selection here, and a listbox
         mode would put a second, competing selected state on the row itself.
       */}
-      <md-list ref={listRef} label={t('wealth.panel.members')} interaction-mode="multi-action">
+      <awc-list ref={listRef} label={t('wealth.panel.members')} interaction-mode="multi-action">
         {members.map((client) => (
-          <md-list-item
+          <awc-list-item
             key={client.id}
             headline={client.name}
             overline={t(client.roleKey)}
             /*
              * THE KYC STATE IS IN THE SUPPORTING TEXT, not in a trailing chip,
              * and that is a layout decision made by looking at the rendered
-             * row. `md-list-item` lays its trailing slot out as a column, so a
+             * row. `awc-list-item` lays its trailing slot out as a column, so a
              * chip pair plus the two controls became three stacked lines and a
              * 140px row. The trailing edge is for CONTROLS (§7.2 pairs the row
              * with a checkbox, a switch or an icon button); the facts belong in
@@ -558,15 +558,15 @@ function MembersPanel({
             )} · ${t(client.kycStatusKey)}`}
             lines="3"
           >
-            {/* The avatar + corner dot pattern from `md-status-dot`'s manual:
+            {/* The avatar + corner dot pattern from `awc-status-dot`'s manual:
                 the dot positions itself absolutely, so it needs a positioned
                 ancestor, and `.badge-anchor` is the one this app already has.
                 Both are decorative — the headline carries the name and the
                 supporting text carries the KYC state in words, so the dot's
                 colour repeats it rather than being its only carrier. */}
             <span slot="leading" className="badge-anchor">
-              <md-avatar initials={initialsOf(client.name)} size="small" />
-              <md-status-dot shape="circle" state={kycDot[client.kycStatus]} size="small" />
+              <awc-avatar initials={initialsOf(client.name)} size="small" />
+              <awc-status-dot shape="circle" state={kycDot[client.kycStatus]} size="small" />
             </span>
 
             {/* ONE trailing element holding two controls, not two trailing
@@ -575,23 +575,23 @@ function MembersPanel({
                 `.row` they sit side by side and each keeps its own tab stop,
                 because both are still light-DOM elements. */}
             <span slot="trailing" className="row">
-              <md-icon-button
+              <awc-icon-button
                 data-id={client.id}
                 icon="mail"
                 aria-label={`${t('wealth.action.contact')} — ${client.name}`}
               />
-              {/* `md-checkbox` renders no slot at all, so a label cannot be
+              {/* `awc-checkbox` renders no slot at all, so a label cannot be
                   slotted into it — `aria-label` is the only accessible name a
                   checkbox inside a row can have. */}
-              <md-checkbox
+              <awc-checkbox
                 data-id={client.id}
                 checked={selected.includes(client.id)}
                 aria-label={client.name}
               />
             </span>
-          </md-list-item>
+          </awc-list-item>
         ))}
-      </md-list>
+      </awc-list>
     </div>
   );
 }
@@ -608,9 +608,9 @@ function MembersPanel({
  */
 function NodeDetail({ id, household }: { id: string; household: Household }) {
   return (
-    <md-card variant="outlined" full-width class="surface-card fact-card">
+    <awc-card variant="outlined" full-width class="surface-card fact-card">
       <NodeDetailBody id={id} household={household} />
-    </md-card>
+    </awc-card>
   );
 }
 
@@ -732,18 +732,18 @@ function NodeDetailBody({ id, household }: { id: string; household: Household })
 /**
  * The mandate: its terms as facts, its clauses as an accordion.
  *
- * `md-accordion` and not a second tab strip — these are independent sections a
+ * `awc-accordion` and not a second tab strip — these are independent sections a
  * reader opens on demand, which is §5.5's "progressive disclosure of sections",
  * where tabs are peer views of one thing. `exclusive` is off, because comparing
  * the fee clause against the rebalancing clause means having both open, and
  * `heading-level="3"` puts the clause headers under the panel's own `h2`
- * (`md-accordion-item` renders a REAL `<h3>`, not an ARIA role).
+ * (`awc-accordion-item` renders a REAL `<h3>`, not an ARIA role).
  *
- * THE RATING IS A CONTROL, NOT A READOUT. `md-rating` is §5.3's "subjective
+ * THE RATING IS A CONTROL, NOT A READOUT. `awc-rating` is §5.3's "subjective
  * score", and the score an advisor records at a review is exactly that — it is
  * not in the fixture, because it is a judgement made here rather than a fact
  * about the book. It gates the review action through `soft-disabled` plus an
- * `md-tooltip` (§9.2: keep a contextually-unavailable control focusable and say
+ * `awc-tooltip` (§9.2: keep a contextually-unavailable control focusable and say
  * what is missing, rather than dropping it out of the tab order in silence).
  */
 function MandatePanel({
@@ -768,7 +768,7 @@ function MandatePanel({
   const t = useT();
   const ratingRef = useRef<HTMLElement | null>(null);
 
-  // `md-rating`'s `mdChange` carries the value itself, not an object.
+  // `awc-rating`'s `mdChange` carries the value itself, not an object.
   useCustomEvent<CustomEvent<number>>(ratingRef, 'mdChange', (event) => onScore(event.detail));
 
   /*
@@ -810,8 +810,8 @@ function MandatePanel({
         </Fact>
       </dl>
 
-      <md-accordion variant="outlined" heading-level="3" default-expanded="0">
-        <md-accordion-item headline={t('wealth.table.strategy')} icon="pie_chart">
+      <awc-accordion variant="outlined" heading-level="3" default-expanded="0">
+        <awc-accordion-item headline={t('wealth.table.strategy')} icon="pie_chart">
           <div className="stack">
             {/*
               THREE LABELLED FACTS, not a bare row of chips.
@@ -850,9 +850,9 @@ function MandatePanel({
               ))}
             </dl>
           </div>
-        </md-accordion-item>
+        </awc-accordion-item>
 
-        <md-accordion-item headline={t('wealth.table.fee')} icon="receipt_long">
+        <awc-accordion-item headline={t('wealth.table.fee')} icon="receipt_long">
           <dl className="dl">
             <Fact label={t('wealth.table.fee')}>
               {t('wealth.unit.bps', { value: t.formatNumber(portfolio.feeBps) })}
@@ -870,9 +870,9 @@ function MandatePanel({
               <Signed value={portfolio.unrealisedPlPct} kind="percent" />
             </Fact>
           </dl>
-        </md-accordion-item>
+        </awc-accordion-item>
 
-        <md-accordion-item headline={t('wealth.panel.rebalance')} icon="balance">
+        <awc-accordion-item headline={t('wealth.panel.rebalance')} icon="balance">
           <dl className="dl">
             <Fact label={t('wealth.table.lastRebalance')}>
               <DateText value={portfolio.lastRebalanceDate} />
@@ -887,9 +887,9 @@ function MandatePanel({
               <Num value={breachCount} />
             </Fact>
           </dl>
-        </md-accordion-item>
+        </awc-accordion-item>
 
-        <md-accordion-item headline={t('wealth.table.riskProfile')} icon="shield">
+        <awc-accordion-item headline={t('wealth.table.riskProfile')} icon="shield">
           <div className="stack">
             <dl className="dl">
               <Fact label={t('wealth.kpi.maxDrawdown')}>
@@ -908,7 +908,7 @@ function MandatePanel({
               {/* Two hooks on one element: the event listener and the function
                   prop. Both refs are assigned from one callback ref rather than
                   duplicating the element. */}
-              <md-rating
+              <awc-rating
                 ref={(node: HTMLElement | null) => {
                   ratingRef.current = node;
                   labelRef.current = node;
@@ -927,7 +927,7 @@ function MandatePanel({
                   recorded the button is live, and an explanation of why it is
                   off would be a lie. A tooltip is a DESCRIPTION and never a
                   name — the button's own label is its name. */}
-              <md-tooltip text={t('wealth.table.riskTolerance')} disabled={score > 0 || undefined}>
+              <awc-tooltip text={t('wealth.table.riskTolerance')} disabled={score > 0 || undefined}>
                 <ActionButton
                   icon="task_alt"
                   variant="tonal"
@@ -936,12 +936,12 @@ function MandatePanel({
                 >
                   {t('wealth.action.review')}
                 </ActionButton>
-              </md-tooltip>
+              </awc-tooltip>
               {reviewed ? <span className="muted">{t('wealth.activity.review-completed')}</span> : null}
             </div>
           </div>
-        </md-accordion-item>
-      </md-accordion>
+        </awc-accordion-item>
+      </awc-accordion>
     </div>
   );
 }
@@ -953,9 +953,9 @@ function MandatePanel({
  *
  * A proposal IS the document in this domain — a draft advice paper moving
  * through five review steps — so this list is `getProposalsFor()` and not a
- * second, invented entity. `md-list` rather than a table (§5.5: a short
+ * second, invented entity. `awc-list` rather than a table (§5.5: a short
  * vertical set of records), rows are `type="text"`, and the drill is the
- * trailing `md-icon-button`: routing from the icon button's own `mdClick`
+ * trailing `awc-icon-button`: routing from the icon button's own `mdClick`
  * keeps the navigation in the SPA, where a row-level `href` would hand it to
  * `window.location` and reload the whole application.
  */
@@ -975,14 +975,14 @@ function DocumentsPanel({ proposals }: { proposals: Proposal[] }) {
   }
 
   return (
-    <md-list
+    <awc-list
       ref={listRef}
       label={t('wealth.kpi.proposals')}
       interaction-mode="multi-action"
       list-style="segmented"
     >
       {proposals.map((proposal) => (
-        <md-list-item
+        <awc-list-item
           key={proposal.id}
           headline={t(proposal.typeKey)}
           overline={proposal.id}
@@ -999,15 +999,15 @@ function DocumentsPanel({ proposals }: { proposals: Proposal[] }) {
           <span slot="trailing" className="row">
             <ProposalTypeChip type={proposal.type} />
             <ProposalStatusChip status={proposal.status} />
-            <md-icon-button
+            <awc-icon-button
               data-id={proposal.id}
               icon="open_in_new"
               aria-label={`${t('wealth.action.review')} — ${proposal.id}`}
             />
           </span>
-        </md-list-item>
+        </awc-list-item>
       ))}
-    </md-list>
+    </awc-list>
   );
 }
 
@@ -1022,9 +1022,9 @@ function ActivityPanel({ activity }: { activity: Activity[] }) {
   }
 
   return (
-    <md-list label={t('wealth.panel.activity')}>
+    <awc-list label={t('wealth.panel.activity')}>
       {activity.map((entry) => (
-        <md-list-item
+        <awc-list-item
           key={entry.id}
           headline={t(entry.actionKey)}
           overline={`${t(entry.targetTypeKey)} · ${entry.targetLabel}`}
@@ -1038,8 +1038,8 @@ function ActivityPanel({ activity }: { activity: Activity[] }) {
           <span slot="trailing-supporting-text">
             <DateText value={entry.date} style="short" />
           </span>
-        </md-list-item>
+        </awc-list-item>
       ))}
-    </md-list>
+    </awc-list>
   );
 }

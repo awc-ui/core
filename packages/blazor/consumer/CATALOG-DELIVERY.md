@@ -10,7 +10,7 @@ From the repository root, using an already packed candidate:
 
 ```sh
 python3 packages/blazor/consumer/run-catalog.py \
-  --package /absolute/path/to/AWCUI.Blazor.1.3.2.nupkg \
+  --package /absolute/path/to/AWCUI.Blazor.2.0.0.nupkg \
   --browser-engine chromium --browser-engine firefox --browser-engine webkit
 ```
 

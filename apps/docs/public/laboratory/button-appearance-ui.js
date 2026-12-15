@@ -47,13 +47,13 @@ export function createButtonAppearanceUI({ getState, onChange }) {
       const unavailable = profile.fields.length - available.size;
       host.innerHTML = `<div class="appearance-intro"><h3>Appearance</h3><p>${web && unavailable ? `${available.size} styles are available in this Web version. ${unavailable} additional styles are unavailable on the Web.` : 'Style this component in the selected preview.'}</p></div>
         <p class="prop-note appearance-editor-note">Applies to this component. Leave a field blank to use its default style.</p>
-        <div class="appearance-groups">${profile.groups.map(([title, fields], index) => `<md-accordion-item headline="${title}" heading-level="4" density="-3"${index === 0 ? ' expanded' : ''}><div class="appearance-fields">${fields.map(name => {
+        <div class="appearance-groups">${profile.groups.map(([title, fields], index) => `<awc-accordion-item headline="${title}" heading-level="4" density="-3"${index === 0 ? ' expanded' : ''}><div class="appearance-fields">${fields.map(name => {
           const field = descriptors.get(name);
           const disabled = !available.has(name);
           const hint = disabled ? 'Unavailable in this Web version.' : field.hint || (field.kind === 'color' ? 'Hex color, for example #6750A4.' : `${field.min}–${field.max}${/Opacity|Weight/.test(name) ? '' : ['fontSize', 'lineHeight', 'letterSpacing'].includes(name) ? ' px / pt / sp' : ' px / pt / dp'}.`);
-          return `<md-text-field id="appearance-${name}" data-appearance-field="${name}" label="${escape(field.label)}" aria-label="${escape(field.label)}" supporting-text="${escape(hint)}"${disabled ? ' disabled aria-disabled="true"' : ''} type="text" inputmode="${field.kind === 'number' ? 'decimal' : 'text'}" variant="outlined" density="-3" clearable="internal"></md-text-field>`;
-        }).join('')}</div></md-accordion-item>`).join('')}</div>
-        <md-button id="appearance-reset" variant="text" size="xs" icon="restart_alt" full-width>Reset style</md-button>
+          return `<awc-text-field id="appearance-${name}" data-appearance-field="${name}" label="${escape(field.label)}" aria-label="${escape(field.label)}" supporting-text="${escape(hint)}"${disabled ? ' disabled aria-disabled="true"' : ''} type="text" inputmode="${field.kind === 'number' ? 'decimal' : 'text'}" variant="outlined" density="-3" clearable="internal"></awc-text-field>`;
+        }).join('')}</div></awc-accordion-item>`).join('')}</div>
+        <awc-button id="appearance-reset" variant="text" size="xs" icon="restart_alt" full-width>Reset style</awc-button>
         <p class="prop-note appearance-boundary">${escape(profile.note)}</p>`;
       host.querySelector('#appearance-reset').addEventListener('mdClick', () => {
         getState()[profile.key] = Object.fromEntries(Object.entries(values()).filter(([name]) => !available.has(name)));

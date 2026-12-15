@@ -32,7 +32,7 @@ private val SnackbarFont=FontFamily(Font(R.font.awc_roboto_regular,FontWeight.No
     // Without an AWCSnackbarScope there is no viewport to present in: like the SwiftUI renderer, nothing is shown
     // (instead of failing composition in a generic AWCComponent tree).
     val registry=LocalNativeSnackbarRegistry.current ?: run {
-        LaunchedEffect(Unit) { android.util.Log.w("AWCSnackbar","md-snackbar needs AWCSnackbarScope covering the viewport; rendering nothing.") }
+        LaunchedEffect(Unit) { android.util.Log.w("AWCSnackbar","awc-snackbar needs AWCSnackbarScope covering the viewport; rendering nothing.") }
         return
     }
     val controller=LocalAWCSnackbarController.current
@@ -49,7 +49,7 @@ private val SnackbarFont=FontFamily(Font(R.font.awc_roboto_regular,FontWeight.No
         state.emit={name,detail->
             @Suppress("UNCHECKED_CAST")
             val payload=(detail as? Map<String,AWCValue>) ?: emptyMap()
-            dispatchNativeAction(AWCActionEvent(name,"md-snackbar",payload,
+            dispatchNativeAction(AWCActionEvent(name,"awc-snackbar",payload,
                 targetID=actionTarget?.id ?: targetID,rawDetail=detail),actions,actionTarget?.listeners?.invoke().orEmpty())
             latestEmit.value(name,detail)
         }
@@ -158,7 +158,7 @@ private fun snackbarSpacing(p:Props,tokens:Map<String,String>):SnackbarSpacing {
         }.then(if(visible) Modifier.semantics {
             liveRegion=if(p.str("politeness","polite")=="assertive") LiveRegionMode.Assertive else LiveRegionMode.Polite
             isTraversalGroup=true
-        }.inspectAWCNode(inspection,"","md-snackbar",rootMetrics) else Modifier.clearAndSetSemantics {}),content={
+        }.inspectAWCNode(inspection,"","awc-snackbar",rootMetrics) else Modifier.clearAndSetSemantics {}),content={
             SnackbarSurface(p,a,if(forced) parts+(AWCSnackbarPart.Surface to surfacePart.copy(borderWidth=1.0)) else parts,spacing,d,viewportWidth,font,rootFont,zero,style,slots,slot,inspection.takeIf { visible },
                 Modifier.snackbarShadow(shape).background(container,shape)
                     .then(if(forced) Modifier.border(1.dp,colors.onSurface,shape) else if((surfacePart.borderWidth ?: 0.0)>0) Modifier.border(surfacePart.borderWidth!!.dp,surfacePart.borderColor?.let(::statusDotColor) ?: message,shape) else Modifier)
@@ -224,7 +224,7 @@ private fun snackbarSpacing(p:Props,tokens:Map<String,String>):SnackbarSpacing {
                 if(p.str("action").isNotEmpty()) {
                     val paint=actionColor.toSnackbarHex()
                     AWCButtonAppearanceScope(AWCButtonAppearance(labelColor=paint,iconColor=paint,stateLayerColor=paint)) {
-                        AWCComponent("md-button",mapOf("variant" to "text","size" to "sm","label" to p.str("action")),
+                        AWCComponent("awc-button",mapOf("variant" to "text","size" to "sm","label" to p.str("action")),
                             onEvent={name,_->if(name=="mdClick") state.action()})
                     }
                 }
@@ -236,7 +236,7 @@ private fun snackbarSpacing(p:Props,tokens:Map<String,String>):SnackbarSpacing {
                     val size=max(32.0,40+4*d).coerceAtMost(2400.0);val icon=max(18.0,24+d).coerceAtMost(2400.0)
                     AWCIconButtonAppearanceScope(AWCIconButtonAppearance(iconColor=(iconPart.color?.let(::statusDotColor) ?: closeColor).toSnackbarHex(),width=size,height=size,iconSize=icon)) {
                         CompositionLocalProvider(LocalAWCForwardedIconAppearance provides iconPart,LocalAWCForwardedIconInspection provides inspection?.let { it to "close-icon" }) {
-                            AWCComponent("md-icon-button",mapOf("variant" to "standard","icon" to "close","aria-label" to p.str("dismissLabel","Dismiss")),
+                            AWCComponent("awc-icon-button",mapOf("variant" to "standard","icon" to "close","aria-label" to p.str("dismissLabel","Dismiss")),
                                 onEvent={name,_->if(name=="mdClick") state.requestClose()})
                         }
                     }

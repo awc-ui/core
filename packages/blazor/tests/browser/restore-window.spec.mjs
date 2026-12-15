@@ -25,18 +25,18 @@ scenario('the early restore window preserves the prerendered host across tasks a
       await page.route('**/restore-window-fixture', route => route.fulfill({
         contentType: 'text/html',
         body: `<!doctype html><head>${compat}<script type="module" src="${early}"></script></head>
-          <awc-shell id="original" data-awc-id="${'a'.repeat(32)}" data-awc-kind="md-text-field"
-              data-awc-mode="shell" data-awc-restore="${autoHint}"><label>Retained label</label><md-text-field value="retained"></md-text-field></awc-shell>
-          <awc-shell id="unclaimed" data-awc-id="${'b'.repeat(32)}" data-awc-kind="md-text-field"
-              data-awc-mode="shell" data-awc-restore="${serverHint}"><md-text-field></md-text-field></awc-shell>`,
+          <awc-shell id="original" data-awc-id="${'a'.repeat(32)}" data-awc-kind="awc-text-field"
+              data-awc-mode="shell" data-awc-restore="${autoHint}"><label>Retained label</label><awc-text-field value="retained"></awc-text-field></awc-shell>
+          <awc-shell id="unclaimed" data-awc-id="${'b'.repeat(32)}" data-awc-kind="awc-text-field"
+              data-awc-mode="shell" data-awc-restore="${serverHint}"><awc-text-field></awc-text-field></awc-shell>`,
       }));
       await page.goto('/restore-window-fixture');
       await page.waitForFunction(() => customElements.get('awc-shell'), undefined, { timeout: 10_000 });
       await page.evaluate(async () => {
         const compatibility = JSON.parse(document.querySelector('meta[name="awc-compat"]').content);
-        await import(new URL(`_content/Awc.Blazor/v/${compatibility.library}/core/components/md-text-field.js`, document.baseURI).href);
+        await import(new URL(`_content/Awc.Blazor/v/${compatibility.library}/core/components/awc-text-field.js`, document.baseURI).href);
       });
-      await expect(page.locator('#original md-text-field input')).toHaveValue('retained');
+      await expect(page.locator('#original awc-text-field input')).toHaveValue('retained');
       // Keep async work separate from CDP result collection: Chromium can lose
       // the evaluation promise even after the restore completed successfully.
       await page.evaluate(() => {
@@ -51,9 +51,9 @@ scenario('the early restore window preserves the prerendered host across tasks a
           const assets = new URL(`_content/Awc.Blazor/v/${compatibility.library}/`, document.baseURI);
           const first = document.getElementById('original');
           const unclaimed = document.getElementById('unclaimed');
-          const originalHost = first.querySelector('md-text-field');
+          const originalHost = first.querySelector('awc-text-field');
           const originalLabel = first.querySelector('label');
-          const unclaimedHost = unclaimed.querySelector('md-text-field');
+          const unclaimedHost = unclaimed.querySelector('awc-text-field');
           const originalRoot = originalHost.shadowRoot;
           const originalEditor = originalRoot.querySelector('input');
           originalEditor.focus();
@@ -71,7 +71,7 @@ scenario('the early restore window preserves the prerendered host across tasks a
           function destination(id, locator) {
             const shell = document.createElement('awc-shell');
             shell.setAttribute('data-awc-id', id);
-            shell.setAttribute('data-awc-kind', 'md-text-field');
+            shell.setAttribute('data-awc-kind', 'awc-text-field');
             shell.setAttribute('data-awc-mode', 'shell');
             shell.setAttribute('data-awc-attach', locator);
             document.body.append(shell);
@@ -80,7 +80,7 @@ scenario('the early restore window preserves the prerendered host across tasks a
           const owner = destination(ownerId, firstLocator);
           const duplicate = destination(ownerId, duplicateLocator);
           const abandonedDestination = destination(unclaimedId, '1'.repeat(32));
-          const abandonedReleased = abandonedDestination.querySelector('md-text-field') !== unclaimedHost;
+          const abandonedReleased = abandonedDestination.querySelector('awc-text-field') !== unclaimedHost;
           const messages = [];
           const dotnet = { async invokeMethodAsync(method, json) { messages.push([method, JSON.parse(json)]); } };
           const connected = JSON.stringify({
@@ -101,7 +101,7 @@ scenario('the early restore window preserves the prerendered host across tasks a
 
           return {
             primary, rejected, traffic, abandonedReleased,
-            sameHost: owner.querySelector('md-text-field') === originalHost,
+            sameHost: owner.querySelector('awc-text-field') === originalHost,
             sameRoot: !!originalRoot && originalHost.shadowRoot === originalRoot,
             sameLabel: owner.querySelector('label') === originalLabel,
             duplicateStayedEmpty: duplicate.childNodes.length === 0,
@@ -123,7 +123,7 @@ scenario('the early restore window preserves the prerendered host across tasks a
       });
       const current = page.locator(`awc-shell[data-awc-attach="${'e'.repeat(32)}"]`);
       await expect(current).toHaveAttribute('data-awc-ready', /\battached\b/);
-      const editor = current.locator('md-text-field input');
+      const editor = current.locator('awc-text-field input');
       await expect(editor).toBeFocused();
       expect(await editor.evaluate(node => [node.selectionStart, node.selectionEnd, node.selectionDirection]))
         .toEqual([1, 3, 'backward']);

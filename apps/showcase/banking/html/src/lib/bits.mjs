@@ -127,19 +127,19 @@ export function signed(t, value, { kind = 'money', currency = 'EUR', compact = f
  * A count, as a small chip.
  *
  * This is what goes in a KPI tile's `trailing` slot and beside a panel title —
- * NOT `md-badge`. A badge has to sit on a host it can overlap, and dropped into
+ * NOT `awc-badge`. A badge has to sit on a host it can overlap, and dropped into
  * a card's foot it anchors to the card's corner and is clipped in half. A chip
  * is a standalone element that takes its own space, which is what a count in a
  * row of facts actually is.
  */
 export function count(t, value, { color = 'primary', attributes = {} } = {}) {
-  return html`<md-chip${attrs({
+  return html`<awc-chip${attrs({
     ...attributes,
     variant: 'assist',
     appearance: 'outlined',
     color,
     label: t.formatNumber(value, { maximumFractionDigits: 0 }),
-  })}></md-chip>`;
+  })}></awc-chip>`;
 }
 
 /** A plain number: a quantity, a count, a basis-point figure. */
@@ -243,13 +243,13 @@ export function highlight(text, query) {
  *   `trendLabels` — tooltip x labels, month ends, already formatted
  *   `trendFormat` — 'currency' | 'percent' | 'number', resolved by the client
  *   `trailing`    — a small node at the end of the foot row: a chip, a dot, a
- *                   `count()`. NOT a bare `md-badge` — a badge anchors against
+ *                   `count()`. NOT a bare `awc-badge` — a badge anchors against
  *                   the nearest positioned ancestor and is clipped by the
  *                   card's own overflow.
  */
 export function kpiTile(t, { label, value, hint, trend, trendLabels, trendFormat = 'currency', color = 'primary', trailing }) {
   const hasTrend = Array.isArray(trend) && trend.length > 1;
-  return html`<md-card variant="filled" full-width>
+  return html`<awc-card variant="filled" full-width>
     <div class="kpi">
       <p class="kpi__label">${label}</p>
       <p class="kpi__value">${value}</p>
@@ -273,7 +273,7 @@ export function kpiTile(t, { label, value, hint, trend, trendLabels, trendFormat
         ? html`<div class="kpi__foot"><span>${hint}</span>${trailing}</div>`
         : null}
     </div>
-  </md-card>`;
+  </awc-card>`;
 }
 
 /* ------------------------------------------------------------------ chips */
@@ -288,13 +288,13 @@ export function kpiTile(t, { label, value, hint, trend, trendLabels, trendFormat
  * and this resolves it through the kit's `status.ts` — never a colour by hand.
  */
 export function stateChip(t, { labelKey, color, icon, appearance = 'outlined' }) {
-  return html`<md-chip${attrs({
+  return html`<awc-chip${attrs({
     variant: 'assist',
     appearance,
     color,
     icon,
     label: t(labelKey),
-  })}></md-chip>`;
+  })}></awc-chip>`;
 }
 
 export const categoryChip = (t, category) =>
@@ -338,12 +338,12 @@ export const tradeStatusChip = (t, status) =>
  * and putting it through the dictionary would invite someone to localise it.
  */
 export function currencyChip(currency) {
-  return html`<md-chip${attrs({
+  return html`<awc-chip${attrs({
     variant: 'assist',
     appearance: 'outlined',
     color: 'secondary',
     label: currency,
-  })}></md-chip>`;
+  })}></awc-chip>`;
 }
 
 /* ------------------------------------------------------------- money bits */
@@ -378,7 +378,7 @@ export function flow(t, value, { currency = 'EUR', compact = false, attributes =
  *
  * `showDate` is false inside a day group, where the heading already states it.
  *
- * NO STATUS DOT: `md-status-dot` anchors absolutely to a positioned parent's
+ * NO STATUS DOT: `awc-status-dot` anchors absolutely to a positioned parent's
  * bottom-end corner, which lands across the last two digits of a currency
  * figure. `data-status` on the row drives the treatment from `app.css`.
  */
@@ -386,7 +386,7 @@ export function statementRow(t, txn, { showDate = true } = {}) {
   const meta = [t(txn.typeKey), t(txn.categoryKey)];
   if (txn.status !== 'completed') meta.push(t(txn.statusKey));
 
-  return html`<md-list-item${attrs({
+  return html`<awc-list-item${attrs({
     /* The record id, for the client enhancements. Not `value`: that is a
        component prop the parity fingerprint compares, and the four SPA builds
        set it on no statement row. */
@@ -402,18 +402,18 @@ export function statementRow(t, txn, { showDate = true } = {}) {
       <span class="txn-row__amount">${flow(t, txn.amount, { currency: txn.currency })}</span>
       ${txn.currency === 'EUR' ? null : html`<span class="muted">${flow(t, txn.amountEur)}</span>`}
     </span>
-  </md-list-item>`;
+  </awc-list-item>`;
 }
 
 /**
  * A fraction against a cap, as a labelled linear meter.
  *
- * `md-meter` is for a read-only value in a known range — a funded percentage,
+ * `awc-meter` is for a read-only value in a known range — a funded percentage,
  * a weight, a coverage ratio. It is NOT a progress indicator: nothing here is
  * loading. The bar is clamped into 0…`max`; the text keeps the real value.
  */
 export function ratioMeter(t, { label, fraction, color, max = 1, thickness = 10 }) {
-  return html`<md-meter${attrs({
+  return html`<awc-meter${attrs({
     value: Math.max(0, Math.min(max, fraction)) * 100,
     min: '0',
     max: max * 100,
@@ -423,7 +423,7 @@ export function ratioMeter(t, { label, fraction, color, max = 1, thickness = 10 
     'show-label': true,
     'show-value': true,
     'value-text': t.formatPercent(fraction, { maximumFractionDigits: 1 }),
-  })}></md-meter>`;
+  })}></awc-meter>`;
 }
 
 /**

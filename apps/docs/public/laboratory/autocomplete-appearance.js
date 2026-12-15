@@ -1,8 +1,8 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// md-autocomplete in the Laboratory: its eleven typed hooks, retained property updates and the method wire contract.
+// awc-autocomplete in the Laboratory: its eleven typed hooks, retained property updates and the method wire contract.
 // Field order follows the native initializers (Swift requires labelled arguments in order). Lengths are px (points on
-// SwiftUI, dp on Android); colours #RRGGBB or #RRGGBBAA. The inner md-text-field and the md-menu popup keep their own
+// SwiftUI, dp on Android); colours #RRGGBB or #RRGGBBAA. The inner awc-text-field and the awc-menu popup keep their own
 // registry entries (textFieldAppearance / menuAppearance style the composed field and listbox).
 const ac = (name, label, suffix, kind) => appearanceField('autocomplete', name, label, suffix, kind);
 export const AUTOCOMPLETE_APPEARANCE_FIELDS = Object.freeze([
@@ -42,7 +42,7 @@ export function validAutocompleteOption(option) {
 /** A data array of at most 1000 option inits (the native lists are not virtualized). */
 export const validAutocompleteOptions = value => Array.isArray(value) && value.length <= 1000 && Reflect.ownKeys(value).length === value.length + 1
   && value.every((option, index) => dataValue(value, String(index)) && validAutocompleteOption(option));
-/** True when `value` is a valid retained update of md-autocomplete `key` (the source property types). */
+/** True when `value` is a valid retained update of awc-autocomplete `key` (the source property types). */
 export function validAutocompleteUpdate(key, value) {
   if (!AUTOCOMPLETE_UPDATE_PROPERTIES.includes(key)) return false;
   if (BOOLEANS.has(key)) return typeof value === 'boolean';
@@ -66,7 +66,7 @@ export function validAutocompleteUpdate(key, value) {
 // synchronous through AWCAutocompleteController; getLabels returns { value: label } as { awcAutocompleteLabels } ----
 export const AUTOCOMPLETE_METHODS = Object.freeze(['focusInput', 'showMenu', 'closeMenu', 'loadOptions', 'getLabels', 'getValidity',
   'checkValidity', 'reportValidity', 'setCustomValidity']);
-export const nativeAutocompleteMethod = (tag, method) => tag === 'md-autocomplete' && AUTOCOMPLETE_METHODS.includes(method);
+export const nativeAutocompleteMethod = (tag, method) => tag === 'awc-autocomplete' && AUTOCOMPLETE_METHODS.includes(method);
 export function autocompleteMethodArguments(tag, method, args) {
   const fail = message => { throw Object.assign(new Error(message), { code: 'INVALID_METHOD' }); };
   switch (method) {

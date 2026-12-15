@@ -56,7 +56,7 @@ private struct AWCFabMenuItemSurface:View {
             .frame(minHeight:m.height)
             .background {
                 shape.fill(fill).animation(motion,value:fill)
-                    .overlay {shape.fill(ink).opacity(alpha).animation(motion,value:alpha).awcInspect(nodeID:style.id,part:"state-layer",name:"md-fab-menu-item ::part(state-layer)")}
+                    .overlay {shape.fill(ink).opacity(alpha).animation(motion,value:alpha).awcInspect(nodeID:style.id,part:"state-layer",name:"awc-fab-menu-item ::part(state-layer)")}
                     .overlay {AWCNativeButtonRipple(pressed:pressed,nativePressed:!style.disabled && style.nativePressed,nativeActivation:style.activation,color:ink,origin:origin).opacity(style.disabled ? 0:1)}
             }
             .clipShape(shape).contentShape(shape)
@@ -66,7 +66,7 @@ private struct AWCFabMenuItemSurface:View {
             .onHover{hovered=$0}
             .onChange(of:pressed){_,down in if down {style.pointerPressed()}}
             .modifier(AWCFabMenuItemDisabledPress(style:style,pressed:rawPressed,held:held))
-            .awcInspect(nodeID:style.id,name:"md-fab-menu-item"){_ in
+            .awcInspect(nodeID:style.id,name:"awc-fab-menu-item"){_ in
                 ["padding":[0,.number(Double(direction == .rightToLeft ? m.start:m.end)),0,.number(Double(direction == .rightToLeft ? m.end:m.start))],
                  "border":[0,0,0,0],"margin":[0,0,0,0],"gap":["row":0,"column":.number(Double(m.gap))],
                  "typography":["size":.number(Double(m.fontSize)),"lineHeight":.number(Double(m.lineHeight)),"weight":.number(AWCNativeFonts.resolvedLabelWeight(m.weight)),"spacing":.number(Double(m.tracking)),"family":.string(AWCNativeFonts.labelFamily(regular:m.weight<500)),"unit":"pt"],
@@ -120,7 +120,7 @@ extension AWCNativeView {
                     } else if !s("icon").isEmpty {
                         AWCMaterialSymbol(s("icon"),size:m.iconSize)
                             .modifier(AWCFabMenuIconColor(color:appearance.iconColor))
-                            .awcInspect(nodeID:node.id,part:"icon",name:"md-fab-menu-item ::part(icon)")
+                            .awcInspect(nodeID:node.id,part:"icon",name:"awc-fab-menu-item ::part(icon)")
                     }
                     HStack(spacing:0) {
                         if !s("label").isEmpty {Text(s("label"))}
@@ -129,7 +129,7 @@ extension AWCNativeView {
                         }}
                     }.font(AWCNativeFonts.label(size:m.fontSize,weight:m.weight)).tracking(m.tracking).fixedSize()
                         .frame(height:m.lineHeight)
-                        .awcInspect(nodeID:node.id,part:"label",name:"md-fab-menu-item ::part(label)")
+                        .awcInspect(nodeID:node.id,part:"label",name:"awc-fab-menu-item ::part(label)")
                 }.fixedSize()
             }
         }

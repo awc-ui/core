@@ -1,5 +1,5 @@
 <!--
-  An `md-button` that reports through `mdClick`.
+  An `awc-button` that reports through `mdClick`.
 
   §9.1: listen to the component's own event, never the native `click` — the
   native one fires even when the component's `disabled` / `soft-disabled` /
@@ -7,7 +7,7 @@
   `v-awc` because `@mdClick` compiles to a listener for `md-click`, an event the
   library never emits — see lib/awc.ts.
 
-  The root is the `md-button` itself, with no wrapper element: an `md-toolbar`
+  The root is the `awc-button` itself, with no wrapper element: an `awc-toolbar`
   wires roving focus over its DIRECT children, and a wrapper around the button
   would drop it out of that group. (In the React source this component is
   exported from HouseholdTabs.tsx; an SFC is one component per file, so it lives
@@ -40,7 +40,7 @@ const listeners = {
 </script>
 
 <template>
-  <md-button
+  <awc-button
     v-awc="{ on: listeners }"
     :variant="variant"
     size="sm"
@@ -48,5 +48,5 @@ const listeners = {
     :soft-disabled="softDisabled || undefined"
   >
     <slot />
-  </md-button>
+  </awc-button>
 </template>

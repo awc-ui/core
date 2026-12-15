@@ -32,7 +32,7 @@ export async function buildFrameworks(destination = resolve(appRoot, 'dist')) {
     }
     for (const name of ['react', 'vue', 'svelte']) {
       const plugins = name === 'react' ? [react()] : name === 'vue'
-        ? [vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('md-') } } })]
+        ? [vue({ template: { compilerOptions: { isCustomElement: tag => tag.startsWith('awc-') } } })]
         : [svelte()];
       await build({
         configFile: false,

@@ -38,10 +38,10 @@ describe('values()', () => {
     // FormData omits an unchecked box entirely, so a rule reading it there sees
     // `undefined` and cannot distinguish "unchecked" from "no such field".
     const cb = makeField('agree');
-    Object.defineProperty(cb, 'tagName', { value: 'MD-CHECKBOX' });
+    Object.defineProperty(cb, 'tagName', { value: 'AWC-CHECKBOX' });
     cb.checked = false;
     const sw = makeField('news');
-    Object.defineProperty(sw, 'tagName', { value: 'MD-SWITCH' });
+    Object.defineProperty(sw, 'tagName', { value: 'AWC-SWITCH' });
     sw.selected = true;
 
     const c = createFormController(makeForm([cb, sw]), { liveValidate: false });
@@ -51,9 +51,9 @@ describe('values()', () => {
 
   it('reports the checked member of a radio group, and null when none is', () => {
     const a = makeField('plan', { value: 'free', checked: false });
-    Object.defineProperty(a, 'tagName', { value: 'MD-RADIO' });
+    Object.defineProperty(a, 'tagName', { value: 'AWC-RADIO' });
     const b = makeField('plan', { value: 'pro', checked: true });
-    Object.defineProperty(b, 'tagName', { value: 'MD-RADIO' });
+    Object.defineProperty(b, 'tagName', { value: 'AWC-RADIO' });
     const c = createFormController(makeForm([a, b]), { liveValidate: false });
     expect(c.values().plan).toBe('pro');
     c.destroy();
@@ -390,7 +390,7 @@ describe('live validation triggers', () => {
   });
 
   it('skips the inline display for controls that have no errorText slot', async () => {
-    // md-checkbox before it gained one, md-radio, md-switch: assigning would
+    // awc-checkbox before it gained one, awc-radio, awc-switch: assigning would
     // create a silent expando that renders nothing.
     const f = makeField('a', {
       getValidity: () => Promise.resolve({ valid: false, validationMessage: 'Bad' }),

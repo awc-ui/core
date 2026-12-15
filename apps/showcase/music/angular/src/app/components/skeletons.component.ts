@@ -4,9 +4,9 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 /**
  * The placeholder shapes every screen shows while it settles.
  *
- * PLAIN DOM, NOT `md-skeleton`. Every shape here is a `<div class="skel">`
+ * PLAIN DOM, NOT `awc-skeleton`. Every shape here is a `<div class="skel">`
  * styled from tokens in `app.css`, and that is the single most important thing
- * about this file: `md-skeleton` and `md-card` are lazily-hydrated custom
+ * about this file: `awc-skeleton` and `awc-card` are lazily-hydrated custom
  * elements exactly like the content they stand in for, so a placeholder built
  * from them catches the same disease it is there to treat — measured on the
  * React build's holdings screen, such a placeholder was 172px tall for three
@@ -43,8 +43,8 @@ export const SKELETON_MS = 550;
  * One placeholder bar with a corner of its own.
  *
  * A single `border-radius` for everything would be wrong in both directions:
- * measured off the real holdings filter bar, `md-search` is a 9999px pill, an
- * outlined text field is 4px, `md-chip` is 8px and `md-split-button` is 20px.
+ * measured off the real holdings filter bar, `awc-search` is a 9999px pill, an
+ * outlined text field is 4px, `awc-chip` is 8px and `awc-split-button` is 20px.
  *
  * `flex` is how a bar takes the SAME share of a `.row` its control does — the
  * fields in that bar are laid out by `flex: 1 1 260px` and friends, and a
@@ -122,7 +122,7 @@ export class SkelCircleComponent {
  * layout at a breakpoint.
  *
  * `.skel-panel` carries an OUTLINED CARD'S BOX and pads by 16, because
- * `md-card` pads its own host by 16 ON TOP of `.panel__inner`'s 16. Both are
+ * `awc-card` pads its own host by 16 ON TOP of `.panel__inner`'s 16. Both are
  * needed, or the placeholder is 32px shorter than the panel it covers, per
  * panel. The heights below are measured off the real screens at 1440px.
  */

@@ -21,10 +21,10 @@ const t = useT();
 </script>
 
 <template>
-  <md-chip
+  <awc-chip
     variant="assist"
     appearance="filled"
     :color="assetClassRole[assetClass]"
     :label="t(`wealth.assetClass.${assetClass}`)"
-  ></md-chip>
+  ></awc-chip>
 </template>

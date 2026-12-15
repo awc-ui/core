@@ -8,7 +8,7 @@ Enable Compose in an Android module with `minSdk` 26 or higher. Include `google(
 
 ```kotlin
 dependencies {
-    implementation("dev.awc-ui:compose:1.3.2")
+    implementation("dev.awc-ui:compose:2.0.0")
 }
 ```
 
@@ -35,11 +35,11 @@ fun ContinueButton(onContinue: () -> Unit) {
 }
 ```
 
-For dynamic component names, use `dev.awc.nativeui.AWCComponent`. For example, you can make the same button inside `AWCTheme`.
+In 2.0, use `awc-*` tags for dynamic components. Typed functions such as `AWCButton` and event names such as `mdClick` keep their names. To build the same button dynamically inside `AWCTheme`, use `dev.awc.nativeui.AWCComponent`.
 
 ```kotlin
 AWCComponent(
-    tag = "md-button",
+    tag = "awc-button",
     properties = mapOf("variant" to "filled"),
     onEvent = { name, _ -> if (name == "mdClick") onContinue() }
 ) { slot ->

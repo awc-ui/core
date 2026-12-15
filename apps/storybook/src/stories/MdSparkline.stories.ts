@@ -8,7 +8,7 @@ const volatility = [40, 38, 42, 35, 52, 48, 55, 41, 60, 58, 65, 70];
 
 const meta: Meta = {
   title: 'Charts/Sparkline',
-  component: 'md-sparkline',
+  component: 'awc-sparkline',
   tags: ['autodocs'],
   parameters: { docs: { source: { language: 'html' } } },
   argTypes: {
@@ -39,7 +39,7 @@ type Story = StoryObj;
 
 /* --- play() helpers ------------------------------------------
  * testing-library queries can't cross shadow roots, so play()
- * addresses the real <md-sparkline> host + its public @Method
+ * addresses the real <awc-sparkline> host + its public @Method
  * surface. The chart renders on the in-house engine (Canvas2D),
  * so play() reads the engine's render scene + drives real DOM events. */
 type RenderSceneLike = { markers: unknown[]; bars: unknown[]; areas: unknown[]; lines: unknown[] };
@@ -54,9 +54,9 @@ type SparklineEl = HTMLElement & {
   resize: () => Promise<void>;
   getInstance: () => Promise<SparkEngine | null>;
 };
-/** First `md-sparkline` in the canvas — hydrated + with a live engine. */
+/** First `awc-sparkline` in the canvas — hydrated + with a live engine. */
 const getSpark = async (canvasElement: HTMLElement): Promise<SparklineEl> => {
-  const el = canvasElement.querySelector('md-sparkline') as SparklineEl;
+  const el = canvasElement.querySelector('awc-sparkline') as SparklineEl;
   await waitFor(() => expect(el.classList.contains('hydrated')).toBe(true));
   await waitFor(async () => expect(await el.getInstance()).not.toBeNull());
   return el;
@@ -75,7 +75,7 @@ const replayIntro = async (spark: SparklineEl): Promise<void> => {
 
 export const Playground: Story = {
   render: (args) => html`
-    <md-sparkline
+    <awc-sparkline
       style="inline-size: 240px; block-size: 44px;"
       variant=${args.variant}
       color=${args.color}
@@ -87,7 +87,7 @@ export const Playground: Story = {
       .markSize=${args.markSize}
       .barWidth=${args.barWidth}
       .data=${trend}
-    ></md-sparkline>
+    ></awc-sparkline>
   `,
   /** Exercises the public @Method surface, the @Watch reactions, the selective
    *  mark branches, the variant swap, and the hover-tooltip toggle. */
@@ -176,7 +176,7 @@ export const Variants: Story = {
         (v) => html`
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
             <span style="font-size: 12px; opacity: 0.7; min-inline-size: 48px;">${v}</span>
-            <md-sparkline variant=${v} .data=${trend} style="flex: 1;"></md-sparkline>
+            <awc-sparkline variant=${v} .data=${trend} style="flex: 1;"></awc-sparkline>
             <strong>${trend[trend.length - 1]}</strong>
           </div>
         `,
@@ -207,13 +207,13 @@ export const SharedScale: Story = {
           (r) => html`
             <div style="display: flex; align-items: center; gap: 12px;">
               <span style="font-size: 12px; opacity: 0.7; min-inline-size: 72px;">${r.label}</span>
-              <md-sparkline
+              <awc-sparkline
                 variant="area"
                 .data=${r.data}
                 .min=${pinned ? 0 : undefined}
                 .max=${pinned ? 100 : undefined}
                 style="flex: 1; block-size: 32px;"
-              ></md-sparkline>
+              ></awc-sparkline>
             </div>
           `,
         )}
@@ -247,7 +247,7 @@ export const InAKpiTile: Story = {
               <span style="font-size: 24px; font-weight: 600;">${tile.value}</span>
               <span style="font-size: 12px; opacity: 0.7;">${tile.delta}</span>
             </div>
-            <md-sparkline variant="area" color=${tile.color} .data=${tile.data} style="block-size: 36px;"></md-sparkline>
+            <awc-sparkline variant="area" color=${tile.color} .data=${tile.data} style="block-size: 36px;"></awc-sparkline>
           </div>
         `,
       )}
@@ -275,7 +275,7 @@ export const InsideATable: Story = {
             <tr style="border-block-start: 1px solid var(--md-sys-color-outline-variant);">
               <td style="padding: 8px;">${row.name}</td>
               <td style="padding: 8px;">
-                <md-sparkline .data=${row.trend} style="inline-size: 120px;"></md-sparkline>
+                <awc-sparkline .data=${row.trend} style="inline-size: 120px;"></awc-sparkline>
               </td>
               <td style="padding: 8px; text-align: end; font-variant-numeric: tabular-nums;">${row.sales}</td>
             </tr>
@@ -289,12 +289,12 @@ export const InsideATable: Story = {
 export const ReferenceArea: Story = {
   render: () => html`
     <div style="inline-size: 320px;">
-      <md-sparkline
+      <awc-sparkline
         variant="area"
         .data=${trend}
         .referenceAreas=${[{ from: 3, to: 6, label: 'campaign window' }]}
         style="block-size: 48px;"
-      ></md-sparkline>
+      ></awc-sparkline>
     </div>
   `,
   /** The reference window renders a translucent band under the area fill; the
@@ -321,12 +321,12 @@ export const ReferenceArea: Story = {
 
 export const NoMarks: Story = {
   render: () => html`
-    <md-sparkline
+    <awc-sparkline
       style="inline-size: 240px; block-size: 32px;"
       show-marks="none"
       show-tooltip="false"
       .data=${trend}
-    ></md-sparkline>
+    ></awc-sparkline>
   `,
   /** Swapping to an all-null series drives the empty-data a11y summary. */
   play: async ({ canvasElement, step }) => {
@@ -354,7 +354,7 @@ export const DarkTheme: Story = {
       data-theme="dark"
       style="background: var(--md-sys-color-surface); padding: 16px; border-radius: 16px; max-width: 360px;"
     >
-      <md-sparkline .data=${trend} variant="area" style="block-size: 48px;"></md-sparkline>
+      <awc-sparkline .data=${trend} variant="area" style="block-size: 48px;"></awc-sparkline>
     </div>
   `,
 };

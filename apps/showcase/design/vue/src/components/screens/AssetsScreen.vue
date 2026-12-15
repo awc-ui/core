@@ -89,13 +89,13 @@ const insert = (layer: ReturnType<typeof createLayer>) => {
       </div>
       <div class="pictor-live-library">
         <template v-for="item in LIVE_COMPONENTS" :key="item.id"
-          ><md-card variant="outlined"
+          ><awc-card variant="outlined"
             ><span class="material-symbols-outlined" aria-hidden="true">{{
               item.icon
             }}</span>
             <h3>{{ t(item.name) }}</h3>
             <p>{{ t(item.description) }}</p>
-            <md-button
+            <awc-button
               variant="tonal"
               icon="add"
               @click="
@@ -117,8 +117,8 @@ const insert = (layer: ReturnType<typeof createLayer>) => {
                     ),
                   )
               "
-              >{{ t("Add to canvas") }}</md-button
-            ></md-card
+              >{{ t("Add to canvas") }}</awc-button
+            ></awc-card
           ></template
         >
       </div>
@@ -160,7 +160,7 @@ const insert = (layer: ReturnType<typeof createLayer>) => {
       </div>
       <div class="pictor-library-grid">
         <template v-for="asset in assets.slice(0, limit)" :key="asset.id"
-          ><md-card variant="outlined" class="pictor-library-card"
+          ><awc-card variant="outlined" class="pictor-library-card"
             ><Link
               :href="route.asset(asset.id)"
               class="pictor-library-preview"
@@ -196,11 +196,11 @@ const insert = (layer: ReturnType<typeof createLayer>) => {
                   ><strong>{{ asset.name }}</strong></Link
                 ><span>{{ t(asset.kindKey) }}</span>
               </div>
-              <md-icon-button
+              <awc-icon-button
                 icon="add_circle"
                 :aria-label="t('Add {name} to canvas', { name: asset.name })"
                 @click="() => insert(layerFromAsset(asset))"
-              ></md-icon-button></div></md-card
+              ></awc-icon-button></div></awc-card
         ></template>
       </div>
       <template v-if="!assets.length"
@@ -214,22 +214,22 @@ const insert = (layer: ReturnType<typeof createLayer>) => {
       ><template v-else
         ><template v-if="assets.length > limit"
           ><div class="pictor-library-more">
-            <md-button
+            <awc-button
               variant="outlined"
               icon="expand_more"
               @click="() => setLimit((value) => value + 24)"
-              >{{ t("Explore more assets") }}</md-button
+              >{{ t("Explore more assets") }}</awc-button
             >
           </div></template
         ><template v-else></template
       ></template>
     </section>
     <template #aside
-      ><md-button
+      ><awc-button
         variant="tonal"
         icon="arrow_outward"
         @click="() => router.push(route.editor())"
-        >{{ t("Back to studio") }}</md-button
+        >{{ t("Back to studio") }}</awc-button
       ></template
     ></Screen
   >

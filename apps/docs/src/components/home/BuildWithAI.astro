@@ -30,19 +30,19 @@ const screens = [
       <h2 id="ai-heading">Build any interface <span>with AI</span></h2>
       <p>Describe the screen in plain language. Your assistant can look up the right components, properties and events for your installed version of AWC UI.</p>
     </div>
-    <md-button variant="text" class="text-link" href={guide}>AI setup guide<span slot="trailing-icon"><Icon name="arrow_forward"/></span></md-button>
+    <awc-button variant="text" class="text-link" href={guide}>AI setup guide<span slot="trailing-icon"><Icon name="arrow_forward"/></span></awc-button>
   </div>
-  <md-card class="ai-demo" variant="outlined" full-width>
+  <awc-card class="ai-demo" variant="outlined" full-width>
     <div class="examples">
-      <md-segmented-button-set aria-label="Example screen" density="-1">
-        {screens.map(({id,title}, i) => <md-segmented-button label={title} value={id} no-checkmark selected={i === 0 || undefined}></md-segmented-button>)}
-      </md-segmented-button-set>
+      <awc-segmented-button-set aria-label="Example screen" density="-1">
+        {screens.map(({id,title}, i) => <awc-segmented-button label={title} value={id} no-checkmark selected={i === 0 || undefined}></awc-segmented-button>)}
+      </awc-segmented-button-set>
       {screens.map(({id,prompt}, i) => (
         <div data-example={id} hidden={i !== 0}>
           <p>{prompt}</p>
-          <md-button variant="tonal" data-copy={prompt}>
+          <awc-button variant="tonal" data-copy={prompt}>
             <span slot="leading-icon"><Icon name="content_copy" size={17}/><Icon name="check" size={17}/></span>Copy prompt
-          </md-button>
+          </awc-button>
         </div>
       ))}
     </div>
@@ -51,22 +51,22 @@ const screens = [
       <div class="full-dashboard" data-example="flights" hidden><FlightBooking /></div>
       <div class="full-dashboard" data-example="home" hidden><SmartHome /></div>
     </div>
-  </md-card>
+  </awc-card>
   <div class="ai-install">
     <div>
       <h3>Set up once, then paste a prompt</h3>
       <p>Run these commands in your project to connect Codex, Claude Code, Cursor or GitHub Copilot to AWC UI’s component guides.</p>
     </div>
-    <md-button variant="outlined" class="copy-command" type="button" aria-label="Copy AI setup commands" data-copy={setup}>
+    <awc-button variant="outlined" class="copy-command" type="button" aria-label="Copy AI setup commands" data-copy={setup}>
       <span>{setup}</span><span slot="trailing-icon"><Icon name="content_copy" size={17}/><Icon name="check" size={17}/></span>
-    </md-button>
+    </awc-button>
   </div>
 </section>
 
 <script>
   const ai = document.querySelector<HTMLElement>('.awc-home #ai');
   if (ai) {
-    ai.querySelector('.examples md-segmented-button-set')!.addEventListener('mdChange', (event) => {
+    ai.querySelector('.examples awc-segmented-button-set')!.addEventListener('mdChange', (event) => {
       const [id] = (event as CustomEvent<string[]>).detail;
       if (!id) return;
       ai.querySelectorAll<HTMLElement>('[data-example]').forEach(screen => {
@@ -98,10 +98,10 @@ const screens = [
     --md-sys-color-on-secondary-container: var(--ink);
   }
   .examples { display: grid; align-items: center; gap: 14px; padding: 30px 32px; }
-  .examples md-segmented-button-set { justify-self: start; max-width: 100%; }
+  .examples awc-segmented-button-set { justify-self: start; max-width: 100%; }
   .examples [data-example] { display: flex; align-items: center; gap: 24px; justify-content: space-between; }
   .examples p { font-size: 16px; max-width: 88ch; color: var(--ink); line-height: 1.55; }
-  .examples md-button { flex: none; }
+  .examples awc-button { flex: none; }
   .examples [slot] { display: flex; }
   .ai-preview { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--edge); background: var(--bg); }
   .full-dashboard { width: 100%; min-width: 0; }
@@ -120,7 +120,7 @@ const screens = [
   }
   @media (max-width: 520px) {
     .examples { padding: 22px 16px; grid-template-columns: minmax(0,1fr); }
-    .examples md-segmented-button-set { overflow-x: auto; }
+    .examples awc-segmented-button-set { overflow-x: auto; }
     #ai .copy-command { padding: 12px; font-size: 12px; }
     .examples [data-example] { flex-direction: column; align-items: flex-start; gap: 14px; }
   }

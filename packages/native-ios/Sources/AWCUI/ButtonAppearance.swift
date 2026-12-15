@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Native md-button appearance, inherited by descendants and merged field by field.
+/// Native awc-button appearance, inherited by descendants and merged field by field.
 /// Colors are #RRGGBB or #RRGGBBAA. Invalid values are ignored, so they cannot erase a valid
 /// inherited value. Nil leaves the theme/source default in effect.
 public struct AWCButtonAppearance: Equatable, Sendable {
@@ -35,7 +35,7 @@ public struct AWCButtonAppearance: Equatable, Sendable {
     public let maxWidth: Double?
     public let height: Double?
     public let minHeight: Double?
-    /// The focus ring's outline offset (CSS `outline-offset`, default 2px): md-date-picker's day and year cells use -1px.
+    /// The focus ring's outline offset (CSS `outline-offset`, default 2px): awc-date-picker's day and year cells use -1px.
     public let focusRingOffset: Double?
 
     public init(

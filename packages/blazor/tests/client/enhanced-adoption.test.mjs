@@ -28,7 +28,7 @@ async function setup(t) {
   return { window, main, store, version, flush: () => new Promise(resolve => window.setTimeout(resolve, 0)) };
 }
 
-function shell({ window, main }, id = A, body = '', tag = 'md-text-field') {
+function shell({ window, main }, id = A, body = '', tag = 'awc-text-field') {
   const node = window.document.createElement('awc-shell');
   node.setAttribute('data-awc-id', id);
   node.setAttribute('data-awc-kind', tag);
@@ -40,7 +40,7 @@ function shell({ window, main }, id = A, body = '', tag = 'md-text-field') {
 
 test('moves the exact inert nodes and builds nested open roots before the outer root', async t => {
   const f = await setup(t);
-  const node = shell(f, A, '<md-text-field><template shadowrootmode="open" shadowrootdelegatesfocus><div><template shadowrootmode="open"><input value="SSR"></template></div></template></md-text-field>');
+  const node = shell(f, A, '<awc-text-field><template shadowrootmode="open" shadowrootdelegatesfocus><div><template shadowrootmode="open"><input value="SSR"></template></div></template></awc-text-field>');
   const host = node.firstElementChild;
   const nested = host.firstElementChild.content.firstElementChild;
   const input = nested.firstElementChild.content.firstElementChild;
@@ -66,7 +66,7 @@ test('moves the exact inert nodes and builds nested open roots before the outer 
 
 test('repairs Core markers on a retained lease while keeping the existing tree and listeners', async t => {
   const f = await setup(t);
-  const node = shell(f, A, '<md-text-field class="hydrated consumer" data-awc-motion-ready></md-text-field>');
+  const node = shell(f, A, '<awc-text-field class="hydrated consumer" data-awc-motion-ready></awc-text-field>');
   const host = node.firstElementChild;
   const root = host.attachShadow({ mode: 'open' });
   const editor = f.window.document.createElement('input');
@@ -83,7 +83,7 @@ test('repairs Core markers on a retained lease while keeping the existing tree a
     },
   } });
   editor.addEventListener('input', () => listenerCalls++);
-  const lease = f.store.claimShell(A, 'md-text-field', () => assert.fail('retained lease removed'));
+  const lease = f.store.claimShell(A, 'awc-text-field', () => assert.fail('retained lease removed'));
   lease.markAttached();
   host.classList.remove('hydrated');
   host.removeAttribute(motion);
@@ -114,7 +114,7 @@ test('repairs Core markers on a retained lease while keeping the existing tree a
 
 test('adopts all qualified Core roots and removes only matching SSR templates in existing roots', async t => {
   const f = await setup(t);
-  for (const [index, tag] of ['md-text-field', 'md-checkbox', 'md-select', 'md-button'].entries()) {
+  for (const [index, tag] of ['awc-text-field', 'awc-checkbox', 'awc-select', 'awc-button'].entries()) {
     const node = shell(f, String(index).repeat(32), `<${tag}><template shadowrootmode="open">
       <style sty-id="sc-${tag}">span{color:red}</style><span>SSR</span></template></${tag}>`, tag);
     const host = node.firstElementChild;
@@ -136,14 +136,14 @@ test('adopts all qualified Core roots and removes only matching SSR templates in
 
 test('leaves duplicate, ambiguous, closed, unrelated, and incompatible markup untouched', async t => {
   const f = await setup(t);
-  const ambiguous = shell(f, A, '<md-text-field><template shadowrootmode="open"></template><template shadowrootmode="open"></template></md-text-field>').firstElementChild;
-  const closed = shell(f, B, '<md-text-field><template shadowrootmode="open"></template></md-text-field>').firstElementChild;
+  const ambiguous = shell(f, A, '<awc-text-field><template shadowrootmode="open"></template><template shadowrootmode="open"></template></awc-text-field>').firstElementChild;
+  const closed = shell(f, B, '<awc-text-field><template shadowrootmode="open"></template></awc-text-field>').firstElementChild;
   const hiddenRoot = closed.attachShadow({ mode: 'closed' });
   const input = f.window.document.createElement('input');
   hiddenRoot.append(input);
-  f.main.insertAdjacentHTML('beforeend', '<md-text-field><template shadowrootmode="open"></template></md-text-field>');
+  f.main.insertAdjacentHTML('beforeend', '<awc-text-field><template shadowrootmode="open"></template></awc-text-field>');
   const unrelated = f.main.lastElementChild;
-  const duplicate = shell(f, A, '<md-text-field><template shadowrootmode="open"><input></template></md-text-field>').firstElementChild;
+  const duplicate = shell(f, A, '<awc-text-field><template shadowrootmode="open"><input></template></awc-text-field>').firstElementChild;
 
   await f.flush();
   assert.equal(duplicate.shadowRoot, null);
@@ -155,7 +155,7 @@ test('leaves duplicate, ambiguous, closed, unrelated, and incompatible markup un
   assert.equal(unrelated.shadowRoot, null);
 
   f.version('1.2.0');
-  const changed = shell(f, 'c'.repeat(32), '<md-text-field><template shadowrootmode="open"></template></md-text-field>').firstElementChild;
+  const changed = shell(f, 'c'.repeat(32), '<awc-text-field><template shadowrootmode="open"></template></awc-text-field>').firstElementChild;
   await f.flush();
   assert.equal(changed.shadowRoot, null);
   assert.equal(changed.children.length, 1);
@@ -163,13 +163,13 @@ test('leaves duplicate, ambiguous, closed, unrelated, and incompatible markup un
 
 test('gives an empty successor one retry after the conflicting Shell disconnects in the patch', async t => {
   const f = await setup(t);
-  const original = shell(f, A, '<md-text-field class="hydrated" data-awc-motion-ready></md-text-field>');
+  const original = shell(f, A, '<awc-text-field class="hydrated" data-awc-motion-ready></awc-text-field>');
   const host = original.firstChild;
   const root = host.attachShadow({ mode: 'open' });
   const editor = f.window.document.createElement('input');
   editor.value = 'typed draft';
   root.append(editor);
-  const lease = f.store.claimShell(A, 'md-text-field', () => assert.fail('lease was removed'));
+  const lease = f.store.claimShell(A, 'awc-text-field', () => assert.fail('lease was removed'));
   lease.markAttached();
   editor.focus();
   editor.setSelectionRange(1, 4, 'backward');
@@ -191,7 +191,7 @@ test('gives an empty successor one retry after the conflicting Shell disconnects
 test('leaves initial parser streaming to its own readiness path', async t => {
   const f = await setup(t);
   Object.defineProperty(f.window.document, 'readyState', { configurable: true, value: 'loading' });
-  const node = shell(f, A, '<md-text-field><template shadowrootmode="open"><input value="SSR"></template></md-text-field>');
+  const node = shell(f, A, '<awc-text-field><template shadowrootmode="open"><input value="SSR"></template></awc-text-field>');
   const host = node.firstElementChild;
   await f.flush();
   assert.equal(host.shadowRoot, null);

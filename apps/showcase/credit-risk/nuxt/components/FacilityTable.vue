@@ -37,17 +37,17 @@ const head = computed(() => [
 
 <template>
   <EmptyState v-if="rows.length === 0" :message="t('empty.facilities')" />
-  <md-table-container v-else variant="outlined">
-    <md-table
+  <awc-table-container v-else variant="outlined">
+    <awc-table
       :label="t('screen.facilities.title')"
       :column-template="TABLES.facilities.columns"
       :min-width="TABLES.facilities.minWidth"
       keep-height="false"
       striped
     >
-      <md-table-head>
-        <md-table-row rowgroup="head">
-          <md-table-cell
+      <awc-table-head>
+        <awc-table-row rowgroup="head">
+          <awc-table-cell
             v-for="cell in head"
             :key="cell.label"
             head
@@ -55,17 +55,17 @@ const head = computed(() => [
             :numeric="cell.numeric || undefined"
           >
             {{ cell.label }}
-          </md-table-cell>
-        </md-table-row>
-      </md-table-head>
-      <md-table-body>
-        <md-table-row v-for="facility in rows" :key="facility.id" :value="facility.id">
-          <md-table-cell>
+          </awc-table-cell>
+        </awc-table-row>
+      </awc-table-head>
+      <awc-table-body>
+        <awc-table-row v-for="facility in rows" :key="facility.id" :value="facility.id">
+          <awc-table-cell>
             <Drill :to="route.facility(facility.id)">{{ facility.id }}</Drill>
-          </md-table-cell>
-          <md-table-cell>{{ t(facility.typeKey) }}</md-table-cell>
-          <md-table-cell>{{ facility.currency }}</md-table-cell>
-          <md-table-cell numeric>
+          </awc-table-cell>
+          <awc-table-cell>{{ t(facility.typeKey) }}</awc-table-cell>
+          <awc-table-cell>{{ facility.currency }}</awc-table-cell>
+          <awc-table-cell numeric>
             <span class="num">
               {{
                 t.formatCurrency(facility.commitment, {
@@ -80,20 +80,20 @@ const head = computed(() => [
                 {{ t.formatCurrency(facility.commitmentEur, { notation: 'compact' }) }}
               </span>
             </template>
-          </md-table-cell>
-          <md-table-cell numeric>{{ t.formatCurrency(facility.ead, { notation: 'compact' }) }}</md-table-cell>
-          <md-table-cell numeric>
+          </awc-table-cell>
+          <awc-table-cell numeric>{{ t.formatCurrency(facility.ead, { notation: 'compact' }) }}</awc-table-cell>
+          <awc-table-cell numeric>
             {{ t.formatPercent(facility.utilisation, { maximumFractionDigits: 0 }) }}
-          </md-table-cell>
-          <md-table-cell numeric>
+          </awc-table-cell>
+          <awc-table-cell numeric>
             {{ t('unit.bps', { value: t.formatNumber(facility.marginBps) }) }}
-          </md-table-cell>
-          <md-table-cell>{{ t.formatDate(facility.maturityDate, 'medium') }}</md-table-cell>
-          <md-table-cell>
+          </awc-table-cell>
+          <awc-table-cell>{{ t.formatDate(facility.maturityDate, 'medium') }}</awc-table-cell>
+          <awc-table-cell>
             <Chip kind="facility" :value="facility.status" />
-          </md-table-cell>
-        </md-table-row>
-      </md-table-body>
-    </md-table>
-  </md-table-container>
+          </awc-table-cell>
+        </awc-table-row>
+      </awc-table-body>
+    </awc-table>
+  </awc-table-container>
 </template>

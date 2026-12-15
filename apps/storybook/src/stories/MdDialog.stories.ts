@@ -5,7 +5,7 @@ import { t } from '../i18n';
 
 const meta: Meta = {
   title: 'Containment/Dialog',
-  component: 'md-dialog',
+  component: 'awc-dialog',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -38,7 +38,7 @@ function getDialog(id: string): any {
 
 /* ─── play() helpers ──────────────────────────────────────────
  * testing-library queries can't cross shadow roots, so play()s
- * address md-dialog's real internals directly. `getDlg` also gates
+ * address awc-dialog's real internals directly. `getDlg` also gates
  * on Stencil hydration — @Method calls / prop writes are silent
  * no-ops before `.hydrated` lands. */
 type DialogEl = HTMLElement & {
@@ -61,10 +61,10 @@ const key = (target: EventTarget, k: string) =>
 /* ─── Playground ──────────────────────────────────────────── */
 export const Playground: Story = {
   render: (args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getDialog('playground-dialog')?.show()}>
+    <awc-button variant="filled" @click=${() => getDialog('playground-dialog')?.show()}>
       ${t(globals.locale, 'dialog.openDialog')}
-    </md-button>
-    <md-dialog
+    </awc-button>
+    <awc-dialog
       id="playground-dialog"
       ?open=${args.open}
       headline=${args.headline || ''}
@@ -75,32 +75,32 @@ export const Playground: Story = {
     >
       ${t(globals.locale, 'dialog.playgroundBody')}
       <div slot="actions">
-        <md-button variant="text" @click=${() => getDialog('playground-dialog')?.close()}>${t(globals.locale, 'cancel')}</md-button>
-        <md-button variant="filled" @click=${() => getDialog('playground-dialog')?.close()}>${t(globals.locale, 'dialog.confirm')}</md-button>
+        <awc-button variant="text" @click=${() => getDialog('playground-dialog')?.close()}>${t(globals.locale, 'cancel')}</awc-button>
+        <awc-button variant="filled" @click=${() => getDialog('playground-dialog')?.close()}>${t(globals.locale, 'dialog.confirm')}</awc-button>
       </div>
-    </md-dialog>
+    </awc-dialog>
   `,
 };
 
 /* ─── Basic Dialog ────────────────────────────────────────── */
 export const BasicDialog: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getDialog('basic-dialog')?.show()}>
+    <awc-button variant="filled" @click=${() => getDialog('basic-dialog')?.show()}>
       ${t(globals.locale, 'dialog.openBasic')}
-    </md-button>
-    <md-dialog id="basic-dialog" headline=${t(globals.locale, 'dialog.discardDraft')}>
+    </awc-button>
+    <awc-dialog id="basic-dialog" headline=${t(globals.locale, 'dialog.discardDraft')}>
       ${t(globals.locale, 'dialog.discardBody')}
       <div slot="actions">
-        <md-button variant="text" @click=${() => getDialog('basic-dialog')?.close()}>${t(globals.locale, 'cancel')}</md-button>
-        <md-button variant="filled" @click=${() => getDialog('basic-dialog')?.close()}>${t(globals.locale, 'dialog.discard')}</md-button>
+        <awc-button variant="text" @click=${() => getDialog('basic-dialog')?.close()}>${t(globals.locale, 'cancel')}</awc-button>
+        <awc-button variant="filled" @click=${() => getDialog('basic-dialog')?.close()}>${t(globals.locale, 'dialog.discard')}</awc-button>
       </div>
-    </md-dialog>
+    </awc-dialog>
   `,
   /** Open moves focus INTO the dialog; Escape closes it and RESTORES focus
    *  to the opener — the full modal focus contract (see the Interactions panel). */
   play: async ({ canvasElement, step }) => {
     const dlg = await getDlg(canvasElement, 'basic-dialog');
-    const opener = canvasElement.querySelector('md-button') as HTMLElement;
+    const opener = canvasElement.querySelector('awc-button') as HTMLElement;
 
     await step('show() flips open=true and pulls focus into the dialog', async () => {
       opener.focus(); // the opener owns focus now, so we can prove restoration later
@@ -132,7 +132,7 @@ export const BasicDialog: Story = {
     await step('Focus trap: Shift+Tab wraps first→last, Tab wraps last→first', async () => {
       await dlg.show();
       await waitFor(() => expect(dlg.hasAttribute('open')).toBe(true));
-      const btns = [...dlg.querySelectorAll('md-button')] as HTMLElement[];
+      const btns = [...dlg.querySelectorAll('awc-button')] as HTMLElement[];
       const firstBtn = btns[0];
       const lastBtn = btns[btns.length - 1];
       expect(btns.length).toBeGreaterThan(1); // two slotted action buttons frame the trap
@@ -190,27 +190,27 @@ export const BasicDialog: Story = {
 export const WithIcon: Story = {
   render: (_args, { globals }) => html`
     <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-      <md-button variant="filled" @click=${() => getDialog('icon-dialog-1')?.show()}>
+      <awc-button variant="filled" @click=${() => getDialog('icon-dialog-1')?.show()}>
         ${t(globals.locale, 'dialog.deleteDialogBtn')}
-      </md-button>
-      <md-button variant="outlined" @click=${() => getDialog('icon-dialog-2')?.show()}>
+      </awc-button>
+      <awc-button variant="outlined" @click=${() => getDialog('icon-dialog-2')?.show()}>
         ${t(globals.locale, 'dialog.warningDialogBtn')}
-      </md-button>
+      </awc-button>
     </div>
-    <md-dialog id="icon-dialog-1" headline=${t(globals.locale, 'dialog.deleteFile')} icon="delete">
+    <awc-dialog id="icon-dialog-1" headline=${t(globals.locale, 'dialog.deleteFile')} icon="delete">
       ${t(globals.locale, 'dialog.deleteFileBody')}
       <div slot="actions">
-        <md-button variant="text" @click=${() => getDialog('icon-dialog-1')?.close()}>${t(globals.locale, 'cancel')}</md-button>
-        <md-button variant="filled" @click=${() => getDialog('icon-dialog-1')?.close()}>${t(globals.locale, 'delete')}</md-button>
+        <awc-button variant="text" @click=${() => getDialog('icon-dialog-1')?.close()}>${t(globals.locale, 'cancel')}</awc-button>
+        <awc-button variant="filled" @click=${() => getDialog('icon-dialog-1')?.close()}>${t(globals.locale, 'delete')}</awc-button>
       </div>
-    </md-dialog>
-    <md-dialog id="icon-dialog-2" headline=${t(globals.locale, 'dialog.connectionLost')} icon="wifi_off">
+    </awc-dialog>
+    <awc-dialog id="icon-dialog-2" headline=${t(globals.locale, 'dialog.connectionLost')} icon="wifi_off">
       ${t(globals.locale, 'dialog.connectionLostBody')}
       <div slot="actions">
-        <md-button variant="text" @click=${() => getDialog('icon-dialog-2')?.close()}>${t(globals.locale, 'dialog.dismiss')}</md-button>
-        <md-button variant="filled" @click=${() => getDialog('icon-dialog-2')?.close()}>${t(globals.locale, 'dialog.retry')}</md-button>
+        <awc-button variant="text" @click=${() => getDialog('icon-dialog-2')?.close()}>${t(globals.locale, 'dialog.dismiss')}</awc-button>
+        <awc-button variant="filled" @click=${() => getDialog('icon-dialog-2')?.close()}>${t(globals.locale, 'dialog.retry')}</awc-button>
       </div>
-    </md-dialog>
+    </awc-dialog>
   `,
   /** The `icon` PROP (not a slotted node) renders the built-in Material Symbol
    *  fallback inside the icon slot and flips the host's has-icon modifier — a
@@ -242,69 +242,69 @@ export const WithIcon: Story = {
 /* ─── With Slotted Icon ──────────────────────────────────── */
 export const SlottedIcon: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getDialog('slotted-icon-dialog')?.show()}>
+    <awc-button variant="filled" @click=${() => getDialog('slotted-icon-dialog')?.show()}>
       ${t(globals.locale, 'dialog.customSvgIcon')}
-    </md-button>
-    <md-dialog id="slotted-icon-dialog" headline=${t(globals.locale, 'dialog.starItem')}>
+    </awc-button>
+    <awc-dialog id="slotted-icon-dialog" headline=${t(globals.locale, 'dialog.starItem')}>
       <svg slot="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
       </svg>
       ${t(globals.locale, 'dialog.starBody')}
       <div slot="actions">
-        <md-button variant="text" @click=${() => getDialog('slotted-icon-dialog')?.close()}>${t(globals.locale, 'cancel')}</md-button>
-        <md-button variant="filled" @click=${() => getDialog('slotted-icon-dialog')?.close()}>${t(globals.locale, 'dialog.starAction')}</md-button>
+        <awc-button variant="text" @click=${() => getDialog('slotted-icon-dialog')?.close()}>${t(globals.locale, 'cancel')}</awc-button>
+        <awc-button variant="filled" @click=${() => getDialog('slotted-icon-dialog')?.close()}>${t(globals.locale, 'dialog.starAction')}</awc-button>
       </div>
-    </md-dialog>
+    </awc-dialog>
   `,
 };
 
 /* ─── With Divider ────────────────────────────────────────── */
 export const WithDivider: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getDialog('divider-dialog')?.show()}>
+    <awc-button variant="filled" @click=${() => getDialog('divider-dialog')?.show()}>
       ${t(globals.locale, 'dialog.termsConditionsBtn')}
-    </md-button>
-    <md-dialog id="divider-dialog" headline=${t(globals.locale, 'dialog.termsOfService')} divider>
+    </awc-button>
+    <awc-dialog id="divider-dialog" headline=${t(globals.locale, 'dialog.termsOfService')} divider>
       <div style="max-height: 200px; overflow-y: auto;" tabindex="0" role="region" aria-label=${t(globals.locale, 'dialog.termsOfService')}>
         <p>${t(globals.locale, 'dialog.termsIntro')}</p>
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
         <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
       </div>
       <div slot="actions">
-        <md-button variant="text" @click=${() => getDialog('divider-dialog')?.close()}>${t(globals.locale, 'dialog.decline')}</md-button>
-        <md-button variant="filled" @click=${() => getDialog('divider-dialog')?.close()}>${t(globals.locale, 'dialog.accept')}</md-button>
+        <awc-button variant="text" @click=${() => getDialog('divider-dialog')?.close()}>${t(globals.locale, 'dialog.decline')}</awc-button>
+        <awc-button variant="filled" @click=${() => getDialog('divider-dialog')?.close()}>${t(globals.locale, 'dialog.accept')}</awc-button>
       </div>
-    </md-dialog>
+    </awc-dialog>
   `,
 };
 
 /* ─── Full-screen Dialog ──────────────────────────────────── */
 export const FullScreenDialog: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getDialog('fullscreen-dialog')?.show()}>
+    <awc-button variant="filled" @click=${() => getDialog('fullscreen-dialog')?.show()}>
       ${t(globals.locale, 'dialog.openFullscreen')}
-    </md-button>
-    <md-dialog id="fullscreen-dialog" fullscreen headline=${t(globals.locale, 'dialog.editProfile')} header-divider>
-      <md-button slot="header-action" variant="text" @click=${() => {
+    </awc-button>
+    <awc-dialog id="fullscreen-dialog" fullscreen headline=${t(globals.locale, 'dialog.editProfile')} header-divider>
+      <awc-button slot="header-action" variant="text" @click=${() => {
         getDialog('fullscreen-dialog')?.close();
-      }}>${t(globals.locale, 'save')}</md-button>
+      }}>${t(globals.locale, 'save')}</awc-button>
       <div style="display: flex; flex-direction: column; gap: 16px; padding: 8px 0;">
         <p style="margin:0; color: var(--md-sys-color-on-surface-variant, #49454F); font: 400 14px/20px Roboto, sans-serif;">
           ${t(globals.locale, 'dialog.updateProfile')}
         </p>
-        <md-text-field variant="outlined" label=${t(globals.locale, 'dialog.name')} value="Jane Doe"></md-text-field>
-        <md-text-field variant="outlined" label=${t(globals.locale, 'dialog.email')} type="email" value="jane@example.com"></md-text-field>
-        <md-text-field variant="outlined" label=${t(globals.locale, 'dialog.bio')} multiline rows="4" value="Designer & Developer"></md-text-field>
+        <awc-text-field variant="outlined" label=${t(globals.locale, 'dialog.name')} value="Jane Doe"></awc-text-field>
+        <awc-text-field variant="outlined" label=${t(globals.locale, 'dialog.email')} type="email" value="jane@example.com"></awc-text-field>
+        <awc-text-field variant="outlined" label=${t(globals.locale, 'dialog.bio')} multiline rows="4" value="Designer & Developer"></awc-text-field>
       </div>
-    </md-dialog>
+    </awc-dialog>
   `,
   /** Full-screen uses role="dialog" (not alertdialog), focuses its built-in
-   *  close button (which lives in md-dialog's OWN shadow root, so the focus
+   *  close button (which lives in awc-dialog's OWN shadow root, so the focus
    *  trap must chase focus across a shadow boundary), and the close button
    *  runs the mdCancel dismiss path. */
   play: async ({ canvasElement, step }) => {
     const dlg = await getDlg(canvasElement, 'fullscreen-dialog');
-    const opener = canvasElement.querySelector('md-button') as HTMLElement;
+    const opener = canvasElement.querySelector('awc-button') as HTMLElement;
     const closeBtn = () => partOf(dlg, 'close-button');
 
     await step('Opens full-screen and focuses the built-in close button', async () => {
@@ -313,14 +313,14 @@ export const FullScreenDialog: Story = {
       await waitFor(() => expect(dlg.hasAttribute('open')).toBe(true));
       // full-screen container is a plain dialog role, not alertdialog
       expect(partOf(dlg, 'container').getAttribute('role')).toBe('dialog');
-      // focusFirst() lands on the close button, which sits inside md-dialog's shadow
+      // focusFirst() lands on the close button, which sits inside awc-dialog's shadow
       await waitFor(() => expect(dlg.shadowRoot!.activeElement).toBe(closeBtn()));
       // aria-label resolved from the (default en-US) locale
       expect(closeBtn().getAttribute('aria-label')).toBe('Close');
     });
 
     await step('Tab is handled by the deep-focus trap (focus inside shadow DOM)', async () => {
-      // getDeepActiveElement() must descend into md-dialog's shadow root to find the
+      // getDeepActiveElement() must descend into awc-dialog's shadow root to find the
       // real focused leaf; the close button is the FIRST stop so focus stays put.
       dlg.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, composed: true }));
       await waitFor(() => expect(dlg.shadowRoot!.activeElement).toBe(closeBtn()));
@@ -340,7 +340,7 @@ export const FullScreenDialog: Story = {
       await dlg.show();
       await waitFor(() => expect(dlg.hasAttribute('open')).toBe(true));
       // focusFirst() parks on the built-in close button — the FIRST stop, which lives
-      // in md-dialog's OWN shadow root.
+      // in awc-dialog's OWN shadow root.
       await waitFor(() => expect(dlg.shadowRoot!.activeElement).toBe(closeBtn()));
       // Shift+Tab at the top edge runs trapFocus' shift branch and wraps to the LAST
       // stop. Reaching a last stop at all proves getFocusableElements() collected the
@@ -375,15 +375,15 @@ export const ControlledState: Story = {
   render: (_args, { globals }) => {
     return html`
       <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-        <md-button variant="filled" @click=${() => getDialog('ctrl-dialog')?.show()}>${t(globals.locale, 'dialog.openBtn')}</md-button>
-        <md-button variant="outlined" @click=${() => getDialog('ctrl-dialog')?.close()}>${t(globals.locale, 'dialog.closeExternal')}</md-button>
+        <awc-button variant="filled" @click=${() => getDialog('ctrl-dialog')?.show()}>${t(globals.locale, 'dialog.openBtn')}</awc-button>
+        <awc-button variant="outlined" @click=${() => getDialog('ctrl-dialog')?.close()}>${t(globals.locale, 'dialog.closeExternal')}</awc-button>
       </div>
-      <md-dialog id="ctrl-dialog" headline=${t(globals.locale, 'dialog.controlled')}>
+      <awc-dialog id="ctrl-dialog" headline=${t(globals.locale, 'dialog.controlled')}>
         ${t(globals.locale, 'dialog.controlledBody')}
         <div slot="actions">
-          <md-button variant="text" @click=${() => getDialog('ctrl-dialog')?.close()}>${t(globals.locale, 'dialog.close')}</md-button>
+          <awc-button variant="text" @click=${() => getDialog('ctrl-dialog')?.close()}>${t(globals.locale, 'dialog.close')}</awc-button>
         </div>
-      </md-dialog>
+      </awc-dialog>
       <div style="margin-top: 12px; padding: 12px 16px; background: var(--md-sys-color-surface-variant, #E7E0EC); border-radius: 8px; font: 400 13px/18px Roboto, sans-serif; color: var(--md-sys-color-on-surface-variant, #49454F);">
         <strong>Controlled state:</strong> Use <code>show()</code> / <code>close()</code> methods or set the <code>open</code> property directly.
       </div>
@@ -412,7 +412,7 @@ export const ControlledState: Story = {
     });
 
     await step('The external "Close (external)" button drives open=false', async () => {
-      const closeBtn = [...canvasElement.querySelectorAll('md-button')].find(
+      const closeBtn = [...canvasElement.querySelectorAll('awc-button')].find(
         (b) => /close \(external\)/i.test(b.textContent ?? ''),
       ) as HTMLElement;
       let closed = false;
@@ -431,15 +431,15 @@ export const ControlledState: Story = {
 /* ─── Non-dismissible Scrim ───────────────────────────────── */
 export const NonDismissible: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getDialog('nodismiss-dialog')?.show()}>
+    <awc-button variant="filled" @click=${() => getDialog('nodismiss-dialog')?.show()}>
       ${t(globals.locale, 'dialog.nonDismissibleBtn')}
-    </md-button>
-    <md-dialog id="nodismiss-dialog" headline=${t(globals.locale, 'dialog.acceptTermsHeadline')} scrim-dismissible="false">
+    </awc-button>
+    <awc-dialog id="nodismiss-dialog" headline=${t(globals.locale, 'dialog.acceptTermsHeadline')} scrim-dismissible="false">
       ${t(globals.locale, 'dialog.nonDismissibleBody')}
       <div slot="actions">
-        <md-button variant="filled" @click=${() => getDialog('nodismiss-dialog')?.close()}>${t(globals.locale, 'dialog.iAccept')}</md-button>
+        <awc-button variant="filled" @click=${() => getDialog('nodismiss-dialog')?.close()}>${t(globals.locale, 'dialog.iAccept')}</awc-button>
       </div>
-    </md-dialog>
+    </awc-dialog>
   `,
   /** Guard: the scrim is inert here (`scrim-dismissible="false"`), so a scrim
    *  click must NOT close. Escape, however, is deliberately NOT gated by that
@@ -481,28 +481,28 @@ export const NonDismissible: Story = {
 export const Localization: Story = {
   render: () => html`
     <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-block-end: 16px;">
-      <md-button variant="filled" @click=${() => getDialog('locale-de')?.show()}>
+      <awc-button variant="filled" @click=${() => getDialog('locale-de')?.show()}>
         Deutsch (de-DE)
-      </md-button>
-      <md-button variant="outlined" @click=${() => getDialog('locale-ja')?.show()}>
+      </awc-button>
+      <awc-button variant="outlined" @click=${() => getDialog('locale-ja')?.show()}>
         日本語 (ja-JP)
-      </md-button>
-      <md-button variant="outlined" @click=${() => getDialog('locale-ar')?.show()}>
+      </awc-button>
+      <awc-button variant="outlined" @click=${() => getDialog('locale-ar')?.show()}>
         العربية (ar)
-      </md-button>
+      </awc-button>
     </div>
 
-    <md-dialog id="locale-de" locale="de-DE" headline="Datei löschen?" icon="delete">
+    <awc-dialog id="locale-de" locale="de-DE" headline="Datei löschen?" icon="delete">
       Diese Datei wird dauerhaft entfernt. Diese Aktion kann nicht rückgängig gemacht werden.
-    </md-dialog>
+    </awc-dialog>
 
-    <md-dialog id="locale-ja" locale="ja-JP" headline="ファイルを削除しますか？" icon="delete">
+    <awc-dialog id="locale-ja" locale="ja-JP" headline="ファイルを削除しますか？" icon="delete">
       このファイルは完全に削除されます。この操作は元に戻せません。
-    </md-dialog>
+    </awc-dialog>
 
-    <md-dialog id="locale-ar" locale="ar" headline="حذف الملف؟" icon="delete">
+    <awc-dialog id="locale-ar" locale="ar" headline="حذف الملف؟" icon="delete">
       سيتم حذف هذا الملف نهائيًا. لا يمكن التراجع عن هذا الإجراء.
-    </md-dialog>
+    </awc-dialog>
 
     <p style="margin: 0; font: 400 13px/18px Roboto, sans-serif; color: var(--md-sys-color-on-surface-variant, #49454F);">
       Default Cancel / OK buttons and the full-screen Close <code>aria-label</code> are
@@ -560,16 +560,16 @@ export const Localization: Story = {
 export const RTL: Story = {
   render: () => html`
     <div dir="rtl">
-      <md-button variant="filled" @click=${() => getDialog('rtl-dialog')?.show()}>
+      <awc-button variant="filled" @click=${() => getDialog('rtl-dialog')?.show()}>
         فتح الحوار
-      </md-button>
-      <md-dialog id="rtl-dialog" headline="تأكيد الحذف" icon="delete">
+      </awc-button>
+      <awc-dialog id="rtl-dialog" headline="تأكيد الحذف" icon="delete">
         سيتم حذف هذا الملف نهائيًا. لا يمكن التراجع عن هذا الإجراء.
         <div slot="actions">
-          <md-button variant="text" @click=${() => getDialog('rtl-dialog')?.close()}>إلغاء</md-button>
-          <md-button variant="filled" @click=${() => getDialog('rtl-dialog')?.close()}>حذف</md-button>
+          <awc-button variant="text" @click=${() => getDialog('rtl-dialog')?.close()}>إلغاء</awc-button>
+          <awc-button variant="filled" @click=${() => getDialog('rtl-dialog')?.close()}>حذف</awc-button>
         </div>
-      </md-dialog>
+      </awc-dialog>
     </div>
   `,
 };
@@ -577,16 +577,16 @@ export const RTL: Story = {
 /* ─── Dark Theme ──────────────────────────────────────────── */
 export const DarkTheme: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getDialog('dark-dialog')?.show()}>
+    <awc-button variant="filled" @click=${() => getDialog('dark-dialog')?.show()}>
       ${t(globals.locale, 'dialog.openDark')}
-    </md-button>
-    <md-dialog id="dark-dialog" headline=${t(globals.locale, 'dialog.darkMode')} icon="dark_mode">
+    </awc-button>
+    <awc-dialog id="dark-dialog" headline=${t(globals.locale, 'dialog.darkMode')} icon="dark_mode">
       ${t(globals.locale, 'dialog.darkBody')}
       <div slot="actions">
-        <md-button variant="text" @click=${() => getDialog('dark-dialog')?.close()}>${t(globals.locale, 'cancel')}</md-button>
-        <md-button variant="filled" @click=${() => getDialog('dark-dialog')?.close()}>${t(globals.locale, 'dialog.ok')}</md-button>
+        <awc-button variant="text" @click=${() => getDialog('dark-dialog')?.close()}>${t(globals.locale, 'cancel')}</awc-button>
+        <awc-button variant="filled" @click=${() => getDialog('dark-dialog')?.close()}>${t(globals.locale, 'dialog.ok')}</awc-button>
       </div>
-    </md-dialog>
+    </awc-dialog>
   `,
   decorators: [
     (story) => html`
@@ -611,26 +611,26 @@ export const CustomCSS: Story = {
       }
     </style>
     <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-      <md-button variant="filled" @click=${() => getDialog('custom-danger')?.show()}>
+      <awc-button variant="filled" @click=${() => getDialog('custom-danger')?.show()}>
         ${t(globals.locale, 'dialog.dangerStyleBtn')}
-      </md-button>
-      <md-button variant="outlined" @click=${() => getDialog('custom-rounded')?.show()}>
+      </awc-button>
+      <awc-button variant="outlined" @click=${() => getDialog('custom-rounded')?.show()}>
         ${t(globals.locale, 'dialog.customShapeBtn')}
-      </md-button>
+      </awc-button>
     </div>
-    <md-dialog id="custom-danger" class="danger-dialog" headline=${t(globals.locale, 'dialog.dangerZone')} icon="warning">
+    <awc-dialog id="custom-danger" class="danger-dialog" headline=${t(globals.locale, 'dialog.dangerZone')} icon="warning">
       ${t(globals.locale, 'dialog.dangerBody')}
       <div slot="actions">
-        <md-button variant="text" @click=${() => getDialog('custom-danger')?.close()}>${t(globals.locale, 'cancel')}</md-button>
-        <md-button variant="filled" @click=${() => getDialog('custom-danger')?.close()}>${t(globals.locale, 'delete')}</md-button>
+        <awc-button variant="text" @click=${() => getDialog('custom-danger')?.close()}>${t(globals.locale, 'cancel')}</awc-button>
+        <awc-button variant="filled" @click=${() => getDialog('custom-danger')?.close()}>${t(globals.locale, 'delete')}</awc-button>
       </div>
-    </md-dialog>
-    <md-dialog id="custom-rounded" class="rounded-dialog" headline="Custom shape">
+    </awc-dialog>
+    <awc-dialog id="custom-rounded" class="rounded-dialog" headline="Custom shape">
       This dialog has a custom 40px corner radius and custom background.
       <div slot="actions">
-        <md-button variant="text" @click=${() => getDialog('custom-rounded')?.close()}>${t(globals.locale, 'dialog.close')}</md-button>
+        <awc-button variant="text" @click=${() => getDialog('custom-rounded')?.close()}>${t(globals.locale, 'dialog.close')}</awc-button>
       </div>
-    </md-dialog>
+    </awc-dialog>
   `,
 };
 
@@ -638,16 +638,16 @@ export const CustomCSS: Story = {
 export const Accessibility: Story = {
   render: (_args, { globals }) => html`
     <div style="display: flex; flex-direction: column; gap: 16px;">
-      <md-button variant="filled" @click=${() => getDialog('a11y-dialog')?.show()}>
+      <awc-button variant="filled" @click=${() => getDialog('a11y-dialog')?.show()}>
         ${t(globals.locale, 'dialog.openAccessible')}
-      </md-button>
-      <md-dialog id="a11y-dialog" headline=${t(globals.locale, 'dialog.deleteProject')} icon="delete">
+      </awc-button>
+      <awc-dialog id="a11y-dialog" headline=${t(globals.locale, 'dialog.deleteProject')} icon="delete">
         ${t(globals.locale, 'dialog.deleteProjectBody')}
         <div slot="actions">
-          <md-button variant="text" @click=${() => getDialog('a11y-dialog')?.close()}>${t(globals.locale, 'cancel')}</md-button>
-          <md-button variant="filled" @click=${() => getDialog('a11y-dialog')?.close()}>${t(globals.locale, 'delete')}</md-button>
+          <awc-button variant="text" @click=${() => getDialog('a11y-dialog')?.close()}>${t(globals.locale, 'cancel')}</awc-button>
+          <awc-button variant="filled" @click=${() => getDialog('a11y-dialog')?.close()}>${t(globals.locale, 'delete')}</awc-button>
         </div>
-      </md-dialog>
+      </awc-dialog>
       <div style="padding: 12px 16px; background: var(--md-sys-color-surface-variant, #E7E0EC); border-radius: 8px; font: 400 13px/18px Roboto, sans-serif; color: var(--md-sys-color-on-surface-variant, #49454F);">
         <strong>Accessibility features:</strong><br/>
         • <code>role="alertdialog"</code> (basic) / <code>role="dialog"</code> (full-screen)<br/>
@@ -722,27 +722,27 @@ export const Responsiveness: Story = {
                   ${t(globals.locale, 'dialog.unsavedPreview')}
                 </p>
                 <div class="dlg-resp-actions">
-                  <md-button variant="outlined" @click=${() => getDialog(`resp-basic-${vp.suffix}`)?.show()}>
+                  <awc-button variant="outlined" @click=${() => getDialog(`resp-basic-${vp.suffix}`)?.show()}>
                     Basic dialog
-                  </md-button>
-                  <md-button variant="filled" @click=${() => getDialog(`resp-full-${vp.suffix}`)?.show()}>
+                  </awc-button>
+                  <awc-button variant="filled" @click=${() => getDialog(`resp-full-${vp.suffix}`)?.show()}>
                     Full-screen
-                  </md-button>
+                  </awc-button>
                 </div>
               </div>
-              <md-dialog id="resp-basic-${vp.suffix}" headline=${t(globals.locale, 'dialog.discardDraft')}>
+              <awc-dialog id="resp-basic-${vp.suffix}" headline=${t(globals.locale, 'dialog.discardDraft')}>
                 ${t(globals.locale, 'dialog.discardBody')}
                 <div slot="actions">
-                  <md-button variant="text" @click=${() => getDialog(`resp-basic-${vp.suffix}`)?.close()}>${t(globals.locale, 'cancel')}</md-button>
-                  <md-button variant="filled" @click=${() => getDialog(`resp-basic-${vp.suffix}`)?.close()}>${t(globals.locale, 'dialog.discard')}</md-button>
+                  <awc-button variant="text" @click=${() => getDialog(`resp-basic-${vp.suffix}`)?.close()}>${t(globals.locale, 'cancel')}</awc-button>
+                  <awc-button variant="filled" @click=${() => getDialog(`resp-basic-${vp.suffix}`)?.close()}>${t(globals.locale, 'dialog.discard')}</awc-button>
                 </div>
-              </md-dialog>
-              <md-dialog id="resp-full-${vp.suffix}" fullscreen headline=${t(globals.locale, 'dialog.editProfile')} header-divider>
+              </awc-dialog>
+              <awc-dialog id="resp-full-${vp.suffix}" fullscreen headline=${t(globals.locale, 'dialog.editProfile')} header-divider>
                 <div style="display: flex; flex-direction: column; gap: 12px; padding: 8px 0;">
-                  <md-text-field variant="outlined" label=${t(globals.locale, 'dialog.name')} value="Jane Doe"></md-text-field>
-                  <md-text-field variant="outlined" label=${t(globals.locale, 'dialog.email')} type="email" value="jane@example.com"></md-text-field>
+                  <awc-text-field variant="outlined" label=${t(globals.locale, 'dialog.name')} value="Jane Doe"></awc-text-field>
+                  <awc-text-field variant="outlined" label=${t(globals.locale, 'dialog.email')} type="email" value="jane@example.com"></awc-text-field>
                 </div>
-              </md-dialog>
+              </awc-dialog>
             </div>
           `,
         )}

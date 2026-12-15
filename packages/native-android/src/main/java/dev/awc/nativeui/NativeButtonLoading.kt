@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.unit.Dp
 import kotlinx.coroutines.isActive
 
-/** Source md-loading-indicator.css 48-vertex polygons, 4.55s spring morph and rotation. */
+/** Source awc-loading-indicator.css 48-vertex polygons, 4.55s spring morph and rotation. */
 internal object NativeButtonLoadingMotion {
     const val duration = 4.55f
     val offsets = listOf(0f,.143f,.286f,.429f,.571f,.714f,.857f,1f)

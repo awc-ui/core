@@ -10,7 +10,7 @@ export function apiReferenceTags(selectedTag, components) {
     if (component.parent === selectedTag) tags.add(component.tag);
     if (component.tag === selectedTag && component.parent) tags.add(component.parent);
   }
-  if (CHART_SERIES_TAGS.includes(selectedTag)) tags.add('md-chart-series');
+  if (CHART_SERIES_TAGS.includes(selectedTag)) tags.add('awc-chart-series');
   return [...tags];
 }
 
@@ -55,17 +55,17 @@ export function createApiReferenceUI({ root, getReference }) {
     const tags = apiReferenceTags(selectedTag, components);
     root.innerHTML = `<div class="reference-heading">
       <h2>API Reference</h2>
-      ${tags.length === 1 ? `<code>${escape(selectedTag)}</code>` : `<md-select label="Element" density="-3" value="${escape(selectedTag)}">
-        ${tags.map(tag => `<md-select-option value="${escape(tag)}">${escape(tag)}</md-select-option>`).join('')}
-      </md-select>`}
-      <md-text-field variant="outlined" density="-3" placeholder="Filter API…" aria-label="Filter API" clearable="internal">
+      ${tags.length === 1 ? `<code>${escape(selectedTag)}</code>` : `<awc-select label="Element" density="-3" value="${escape(selectedTag)}">
+        ${tags.map(tag => `<awc-select-option value="${escape(tag)}">${escape(tag)}</awc-select-option>`).join('')}
+      </awc-select>`}
+      <awc-text-field variant="outlined" density="-3" placeholder="Filter API…" aria-label="Filter API" clearable="internal">
         <span slot="leading-icon" class="material-symbols-outlined" aria-hidden="true">search</span>
-      </md-text-field>
+      </awc-text-field>
     </div>
     <div class="reference-tables"></div>
     <p class="empty-state" role="status" hidden>No matching API entries.</p>`;
-    const selector = root.querySelector('md-select');
-    const filter = root.querySelector('md-text-field');
+    const selector = root.querySelector('awc-select');
+    const filter = root.querySelector('awc-text-field');
     const tables = root.querySelector('.reference-tables');
     const empty = root.querySelector('[role="status"]');
     function filterRows() {
@@ -99,8 +99,8 @@ export function createApiReferenceUI({ root, getReference }) {
       } catch {
         if (id !== request) return;
         tables.innerHTML = `<p role="alert">Couldn’t load the API reference for ${escape(tag)}.</p>
-          <md-button size="sm" variant="text" icon="refresh">Retry</md-button>`;
-        tables.querySelector('md-button').addEventListener('mdClick', () => load(tag));
+          <awc-button size="sm" variant="text" icon="refresh">Retry</awc-button>`;
+        tables.querySelector('awc-button').addEventListener('mdClick', () => load(tag));
       } finally {
         if (id === request) tables.removeAttribute('aria-busy');
       }

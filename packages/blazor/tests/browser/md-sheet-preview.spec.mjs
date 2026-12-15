@@ -133,7 +133,7 @@ for (const kind of ['side', 'bottom']) {
     async ({ browser }, testInfo) => {
       testInfo.setTimeout(60_000);
       const page = await browser.newPage({ reducedMotion: 'reduce' });
-      const asset = new RegExp(`/core/components/md-${kind}-sheet(?:[.][^/.]+)?[.]js$`);
+      const asset = new RegExp(`/core/components/awc-${kind}-sheet(?:[.][^/.]+)?[.]js$`);
       try {
         await page.route(asset, route => route.fulfill({ status: 404, contentType: 'text/javascript', body: '' }));
         await page.goto(path);

@@ -58,12 +58,12 @@
     card ? (controls[card.id]?.[key] ?? card[key]) : false;
 
   const onListClick = (event: Event) => {
-    const row = (event.target as HTMLElement | null)?.closest?.('md-list-item');
+    const row = (event.target as HTMLElement | null)?.closest?.('awc-list-item');
     const id = (row as HTMLElement | null)?.dataset?.card;
     if (id) selectedId = id;
   };
 
-  /* `md-switch` emits `mdChange` AFTER it has flipped itself, so the element's
+  /* `awc-switch` emits `mdChange` AFTER it has flipped itself, so the element's
      own state is already right and only this screen has to follow. */
   const onControl = (event: CustomEvent<{ selected: boolean }>) => {
     const key = (event.target as HTMLElement | null)?.dataset?.control as ControlKey | undefined;
@@ -94,7 +94,7 @@
     <div class="grid-2">
       <Panel title={$t('banking.panel.cards')}>
         <svelte:fragment slot="actions"><Count value={cards.length} /></svelte:fragment>
-        <md-list
+        <awc-list
           label={$t('banking.panel.cards')}
           interaction-mode="navigation"
           selection-mode="single"
@@ -102,7 +102,7 @@
           on:mdClick={onListClick}
         >
           {#each cards as c (c.id)}
-            <md-list-item
+            <awc-list-item
               data-card={c.id}
               type="button"
               selected={c.id === card.id || undefined}
@@ -118,9 +118,9 @@
                   color={cardStateColor[stateOf(c.id, states)]}
                 />
               </span>
-            </md-list-item>
+            </awc-list-item>
           {/each}
-        </md-list>
+        </awc-list>
       </Panel>
 
       <Panel title={card.label} subtitle={account?.nickname}>
@@ -168,7 +168,7 @@
 
     <div class="grid-2">
       <Panel title={$t('banking.panel.controls')}>
-        <md-list
+        <awc-list
           label={$t('banking.panel.controls')}
           class="table-host"
           interaction-mode="multi-action"
@@ -176,32 +176,32 @@
         >
           <!-- Freeze first: the control someone opens this screen to find, and
                it gates the meaning of the three below it. -->
-          <md-list-item headline={$t('banking.action.freeze')} leading-icon="ac_unit" lines="1">
-            <md-switch
+          <awc-list-item headline={$t('banking.action.freeze')} leading-icon="ac_unit" lines="1">
+            <awc-switch
               slot="trailing"
               selected={state === 'frozen' || undefined}
               disabled={terminal || undefined}
               aria-label={$t('banking.action.freeze')}
               on:mdChange|stopPropagation={onFreeze}
-            ></md-switch>
-          </md-list-item>
+            ></awc-switch>
+          </awc-list-item>
 
           {#each CONTROLS as control (control.key)}
-            <md-list-item
+            <awc-list-item
               headline={$t(control.labelKey)}
               leading-icon={control.icon}
               lines="1"
             >
-              <md-switch
+              <awc-switch
                 slot="trailing"
                 data-control={control.key}
                 selected={controlOf(control.key) || undefined}
                 disabled={terminal || state === 'frozen' || undefined}
                 aria-label={$t(control.labelKey)}
-              ></md-switch>
-            </md-list-item>
+              ></awc-switch>
+            </awc-list-item>
           {/each}
-        </md-list>
+        </awc-list>
       </Panel>
 
       <Panel title={$t('banking.panel.limits')}>
@@ -234,13 +234,13 @@
       {#if rows.length === 0}
         <EmptyState message={$t('banking.empty.transactions')} />
       {:else}
-        <md-list label={$t('banking.panel.recent')} interaction-mode="multi-action" list-style="segmented">
+        <awc-list label={$t('banking.panel.recent')} interaction-mode="multi-action" list-style="segmented">
           {#each rows as txn (txn.id)}<StatementRow {txn} />{/each}
-        </md-list>
+        </awc-list>
       {/if}
     </Panel>
 
-    <md-snackbar
+    <awc-snackbar
       class="app-snackbar"
       position="bottom"
       closeable
@@ -249,6 +249,6 @@
       message={message ?? ''}
       dismiss-label={$t('banking.action.close')}
       on:mdClose={onSnackClose}
-    ></md-snackbar>
+    ></awc-snackbar>
   {/if}
 </Screen>

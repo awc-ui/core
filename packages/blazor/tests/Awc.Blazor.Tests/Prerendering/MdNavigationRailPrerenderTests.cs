@@ -31,10 +31,10 @@ public sealed class MdNavigationRailPrerenderTests
     }
 
     private static AwcPrerenderResult Echo(AwcPrerenderRequest request) => AwcPrerenderResult.Host(
-        $"<md-navigation-rail><output>{WebUtility.HtmlEncode(((AwcCatalogPrerenderRequest)request).Snapshot.GetRawText())}</output></md-navigation-rail>");
+        $"<awc-navigation-rail><output>{WebUtility.HtmlEncode(((AwcCatalogPrerenderRequest)request).Snapshot.GetRawText())}</output></awc-navigation-rail>");
 
     private static JsonElement Snapshot(string html) => JsonDocument.Parse(
-        new HtmlParser().ParseDocument(html).QuerySelector("awc-shell > md-navigation-rail > output")!.TextContent).RootElement.Clone();
+        new HtmlParser().ParseDocument(html).QuerySelector("awc-shell > awc-navigation-rail > output")!.TextContent).RootElement.Clone();
 
     private static RenderFragment Tabs(bool updated) => builder =>
     {

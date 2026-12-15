@@ -36,39 +36,39 @@
 {#if rows.length === 0}
   <EmptyState message={$t('empty.facilities')} />
 {:else}
-  <md-table-container variant="outlined">
+  <awc-table-container variant="outlined">
     <!--
-      md-table ratchets its height by default (keep-height) so paging cannot make
+      awc-table ratchets its height by default (keep-height) so paging cannot make
       the page jump. That baseline is measured once and never recomputed, so a
       density change strands the taller height and leaves dead space below the
       rows — 176px at rung -4. Nothing pages here, so the ratchet earns little;
       live density switching matters more.
     -->
-    <md-table
+    <awc-table
       label={$t('screen.facilities.title')}
       column-template={TABLES.facilities.columns}
       min-width={TABLES.facilities.minWidth}
       keep-height="false"
       striped
     >
-      <md-table-head>
-        <md-table-row rowgroup="head">
+      <awc-table-head>
+        <awc-table-row rowgroup="head">
           {#each head as cell (cell.label)}
-            <md-table-cell head scope="col" numeric={cell.numeric || undefined}>
+            <awc-table-cell head scope="col" numeric={cell.numeric || undefined}>
               {cell.label}
-            </md-table-cell>
+            </awc-table-cell>
           {/each}
-        </md-table-row>
-      </md-table-head>
-      <md-table-body>
+        </awc-table-row>
+      </awc-table-head>
+      <awc-table-body>
         {#each rows as facility (facility.id)}
-          <md-table-row value={facility.id}>
-            <md-table-cell>
+          <awc-table-row value={facility.id}>
+            <awc-table-cell>
               <Drill href={route.facility(facility.id)}>{facility.id}</Drill>
-            </md-table-cell>
-            <md-table-cell>{$t(facility.typeKey)}</md-table-cell>
-            <md-table-cell>{facility.currency}</md-table-cell>
-            <md-table-cell numeric>
+            </awc-table-cell>
+            <awc-table-cell>{$t(facility.typeKey)}</awc-table-cell>
+            <awc-table-cell>{facility.currency}</awc-table-cell>
+            <awc-table-cell numeric>
               <span class="num">
                 {$t.formatCurrency(facility.commitment, {
                   currency: facility.currency,
@@ -81,21 +81,21 @@
                   {$t.formatCurrency(facility.commitmentEur, { notation: 'compact' })}
                 </span>
               {/if}
-            </md-table-cell>
-            <md-table-cell numeric>{$t.formatCurrency(facility.ead, { notation: 'compact' })}</md-table-cell>
-            <md-table-cell numeric>
+            </awc-table-cell>
+            <awc-table-cell numeric>{$t.formatCurrency(facility.ead, { notation: 'compact' })}</awc-table-cell>
+            <awc-table-cell numeric>
               {$t.formatPercent(facility.utilisation, { maximumFractionDigits: 0 })}
-            </md-table-cell>
-            <md-table-cell numeric>
+            </awc-table-cell>
+            <awc-table-cell numeric>
               {$t('unit.bps', { value: $t.formatNumber(facility.marginBps) })}
-            </md-table-cell>
-            <md-table-cell>{$t.formatDate(facility.maturityDate, 'medium')}</md-table-cell>
-            <md-table-cell>
+            </awc-table-cell>
+            <awc-table-cell>{$t.formatDate(facility.maturityDate, 'medium')}</awc-table-cell>
+            <awc-table-cell>
               <Chips kind="facility" value={facility.status} />
-            </md-table-cell>
-          </md-table-row>
+            </awc-table-cell>
+          </awc-table-row>
         {/each}
-      </md-table-body>
-    </md-table>
-  </md-table-container>
+      </awc-table-body>
+    </awc-table>
+  </awc-table-container>
 {/if}

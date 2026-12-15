@@ -18,14 +18,14 @@ try {
   const fs = { async writeFile(path, source) { await Promise.resolve(); files.set(path, source); } };
   const target = withVueRuntime(vueOutputTarget({
     componentCorePackage: '@awc-ui/core', proxiesFile: '../vue/lib/components.ts', includeImportCustomElements: true,
-    customElementsDir: 'dist/components', componentModels: [{ elements: ['md-text-field'], targetAttr: 'value', event: 'mdInput' }],
+    customElementsDir: 'dist/components', componentModels: [{ elements: ['awc-text-field'], targetAttr: 'value', event: 'mdInput' }],
   }));
   const config = { rootDir: join(dependencies, 'packages/core'), sys: { async copy() {}, glob() {} } };
   const context = {
     components: [
-      { tagName: 'md-text-field', properties: [{ name: 'value', attribute: 'value' }], events: [{ name: 'mdInput' }] },
-      { tagName: 'md-side-sheet', properties: [{ name: 'sheetAriaLabel', attribute: 'aria-label' }] },
-      { tagName: 'md-multi-select', properties: [{ name: 'value' }, { name: 'options', attribute: 'options' }, { name: 'countFormatter' }] },
+      { tagName: 'awc-text-field', properties: [{ name: 'value', attribute: 'value' }], events: [{ name: 'mdInput' }] },
+      { tagName: 'awc-side-sheet', properties: [{ name: 'sheetAriaLabel', attribute: 'aria-label' }] },
+      { tagName: 'awc-multi-select', properties: [{ name: 'value' }, { name: 'options', attribute: 'options' }, { name: 'countFormatter' }] },
     ],
     createTimeSpan() { return { finish() {} }; },
   };
@@ -35,9 +35,9 @@ try {
     assert.match(generated, /from '\.\/runtime\.js'/, 'actual upstream writes must use the hand-owned runtime');
     assert.doesNotMatch(generated, /vue-component-lib\/utils/);
     assert.match(generated, /'value', 'mdInput'/, 'model metadata survives generation');
-    assert.match(generated, /'md-text-field', \{"value":"value"\}, defineMdTextField/);
-    assert.match(generated, /'md-side-sheet', \{"sheetAriaLabel":"aria-label"\}, defineMdSideSheet/);
-    assert.match(generated, /'md-multi-select', \{"value":\[null,"values"\],"options":\["options","json"\]\}, defineMdMultiSelect/);
+    assert.match(generated, /'awc-text-field', \{"value":"value"\}, defineAwcTextField/);
+    assert.match(generated, /'awc-side-sheet', \{"sheetAriaLabel":"aria-label"\}, defineAwcSideSheet/);
+    assert.match(generated, /'awc-multi-select', \{"value":\[null,"values"\],"options":\["options","json"\]\}, defineAwcMultiSelect/);
   }
   console.log('Vue generation: actual upstream target preserves runtime and model metadata across repeated asynchronous writes.');
 } finally { await rm(out, { recursive: true, force: true }); }

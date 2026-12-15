@@ -2,7 +2,7 @@ import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
 const path = '/md-fab-menu-experimental';
-const menuFor = page => page.locator('awc-shell[data-awc-kind="md-fab-menu"] > md-fab-menu');
+const menuFor = page => page.locator('awc-shell[data-awc-kind="awc-fab-menu"] > awc-fab-menu');
 
 for (const moveFocus of [false, true]) {
   const title = moveFocus
@@ -12,10 +12,10 @@ for (const moveFocus of [false, true]) {
     const page = await browser.newPage({ baseURL: testInfo.project.use.baseURL });
     try {
       await page.goto(path);
-      await expect(page.locator('awc-shell[data-awc-kind="md-fab-menu"]')).toHaveAttribute('data-awc-ready', /\battached\b/);
-      const trigger = page.locator('md-fab#quick-actions');
+      await expect(page.locator('awc-shell[data-awc-kind="awc-fab-menu"]')).toHaveAttribute('data-awc-ready', /\battached\b/);
+      const trigger = page.locator('awc-fab#quick-actions');
       const menu = menuFor(page);
-      const item = menu.locator('md-fab-menu-item[data-awc-child-key="edit"]');
+      const item = menu.locator('awc-fab-menu-item[data-awc-child-key="edit"]');
       const outside = page.getByRole('textbox', { name: 'Before menu' });
       await expect(trigger).toHaveAttribute('aria-expanded', 'false');
       // Let the first (closed) render baseline finish before pausing scheduled updates.

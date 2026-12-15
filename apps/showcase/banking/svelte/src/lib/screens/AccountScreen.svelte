@@ -53,7 +53,7 @@
   <Screen {crumbs} title={account.nickname} subtitle={$t('banking.screen.account.subtitle')}>
     <svelte:fragment slot="aside">
       <StateChip labelKey={account.kindKey} color="info" />
-      <md-chip variant="assist" appearance="outlined" color="secondary" label={account.currency}></md-chip>
+      <awc-chip variant="assist" appearance="outlined" color="secondary" label={account.currency}></awc-chip>
     </svelte:fragment>
 
     <div class="grid-2">
@@ -122,9 +122,9 @@
         {#if cards.length === 0}
           <EmptyState message={$t('banking.empty.cards')} />
         {:else}
-          <md-list label={$t('banking.panel.cards')} interaction-mode="navigation" list-style="segmented">
+          <awc-list label={$t('banking.panel.cards')} interaction-mode="navigation" list-style="segmented">
             {#each cards as card (card.id)}
-              <md-list-item
+              <awc-list-item
                 type="link"
                 href={withBase(route.cards())}
                 headline={card.label}
@@ -135,9 +135,9 @@
                 <span slot="trailing">
                   <StateChip labelKey={card.stateKey} color={cardStateColor[card.state]} />
                 </span>
-              </md-list-item>
+              </awc-list-item>
             {/each}
-          </md-list>
+          </awc-list>
         {/if}
       </Panel>
     </div>
@@ -153,13 +153,13 @@
               <span><DateText value={day.date} format="long" /></span>
               <Flow value={day.netEur} />
             </div>
-            <md-list
+            <awc-list
               label={$t.formatDate(day.date, 'long')}
               interaction-mode="multi-action"
               list-style="segmented"
             >
               {#each day.rows as txn (txn.id)}<StatementRow {txn} showDate={false} />{/each}
-            </md-list>
+            </awc-list>
           </div>
         {/each}
       {/if}

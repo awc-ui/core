@@ -1,11 +1,11 @@
-// Offline Razor documentation snapshot from the reviewed Blazor 1.3.2 release.
+// Offline Razor documentation snapshot from the reviewed Blazor 2.0.0 release.
 // Sources: apps/test-blazor/server/Components/Playground/PlaygroundCatalog.cs and
 // packages/blazor/src/Awc.Blazor/Components (generated and handwritten declarations).
 // Refresh: python3 scripts/build-blazor-docs.py --source /path/to/reviewed-release/core
 // Catalog SHA-256: 743dba29f9eacea6a590cb3f5fbab0ddf9ce40a380df1ac22d93965f332896f7
-export const blazorDocumentationVersion = "1.3.2";
+export const blazorDocumentationVersion = "2.0.0";
 export const blazorComponents = {
-  "md-text-field": {
+  "awc-text-field": {
     "name": "MdTextField",
     "referenceType": "MdTextField",
     "label": "Text Field",
@@ -237,7 +237,7 @@ export const blazorComponents = {
       "value": "Value"
     }
   },
-  "md-checkbox": {
+  "awc-checkbox": {
     "name": "MdCheckbox",
     "referenceType": "MdCheckbox",
     "label": "Checkbox",
@@ -310,7 +310,7 @@ export const blazorComponents = {
       "value": "SubmissionValue"
     }
   },
-  "md-switch": {
+  "awc-switch": {
     "name": "MdSwitch",
     "referenceType": "MdSwitch",
     "label": "Switch",
@@ -348,7 +348,7 @@ export const blazorComponents = {
       "value": "SubmissionValue"
     }
   },
-  "md-select": {
+  "awc-select": {
     "name": "MdSelect",
     "referenceType": "MdSelect<string>",
     "label": "Select",
@@ -500,7 +500,7 @@ export const blazorComponents = {
       "value": "Value"
     }
   },
-  "md-select-option": {
+  "awc-select-option": {
     "name": "MdSelectOption",
     "referenceType": "MdSelectOption",
     "label": "Select Option",
@@ -522,7 +522,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-multi-select": {
+  "awc-multi-select": {
     "name": "MdMultiSelect",
     "referenceType": "MdMultiSelect",
     "label": "Multi Select",
@@ -634,7 +634,7 @@ export const blazorComponents = {
       "value": "Value"
     }
   },
-  "md-autocomplete": {
+  "awc-autocomplete": {
     "name": "MdAutocomplete",
     "referenceType": "MdAutocomplete",
     "label": "Autocomplete",
@@ -812,7 +812,7 @@ export const blazorComponents = {
       "value": "Value"
     }
   },
-  "md-search": {
+  "awc-search": {
     "name": "MdSearch",
     "referenceType": "MdSearch",
     "label": "Search",
@@ -944,7 +944,7 @@ export const blazorComponents = {
       "value": "Value"
     }
   },
-  "md-number-field": {
+  "awc-number-field": {
     "name": "MdNumberField",
     "referenceType": "MdNumberField<double?>",
     "label": "Number Field",
@@ -1015,7 +1015,7 @@ export const blazorComponents = {
       "value": "Value"
     }
   },
-  "md-slider": {
+  "awc-slider": {
     "name": "MdSlider",
     "referenceType": "MdSlider<double>",
     "label": "Slider",
@@ -1098,7 +1098,7 @@ export const blazorComponents = {
       "value": "Value"
     }
   },
-  "md-rating": {
+  "awc-rating": {
     "name": "MdRating",
     "referenceType": "MdRating<double>",
     "label": "Rating",
@@ -1169,7 +1169,7 @@ export const blazorComponents = {
       "value": "Value"
     }
   },
-  "md-radio": {
+  "awc-radio": {
     "name": "MdRadio",
     "referenceType": "MdRadio",
     "label": "Radio",
@@ -1265,7 +1265,7 @@ export const blazorComponents = {
       "value": "SubmissionValue"
     }
   },
-  "md-otp-field": {
+  "awc-otp-field": {
     "name": "MdOtpField",
     "referenceType": "MdOtpField",
     "label": "Otp Field",
@@ -1346,7 +1346,7 @@ export const blazorComponents = {
       "value": "Value"
     }
   },
-  "md-date-picker": {
+  "awc-date-picker": {
     "name": "MdDatePicker",
     "referenceType": "MdDatePicker",
     "label": "Date Picker",
@@ -1440,7 +1440,7 @@ export const blazorComponents = {
       "value": "Value"
     }
   },
-  "md-time-picker": {
+  "awc-time-picker": {
     "name": "MdTimePicker",
     "referenceType": "MdTimePicker",
     "label": "Time Picker",
@@ -1523,7 +1523,7 @@ export const blazorComponents = {
       "value": "Value"
     }
   },
-  "md-color-picker": {
+  "awc-color-picker": {
     "name": "MdColorPicker",
     "referenceType": "MdColorPicker",
     "label": "Color Picker",
@@ -1573,7 +1573,7 @@ export const blazorComponents = {
       "value": "Value"
     }
   },
-  "md-transfer-list": {
+  "awc-transfer-list": {
     "name": "MdTransferList",
     "referenceType": "MdTransferList",
     "label": "Transfer List",
@@ -1622,7 +1622,7 @@ export const blazorComponents = {
       "value": "Value"
     }
   },
-  "md-button": {
+  "awc-button": {
     "name": "MdButton",
     "referenceType": "MdButton",
     "label": "Button",
@@ -1728,7 +1728,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-icon-button": {
+  "awc-icon-button": {
     "name": "MdIconButton",
     "referenceType": "MdIconButton",
     "label": "Icon Button",
@@ -1794,7 +1794,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-fab": {
+  "awc-fab": {
     "name": "MdFab",
     "referenceType": "MdFab",
     "label": "Fab",
@@ -1841,7 +1841,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-split-button": {
+  "awc-split-button": {
     "name": "MdSplitButton",
     "referenceType": "MdSplitButton",
     "label": "Split Button",
@@ -1912,7 +1912,7 @@ export const blazorComponents = {
       "haspopup": "HasPopup"
     }
   },
-  "md-chip": {
+  "awc-chip": {
     "name": "MdChip",
     "referenceType": "MdChip",
     "label": "Chip",
@@ -1979,7 +1979,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-card": {
+  "awc-card": {
     "name": "MdCard",
     "referenceType": "MdCard",
     "label": "Card",
@@ -2019,7 +2019,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-app-bar": {
+  "awc-app-bar": {
     "name": "MdAppBar",
     "referenceType": "MdAppBar",
     "label": "App Bar",
@@ -2062,7 +2062,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-button-group": {
+  "awc-button-group": {
     "name": "MdButtonGroup",
     "referenceType": "MdButtonGroup",
     "label": "Button Group",
@@ -2124,7 +2124,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-toolbar": {
+  "awc-toolbar": {
     "name": "MdToolbar",
     "referenceType": "MdToolbar",
     "label": "Toolbar",
@@ -2177,7 +2177,7 @@ export const blazorComponents = {
       "ariaLabelledby": "AriaLabelledBy"
     }
   },
-  "md-menu": {
+  "awc-menu": {
     "name": "MdMenu",
     "referenceType": "MdMenu",
     "label": "Menu",
@@ -2228,7 +2228,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-menu-item": {
+  "awc-menu-item": {
     "name": "MdMenuItem",
     "referenceType": "MdMenuItem",
     "label": "Menu Item",
@@ -2290,7 +2290,7 @@ export const blazorComponents = {
       "trailing-text": "TrailingText"
     }
   },
-  "md-menu-item-group": {
+  "awc-menu-item-group": {
     "name": "MdMenuItemGroup",
     "referenceType": "MdMenuItemGroup",
     "label": "Menu Item Group",
@@ -2308,7 +2308,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-sub-menu-item": {
+  "awc-sub-menu-item": {
     "name": "MdSubMenuItem",
     "referenceType": "MdSubMenuItem",
     "label": "Sub Menu Item",
@@ -2345,7 +2345,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-fab-menu": {
+  "awc-fab-menu": {
     "name": "MdFabMenu",
     "referenceType": "MdFabMenu",
     "label": "Fab Menu",
@@ -2393,7 +2393,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-fab-menu-item": {
+  "awc-fab-menu-item": {
     "name": "MdFabMenuItem",
     "referenceType": "MdFabMenuItem",
     "label": "Fab Menu Item",
@@ -2414,7 +2414,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-dialog": {
+  "awc-dialog": {
     "name": "MdDialog",
     "referenceType": "MdDialog",
     "label": "Dialog",
@@ -2462,7 +2462,7 @@ export const blazorComponents = {
     },
     "propertyAliases": {}
   },
-  "md-bottom-sheet": {
+  "awc-bottom-sheet": {
     "name": "MdBottomSheet",
     "referenceType": "MdBottomSheet",
     "label": "Bottom Sheet",
@@ -2526,7 +2526,7 @@ export const blazorComponents = {
     },
     "propertyAliases": {}
   },
-  "md-side-sheet": {
+  "awc-side-sheet": {
     "name": "MdSideSheet",
     "referenceType": "MdSideSheet",
     "label": "Side Sheet",
@@ -2583,7 +2583,7 @@ export const blazorComponents = {
     },
     "propertyAliases": {}
   },
-  "md-snackbar": {
+  "awc-snackbar": {
     "name": "MdSnackbar",
     "referenceType": "MdSnackbar",
     "label": "Snackbar",
@@ -2655,7 +2655,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-tooltip": {
+  "awc-tooltip": {
     "name": "MdTooltip",
     "referenceType": "MdTooltip",
     "label": "Tooltip",
@@ -2718,7 +2718,7 @@ export const blazorComponents = {
       "anchor": "AnchorId"
     }
   },
-  "md-segmented-button-set": {
+  "awc-segmented-button-set": {
     "name": "MdSegmentedButtonSet",
     "referenceType": "MdSegmentedButtonSet",
     "label": "Segmented Button Set",
@@ -2748,7 +2748,7 @@ export const blazorComponents = {
       "value": "Value"
     }
   },
-  "md-segmented-button": {
+  "awc-segmented-button": {
     "name": "MdSegmentedButton",
     "referenceType": "MdSegmentedButton",
     "label": "Segmented Button",
@@ -2771,7 +2771,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-tabs": {
+  "awc-tabs": {
     "name": "MdTabs",
     "referenceType": "MdTabs",
     "label": "Tabs",
@@ -2815,7 +2815,7 @@ export const blazorComponents = {
       "ariaLabelProp": "AriaLabel"
     }
   },
-  "md-tab": {
+  "awc-tab": {
     "name": "MdTab",
     "referenceType": "MdTab",
     "label": "Tab",
@@ -2837,7 +2837,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-tab-panels": {
+  "awc-tab-panels": {
     "name": "MdTabPanels",
     "referenceType": "MdTabPanels",
     "label": "Tab Panels",
@@ -2858,7 +2858,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-tab-panel": {
+  "awc-tab-panel": {
     "name": "MdTabPanel",
     "referenceType": "MdTabPanel",
     "label": "Tab Panel",
@@ -2874,7 +2874,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-navigation-bar": {
+  "awc-navigation-bar": {
     "name": "MdNavigationBar",
     "referenceType": "MdNavigationBar",
     "label": "Navigation Bar",
@@ -2916,7 +2916,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-navigation-tab": {
+  "awc-navigation-tab": {
     "name": "MdNavigationTab",
     "referenceType": "MdNavigationTab",
     "label": "Navigation Tab",
@@ -2956,7 +2956,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-navigation-rail": {
+  "awc-navigation-rail": {
     "name": "MdNavigationRail",
     "referenceType": "MdNavigationRail",
     "label": "Navigation Rail",
@@ -3020,7 +3020,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-navigation-rail-tab": {
+  "awc-navigation-rail-tab": {
     "name": "MdNavigationRailTab",
     "referenceType": "MdNavigationRailTab",
     "label": "Navigation Rail Tab",
@@ -3044,7 +3044,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-breadcrumbs": {
+  "awc-breadcrumbs": {
     "name": "MdBreadcrumbs",
     "referenceType": "MdBreadcrumbs",
     "label": "Breadcrumbs",
@@ -3084,7 +3084,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-breadcrumb-item": {
+  "awc-breadcrumb-item": {
     "name": "MdBreadcrumbItem",
     "referenceType": "MdBreadcrumbItem",
     "label": "Breadcrumb Item",
@@ -3128,7 +3128,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-stepper": {
+  "awc-stepper": {
     "name": "MdStepper",
     "referenceType": "MdStepper",
     "label": "Stepper",
@@ -3202,7 +3202,7 @@ export const blazorComponents = {
       "activeKey": "Value"
     }
   },
-  "md-step": {
+  "awc-step": {
     "name": "MdStep",
     "referenceType": "MdStep",
     "label": "Step",
@@ -3232,7 +3232,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-accordion": {
+  "awc-accordion": {
     "name": "MdAccordion",
     "referenceType": "MdAccordion",
     "label": "Accordion",
@@ -3294,7 +3294,7 @@ export const blazorComponents = {
       "value": "Value"
     }
   },
-  "md-accordion-item": {
+  "awc-accordion-item": {
     "name": "MdAccordionItem",
     "referenceType": "MdAccordionItem",
     "label": "Accordion Item",
@@ -3317,7 +3317,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-list": {
+  "awc-list": {
     "name": "MdList",
     "referenceType": "MdList",
     "label": "List",
@@ -3395,7 +3395,7 @@ export const blazorComponents = {
       "labelledby": "LabelledBy"
     }
   },
-  "md-list-item": {
+  "awc-list-item": {
     "name": "MdListItem",
     "referenceType": "MdListItem",
     "label": "List Item",
@@ -3448,7 +3448,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-avatar": {
+  "awc-avatar": {
     "name": "MdAvatar",
     "referenceType": "MdAvatar",
     "label": "Avatar",
@@ -3511,7 +3511,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-badge": {
+  "awc-badge": {
     "name": "MdBadge",
     "referenceType": "MdBadge",
     "label": "Badge",
@@ -3541,7 +3541,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-divider": {
+  "awc-divider": {
     "name": "MdDivider",
     "referenceType": "MdDivider",
     "label": "Divider",
@@ -3560,7 +3560,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-meter": {
+  "awc-meter": {
     "name": "MdMeter",
     "referenceType": "MdMeter",
     "label": "Meter",
@@ -3594,7 +3594,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-status-dot": {
+  "awc-status-dot": {
     "name": "MdStatusDot",
     "referenceType": "MdStatusDot",
     "label": "Status Dot",
@@ -3634,7 +3634,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-skeleton": {
+  "awc-skeleton": {
     "name": "MdSkeleton",
     "referenceType": "MdSkeleton",
     "label": "Skeleton",
@@ -3673,7 +3673,7 @@ export const blazorComponents = {
       "ariaLabelProp": "Label"
     }
   },
-  "md-progress-indicator": {
+  "awc-progress-indicator": {
     "name": "MdProgressIndicator",
     "referenceType": "MdProgressIndicator",
     "label": "Progress Indicator",
@@ -3708,7 +3708,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-loading-indicator": {
+  "awc-loading-indicator": {
     "name": "MdLoadingIndicator",
     "referenceType": "MdLoadingIndicator",
     "label": "Loading Indicator",
@@ -3731,7 +3731,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-sparkline": {
+  "awc-sparkline": {
     "name": "MdSparkline",
     "referenceType": "MdSparkline",
     "label": "Sparkline",
@@ -3809,7 +3809,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-area-chart": {
+  "awc-area-chart": {
     "name": "MdAreaChart",
     "referenceType": "MdAreaChart",
     "label": "Area Chart",
@@ -3971,7 +3971,7 @@ export const blazorComponents = {
       "heightProp": "Height"
     }
   },
-  "md-bar-chart": {
+  "awc-bar-chart": {
     "name": "MdBarChart",
     "referenceType": "MdBarChart",
     "label": "Bar Chart",
@@ -4130,7 +4130,7 @@ export const blazorComponents = {
       "heightProp": "Height"
     }
   },
-  "md-line-chart": {
+  "awc-line-chart": {
     "name": "MdLineChart",
     "referenceType": "MdLineChart",
     "label": "Line Chart",
@@ -4294,7 +4294,7 @@ export const blazorComponents = {
       "heightProp": "Height"
     }
   },
-  "md-pie-chart": {
+  "awc-pie-chart": {
     "name": "MdPieChart",
     "referenceType": "MdPieChart",
     "label": "Pie Chart",
@@ -4415,7 +4415,7 @@ export const blazorComponents = {
       "heightProp": "Height"
     }
   },
-  "md-organization-chart": {
+  "awc-organization-chart": {
     "name": "MdOrganizationChart",
     "referenceType": "MdOrganizationChart",
     "label": "Organization Chart",
@@ -4477,7 +4477,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-table": {
+  "awc-table": {
     "name": "MdTable",
     "referenceType": "MdTable",
     "label": "Table",
@@ -4547,7 +4547,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-table-container": {
+  "awc-table-container": {
     "name": "MdTableContainer",
     "referenceType": "MdTableContainer",
     "label": "Table Container",
@@ -4598,7 +4598,7 @@ export const blazorComponents = {
     },
     "propertyAliases": {}
   },
-  "md-table-head": {
+  "awc-table-head": {
     "name": "MdTableHead",
     "referenceType": "MdTableHead",
     "label": "Table Head",
@@ -4613,7 +4613,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-table-body": {
+  "awc-table-body": {
     "name": "MdTableBody",
     "referenceType": "MdTableBody",
     "label": "Table Body",
@@ -4628,7 +4628,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-table-foot": {
+  "awc-table-foot": {
     "name": "MdTableFoot",
     "referenceType": "MdTableFoot",
     "label": "Table Foot",
@@ -4643,7 +4643,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-table-row": {
+  "awc-table-row": {
     "name": "MdTableRow",
     "referenceType": "MdTableRow",
     "label": "Table Row",
@@ -4668,7 +4668,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-table-cell": {
+  "awc-table-cell": {
     "name": "MdTableCell",
     "referenceType": "MdTableCell",
     "label": "Table Cell",
@@ -4720,7 +4720,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-table-toolbar": {
+  "awc-table-toolbar": {
     "name": "MdTableToolbar",
     "referenceType": "MdTableToolbar",
     "label": "Table Toolbar",
@@ -4741,7 +4741,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-table-sort-label": {
+  "awc-table-sort-label": {
     "name": "MdTableSortLabel",
     "referenceType": "MdTableSortLabel",
     "label": "Table Sort Label",
@@ -4778,7 +4778,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-table-expand-toggle": {
+  "awc-table-expand-toggle": {
     "name": "MdTableExpandToggle",
     "referenceType": "MdTableExpandToggle",
     "label": "Table Expand Toggle",
@@ -4794,7 +4794,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-table-pagination": {
+  "awc-table-pagination": {
     "name": "MdTablePagination",
     "referenceType": "MdTablePagination",
     "label": "Table Pagination",
@@ -4829,7 +4829,7 @@ export const blazorComponents = {
     },
     "propertyAliases": {}
   },
-  "md-chart-series": {
+  "awc-chart-series": {
     "name": "MdChartSeriesContent",
     "referenceType": "MdChartSeriesContent",
     "label": "Chart series",
@@ -4868,7 +4868,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-pie-slice": {
+  "awc-pie-slice": {
     "name": "MdPieSlice",
     "referenceType": "MdPieSlice",
     "label": "Pie slice",
@@ -4893,7 +4893,7 @@ export const blazorComponents = {
     "bindings": {},
     "propertyAliases": {}
   },
-  "md-sparkline-point": {
+  "awc-sparkline-point": {
     "name": "MdSparklinePoint",
     "referenceType": "MdSparklinePoint",
     "label": "Sparkline point",

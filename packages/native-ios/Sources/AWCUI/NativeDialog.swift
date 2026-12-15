@@ -54,7 +54,7 @@ private struct AWCDialogControllerModifier: ViewModifier {
     func body(content: Content) -> some View { var c = controllers; c[id] = controller; return content.environment(\.awcDialogControllers, c) }
 }
 public extension View {
-    /// Attach a controller to the md-dialog `id` rendered below.
+    /// Attach a controller to the awc-dialog `id` rendered below.
     func awcDialogController(_ controller: AWCDialogController, for id: String) -> some View { modifier(AWCDialogControllerModifier(controller: controller, id: id)) }
     /// Override reduced motion for the modal family (defaults to the system setting).
     func awcModalReducedMotion(_ value: Bool?) -> some View { environment(\.awcModalReducedMotion, value) }
@@ -140,7 +140,7 @@ struct AWCCSSLineBox: ViewModifier {
     }
 }
 
-/// md-dialog: basic (centred alertdialog with scrim) and fullscreen (dialog filling the viewport), hosted by the
+/// awc-dialog: basic (centred alertdialog with scrim) and fullscreen (dialog filling the viewport), hosted by the
 /// nearest `AWCModalScope`. Events: mdOpen/mdClose on every open change, user dismissal emits mdCancel then
 /// mdClose in the same update; the fallback OK and `close()` emit mdClose only.
 struct AWCNativeDialog: View {
@@ -452,7 +452,7 @@ struct AWCNativeDialog: View {
         .awcInspect(nodeID: id, part: "actions", name: "actions")
     }
     private func fallback(_ name: String, variant: String, label: String, action: @escaping () -> Void) -> some View {
-        AWCNativeView(node: AWCNode(id: id + "." + name, tag: "md-button", properties: ["variant": .string(variant)], children: [.text(label)])) { event in
+        AWCNativeView(node: AWCNode(id: id + "." + name, tag: "awc-button", properties: ["variant": .string(variant)], children: [.text(label)])) { event in
             if event.name == "mdClick" { action() }
         }
         .fixedSize()

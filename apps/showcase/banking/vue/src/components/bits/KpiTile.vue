@@ -20,14 +20,14 @@ withDefaults(
 </script>
 
 <template>
-  <md-card variant="filled" full-width>
+  <awc-card variant="filled" full-width>
     <div class="kpi">
       <p class="kpi__label">{{ label }}</p>
       <p class="kpi__value"><slot name="value" /></p>
       <div v-if="$slots.hint || $slots.trailing" class="kpi__foot">
         <slot name="hint" />
         <!-- A small node at the end of the foot row — a chip, a dot, a count.
-             NOT a bare `md-badge`: a badge anchors against the nearest
+             NOT a bare `awc-badge`: a badge anchors against the nearest
              positioned ancestor and is sliced by the card's own overflow. -->
         <slot name="trailing" />
       </div>
@@ -43,5 +43,5 @@ withDefaults(
         />
       </div>
     </div>
-  </md-card>
+  </awc-card>
 </template>

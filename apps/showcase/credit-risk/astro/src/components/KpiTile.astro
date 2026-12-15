@@ -30,14 +30,14 @@ const { locale, label, value, hint, trend, trendLabels, color = 'primary', forma
 const showTrend = Array.isArray(trend) && trend.length > 1;
 ---
 
-<md-card variant="filled" full-width>
+<awc-card variant="filled" full-width>
   <div class="kpi">
     <p class="kpi__label">{label}</p>
     <p class="kpi__value">{value}</p>
     {
       showTrend && (
         <div class="kpi__spark">
-          <md-sparkline
+          <awc-sparkline
             {...props({ data: trend, labels: trendLabels })}
             data-chart={chartConfig({ format })}
             variant="area"
@@ -58,4 +58,4 @@ const showTrend = Array.isArray(trend) && trend.length > 1;
       )
     }
   </div>
-</md-card>
+</awc-card>

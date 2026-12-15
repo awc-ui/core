@@ -79,7 +79,7 @@ public sealed class CatalogPrerenderLifecycleTests
         await using var services = Services(port);
         var html = await RenderParent(services, ready => input
             ? Child<MdSwitch>(("Value", ready)) : Child<MdBadge>(("Value", ready ? "42" : "loading")));
-        var tag = input ? "md-switch" : "md-badge";
+        var tag = input ? "awc-switch" : "awc-badge";
         var final = RenderedSnapshot(html, tag);
         if (input) Assert.True(final.GetProperty("value").GetBoolean());
         else Assert.Equal("42", final.GetProperty("presentation").GetProperty("properties").GetProperty("value").GetString());
@@ -120,7 +120,7 @@ public sealed class CatalogPrerenderLifecycleTests
         var html = await rendering;
         Assert.Equal(2, port.Requests.Count); // Equal overlapping refreshes share the pending request.
         Assert.True(JsonElement.DeepEquals(((AwcCatalogPrerenderRequest)port.Requests[^1]).Snapshot,
-            RenderedSnapshot(html, input ? "md-switch" : "md-badge")));
+            RenderedSnapshot(html, input ? "awc-switch" : "awc-badge")));
         Assert.DoesNotContain("data-awc-catalog-unrendered", html);
     }
 
@@ -204,7 +204,7 @@ public sealed class CatalogPrerenderLifecycleTests
         Assert.False(rendering.IsCompleted);
         latest.SetResult(Echo(port.Requests[^1]));
         var html = await rendering.WaitAsync(Deadline, TestContext.Current.CancellationToken);
-        var final = RenderedSnapshot(html, "md-multi-select");
+        var final = RenderedSnapshot(html, "awc-multi-select");
         Assert.Contains("New option", final.GetRawText());
         Assert.DoesNotContain("Old option", final.GetRawText());
     }
@@ -217,8 +217,8 @@ public sealed class CatalogPrerenderLifecycleTests
         var html = await RenderParent(services, ready => Child<MdRadioGroup>(("Name", "group"), ("Value", ready ? "new" : "old"),
             ("ChildContent", Child<MdRadio>(("Key", ready ? "new" : "old"), ("SubmissionValue", ready ? "New radio" : "Old radio")))));
         var document = new HtmlParser().ParseDocument(html);
-        Assert.NotNull(document.QuerySelector("awc-shell[data-awc-kind=div] > div[role=radiogroup] > md-radio"));
-        var final = RenderedSnapshot(html, "md-radio");
+        Assert.NotNull(document.QuerySelector("awc-shell[data-awc-kind=div] > div[role=radiogroup] > awc-radio"));
+        var final = RenderedSnapshot(html, "awc-radio");
         Assert.True(JsonElement.DeepEquals(((AwcCatalogPrerenderRequest)port.Requests[^1]).Snapshot, final));
         Assert.Contains("New radio", final.GetRawText());
         Assert.DoesNotContain("Old radio", final.GetRawText());
@@ -251,7 +251,7 @@ public sealed class CatalogPrerenderLifecycleTests
         await latestFinished.Task.WaitAsync(Deadline, TestContext.Current.CancellationToken);
         initial.SetResult(Echo(port.Requests[0]));
         var html = await rendering;
-        var snapshots = new HtmlParser().ParseDocument(html).QuerySelectorAll("md-radio > output")
+        var snapshots = new HtmlParser().ParseDocument(html).QuerySelectorAll("awc-radio > output")
             .Select(node => JsonDocument.Parse(node.TextContent).RootElement.Clone()).ToArray();
         Assert.Equal(2, snapshots.Length);
         Assert.All(snapshots, snapshot => Assert.Equal("two", snapshot.GetProperty("presentation").GetProperty("selected").GetString()));

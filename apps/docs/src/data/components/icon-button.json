@@ -1,5 +1,5 @@
 {
-  "tag": "md-icon-button",
+  "tag": "awc-icon-button",
   "title": "Icon Button",
   "slug": "icon-button",
   "category": "Actions",
@@ -229,7 +229,7 @@
     }
   ],
   "dependencies": [
-    "md-ripple"
+    "awc-ripple"
   ],
   "dataTypes": [],
   "callableProps": [],

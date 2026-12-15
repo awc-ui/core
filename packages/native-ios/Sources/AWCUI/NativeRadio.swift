@@ -3,7 +3,7 @@ import QuartzCore
 
 // MARK: Source model
 
-/// md-radio's render/class logic (md-radio.tsx) as a pure model.
+/// awc-radio's render/class logic (awc-radio.tsx) as a pure model.
 struct AWCRadioModel: Equatable {
     var checked = false, disabled = false, softDisabled = false, required = false, hidden = false
     var name = "", value = "", validationMessage = ""
@@ -20,7 +20,7 @@ struct AWCRadioModel: Equatable {
 
 struct AWCRadioStates: Equatable, Hashable { var hover = false, focusVisible = false, active = false, pressed = false }
 
-/// Every value md-radio.css derives, rule by rule in specificity and source order.
+/// Every value awc-radio.css derives, rule by rule in specificity and source order.
 struct AWCRadioStyle {
     let model: AWCRadioModel, appearance: AWCRadioAppearance, parts: AWCRadioPartAppearance, tokens: [String: String], density: Double
     func token(_ name: String, _ fallback: String) -> String { tokens["--md-sys-color-" + name] ?? fallback }
@@ -213,7 +213,7 @@ struct AWCNativeRadio: View {
                     }
                 }))
         }
-        .awcInspect(nodeID: node.id, name: "md-radio") { _ in
+        .awcInspect(nodeID: node.id, name: "awc-radio") { _ in
             func rgba(_ c: Color) -> AWCValue { let r = c.resolve(in: EnvironmentValues()); return .array([.number(Double(r.red)), .number(Double(r.green)), .number(Double(r.blue)), .number(Double(r.opacity))]) }
             let f = wave.flatMap { $0.frame(t) }
             return ["renderTime": .number(t), "touch": .number(touch), "stateLayerSize": .number(sl), "iconSize": .number(ic), "innerSize": .number(st.inner), "containerX": .number(inset),
@@ -267,7 +267,7 @@ struct AWCNativeRadio: View {
 }
 
 extension AWCNativeView {
-    /// md-radio: the dedicated renderer with its name-scoped group (no slots: authored children are not rendered).
+    /// awc-radio: the dedicated renderer with its name-scoped group (no slots: authored children are not rendered).
     var nativeRadio: some View {
         AWCNativeRadio(node: node, theme: theme, checked: b("checked"), label: [node.properties["aria-label"]?.string, node.properties["ariaLabel"]?.string].compactMap { $0 }.first { !$0.isEmpty } ?? "",
                        validationMessage: registeredForm?.validationMessages[formRegistrationID] ?? "", groups: AWCRadioGroups.of(interactionStore),

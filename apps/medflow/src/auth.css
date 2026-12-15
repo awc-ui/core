@@ -210,20 +210,20 @@
   display: grid;
   gap: var(--md-sys-spacing-gap-xs);
 }
-.auth-fields md-text-field {
+.auth-fields awc-text-field {
   inline-size: 100%;
   --md-text-field-container-shape: var(--md-sys-shape-corner-small);
 }
-.auth-fields > md-button {
+.auth-fields > awc-button {
   margin-block-start: var(--md-sys-spacing-gap-sm);
 }
-.auth-fields md-otp-field {
+.auth-fields awc-otp-field {
   margin-block: var(--md-sys-spacing-inset-lg) var(--md-sys-spacing-inset-sm);
   --md-otp-field-cell-width: 2.6rem;
   --md-otp-field-cell-gap: var(--md-sys-spacing-gap-xs);
   text-align: center;
 }
-.auth-fields md-otp-field::part(cells) {
+.auth-fields awc-otp-field::part(cells) {
   justify-content: center;
 }
 .auth-consent {
@@ -235,7 +235,7 @@
   cursor: pointer;
   margin-block: var(--md-sys-spacing-gap-xs) var(--md-sys-spacing-gap-md);
 }
-.auth-consent md-checkbox {
+.auth-consent awc-checkbox {
   flex: 0 0 auto;
 }
 .auth-error {
@@ -407,7 +407,7 @@
   .auth-form-content h1 {
     font-size: 1.85rem;
   }
-  .auth-fields md-otp-field {
+  .auth-fields awc-otp-field {
     --md-otp-field-cell-width: 2rem;
   }
   .auth-code-card .row {
@@ -453,7 +453,7 @@
 [dir="rtl"] .auth-code-card .row {
   flex-wrap: wrap;
 }
-.auth-fields md-icon-button[data-auth-password] {
+.auth-fields awc-icon-button[data-auth-password] {
   --md-icon-button-container-width: 2.8rem;
   --md-icon-button-container-height: 2.8rem;
 }

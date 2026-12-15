@@ -13,7 +13,7 @@ enum NativeButtonGroupCases {
         }
         let base = AWCButtonGroupAppearance(gap:12,width:200,minWidth:40,maxWidth:600,height:72,minHeight:24,maxHeight:96)
         check(base.merging(.init(gap:0,width:300)) == .init(gap:0,width:300,minWidth:40,maxWidth:600,height:72,minHeight:24,maxHeight:96), "Per-field scoped appearance merge retains unrelated hooks")
-        func child(_ id:String,_ value:String,_ selected:Bool = false) -> AWCNode { .init(id:id,tag:"md-button",properties:["value":.string(value),"selected":.bool(selected)]) }
+        func child(_ id:String,_ value:String,_ selected:Bool = false) -> AWCNode { .init(id:id,tag:"awc-button",properties:["value":.string(value),"selected":.bool(selected)]) }
         let children = [child("a","same",true),child("b","same"),child("c","")]
         let state = AWCNativeButtonGroupState(children:children)
         state.inject(["a":["size":"xs"]],initialDepth:1)
@@ -39,7 +39,7 @@ enum NativeButtonGroupCases {
         check(state.reconcile("b",multiple:true,required:false) == ["values":["same"],"added":[],"removed":[]], "External source changes do not reset previous event snapshot")
         let removed = [child("c","")]; state.update(children:removed)
         check(state.selection == [false] && state.reconcile("missing",multiple:false,required:true) == nil, "Removed identities cannot participate in reconciliation")
-        let wrapped = AWCNode(id:"g",tag:"md-button-group",children:[children[0],.init(tag:"md-card",children:[children[1],children[2]])])
+        let wrapped = AWCNode(id:"g",tag:"awc-button-group",children:[children[0],.init(tag:"awc-card",children:[children[1],children[2]])])
         let edited = try! AWCPreviewButtonGroupSelection.applying([false,true,true],to:wrapped)
         check(AWCPreviewButtonGroupSelection.descendants(edited.children).map{$0.properties["selected"]?.bool} == [false,true,true], "Host selection walks actual authored descendant order")
         do { _ = try AWCPreviewButtonGroupSelection.applying([true],to:wrapped); check(false,"Mismatched selection must reject") } catch { check(true,"Mismatched selection rejects") }

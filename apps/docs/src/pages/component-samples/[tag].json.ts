@@ -5,7 +5,7 @@ import { platforms } from '../../data/home-platforms';
 
 // Keep all other components off the initial wire. Astro emits one static resource
 // per component. Switching languages after choosing a component is local.
-export const getStaticPaths = (() => samples.filter(s => s.tag !== 'md-button').map(sample => ({
+export const getStaticPaths = (() => samples.filter(s => s.tag !== 'awc-button').map(sample => ({
   params: { tag: sample.tag }, props: { sample },
 }))) satisfies GetStaticPaths;
 

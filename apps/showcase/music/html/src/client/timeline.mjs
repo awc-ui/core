@@ -403,7 +403,7 @@ export function enhanceTimeline(root = document) {
  * A double-click opens it and so does Enter — a rename reachable only by
  * double-click is one most people never find and some cannot perform at all.
  *
- * A BARE `<input>`, NOT `md-text-field`: the field has to fit a 56px lane row
+ * A BARE `<input>`, NOT `awc-text-field`: the field has to fit a 56px lane row
  * and sit exactly where the label was, and a text field carries its own label
  * slot and a 56px minimum, so opening one would push every lane below it down
  * by a row. It is also the only control this build creates at runtime, and a

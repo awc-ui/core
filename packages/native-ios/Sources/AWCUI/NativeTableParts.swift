@@ -4,14 +4,14 @@ import CoreText
 
 // MARK: Shared drawing
 
-/// md-table-sort-label's ICON_ARROW (24×24 viewBox).
+/// awc-table-sort-label's ICON_ARROW (24×24 viewBox).
 struct AWCTableArrowShape: Shape {
     func path(in rect: CGRect) -> Path {
         let pts: [(Double, Double)] = [(4, 12), (5.41, 13.41), (11, 7.83), (11, 20), (13, 20), (13, 7.83), (18.58, 13.42), (20, 12), (12, 4)]
         return polygon(pts, rect)
     }
 }
-/// md-table-cell's built-in push-pin glyph (24×24 viewBox; the cell rotates it 45°).
+/// awc-table-cell's built-in push-pin glyph (24×24 viewBox; the cell rotates it 45°).
 struct AWCTablePinShape: Shape {
     func path(in rect: CGRect) -> Path {
         let pts: [(Double, Double)] = [(16, 12), (16, 4), (17, 4), (17, 2), (7, 2), (7, 4), (8, 4), (8, 12), (6, 14), (6, 16), (11.2, 16), (11.2, 22), (12.8, 22), (12.8, 16), (18, 16), (18, 14)]
@@ -212,7 +212,7 @@ struct AWCTableRowOverlay: View {
     @State private var focus = AWCButtonFocusHandle()
     @Environment(\.awcTableRowFocus) private var registry
     var on: Bool { hovered && env.hoverable && row.group == .body && !row.bool("disabled") }
-    /// A clickable body row is its own tab stop: Enter / Space are mdRowClick (md-table-row.tsx handleKeyDown).
+    /// A clickable body row is its own tab stop: Enter / Space are mdRowClick (awc-table-row.tsx handleKeyDown).
     var focusable: Bool { row.group == .body && row.bool("clickable") && !row.bool("disabled") }
     var body: some View {
         Rectangle().fill(AWCTableColor.color(AWCTableColor.mix(env.hoverColor, 0.08, nil)))
@@ -277,7 +277,7 @@ struct AWCTableExpandedZone: View {
         .clipped()
         .accessibilityHidden(!open)
         .allowsHitTesting(open)
-        // inert while collapsed (md-table-row.tsx): no tab stops, no elements inside the clipped panel.
+        // inert while collapsed (awc-table-row.tsx): no tab stops, no elements inside the clipped panel.
         .awcNativeInert(!open)
     }
 }
@@ -313,7 +313,7 @@ struct AWCTableSkeletonBar: View {
 
 // MARK: Cells
 
-/// md-table-cell's flex box: fills the proposed width and height, centres its content vertically and aligns it
+/// awc-table-cell's flex box: fills the proposed width and height, centres its content vertically and aligns it
 /// on the inline axis (SwiftUI mirrors this layout under right-to-left, so `leading` is the inline start).
 struct AWCTableCellBox: Layout {
     let align: Alignment
@@ -356,7 +356,7 @@ struct AWCTableCellView: View {
     var pinnedHead: Bool { head && pinned != nil && padding != "checkbox" && !b("noPinIndicator") && row.group != .body }
     /// The pin glyph itself (--md-table-cell-pin-display: none hides only the glyph).
     var showPin: Bool { pinnedHead && vars["--md-table-cell-pin-display"] != "none" }
-    /// md-table-row's own declarations (they shadow the row's `:host` rules, e.g. --md-table-cell-sticky-bg).
+    /// awc-table-row's own declarations (they shadow the row's `:host` rules, e.g. --md-table-cell-sticky-bg).
     var rowOwn: AWCTableVars { AWCTableVars(style: row.node.properties["style"]?.string) }
     /// The cell's custom properties: the table's, under its row's, under its own `style`.
     var vars: AWCTableVars { env.vars.merging(rowOwn).merging(style: s("style")) }
@@ -391,11 +391,11 @@ struct AWCTableCellView: View {
         }
     }
     var stickyBackground: Color {
-        // md-table-row stamps --md-table-cell-sticky-bg per state on its host; the row's or the cell's own declaration wins.
+        // awc-table-row stamps --md-table-cell-sticky-bg per state on its host; the row's or the cell's own declaration wins.
         if !env.forcedColors, let own = rowOwn.merging(style: s("style")).color("--md-table-cell-sticky-bg") { return AWCTableColor.color(own, "#FEF7FF") }
         let base = stickyBase
         if row.group == .body && hovered && env.hoverable && !row.bool("disabled") {
-            // The sticky hover mix reads the row's --md-table-row-hover-color (md-table-row.css).
+            // The sticky hover mix reads the row's --md-table-row-hover-color (awc-table-row.css).
             let hover = env.forcedColors ? env.hoverColor : (env.vars.merging(rowOwn).color("--md-table-row-hover-color") ?? env.hoverColor)
             return AWCTableColor.color(AWCTableColor.mix(hover, 0.08, base))
         }
@@ -447,7 +447,7 @@ struct AWCTableCellView: View {
                                          columnSpan: span, rowSpan: axRowSpan,
                                          ariaRowIndex: ariaRowIndex, ownerID: row.node.awcTablePresentational ? "" : row.id))
         }
-        .awcInspect(nodeID: cell.id, name: "md-table-cell") { size in
+        .awcInspect(nodeID: cell.id, name: "awc-table-cell") { size in
             ["role": .string(head ? (["row", "rowgroup"].contains(s("scope")) ? "rowheader" : "columnheader") : "cell"), "pinned": .string(pinned ?? ""),
              "width": .number(Double(size.width)), "height": .number(Double(size.height)), "rowSpan": .number(Double(axRowSpan)), "colSpan": .number(Double(span))]
         }
@@ -488,11 +488,11 @@ struct AWCTableCellView: View {
         switch kid.tag {
         case "#text", "#slot-text":
             AWCTableText(text: awcCollapsedInlineText(kid.authoredTextContent), size: size, lineHeight: line, weight: weight, tracking: tracking, color: color, tabular: b("numeric")).allowsHitTesting(false)
-        case "md-table-sort-label":
+        case "awc-table-sort-label":
             AWCTableSortLabelView(node: kid, env: env, vars: vars, textSize: size, lineHeight: line, weight: weight, tracking: tracking, onEvent: onEvent)
-        case "md-table-expand-toggle":
+        case "awc-table-expand-toggle":
             AWCTableExpandToggleView(node: kid, expanded: expanded, rtl: env.rtl, reduced: env.reducedMotion, vars: vars, toggle: { env.toggleRow(row.id) }, onEvent: onEvent)
-        case "md-checkbox":
+        case "awc-checkbox":
             checkbox(kid)
         default:
             AWCTableSlotContent(node: kid, theme: theme, color: color, metrics: env.metrics, weight: weight, tracking: tracking, size: size, lineHeight: line, onEvent: onEvent)
@@ -517,7 +517,7 @@ struct AWCTableCellView: View {
 
 // MARK: Sort label
 
-/// md-table-sort-label: button role, arrow at rest 0.38 (hover 0.6, active 1), 180° for descending.
+/// awc-table-sort-label: button role, arrow at rest 0.38 (hover 0.6, active 1), 180° for descending.
 struct AWCTableSortLabelView: View {
     let node: AWCNode, env: AWCTableEnvironment?
     /// The enclosing cell's custom properties (nil: the environment's, for a label outside a table).
@@ -602,7 +602,7 @@ struct AWCTableSortLabelView: View {
         .onChange(of: active ? order : "none") { _, new in
             if new != "none" { AWCTableAX.announce(new == "desc" ? s("sortedDescendingLabel", "sorted descending") : s("sortedAscendingLabel", "sorted ascending")) }
         }
-        .awcInspect(nodeID: node.id, name: "md-table-sort-label") { _ in
+        .awcInspect(nodeID: node.id, name: "awc-table-sort-label") { _ in
             ["active": .bool(active), "order": .string(order), "iconOpacity": .number(iconOpacity), "hover": .bool(hovered), "focused": .bool(focus.isFocused), "focusRing": .bool(focus.isFocusVisible)]
         }
     }
@@ -624,15 +624,15 @@ struct AWCTableSortLabelView: View {
     }
     func activate() {
         guard !disabled, !column.isEmpty else { return }
-        // md-table stops mdSortRequest at its boundary and answers with mdSortChange; a label alone lets it bubble.
+        // awc-table stops mdSortRequest at its boundary and answers with mdSortChange; a label alone lets it bubble.
         if let env { env.requestSort(column, s("defaultOrder") == "desc" ? "desc" : "asc") }
-        else { onEvent(AWCEvent(name: "mdSortRequest", tag: "md-table-sort-label", nodeID: node.id, detail: ["column": .string(column), "defaultOrder": .string(s("defaultOrder") == "desc" ? "desc" : "asc")])) }
+        else { onEvent(AWCEvent(name: "mdSortRequest", tag: "awc-table-sort-label", nodeID: node.id, detail: ["column": .string(column), "defaultOrder": .string(s("defaultOrder") == "desc" ? "desc" : "asc")])) }
     }
 }
 
 // MARK: Expand toggle
 
-/// md-table-expand-toggle: an xs md-icon-button rotated 90° while its row is expanded (mirrored in RTL, T3).
+/// awc-table-expand-toggle: an xs awc-icon-button rotated 90° while its row is expanded (mirrored in RTL, T3).
 struct AWCTableExpandToggleView: View {
     let node: AWCNode, expanded: Bool, rtl: Bool, reduced: Bool
     var vars: AWCTableVars? = nil
@@ -645,7 +645,7 @@ struct AWCTableExpandToggleView: View {
     var body: some View {
         let label = node.properties["buttonLabel"]?.string ?? "Expand row"
         let icon = node.properties["icon"]?.string ?? "chevron_right"
-        let button = AWCNode(id: node.id + "-button", tag: "md-icon-button", properties: ["size": "xs", "icon": .string(icon.isEmpty ? "chevron_right" : icon), "ariaLabel": .string(label)])
+        let button = AWCNode(id: node.id + "-button", tag: "awc-icon-button", properties: ["size": "xs", "icon": .string(icon.isEmpty ? "chevron_right" : icon), "ariaLabel": .string(label)])
         AWCNativeView(node: button) { event in
             // Pointer: the toggle's click handler opens the row before the inner button's mdClick reaches the page;
             // keyboard: the button's key handler emits mdClick first, then the click toggles.
@@ -658,6 +658,6 @@ struct AWCTableExpandToggleView: View {
         .awcTableMotion("caret:" + node.id, rtl ? (expanded ? (180 - rotation) / 90 : 2) : (expanded ? rotation / 90 : 0), motion)
         .animation(reduced ? nil : .timingCurve(0.42, 1.67, 0.21, 0.9, duration: 0.35), value: expanded)
         .accessibilityValue(expanded ? "expanded" : "collapsed")
-        .awcInspect(nodeID: node.id, name: "md-table-expand-toggle") { _ in ["expanded": .bool(expanded), "rotation": .number(rotation)] }
+        .awcInspect(nodeID: node.id, name: "awc-table-expand-toggle") { _ in ["expanded": .bool(expanded), "rotation": .number(rotation)] }
     }
 }

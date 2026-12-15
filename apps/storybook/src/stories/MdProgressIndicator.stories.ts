@@ -8,7 +8,7 @@ import { t } from "../i18n";
 
 const meta: Meta = {
   title: "Communication/Progress Indicator",
-  component: "md-progress-indicator",
+  component: "awc-progress-indicator",
   tags: ["autodocs"],
   parameters: {
     docs: {
@@ -104,7 +104,7 @@ const getProgress = async (
   canvasElement: HTMLElement,
   index = 0,
 ): Promise<ProgressEl> => {
-  const el = canvasElement.querySelectorAll("md-progress-indicator")[
+  const el = canvasElement.querySelectorAll("awc-progress-indicator")[
     index
   ] as ProgressEl;
   await waitFor(() => expect(el.classList.contains("hydrated")).toBe(true));
@@ -116,7 +116,7 @@ const getProgress = async (
 export const Playground: Story = {
   render: (args) => html`
     <div style="width: 320px;">
-      <md-progress-indicator
+      <awc-progress-indicator
         variant=${args.variant}
         value=${args.value}
         max=${args.max}
@@ -129,7 +129,7 @@ export const Playground: Story = {
         size=${args.size}
         ?four-color=${args.fourColor}
         label=${args.label}
-      ></md-progress-indicator>
+      ></awc-progress-indicator>
     </div>
   `,
   play: async ({ canvasElement }) => {
@@ -205,11 +205,11 @@ export const LinearDeterminate: Story = {
     <div
       style="display: flex; flex-direction: column; gap: 24px; width: 320px;"
     >
-      <md-progress-indicator value="0"></md-progress-indicator>
-      <md-progress-indicator value="25"></md-progress-indicator>
-      <md-progress-indicator value="50"></md-progress-indicator>
-      <md-progress-indicator value="75"></md-progress-indicator>
-      <md-progress-indicator value="100"></md-progress-indicator>
+      <awc-progress-indicator value="0"></awc-progress-indicator>
+      <awc-progress-indicator value="25"></awc-progress-indicator>
+      <awc-progress-indicator value="50"></awc-progress-indicator>
+      <awc-progress-indicator value="75"></awc-progress-indicator>
+      <awc-progress-indicator value="100"></awc-progress-indicator>
     </div>
   `,
 };
@@ -219,7 +219,7 @@ export const LinearDeterminate: Story = {
 export const LinearIndeterminate: Story = {
   render: () => html`
     <div style="width: 320px;">
-      <md-progress-indicator indeterminate></md-progress-indicator>
+      <awc-progress-indicator indeterminate></awc-progress-indicator>
     </div>
   `,
 };
@@ -229,26 +229,26 @@ export const LinearIndeterminate: Story = {
 export const CircularDeterminate: Story = {
   render: () => html`
     <div style="display: flex; gap: 24px; align-items: center;">
-      <md-progress-indicator
+      <awc-progress-indicator
         variant="circular"
         value="0"
-      ></md-progress-indicator>
-      <md-progress-indicator
+      ></awc-progress-indicator>
+      <awc-progress-indicator
         variant="circular"
         value="25"
-      ></md-progress-indicator>
-      <md-progress-indicator
+      ></awc-progress-indicator>
+      <awc-progress-indicator
         variant="circular"
         value="50"
-      ></md-progress-indicator>
-      <md-progress-indicator
+      ></awc-progress-indicator>
+      <awc-progress-indicator
         variant="circular"
         value="75"
-      ></md-progress-indicator>
-      <md-progress-indicator
+      ></awc-progress-indicator>
+      <awc-progress-indicator
         variant="circular"
         value="100"
-      ></md-progress-indicator>
+      ></awc-progress-indicator>
     </div>
   `,
   play: async ({ canvasElement }) => {
@@ -296,15 +296,15 @@ export const CircularDeterminate: Story = {
 export const CircularIndeterminate: Story = {
   render: () => html`
     <div style="display: flex; gap: 24px; align-items: center;">
-      <md-progress-indicator
+      <awc-progress-indicator
         variant="circular"
         indeterminate
-      ></md-progress-indicator>
-      <md-progress-indicator
+      ></awc-progress-indicator>
+      <awc-progress-indicator
         variant="circular"
         indeterminate
         four-color
-      ></md-progress-indicator>
+      ></awc-progress-indicator>
     </div>
   `,
   play: async ({ canvasElement }) => {
@@ -352,8 +352,8 @@ export const AllVariants: Story = {
       <div
         style="width: 320px; display: flex; flex-direction: column; gap: 16px;"
       >
-        <md-progress-indicator value="60"></md-progress-indicator>
-        <md-progress-indicator indeterminate></md-progress-indicator>
+        <awc-progress-indicator value="60"></awc-progress-indicator>
+        <awc-progress-indicator indeterminate></awc-progress-indicator>
       </div>
 
       <h3
@@ -362,14 +362,14 @@ export const AllVariants: Story = {
         Circular
       </h3>
       <div style="display: flex; gap: 24px; align-items: center;">
-        <md-progress-indicator
+        <awc-progress-indicator
           variant="circular"
           value="60"
-        ></md-progress-indicator>
-        <md-progress-indicator
+        ></awc-progress-indicator>
+        <awc-progress-indicator
           variant="circular"
           indeterminate
-        ></md-progress-indicator>
+        ></awc-progress-indicator>
       </div>
     </div>
   `,
@@ -387,46 +387,46 @@ export const Thickness: Story = {
         style="width: 320px; display: flex; flex-direction: column; gap: 20px;"
       >
         <label style="font-size: 13px; color: #666;">thickness=2</label>
-        <md-progress-indicator value="60" thickness="2"></md-progress-indicator>
+        <awc-progress-indicator value="60" thickness="2"></awc-progress-indicator>
         <label style="font-size: 13px; color: #666;"
           >thickness=4 (default)</label
         >
-        <md-progress-indicator value="60" thickness="4"></md-progress-indicator>
+        <awc-progress-indicator value="60" thickness="4"></awc-progress-indicator>
         <label style="font-size: 13px; color: #666;">thickness=8</label>
-        <md-progress-indicator value="60" thickness="8"></md-progress-indicator>
+        <awc-progress-indicator value="60" thickness="8"></awc-progress-indicator>
         <label style="font-size: 13px; color: #666;">thickness=12</label>
-        <md-progress-indicator
+        <awc-progress-indicator
           value="60"
           thickness="12"
-        ></md-progress-indicator>
+        ></awc-progress-indicator>
       </div>
 
       <h3 style="margin: 0;">Circular thickness</h3>
       <div style="display: flex; gap: 24px; align-items: center;">
-        <md-progress-indicator
+        <awc-progress-indicator
           variant="circular"
           value="60"
           thickness="2"
           size="48"
-        ></md-progress-indicator>
-        <md-progress-indicator
+        ></awc-progress-indicator>
+        <awc-progress-indicator
           variant="circular"
           value="60"
           thickness="4"
           size="48"
-        ></md-progress-indicator>
-        <md-progress-indicator
+        ></awc-progress-indicator>
+        <awc-progress-indicator
           variant="circular"
           value="60"
           thickness="6"
           size="48"
-        ></md-progress-indicator>
-        <md-progress-indicator
+        ></awc-progress-indicator>
+        <awc-progress-indicator
           variant="circular"
           value="60"
           thickness="8"
           size="48"
-        ></md-progress-indicator>
+        ></awc-progress-indicator>
       </div>
     </div>
   `,
@@ -451,34 +451,34 @@ export const WavyLinear: Story = {
       <h3 style="margin: 0;">
         Wavy — default (4px, amplitude 3, wavelength 40)
       </h3>
-      <md-progress-indicator wave value="60"></md-progress-indicator>
+      <awc-progress-indicator wave value="60"></awc-progress-indicator>
 
       <h3 style="margin: 0;">Wavy — thick (8px)</h3>
-      <md-progress-indicator
+      <awc-progress-indicator
         wave
         value="60"
         thickness="8"
-      ></md-progress-indicator>
+      ></awc-progress-indicator>
 
       <h3 style="margin: 0;">Wavy — near 0%</h3>
-      <md-progress-indicator wave value="6"></md-progress-indicator>
+      <awc-progress-indicator wave value="6"></awc-progress-indicator>
 
       <h3 style="margin: 0;">Wavy — near 100%</h3>
-      <md-progress-indicator wave value="98"></md-progress-indicator>
+      <awc-progress-indicator wave value="98"></awc-progress-indicator>
 
       <h3 style="margin: 0;">Wavy — indeterminate (continuous, no pause)</h3>
-      <md-progress-indicator wave indeterminate></md-progress-indicator>
+      <awc-progress-indicator wave indeterminate></awc-progress-indicator>
 
       <h3 style="margin: 0;">
         Wavy — custom (amplitude 5, wavelength 60, faster)
       </h3>
-      <md-progress-indicator
+      <awc-progress-indicator
         wave
         value="50"
         wave-amplitude="5"
         wave-length="60"
         wave-speed="120"
-      ></md-progress-indicator>
+      ></awc-progress-indicator>
     </div>
   `,
   play: async ({ canvasElement }) => {
@@ -564,33 +564,33 @@ export const WavyCircular: Story = {
     <div
       style="display: flex; gap: 32px; align-items: center; padding: 24px; flex-wrap: wrap;"
     >
-      <md-progress-indicator
+      <awc-progress-indicator
         variant="circular"
         wave
         value="25"
-      ></md-progress-indicator>
-      <md-progress-indicator
+      ></awc-progress-indicator>
+      <awc-progress-indicator
         variant="circular"
         wave
         value="50"
-      ></md-progress-indicator>
-      <md-progress-indicator
+      ></awc-progress-indicator>
+      <awc-progress-indicator
         variant="circular"
         wave
         value="75"
-      ></md-progress-indicator>
-      <md-progress-indicator
+      ></awc-progress-indicator>
+      <awc-progress-indicator
         variant="circular"
         wave
         value="50"
         size="72"
         thickness="6"
-      ></md-progress-indicator>
-      <md-progress-indicator
+      ></awc-progress-indicator>
+      <awc-progress-indicator
         variant="circular"
         wave
         indeterminate
-      ></md-progress-indicator>
+      ></awc-progress-indicator>
     </div>
   `,
   play: async ({ canvasElement }) => {
@@ -661,32 +661,32 @@ export const WavyVsFlat: Story = {
       style="display: flex; flex-direction: column; gap: 20px; width: 320px; padding: 24px;"
     >
       <h3 style="margin: 0;">Flat (default shape)</h3>
-      <md-progress-indicator value="60" thickness="4"></md-progress-indicator>
-      <md-progress-indicator value="60" thickness="8"></md-progress-indicator>
+      <awc-progress-indicator value="60" thickness="4"></awc-progress-indicator>
+      <awc-progress-indicator value="60" thickness="8"></awc-progress-indicator>
 
       <h3 style="margin: 0;">Wavy (expressive shape)</h3>
-      <md-progress-indicator
+      <awc-progress-indicator
         wave
         value="60"
         thickness="4"
-      ></md-progress-indicator>
-      <md-progress-indicator
+      ></awc-progress-indicator>
+      <awc-progress-indicator
         wave
         value="60"
         thickness="8"
-      ></md-progress-indicator>
+      ></awc-progress-indicator>
 
       <h3 style="margin: 0;">Circular: flat vs wavy</h3>
       <div style="display: flex; gap: 24px; align-items: center;">
-        <md-progress-indicator
+        <awc-progress-indicator
           variant="circular"
           value="60"
-        ></md-progress-indicator>
-        <md-progress-indicator
+        ></awc-progress-indicator>
+        <awc-progress-indicator
           variant="circular"
           wave
           value="60"
-        ></md-progress-indicator>
+        ></awc-progress-indicator>
       </div>
     </div>
   `,
@@ -706,20 +706,20 @@ export const FourColor: Story = {
   render: () => html`
     <div style="display: flex; gap: 32px; align-items: center; padding: 24px;">
       <div style="text-align: center;">
-        <md-progress-indicator
+        <awc-progress-indicator
           variant="circular"
           indeterminate
-        ></md-progress-indicator>
+        ></awc-progress-indicator>
         <div style="margin-top: 8px; font-size: 13px; color: #666;">
           Default
         </div>
       </div>
       <div style="text-align: center;">
-        <md-progress-indicator
+        <awc-progress-indicator
           variant="circular"
           indeterminate
           four-color
-        ></md-progress-indicator>
+        ></awc-progress-indicator>
         <div style="margin-top: 8px; font-size: 13px; color: #666;">
           Four-color
         </div>
@@ -755,36 +755,36 @@ export const CircularSizes: Story = {
         <div
           style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;"
         >
-          <md-progress-indicator
+          <awc-progress-indicator
             variant="circular"
             size="24"
             thickness="2"
             value="60"
-          ></md-progress-indicator>
-          <md-progress-indicator
+          ></awc-progress-indicator>
+          <awc-progress-indicator
             variant="circular"
             size="32"
             thickness="3"
             value="60"
-          ></md-progress-indicator>
-          <md-progress-indicator
+          ></awc-progress-indicator>
+          <awc-progress-indicator
             variant="circular"
             size="40"
             thickness="4"
             value="60"
-          ></md-progress-indicator>
-          <md-progress-indicator
+          ></awc-progress-indicator>
+          <awc-progress-indicator
             variant="circular"
             size="48"
             thickness="4"
             value="60"
-          ></md-progress-indicator>
-          <md-progress-indicator
+          ></awc-progress-indicator>
+          <awc-progress-indicator
             variant="circular"
             size="64"
             thickness="6"
             value="60"
-          ></md-progress-indicator>
+          ></awc-progress-indicator>
         </div>
       </div>
       <div>
@@ -796,24 +796,24 @@ export const CircularSizes: Story = {
         <div
           style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;"
         >
-          <md-progress-indicator
+          <awc-progress-indicator
             variant="circular"
             size="80"
             thickness="7"
             value="60"
-          ></md-progress-indicator>
-          <md-progress-indicator
+          ></awc-progress-indicator>
+          <awc-progress-indicator
             variant="circular"
             size="96"
             thickness="8"
             value="60"
-          ></md-progress-indicator>
-          <md-progress-indicator
+          ></awc-progress-indicator>
+          <awc-progress-indicator
             variant="circular"
             size="120"
             thickness="10"
             value="60"
-          ></md-progress-indicator>
+          ></awc-progress-indicator>
         </div>
       </div>
       <div>
@@ -826,24 +826,24 @@ export const CircularSizes: Story = {
         <div
           style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;"
         >
-          <md-progress-indicator
+          <awc-progress-indicator
             variant="circular"
             size="160"
             thickness="14"
             value="60"
-          ></md-progress-indicator>
-          <md-progress-indicator
+          ></awc-progress-indicator>
+          <awc-progress-indicator
             variant="circular"
             size="200"
             thickness="16"
             value="60"
-          ></md-progress-indicator>
-          <md-progress-indicator
+          ></awc-progress-indicator>
+          <awc-progress-indicator
             variant="circular"
             size="240"
             thickness="20"
             value="60"
-          ></md-progress-indicator>
+          ></awc-progress-indicator>
         </div>
       </div>
       <div>
@@ -854,18 +854,18 @@ export const CircularSizes: Story = {
           size="300" → 240 dp.
         </p>
         <div style="display: flex; gap: 20px; align-items: center;">
-          <md-progress-indicator
+          <awc-progress-indicator
             variant="circular"
             size="10"
             thickness="2"
             value="60"
-          ></md-progress-indicator>
-          <md-progress-indicator
+          ></awc-progress-indicator>
+          <awc-progress-indicator
             variant="circular"
             size="300"
             thickness="20"
             value="60"
-          ></md-progress-indicator>
+          ></awc-progress-indicator>
         </div>
       </div>
     </div>
@@ -879,7 +879,7 @@ export const CircularWithIcon: Story = {
     docs: {
       description: {
         story:
-          "Circular indicator composed with an `md-icon-button` centred inside it using a " +
+          "Circular indicator composed with an `awc-icon-button` centred inside it using a " +
           "`position:relative` wrapper and `position:absolute; inset:0` on the button. " +
           "The button remains fully interactive — tap it to act on the current state " +
           "(cancel a download, pause/resume, play).",
@@ -894,7 +894,7 @@ export const CircularWithIcon: Story = {
         align-items: center;
         justify-content: center;
       }
-      .circ-btn-wrap md-icon-button {
+      .circ-btn-wrap awc-icon-button {
         position: absolute;
         inset: 0;
         margin: auto;
@@ -913,40 +913,40 @@ export const CircularWithIcon: Story = {
           style="display: flex; gap: 32px; align-items: center; flex-wrap: wrap;"
         >
           <div class="circ-btn-wrap">
-            <md-progress-indicator
+            <awc-progress-indicator
               variant="circular"
               value="60"
-            ></md-progress-indicator>
-            <md-icon-button
+            ></awc-progress-indicator>
+            <awc-icon-button
               icon="stop"
               aria-label=${t(globals.locale, "progress.stop")}
               size="xs"
-            ></md-icon-button>
+            ></awc-icon-button>
           </div>
           <div class="circ-btn-wrap">
-            <md-progress-indicator
+            <awc-progress-indicator
               variant="circular"
               wave
               value="60"
-            ></md-progress-indicator>
-            <md-icon-button
+            ></awc-progress-indicator>
+            <awc-icon-button
               icon="stop"
               aria-label=${t(globals.locale, "progress.stop")}
               size="xs"
-            ></md-icon-button>
+            ></awc-icon-button>
           </div>
           <div class="circ-btn-wrap">
-            <md-progress-indicator
+            <awc-progress-indicator
               variant="circular"
               size="72"
               thickness="6"
               value="60"
-            ></md-progress-indicator>
-            <md-icon-button
+            ></awc-progress-indicator>
+            <awc-icon-button
               icon="stop"
               aria-label=${t(globals.locale, "progress.stop")}
               size="sm"
-            ></md-icon-button>
+            ></awc-icon-button>
           </div>
         </div>
       </div>
@@ -961,40 +961,40 @@ export const CircularWithIcon: Story = {
           style="display: flex; gap: 32px; align-items: center; flex-wrap: wrap;"
         >
           <div class="circ-btn-wrap">
-            <md-progress-indicator
+            <awc-progress-indicator
               variant="circular"
               indeterminate
-            ></md-progress-indicator>
-            <md-icon-button
+            ></awc-progress-indicator>
+            <awc-icon-button
               icon="pause"
               aria-label=${t(globals.locale, "progress.pause")}
               size="xs"
-            ></md-icon-button>
+            ></awc-icon-button>
           </div>
           <div class="circ-btn-wrap">
-            <md-progress-indicator
+            <awc-progress-indicator
               variant="circular"
               wave
               indeterminate
-            ></md-progress-indicator>
-            <md-icon-button
+            ></awc-progress-indicator>
+            <awc-icon-button
               icon="pause"
               aria-label=${t(globals.locale, "progress.pause")}
               size="xs"
-            ></md-icon-button>
+            ></awc-icon-button>
           </div>
           <div class="circ-btn-wrap">
-            <md-progress-indicator
+            <awc-progress-indicator
               variant="circular"
               indeterminate
               size="72"
               thickness="6"
-            ></md-progress-indicator>
-            <md-icon-button
+            ></awc-progress-indicator>
+            <awc-icon-button
               icon="pause"
               aria-label=${t(globals.locale, "progress.pause")}
               size="sm"
-            ></md-icon-button>
+            ></awc-icon-button>
           </div>
         </div>
       </div>
@@ -1009,40 +1009,40 @@ export const CircularWithIcon: Story = {
           style="display: flex; gap: 32px; align-items: center; flex-wrap: wrap;"
         >
           <div class="circ-btn-wrap">
-            <md-progress-indicator
+            <awc-progress-indicator
               variant="circular"
               value="35"
-            ></md-progress-indicator>
-            <md-icon-button
+            ></awc-progress-indicator>
+            <awc-icon-button
               icon="play_arrow"
               aria-label=${t(globals.locale, "progress.play")}
               size="xs"
-            ></md-icon-button>
+            ></awc-icon-button>
           </div>
           <div class="circ-btn-wrap">
-            <md-progress-indicator
+            <awc-progress-indicator
               variant="circular"
               wave
               value="35"
-            ></md-progress-indicator>
-            <md-icon-button
+            ></awc-progress-indicator>
+            <awc-icon-button
               icon="play_arrow"
               aria-label=${t(globals.locale, "progress.play")}
               size="xs"
-            ></md-icon-button>
+            ></awc-icon-button>
           </div>
           <div class="circ-btn-wrap">
-            <md-progress-indicator
+            <awc-progress-indicator
               variant="circular"
               size="72"
               thickness="6"
               value="35"
-            ></md-progress-indicator>
-            <md-icon-button
+            ></awc-progress-indicator>
+            <awc-icon-button
               icon="play_arrow"
               aria-label=${t(globals.locale, "progress.play")}
               size="sm"
-            ></md-icon-button>
+            ></awc-icon-button>
           </div>
         </div>
       </div>
@@ -1062,21 +1062,21 @@ export const RTL: Story = {
       <div
         style="width: 320px; display: flex; flex-direction: column; gap: 16px;"
       >
-        <md-progress-indicator value="60"></md-progress-indicator>
-        <md-progress-indicator indeterminate></md-progress-indicator>
-        <md-progress-indicator wave value="50"></md-progress-indicator>
+        <awc-progress-indicator value="60"></awc-progress-indicator>
+        <awc-progress-indicator indeterminate></awc-progress-indicator>
+        <awc-progress-indicator wave value="50"></awc-progress-indicator>
       </div>
 
       <h3 style="margin: 0;">RTL — Circular</h3>
       <div style="display: flex; gap: 24px;">
-        <md-progress-indicator
+        <awc-progress-indicator
           variant="circular"
           value="60"
-        ></md-progress-indicator>
-        <md-progress-indicator
+        ></awc-progress-indicator>
+        <awc-progress-indicator
           variant="circular"
           indeterminate
-        ></md-progress-indicator>
+        ></awc-progress-indicator>
       </div>
     </div>
   `,
@@ -1123,34 +1123,34 @@ export const DarkTheme: Story = {
       <div
         style="width: 280px; display: flex; flex-direction: column; gap: 16px;"
       >
-        <md-progress-indicator value="60"></md-progress-indicator>
-        <md-progress-indicator indeterminate></md-progress-indicator>
-        <md-progress-indicator wave value="60"></md-progress-indicator>
-        <md-progress-indicator
+        <awc-progress-indicator value="60"></awc-progress-indicator>
+        <awc-progress-indicator indeterminate></awc-progress-indicator>
+        <awc-progress-indicator wave value="60"></awc-progress-indicator>
+        <awc-progress-indicator
           wave
           value="60"
           thickness="8"
-        ></md-progress-indicator>
+        ></awc-progress-indicator>
       </div>
       <div style="display: flex; gap: 24px;">
-        <md-progress-indicator
+        <awc-progress-indicator
           variant="circular"
           value="60"
-        ></md-progress-indicator>
-        <md-progress-indicator
+        ></awc-progress-indicator>
+        <awc-progress-indicator
           variant="circular"
           wave
           value="60"
-        ></md-progress-indicator>
-        <md-progress-indicator
+        ></awc-progress-indicator>
+        <awc-progress-indicator
           variant="circular"
           indeterminate
-        ></md-progress-indicator>
-        <md-progress-indicator
+        ></awc-progress-indicator>
+        <awc-progress-indicator
           variant="circular"
           indeterminate
           four-color
-        ></md-progress-indicator>
+        ></awc-progress-indicator>
       </div>
     </div>
   `,
@@ -1190,31 +1190,31 @@ export const CustomCSS: Story = {
       style="display: flex; flex-direction: column; gap: 20px; width: 320px; padding: 24px;"
     >
       <label style="font-size: 13px; color: #666;">Default</label>
-      <md-progress-indicator value="60"></md-progress-indicator>
+      <awc-progress-indicator value="60"></awc-progress-indicator>
 
       <label style="font-size: 13px; color: #666;">Error</label>
-      <md-progress-indicator
+      <awc-progress-indicator
         class="error-progress"
         value="60"
-      ></md-progress-indicator>
+      ></awc-progress-indicator>
 
       <label style="font-size: 13px; color: #666;">Brand</label>
-      <md-progress-indicator
+      <awc-progress-indicator
         class="brand-progress"
         value="60"
-      ></md-progress-indicator>
+      ></awc-progress-indicator>
 
       <label style="font-size: 13px; color: #666;">Success</label>
-      <md-progress-indicator
+      <awc-progress-indicator
         class="success-progress"
         value="60"
-      ></md-progress-indicator>
+      ></awc-progress-indicator>
 
       <label style="font-size: 13px; color: #666;">Inline override</label>
-      <md-progress-indicator
+      <awc-progress-indicator
         value="60"
         style="--md-progress-indicator-active-indicator-color: coral; --md-progress-indicator-track-color: #ffe0d0;"
-      ></md-progress-indicator>
+      ></awc-progress-indicator>
     </div>
   `,
 };
@@ -1244,22 +1244,22 @@ export const CSSParts: Story = {
       <label style="font-size: 13px; color: #666;"
         >Gradient active indicator</label
       >
-      <md-progress-indicator
+      <awc-progress-indicator
         class="gradient-indicator"
         value="60"
-      ></md-progress-indicator>
+      ></awc-progress-indicator>
 
       <label style="font-size: 13px; color: #666;">Faded track</label>
-      <md-progress-indicator
+      <awc-progress-indicator
         class="faded-track"
         value="40"
-      ></md-progress-indicator>
+      ></awc-progress-indicator>
 
       <label style="font-size: 13px; color: #666;">Styled stop indicator</label>
-      <md-progress-indicator
+      <awc-progress-indicator
         class="error-stop"
         value="50"
-      ></md-progress-indicator>
+      ></awc-progress-indicator>
     </div>
   `,
 };
@@ -1272,22 +1272,22 @@ export const States: Story = {
       style="display: flex; flex-direction: column; gap: 16px; width: 320px; padding: 24px;"
     >
       <h3 style="margin: 0;">Empty (0%)</h3>
-      <md-progress-indicator value="0"></md-progress-indicator>
+      <awc-progress-indicator value="0"></awc-progress-indicator>
 
       <h3 style="margin: 0;">Partial (40%)</h3>
-      <md-progress-indicator value="40"></md-progress-indicator>
+      <awc-progress-indicator value="40"></awc-progress-indicator>
 
       <h3 style="margin: 0;">Complete (100%)</h3>
-      <md-progress-indicator value="100"></md-progress-indicator>
+      <awc-progress-indicator value="100"></awc-progress-indicator>
 
       <h3 style="margin: 0;">Indeterminate</h3>
-      <md-progress-indicator indeterminate></md-progress-indicator>
+      <awc-progress-indicator indeterminate></awc-progress-indicator>
 
       <h3 style="margin: 0;">Wavy</h3>
-      <md-progress-indicator wave value="60"></md-progress-indicator>
+      <awc-progress-indicator wave value="60"></awc-progress-indicator>
 
       <h3 style="margin: 0;">Wavy indeterminate</h3>
-      <md-progress-indicator wave indeterminate></md-progress-indicator>
+      <awc-progress-indicator wave indeterminate></awc-progress-indicator>
     </div>
   `,
 };
@@ -1334,7 +1334,7 @@ export const CompletionAnimation: Story = {
 
     const indicators = (): HTMLElement[] =>
       Array.from(
-        host.querySelectorAll("md-progress-indicator"),
+        host.querySelectorAll("awc-progress-indicator"),
       ) as HTMLElement[];
 
     const stopTimer = () => {
@@ -1401,14 +1401,14 @@ export const CompletionAnimation: Story = {
     const indicatorEl = (v: CompletionVariant) =>
       keyed(
         `${v.key}-${gen}`,
-        html`<md-progress-indicator
+        html`<awc-progress-indicator
           data-label=${v.label}
           variant=${v.variant}
           ?wave=${v.wave}
           value="0"
           .complete=${false}
           @mdComplete=${onDone}
-        ></md-progress-indicator>`,
+        ></awc-progress-indicator>`,
       );
 
     const template = () => html`
@@ -1432,10 +1432,10 @@ export const CompletionAnimation: Story = {
           color: #444;
           font-family: sans-serif;
         }
-        .completion-row md-progress-indicator {
+        .completion-row awc-progress-indicator {
           width: 100%;
         }
-        .completion-row md-progress-indicator[variant="circular"] {
+        .completion-row awc-progress-indicator[variant="circular"] {
           width: auto;
           align-self: flex-start;
         }

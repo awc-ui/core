@@ -10,7 +10,7 @@ function lab(page) {
   return {
     region,
     shell: region.locator('awc-shell'),
-    host: region.locator('md-icon-button'),
+    host: region.locator('awc-icon-button'),
     button: region.getByRole('button', { name: 'Bookmark', exact: true }),
     commands: page.getByTestId('commands'),
     eventSelected: page.getByTestId('event-selected'),

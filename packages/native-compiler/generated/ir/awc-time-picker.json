@@ -1,0 +1,1501 @@
+{
+  "tag": "awc-time-picker",
+  "className": "MdTimePicker",
+  "properties": [
+    {
+      "name": "variant",
+      "type": "MdTimePickerMode",
+      "default": "'input'",
+      "defaultValue": "input",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "variant",
+      "optional": false,
+      "description": "Picker mode shown when the dialog first opens. Defaults to `input` (keyboard-first); users can toggle to `dial` from the footer icon."
+    },
+    {
+      "name": "format",
+      "type": "MdTimePickerFormat",
+      "default": "'12h'",
+      "defaultValue": "12h",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "format",
+      "optional": false,
+      "description": "12-hour (with AM/PM) or 24-hour clock."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "value",
+      "optional": false,
+      "description": "Selected time as a 24-hour `HH:MM` string (e.g. `\"14:30\"`)."
+    },
+    {
+      "name": "awcManagedValue",
+      "type": "{ readonly value: string }",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "awc-managed-value",
+      "optional": true,
+      "description": "Property-only authoritative handoff for a managed form binding."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "name",
+      "optional": false,
+      "description": "Form field name — the picker is form-associated and submits its `value` under this name in `FormData`, like a native `<input type=\"time\">`."
+    },
+    {
+      "name": "min",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "min",
+      "optional": false,
+      "description": "Earliest selectable time as a 24-hour `HH:MM` string. A committed value before it fails constraint validation with `rangeUnderflow`."
+    },
+    {
+      "name": "max",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "max",
+      "optional": false,
+      "description": "Latest selectable time as a 24-hour `HH:MM` string. A committed value after it fails constraint validation with `rangeOverflow`."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "required",
+      "optional": false,
+      "description": "Requires a committed value for the host form to validate (`valueMissing` otherwise)."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "'Select time'",
+      "defaultValue": "Select time",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "label",
+      "optional": false,
+      "description": "Trigger field label (acts as the floating label of the text-field-shaped trigger)."
+    },
+    {
+      "name": "supportingText",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "supporting-text",
+      "optional": false,
+      "description": "Helper text shown below the trigger. Hidden while an error is displayed."
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "error",
+      "optional": false,
+      "description": "Error state — paints the trigger with the error colour and shows `error-text`."
+    },
+    {
+      "name": "errorText",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": true,
+      "reflect": false,
+      "attribute": "error-text",
+      "optional": false,
+      "description": "Error message shown below the trigger when `error` is true."
+    },
+    {
+      "name": "reserveSupportingSpace",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "reserve-supporting-space",
+      "optional": false,
+      "description": "Always occupy the supporting-text line, even when there is no message, so a\nvalidation error does not push the content below it down. Forwarded to the\nembedded awc-text-field. See that component for why it is opt-in."
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "headline",
+      "optional": false,
+      "description": "Headline copy shown above the dial / inputs. Overrides the\nmode-specific defaults (`headline-input-label` / `headline-dial-label`)\nwhen set."
+    },
+    {
+      "name": "headlineInputLabel",
+      "type": "string",
+      "default": "'Enter time'",
+      "defaultValue": "Enter time",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "headline-input-label",
+      "optional": false,
+      "description": "Localized default headline for the input variant (used when `headline` is empty)."
+    },
+    {
+      "name": "headlineDialLabel",
+      "type": "string",
+      "default": "'Select time'",
+      "defaultValue": "Select time",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "headline-dial-label",
+      "optional": false,
+      "description": "Localized default headline for the dial variant (used when `headline` is empty)."
+    },
+    {
+      "name": "valueMissingLabel",
+      "type": "string",
+      "default": "'Please select a time.'",
+      "defaultValue": "Please select a time.",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "value-missing-label",
+      "optional": false,
+      "description": "Localized constraint-validation message when `required` and no time is committed."
+    },
+    {
+      "name": "rangeUnderflowLabel",
+      "type": "string",
+      "default": "'Please select a time at or after {min}.'",
+      "defaultValue": "Please select a time at or after {min}.",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "range-underflow-label",
+      "optional": false,
+      "description": "Localized validation message when the committed time is before `min`. `{min}` is substituted."
+    },
+    {
+      "name": "rangeOverflowLabel",
+      "type": "string",
+      "default": "'Please select a time at or before {max}.'",
+      "defaultValue": "Please select a time at or before {max}.",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "range-overflow-label",
+      "optional": false,
+      "description": "Localized validation message when the committed time is after `max`. `{max}` is substituted."
+    },
+    {
+      "name": "rangeOutsideLabel",
+      "type": "string",
+      "default": "'Please select a time at or after {min} or at or before {max}.'",
+      "defaultValue": "Please select a time at or after {min} or at or before {max}.",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "range-outside-label",
+      "optional": false,
+      "description": "Localized validation message for a reversed (overnight) `min`/`max` window when the time falls in the excluded middle. `{min}` and `{max}` are substituted."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "disabled",
+      "optional": false,
+      "description": "Disables the trigger and prevents the dialog from opening."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "open",
+      "optional": false,
+      "description": "Whether the picker dialog is open. Two-way bindable / reflected."
+    },
+    {
+      "name": "minuteStep",
+      "type": "number",
+      "default": "1",
+      "defaultValue": 1,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "minute-step",
+      "optional": false,
+      "description": "Minute snap increment on the dial (1, 5, 10, 15, 30…). Inputs always accept 1-minute granularity."
+    },
+    {
+      "name": "cancelLabel",
+      "type": "string",
+      "default": "'Cancel'",
+      "defaultValue": "Cancel",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "cancel-label",
+      "optional": false,
+      "description": "Localized label for the Cancel action."
+    },
+    {
+      "name": "okLabel",
+      "type": "string",
+      "default": "'OK'",
+      "defaultValue": "OK",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "ok-label",
+      "optional": false,
+      "description": "Localized label for the confirm action."
+    },
+    {
+      "name": "hideTrigger",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "hide-trigger",
+      "optional": false,
+      "description": "When true the built-in field trigger is not rendered; open the dialog programmatically via `.show()`."
+    },
+    {
+      "name": "amLabel",
+      "type": "string",
+      "default": "'AM'",
+      "defaultValue": "AM",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "am-label",
+      "optional": false,
+      "description": "Localized AM label (12-hour mode)."
+    },
+    {
+      "name": "pmLabel",
+      "type": "string",
+      "default": "'PM'",
+      "defaultValue": "PM",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "pm-label",
+      "optional": false,
+      "description": "Localized PM label (12-hour mode)."
+    },
+    {
+      "name": "hourLabel",
+      "type": "string",
+      "default": "'Hour'",
+      "defaultValue": "Hour",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "hour-label",
+      "optional": false,
+      "description": "Localized accessible label for the Hour input field. Matches the\n[MD3 Time picker accessibility spec](https://m3.material.io/components/time-pickers/accessibility)\nwhich mandates an \"Hour\" label on the hour text input."
+    },
+    {
+      "name": "minuteLabel",
+      "type": "string",
+      "default": "'Minute'",
+      "defaultValue": "Minute",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "minute-label",
+      "optional": false,
+      "description": "Localized accessible label for the Minute input field. Matches the\n[MD3 Time picker accessibility spec](https://m3.material.io/components/time-pickers/accessibility)\nwhich mandates a \"Minute\" label on the minute text input."
+    },
+    {
+      "name": "toggleDialLabel",
+      "type": "string",
+      "default": "'Toggle dial picker'",
+      "defaultValue": "Toggle dial picker",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "toggle-dial-label",
+      "optional": false,
+      "description": "Localized accessible label for the mode-toggle icon button when the\npicker is currently in the *input* variant (clock icon shown — click\nto switch to the dial). Matches the MD3 accessibility spec entry\n\"Clock button → Toggle dial picker\"."
+    },
+    {
+      "name": "toggleInputLabel",
+      "type": "string",
+      "default": "'Toggle keyboard input'",
+      "defaultValue": "Toggle keyboard input",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "toggle-input-label",
+      "optional": false,
+      "description": "Localized accessible label for the mode-toggle icon button when the\npicker is currently in the *dial* variant (keyboard icon shown —\nclick to switch back to the input). Symmetric extension of the MD3\n\"Toggle dial picker\" naming pattern, since the spec only documents\nthe input-mode label explicitly."
+    },
+    {
+      "name": "periodLabel",
+      "type": "string",
+      "default": "'Period'",
+      "defaultValue": "Period",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "period-label",
+      "optional": false,
+      "description": "Localized accessible label for the AM/PM radio group container.\nWraps the two radio children; individual radio names come from\n`am-label` / `pm-label`."
+    },
+    {
+      "name": "periodLayout",
+      "type": "MdTimePickerPeriodLayout",
+      "default": "'vertical'",
+      "defaultValue": "vertical",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "period-layout",
+      "optional": false,
+      "description": "Layout for the AM/PM period selector. Has no effect when\n`format=\"24h\"` (the toggle is not rendered).\n\n- `vertical` — 52×72px stack next to the minute tile (default).\n- `horizontal` — 216×38px segmented button below HH:MM."
+    },
+    {
+      "name": "orientation",
+      "type": "MdTimePickerOrientation",
+      "default": "'vertical'",
+      "defaultValue": "vertical",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "orientation",
+      "optional": false,
+      "description": "Dialog orientation for the dial variant.\n\n- `vertical` (default) — single-column portrait layout (~328px wide).\n- `horizontal` — two-column landscape layout (~572px wide in both\n  12h and 24h modes since the HH/MM input tiles are 96px in either\n  format). Forces the AM/PM pill into the 216×38px horizontal\n  variant since the 52×72px vertical pill cannot share the left\n  column cleanly. Has no effect when `variant=\"input\"`."
+    },
+    {
+      "name": "responsive",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "responsive",
+      "optional": false,
+      "description": "Adaptive layout policy. Per the MD3 spec the picker should swap\norientation or variant based on the viewport so the dial never\nhas to scroll. When `responsive` is enabled the dialog\nautomatically:\n\n  • Falls back to `variant=\"input\"` when the viewport height is\n    too short to fit the 256px dial (default threshold: 460px),\n    matching the spec line \"Time pickers can fallback to the\n    input time picker when there isn't enough vertical real\n    estate to present the landscape orientation without\n    scrolling\".\n  • Promotes the dial variant to `orientation=\"horizontal\"`\n    when the viewport is wide enough for the 572/608px landscape\n    dialog (default threshold: width ≥ 720px AND width > height),\n    matching \"the time picker can change to landscape orientation\n    on larger breakpoints or when viewport height is limited\".\n\nThe `variant` / `orientation` props remain the *preference*\nthe picker tries to honor — adaptive overrides only kick in\nwhen the viewport literally cannot fit them. Default `false`\nfor backward compatibility; flip to `true` on new integrations\nto get the canonical MD3 adaptive layout."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "validationMessage",
+      "type": "inferred",
+      "initializer": "''"
+    },
+    {
+      "name": "isOpen",
+      "type": "boolean",
+      "initializer": "false"
+    },
+    {
+      "name": "mode",
+      "type": "MdTimePickerMode",
+      "initializer": "'dial'"
+    },
+    {
+      "name": "selecting",
+      "type": "MdTimePickerSelection",
+      "initializer": "'hour'"
+    },
+    {
+      "name": "draftHours",
+      "type": "number",
+      "initializer": "12"
+    },
+    {
+      "name": "draftMinutes",
+      "type": "number",
+      "initializer": "0"
+    },
+    {
+      "name": "hourInputValue",
+      "type": "string",
+      "initializer": "''"
+    },
+    {
+      "name": "minuteInputValue",
+      "type": "string",
+      "initializer": "''"
+    },
+    {
+      "name": "hourInputError",
+      "type": "boolean",
+      "initializer": "false"
+    },
+    {
+      "name": "minuteInputError",
+      "type": "boolean",
+      "initializer": "false"
+    },
+    {
+      "name": "viewportWidth",
+      "type": "number",
+      "initializer": "0"
+    },
+    {
+      "name": "viewportHeight",
+      "type": "number",
+      "initializer": "0"
+    },
+    {
+      "name": "formDisabled",
+      "type": "boolean",
+      "initializer": "false"
+    },
+    {
+      "name": "dialogEntering",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "modeEntering",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdChange",
+      "detail": "MdTimePickerChangeDetail",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdInput",
+      "detail": "MdTimePickerChangeDetail",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdOpen",
+      "detail": "void",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdClose",
+      "detail": "void",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdCancel",
+      "detail": "void",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdModeChange",
+      "detail": "MdTimePickerModeChangeDetail",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdValidityChange",
+      "detail": "{\n    valid: boolean;\n    validationMessage: string;\n    flags: Record<string, boolean>;\n  }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": false
+    }
+  ],
+  "methods": [
+    {
+      "name": "show",
+      "parameters": [],
+      "returnType": "Promise<void>"
+    },
+    {
+      "name": "hide",
+      "parameters": [],
+      "returnType": "Promise<void>"
+    },
+    {
+      "name": "checkValidity",
+      "parameters": [],
+      "returnType": "Promise<boolean>"
+    },
+    {
+      "name": "reportValidity",
+      "parameters": [],
+      "returnType": "Promise<boolean>"
+    },
+    {
+      "name": "getValidity",
+      "parameters": [],
+      "returnType": "Promise<{ valid: boolean; validationMessage: string } & Partial<ValidityState>>"
+    }
+  ],
+  "slots": [],
+  "cssParts": [
+    {
+      "name": "period-am",
+      "description": "AM button"
+    },
+    {
+      "name": "period-pm",
+      "description": "PM button"
+    },
+    {
+      "name": "trigger",
+      "description": "Composed awc-text-field that opens the dialog"
+    },
+    {
+      "name": "trigger-icon",
+      "description": "Schedule icon slotted into trigger's leading slot"
+    },
+    {
+      "name": "period-toggle",
+      "description": "AM/PM toggle group"
+    },
+    {
+      "name": "period-am-ripple"
+    },
+    {
+      "name": "period-pm-ripple"
+    },
+    {
+      "name": "dial-wrap",
+      "description": "Wrapper around the dial (dial variant only)"
+    },
+    {
+      "name": "dial",
+      "description": "Dial surface (drag target; dial variant only)"
+    },
+    {
+      "name": "dial-hand",
+      "description": "Selection hand (dial variant only)"
+    },
+    {
+      "name": "input-area",
+      "description": "Container for the typeable HH/MM input row"
+    },
+    {
+      "name": "input-hour",
+      "description": "HH text input tile"
+    },
+    {
+      "name": "input-minute",
+      "description": "MM text input tile"
+    },
+    {
+      "name": "time-area",
+      "description": "Dial-variant wrapper around input-area + the"
+    },
+    {
+      "name": "scrim",
+      "description": "Modal scrim"
+    },
+    {
+      "name": "dialog",
+      "description": "Dialog surface"
+    },
+    {
+      "name": "headline",
+      "description": "Headline label (\"Enter time\" / \"Select time\")"
+    },
+    {
+      "name": "body"
+    },
+    {
+      "name": "footer",
+      "description": "Footer with mode toggle + actions"
+    },
+    {
+      "name": "toggle-mode",
+      "description": "Icon button switching dial<->input"
+    },
+    {
+      "name": "actions",
+      "description": "Action button row (Cancel / OK)"
+    },
+    {
+      "name": "cancel-button",
+      "description": "Cancel button"
+    },
+    {
+      "name": "confirm-button",
+      "description": "OK (confirm) button"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-time-picker-trigger-color",
+      "description": "Trigger label/value color"
+    },
+    {
+      "name": "--md-time-picker-trigger-outline-color",
+      "description": "Trigger outline color"
+    },
+    {
+      "name": "--md-time-picker-trigger-hover-color",
+      "description": "Trigger leading-icon color on hover"
+    },
+    {
+      "name": "--md-time-picker-trigger-focus-color",
+      "description": "Trigger focus indicator color"
+    },
+    {
+      "name": "--md-time-picker-trigger-icon-color",
+      "description": "Trigger leading icon color"
+    },
+    {
+      "name": "--md-time-picker-dialog-color",
+      "description": "Dialog surface color"
+    },
+    {
+      "name": "--md-time-picker-dialog-on-color",
+      "description": "Dialog text color"
+    },
+    {
+      "name": "--md-time-picker-scrim-color",
+      "description": "Modal scrim color (rgba)"
+    },
+    {
+      "name": "--md-time-picker-headline-color",
+      "description": "Headline label color"
+    },
+    {
+      "name": "--md-time-picker-period-bg",
+      "description": "Period (AM/PM) container bg"
+    },
+    {
+      "name": "--md-time-picker-period-color",
+      "description": "Period (AM/PM) text color"
+    },
+    {
+      "name": "--md-time-picker-period-active-bg",
+      "description": "Period selected bg"
+    },
+    {
+      "name": "--md-time-picker-period-active-color",
+      "description": "Period selected color"
+    },
+    {
+      "name": "--md-time-picker-period-outline-color",
+      "description": "Period outline color"
+    },
+    {
+      "name": "--md-time-picker-period-hover-opacity",
+      "description": "Period state-layer opacity on hover (e.g. 8% / 12%)"
+    },
+    {
+      "name": "--md-time-picker-dial-bg",
+      "description": "Dial surface color"
+    },
+    {
+      "name": "--md-time-picker-dial-number-color",
+      "description": "Dial number text color"
+    },
+    {
+      "name": "--md-time-picker-dial-number-active-color",
+      "description": "Selected number color"
+    },
+    {
+      "name": "--md-time-picker-dial-hand-color",
+      "description": "Hand / centre-dot color"
+    },
+    {
+      "name": "--md-time-picker-input-bg",
+      "description": "HH/MM tile bg (inactive)"
+    },
+    {
+      "name": "--md-time-picker-input-color",
+      "description": "HH/MM tile text color (inactive)"
+    },
+    {
+      "name": "--md-time-picker-input-active-bg",
+      "description": "HH/MM tile bg when focused (default = primary-container)"
+    },
+    {
+      "name": "--md-time-picker-input-active-color",
+      "description": "HH/MM tile text when focused (default = on-primary-container)"
+    },
+    {
+      "name": "--md-time-picker-input-outline-color",
+      "description": "HH/MM tile resting outline color (default transparent)"
+    },
+    {
+      "name": "--md-time-picker-input-error-color",
+      "description": "Error outline / hint color"
+    },
+    {
+      "name": "--md-time-picker-input-hint-color",
+      "description": "\"Hour\" / \"Minute\" helper-label color"
+    },
+    {
+      "name": "--md-time-picker-input-separator-color",
+      "description": "Colon glyph between HH and MM"
+    },
+    {
+      "name": "--md-time-picker-input-hover-opacity",
+      "description": "HH/MM state-layer opacity (e.g. 8%)"
+    },
+    {
+      "name": "--md-time-picker-action-color",
+      "description": "Cancel label color"
+    },
+    {
+      "name": "--md-time-picker-action-primary-color",
+      "description": "OK label color"
+    },
+    {
+      "name": "--md-time-picker-action-cancel-bg",
+      "description": "Cancel button container color (default transparent — set to apply a tonal/filled style)"
+    },
+    {
+      "name": "--md-time-picker-action-confirm-bg",
+      "description": "OK button container color (default transparent — set to apply a tonal/filled style)"
+    },
+    {
+      "name": "--md-time-picker-toggle-icon-color",
+      "description": "Mode-toggle icon color"
+    },
+    {
+      "name": "--md-time-picker-toggle-bg",
+      "description": "Mode-toggle container color (default transparent)"
+    },
+    {
+      "name": "--md-time-picker-trigger-shape",
+      "description": "Trigger corner-radius (piped onto awc-text-field)"
+    },
+    {
+      "name": "--md-time-picker-dialog-shape",
+      "description": "Dialog corner-radius"
+    },
+    {
+      "name": "--md-time-picker-input-shape",
+      "description": "HH/MM tile corner-radius (canonical name; --md-time-picker-time-display-shape kept as back-compat alias)"
+    },
+    {
+      "name": "--md-time-picker-period-shape",
+      "description": "AM/PM container corner-radius"
+    },
+    {
+      "name": "--md-time-picker-action-shape",
+      "description": "Cancel / OK button corner-radius (piped onto awc-button)"
+    },
+    {
+      "name": "--md-time-picker-toggle-shape",
+      "description": "Mode-toggle corner-radius (piped onto awc-icon-button)"
+    },
+    {
+      "name": "--md-time-picker-trigger-min-width",
+      "description": "Preferred intrinsic trigger width (default 240px)"
+    },
+    {
+      "name": "--md-time-picker-trigger-icon-size",
+      "description": "Trigger leading icon font-size (default 24px, tapers with density)"
+    },
+    {
+      "name": "--md-time-picker-dialog-padding",
+      "description": "Dialog internal padding (default 24px)"
+    },
+    {
+      "name": "--md-time-picker-dialog-min-width",
+      "description": "Dialog width in portrait / input variants (default 328px)"
+    },
+    {
+      "name": "--md-time-picker-dialog-horizontal-width-12h",
+      "description": "Horizontal dial dialog width in 12h mode (default 572px)"
+    },
+    {
+      "name": "--md-time-picker-dialog-horizontal-width-24h",
+      "description": "Horizontal dial dialog width in 24h mode (default 608px)"
+    },
+    {
+      "name": "--md-time-picker-input-width",
+      "description": "HH/MM tile inline-size (default 96px = 4/3 of the height; derived from the font unless set)"
+    },
+    {
+      "name": "--md-time-picker-input-height",
+      "description": "HH/MM tile block-size (default 72px = 1.6 x the font; derived from the font unless set)"
+    },
+    {
+      "name": "--md-time-picker-input-border-width",
+      "description": "HH/MM tile border width (default 2px)"
+    },
+    {
+      "name": "--md-time-picker-input-separator-width",
+      "description": "Colon column width (default 24px)"
+    },
+    {
+      "name": "--md-time-picker-input-hint-gap",
+      "description": "Gap between tile and \"Hour\" / \"Minute\" hint (default 4px)"
+    },
+    {
+      "name": "--md-time-picker-period-outline-width",
+      "description": "AM/PM container border width (default 1px)"
+    },
+    {
+      "name": "--md-time-picker-period-vertical-width",
+      "description": "AM/PM vertical-stack width (default 52px)"
+    },
+    {
+      "name": "--md-time-picker-period-vertical-height",
+      "description": "AM/PM vertical-stack height in dial variant (default 80px)"
+    },
+    {
+      "name": "--md-time-picker-period-vertical-height-input",
+      "description": "AM/PM vertical-stack height in input variant (default 72px)"
+    },
+    {
+      "name": "--md-time-picker-period-horizontal-width",
+      "description": "AM/PM horizontal-pill width (default 216px)"
+    },
+    {
+      "name": "--md-time-picker-period-horizontal-height",
+      "description": "AM/PM horizontal-pill height (default 38px)"
+    },
+    {
+      "name": "--md-time-picker-dial-size",
+      "description": "Dial face diameter (default 256px)"
+    },
+    {
+      "name": "--md-time-picker-dial-target-size",
+      "description": "Per-number touch-target diameter (default 48px)"
+    },
+    {
+      "name": "--md-time-picker-dial-center-size",
+      "description": "Centre-dot diameter (default 8px)"
+    },
+    {
+      "name": "--md-time-picker-dial-hand-width",
+      "description": "Hand-line stroke width (default 2px)"
+    },
+    {
+      "name": "--md-time-picker-hand-length",
+      "description": "Hand-line length override (default: computed — 100%, ~62% on the 24h inner ring)"
+    },
+    {
+      "name": "--md-time-picker-footer-gap",
+      "description": "Gap between mode-toggle and actions (default 8px)"
+    },
+    {
+      "name": "--md-time-picker-actions-gap",
+      "description": "Gap between Cancel and OK (default 8px)"
+    },
+    {
+      "name": "--md-time-picker-toggle-icon-size",
+      "description": "Mode-toggle icon font-size (default 24px, tapers with density)"
+    },
+    {
+      "name": "--md-time-picker-headline-spacing",
+      "description": "Margin below headline (default 20px)"
+    },
+    {
+      "name": "--md-time-picker-headline-font-size",
+      "description": "Headline font-size (default label-medium = 12px)"
+    },
+    {
+      "name": "--md-time-picker-headline-font-weight",
+      "description": "Headline font-weight (default 500)"
+    },
+    {
+      "name": "--md-time-picker-input-font-size",
+      "description": "HH/MM tile font-size (default display-medium = 45px)"
+    },
+    {
+      "name": "--md-time-picker-input-font-weight",
+      "description": "HH/MM tile font-weight (default 400)"
+    },
+    {
+      "name": "--md-time-picker-period-font-size",
+      "description": "AM/PM label font-size (default 14px)"
+    },
+    {
+      "name": "--md-time-picker-period-font-weight",
+      "description": "AM/PM label font-weight (default 500)"
+    },
+    {
+      "name": "--md-time-picker-dial-number-font-size",
+      "description": "Dial number font-size (default body-large = 16px)"
+    },
+    {
+      "name": "--md-time-picker-dial-number-font-weight",
+      "description": "Dial number resting font-weight (default 400)"
+    },
+    {
+      "name": "--md-time-picker-dial-number-active-font-weight",
+      "description": "Dial number active font-weight (default 500)"
+    },
+    {
+      "name": "--md-time-picker-dialog-enter-duration",
+      "description": "Dialog open animation duration (default 500ms)"
+    },
+    {
+      "name": "--md-time-picker-mode-swap-duration",
+      "description": "Dial⇄input swap animation duration (default 450ms)"
+    },
+    {
+      "name": "--md-time-picker-motion-easing",
+      "description": "Easing curve shared by both entry animations (default emphasized-decelerate)"
+    },
+    {
+      "name": "--md-time-picker-dialog-elevation",
+      "description": "Dialog box-shadow"
+    },
+    {
+      "name": "--md-time-picker-time-display-shape"
+    },
+    {
+      "name": "--md-time-picker-input-active-outline-color"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-time-picker': true,\n          [`md-time-picker--${this.variant}`]: true,\n          [`md-time-picker--format-${this.format}`]: true,\n          'md-time-picker--open': this.isOpen,\n          'md-time-picker--disabled': this.isDisabled,\n        }"
+      },
+      {
+        "name": "onKeyDown",
+        "value": "this.onHostKeyDown"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "this.renderTrigger()"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "this.renderDialog()"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "HTML_FORM",
+      "severity": "warning",
+      "message": "HTML form association requires explicit native form state.",
+      "line": 149
+    },
+    {
+      "code": "ANIMATION_FRAME",
+      "severity": "warning",
+      "message": "Animation timing requires a native lifecycle adapter.",
+      "line": 535
+    },
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 1020
+    },
+    {
+      "code": "DOM_GLOBAL",
+      "severity": "warning",
+      "message": "Document access requires a native adapter.",
+      "line": 1057
+    },
+    {
+      "code": "DOM_QUERY",
+      "severity": "warning",
+      "message": "querySelector depends on browser semantics and requires a native adapter.",
+      "line": 1180
+    },
+    {
+      "code": "DOM_LAYOUT",
+      "severity": "warning",
+      "message": "getBoundingClientRect depends on browser semantics and requires a native adapter.",
+      "line": 1566
+    },
+    {
+      "code": "DOM_MUTATION",
+      "severity": "warning",
+      "message": "classList depends on browser semantics and requires a native adapter.",
+      "line": 1879
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 140
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/awc-time-picker/awc-time-picker.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": true,
+    "sha256": "e51c19a11e36f1711a6854c38fa42c7fe036f5ae5dd49feebbc1941ab1659512"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Time Picker",
+  "category": "Selection",
+  "parent": null,
+  "description": "Choose a time, by dial or by typing. 12h/24h formats, min/max bounds with templated validation messages, overnight ranges, and full constraint validation.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/awc-time-picker.json",
+  "sources": {
+    "stencil": "packages/core/src/components/awc-time-picker/awc-time-picker.tsx",
+    "css": "packages/core/src/components/awc-time-picker/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "variant",
+        "format",
+        "value",
+        "name",
+        "min",
+        "max",
+        "required",
+        "label",
+        "supportingText",
+        "error",
+        "errorText",
+        "reserveSupportingSpace",
+        "headline",
+        "headlineInputLabel",
+        "headlineDialLabel",
+        "valueMissingLabel",
+        "rangeUnderflowLabel",
+        "rangeOverflowLabel",
+        "rangeOutsideLabel",
+        "disabled",
+        "open",
+        "minuteStep",
+        "cancelLabel",
+        "okLabel",
+        "hideTrigger",
+        "amLabel",
+        "pmLabel",
+        "hourLabel",
+        "minuteLabel",
+        "toggleDialLabel",
+        "toggleInputLabel",
+        "periodLabel",
+        "periodLayout",
+        "orientation",
+        "responsive",
+        "density"
+      ],
+      "events": [
+        "mdChange",
+        "mdInput",
+        "mdOpen",
+        "mdClose",
+        "mdCancel",
+        "mdModeChange",
+        "mdValidityChange"
+      ],
+      "methods": [
+        "show",
+        "hide",
+        "checkValidity",
+        "reportValidity",
+        "getValidity"
+      ],
+      "slots": [],
+      "unsupportedProperties": [
+        "awcManagedValue"
+      ],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native renderers (SwiftUI AWCNativeTimePicker, Compose NativeTimePicker): the read-only trigger field and the modal dialog (dial and input variants, 12h / 24h, the period toggle, the landscape and responsive layouts) in the AWCModalScope layer; Compose presents in its own modal layer.",
+        "The 81 source hooks through AWCTimePickerAppearance, a hook map (.awcTimePickerAppearance(_:) / AWCTimePickerAppearanceScope): CSS text as the stylesheet reads it, motion-easing as cubic-bezier() and hand-length as a percentage of the dial radius.",
+        "Methods through AWCTimePickerController: show(), hide() (Cancel: mdCancel then mdClose), checkValidity(), reportValidity() (shows the message as the trigger's error text and focuses the trigger) and getValidity().",
+        "Events with the source details (mdInput / mdChange time records, mdOpen, mdClose, mdCancel, mdModeChange, mdValidityChange), the dialog's focus trap and the focus return to the trigger. macOS SwiftUI, the iOS simulator and the Android emulator are verified against the Chrome 153 oracles (paint and interaction)."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "period-am",
+        "period-pm",
+        "trigger",
+        "trigger-icon",
+        "period-toggle",
+        "period-am-ripple",
+        "period-pm-ripple",
+        "dial-wrap",
+        "dial",
+        "dial-hand",
+        "input-area",
+        "input-hour",
+        "input-minute",
+        "time-area",
+        "scrim",
+        "dialog",
+        "headline",
+        "body",
+        "footer",
+        "toggle-mode",
+        "actions",
+        "cancel-button",
+        "confirm-button"
+      ],
+      "appearance": {
+        "api": ".awcTimePickerAppearance(AWCTimePickerAppearance)",
+        "fields": [
+          "actionCancelBg",
+          "actionColor",
+          "actionConfirmBg",
+          "actionPrimaryColor",
+          "actionShape",
+          "actionsGap",
+          "dialBg",
+          "dialCenterSize",
+          "dialHandColor",
+          "dialHandWidth",
+          "dialNumberActiveColor",
+          "dialNumberActiveFontWeight",
+          "dialNumberColor",
+          "dialNumberFontSize",
+          "dialNumberFontWeight",
+          "dialSize",
+          "dialTargetSize",
+          "dialogColor",
+          "dialogElevation",
+          "dialogEnterDuration",
+          "dialogHorizontalWidth12h",
+          "dialogHorizontalWidth24h",
+          "dialogMinWidth",
+          "dialogOnColor",
+          "dialogPadding",
+          "dialogShape",
+          "footerGap",
+          "handLength",
+          "headlineColor",
+          "headlineFontSize",
+          "headlineFontWeight",
+          "headlineSpacing",
+          "inputActiveBg",
+          "inputActiveColor",
+          "inputActiveOutlineColor",
+          "inputBg",
+          "inputBorderWidth",
+          "inputColor",
+          "inputErrorColor",
+          "inputFontSize",
+          "inputFontWeight",
+          "inputHeight",
+          "inputHintColor",
+          "inputHintGap",
+          "inputHoverOpacity",
+          "inputOutlineColor",
+          "inputSeparatorColor",
+          "inputSeparatorWidth",
+          "inputShape",
+          "inputWidth",
+          "modeSwapDuration",
+          "motionEasing",
+          "periodActiveBg",
+          "periodActiveColor",
+          "periodBg",
+          "periodColor",
+          "periodFontSize",
+          "periodFontWeight",
+          "periodHorizontalHeight",
+          "periodHorizontalWidth",
+          "periodHoverOpacity",
+          "periodOutlineColor",
+          "periodOutlineWidth",
+          "periodShape",
+          "periodVerticalHeight",
+          "periodVerticalHeightInput",
+          "periodVerticalWidth",
+          "scrimColor",
+          "timeDisplayShape",
+          "toggleBg",
+          "toggleIconColor",
+          "toggleIconSize",
+          "toggleShape",
+          "triggerColor",
+          "triggerFocusColor",
+          "triggerHoverColor",
+          "triggerIconColor",
+          "triggerIconSize",
+          "triggerMinWidth",
+          "triggerOutlineColor",
+          "triggerShape"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "variant",
+        "format",
+        "value",
+        "name",
+        "min",
+        "max",
+        "required",
+        "label",
+        "supportingText",
+        "error",
+        "errorText",
+        "reserveSupportingSpace",
+        "headline",
+        "headlineInputLabel",
+        "headlineDialLabel",
+        "valueMissingLabel",
+        "rangeUnderflowLabel",
+        "rangeOverflowLabel",
+        "rangeOutsideLabel",
+        "disabled",
+        "open",
+        "minuteStep",
+        "cancelLabel",
+        "okLabel",
+        "hideTrigger",
+        "amLabel",
+        "pmLabel",
+        "hourLabel",
+        "minuteLabel",
+        "toggleDialLabel",
+        "toggleInputLabel",
+        "periodLabel",
+        "periodLayout",
+        "orientation",
+        "responsive",
+        "density"
+      ],
+      "events": [
+        "mdChange",
+        "mdInput",
+        "mdOpen",
+        "mdClose",
+        "mdCancel",
+        "mdModeChange",
+        "mdValidityChange"
+      ],
+      "methods": [
+        "show",
+        "hide",
+        "checkValidity",
+        "reportValidity",
+        "getValidity"
+      ],
+      "slots": [],
+      "unsupportedProperties": [
+        "awcManagedValue"
+      ],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native renderers (SwiftUI AWCNativeTimePicker, Compose NativeTimePicker): the read-only trigger field and the modal dialog (dial and input variants, 12h / 24h, the period toggle, the landscape and responsive layouts) in the AWCModalScope layer; Compose presents in its own modal layer.",
+        "The 81 source hooks through AWCTimePickerAppearance, a hook map (.awcTimePickerAppearance(_:) / AWCTimePickerAppearanceScope): CSS text as the stylesheet reads it, motion-easing as cubic-bezier() and hand-length as a percentage of the dial radius.",
+        "Methods through AWCTimePickerController: show(), hide() (Cancel: mdCancel then mdClose), checkValidity(), reportValidity() (shows the message as the trigger's error text and focuses the trigger) and getValidity().",
+        "Events with the source details (mdInput / mdChange time records, mdOpen, mdClose, mdCancel, mdModeChange, mdValidityChange), the dialog's focus trap and the focus return to the trigger. macOS SwiftUI, the iOS simulator and the Android emulator are verified against the Chrome 153 oracles (paint and interaction)."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "period-am",
+        "period-pm",
+        "trigger",
+        "trigger-icon",
+        "period-toggle",
+        "period-am-ripple",
+        "period-pm-ripple",
+        "dial-wrap",
+        "dial",
+        "dial-hand",
+        "input-area",
+        "input-hour",
+        "input-minute",
+        "time-area",
+        "scrim",
+        "dialog",
+        "headline",
+        "body",
+        "footer",
+        "toggle-mode",
+        "actions",
+        "cancel-button",
+        "confirm-button"
+      ],
+      "appearance": {
+        "api": "AWCTimePickerAppearanceScope(AWCTimePickerAppearance)",
+        "fields": [
+          "actionCancelBg",
+          "actionColor",
+          "actionConfirmBg",
+          "actionPrimaryColor",
+          "actionShape",
+          "actionsGap",
+          "dialBg",
+          "dialCenterSize",
+          "dialHandColor",
+          "dialHandWidth",
+          "dialNumberActiveColor",
+          "dialNumberActiveFontWeight",
+          "dialNumberColor",
+          "dialNumberFontSize",
+          "dialNumberFontWeight",
+          "dialSize",
+          "dialTargetSize",
+          "dialogColor",
+          "dialogElevation",
+          "dialogEnterDuration",
+          "dialogHorizontalWidth12h",
+          "dialogHorizontalWidth24h",
+          "dialogMinWidth",
+          "dialogOnColor",
+          "dialogPadding",
+          "dialogShape",
+          "footerGap",
+          "handLength",
+          "headlineColor",
+          "headlineFontSize",
+          "headlineFontWeight",
+          "headlineSpacing",
+          "inputActiveBg",
+          "inputActiveColor",
+          "inputActiveOutlineColor",
+          "inputBg",
+          "inputBorderWidth",
+          "inputColor",
+          "inputErrorColor",
+          "inputFontSize",
+          "inputFontWeight",
+          "inputHeight",
+          "inputHintColor",
+          "inputHintGap",
+          "inputHoverOpacity",
+          "inputOutlineColor",
+          "inputSeparatorColor",
+          "inputSeparatorWidth",
+          "inputShape",
+          "inputWidth",
+          "modeSwapDuration",
+          "motionEasing",
+          "periodActiveBg",
+          "periodActiveColor",
+          "periodBg",
+          "periodColor",
+          "periodFontSize",
+          "periodFontWeight",
+          "periodHorizontalHeight",
+          "periodHorizontalWidth",
+          "periodHoverOpacity",
+          "periodOutlineColor",
+          "periodOutlineWidth",
+          "periodShape",
+          "periodVerticalHeight",
+          "periodVerticalHeightInput",
+          "periodVerticalWidth",
+          "scrimColor",
+          "timeDisplayShape",
+          "toggleBg",
+          "toggleIconColor",
+          "toggleIconSize",
+          "toggleShape",
+          "triggerColor",
+          "triggerFocusColor",
+          "triggerHoverColor",
+          "triggerIconColor",
+          "triggerIconSize",
+          "triggerMinWidth",
+          "triggerOutlineColor",
+          "triggerShape"
+        ]
+      }
+    }
+  }
+}

@@ -82,22 +82,22 @@ export function HomeScreen() {
       subtitle={t('banking.screen.home.subtitle')}
       aside={
         <>
-          <md-button
+          <awc-button
             variant="tonal"
             size="sm"
             icon="currency_exchange"
             href={withBase(route.exchange())}
           >
             {t('banking.action.exchange')}
-          </md-button>
-          <md-button
+          </awc-button>
+          <awc-button
             variant="text"
             size="sm"
             icon="receipt_long"
             href={withBase(route.transactions())}
           >
             {t('banking.action.statement')}
-          </md-button>
+          </awc-button>
         </>
       }
     >
@@ -135,13 +135,13 @@ export function HomeScreen() {
           subtitle={t('banking.app.baseCurrency', { currency: BASE_CURRENCY })}
           actions={<Count value={totals.accountCount} />}
         >
-          <md-list
+          <awc-list
             label={t('banking.panel.accounts')}
             interaction-mode="navigation"
             list-style="segmented"
           >
             {summaries.map(({ account, transactionCount }) => (
-              <md-list-item
+              <awc-list-item
                 key={account.id}
                 type="link"
                 href={withBase(route.account(account.id))}
@@ -163,9 +163,9 @@ export function HomeScreen() {
                     </span>
                   )}
                 </span>
-              </md-list-item>
+              </awc-list-item>
             ))}
-          </md-list>
+          </awc-list>
 
           {/* The vault's progress, under the list it belongs to rather than as
               a sixth row — it is the same account, shown a second way. */}
@@ -196,7 +196,7 @@ export function HomeScreen() {
             total: curve.length,
           })}
           actions={
-            <md-button-group
+            <awc-button-group
               ref={windowRef}
               variant="connected"
               selection-mode="single-select"
@@ -205,16 +205,16 @@ export function HomeScreen() {
               size="sm"
             >
               {BALANCE_WINDOWS.map((value) => (
-                <md-button
+                <awc-button
                   key={value}
                   value={String(value)}
                   selected={window === value || undefined}
                   aria-pressed={window === value}
                 >
                   {t.formatNumber(value)} {copy.months}
-                </md-button>
+                </awc-button>
               ))}
-            </md-button-group>
+            </awc-button-group>
           }
         >
           <div className="overview-window" aria-live="polite">
@@ -251,9 +251,9 @@ export function HomeScreen() {
           title={t('banking.panel.spending')}
           subtitle={t('banking.common.thisMonth')}
           actions={
-            <md-button variant="text" size="sm" href={withBase(route.analytics())}>
+            <awc-button variant="text" size="sm" href={withBase(route.analytics())}>
               {t('banking.action.viewAll')}
-            </md-button>
+            </awc-button>
           }
         >
           <dl className="dl">
@@ -307,20 +307,20 @@ export function HomeScreen() {
           subtitle={t('banking.kpi.subscriptions')}
           actions={<Count value={totals.activeSubscriptionCount} />}
         >
-          <md-list
+          <awc-list
             label={t('banking.panel.upcoming')}
             interaction-mode="multi-action"
             list-style="segmented"
           >
             {charges.map((charge) => (
-              <md-list-item
+              <awc-list-item
                 key={charge.subscriptionId}
                 headline={charge.name}
                 overline={t(charge.cadenceKey)}
                 lines="2"
               >
                 <span slot="leading">
-                  <md-avatar initials={charge.initials} size="small" />
+                  <awc-avatar initials={charge.initials} size="small" />
                 </span>
                 <span slot="trailing" className="account-row__figures">
                   <Money value={charge.amountEur} />
@@ -328,9 +328,9 @@ export function HomeScreen() {
                     <DateText value={charge.nextChargeDate} />
                   </span>
                 </span>
-              </md-list-item>
+              </awc-list-item>
             ))}
-          </md-list>
+          </awc-list>
         </Panel>
       </div>
 
@@ -338,12 +338,12 @@ export function HomeScreen() {
         <Panel
           title={t('banking.panel.recent')}
           actions={
-            <md-button variant="text" size="sm" href={withBase(route.transactions())}>
+            <awc-button variant="text" size="sm" href={withBase(route.transactions())}>
               {t('banking.action.viewAll')}
-            </md-button>
+            </awc-button>
           }
         >
-          <md-list
+          <awc-list
             label={t('banking.panel.recent')}
             interaction-mode="multi-action"
             list-style="segmented"
@@ -351,24 +351,24 @@ export function HomeScreen() {
             {recent.map((txn) => (
               <TransactionRow key={txn.id} txn={txn} />
             ))}
-          </md-list>
+          </awc-list>
         </Panel>
 
         <Panel
           title={t('banking.panel.cards')}
           actions={
-            <md-button variant="text" size="sm" href={withBase(route.cards())}>
+            <awc-button variant="text" size="sm" href={withBase(route.cards())}>
               {t('banking.action.viewAll')}
-            </md-button>
+            </awc-button>
           }
         >
-          <md-list
+          <awc-list
             label={t('banking.panel.cards')}
             interaction-mode="navigation"
             list-style="segmented"
           >
             {cards.map((card) => (
-              <md-list-item
+              <awc-list-item
                 key={card.id}
                 type="link"
                 href={withBase(route.cards())}
@@ -378,7 +378,7 @@ export function HomeScreen() {
                 lines="3"
                 leading-icon="credit_card"
               >
-                {/* NO STATUS DOT HERE. `md-status-dot` is absolutely
+                {/* NO STATUS DOT HERE. `awc-status-dot` is absolutely
                     positioned and anchors to the bottom-end corner of a
                     positioned parent — it is built to sit on an avatar's rim,
                     not to stand in a row. Dropped in beside the chip it had no
@@ -388,9 +388,9 @@ export function HomeScreen() {
                 <span slot="trailing">
                   <CardStateChip state={card.state} />
                 </span>
-              </md-list-item>
+              </awc-list-item>
             ))}
-          </md-list>
+          </awc-list>
         </Panel>
       </div>
     </Screen>

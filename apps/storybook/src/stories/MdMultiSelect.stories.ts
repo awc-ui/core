@@ -8,35 +8,35 @@ import { t } from '../i18n';
  *  shadow roots, so interactions address the real internals directly. */
 type MsEl = HTMLElement & { value: string[]; open: boolean };
 const getMs = async (canvasElement: HTMLElement): Promise<MsEl> => {
-  const ms = canvasElement.querySelector('md-multi-select') as MsEl;
+  const ms = canvasElement.querySelector('awc-multi-select') as MsEl;
   await waitFor(() => expect(ms.classList.contains('hydrated')).toBe(true));
   return ms;
 };
-const fieldOf = (ms: MsEl) => ms.shadowRoot!.querySelector('md-text-field') as HTMLElement;
-const chipsOf = (ms: MsEl) => ms.shadowRoot!.querySelectorAll('.md-multi-select__chips md-chip');
+const fieldOf = (ms: MsEl) => ms.shadowRoot!.querySelector('awc-text-field') as HTMLElement;
+const chipsOf = (ms: MsEl) => ms.shadowRoot!.querySelectorAll('.md-multi-select__chips awc-chip');
 const optionByLabel = (ms: MsEl, label: string) =>
-  [...ms.shadowRoot!.querySelectorAll('md-menu-item[presentation="option"]')].find(
+  [...ms.shadowRoot!.querySelectorAll('awc-menu-item[presentation="option"]')].find(
     (i) => (i as HTMLElement & { headline?: string }).headline === label,
   ) as HTMLElement;
 const key = (target: Element, k: string) =>
   target.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, composed: true }));
 // Some stories render several instances; grab the Nth (getMs takes the first).
 const getMsAt = async (canvasElement: HTMLElement, index: number): Promise<MsEl> => {
-  const ms = canvasElement.querySelectorAll('md-multi-select')[index] as MsEl;
+  const ms = canvasElement.querySelectorAll('awc-multi-select')[index] as MsEl;
   await waitFor(() => expect(ms.classList.contains('hydrated')).toBe(true));
   return ms;
 };
 const optionsOf = (ms: MsEl) =>
-  ms.shadowRoot!.querySelectorAll('md-menu-item[presentation="option"]');
+  ms.shadowRoot!.querySelectorAll('awc-menu-item[presentation="option"]');
 const selectedOptionCount = (ms: MsEl) =>
-  ms.shadowRoot!.querySelectorAll('md-menu-item[presentation="option"][aria-selected="true"]').length;
+  ms.shadowRoot!.querySelectorAll('awc-menu-item[presentation="option"][aria-selected="true"]').length;
 // The tri-state "Select all" toggle (role=checkbox: aria-checked true/mixed/false).
 const selectAllItem = (ms: MsEl) =>
   ms.shadowRoot!.querySelector('[part="select-all-item"]') as HTMLElement;
 // In-field chips for display-mode="chips-inline" (distinct from the below/beside
 // `.md-multi-select__chips` region and from the hidden measurement row).
 const inlineChipsOf = (ms: MsEl) =>
-  ms.shadowRoot!.querySelectorAll('.md-multi-select__inline-chips md-chip');
+  ms.shadowRoot!.querySelectorAll('.md-multi-select__inline-chips awc-chip');
 const removeBtnOf = (chip: Element) =>
   chip.shadowRoot!.querySelector('[part="remove"]') as HTMLElement;
 
@@ -56,7 +56,7 @@ const brandOptions = Array.from({ length: 12 }, (_, i) => ({
 
 const meta: Meta = {
   title: 'Selection/Multi Select',
-  component: 'md-multi-select',
+  component: 'awc-multi-select',
   tags: ['autodocs'],
   // 'padded' (not the default 'centered'): a centered story root is a shrink-to-fit
   // flex item, which has no definite width for the trigger's `inline-size: 100%` to
@@ -116,7 +116,7 @@ type Story = StoryObj;
 export const Playground: Story = {
   render: (args) => html`
     <div style="max-inline-size: 520px;">
-      <md-multi-select
+      <awc-multi-select
         variant=${args.variant}
         label=${args.label}
         placeholder=${args.placeholder}
@@ -133,7 +133,7 @@ export const Playground: Story = {
         style=${args.width ? `--md-multi-select-width: ${args.width}px` : nothing}
         .options=${topicOptions}
         .value=${['design']}
-      ></md-multi-select>
+      ></awc-multi-select>
     </div>
   `,
   /** The keep-open multi-select flow, scripted (see the Interactions panel):
@@ -266,16 +266,16 @@ export const StableWidth: Story = {
         width whether 0, 3, or 8 items are chosen. Give it a fixed, independent width with
         the <code>--md-multi-select-width</code> custom property (last field: 280px).
       </p>
-      <md-multi-select label="None selected" display-mode="chips" .options=${brandOptions}></md-multi-select>
-      <md-multi-select label="Some selected" display-mode="chips" .options=${brandOptions} .value=${['b1', 'b2', 'b3']}></md-multi-select>
-      <md-multi-select label="Many selected" display-mode="chips" .options=${brandOptions} .value=${['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8']}></md-multi-select>
-      <md-multi-select
+      <awc-multi-select label="None selected" display-mode="chips" .options=${brandOptions}></awc-multi-select>
+      <awc-multi-select label="Some selected" display-mode="chips" .options=${brandOptions} .value=${['b1', 'b2', 'b3']}></awc-multi-select>
+      <awc-multi-select label="Many selected" display-mode="chips" .options=${brandOptions} .value=${['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8']}></awc-multi-select>
+      <awc-multi-select
         label="Fixed 280px"
         display-mode="chips"
         style="--md-multi-select-width: 280px"
         .options=${brandOptions}
         .value=${['b1', 'b2', 'b3', 'b4', 'b5']}
-      ></md-multi-select>
+      ></awc-multi-select>
     </div>
   `,
 };
@@ -283,8 +283,8 @@ export const StableWidth: Story = {
 export const Variants: Story = {
   render: () => html`
     <div style="display:flex; flex-direction:column; gap:24px; max-inline-size: 360px;">
-      <md-multi-select variant="filled" label="Filled" .options=${topicOptions} .value=${['design']}></md-multi-select>
-      <md-multi-select variant="outlined" label="Outlined" .options=${topicOptions} .value=${['eng']}></md-multi-select>
+      <awc-multi-select variant="filled" label="Filled" .options=${topicOptions} .value=${['design']}></awc-multi-select>
+      <awc-multi-select variant="outlined" label="Outlined" .options=${topicOptions} .value=${['eng']}></awc-multi-select>
     </div>
   `,
 };
@@ -295,12 +295,12 @@ export const Density: Story = {
     <div style="display:flex; flex-direction:column; gap:16px; padding:24px; max-inline-size: 360px;">
       ${[0, -1, -2, -3].map(
         (d) => html`
-          <md-multi-select label="Density ${d}" .density=${d} .options=${topicOptions} .value=${['design', 'eng']}></md-multi-select>
+          <awc-multi-select label="Density ${d}" .density=${d} .options=${topicOptions} .value=${['design', 'eng']}></awc-multi-select>
         `,
       )}
       <p style="font:400 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin:0;">
         <code>density</code> (0 = comfortable … -3 = compact) is forwarded to the trigger field,
-        matching <code>md-select</code>. Note <code>chip-position="left"/"right"</code> pins the
+        matching <code>awc-select</code>. Note <code>chip-position="left"/"right"</code> pins the
         field to -3 regardless.
       </p>
     </div>
@@ -310,10 +310,10 @@ export const Density: Story = {
 export const DisplayModes: Story = {
   render: () => html`
     <div style="display:flex; flex-direction:column; gap:24px; max-inline-size: 360px;">
-      <md-multi-select label="Chips (below)" display-mode="chips" .options=${topicOptions} .value=${['design','eng']}></md-multi-select>
-      <md-multi-select label="Chips (inline)" display-mode="chips-inline" .options=${topicOptions} .value=${['design','eng','prd']}></md-multi-select>
-      <md-multi-select label="Count" display-mode="count" .options=${brandOptions} .value=${['b1','b2','b3','b4','b5']}></md-multi-select>
-      <md-multi-select label="Text"  display-mode="text"  .options=${brandOptions} .value=${['b1','b2','b3']}></md-multi-select>
+      <awc-multi-select label="Chips (below)" display-mode="chips" .options=${topicOptions} .value=${['design','eng']}></awc-multi-select>
+      <awc-multi-select label="Chips (inline)" display-mode="chips-inline" .options=${topicOptions} .value=${['design','eng','prd']}></awc-multi-select>
+      <awc-multi-select label="Count" display-mode="count" .options=${brandOptions} .value=${['b1','b2','b3','b4','b5']}></awc-multi-select>
+      <awc-multi-select label="Text"  display-mode="text"  .options=${brandOptions} .value=${['b1','b2','b3']}></awc-multi-select>
     </div>
   `,
   /** The chips-below (field trigger) removal flow: each ✕ pops one value, and
@@ -367,10 +367,10 @@ export const ChipPositions: Story = {
   name: 'Chip position (top / bottom / left / right)',
   render: () => html`
     <div style="display:flex; flex-direction:column; gap:32px;">
-      <md-multi-select label="Bottom (default)" display-mode="chips" chip-position="bottom" .options=${topicOptions} .value=${['design', 'eng', 'prd']}></md-multi-select>
-      <md-multi-select label="Top" display-mode="chips" chip-position="top" .options=${topicOptions} .value=${['design', 'eng', 'prd']}></md-multi-select>
-      <md-multi-select label="Right" display-mode="chips" chip-position="right" .options=${topicOptions} .value=${['design', 'eng']}></md-multi-select>
-      <md-multi-select label="Left" display-mode="chips" chip-position="left" .options=${topicOptions} .value=${['design', 'eng']}></md-multi-select>
+      <awc-multi-select label="Bottom (default)" display-mode="chips" chip-position="bottom" .options=${topicOptions} .value=${['design', 'eng', 'prd']}></awc-multi-select>
+      <awc-multi-select label="Top" display-mode="chips" chip-position="top" .options=${topicOptions} .value=${['design', 'eng', 'prd']}></awc-multi-select>
+      <awc-multi-select label="Right" display-mode="chips" chip-position="right" .options=${topicOptions} .value=${['design', 'eng']}></awc-multi-select>
+      <awc-multi-select label="Left" display-mode="chips" chip-position="left" .options=${topicOptions} .value=${['design', 'eng']}></awc-multi-select>
       <p style="font:400 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin:0;">
         <code>chip-position</code> places the removable chips around the trigger. left/right
         pair best with <code>trigger="button"</code> (see the Button trigger story).
@@ -383,9 +383,9 @@ export const ButtonTrigger: Story = {
   name: 'Button trigger',
   render: (_args, { globals }) => html`
     <div style="display:flex; flex-direction:column; gap:32px;">
-      <md-multi-select label="${t(globals.locale, 'multiselect.topics')}" trigger="button" chip-position="right" .options=${topicOptions} .value=${['design', 'eng']}></md-multi-select>
-      <md-multi-select label="${t(globals.locale, 'multiselect.topics')}" trigger="button" chip-position="left" .options=${topicOptions} .value=${['design', 'eng', 'prd']}></md-multi-select>
-      <md-multi-select label="${t(globals.locale, 'multiselect.filters')}" trigger="button" trigger-icon="filter_list" chip-position="right" .options=${brandOptions} .value=${['b1', 'b2', 'b3', 'b4', 'b5']}></md-multi-select>
+      <awc-multi-select label="${t(globals.locale, 'multiselect.topics')}" trigger="button" chip-position="right" .options=${topicOptions} .value=${['design', 'eng']}></awc-multi-select>
+      <awc-multi-select label="${t(globals.locale, 'multiselect.topics')}" trigger="button" chip-position="left" .options=${topicOptions} .value=${['design', 'eng', 'prd']}></awc-multi-select>
+      <awc-multi-select label="${t(globals.locale, 'multiselect.filters')}" trigger="button" trigger-icon="filter_list" chip-position="right" .options=${brandOptions} .value=${['b1', 'b2', 'b3', 'b4', 'b5']}></awc-multi-select>
       <p style="font:400 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin:0;">
         <code>trigger="button"</code> is a compact opener (leading icon + label). The selection
         shows as chips beside it; they wrap to new rows. Set <code>trigger-icon</code> and
@@ -402,9 +402,9 @@ export const ButtonTrigger: Story = {
     const button = () => ms.shadowRoot!.querySelector('.md-multi-select__button') as HTMLElement;
 
     await step('Trigger is a button; the selection shows as chips beside it', async () => {
-      // Button trigger — the readonly md-text-field path is NOT rendered.
+      // Button trigger — the readonly awc-text-field path is NOT rendered.
       expect(button()).toBeTruthy();
-      expect(ms.shadowRoot!.querySelector('md-text-field')).toBeNull();
+      expect(ms.shadowRoot!.querySelector('awc-text-field')).toBeNull();
       expect(ms.value).toEqual(['design', 'eng']);
       await waitFor(() => expect(chipsOf(ms).length).toBe(2));
       expect(chipLabels()).toEqual(['Design', 'Engineering']);
@@ -459,34 +459,34 @@ export const SlottedTrigger: Story = {
   },
   render: (_args, { globals }) => html`
     <div style="display:flex; flex-direction:column; gap:32px;">
-      <md-multi-select
+      <awc-multi-select
         label="${t(globals.locale, 'multiselect.topics')}"
         chip-position="right"
         chip-overflow="wrap"
         .options=${topicOptions}
         .value=${['design', 'eng']}
       >
-        <md-button slot="trigger" variant="outlined" size="xs" icon="add">Add topics</md-button>
-      </md-multi-select>
+        <awc-button slot="trigger" variant="outlined" size="xs" icon="add">Add topics</awc-button>
+      </awc-multi-select>
 
-      <md-multi-select
+      <awc-multi-select
         label="${t(globals.locale, 'multiselect.filters')}"
         chip-position="right"
         chip-overflow="wrap"
         .options=${brandOptions}
         .value=${['b1', 'b2']}
       >
-        <md-icon-button
+        <awc-icon-button
           slot="trigger"
           variant="tonal"
           icon="filter_list"
           aria-label="Filter"
-        ></md-icon-button>
-      </md-multi-select>
+        ></awc-icon-button>
+      </awc-multi-select>
 
       <p style="font:400 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin:0;">
-        Any element works — <code>md-button</code>, <code>md-icon-button</code>,
-        <code>md-fab</code>, a plain <code>&lt;button&gt;</code>.
+        Any element works — <code>awc-button</code>, <code>awc-icon-button</code>,
+        <code>awc-fab</code>, a plain <code>&lt;button&gt;</code>.
       </p>
     </div>
   `,
@@ -497,16 +497,16 @@ export const SlottedTrigger: Story = {
     const trigger = () => ms.querySelector('[slot="trigger"]') as HTMLElement;
 
     await step('The built-in trigger is not rendered', async () => {
-      expect(ms.shadowRoot!.querySelector('md-text-field')).toBeNull();
+      expect(ms.shadowRoot!.querySelector('awc-text-field')).toBeNull();
       expect(ms.shadowRoot!.querySelector('.md-multi-select__button')).toBeNull();
       expect(trigger()).toBeTruthy();
     });
 
     await step('It is wired as the anchor and advertises the popup', async () => {
       await waitFor(() => expect(trigger().id).toBeTruthy());
-      // Stencil hands `anchor` to md-menu as a PROPERTY (it is a known lazy
+      // Stencil hands `anchor` to awc-menu as a PROPERTY (it is a known lazy
       // component), so read it there — the attribute is not reflected.
-      const menu = ms.shadowRoot!.querySelector('md-menu') as HTMLElement & { anchor?: string };
+      const menu = ms.shadowRoot!.querySelector('awc-menu') as HTMLElement & { anchor?: string };
       expect(menu.anchor ?? menu.getAttribute('anchor')).toBe(trigger().id);
       expect(trigger().getAttribute('aria-haspopup')).toBe('listbox');
     });
@@ -535,7 +535,7 @@ export const MaxHeight: Story = {
   // stacked Docs layout). See the Themed story for the rationale.
   render: (_args, { globals, viewMode }) => html`
     <div style="max-inline-size: 340px;">
-      <md-multi-select
+      <awc-multi-select
         label="${t(globals.locale, 'multiselect.brands')}"
         max-height="240"
         clearable
@@ -544,7 +544,7 @@ export const MaxHeight: Story = {
         .options=${brandOptions}
         .value=${['b1','b2','b3','b4','b5','b6']}
         ?open=${viewMode !== 'docs'}
-      ></md-multi-select>
+      ></awc-multi-select>
     </div>
   `,
 };
@@ -552,9 +552,9 @@ export const MaxHeight: Story = {
 export const Clearable: Story = {
   render: () => html`
     <div style="display:flex; flex-direction:column; gap:24px; max-inline-size: 360px;">
-      <md-multi-select label="Count" clearable display-mode="count" .options=${brandOptions} .value=${['b1','b2','b3']}></md-multi-select>
-      <md-multi-select label="Text (ellipsis when cut)" clearable display-mode="text" .options=${brandOptions} .value=${['b1','b2','b3','b4','b5','b6','b7','b8']}></md-multi-select>
-      <md-multi-select label="Chips inline" clearable display-mode="chips-inline" .options=${topicOptions} .value=${['design','eng']}></md-multi-select>
+      <awc-multi-select label="Count" clearable display-mode="count" .options=${brandOptions} .value=${['b1','b2','b3']}></awc-multi-select>
+      <awc-multi-select label="Text (ellipsis when cut)" clearable display-mode="text" .options=${brandOptions} .value=${['b1','b2','b3','b4','b5','b6','b7','b8']}></awc-multi-select>
+      <awc-multi-select label="Chips inline" clearable display-mode="chips-inline" .options=${topicOptions} .value=${['design','eng']}></awc-multi-select>
     </div>
   `,
   /** Clear empties the whole selection in one action. Drives the chips-inline
@@ -590,9 +590,9 @@ export const ChipsInline: Story = {
   name: 'Chips inline (inside the input)',
   render: (_args, { globals }) => html`
     <div style="display:flex; flex-direction:column; gap:24px; max-inline-size: 380px;">
-      <md-multi-select label="${t(globals.locale, 'multiselect.topics')}" display-mode="chips-inline" .options=${topicOptions} .value=${['design','eng']}></md-multi-select>
-      <md-multi-select label="Many topics" display-mode="chips-inline" .options=${topicOptions} .value=${['design','eng','prd','ops','ppl']}></md-multi-select>
-      <md-multi-select label="Empty" display-mode="chips-inline" placeholder="${t(globals.locale, 'multiselect.pickTopics')}" .options=${topicOptions}></md-multi-select>
+      <awc-multi-select label="${t(globals.locale, 'multiselect.topics')}" display-mode="chips-inline" .options=${topicOptions} .value=${['design','eng']}></awc-multi-select>
+      <awc-multi-select label="Many topics" display-mode="chips-inline" .options=${topicOptions} .value=${['design','eng','prd','ops','ppl']}></awc-multi-select>
+      <awc-multi-select label="Empty" display-mode="chips-inline" placeholder="${t(globals.locale, 'multiselect.pickTopics')}" .options=${topicOptions}></awc-multi-select>
       <p style="font:400 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin:0;">
         <code>chip-overflow="count"</code> (default): chips stay on one line and the
         field keeps its height — extras collapse into a <code>+N</code> counter.
@@ -610,25 +610,25 @@ export const ChipsInlineOverflow: Story = {
         <div style="font:600 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin-bottom:8px;">
           chip-overflow="count" (default) — fixed height, +N counter
         </div>
-        <md-multi-select
+        <awc-multi-select
           label="${t(globals.locale, 'multiselect.topics')}"
           display-mode="chips-inline"
           chip-overflow="count"
           .options=${topicOptions}
           .value=${['design', 'eng', 'prd', 'ops', 'ppl']}
-        ></md-multi-select>
+        ></awc-multi-select>
       </div>
       <div>
         <div style="font:600 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin-bottom:8px;">
           chip-overflow="wrap" — chips wrap onto new rows, the field grows
         </div>
-        <md-multi-select
+        <awc-multi-select
           label="${t(globals.locale, 'multiselect.topics')}"
           display-mode="chips-inline"
           chip-overflow="wrap"
           .options=${topicOptions}
           .value=${['design', 'eng', 'prd', 'ops', 'ppl']}
-        ></md-multi-select>
+        ></awc-multi-select>
       </div>
     </div>
   `,
@@ -637,7 +637,7 @@ export const ChipsInlineOverflow: Story = {
 export const SelectAll: Story = {
   render: (_args, { globals }) => html`
     <div style="max-inline-size: 360px;">
-      <md-multi-select label="${t(globals.locale, 'multiselect.brands')}" show-select-all variant="outlined" .options=${brandOptions}></md-multi-select>
+      <awc-multi-select label="${t(globals.locale, 'multiselect.brands')}" show-select-all variant="outlined" .options=${brandOptions}></awc-multi-select>
     </div>
   `,
   /** The tri-state "Select all": header toggle selects every option, toggles them
@@ -687,7 +687,7 @@ export const SelectAll: Story = {
 export const MaxSelected: Story = {
   render: (_args, { globals }) => html`
     <div style="max-inline-size: 360px;">
-      <md-multi-select label="${t(globals.locale, 'multiselect.pickUpTo3')}" max-selected="3" variant="outlined" .options=${brandOptions}></md-multi-select>
+      <awc-multi-select label="${t(globals.locale, 'multiselect.pickUpTo3')}" max-selected="3" variant="outlined" .options=${brandOptions}></awc-multi-select>
     </div>
   `,
   /** The cap guard: after three picks a fourth is refused — value doesn't grow,
@@ -733,7 +733,7 @@ export const RequiredValidation: Story = {
   name: 'Required (constraint validation)',
   render: (_args, { globals }) => html`
     <form style="max-inline-size: 360px;">
-      <md-multi-select label="${t(globals.locale, 'multiselect.topics')}" required variant="outlined" .options=${topicOptions}></md-multi-select>
+      <awc-multi-select label="${t(globals.locale, 'multiselect.topics')}" required variant="outlined" .options=${topicOptions}></awc-multi-select>
     </form>
   `,
   /** A required control with no selection reports valueMissing (:invalid); making
@@ -765,14 +765,14 @@ export const Filterable: Story = {
   name: 'Filterable (search)',
   render: (_args, { globals }) => html`
     <div style="max-inline-size: 360px;">
-      <md-multi-select
+      <awc-multi-select
         label="${t(globals.locale, 'multiselect.option')}"
         filterable
         show-select-all
         max-height="320"
         display-mode="count"
         .options=${filterOptions}
-      ></md-multi-select>
+      ></awc-multi-select>
       <p style="font:400 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin-top:8px;">
         2,000 options with a search field in the menu header. Above the virtualization
         threshold the list is windowed automatically.
@@ -785,7 +785,7 @@ export const FilterableSmall: Story = {
   name: 'Filterable (small, client-side)',
   render: () => html`
     <div style="max-inline-size: 360px;">
-      <md-multi-select label="Topics" filterable variant="outlined" .options=${topicOptions}></md-multi-select>
+      <awc-multi-select label="Topics" filterable variant="outlined" .options=${topicOptions}></awc-multi-select>
     </div>
   `,
   /** The NON-virtual (plain-DOM) filterable path: typing filters the options
@@ -855,7 +855,7 @@ export const AsyncLoading: Story = {
     };
     return html`
       <div style="max-inline-size: 360px;">
-        <md-multi-select ${ref(onRef)} label="${t(globals.locale, 'multiselect.option')}" filterable virtualize="always" loading show-select-all display-mode="count" max-height="320" ?open=${viewMode !== 'docs'}></md-multi-select>
+        <awc-multi-select ${ref(onRef)} label="${t(globals.locale, 'multiselect.option')}" filterable virtualize="always" loading show-select-all display-mode="count" max-height="320" ?open=${viewMode !== 'docs'}></awc-multi-select>
         <p style="font:400 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin-top:8px;">
           Opens in the <code>loading</code> state — trigger spinner + a wavy progress bar
           in the menu — until the data arrives (~2.2 s), then shows the searchable list.
@@ -866,7 +866,7 @@ export const AsyncLoading: Story = {
 };
 
 // Ten million options packed into WASM linear memory; only the ~visible rows are
-// ever in the DOM. Filtering + typeahead run inside WASM. Mirrors the md-select
+// ever in the DOM. Filtering + typeahead run inside WASM. Mirrors the awc-select
 // story but multi-selectable (checkboxes + "select all").
 const VIRTUAL_ROW_COUNT = 10_000_000;
 const virtualRowSource = {
@@ -896,7 +896,7 @@ export const VirtualizedTenMillion: Story = {
     };
     return html`
       <div style="max-inline-size: 360px;">
-        <md-multi-select
+        <awc-multi-select
           ${ref(onRef)}
           label="${t(globals.locale, 'multiselect.option')}"
           virtualize="always"
@@ -904,7 +904,7 @@ export const VirtualizedTenMillion: Story = {
           show-select-all
           max-height="320"
           display-mode="count"
-        ></md-multi-select>
+        ></awc-multi-select>
         <p class="vstatus" style="font:500 12px/16px Roboto,sans-serif; color: var(--md-sys-color-on-surface-variant, #49454F); margin-top:8px; min-height:16px;"></p>
         <p style="font:400 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin-top:4px;">
           Windowed rows, WASM-backed filter/typeahead, multi-select with "select all".
@@ -917,9 +917,9 @@ export const VirtualizedTenMillion: Story = {
 export const States: Story = {
   render: (_args, { globals }) => html`
     <div style="display:flex; flex-direction:column; gap:24px; max-inline-size: 360px;">
-      <md-multi-select label="Enabled" .options=${topicOptions} .value=${['design']}></md-multi-select>
-      <md-multi-select label="Disabled" disabled .options=${topicOptions} .value=${['design']}></md-multi-select>
-      <md-multi-select label="Error" error error-text="${t(globals.locale, 'multiselect.pickAtLeastOne')}" .options=${topicOptions}></md-multi-select>
+      <awc-multi-select label="Enabled" .options=${topicOptions} .value=${['design']}></awc-multi-select>
+      <awc-multi-select label="Disabled" disabled .options=${topicOptions} .value=${['design']}></awc-multi-select>
+      <awc-multi-select label="Error" error error-text="${t(globals.locale, 'multiselect.pickAtLeastOne')}" .options=${topicOptions}></awc-multi-select>
     </div>
   `,
   /** The disabled guard: every open affordance — the show() method, a pointer
@@ -954,14 +954,14 @@ export const SlottedOptions: Story = {
   name: 'Slotted options',
   render: (_args, { globals }) => html`
     <div style="max-inline-size: 360px;">
-      <md-multi-select label="${t(globals.locale, 'multiselect.topics')}" variant="outlined" .value=${['design']}>
-        <md-select-option value="design" icon="palette">Design</md-select-option>
-        <md-select-option value="eng" icon="code">Engineering</md-select-option>
-        <md-select-option value="prd" icon="rocket_launch">Product</md-select-option>
-        <md-select-option value="sec" icon="shield" disabled>Security</md-select-option>
-      </md-multi-select>
+      <awc-multi-select label="${t(globals.locale, 'multiselect.topics')}" variant="outlined" .value=${['design']}>
+        <awc-select-option value="design" icon="palette">Design</awc-select-option>
+        <awc-select-option value="eng" icon="code">Engineering</awc-select-option>
+        <awc-select-option value="prd" icon="rocket_launch">Product</awc-select-option>
+        <awc-select-option value="sec" icon="shield" disabled>Security</awc-select-option>
+      </awc-multi-select>
       <p style="font:400 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin-top:8px;">
-        Authored with declarative &lt;md-select-option&gt; children instead of the options array.
+        Authored with declarative &lt;awc-select-option&gt; children instead of the options array.
       </p>
     </div>
   `,
@@ -975,13 +975,13 @@ export const MatchTriggerWidth: Story = {
         <p style="font:500 12px/16px Roboto,sans-serif; color: var(--md-sys-color-on-surface-variant, #49454F); margin:0 0 8px;">
           match-trigger-width (default)
         </p>
-        <md-multi-select label="${t(globals.locale, 'multiselect.topics')}" match-trigger-width .options=${topicOptions} .value=${['design']}></md-multi-select>
+        <awc-multi-select label="${t(globals.locale, 'multiselect.topics')}" match-trigger-width .options=${topicOptions} .value=${['design']}></awc-multi-select>
       </div>
       <div style="width:340px;">
         <p style="font:500 12px/16px Roboto,sans-serif; color: var(--md-sys-color-on-surface-variant, #49454F); margin:0 0 8px;">
           match-trigger-width="false"
         </p>
-        <md-multi-select label="${t(globals.locale, 'multiselect.topics')}" .matchTriggerWidth=${false} .options=${topicOptions} .value=${['design']}></md-multi-select>
+        <awc-multi-select label="${t(globals.locale, 'multiselect.topics')}" .matchTriggerWidth=${false} .options=${topicOptions} .value=${['design']}></awc-multi-select>
       </div>
     </div>
   `,
@@ -997,7 +997,7 @@ export const FormParticipation: Story = {
         alert(`topics: ${values.join(', ')}`);
       }}
     >
-      <md-multi-select name="topics" label="${t(globals.locale, 'multiselect.topics')}" .options=${topicOptions}></md-multi-select>
+      <awc-multi-select name="topics" label="${t(globals.locale, 'multiselect.topics')}" .options=${topicOptions}></awc-multi-select>
       <button type="submit" style="margin-block-start: 12px;">${t(globals.locale, 'submit')}</button>
     </form>
   `,
@@ -1030,7 +1030,7 @@ export const FormParticipation: Story = {
 export const RTL: Story = {
   render: () => html`
     <div dir="rtl" style="max-inline-size: 360px;">
-      <md-multi-select label="المواضيع" variant="outlined" .options=${topicOptions} .value=${['design']}></md-multi-select>
+      <awc-multi-select label="المواضيع" variant="outlined" .options=${topicOptions} .value=${['design']}></awc-multi-select>
     </div>
   `,
 };
@@ -1084,7 +1084,7 @@ export const Localization: Story = {
             <p style="font:600 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin:0 0 8px;">
               ${loc.code.toUpperCase()} · ${loc.dir.toUpperCase()}
             </p>
-            <md-multi-select
+            <awc-multi-select
               label="${loc.label}"
               placeholder="${loc.placeholder}"
               display-mode="chips"
@@ -1095,7 +1095,7 @@ export const Localization: Story = {
               clear-label="${loc.clear}"
               .options=${L10N_FRUITS.map((value, i) => ({ value, label: loc.t[i] }))}
               .value=${['apple', 'banana']}
-            ></md-multi-select>
+            ></awc-multi-select>
           </div>
         `,
       )}
@@ -1113,7 +1113,7 @@ export const DarkTheme: Story = {
   ],
   render: () => html`
     <div style="max-inline-size: 360px;">
-      <md-multi-select variant="outlined" label="Dark" .options=${topicOptions} .value=${['design','eng']}></md-multi-select>
+      <awc-multi-select variant="outlined" label="Dark" .options=${topicOptions} .value=${['design','eng']}></awc-multi-select>
     </div>
   `,
 };
@@ -1125,8 +1125,8 @@ export const CustomCSS: Story = {
       .min  { --md-multi-select-min-width: 480px; }
     </style>
     <div style="display:flex; flex-direction:column; gap:16px;">
-      <md-multi-select class="pill" variant="outlined" label="Pill chips" .options=${topicOptions} .value=${['design','eng']}></md-multi-select>
-      <md-multi-select class="min" variant="outlined" label="Wide" .options=${brandOptions} .value=${['b1','b2']}></md-multi-select>
+      <awc-multi-select class="pill" variant="outlined" label="Pill chips" .options=${topicOptions} .value=${['design','eng']}></awc-multi-select>
+      <awc-multi-select class="min" variant="outlined" label="Wide" .options=${brandOptions} .value=${['b1','b2']}></awc-multi-select>
     </div>
   `,
 };
@@ -1137,16 +1137,16 @@ export const Customization: Story = {
   // closed in autodocs — the fixed popup floats in the stacked Docs layout.
   render: (_args, { globals, viewMode }) => html`
     <div style="display:flex; flex-direction:column; gap:28px; max-inline-size: 380px;">
-      <md-multi-select label="Custom caret" .options=${topicOptions} .value=${['design']}>
+      <awc-multi-select label="Custom caret" .options=${topicOptions} .value=${['design']}>
         <span slot="dropdown-icon" class="material-symbols-outlined">unfold_more</span>
-      </md-multi-select>
+      </awc-multi-select>
 
-      <md-multi-select label="Custom empty" ?open=${viewMode !== 'docs'}>
+      <awc-multi-select label="Custom empty" ?open=${viewMode !== 'docs'}>
         <div slot="no-options" style="display:flex; flex-direction:column; align-items:center; gap:6px; padding:20px; color:var(--md-sys-color-on-surface-variant, #49454F);">
           <span class="material-symbols-outlined" style="font-size:32px;">inbox</span>
           <span style="font:500 13px/18px Roboto;">${t(globals.locale, 'multiselect.noTopicsAvailable')}</span>
         </div>
-      </md-multi-select>
+      </awc-multi-select>
 
       <p style="font:400 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin:0;">
         Slots: <code>dropdown-icon</code>, <code>loader</code>, <code>menu-loader</code>,
@@ -1191,7 +1191,7 @@ export const Themed: Story = {
       }
     </style>
     <div style="max-inline-size: 380px;">
-      <md-multi-select
+      <awc-multi-select
         class="teal"
         label="${t(globals.locale, 'multiselect.teams')}"
         filterable
@@ -1200,7 +1200,7 @@ export const Themed: Story = {
         .options=${topicOptions}
         .value=${['design', 'eng']}
         ?open=${viewMode !== 'docs'}
-      ></md-multi-select>
+      ></awc-multi-select>
       <p style="font:400 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin-top:12px;">
         Fully re-skinned with <code>--md-multi-select-*</code> custom properties and
         <code>::part(menu-surface)</code> / <code>::part(chip)</code> from the page —
@@ -1236,15 +1236,15 @@ export const Accessibility: Story = {
     <div style="display:flex; flex-direction:column; gap:32px; max-inline-size: 420px;">
       <div>
         <div style="font:500 13px/18px Roboto; color: var(--md-sys-color-on-surface-variant, #49454F); margin-bottom:8px;">Labeled, filterable, required — field trigger</div>
-        <md-multi-select label="${t(globals.locale, 'multiselect.brands')}" filterable show-select-all required max-height="280" .options=${brandOptionsA11y} .value=${['b1', 'b2']}></md-multi-select>
+        <awc-multi-select label="${t(globals.locale, 'multiselect.brands')}" filterable show-select-all required max-height="280" .options=${brandOptionsA11y} .value=${['b1', 'b2']}></awc-multi-select>
       </div>
       <div>
         <div style="font:500 13px/18px Roboto; color: var(--md-sys-color-on-surface-variant, #49454F); margin-bottom:8px;">Error state conveyed to assistive tech — button trigger</div>
-        <md-multi-select label="${t(globals.locale, 'multiselect.topics')}" trigger="button" chip-position="right" required error error-text="${t(globals.locale, 'multiselect.selectAtLeastOneTopic')}" .options=${topicOptions}></md-multi-select>
+        <awc-multi-select label="${t(globals.locale, 'multiselect.topics')}" trigger="button" chip-position="right" required error error-text="${t(globals.locale, 'multiselect.selectAtLeastOneTopic')}" .options=${topicOptions}></awc-multi-select>
       </div>
       <div>
         <div style="font:500 13px/18px Roboto; color: var(--md-sys-color-on-surface-variant, #49454F); margin-bottom:8px;">Supporting text (described-by)</div>
-        <md-multi-select label="${t(globals.locale, 'multiselect.regions')}" supporting-text="${t(globals.locale, 'multiselect.chooseRegions')}" .options=${brandOptionsA11y} .value=${['b3']}></md-multi-select>
+        <awc-multi-select label="${t(globals.locale, 'multiselect.regions')}" supporting-text="${t(globals.locale, 'multiselect.chooseRegions')}" .options=${brandOptionsA11y} .value=${['b3']}></awc-multi-select>
       </div>
     </div>
   `,

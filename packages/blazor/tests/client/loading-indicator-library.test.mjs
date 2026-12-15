@@ -7,13 +7,13 @@ import { loadModules } from "./support/bundle.mjs";
 const { createLoadingIndicatorLibrary, metadata } = await loadModules([
   "./client/src/action-library.ts", "./client/src/generated/metadata.ts",
 ]);
-const tag = "md-loading-indicator";
+const tag = "awc-loading-indicator";
 const control = "a".repeat(32);
 const connection = "b".repeat(32);
 
 test("Loading indicator waits for Core semantics and applies updates to the same host", async t => {
-  const { window } = new JSDOM(`<awc-shell><md-loading-indicator class="hydrated md-loading-indicator"
-    role="progressbar" aria-label="Loading" aria-live="polite"></md-loading-indicator></awc-shell>`,
+  const { window } = new JSDOM(`<awc-shell><awc-loading-indicator class="hydrated md-loading-indicator"
+    role="progressbar" aria-label="Loading" aria-live="polite"></awc-loading-indicator></awc-shell>`,
   { pretendToBeVisual: true });
   t.after(() => window.close());
   window.customElements.define(tag, class extends window.HTMLElement {});

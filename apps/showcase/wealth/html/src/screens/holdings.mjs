@@ -2,9 +2,9 @@
  * Screen 2 — every holding in the book.
  *
  * THE REACT SCREEN'S SHAPE, VERBATIM: four KPI tiles, a filter bar that is
- * deliberately NOT inside a card (both `md-menu`s and `md-search`'s docked panel
+ * deliberately NOT inside a card (both `awc-menu`s and `awc-search`'s docked panel
  * are popups, and a card's `overflow: hidden` is what slices one in half), two
- * sibling views of one book behind `md-tabs`, three roll-up panels over what is
+ * sibling views of one book behind `awc-tabs`, three roll-up panels over what is
  * on screen, and the book-wide concentration list underneath.
  *
  * NOTHING HERE IS ARITHMETIC. Every figure, option list, order and column
@@ -46,7 +46,7 @@
  *      The concentration panel below them is book-wide in React too, so that one
  *      is exact.
  *
- *   2. `md-tab-panels sizing="active"` lazily mounts the universe table in
+ *   2. `awc-tab-panels sizing="active"` lazily mounts the universe table in
  *      React, behind a `TableSkeleton` placeholder. It is written into this
  *      file anyway, because a reader without JavaScript can reach neither tab
  *      and an empty second panel would simply lose them forty instruments.
@@ -107,13 +107,13 @@ const INSTRUMENT_SORT = { column: 'ticker', order: 'asc' };
 /** How many matches the search panel offers before you commit to the query. */
 const SUGGESTION_COUNT = 6;
 
-/** The page both tables open at. `md-table-pagination` offers 10/25/50/all. */
+/** The page both tables open at. `awc-table-pagination` offers 10/25/50/all. */
 const ROWS_PER_PAGE = 25;
 
 /*
  * Element ids, written out rather than generated.
  *
- * `md-menu` resolves `anchor` with `getElementById`, so the trigger needs a
+ * `awc-menu` resolves `anchor` with `getElementById`, so the trigger needs a
  * stable id in the document. Exactly one holdings page is ever open, so a
  * literal is both safe and greppable — and unlike React's `useId()` it contains
  * no colons for a later `querySelector('#…')` to trip over.
@@ -135,7 +135,7 @@ const MORE_MENU = 'wealth-holdings-more-menu';
  * it lives on the concentration panel, under `table.bookWeight`.
  *
  * `key: null` is a column you cannot sort — it renders its label bare, with no
- * `md-table-sort-label` to promise an order the kit's filter has no field for.
+ * `awc-table-sort-label` to promise an order the kit's filter has no field for.
  */
 function positionColumns(t) {
   return [
@@ -174,32 +174,32 @@ function instrumentColumns(t) {
 /**
  * The header row, shared by both tables.
  *
- * The sort labels carry no `active` / `order`: `md-table` declares `sort-by` /
+ * The sort labels carry no `active` / `order`: `awc-table` declares `sort-by` /
  * `sort-order` above and pushes both down into every label on sync, so a value
  * written here could only ever disagree with it.
  */
 function head(columns) {
-  return html`<md-table-head>
-    <md-table-row rowgroup="head">
+  return html`<awc-table-head>
+    <awc-table-row rowgroup="head">
       ${columns.map(
-        (column) => html`<md-table-cell head scope="col"${attrs({ numeric: column.numeric || undefined })}>${
+        (column) => html`<awc-table-cell head scope="col"${attrs({ numeric: column.numeric || undefined })}>${
           column.key
-            ? html`<md-table-sort-label${attrs({
+            ? html`<awc-table-sort-label${attrs({
                 column: column.key,
                 // Figures descend on their first click, names ascend — the same
                 // rule the kit's own selectors apply when `sortDir` is omitted.
                 'default-order': column.numeric ? 'desc' : 'asc',
                 'icon-position': column.numeric ? 'start' : 'end',
-              })}>${column.label}</md-table-sort-label>`
+              })}>${column.label}</awc-table-sort-label>`
             : column.label
-        }</md-table-cell>`,
+        }</awc-table-cell>`,
       )}
-    </md-table-row>
-  </md-table-head>`;
+    </awc-table-row>
+  </awc-table-head>`;
 }
 
 /**
- * The seven labels `md-table-pagination` would otherwise ship in English.
+ * The seven labels `awc-table-pagination` would otherwise ship in English.
  * `displayedRows` carries its own `%from%`/`%to%`/`%count%` tokens, which the
  * component fills — the dictionary entry is written that way on purpose.
  */
@@ -257,30 +257,30 @@ export function holdingsScreen(t, locale) {
     })}
 
     <!--
-      Two views of one book, so md-tabs is legitimate here and only here
+      Two views of one book, so awc-tabs is legitimate here and only here
       (§7.3): holdings and the instrument universe are sibling views of the same
       data, not destinations — the rail and the bar own those, and the shell owns
-      them. md-tabs renders no content of its own; md-tab-panels finds the
+      them. awc-tabs renders no content of its own; awc-tab-panels finds the
       strip and wires the tab↔panel ARIA both ways.
 
       sizing="active" because the two tables differ in height by hundreds of
       pixels and a region sized to the taller one would leave the shorter view
       sitting in a hole.
     -->
-    <md-tabs${attrs({
+    <awc-tabs${attrs({
       'data-holdings-tabs': true,
       'aria-label': t('wealth.screen.holdings.title'),
       'active-tab-index': 0,
       'tab-width': 'auto',
     })}>
-      <md-tab${attrs({ label: t('wealth.panel.holdings') })}></md-tab>
-      <md-tab${attrs({ label: t('wealth.panel.universe') })}></md-tab>
-    </md-tabs>
+      <awc-tab${attrs({ label: t('wealth.panel.holdings') })}></awc-tab>
+      <awc-tab${attrs({ label: t('wealth.panel.universe') })}></awc-tab>
+    </awc-tabs>
 
-    <md-tab-panels sizing="active">
-      <md-tab-panel>${positionsTable(t, locale, { rows: positions })}</md-tab-panel>
-      <md-tab-panel>${instrumentsTable(t, { rows: instruments })}</md-tab-panel>
-    </md-tab-panels>
+    <awc-tab-panels sizing="active">
+      <awc-tab-panel>${positionsTable(t, locale, { rows: positions })}</awc-tab-panel>
+      <awc-tab-panel>${instrumentsTable(t, { rows: instruments })}</awc-tab-panel>
+    </awc-tab-panels>
 
     ${rollups(t, { positions })}
 
@@ -360,7 +360,7 @@ function kpiRow(t, { totals, currencyOptions, concentrated }) {
  * `#wealth-holdings-export` triggers in one document and the menus would anchor
  * to whichever the browser found first.
  *
- * IT IS NOT WRAPPED IN A CARD. `md-search`'s docked panel and both `md-menu`s
+ * IT IS NOT WRAPPED IN A CARD. `awc-search`'s docked panel and both `awc-menu`s
  * are popups, and a card is the surface most likely to clip one — the same
  * `overflow: hidden` that slices a badge in half.
  *
@@ -397,7 +397,7 @@ function filterBar(t, {
         The filename stamp is the fixture's frozen reporting date, so two runs of
         this app produce two identical files. There is no clock in this vertical.
       -->
-      <md-split-button${attrs({
+      <awc-split-button${attrs({
         id: EXPORT_TRIGGER,
         'data-export-stamp': REPORTING_DATE,
         controls: EXPORT_MENU,
@@ -406,20 +406,20 @@ function filterBar(t, {
         icon: 'download',
         label: t('wealth.action.export'),
         'menu-label': t('wealth.action.export'),
-      })}></md-split-button>
+      })}></awc-split-button>
 
       <!-- The overflow trigger's name is composed from the two things behind it.
            "Screen actions" is already the shell toolbar's name and "Filter"
            alone would hide the sort group; two words joined by a separator stay
            translated and say what the menu holds. -->
-      <md-icon-button${attrs({
+      <awc-icon-button${attrs({
         'data-holdings-more': true,
         id: MORE_TRIGGER,
         icon: 'more_vert',
         variant: 'standard',
         size: 'sm',
         'aria-label': `${t('wealth.action.filter')} · ${t('wealth.action.sortBy')}`,
-      })}></md-icon-button>
+      })}></awc-icon-button>
     </div>
 
     ${chipRow(t)}
@@ -432,7 +432,7 @@ function filterBar(t, {
 /**
  * A SEARCH SURFACE, not a text field with a magnifier.
  *
- * `md-search` earns its keep because it has a results panel: the matches appear
+ * `awc-search` earns its keep because it has a results panel: the matches appear
  * as you type and picking one narrows the table to that instrument. The query
  * also drives both tables, so the panel is a shortcut rather than the only way
  * through.
@@ -449,7 +449,7 @@ function filterBar(t, {
  * whatever the query matches without building a single list item itself.
  */
 function searchField(t, { positions }) {
-  const suggestion = (position) => html`<md-list-item${attrs({
+  const suggestion = (position) => html`<awc-list-item${attrs({
     'data-position': position.id,
     'data-instrument': position.instrumentId,
     type: 'button',
@@ -459,12 +459,12 @@ function searchField(t, { positions }) {
     lines: '2',
   })}>
     <span slot="trailing-supporting-text">${money(t, position.marketValueEur, { compact: true })}</span>
-  </md-list-item>`;
+  </awc-list-item>`;
 
   const shown = positions.slice(0, SUGGESTION_COUNT);
   const spares = positions.slice(SUGGESTION_COUNT);
 
-  return html`<md-search${attrs({
+  return html`<awc-search${attrs({
     'data-holdings-search': true,
     // How many the panel offers, stamped rather than repeated: the client
     // re-slices this list on every query and a second literal there could drift
@@ -499,9 +499,9 @@ function searchField(t, { positions }) {
       '--md-search-panel-max-block-size': '232px',
     }),
   })}>
-    <md-list slot="results" data-holdings-results>${shown.map(suggestion)}</md-list>
+    <awc-list slot="results" data-holdings-results>${shown.map(suggestion)}</awc-list>
     <template data-suggestions>${spares.map(suggestion)}</template>
-  </md-search>`;
+  </awc-search>`;
 }
 
 /**
@@ -515,7 +515,7 @@ function searchField(t, { positions }) {
  * client assigns the array when it has to push a selection back in (clearing).
  */
 function classField(t, { classOptions }) {
-  return html`<md-multi-select${attrs({
+  return html`<awc-multi-select${attrs({
     'data-holdings-classes': true,
     label: t('wealth.table.assetClass'),
     placeholder: t('wealth.common.all'),
@@ -525,7 +525,7 @@ function classField(t, { classOptions }) {
     style: style({ flex: '0 1 220px', 'min-inline-size': '180px' }),
   })}>
     ${classOptions.map(
-      (option) => html`<md-select-option${attrs({
+      (option) => html`<awc-select-option${attrs({
         value: option.assetClass,
         label: t(option.assetClassKey),
         /*
@@ -538,13 +538,13 @@ function classField(t, { classOptions }) {
           notation: 'compact',
           maximumFractionDigits: 1,
         }),
-      })}></md-select-option>`,
+      })}></awc-select-option>`,
     )}
-  </md-multi-select>`;
+  </awc-multi-select>`;
 }
 
 /**
- * Type-to-find over forty instruments: `md-autocomplete`, not a select. The
+ * Type-to-find over forty instruments: `awc-autocomplete`, not a select. The
  * label carries the ticker AND the name so substring matching finds either, and
  * the committed value is the instrument id the kit filters by.
  *
@@ -552,7 +552,7 @@ function classField(t, { classOptions }) {
  * ticker alone, exactly as React does from the picked record.
  */
 function instrumentField(t, { universe }) {
-  return html`<md-autocomplete${attrs({
+  return html`<awc-autocomplete${attrs({
     'data-holdings-instrument': true,
     label: t('wealth.table.instrument'),
     variant: 'outlined',
@@ -569,7 +569,7 @@ function instrumentField(t, { universe }) {
     'no-results-text': t('wealth.empty.generic'),
     /*
       `{count}` survives on purpose: the kit's translator leaves a token it was
-      not given in place, and md-autocomplete substitutes it with the number of
+      not given in place, and awc-autocomplete substitutes it with the number of
       visible suggestions. So one existing key becomes "12 of 40" without
       inventing a dictionary entry.
     */
@@ -577,14 +577,14 @@ function instrumentField(t, { universe }) {
     style: style({ flex: '1 1 240px', 'min-inline-size': '200px' }),
   })}>
     ${universe.map(
-      (instrument) => html`<md-select-option${attrs({
+      (instrument) => html`<awc-select-option${attrs({
         value: instrument.id,
         'data-ticker': instrument.ticker,
         label: `${instrument.ticker} · ${instrument.name}`,
         'supporting-text': t(instrument.assetClassKey),
-      })}></md-select-option>`,
+      })}></awc-select-option>`,
     )}
-  </md-autocomplete>`;
+  </awc-autocomplete>`;
 }
 
 /**
@@ -616,40 +616,40 @@ function chipRow(t) {
 }
 
 /**
- * Never rendered `open`: `md-menu` wires positioning and dismissal from the
+ * Never rendered `open`: `awc-menu` wires positioning and dismissal from the
  * `open` CHANGE handler, and an attribute that is already there at first paint
  * never fires it. Both menus are opened by a method call instead.
  *
  * `variant="vibrant"` on every menu surface in this app, submenus included. The
  * default is `baseline` — square corners on a surface container; `vibrant` is
  * the M3 Expressive vertical menu, 16px corners on tertiary-based colour. A
- * submenu does NOT inherit the parent's variant, because it is its own `md-menu`
+ * submenu does NOT inherit the parent's variant, because it is its own `awc-menu`
  * element, so each one carries it.
  */
 function exportMenu(t) {
-  return html`<md-menu${attrs({
+  return html`<awc-menu${attrs({
     'data-menu': 'export',
     id: EXPORT_MENU,
     anchor: EXPORT_TRIGGER,
     placement: 'bottom-end',
     variant: 'vibrant',
   })}>
-    <md-menu-item data-export="holdings"${attrs({ headline: t('wealth.panel.holdings') })}></md-menu-item>
-    <md-menu-item data-export="instruments"${attrs({ headline: t('wealth.panel.universe') })}></md-menu-item>
-    <md-menu-item data-export="concentration"${attrs({ headline: t('wealth.panel.concentration') })}></md-menu-item>
-  </md-menu>`;
+    <awc-menu-item data-export="holdings"${attrs({ headline: t('wealth.panel.holdings') })}></awc-menu-item>
+    <awc-menu-item data-export="instruments"${attrs({ headline: t('wealth.panel.universe') })}></awc-menu-item>
+    <awc-menu-item data-export="concentration"${attrs({ headline: t('wealth.panel.concentration') })}></awc-menu-item>
+  </awc-menu>`;
 }
 
 /** One radio row of a submenu. `data-value=""` is the "All" row and is written
  *  literally, because the attribute serialiser drops an empty value. */
 function radioRow({ action, value, headline, selected, trailingText }) {
-  return html`<md-menu-item data-value="${value}"${attrs({
+  return html`<awc-menu-item data-value="${value}"${attrs({
     'data-action': action,
     type: 'radio',
     selected: selected || undefined,
     headline,
     'trailing-text': trailingText,
-  })}></md-menu-item>`;
+  })}></awc-menu-item>`;
 }
 
 /** The sort group's rows for one table — the column keys the labels emit. */
@@ -665,23 +665,23 @@ function sortRows(columns, sortBy) {
 }
 
 function moreMenu(t, { regionOptions, currencyOptions, positionSortColumns, instrumentSortColumns }) {
-  return html`<md-menu${attrs({
+  return html`<awc-menu${attrs({
     'data-menu': 'more',
     id: MORE_MENU,
     anchor: MORE_TRIGGER,
     placement: 'bottom-end',
     variant: 'vibrant',
   })}>
-    <md-menu-item-group${attrs({ label: t('wealth.action.filter') })}>
+    <awc-menu-item-group${attrs({ label: t('wealth.action.filter') })}>
       <!--
-        EACH BRANCH CARRIES ITS OWN GROUP. md-menu-item resolves radio
-        exclusivity with closest('md-menu-item-group'), and a row inside a
+        EACH BRANCH CARRIES ITS OWN GROUP. awc-menu-item resolves radio
+        exclusivity with closest('awc-menu-item-group'), and a row inside a
         submenu is still a DOM descendant of the OUTER group — so without an
         inner group, picking a region would silently clear the currency.
       -->
-      <md-sub-menu-item${attrs({ headline: t('wealth.table.region') })}>
-        <md-menu slot="submenu" variant="vibrant">
-          <md-menu-item-group${attrs({ label: t('wealth.table.region') })}>
+      <awc-sub-menu-item${attrs({ headline: t('wealth.table.region') })}>
+        <awc-menu slot="submenu" variant="vibrant">
+          <awc-menu-item-group${attrs({ label: t('wealth.table.region') })}>
             ${radioRow({
               action: 'region',
               value: '',
@@ -696,13 +696,13 @@ function moreMenu(t, { regionOptions, currencyOptions, positionSortColumns, inst
                 trailingText: String(option.positionCount),
               }),
             )}
-          </md-menu-item-group>
-        </md-menu>
-      </md-sub-menu-item>
+          </awc-menu-item-group>
+        </awc-menu>
+      </awc-sub-menu-item>
 
-      <md-sub-menu-item divider${attrs({ headline: t('wealth.table.currency') })}>
-        <md-menu slot="submenu" variant="vibrant">
-          <md-menu-item-group${attrs({ label: t('wealth.table.currency') })}>
+      <awc-sub-menu-item divider${attrs({ headline: t('wealth.table.currency') })}>
+        <awc-menu slot="submenu" variant="vibrant">
+          <awc-menu-item-group${attrs({ label: t('wealth.table.currency') })}>
             ${radioRow({
               action: 'currency',
               value: '',
@@ -718,18 +718,18 @@ function moreMenu(t, { regionOptions, currencyOptions, positionSortColumns, inst
                 trailingText: String(option.positionCount),
               }),
             )}
-          </md-menu-item-group>
-        </md-menu>
-      </md-sub-menu-item>
+          </awc-menu-item-group>
+        </awc-menu>
+      </awc-sub-menu-item>
 
       <!-- Nothing is narrowing the book on arrival, so the row ships disabled;
            the client turns it on with the first filter. -->
-      <md-menu-item${attrs({
+      <awc-menu-item${attrs({
         'data-action': 'clear',
         headline: t('wealth.action.clearFilters'),
         disabled: true,
-      })}></md-menu-item>
-    </md-menu-item-group>
+      })}></awc-menu-item>
+    </awc-menu-item-group>
 
     <!--
       The sort group mirrors whichever table is on screen — its rows are the same
@@ -738,16 +738,16 @@ function moreMenu(t, { regionOptions, currencyOptions, positionSortColumns, inst
       holdings columns are live and the universe's wait in a template for the
       client to swap in when the tab changes.
     -->
-    <md-menu-item-group${attrs({ label: t('wealth.action.sortBy'), 'data-sort-group': 'positions' })}>
+    <awc-menu-item-group${attrs({ label: t('wealth.action.sortBy'), 'data-sort-group': 'positions' })}>
       ${sortRows(positionSortColumns, POSITION_SORT.column)}
-    </md-menu-item-group>
+    </awc-menu-item-group>
 
     <template data-sort-group="instruments">
-      <md-menu-item-group${attrs({ label: t('wealth.action.sortBy'), 'data-sort-group': 'instruments' })}>
+      <awc-menu-item-group${attrs({ label: t('wealth.action.sortBy'), 'data-sort-group': 'instruments' })}>
         ${sortRows(instrumentSortColumns, INSTRUMENT_SORT.column)}
-      </md-menu-item-group>
+      </awc-menu-item-group>
     </template>
-  </md-menu>`;
+  </awc-menu>`;
 }
 
 /* ---------------------------------------------------------------- holdings */
@@ -828,7 +828,7 @@ function positionDetail(t, position) {
 function positionRow(t, locale, position) {
   const household = getHouseholdById(position.householdId);
 
-  return html`<md-table-row expandable${attrs({
+  return html`<awc-table-row expandable${attrs({
     value: position.id,
     'data-class': position.assetClass,
     'data-instrument': position.instrumentId,
@@ -863,44 +863,44 @@ function positionRow(t, locale, position) {
       position.dayChangePct,
     ]),
   })}>
-    <md-table-cell>
+    <awc-table-cell>
       <span class="with-dot">
         <!-- In the ticker cell, not in a cell of its own: the kit owns the
              twelve tracks and a thirteenth would skew every cell after it. The
              label names the row, because twenty toggles all called "Expand row"
              tell a screen-reader user nothing. -->
-        <md-table-expand-toggle${attrs({
+        <awc-table-expand-toggle${attrs({
           'button-label': `${t('wealth.table.instrument')} ${position.ticker}`,
-        })}></md-table-expand-toggle>
+        })}></awc-table-expand-toggle>
         <span class="strong" data-hl="ticker">${position.ticker}</span>
       </span>
-    </md-table-cell>
-    <md-table-cell data-hl="name">${position.instrumentName}</md-table-cell>
-    <md-table-cell>${
+    </awc-table-cell>
+    <awc-table-cell data-hl="name">${position.instrumentName}</awc-table-cell>
+    <awc-table-cell>${
       household ? drill(locale, route.household(household.id), household.name) : t('wealth.common.na')
-    }</md-table-cell>
-    <md-table-cell>${assetClassChip(t, position.assetClass)}</md-table-cell>
-    <md-table-cell>${position.currency}</md-table-cell>
-    <md-table-cell numeric>${num(t, position.quantity)}</md-table-cell>
-    <md-table-cell numeric>${money(t, position.price, { currency: position.currency, digits: 2 })}</md-table-cell>
-    <md-table-cell numeric>${money(t, position.marketValueEur)}</md-table-cell>
-    <md-table-cell numeric>${signed(t, position.unrealisedPl)}</md-table-cell>
-    <md-table-cell numeric>${signed(t, position.unrealisedPlPct, { kind: 'percent' })}</md-table-cell>
-    <md-table-cell numeric>${percent(t, position.weight, { digits: 1 })}</md-table-cell>
-    <md-table-cell numeric>${signed(t, position.dayChangePct, { kind: 'percent' })}</md-table-cell>
+    }</awc-table-cell>
+    <awc-table-cell>${assetClassChip(t, position.assetClass)}</awc-table-cell>
+    <awc-table-cell>${position.currency}</awc-table-cell>
+    <awc-table-cell numeric>${num(t, position.quantity)}</awc-table-cell>
+    <awc-table-cell numeric>${money(t, position.price, { currency: position.currency, digits: 2 })}</awc-table-cell>
+    <awc-table-cell numeric>${money(t, position.marketValueEur)}</awc-table-cell>
+    <awc-table-cell numeric>${signed(t, position.unrealisedPl)}</awc-table-cell>
+    <awc-table-cell numeric>${signed(t, position.unrealisedPlPct, { kind: 'percent' })}</awc-table-cell>
+    <awc-table-cell numeric>${percent(t, position.weight, { digits: 1 })}</awc-table-cell>
+    <awc-table-cell numeric>${signed(t, position.dayChangePct, { kind: 'percent' })}</awc-table-cell>
 
     <!-- The detail belongs to the row, in its expanded slot: it follows its
          row in the reading order and goes inert with it, which a sibling detail
          row could not do. -->
     ${positionDetail(t, position)}
-  </md-table-row>`;
+  </awc-table-row>`;
 }
 
 /**
  * Every position in the book, paged.
  *
  * THE TABLE SORTS NOTHING AND PAGES NOTHING. `sort-by` / `sort-order` are
- * display state, `mdSortChange` is a REQUEST and `md-table-pagination` reports
+ * display state, `mdSortChange` is a REQUEST and `awc-table-pagination` reports
  * intent. React answers by re-reading `getPositions()`; this build answers from
  * the rows themselves — the first page is live and the rest wait in
  * `<template data-rows>`, and `client/holdings.mjs` moves them between the two.
@@ -922,7 +922,7 @@ function positionsTable(t, locale, { rows }) {
   const shown = rows.slice(0, ROWS_PER_PAGE);
   const spares = rows.slice(ROWS_PER_PAGE);
 
-  return html`<md-table-container${attrs({
+  return html`<awc-table-container${attrs({
     variant: 'outlined',
     'max-height': '70vh',
     class: 'table-host',
@@ -930,15 +930,15 @@ function positionsTable(t, locale, { rows }) {
     <!-- The toolbar goes in the container's top slot and the pagination in its
          bottom slot — outside the scroll region, so both stay put while the
          rows move (§7.1). -->
-    <md-table-toolbar${attrs({
+    <awc-table-toolbar${attrs({
       slot: 'top',
       headline: t('wealth.panel.holdings'),
       'supporting-text': t('wealth.common.showing', { shown: shown.length, total: rows.length }),
       // Both counts move as the filters narrow, so both slots stay open.
       'data-count-template': t('wealth.common.showing', { shown: '%shown%', total: '%total%' }),
-    })}></md-table-toolbar>
+    })}></awc-table-toolbar>
 
-    <md-table${attrs({
+    <awc-table${attrs({
       'data-holdings-table': 'positions',
       'data-default-sort': `${POSITION_SORT.column}:${POSITION_SORT.order}`,
       'data-csv-header': JSON.stringify(columns.map((column) => column.label)),
@@ -955,7 +955,7 @@ function positionsTable(t, locale, { rows }) {
       'sort-order': POSITION_SORT.order,
       // Without these, assistive tech announces "row 1 of 25" on every page
       // instead of the row's place in the filtered book. `row-count` takes the
-      // BODY total; md-table adds the head rows itself.
+      // BODY total; awc-table adds the head rows itself.
       'row-offset': 0,
       'row-count': rows.length,
     })}>
@@ -963,10 +963,10 @@ function positionsTable(t, locale, { rows }) {
 
       ${head(columns)}
 
-      <md-table-body>${shown.map((position) => positionRow(t, locale, position))}</md-table-body>
-    </md-table>
+      <awc-table-body>${shown.map((position) => positionRow(t, locale, position))}</awc-table-body>
+    </awc-table>
 
-    <md-table-pagination${attrs({
+    <awc-table-pagination${attrs({
       slot: 'bottom',
       count: rows.length,
       page: 0,
@@ -974,19 +974,19 @@ function positionsTable(t, locale, { rows }) {
       'rows-per-page-options': '10,25,50,all',
       'show-first-last': true,
       ...paginationLabels(t),
-    })}></md-table-pagination>
+    })}></awc-table-pagination>
 
     <!-- The rows the first page does not hold. A template's content is inert —
          not rendered, not matched by querySelectorAll, no upgraded components
          — so the live page holds exactly the twenty-five rows React's does. -->
     <template data-rows>${spares.map((position) => positionRow(t, locale, position))}</template>
-  </md-table-container>`;
+  </awc-table-container>`;
 }
 
 /* ---------------------------------------------------------------- universe */
 
 function instrumentRow(t, instrument) {
-  return html`<md-table-row${attrs({
+  return html`<awc-table-row${attrs({
     value: instrument.id,
     'data-class': instrument.assetClass,
     'data-instrument': instrument.id,
@@ -1014,20 +1014,20 @@ function instrumentRow(t, instrument) {
       instrument.twelveMonthReturn,
     ]),
   })}>
-    <md-table-cell><span class="strong" data-hl="ticker">${instrument.ticker}</span></md-table-cell>
-    <md-table-cell data-hl="name">${instrument.name}</md-table-cell>
-    <md-table-cell>${instrumentTypeChip(t, instrument.type)}</md-table-cell>
-    <md-table-cell>${assetClassChip(t, instrument.assetClass)}</md-table-cell>
-    <md-table-cell>${t(instrument.sectorKey)}</md-table-cell>
-    <md-table-cell>${t(instrument.regionKey)}</md-table-cell>
-    <md-table-cell>${instrument.currency}</md-table-cell>
-    <md-table-cell numeric>${money(t, instrument.price, { currency: instrument.currency, digits: 2 })}</md-table-cell>
-    <md-table-cell numeric>${signed(t, instrument.dayChangePct, { kind: 'percent' })}</md-table-cell>
-    <md-table-cell numeric>${signed(t, instrument.twelveMonthReturn, { kind: 'percent' })}</md-table-cell>
-    <md-table-cell>
+    <awc-table-cell><span class="strong" data-hl="ticker">${instrument.ticker}</span></awc-table-cell>
+    <awc-table-cell data-hl="name">${instrument.name}</awc-table-cell>
+    <awc-table-cell>${instrumentTypeChip(t, instrument.type)}</awc-table-cell>
+    <awc-table-cell>${assetClassChip(t, instrument.assetClass)}</awc-table-cell>
+    <awc-table-cell>${t(instrument.sectorKey)}</awc-table-cell>
+    <awc-table-cell>${t(instrument.regionKey)}</awc-table-cell>
+    <awc-table-cell>${instrument.currency}</awc-table-cell>
+    <awc-table-cell numeric>${money(t, instrument.price, { currency: instrument.currency, digits: 2 })}</awc-table-cell>
+    <awc-table-cell numeric>${signed(t, instrument.dayChangePct, { kind: 'percent' })}</awc-table-cell>
+    <awc-table-cell numeric>${signed(t, instrument.twelveMonthReturn, { kind: 'percent' })}</awc-table-cell>
+    <awc-table-cell>
       <div${attrs({ style: style({ 'min-inline-size': '80px' }) })}>
         <!--
-          aria-hidden, and deliberately. md-sparkline names itself with a
+          aria-hidden, and deliberately. awc-sparkline names itself with a
           generated English sentence, and twenty-five of those would be read out
           in a table whose previous three columns already carry the price, the
           day's move and the twelve-month return in figures. The chart is the
@@ -1050,8 +1050,8 @@ function instrumentRow(t, instrument) {
           },
         })}
       </div>
-    </md-table-cell>
-  </md-table-row>`;
+    </awc-table-cell>
+  </awc-table-row>`;
 }
 
 /**
@@ -1069,19 +1069,19 @@ function instrumentsTable(t, { rows }) {
   const shown = rows.slice(0, ROWS_PER_PAGE);
   const spares = rows.slice(ROWS_PER_PAGE);
 
-  return html`<md-table-container${attrs({
+  return html`<awc-table-container${attrs({
     variant: 'outlined',
     'max-height': '70vh',
     class: 'table-host',
   })}>
-    <md-table-toolbar${attrs({
+    <awc-table-toolbar${attrs({
       slot: 'top',
       headline: t('wealth.panel.universe'),
       'supporting-text': t('wealth.common.showing', { shown: shown.length, total: rows.length }),
       'data-count-template': t('wealth.common.showing', { shown: '%shown%', total: '%total%' }),
-    })}></md-table-toolbar>
+    })}></awc-table-toolbar>
 
-    <md-table${attrs({
+    <awc-table${attrs({
       'data-holdings-table': 'instruments',
       'data-default-sort': `${INSTRUMENT_SORT.column}:${INSTRUMENT_SORT.order}`,
       'data-csv-header': JSON.stringify(
@@ -1104,10 +1104,10 @@ function instrumentsTable(t, { rows }) {
 
       ${head(columns)}
 
-      <md-table-body>${shown.map((instrument) => instrumentRow(t, instrument))}</md-table-body>
-    </md-table>
+      <awc-table-body>${shown.map((instrument) => instrumentRow(t, instrument))}</awc-table-body>
+    </awc-table>
 
-    <md-table-pagination${attrs({
+    <awc-table-pagination${attrs({
       slot: 'bottom',
       count: rows.length,
       page: 0,
@@ -1115,10 +1115,10 @@ function instrumentsTable(t, { rows }) {
       'rows-per-page-options': '10,25,50,all',
       'show-first-last': true,
       ...paginationLabels(t),
-    })}></md-table-pagination>
+    })}></awc-table-pagination>
 
     <template data-rows>${spares.map((instrument) => instrumentRow(t, instrument))}</template>
-  </md-table-container>`;
+  </awc-table-container>`;
 }
 
 /* --------------------------------------------------------------- roll-ups */
@@ -1225,7 +1225,7 @@ function concentrationPanel(t, { concentrated }) {
     },
     children: html`<div class="grid-2">
       ${concentrated.map(
-        (holding) => html`<md-card variant="outlined" full-width class="alloc-row"${attrs({
+        (holding) => html`<awc-card variant="outlined" full-width class="alloc-row"${attrs({
           'data-csv': JSON.stringify([
             holding.ticker,
             holding.instrumentName,
@@ -1258,7 +1258,7 @@ function concentrationPanel(t, { concentrated }) {
             max,
             thickness: 6,
           })}
-        </md-card>`,
+        </awc-card>`,
       )}
     </div>`,
   });

@@ -3,11 +3,11 @@
  *
  * BUILT FROM `@awc-ui/core` COMPONENTS. The showcase exists to demonstrate the
  * library, and the dock is the most-looked-at surface in it, so it is built
- * from `md-select`, `md-segmented-button-set`, `md-switch`, `md-button` and
- * `md-icon-button` rather than from plain `<select>`/`<button>`. It is a real
+ * from `awc-select`, `awc-segmented-button-set`, `awc-switch`, `awc-button` and
+ * `awc-icon-button` rather than from plain `<select>`/`<button>`. It is a real
  * integration test as well as a demonstration: a `position: fixed` bar at the
  * bottom of the viewport, inside a shadow root, under a `backdrop-filter`, is
- * the hardest anchor `md-menu` has to position against.
+ * the hardest anchor `awc-menu` has to position against.
  *
  * This replaces an earlier decision to use plain DOM, whose stated reason was
  * that the dock must boot inside six framework runtimes (two of which
@@ -15,13 +15,13 @@
  * it is now HANDLED rather than avoided:
  *
  *   - Still no `import` of `@awc-ui/core`. Custom elements resolve by TAG NAME,
- *     so `md-select` here is the same element the page registers, and this
+ *     so `awc-select` here is the same element the page registers, and this
  *     package keeps its empty dependency list. The runtime requirement is real
  *     and is documented in the README.
  *   - Still client-only. `<awc-showcase-dock>` renders nothing until it
  *     upgrades, exactly as before, so no server-rendered markup changes.
- *   - The new gap is between THIS element upgrading and the md-* runtime
- *     registering. An un-upgraded `md-select` has zero size, and the dock
+ *   - The new gap is between THIS element upgrading and the awc-* runtime
+ *     registering. An un-upgraded `awc-select` has zero size, and the dock
  *     publishes its own height as `--awc-dock-height` for the page to reserve
  *     room from — so a dock that started short and grew would shift the whole
  *     page. `DOCK_STYLES` therefore reserves the row geometry in CSS
@@ -115,8 +115,8 @@ const frameworkLabel = (id: string) =>
  * The density every dock control is pinned to. See the file header: the dock
  * does not densify with the page it densifies.
  *
- * -2 is the rung where the two tallest controls agree — `md-select` comes down
- * to 48px and `md-switch` is already floored at 48px by its touch target — so
+ * -2 is the rung where the two tallest controls agree — `awc-select` comes down
+ * to 48px and `awc-switch` is already floored at 48px by its touch target — so
  * the row has one height instead of two.
  */
 const DOCK_DENSITY = -2;
@@ -469,12 +469,12 @@ export class AwcShowcaseDock extends ElementBase {
     // points forward, and Tab reaches "hide these controls" before wading
     // through the controls it hides.
     //
-    // The glyph swaps rather than being rotated in CSS: md-icon-button owns the
+    // The glyph swaps rather than being rotated in CSS: awc-icon-button owns the
     // inside of its shadow root, and asking it for the other icon is simpler
     // and more honest than reaching through ::part to spin the first. Host-level
-    // aria-expanded is valid here — md-icon-button renders role="button" on its
+    // aria-expanded is valid here — awc-icon-button renders role="button" on its
     // host, which supports it.
-    const toggle = make('md-icon-button', {
+    const toggle = make('awc-icon-button', {
       class: 'toggle',
       'data-focus': 'toggle',
       variant: 'standard',
@@ -523,15 +523,15 @@ export class AwcShowcaseDock extends ElementBase {
    *
    * Two things make this more than a `focus()` call.
    *
-   * The element may not be focusable YET. A freshly created `md-segmented-button`
+   * The element may not be focusable YET. A freshly created `awc-segmented-button`
    * upgrades synchronously but renders on Stencil's own schedule, and until it
    * has rendered there is no `tabindex` on its host for focus to land on — so
    * the first attempt silently does nothing. Hence the bounded retry across
    * animation frames.
    *
    * And the focusable element is not always the one carrying the key.
-   * `md-select`'s is an `<input>` two shadow roots down, reachable only through
-   * its `focusTrigger()` method; `md-switch` exposes `setFocus()`. Rather than
+   * `awc-select`'s is an `<input>` two shadow roots down, reachable only through
+   * its `focusTrigger()` method; `awc-switch` exposes `setFocus()`. Rather than
    * keeping a table of which component needs which call, try all three and let
    * the ones that do not apply be undefined.
    *
@@ -588,10 +588,10 @@ export class AwcShowcaseDock extends ElementBase {
   }
 
   /**
-   * Which way an `md-select`'s menu should prefer to open.
+   * Which way an `awc-select`'s menu should prefer to open.
    *
    * The dock is `position: fixed` against one edge of the viewport, so the
-   * preferred side is always "into the page". `md-menu` re-checks and flips if
+   * preferred side is always "into the page". `awc-menu` re-checks and flips if
    * the preferred side does not fit, but asking for the right side up front
    * means it never renders a frame in the wrong place first.
    */
@@ -600,7 +600,7 @@ export class AwcShowcaseDock extends ElementBase {
   }
 
   /**
-   * A dock `md-select`, named by the component's own floating `label`.
+   * A dock `awc-select`, named by the component's own floating `label`.
    *
    * The five clusters below keep the small-caps caption beside them because
    * they have no label of their own; a select does, and an external caption
@@ -610,7 +610,7 @@ export class AwcShowcaseDock extends ElementBase {
    * into the field is the difference between the controls fitting on one row
    * and taking two — about 57px of every page, permanently.
    *
-   * `label` also becomes the name of the popup listbox (md-select uses it for
+   * `label` also becomes the name of the popup listbox (awc-select uses it for
    * both), so the name reaches assistive tech once, from one place.
    */
   #picker(
@@ -620,7 +620,7 @@ export class AwcShowcaseDock extends ElementBase {
     options: { value: string; label: string }[],
   ): HTMLElement {
     return make(
-      'md-select',
+      'awc-select',
       {
         id,
         class: 'picker',
@@ -631,7 +631,7 @@ export class AwcShowcaseDock extends ElementBase {
         label: this.#t.t(labelKey),
         value,
       },
-      options.map((o) => make('md-select-option', { value: o.value, label: o.label })),
+      options.map((o) => make('awc-select-option', { value: o.value, label: o.label })),
     );
   }
 
@@ -671,9 +671,9 @@ export class AwcShowcaseDock extends ElementBase {
       // Endonyms: a language picker names each language in that language.
       //
       // The old `<option lang="ar">` marking each row's language does not
-      // survive: md-select reads its options as DATA and renders its own
-      // md-menu-item rows, so a `lang` on the source option is dropped. That is
-      // md-select's to fix, not the dock's — the dock is not going to reach into
+      // survive: awc-select reads its options as DATA and renders its own
+      // awc-menu-item rows, so a `lang` on the source option is dropped. That is
+      // awc-select's to fix, not the dock's — the dock is not going to reach into
       // another component's shadow root to re-stamp it. Recorded as a known gap.
       LOCALES.map((locale) => ({ value: locale.code, label: locale.nativeName })),
     );
@@ -696,7 +696,7 @@ export class AwcShowcaseDock extends ElementBase {
   }
 
   /**
-   * A single-select `md-segmented-button-set`.
+   * A single-select `awc-segmented-button-set`.
    *
    * The set renders `role="radiogroup"` and each segment `role="radio"` +
    * `aria-checked`, which is a better fit than the `aria-pressed` toggles this
@@ -717,10 +717,10 @@ export class AwcShowcaseDock extends ElementBase {
     onPick: (value: string) => void,
   ): HTMLElement {
     const set = make(
-      'md-segmented-button-set',
+      'awc-segmented-button-set',
       { class: `segmented segmented-${variant}`, density, 'aria-labelledby': labelId },
       segments.map((seg) =>
-        make('md-segmented-button', {
+        make('awc-segmented-button', {
           value: seg.value,
           label: seg.label,
           'data-focus': `${variant}:${seg.value}`,
@@ -789,7 +789,7 @@ export class AwcShowcaseDock extends ElementBase {
   }
 
   /**
-   * The accent swatches: `md-icon-button` in toggle mode, one per preset.
+   * The accent swatches: `awc-icon-button` in toggle mode, one per preset.
    *
    * The swatch IS the label — the button's container is painted the preset's
    * seed colour through `--md-icon-button-container-color`, which the component
@@ -803,7 +803,7 @@ export class AwcShowcaseDock extends ElementBase {
    * its colour from `brands.generated.ts`, written by the same script that
    * bakes the stylesheets, so the two cannot drift. Selection shows as a checkmark inside the swatch (`selectedIcon`,
    * which only renders in toggle mode) as well as through `aria-pressed`, which
-   * md-icon-button emits for the same states the old buttons declared by hand.
+   * awc-icon-button emits for the same states the old buttons declared by hand.
    *
    * Toggling is one-way on purpose. Clicking the active swatch would flip its
    * `selected` off, but the state write that follows re-renders the cluster from
@@ -814,7 +814,7 @@ export class AwcShowcaseDock extends ElementBase {
    * here. It is on by default and it is right for a toggle whose shape is free
    * to carry meaning, but these four discs are SAMPLES of a colour: the shape is
    * part of what they are showing, so a selected swatch quietly becoming a 12px
-   * squircle (`--_morph-to` in md-icon-button.css) leaves a row reading as three
+   * squircle (`--_morph-to` in awc-icon-button.css) leaves a row reading as three
    * circles and a rounded square, which looks like a rendering fault rather than
    * a selection. The checkmark already says which one is on.
    */
@@ -824,7 +824,7 @@ export class AwcShowcaseDock extends ElementBase {
     for (const preset of SEED_PRESETS) {
       const selected = this.#state.seed === preset.id;
       const swatchColor = preset.id === 'default' ? brandSeed() : preset.seed;
-      const swatch = make('md-icon-button', {
+      const swatch = make('awc-icon-button', {
         class: 'swatch',
         'data-focus': `accent:${preset.id}`,
         variant: 'filled',
@@ -854,7 +854,7 @@ export class AwcShowcaseDock extends ElementBase {
   /**
    * The direction switch.
    *
-   * `md-switch` renders `role="switch"` + `aria-checked` on its own host, so
+   * `awc-switch` renders `role="switch"` + `aria-checked` on its own host, so
    * the ARIA the old button declared by hand now comes from the component. The
    * name is the visible "RTL" text, via `aria-labelledby`: a switch called
    * "Left to right" that reads as "off" is a riddle, and the old aria-label also
@@ -871,7 +871,7 @@ export class AwcShowcaseDock extends ElementBase {
     name.id = 'awc-dock-dir-name';
     name.textContent = 'RTL';
 
-    const control = make('md-switch', {
+    const control = make('awc-switch', {
       class: 'switch',
       'data-focus': 'direction',
       density: DOCK_DENSITY,
@@ -893,7 +893,7 @@ export class AwcShowcaseDock extends ElementBase {
     const wrap = document.createElement('div');
     wrap.className = 'group';
     const button = make(
-      'md-button',
+      'awc-button',
       {
         class: 'reset',
         'data-focus': 'reset',
@@ -922,7 +922,7 @@ export class AwcShowcaseDock extends ElementBase {
    * the ResizeObserver alone is enough.
    *
    * `#render()` throws the whole bar away and rebuilds it. The replacement
-   * `md-*` elements exist the instant they are created, but Stencil writes their
+   * `awc-*` elements exist the instant they are created, but Stencil writes their
    * contents on its own animation frame, so anything measured before that write
    * lands is a bar caught mid-rebuild — and wrong in both directions. Measured
    * synchronously it is 12px short at 1280px and 124px short at 390px, where the

@@ -58,7 +58,7 @@ extension EnvironmentValues {
     }
 }
 func awcSegmentedDescendants(_ nodes: [AWCNode]) -> [AWCNode] {
-    nodes.flatMap { ($0.tag == "md-segmented-button" ? [$0] : []) + awcSegmentedDescendants($0.children) }
+    nodes.flatMap { ($0.tag == "awc-segmented-button" ? [$0] : []) + awcSegmentedDescendants($0.children) }
 }
 private struct AWCSegmentedSelectionPreference: PreferenceKey {
     static var defaultValue: [String: [Bool]] = [:]
@@ -143,7 +143,7 @@ struct AWCNativeSegmentedSet: View {
                     let total = injected["segmentTotal"]?.number ?? child.properties["segmentTotal"]?.number ?? 1
                     AWCNativeView(node: child, onEvent: { if $0.name != "mdSegmentClick" { onEvent($0) } })
                         .environment(\.layoutDirection, direction)
-                        .layoutValue(key: AWCSegmentedLeadingMargin.self, value: child.tag == "md-segmented-button" && index != 0 && index == total - 1 ? -1 : 0)
+                        .layoutValue(key: AWCSegmentedLeadingMargin.self, value: child.tag == "awc-segmented-button" && index != 0 && index == total - 1 ? -1 : 0)
                         .awcInspect(nodeID:node.id,part:"child.\(child.id)",name:child.tag)
                 }
             }.environment(\.layoutDirection, .leftToRight)

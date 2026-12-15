@@ -64,7 +64,7 @@ private fun cardColorHex(value:String?)=value?.takeIf { it.matches(CardHex) }?.u
 typealias AWCCardLength = AWCSkeletonLength
 
 /**
- * The fourteen public md-card hooks (`--md-card-*`). Unset fields keep the variant/theme/density
+ * The fourteen public awc-card hooks (`--md-card-*`). Unset fields keep the variant/theme/density
  * defaults; state rules override the elevation hook and the disabled rules override colour and
  * elevation, as in the source. Lengths are dp; percentages use the parent constraint.
  */
@@ -130,16 +130,16 @@ fun Modifier.awcCardInteractiveContent(activates:Boolean=true):Modifier=composed
         .onFocusChanged { if(it.hasFocus) regions.focused=key else if(regions.focused===key) regions.focused=null }
 }
 
-/** The library's own interactive components (md-card.tsx INTERACTIVE_CONTENT_SELECTOR): interactive content without a marker. */
-internal val AWCCardInteractiveTags=setOf("md-button","md-icon-button","md-fab","md-checkbox","md-switch","md-radio","md-chip","md-select",
-    "md-multi-select","md-text-field","md-slider","md-segmented-button","md-menu-button","md-link","md-autocomplete")
+/** The library's own interactive components (awc-card.tsx INTERACTIVE_CONTENT_SELECTOR): interactive content without a marker. */
+internal val AWCCardInteractiveTags=setOf("awc-button","awc-icon-button","awc-fab","awc-checkbox","awc-switch","awc-radio","awc-chip","awc-select",
+    "awc-multi-select","awc-text-field","awc-slider","awc-segmented-button","md-menu-button","md-link","awc-autocomplete")
 /** Text entry, pickers and sliders take Enter/Space themselves: no click bubbles to the card. */
-private val AWCCardNonActivatingTags=setOf("md-select","md-multi-select","md-text-field","md-slider","md-autocomplete")
+private val AWCCardNonActivatingTags=setOf("awc-select","awc-multi-select","awc-text-field","awc-slider","awc-autocomplete")
 /** Marks an AWC component as its card's interactive content; hidden content does not count (the source skips `[hidden]`). */
 internal fun Modifier.awcCardContentMarker(tag:String,hidden:Boolean):Modifier=
     if(tag in AWCCardInteractiveTags && !hidden) awcCardInteractiveContent(activates=tag !in AWCCardNonActivatingTags) else this
 
-/** md-card class/attribute logic (md-card.tsx render). */
+/** awc-card class/attribute logic (awc-card.tsx render). */
 /** A touch that moved beyond the touch slop is a pan in Chrome: its release must not click (card or authored content). */
 internal fun Modifier.awcTouchTapSlop():Modifier=pointerInput(Unit) {
     awaitEachGesture {
@@ -159,7 +159,7 @@ internal data class CardModel(val variant:String,val interactive:Boolean,val dra
     val effectivelyDisabled get()=disabled || softDisabled
     val disabledClass get()=interactive && effectivelyDisabled
     val softClass get()=interactive && softDisabled
-    /** md-card.css cursor cascade (`:host(...)` rules by specificity, then order). */
+    /** awc-card.css cursor cascade (`:host(...)` rules by specificity, then order). */
     fun cursor(dragged:Boolean)=if(pointerInert) null else awcCursorCascade(AWCCursorRule(interactive,2,1,AWCCursorStyle.Pointer),AWCCursorRule(dragEnabled,2,2,AWCCursorStyle.Grab),
         AWCCursorRule(interactive && dragEnabled,3,3,AWCCursorStyle.Grab),AWCCursorRule(dragged,2,4,AWCCursorStyle.Grabbing),
         AWCCursorRule(interactive && effectivelyDisabled,2,5,AWCCursorStyle.Default),AWCCursorRule(interactive && softDisabled,3,6,AWCCursorStyle.Default))
@@ -256,7 +256,7 @@ class AWCCardInspection internal constructor(private val s:NativeCardState,inter
     val values get()=read()
 }
 
-/** md-card: the source card over its default slot, with native input, focus and drag. */
+/** awc-card: the source card over its default slot, with native input, focus and drag. */
 @Composable
 internal fun NativeCard(p:Props,onEvent:EventSink,interactiveContent:Boolean=false,content:@Composable ()->Unit) {
     val m=CardModel.of(p)
@@ -333,7 +333,7 @@ internal fun NativeCard(p:Props,onEvent:EventSink,interactiveContent:Boolean=fal
             .onGloballyPositioned { root=it.positionInRoot();size=androidx.compose.ui.geometry.Size(it.size.width.toFloat(),it.size.height.toFloat()) }
             .awcCursor(m.cursor(dragging),stable=true)
             .awcTouchTapSlop()
-            .inspectAWCNode(LocalAWCInspection.current,"","md-card")
+            .inspectAWCNode(LocalAWCInspection.current,"","awc-card")
             .accordionShadow(shape,{ state.shadow.presented(state.frameMillis) },false)
             .drawWithContent {
                 drawContent()

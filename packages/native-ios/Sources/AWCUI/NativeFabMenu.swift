@@ -23,7 +23,7 @@ struct AWCNativeFabMenu:View {
     private var controller:AWCFabMenuController {suppliedController ?? ownedController}
     private var items:[AWCNode] {node.children(inSlot:nil)}
     private var rtl:Bool {properties["dir"]?.string=="rtl" || (properties["dir"]?.string != "ltr" && direction == .rightToLeft)}
-    private func descendants(_ nodes:[AWCNode])->[AWCNode] {nodes.flatMap{$0.tag=="md-fab-menu-item" ? [$0]:descendants($0.children)}}
+    private func descendants(_ nodes:[AWCNode])->[AWCNode] {nodes.flatMap{$0.tag=="awc-fab-menu-item" ? [$0]:descendants($0.children)}}
     private func attach() {
         guard let registry else{return}
         let state=AWCFabMenuSession(id:node.id,controller:controller)
@@ -56,7 +56,7 @@ struct AWCNativeFabMenu:View {
         let gap=appearance.itemGap ?? (density == -4 ? 2:awcFabMenuToken(tokens,"--md-sys-spacing-gap-xs",4))
         let children=session.effectivePlacement=="up" ? Array(items.reversed()):items
         let scope=AWCEventDispatcher(id:node.id,parent:dispatcher) {context in
-            if context.event.name=="mdClick",context.event.tag=="md-fab-menu-item" {session.activatedItem(pointer:context.event.activation?.source == .pointer)}
+            if context.event.name=="mdClick",context.event.tag=="awc-fab-menu-item" {session.activatedItem(pointer:context.event.activation?.source == .pointer)}
         }
         let content=VStack(alignment:.trailing,spacing:CGFloat(gap)) {
             ForEach(children) {item in
@@ -66,8 +66,8 @@ struct AWCNativeFabMenu:View {
             }
         }
         .fixedSize()
-        // The menu's own box is the item stack, as the Web md-fab-menu box; the scope overlay is the `overlay` part.
-        .awcInspect(nodeID:node.id,name:"md-fab-menu"){_ in ["display":"SwiftUI item stack","gap":["row":.number(Double(gap)),"column":0],"padding":[0,0,0,0],"margin":[0,0,0,0],"border":[0,0,0,0],"direction":.string(rtl ? "rtl":"ltr")]}
+        // The menu's own box is the item stack, as the Web awc-fab-menu box; the scope overlay is the `overlay` part.
+        .awcInspect(nodeID:node.id,name:"awc-fab-menu"){_ in ["display":"SwiftUI item stack","gap":["row":.number(Double(gap)),"column":0],"padding":[0,0,0,0],"margin":[0,0,0,0],"border":[0,0,0,0],"direction":.string(rtl ? "rtl":"ltr")]}
         .environment(\.awcTheme,theme)
         .environment(\.awcNativeDensity,density)
         .environment(\.layoutDirection,rtl ? .rightToLeft:.leftToRight)

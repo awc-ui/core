@@ -235,10 +235,10 @@ function prerenderMembers(kind) {
     const warning = obsoleteWarning(member.deprecation);
     return [`#pragma warning disable ${warning} // a deprecated parameter is still prerendered`, line, `#pragma warning restore ${warning}`];
   });
-  if (kind.tag === "md-tabs") {
+  if (kind.tag === "awc-tabs") {
     members.push([`    private partial global::System.Collections.Generic.IReadOnlyList<${PRERENDERING}.AwcPrerenderChild> PrerenderTabs();`]);
   }
-  if (kind.tag === "md-select") {
+  if (kind.tag === "awc-select") {
     members.push([
       `    private partial global::System.Collections.Generic.IReadOnlyList<${PRERENDERING}.AwcPrerenderChild> PrerenderOptions();`,
     ]);
@@ -247,8 +247,8 @@ function prerenderMembers(kind) {
     `    internal ${kind.mode === "registration-only" ? "" : "override "}${PRERENDERING}.${REQUEST_BASE} CreatePrerenderRequest() => new ${PRERENDERING}.${kind.request.name}`,
     "    {",
     ...assignments,
-    ...(kind.tag === "md-select" ? ["        Children = PrerenderOptions(),"] : []),
-    ...(kind.tag === "md-tabs" ? ["        Children = PrerenderTabs(),"] : []),
+    ...(kind.tag === "awc-select" ? ["        Children = PrerenderOptions(),"] : []),
+    ...(kind.tag === "awc-tabs" ? ["        Children = PrerenderTabs(),"] : []),
     "    };",
   ]);
   return members;

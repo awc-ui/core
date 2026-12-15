@@ -5,6 +5,10 @@ sidebar:
   order: 1
 ---
 
+Core 2.0 uses `awc-*` element names, including `<awc-button>` and `<awc-text-field>`.
+If you are upgrading an existing application, use the [complete tag mapping](/guides/migrating-to-awc-prefix/)
+to update markup, DOM queries, CSS selectors and tag-based imports together.
+
 ## Choose your app
 
 For an existing framework application, use its complete setup guide. Each guide
@@ -49,11 +53,11 @@ Create `index.html` in that directory:
 <body>
   <script type="module">
     import '@awc-ui/core/define';
-    document.querySelector('md-button').addEventListener('mdClick', () => {
+    document.querySelector('awc-button').addEventListener('mdClick', () => {
       document.querySelector('output').textContent = 'Created!';
     });
   </script>
-  <md-button variant="filled">Create</md-button>
+  <awc-button variant="filled">Create</awc-button>
   <output aria-live="polite"></output>
 </body>
 </html>
@@ -154,8 +158,8 @@ on demand when its element is used.
 ### Per-component tree-shaking
 
 ```ts
-import "@awc-ui/core/components/md-button";
-import "@awc-ui/core/components/md-text-field";
+import "@awc-ui/core/components/awc-button";
+import "@awc-ui/core/components/awc-text-field";
 import "@awc-ui/core/css/tokens.css";
 ```
 
@@ -165,8 +169,8 @@ For an application that never hydrates server-rendered components, use the
 smaller client-only entries instead:
 
 ```ts
-import "@awc-ui/core/components-csr/md-button";
-import "@awc-ui/core/components-csr/md-text-field";
+import "@awc-ui/core/components-csr/awc-button";
+import "@awc-ui/core/components-csr/awc-text-field";
 import "@awc-ui/core/css/tokens.css";
 ```
 
@@ -205,7 +209,7 @@ global animation override is needed to establish the initial state.
 
 Components register before their code arrives. With `/define` or the loader, the runtime
 defines every tag at bootstrap and then fetches each component's chunk on
-demand — so for a moment a layout-critical element like `md-navigation-rail`
+demand — so for a moment a layout-critical element like `awc-navigation-rail`
 exists in the DOM with none of its own CSS, occupying no space. When the chunk
 lands, everything around it moves.
 
@@ -217,8 +221,8 @@ import "@awc-ui/core/css/pre-upgrade.css";
 ```
 
 The sheet reserves the settled box of the components that carry page
-layout — `md-navigation-rail`, `md-app-bar`, `md-toolbar`, `md-navigation-bar`
-and `md-fab` — using each component's own public custom property and default, so
+layout — `awc-navigation-rail`, `awc-app-bar`, `awc-toolbar`, `awc-navigation-bar`
+and `awc-fab` — using each component's own public custom property and default, so
 a reservation cannot drift from the thing it reserves for. They are minimums, so
 a component that settles at its floor does not move at all, and one that settles
 larger simply overrides it.

@@ -10,23 +10,23 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdTransferListCustomEvent } from "@awc-ui/core";
+import type { AwcTransferListCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdTransferList as MdTransferListElement, defineCustomElement as defineMdTransferList } from "@awc-ui/core/dist/components/md-transfer-list.js";
+import { AwcTransferList as AwcTransferListElement, defineCustomElement as defineAwcTransferList } from "@awc-ui/core/dist/components/awc-transfer-list.js";
 
 export type MdTransferListEvents = {
-    onMdChange: EventName<MdTransferListCustomEvent<string[]>>,
-    onMdMove: EventName<MdTransferListCustomEvent<{ direction: 'left' | 'right'; moved: string[]; target: string[]; }>>
+    onMdChange: EventName<AwcTransferListCustomEvent<string[]>>,
+    onMdMove: EventName<AwcTransferListCustomEvent<{ direction: 'left' | 'right'; moved: string[]; target: string[]; }>>
 };
 
-export const MdTransferList: StencilReactComponent<MdTransferListElement, MdTransferListEvents, Components.MdTransferList> = /*@__PURE__*/ createComponent<MdTransferListElement, MdTransferListEvents, Components.MdTransferList>({
-    tagName: 'md-transfer-list',
-    elementClass: MdTransferListElement,
+export const MdTransferList: StencilReactComponent<AwcTransferListElement, MdTransferListEvents, Components.AwcTransferList> = /*@__PURE__*/ createComponent<AwcTransferListElement, MdTransferListEvents, Components.AwcTransferList>({
+    tagName: 'awc-transfer-list',
+    elementClass: AwcTransferListElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
         onMdChange: 'mdChange',
         onMdMove: 'mdMove'
     } as MdTransferListEvents,
-    defineCustomElement: defineMdTransferList
+    defineCustomElement: defineAwcTransferList
 });

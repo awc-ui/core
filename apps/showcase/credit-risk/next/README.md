@@ -137,12 +137,12 @@ a `notFound()` guard reading the same fixture selector that used to feed
 `generateStaticParams`.
 
 **`server.mjs` is what makes the components server-rendered.** Next renders the
-React tree, but React can only emit `<md-card class="panel">` — a bare
+React tree, but React can only emit `<awc-card class="panel">` — a bare
 custom-element tag. A custom element is upgraded by a browser, so `next start`
 on its own ships inert tags and the first paint is unstyled until Stencil's
 runtime builds every shadow root client-side. `server.mjs` buffers each HTML
 response and runs it through `@awc-ui/core/hydrate`, which injects
-`<template shadowrootmode="open">` for every `md-*`. Measured on `/`: 174 bare
+`<template shadowrootmode="open">` for every `awc-*`. Measured on `/`: 174 bare
 tags and 0 shadow roots through `next start`, 206 elements and 206 shadow roots
 through `server.mjs`.
 
@@ -192,5 +192,5 @@ produce identical screens. The one exception is deliberate: `app/layout.tsx`
 stamps `<meta name="awc-rendered-at">` at render time, so two requests to the
 same URL disagree on exactly one value. It is the evidence that the page was
 built for the request rather than read off a disk, and it is a `<meta>` so that
-nothing inside `.shell` — text, `md-*` fingerprint, row counts, measured gaps —
+nothing inside `.shell` — text, `awc-*` fingerprint, row counts, measured gaps —
 is affected by it.

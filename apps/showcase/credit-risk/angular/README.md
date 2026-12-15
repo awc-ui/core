@@ -50,7 +50,7 @@ which is the same arrangement as the `react`, `next`, `angular-ssr`, `vue` and
 With JavaScript disabled the page is **empty**. That is the claim, and section
 `[1]` of `scripts/verify-browser.mjs` asserts exactly it — the mirror image of
 section `[1]` in the twin's copy of the same file, which asserts that every
-`md-*` element arrives with a populated shadow root.
+`awc-*` element arrives with a populated shadow root.
 
 Three settings keep it that way, and none of them is incidental:
 
@@ -189,14 +189,14 @@ emitted).
 link works" means the files are really on disk. It drives a real browser through
 53 assertions in eight sections: the shell is empty with JavaScript off, the 95
 documents are one document, every cold deep link boots into its screen, all 41
-sampled `md-*` elements upgrade and all 7 charts paint, the section nav and drill
+sampled `awc-*` elements upgrade and all 7 charts paint, the section nav and drill
 anchors and back button all route without tearing down the document, the dock
 switches locale in place without touching the path, the tables sort and page
 through the selector, and the dock renders once with every framework id the kit
 knows.
 
 At the repo root, `pnpm verify:showcase-parity` compares this build against the
-reference on visible text, an ordered `md-*` fingerprint, the element census,
+reference on visible text, an ordered `awc-*` fingerprint, the element census,
 live table rows, document height and block gaps.
 
 ## Layout
@@ -211,7 +211,7 @@ src/app/lib/routes.ts          this build's binding of the kit's shared route ta
 src/app/lib/screen.base.ts     the translator and route table every component injects
 src/app/lib/showcase.service.ts the dock's state as a signal + the translator
 src/app/components/            Shell, Dock, tables, chart wrappers, KPI bits
-src/app/components/element.md  how to bind to the md-* elements from Angular
+src/app/components/element.md  how to bind to the awc-* elements from Angular
 src/app/screens/               the six screens
 scripts/sync-runtime.mjs       copy Stencil's lazy build into public/awc-runtime/
 scripts/inject-head.mjs        preboot + reporting date into the built shell

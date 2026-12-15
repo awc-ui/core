@@ -1,6 +1,6 @@
 import { blazorComponents } from './blazor-api-metadata.js';
 
-// Public record schemas from Awc.Blazor 1.3.2 Components/MdSelectOptionData.cs,
+// Public record schemas from Awc.Blazor 2.0.0 Components/MdSelectOptionData.cs,
 // MdTransferList.cs, MdButtonGroupItem.cs, MdTabs.cs, MdBreadcrumbItem.cs,
 // MdListItem.cs, MdMeterFormatOptions.cs, MdOrganizationChart.cs, MdTableData.cs
 // and MdTableControls.cs. Only declared constructor/init properties are emitted.
@@ -107,7 +107,7 @@ export function blazorCompositeValue(tag, parameter, value) {
   if (!declaredType) return null;
   let type = declaredType.replaceAll('TValue', entry.referenceType?.match(/<([^>]+)>/)?.[1] || 'TValue');
   const bare = stripNullable(type), itemType = listType(bare);
-  const jsonStringParameter = tag === 'md-number-field' && parameter === 'FormatOptions' && plainObject(value);
+  const jsonStringParameter = tag === 'awc-number-field' && parameter === 'FormatOptions' && plainObject(value);
   if (!schemas[bare] && !schemas[itemType] && !(itemType === 'string') && !enums[bare] && !jsonStringParameter) return null;
   try {
     if (jsonStringParameter) {
@@ -122,7 +122,7 @@ export function blazorCompositeValue(tag, parameter, value) {
       validate(value, `${tag}.${parameter}`);
       return { expression: stringLiteral(JSON.stringify(value)), diagnostics: [] };
     }
-    if (tag === 'md-color-picker' && parameter === 'Presets' && typeof value === 'string') value = value.split(',').map(part => part.trim()).filter(Boolean);
+    if (tag === 'awc-color-picker' && parameter === 'Presets' && typeof value === 'string') value = value.split(',').map(part => part.trim()).filter(Boolean);
     else if (typeof value === 'string' && ['Options', 'Items', 'Nodes'].includes(parameter)) {
       try { value = JSON.parse(value); } catch { throw new Error(`${tag}.${parameter} requires valid JSON data.`); }
     }

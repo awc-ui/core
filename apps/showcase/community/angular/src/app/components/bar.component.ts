@@ -16,12 +16,12 @@ import { DESTINATIONS, destinationIndex, type Destination } from '../lib/routes'
  * The same five destinations, docked at the bottom, below 900px (`app.css`
  * shows exactly one navigation surface at a time).
  *
- * FIVE IS THE CEILING. `md-navigation-bar` is specified for 3–5 destinations
+ * FIVE IS THE CEILING. `awc-navigation-bar` is specified for 3–5 destinations
  * and its manual says so twice; the kit's `DESTINATIONS` is sized for that,
  * which is why the household drill is not a destination.
  *
  * The click is vetoed in the CAPTURE phase, and that is not a style choice:
- * `md-navigation-tab` reads `event.defaultPrevented` before it acts, and with
+ * `awc-navigation-tab` reads `event.defaultPrevented` before it acts, and with
  * `href` set it navigates by `window.location.assign()` — a full page load of a
  * single-page application. A bubbling listener would run after that has already
  * been decided. Angular's template event binding has no capture option, so the
@@ -32,7 +32,7 @@ import { DESTINATIONS, destinationIndex, type Destination } from '../lib/routes'
  * not an anchor at all (`href` does not render one), so the browser has nothing
  * to open in a new tab either way.
  *
- * `value` is not a prop on `md-navigation-tab` (the rail tab has one, this one
+ * `value` is not a prop on `awc-navigation-tab` (the rail tab has one, this one
  * reports an index), so the routing key rides on a `data-value` attribute —
  * which `getAttribute` reads back without any coupling to the component.
  */
@@ -42,7 +42,7 @@ import { DESTINATIONS, destinationIndex, type Destination } from '../lib/routes'
   styles: ':host { display: contents; }',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <md-navigation-bar
+    <awc-navigation-bar
       #bar
       class="shell__bar"
       [attr.aria-label]="t('community.nav.label')"
@@ -50,16 +50,16 @@ import { DESTINATIONS, destinationIndex, type Destination } from '../lib/routes'
       label-behavior="always"
     >
       @for (destination of destinations; track destination.value) {
-        <md-navigation-tab
+        <awc-navigation-tab
           [attr.data-value]="destination.value"
           [attr.icon]="destination.icon"
           [attr.active-icon]="destination.activeIcon"
           [attr.label]="t(destination.labelKey)"
           [attr.href]="withBase(destination.path)"
           [attr.badge-value]="badgeFor(destination)"
-        ></md-navigation-tab>
+        ></awc-navigation-tab>
       }
-    </md-navigation-bar>
+    </awc-navigation-bar>
   `,
 })
 export class BarComponent extends ShowcaseComponent implements AfterViewInit, OnDestroy {
@@ -74,7 +74,7 @@ export class BarComponent extends ShowcaseComponent implements AfterViewInit, On
       .composedPath()
       .find(
         (node): node is HTMLElement =>
-          node instanceof HTMLElement && node.tagName === 'MD-NAVIGATION-TAB',
+          node instanceof HTMLElement && node.tagName === 'AWC-NAVIGATION-TAB',
       );
     const value = tab?.getAttribute('data-value');
     const destination = DESTINATIONS.find((d) => d.value === value);

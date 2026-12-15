@@ -8,7 +8,7 @@
   export let max = 1;
 </script>
 
-<md-meter
+<awc-meter
   value={Math.max(0, Math.min(max, fraction)) * 100}
   min="0"
   max={max * 100}
@@ -18,4 +18,4 @@
   show-label
   show-value
   value-text={$t.formatPercent(fraction, { maximumFractionDigits: 1 })}
-></md-meter>
+></awc-meter>

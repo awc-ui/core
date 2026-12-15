@@ -1,7 +1,7 @@
 <!--
   One proposal's five stages, read-only.
 
-  The fixture's `StepState` and `md-step`'s own four states are not the same
+  The fixture's `StepState` and `awc-step`'s own four states are not the same
   four — a `current` stage is the component's `active` and a `blocked` one is
   its `error` — so the mapping goes through the kit's `stepState` and never
   through a ternary here.
@@ -53,7 +53,7 @@ const c = useCopy();
     </template>
 
     <div class="stack">
-      <md-stepper
+      <awc-stepper
         :key="proposal.id"
         :active="proposal.currentStepIndex"
         :nav="false"
@@ -67,7 +67,7 @@ const c = useCopy();
         :error-word="c('wealth.proposal.stepper.error')"
         :optional-word="c('wealth.proposal.stepper.optional')"
       >
-        <md-step
+        <awc-step
           v-for="step in proposal.steps"
           :key="step.id"
           :label="c(step.nameKey)"
@@ -75,8 +75,8 @@ const c = useCopy();
           :completed="stepState[step.state] === 'complete'"
           :error="stepState[step.state] === 'error'"
           :error-text="stepState[step.state] === 'error' ? c(step.stateKey) : ''"
-        ></md-step>
-      </md-stepper>
+        ></awc-step>
+      </awc-stepper>
 
       <dl class="dl">
         <Fact :label="c('wealth.table.id')">{{ proposal.id }}</Fact>

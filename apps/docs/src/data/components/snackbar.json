@@ -1,5 +1,5 @@
 {
-  "tag": "md-snackbar",
+  "tag": "awc-snackbar",
   "title": "Snackbar",
   "slug": "snackbar",
   "category": "Communication",
@@ -190,8 +190,8 @@
     }
   ],
   "dependencies": [
-    "md-button",
-    "md-icon-button"
+    "awc-button",
+    "awc-icon-button"
   ],
   "dataTypes": [],
   "callableProps": [],

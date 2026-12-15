@@ -5,8 +5,8 @@
   export let labelKey: string;
 </script>
 
-<md-tooltip text={$t(labelKey)}>
+<awc-tooltip text={$t(labelKey)}>
   <span class="material-symbols-outlined" role="img" aria-label={$t(labelKey)}
     >{audienceIcon[audience]}</span
   >
-</md-tooltip>
+</awc-tooltip>

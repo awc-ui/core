@@ -2,8 +2,8 @@ import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
 const path = '/md-loading-indicator-experimental';
-const entry = url => /\/core\/components\/md-loading-indicator(?:\.[^/.]+)?\.js$/.test(url.pathname);
-const shellSelector = 'awc-shell[data-awc-kind="md-loading-indicator"]';
+const entry = url => /\/core\/components\/awc-loading-indicator(?:\.[^/.]+)?\.js$/.test(url.pathname);
+const shellSelector = 'awc-shell[data-awc-kind="awc-loading-indicator"]';
 
 scenario('Experimental MdLoadingIndicator updates its indeterminate state, labels, size and motion', engines, async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 320, height: 800 }, reducedMotion: 'no-preference' });
@@ -11,7 +11,7 @@ scenario('Experimental MdLoadingIndicator updates its indeterminate state, label
     const page = await context.newPage();
     await page.goto(path);
     const shell = page.locator(shellSelector);
-    const indicator = shell.locator('md-loading-indicator');
+    const indicator = shell.locator('awc-loading-indicator');
     const shape = indicator.locator('[part="shape"]');
     const press = name => page.getByRole('button', { name, exact: true }).click();
 
@@ -103,7 +103,7 @@ scenario('Experimental MdLoadingIndicator shows the latest contained state on it
     await expect(page.getByRole('progressbar')).toHaveCount(0);
     await page.evaluate(() => {
       const sample = () => {
-        const host = document.querySelector('md-loading-indicator');
+        const host = document.querySelector('awc-loading-indicator');
         const shape = host?.shadowRoot?.querySelector('[part="shape"]');
         if (!shape || getComputedStyle(host).visibility !== 'visible') {
           requestAnimationFrame(sample);

@@ -4,7 +4,7 @@
   The route outlet in `App.svelte` swaps a different screen component per
   route, so everything a screen renders is torn down and rebuilt on every
   click. If the app bar and the rail lived inside each screen, that would mean
-  a BRAND NEW `md-navigation-rail` on each navigation — and a new element has
+  a BRAND NEW `awc-navigation-rail` on each navigation — and a new element has
   nothing to animate FROM, so the active indicator would jump instead of slide
   and the expand/collapse width transition would never run.
 

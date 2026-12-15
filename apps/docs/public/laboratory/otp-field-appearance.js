@@ -1,6 +1,6 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// md-otp-field's seven typed hooks and its retained property updates. Field order follows the native initializers
+// awc-otp-field's seven typed hooks and its retained property updates. Field order follows the native initializers
 // (Swift requires labelled arguments in order). Lengths are px (points on SwiftUI, dp on Android); colours #RRGGBB or #RRGGBBAA.
 const otp = (name, label, suffix, kind) => appearanceField('otp-field', name, label, suffix, kind);
 export const OTP_FIELD_APPEARANCE_FIELDS = Object.freeze([
@@ -26,7 +26,7 @@ export const OTP_FIELD_UPDATE_PROPERTIES = Object.freeze(['length', 'value', 'va
 const BOOLEANS = new Set(['mask', 'autoSubmit', 'disabled', 'readOnly', 'required', 'error', 'reserveSupportingSpace']);
 const text = value => typeof value === 'string' && new TextEncoder().encode(value).length <= 4096;
 const count = value => typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 64;
-/** True when `value` is a valid retained update of md-otp-field `key` (the source property types). */
+/** True when `value` is a valid retained update of awc-otp-field `key` (the source property types). */
 export function validOTPFieldUpdate(key, value) {
   if (BOOLEANS.has(key)) return typeof value === 'boolean';
   switch (key) {

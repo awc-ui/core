@@ -14,7 +14,7 @@ import { scenario } from './scenario.mjs';
 //                             importing Core's /awc/esm/loader.js and the module;
 //   /awc-test/awc-blazor.css  client/src/awc-blazor.css, the source file;
 //   /awc-test/reconcile.mjs   an esbuild bundle (the shipped options) exporting
-//                             createReconciler and the md-text-field table entry.
+//                             createReconciler and the awc-text-field table entry.
 // Each host comes from the prerender port (renderControl: declarative shadow
 // root, s-id, hydration annotations) inside an awc-shell. Writer attribution:
 // a MutationObserver watches the host and the Shell, and takeRecords() runs
@@ -36,7 +36,7 @@ function reconcileModule() {
       contents: [
         'export { createReconciler } from "./client/src/reconcile.ts";',
         'import { metadata } from "./client/src/generated/metadata.ts";',
-        'export const kind = { tag: "md-text-field", ...metadata["md-text-field"] };',
+        'export const kind = { tag: "awc-text-field", ...metadata["awc-text-field"] };',
         'export { diagnostics } from "./client/src/generated/diagnostics.ts";',
       ].join('\n'),
       resolveDir: root,
@@ -48,7 +48,7 @@ function reconcileModule() {
 }
 
 const field = async props => (await renderControl({ kind: 'text', props })).html;
-const inShell = (id, html) => `<awc-shell data-awc-id="${id}" data-awc-kind="md-text-field" data-awc-mode="shell">${html}</awc-shell>`;
+const inShell = (id, html) => `<awc-shell data-awc-id="${id}" data-awc-kind="awc-text-field" data-awc-mode="shell">${html}</awc-shell>`;
 
 function pageHtml(body, style = '') {
   return `<!doctype html>
@@ -65,8 +65,8 @@ function pageHtml(body, style = '') {
   window.awcReconcile = reconcile;
   window.awcReady = (async () => {
     await defineCustomElements(window);
-    await customElements.whenDefined('md-text-field');
-    await Promise.all([...document.querySelectorAll('md-text-field')].map(host => host.componentOnReady()));
+    await customElements.whenDefined('awc-text-field');
+    await Promise.all([...document.querySelectorAll('awc-text-field')].map(host => host.componentOnReady()));
     await document.fonts.ready;
   })();
 </script>
@@ -104,10 +104,10 @@ async function attachFailure(testInfo, name, page) {
   } catch { /* the original error is what matters */ }
 }
 
-scenario('reconcile: 100 snapshots on a prerendered md-text-field write only consumer metadata and keep typed text, focus, and selection', allEngines, async ({ browser }, testInfo) => {
+scenario('reconcile: 100 snapshots on a prerendered awc-text-field write only consumer metadata and keep typed text, focus, and selection', allEngines, async ({ browser }, testInfo) => {
   const prerendered = await field({ id: 'field', label: 'Email', value: '', className: 'field wide' });
   // The prerender port's host: a declarative shadow root, s-id, and Core's hydrated class.
-  const hostTag = /^<md-text-field [^>]*>/.exec(prerendered)?.[0] ?? '';
+  const hostTag = /^<awc-text-field [^>]*>/.exec(prerendered)?.[0] ?? '';
   assert.match(hostTag, / s-id="\d+"/);
   assert.match(hostTag, / class="[^"]*\bhydrated\b[^"]*"/);
   assert.match(prerendered, /<template shadowrootmode="open"/);
@@ -122,7 +122,7 @@ scenario('reconcile: 100 snapshots on a prerendered md-text-field write only con
     const result = await page.evaluate(async () => {
       const { createReconciler, kind } = window.awcReconcile;
       const shell = document.querySelector('awc-shell');
-      const host = shell.querySelector('md-text-field');
+      const host = shell.querySelector('awc-text-field');
       const input = host.shadowRoot.querySelector('input');
       const shellAttributes = [...shell.attributes].map(attribute => `${attribute.name}=${attribute.value}`);
       // Records delivered at a microtask checkpoint (while awaiting Core) are Core's; an
@@ -255,15 +255,15 @@ scenario('reconcile: awc-shell is layout-neutral in grid and flex containers', a
   const { context, page, errors, open } = await fixturePage(browser, { raw: pageHtml(body(false), style), shell: pageHtml(body(true), style) });
   try {
     const measure = () => page.evaluate(() => ({
-      boxes: Object.fromEntries([...document.querySelectorAll('md-text-field')].map(host => {
+      boxes: Object.fromEntries([...document.querySelectorAll('awc-text-field')].map(host => {
         const rect = host.getBoundingClientRect();
         return [host.id, [rect.x, rect.y, rect.width, rect.height]];
       })),
-      child: document.querySelectorAll('.form > md-text-field').length,
-      throughShell: document.querySelectorAll('.form > awc-shell > md-text-field').length,
-      descendant: document.querySelectorAll('.form md-text-field').length,
-      sibling: document.querySelectorAll('md-text-field + md-text-field').length,
-      firstChild: document.querySelectorAll('md-text-field:first-child').length,
+      child: document.querySelectorAll('.form > awc-text-field').length,
+      throughShell: document.querySelectorAll('.form > awc-shell > awc-text-field').length,
+      descendant: document.querySelectorAll('.form awc-text-field').length,
+      sibling: document.querySelectorAll('awc-text-field + awc-text-field').length,
+      firstChild: document.querySelectorAll('awc-text-field:first-child').length,
       shells: [...document.querySelectorAll('awc-shell')].map(shell => ({ display: getComputedStyle(shell).display, style: shell.hasAttribute('style') })),
     }));
     await open('raw');

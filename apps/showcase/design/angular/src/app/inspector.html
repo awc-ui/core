@@ -28,8 +28,8 @@
       ><strong>{{doc.layers.length}}</strong><span>{{ studio.t('Grid') }}</span
       ><strong>{{ studio.t('20px snapping') }}</strong>
     </div>
-    <md-button variant="tonal" icon="add" (click)="studio.emit('pictor:insert')"
-      >{{ studio.t('Insert something') }}</md-button
+    <awc-button variant="tonal" icon="add" (click)="studio.emit('pictor:insert')"
+      >{{ studio.t('Insert something') }}</awc-button
     >
     <p class="studio-tip">
       {{ studio.t('Try R to draw a rectangle, T for text, or double-click a text
@@ -48,11 +48,11 @@
       directly from your selected layer. Position it within your own layout.')}}
     </p>
     <pre class="studio-code"><code>{{snippet}}</code></pre>
-    <md-button
+    <awc-button
       variant="tonal"
       [icon]="copied?'check':'content_copy'"
       (click)="copy()"
-      >{{copied?studio.t('Copied'):studio.t('Copy code')}}</md-button
+      >{{copied?studio.t('Copied'):studio.t('Copy code')}}</awc-button
     >
     <div class="studio-canvas-spec">
       <span>{{ studio.t('Layer ID') }}</span><code>{{first.id}}</code
@@ -79,7 +79,7 @@
       {{ studio.t('Position & size') }} <span>PX</span>
     </h3>
     <div class="inspector__grid">
-      @for(key of keys;track key){<md-number-field
+      @for(key of keys;track key){<awc-number-field
         [locale]="studio.t.locale === 'ar' ? 'ar-u-nu-arab' : studio.t.locale"
         [incrementLabel]="studio.t('Increment')"
         [decrementLabel]="studio.t('Decrement')"
@@ -103,7 +103,7 @@
   <section class="inspector__section">
     <h3 class="inspector__title">{{ studio.t('Fill & appearance') }}</h3>
     <div class="studio-color-row">
-      <md-color-picker
+      <awc-color-picker
         [locale]="studio.t.locale"
         [value]="colorOf(first.fill,'#203D35')"
         variant="popup"
@@ -151,7 +151,7 @@
       role="group"
       [attr.aria-label]="studio.t('Align selected layers')"
     >
-      @for(axis of aligns;track axis){<md-icon-button
+      @for(axis of aligns;track axis){<awc-icon-button
         [icon]="alignIcon(axis)"
         [attr.aria-label]="t(alignKey(axis))"
         [disabled]="selected.length<2"
@@ -160,30 +160,30 @@
       />}
     </div>
     <div class="studio-arrange">
-      <md-icon-button
+      <awc-icon-button
         icon="horizontal_distribute"
         [attr.aria-label]="studio.t('Distribute horizontally')"
         [disabled]="selected.length<3"
         (click)="doc.distribute('horizontal')"
-      /><md-icon-button
+      /><awc-icon-button
         icon="vertical_distribute"
         [attr.aria-label]="studio.t('Distribute vertically')"
         [disabled]="selected.length<3"
         (click)="doc.distribute('vertical')"
-      /><md-icon-button
+      /><awc-icon-button
         icon="flip_to_front"
         [attr.aria-label]="studio.t('Bring to front')"
         (click)="reorder(true)"
-      /><md-icon-button
+      /><awc-icon-button
         icon="flip_to_back"
         [attr.aria-label]="studio.t('Send to back')"
         (click)="reorder(false)"
-      /><md-icon-button
+      /><awc-icon-button
         icon="folder"
         [attr.aria-label]="studio.t('Group layers')"
         [disabled]="selected.length<2"
         (click)="doc.group()"
-      /><md-icon-button
+      /><awc-icon-button
         icon="folder_off"
         [attr.aria-label]="studio.t('Ungroup')"
         [disabled]="!canUngroup"
@@ -203,7 +203,7 @@
       (changed)="doc.setAdjustment(kind,$event)"
     />}<label class="studio-toggle"
       ><span>{{ studio.t('Rounded image mask') }}</span
-      ><md-switch
+      ><awc-switch
         [selected]="first.masked"
         [attr.aria-label]="studio.t('Rounded image mask')"
         (mdChange)="doc.restyle({masked:$any($event).detail.selected})"
@@ -211,10 +211,10 @@
   </section>
   }
   <section class="inspector__section">
-    <md-button variant="tonal" icon="content_copy" (click)="doc.duplicate()"
-      >{{ studio.t('Duplicate selection') }}</md-button
-    ><md-button variant="text" icon="delete" (click)="doc.remove()"
-      >{{ studio.t('Delete selection') }}</md-button
+    <awc-button variant="tonal" icon="content_copy" (click)="doc.duplicate()"
+      >{{ studio.t('Duplicate selection') }}</awc-button
+    ><awc-button variant="text" icon="delete" (click)="doc.remove()"
+      >{{ studio.t('Delete selection') }}</awc-button
     >
   </section>
   }

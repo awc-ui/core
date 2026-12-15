@@ -12,7 +12,7 @@ import kotlin.math.min
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-// Port of engine/pie-layout.ts plus md-pie-chart's spec building (flatten, harmonic palette).
+// Port of engine/pie-layout.ts plus awc-pie-chart's spec building (flatten, harmonic palette).
 
 data class ChartPieDatum(
     val label: String, val value: Double, val color: String, val hidden: Boolean = false, val selected: Boolean? = null, val selectT: Double? = null,
@@ -292,7 +292,7 @@ fun chartPieDatumKeys(flat: List<Map<String, AWCValue>>): List<String> {
     }
 }
 
-/** md-pie-chart `buildSpec` (+ `flatten`). */
+/** awc-pie-chart `buildSpec` (+ `flatten`). */
 fun chartBuildPieSpec(input: ChartCartesianInput, t: ChartTheme, rtl: Boolean): ChartPieSpec {
     val pr = input.props
     val dataValues = awcList(pr.obj("data")).map { awcMap(it) }

@@ -23,7 +23,7 @@
  * an M3 token — there is no literal hex in this file.
  *
  * WHAT IS NOT HERE: anything a component already does. If a card needs a
- * surface, it is an `md-card`; if a figure needs a colour, it comes from
+ * surface, it is an `awc-card`; if a figure needs a colour, it comes from
  * `status.ts`. These rules lay things out and nothing more.
  *
  * THE SHELL AND LAYOUT SECTIONS ARE THE SAME SHAPE AS THE OTHER FOUR
@@ -184,7 +184,7 @@ a {
 }
 
 /*
- * The FAB band needs no reservation any more. `md-navigation-rail` now seeds
+ * The FAB band needs no reservation any more. `awc-navigation-rail` now seeds
  * `hasFab` from the light DOM in `componentWillLoad`, so the band is open from
  * the rail's very first painted frame — the repair the 40-line comment that
  * used to sit here asked for by name. The two `::part()` rules it justified
@@ -242,7 +242,7 @@ a {
   /* This box is anchored by its BOTTOM edge, so a 0-height first frame put the
      bar's top at the very bottom of the viewport and the surface climbed into
      place. The height floor that prevented it used to be hand-copied here; the
-     slotted `md-navigation-bar` now floors itself via the library's
+     slotted `awc-navigation-bar` now floors itself via the library's
      pre-upgrade sheet, and this wrapper takes its height from that. */
 }
 
@@ -293,7 +293,7 @@ a {
 .shell__appbar {
   --md-app-bar-container-color: var(--md-sys-color-surface-container-low);
   border-block-end: 1px solid var(--md-sys-color-outline-variant);
-  /* The library's pre-upgrade sheet floors `md-app-bar` at its own row height;
+  /* The library's pre-upgrade sheet floors `awc-app-bar` at its own row height;
      what it cannot know about is the 1px border THIS app draws two lines up,
      which `border-box` counts inside the box. This rule exists for that pixel:
      without it the floor is one short of the settled 65px and the frame nudges
@@ -421,7 +421,7 @@ a {
  * ─────────────────────────────────────────────────────────────────────────
  * PLACEHOLDER PRIMITIVES — plain DOM, and that is the entire point.
  *
- * The placeholder used to be built out of `md-skeleton` and `md-card`. Those
+ * The placeholder used to be built out of `awc-skeleton` and `awc-card`. Those
  * are lazily-hydrated custom elements exactly like the content they stand in
  * for, so the placeholder had the same disease as the thing it was treating:
  * measured on holdings, it was 172px for three frames, 228px for one, and only
@@ -478,7 +478,7 @@ a {
 
 /*
  * A card-shaped placeholder surface: the outlined card's own tokens, without
- * the component. `md-card` publishes these, so the two cannot drift apart
+ * the component. `awc-card` publishes these, so the two cannot drift apart
  * without the tokens changing for both.
  */
 .skel-card {
@@ -602,7 +602,7 @@ a {
 /*
  * The screen's own action strip.
  *
- * `md-toolbar variant="floating"` is an inline pill, which is why it can live
+ * `awc-toolbar variant="floating"` is an inline pill, which is why it can live
  * here at all — the docked variant is `position: sticky` against the BOTTOM
  * edge, where the navigation bar and the dock already are. Aligned to the end
  * so the actions sit opposite the heading rather than under it.
@@ -611,7 +611,7 @@ a {
   display: flex;
   justify-content: flex-end;
   /* The 64px height floor that stopped this row collapsing pre-upgrade used to
-     be hand-copied here; the floating `md-toolbar` inside it now floors itself
+     be hand-copied here; the floating `awc-toolbar` inside it now floors itself
      via the library's pre-upgrade sheet, and this row takes its height from
      that. */
 }
@@ -619,7 +619,7 @@ a {
 /*
  * NO OUTER MARGIN ON THE PILL.
  *
- * `md-toolbar` gives its floating variant `margin-inline: 16px` — right for a
+ * `awc-toolbar` gives its floating variant `margin-inline: 16px` — right for a
  * toolbar floating free over a canvas, where that margin is what keeps it off
  * the viewport edge. This one is not floating over anything: it sits in a
  * screen row that `.shell__main` has already inset by 24px, so the margin was
@@ -629,7 +629,7 @@ a {
  * Zeroed here and not in the component: the component's default is correct for
  * its own case, and this app is the one placing it in an already-inset row.
  */
-.screen-toolbar md-toolbar {
+.screen-toolbar awc-toolbar {
   margin-inline: 0;
 }
 
@@ -640,9 +640,9 @@ a {
 }
 
 /*
- * A PLACEHOLDER'S PANEL, matching an outlined `md-card`'s box.
+ * A PLACEHOLDER'S PANEL, matching an outlined `awc-card`'s box.
  *
- * The skeletons cannot use `md-card`: it is a lazily-hydrated custom element
+ * The skeletons cannot use `awc-card`: it is a lazily-hydrated custom element
  * exactly like the content it stands in for, so a placeholder built from one
  * catches the disease it exists to treat — see the header of `skeletons.tsx`.
  * But a bare div has no border, no radius and no surface, so the placeholder
@@ -658,7 +658,7 @@ a {
   border-radius: var(--md-sys-shape-corner-medium);
   background: var(--md-sys-color-surface);
   /*
-   * `md-card` PADS ITS OWN HOST BY 16px, on top of `.panel__inner`'s 16. Both
+   * `awc-card` PADS ITS OWN HOST BY 16px, on top of `.panel__inner`'s 16. Both
    * are needed or the placeholder is exactly 32px shorter than the panel it
    * covers — per panel, which compounds down a four-panel screen into a reveal
    * that visibly jumps.
@@ -1012,18 +1012,18 @@ a {
 /*
  * The pickers fill their grid cell like every other field.
  *
- * `md-date-picker` and `md-time-picker` shrink-wrap their trigger field —
+ * `awc-date-picker` and `awc-time-picker` shrink-wrap their trigger field —
  * they publish no width prop and no width custom property — so in a two-column
  * form the date sat at 360px beside 698px neighbours and the row looked broken.
  * Their own trigger stretches once the host does.
  */
-.form-stack md-date-picker,
-.form-stack md-time-picker {
+.form-stack awc-date-picker,
+.form-stack awc-time-picker {
   inline-size: 100%;
-  /* Lift `md-date-picker`'s 360px trigger ceiling inside the form, so the pair
+  /* Lift `awc-date-picker`'s 360px trigger ceiling inside the form, so the pair
      matches each other AND the rows above them — through the component's own
      public property now, rather than overriding its host from outside. The
-     component keeps its default everywhere else. (Harmless on md-time-picker,
+     component keeps its default everywhere else. (Harmless on awc-time-picker,
      which reads no such property.) */
   --md-date-picker-trigger-max-width: none;
 }
@@ -1068,7 +1068,7 @@ a {
  * This used to carry `--md-badge-offset-x: 8%` / `-y: -35%` — numbers found by
  * eye, correct for one avatar at one size and silently wrong at any other,
  * because a translate percentage is relative to the BADGE, not to the host it
- * is meant to hug. `md-badge` and `md-status-dot` now both take
+ * is meant to hug. `awc-badge` and `awc-status-dot` now both take
  * `shape="circle"`, which anchors them with percentages of the HOST and is
  * therefore right at every size. The call sites say what the host is; nothing
  * here has to know its diameter.
@@ -1077,8 +1077,8 @@ a {
 /*
  * A card that sits on the SAME surface the charts do.
  *
- * `md-card variant="outlined"` paints `--md-sys-color-surface` (#1C1B1F in
- * the dark scheme); `md-line-chart` and `md-pie-chart` paint
+ * `awc-card variant="outlined"` paints `--md-sys-color-surface` (#1C1B1F in
+ * the dark scheme); `awc-line-chart` and `awc-pie-chart` paint
  * `surface-container-low` (#1D1B20). One shade apart, which is invisible in
  * isolation and obvious when a fact card sits directly beneath a chart on the
  * same panel.
@@ -1160,11 +1160,11 @@ a {
 /*
  * A validation message for a control that cannot carry its own.
  *
- * `md-text-field`, `md-select`, `md-number-field`, `md-otp-field`,
- * `md-date-picker` and `md-time-picker` all hold their message inside
+ * `awc-text-field`, `awc-select`, `awc-number-field`, `awc-otp-field`,
+ * `awc-date-picker` and `awc-time-picker` all hold their message inside
  * themselves, where it belongs and where the supporting-text line is already
- * reserved. `md-slider`, `md-rating`, `md-switch`, `md-transfer-list` and a
- * group of `md-checkbox`es have no such slot, so those messages are the app's
+ * reserved. `awc-slider`, `awc-rating`, `awc-switch`, `awc-transfer-list` and a
+ * group of `awc-checkbox`es have no such slot, so those messages are the app's
  * to draw — and they occupy the SAME line the hint was using, never an extra
  * one, or the control below moves every time validation fails.
  *
@@ -1217,7 +1217,7 @@ a {
  * tabbing to a chip scrolls it into view.
  */
 /**
- * `md-search` CANNOT FIT A 360px PHONE at its defaults, and this is the fix.
+ * `awc-search` CANNOT FIT A 360px PHONE at its defaults, and this is the fix.
  *
  * The component sets `min-inline-size: var(--md-search-container-min-inline-size, 360px)`.
  * On the most common small phone width that minimum is the entire viewport, so
@@ -1232,7 +1232,7 @@ a {
  * vertical's to change.
  */
 @media (max-width: 719px) {
-  md-search {
+  awc-search {
     --md-search-container-min-inline-size: 0;
   }
 }
@@ -1392,8 +1392,8 @@ a {
  * headings and their values hard against the right of a 1080px panel with a
  * river of empty space to their left.
  *
- * Right-alignment of numbers belongs to `md-table` — which does it properly,
- * per column, via `md-table-cell numeric`. `tabular-nums` on `.dl dd` above is
+ * Right-alignment of numbers belongs to `awc-table` — which does it properly,
+ * per column, via `awc-table-cell numeric`. `tabular-nums` on `.dl dd` above is
  * the part that was actually earning its keep and it stays.
  */
 
@@ -1653,7 +1653,7 @@ a {
 .toolbar__spacer { flex: 1 1 auto; }
 .toolbar__zoom { min-inline-size: 5ch; text-align: center; font-variant-numeric: tabular-nums; }
 
-.toolbar md-icon-button[data-active] {
+.toolbar awc-icon-button[data-active] {
   background: var(--md-sys-color-secondary-container);
   border-radius: var(--md-sys-shape-corner-full, 999px);
 }
@@ -2208,8 +2208,8 @@ a {
 .pictor-hero h2 em { color: #447451; font-weight: 400; }
 .pictor-hero p { max-inline-size: 390px; font-size: 13px; line-height: 1.65; color: #586b5f; }
 .pictor-hero__actions { display: flex; gap: 8px; align-items: center; margin-block-start: 22px; flex-wrap: wrap; }
-.pictor-hero__actions md-button[variant='filled'] { --md-sys-color-primary: #203d35; --md-sys-color-on-primary: #fff; }
-.pictor-hero__actions md-button[variant='text'] { --md-sys-color-primary: #203d35; }
+.pictor-hero__actions awc-button[variant='filled'] { --md-sys-color-primary: #203d35; --md-sys-color-on-primary: #fff; }
+.pictor-hero__actions awc-button[variant='text'] { --md-sys-color-primary: #203d35; }
 .pictor-hero__facts { display: flex; gap: 28px; margin-block-start: 30px; font-size: 10px; color: #69796d; }
 .pictor-hero__facts strong { display: block; font-size: 14px; margin-block-end: 3px; color: #203d35; }
 .pictor-hero__art { position: relative; display: grid; place-items: center; min-inline-size: 0; }
@@ -2246,8 +2246,8 @@ a {
 .pictor-project-card > .material-symbols-outlined { font-size: 18px; color: var(--md-sys-color-outline); }
 .pictor-project-mark { display: grid; place-items: center; inline-size: 42px; block-size: 42px; border-radius: 12px; flex: 0 0 auto; }
 .pictor-filterbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.pictor-filterbar > md-text-field { flex: 1; min-inline-size: 160px; }
-.pictor-filterbar > md-select { inline-size: 175px; }
+.pictor-filterbar > awc-text-field { flex: 1; min-inline-size: 160px; }
+.pictor-filterbar > awc-select { inline-size: 175px; }
 .studio-segments { max-inline-size: 100%; }
 .pictor-file-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
 .pictor-file-card { display: flex; flex-direction: column; padding: 0 !important; overflow: hidden; min-inline-size: 0; --md-card-padding: 0px; }
@@ -2292,7 +2292,7 @@ a {
 .studio-toolbar { display: flex; flex-wrap: wrap; padding: 6px 10px; border-radius: 0; background: var(--md-sys-color-surface); min-block-size: 56px; gap: 3px; }
 .studio-toolbar { inline-size: 100%; margin: 0; --md-toolbar-flex-wrap: wrap; --md-toolbar-container-shape: 0px; --md-toolbar-container-color: var(--md-sys-color-surface); }
 .studio-toolbar::part(container) { inline-size: 100%; block-size: auto; min-block-size: 44px; flex: 1; flex-wrap: wrap; padding: 0; border-radius: 0; box-shadow: none; }
-.studio-toolbar md-icon-button { flex: none; --md-icon-button-container-width: 40px; --md-icon-button-container-height: 40px; --md-icon-button-icon-size: 22px; }
+.studio-toolbar awc-icon-button { flex: none; --md-icon-button-container-width: 40px; --md-icon-button-container-height: 40px; --md-icon-button-icon-size: 22px; }
 .studio-toolbar .toolbar__group { gap: 3px; }
 .studio-toolbar .toolbar__group + .toolbar__group { margin-inline-start: 2px; padding-inline-start: 4px; }
 .studio-zoom { display: flex; gap: 7px; justify-content: center; align-items: center; min-inline-size: 60px; block-size: 34px; border: 0; border-radius: 8px; background: transparent; color: var(--md-sys-color-on-surface); cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 500; }
@@ -2301,7 +2301,7 @@ a {
 .studio-left-panel { padding: 16px 0 0; }
 .studio-left-panel > .studio-segments { margin: 0 10px 16px; }
 .studio-left-panel .studio-segments { display: flex; }
-.studio-left-panel .studio-segments md-segmented-button { flex: 1; }
+.studio-left-panel .studio-segments awc-segmented-button { flex: 1; }
 .studio-panel-head, .studio-panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .studio-panel-head { font-size: 13px; }
 .studio-panel-head > span { font-size: 11px; color: var(--md-sys-color-on-surface-variant); }
@@ -2309,7 +2309,7 @@ a {
 .studio-panel-heading h3 { margin: 0; font-size: 15px; font-weight: 650; }
 .studio-panel-heading h3 span { margin-inline-start: 5px; font-size: 11px; color: var(--md-sys-color-on-surface-variant); }
 .studio-panel-heading p { margin: 8px 0 0; color: var(--md-sys-color-on-surface-variant); font-size: 11px; line-height: 1.5; }
-.studio-layers > md-text-field { display: block; margin: 14px 10px 8px; }
+.studio-layers > awc-text-field { display: block; margin: 14px 10px 8px; }
 .studio-layers .tree__row { grid-template-columns: 16px 18px minmax(0, 1fr) 26px 26px; gap: 4px; min-block-size: 38px; padding-inline: 7px; padding-inline-start: calc(6px + var(--tree-indent, 0) * 10px); font-size: 11px; border-radius: 6px; }
 .studio-layers .tree__icon { font-size: 17px; }
 .studio-layers .tree { padding: 0 5px; }
@@ -2349,12 +2349,12 @@ a {
 .layer__image { pointer-events: none; }
 .layer__live { display: flex; justify-content: center; align-items: center; inline-size: 100%; block-size: 100%; padding: 6px; box-sizing: border-box; pointer-events: none; }
 .layer__live[data-live] { pointer-events: auto; }
-.layer__live md-button, .layer__live md-text-field { max-inline-size: 100%; }
-.layer__live md-card { inline-size: 100%; block-size: 100%; display: flex; flex-direction: column; gap: 8px; padding: 18px; box-sizing: border-box; }
+.layer__live awc-button, .layer__live awc-text-field { max-inline-size: 100%; }
+.layer__live awc-card { inline-size: 100%; block-size: 100%; display: flex; flex-direction: column; gap: 8px; padding: 18px; box-sizing: border-box; }
 .live-card__eyebrow { font-size: 8px; letter-spacing: 1.5px; }
-.layer__live md-card strong { font-size: 19px; font-weight: 650; }
-.layer__live md-card p { font-size: 11px; line-height: 1.5; margin: 0; }
-.layer__live md-card md-button { margin-block-start: auto; }
+.layer__live awc-card strong { font-size: 19px; font-weight: 650; }
+.layer__live awc-card p { font-size: 11px; line-height: 1.5; margin: 0; }
+.layer__live awc-card awc-button { margin-block-start: auto; }
 .live-switch { display: flex; align-items: center; gap: 12px; padding: 8px; color: var(--md-sys-color-on-surface); font-size: 12px; }
 .selection-box { position: relative; border: 1.5px solid #5477e6; pointer-events: none; z-index: 100; min-inline-size: 0; min-block-size: 0; }
 .selection-box__size { position: absolute; inset-block-end: -22px; inset-inline-start: 50%; transform: translateX(-50%); background: #5477e6; color: #fff; white-space: nowrap; padding: 3px 6px; border-radius: 4px; font-size: 8px; font-variant-numeric: tabular-nums; }
@@ -2370,7 +2370,7 @@ a {
 .studio-inspector .inspector__title { display: flex; align-items: center; justify-content: space-between; margin: 0; font-size: 11px; font-weight: 650; color: var(--md-sys-color-on-surface); }
 .studio-inspector .inspector__title span { font-size: 9px; color: var(--md-sys-color-on-surface-variant); }
 .studio-inspector .inspector__grid { gap: 8px; }
-.studio-inspector md-number-field, .studio-inspector md-text-field, .studio-inspector md-select { min-inline-size: 0; inline-size: 100%; }
+.studio-inspector awc-number-field, .studio-inspector awc-text-field, .studio-inspector awc-select { min-inline-size: 0; inline-size: 100%; }
 .studio-tip, .studio-description { margin: 0; color: var(--md-sys-color-on-surface-variant); font-size: 10px; line-height: 1.65; }
 .studio-inspector-empty { display: flex; align-items: stretch; flex-direction: column; gap: 16px; padding-block-start: 28px; }
 .studio-inspector-empty > .material-symbols-outlined { display: grid; place-items: center; inline-size: 64px; block-size: 64px; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border-radius: 24px; margin: 0 auto; font-size: 30px; }
@@ -2380,8 +2380,8 @@ a {
 .studio-canvas-spec > span { color: var(--md-sys-color-on-surface-variant); }
 .studio-canvas-spec > code { max-inline-size: 130px; overflow-wrap: anywhere; text-align: end; }
 .studio-color-row { display: flex; align-items: center; gap: 8px; }
-.studio-color-row md-color-picker { flex: none; }
-.studio-color-row md-text-field { flex: 1; }
+.studio-color-row awc-color-picker { flex: none; }
+.studio-color-row awc-text-field { flex: 1; }
 .studio-swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
 .studio-swatches button { display: block; inline-size: 26px; block-size: 26px; padding: 0; border: 1px solid var(--md-sys-color-outline-variant); background: none; border-radius: 8px; cursor: pointer; }
 .studio-swatches button[aria-pressed='true'] { outline: 2px solid var(--md-sys-color-primary); outline-offset: 2px; }
@@ -2389,10 +2389,10 @@ a {
 .studio-range { display: grid; gap: 4px; }
 .studio-range > div { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--md-sys-color-on-surface-variant); }
 .studio-range > div strong { font-weight: 500; color: var(--md-sys-color-on-surface); }
-.studio-range md-slider { inline-size: 100%; }
+.studio-range awc-slider { inline-size: 100%; }
 .studio-toggle { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 11px; }
 .studio-arrange { display: flex; justify-content: space-between; gap: 0; }
-.studio-arrange md-icon-button { --md-icon-button-size: 32px; }
+.studio-arrange awc-icon-button { --md-icon-button-size: 32px; }
 .studio-code { white-space: pre-wrap; word-break: break-word; background: var(--md-sys-color-surface-container); border: 1px solid var(--md-sys-color-outline-variant); border-radius: 12px; padding: 14px; font-size: 10px; line-height: 1.7; margin: 0; color: var(--md-sys-color-on-surface); }
 .studio-history { padding: 0 20px 24px; gap: 8px; }
 .studio-history > .studio-tip { margin: 10px 0 14px; }
@@ -2470,14 +2470,14 @@ a {
   .studio-dialog[fullscreen] .studio-dialog__content { inline-size: 100%; }
 }
 .pictor-live-library { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.pictor-live-library > md-card { display: flex; flex-direction: column; gap: 13px; padding: 24px; border-radius: 20px; }
-.pictor-live-library > md-card > .material-symbols-outlined { color: var(--md-sys-color-primary); font-size: 30px; }
+.pictor-live-library > awc-card { display: flex; flex-direction: column; gap: 13px; padding: 24px; border-radius: 20px; }
+.pictor-live-library > awc-card > .material-symbols-outlined { color: var(--md-sys-color-primary); font-size: 30px; }
 .pictor-live-library h3 { margin: 0; font-size: 16px; font-weight: 600; }
 .pictor-live-library p { margin: 0 0 5px; font-size: 12px; line-height: 1.7; color: var(--md-sys-color-on-surface-variant); }
-.pictor-live-library md-button { margin-block-start: auto; align-self: flex-start; }
+.pictor-live-library awc-button { margin-block-start: auto; align-self: flex-start; }
 .pictor-library-filters { display: flex; gap: 14px; margin-block-end: 24px; }
-.pictor-library-filters > md-text-field { flex: 1; }
-.pictor-library-filters > md-select { inline-size: 220px; }
+.pictor-library-filters > awc-text-field { flex: 1; }
+.pictor-library-filters > awc-select { inline-size: 220px; }
 .pictor-library-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .pictor-library-card { padding: 0 !important; overflow: hidden; border-radius: 18px; }
 .pictor-library-preview { display: block; aspect-ratio: 3 / 2; background: var(--md-sys-color-surface-container); overflow: hidden; }
@@ -2502,7 +2502,7 @@ a {
 .pictor-project-banner > div > span:last-child { font-size: 11px; }
 .pictor-project-banner > img { inline-size: 240px; block-size: 220px; object-fit: contain; flex: none; }
 @media (max-width: 1000px) { .pictor-live-library, .pictor-library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pictor-asset-detail { grid-template-columns: 1fr; } }
-@media (max-width: 600px) { .pictor-live-library { grid-template-columns: 1fr; } .pictor-library-grid { gap: 12px; } .pictor-library-filters { flex-direction: column; } .pictor-library-filters > md-select { inline-size: 100%; } .pictor-project-banner { padding: 28px; } .pictor-project-banner > img { display: none; } .pictor-asset-detail__copy { padding: 28px; } }
+@media (max-width: 600px) { .pictor-live-library { grid-template-columns: 1fr; } .pictor-library-grid { gap: 12px; } .pictor-library-filters { flex-direction: column; } .pictor-library-filters > awc-select { inline-size: 100%; } .pictor-project-banner { padding: 28px; } .pictor-project-banner > img { display: none; } .pictor-asset-detail__copy { padding: 28px; } }
 
 .pictor-canvas .artboard[data-grid]::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 90; background-image: linear-gradient(to right, rgb(84 119 230 / 12%) 1px, transparent 1px), linear-gradient(to bottom, rgb(84 119 230 / 12%) 1px, transparent 1px); background-size: var(--cell) var(--cell); }
 .pictor-canvas .artboard:focus-visible { outline: 2px solid var(--md-sys-color-primary); outline-offset: 5px; }
@@ -2522,7 +2522,7 @@ a {
 
 /* Comfortable navigation and clear instructions in the editing workspace. */
 .studio-panel-tabs { display: block; inline-size: 100%; min-inline-size: 0; }
-.studio-panel-tabs md-tab { padding-inline: 10px; font-size: 13px; }
+.studio-panel-tabs awc-tab { padding-inline: 10px; font-size: 13px; }
 .studio-left-panel > .studio-panel-tabs { inline-size: calc(100% - 32px); margin: 0 16px 24px; }
 .studio-tool-hint { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; padding: 12px 20px; background: var(--md-sys-color-surface-container-low); border-block-start: 1px solid var(--md-sys-color-outline-variant); font-size: 12px; line-height: 1.6; }
 .studio-tool-hint strong { color: var(--md-sys-color-primary); font-weight: 600; }
@@ -2531,7 +2531,7 @@ a {
 .studio-panel-head > span { white-space: nowrap; font-size: 12px; }
 .studio-history > .studio-tip { margin: 10px 0 18px; font-size: 12px; }
 .studio-left-panel .studio-insert { padding-inline: 20px; }
-.studio-left-panel .studio-layers > md-text-field { inline-size: calc(100% - 32px); min-inline-size: 0; margin: 18px 16px 12px; }
+.studio-left-panel .studio-layers > awc-text-field { inline-size: calc(100% - 32px); min-inline-size: 0; margin: 18px 16px 12px; }
 .studio-layers .tree__row { min-block-size: 44px; font-size: 12px; }
 @media (max-width: 700px) {
   .studio-tool-hint { padding: 12px 16px; font-size: 11px; }

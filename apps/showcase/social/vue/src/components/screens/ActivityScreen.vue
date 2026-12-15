@@ -49,17 +49,17 @@ const markListeners = { mdClick: () => { allRead.value = true; } };
   >
     <template v-if="unread > 0" #aside><Count :value="unread" /></template>
     <template v-if="unread > 0" #actions>
-      <md-button v-awc="{ on: markListeners }" variant="text" size="sm" icon="done_all">
+      <awc-button v-awc="{ on: markListeners }" variant="text" size="sm" icon="done_all">
         {{ t('social.action.markAllRead') }}
-      </md-button>
+      </awc-button>
     </template>
     <template #skeleton><PanelSkeleton height="560px" :lines="10" /></template>
 
     <EmptyState v-if="groups.length === 0" :message="t('social.empty.activity')" />
     <Panel v-for="group in groups" :key="group.bucket" :title="t(group.labelKey)">
       <template #actions><Count :value="group.rows.length" /></template>
-      <md-list :label="t(group.labelKey)" interaction-mode="multi-action" list-style="segmented">
-        <md-list-item
+      <awc-list :label="t(group.labelKey)" interaction-mode="multi-action" list-style="segmented">
+        <awc-list-item
           v-for="row in group.rows"
           :key="row.activity.id"
           :data-unread="!row.activity.read && !allRead ? '' : undefined"
@@ -83,8 +83,8 @@ const markListeners = { mdClick: () => { allRead.value = true; } };
               <Media :media="row.post.media[0]" class-name="activity-thumb__img" />
             </Drill>
           </span>
-        </md-list-item>
-      </md-list>
+        </awc-list-item>
+      </awc-list>
     </Panel>
   </Screen>
 </template>

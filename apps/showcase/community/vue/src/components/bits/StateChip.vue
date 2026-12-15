@@ -14,7 +14,7 @@ const t = useT();
 </script>
 
 <template>
-  <md-chip
+  <awc-chip
     variant="assist"
     :appearance="props.appearance"
     :color="props.color"

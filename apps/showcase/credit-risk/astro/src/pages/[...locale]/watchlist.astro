@@ -32,14 +32,14 @@ const countTemplate = t('common.showing', { shown: '%shown%', total: signals.len
     })}
   >
     <Fragment slot="aside">
-      <md-chip
+      <awc-chip
         data-count
         data-count-template={countTemplate}
         variant="assist"
         appearance="filled"
         color="error"
         icon="crisis_alert"
-        label={t('common.showing', { shown: signals.length, total: signals.length })}></md-chip>
+        label={t('common.showing', { shown: signals.length, total: signals.length })}></awc-chip>
     </Fragment>
 
     <WatchlistScreen locale={locale} />

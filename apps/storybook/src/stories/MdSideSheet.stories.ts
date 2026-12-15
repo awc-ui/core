@@ -5,7 +5,7 @@ import { t } from '../i18n';
 
 const meta: Meta = {
   title: 'Containment/Side Sheet',
-  component: 'md-side-sheet',
+  component: 'awc-side-sheet',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -56,7 +56,7 @@ function getSheet(id: string): any {
  * never poke a pre-hydration host (its methods work but attribute reflection
  * and focus wiring aren't live yet). */
 type SheetEl = HTMLElement & { open: boolean; show(): Promise<void>; close(): Promise<void> };
-const getHydratedSheet = async (root: ParentNode, sel = 'md-side-sheet'): Promise<SheetEl> => {
+const getHydratedSheet = async (root: ParentNode, sel = 'awc-side-sheet'): Promise<SheetEl> => {
   const sheet = root.querySelector(sel) as SheetEl;
   await waitFor(() => expect(sheet.classList.contains('hydrated')).toBe(true));
   return sheet;
@@ -64,7 +64,7 @@ const getHydratedSheet = async (root: ParentNode, sel = 'md-side-sheet'): Promis
 const part = (sheet: SheetEl, name: string) =>
   sheet.shadowRoot!.querySelector(`[part="${name}"]`) as HTMLElement | null;
 const closeButton = (sheet: SheetEl) =>
-  sheet.shadowRoot!.querySelector('[part="close"] md-icon-button') as HTMLElement;
+  sheet.shadowRoot!.querySelector('[part="close"] awc-icon-button') as HTMLElement;
 const click = (el: Element) =>
   el.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true }));
 
@@ -72,10 +72,10 @@ const click = (el: Element) =>
 
 export const Playground: Story = {
   render: (args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getSheet('pg-sheet')?.show()}>
+    <awc-button variant="filled" @click=${() => getSheet('pg-sheet')?.show()}>
       ${t(globals.locale, 'sideSheet.openSideSheet')}
-    </md-button>
-    <md-side-sheet
+    </awc-button>
+    <awc-side-sheet
       id="pg-sheet"
       variant=${args.variant}
       side=${args.side}
@@ -90,7 +90,7 @@ export const Playground: Story = {
       <p>${t(globals.locale, 'sideSheet.playgroundBody')}</p>
       <p>${t(globals.locale, 'sideSheet.scrollDown')}</p>
       <p style="margin-top: 200px;">${t(globals.locale, 'sideSheet.moreBelow')}</p>
-    </md-side-sheet>
+    </awc-side-sheet>
   `,
 };
 
@@ -103,9 +103,9 @@ export const Standard: Story = {
         <h3 style="margin: 0 0 8px;">${t(globals.locale, 'sideSheet.mainContent')}</h3>
         <p>${t(globals.locale, 'sideSheet.standardInline')}</p>
       </main>
-      <md-side-sheet ?open=${viewMode !== 'docs'} variant="standard" headline=${t(globals.locale, 'sideSheet.filters')}>
+      <awc-side-sheet ?open=${viewMode !== 'docs'} variant="standard" headline=${t(globals.locale, 'sideSheet.filters')}>
         <p>${t(globals.locale, 'sideSheet.filterByCategory')}</p>
-      </md-side-sheet>
+      </awc-side-sheet>
     </div>
   `,
   /** Standard sheet ships open and inline (no scrim); its close button flips
@@ -172,20 +172,20 @@ export const Standard: Story = {
 
 export const Modal: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getSheet('modal-sheet')?.show()}>
+    <awc-button variant="filled" @click=${() => getSheet('modal-sheet')?.show()}>
       ${t(globals.locale, 'sideSheet.openModalSheet')}
-    </md-button>
-    <md-side-sheet id="modal-sheet" variant="modal" headline=${t(globals.locale, 'sideSheet.details')}>
+    </awc-button>
+    <awc-side-sheet id="modal-sheet" variant="modal" headline=${t(globals.locale, 'sideSheet.details')}>
       <p>${t(globals.locale, 'sideSheet.modalBody')}</p>
       <p>${t(globals.locale, 'sideSheet.scrimOrEscape')}</p>
-    </md-side-sheet>
+    </awc-side-sheet>
   `,
   /** Trigger opens the modal (dialog role, focus enters); a content click is
    *  ignored (scrim-scoped); the scrim dismisses and restores focus to the
    *  trigger. */
   play: async ({ canvasElement, step }) => {
     const sheet = await getHydratedSheet(canvasElement);
-    const trigger = canvasElement.querySelector('md-button') as HTMLElement;
+    const trigger = canvasElement.querySelector('awc-button') as HTMLElement;
 
     await step('Trigger opens the modal — dialog role, focus enters the sheet', async () => {
       let opened = false;
@@ -248,19 +248,19 @@ export const Modal: Story = {
 
 export const ModalWithBack: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getSheet('back-sheet')?.show()}>
+    <awc-button variant="filled" @click=${() => getSheet('back-sheet')?.show()}>
       ${t(globals.locale, 'sideSheet.openWithBack')}
-    </md-button>
-    <md-side-sheet id="back-sheet" variant="modal" show-back headline=${t(globals.locale, 'sideSheet.subcategory')}>
+    </awc-button>
+    <awc-side-sheet id="back-sheet" variant="modal" show-back headline=${t(globals.locale, 'sideSheet.subcategory')}>
       <p>${t(globals.locale, 'sideSheet.backNavBody')}</p>
-    </md-side-sheet>
+    </awc-side-sheet>
   `,
   /** Opening a modal locks page scroll and stores focus; the back button is
    *  event-only; the focusin trap yanks stray focus back; Escape dismisses via
    *  mdCancel, unlocks scroll, and restores focus to the trigger. */
   play: async ({ canvasElement, step }) => {
     const sheet = await getHydratedSheet(canvasElement);
-    const trigger = canvasElement.querySelector('md-button') as HTMLElement;
+    const trigger = canvasElement.querySelector('awc-button') as HTMLElement;
 
     await step('Trigger opens modal — locks body scroll, focus enters the sheet', async () => {
       let opened = false;
@@ -280,7 +280,7 @@ export const ModalWithBack: Story = {
     });
 
     await step('Back button emits mdBack but does NOT close (navigation-only)', async () => {
-      const backBtn = sheet.shadowRoot!.querySelector('.md-side-sheet__back md-icon-button') as HTMLElement;
+      const backBtn = sheet.shadowRoot!.querySelector('.md-side-sheet__back awc-icon-button') as HTMLElement;
       await waitFor(() => expect(backBtn.classList.contains('hydrated')).toBe(true));
       let backFired = false;
       sheet.addEventListener('mdBack', () => { backFired = true; }, { once: true });
@@ -324,12 +324,12 @@ export const ModalWithBack: Story = {
 
 export const Detached: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getSheet('detached-sheet')?.show()}>
+    <awc-button variant="filled" @click=${() => getSheet('detached-sheet')?.show()}>
       ${t(globals.locale, 'sideSheet.openDetached')}
-    </md-button>
-    <md-side-sheet id="detached-sheet" variant="modal" detached headline=${t(globals.locale, 'sideSheet.options')}>
+    </awc-button>
+    <awc-side-sheet id="detached-sheet" variant="modal" detached headline=${t(globals.locale, 'sideSheet.options')}>
       <p>${t(globals.locale, 'sideSheet.detachedBody')}</p>
-    </md-side-sheet>
+    </awc-side-sheet>
   `,
 };
 
@@ -337,12 +337,12 @@ export const Detached: Story = {
 
 export const StartSide: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getSheet('start-sheet')?.show()}>
+    <awc-button variant="filled" @click=${() => getSheet('start-sheet')?.show()}>
       ${t(globals.locale, 'sideSheet.openStartSide')}
-    </md-button>
-    <md-side-sheet id="start-sheet" variant="modal" side="start" headline=${t(globals.locale, 'sideSheet.navigation')}>
+    </awc-button>
+    <awc-side-sheet id="start-sheet" variant="modal" side="start" headline=${t(globals.locale, 'sideSheet.navigation')}>
       <p>${t(globals.locale, 'sideSheet.startSideBody')}</p>
-    </md-side-sheet>
+    </awc-side-sheet>
   `,
 };
 
@@ -350,18 +350,18 @@ export const StartSide: Story = {
 
 export const WithActions: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getSheet('actions-sheet')?.show()}>
+    <awc-button variant="filled" @click=${() => getSheet('actions-sheet')?.show()}>
       ${t(globals.locale, 'sideSheet.openWithActions')}
-    </md-button>
-    <md-side-sheet id="actions-sheet" variant="modal" headline=${t(globals.locale, 'sideSheet.filters')} bottom-divider>
+    </awc-button>
+    <awc-side-sheet id="actions-sheet" variant="modal" headline=${t(globals.locale, 'sideSheet.filters')} bottom-divider>
       <p>${t(globals.locale, 'sideSheet.selectFilters')}</p>
-      <md-button slot="actions" variant="filled" @click=${() => getSheet('actions-sheet')?.close()}>
+      <awc-button slot="actions" variant="filled" @click=${() => getSheet('actions-sheet')?.close()}>
         ${t(globals.locale, 'sideSheet.apply')}
-      </md-button>
-      <md-button slot="actions" variant="text" @click=${() => getSheet('actions-sheet')?.close()}>
+      </awc-button>
+      <awc-button slot="actions" variant="text" @click=${() => getSheet('actions-sheet')?.close()}>
         ${t(globals.locale, 'sideSheet.reset')}
-      </md-button>
-    </md-side-sheet>
+      </awc-button>
+    </awc-side-sheet>
   `,
 };
 
@@ -369,15 +369,15 @@ export const WithActions: Story = {
 
 export const WithDividers: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getSheet('divider-sheet')?.show()}>
+    <awc-button variant="filled" @click=${() => getSheet('divider-sheet')?.show()}>
       ${t(globals.locale, 'sideSheet.openWithDividers')}
-    </md-button>
-    <md-side-sheet id="divider-sheet" variant="modal" headline=${t(globals.locale, 'settings')} top-divider bottom-divider>
+    </awc-button>
+    <awc-side-sheet id="divider-sheet" variant="modal" headline=${t(globals.locale, 'settings')} top-divider bottom-divider>
       <p>${t(globals.locale, 'sideSheet.bothDividers')}</p>
-      <md-button slot="actions" variant="filled" @click=${() => getSheet('divider-sheet')?.close()}>
+      <awc-button slot="actions" variant="filled" @click=${() => getSheet('divider-sheet')?.close()}>
         ${t(globals.locale, 'save')}
-      </md-button>
-    </md-side-sheet>
+      </awc-button>
+    </awc-side-sheet>
   `,
 };
 
@@ -386,9 +386,9 @@ export const WithDividers: Story = {
 export const StandardStart: Story = {
   render: (_args, { globals, viewMode }) => html`
     <div style="display: flex; height: 400px; border: 1px solid var(--md-sys-color-outline-variant, #ccc); border-radius: 12px; overflow: hidden;">
-      <md-side-sheet ?open=${viewMode !== 'docs'} variant="standard" side="start" headline=${t(globals.locale, 'sideSheet.sidebar')}>
+      <awc-side-sheet ?open=${viewMode !== 'docs'} variant="standard" side="start" headline=${t(globals.locale, 'sideSheet.sidebar')}>
         <p>${t(globals.locale, 'sideSheet.startSideStandard')}</p>
-      </md-side-sheet>
+      </awc-side-sheet>
       <main style="flex: 1; padding: 24px;">
         <h3 style="margin: 0 0 8px;">${t(globals.locale, 'sideSheet.mainContent')}</h3>
         <p>${t(globals.locale, 'sideSheet.standardSitsStart')}</p>
@@ -402,12 +402,12 @@ export const StandardStart: Story = {
 export const RTL: Story = {
   render: () => html`
     <div dir="rtl">
-      <md-button variant="filled" @click=${() => getSheet('rtl-sheet')?.show()}>
+      <awc-button variant="filled" @click=${() => getSheet('rtl-sheet')?.show()}>
         فتح الورقة الجانبية
-      </md-button>
-      <md-side-sheet id="rtl-sheet" variant="modal" headline="تفاصيل">
+      </awc-button>
+      <awc-side-sheet id="rtl-sheet" variant="modal" headline="تفاصيل">
         <p>هذه ورقة جانبية في وضع RTL. تنزلق من الحافة اليسرى.</p>
-      </md-side-sheet>
+      </awc-side-sheet>
     </div>
   `,
 };
@@ -443,42 +443,42 @@ export const Localization: Story = {
         <!-- English (LTR) -->
         <div>
           <p class="locale-label">English (LTR)</p>
-          <md-button variant="filled" @click=${() => getSheet('loc-en')?.show()}>
+          <awc-button variant="filled" @click=${() => getSheet('loc-en')?.show()}>
             Open Filters
-          </md-button>
+          </awc-button>
         </div>
 
         <!-- French (LTR) -->
         <div>
           <p class="locale-label">French (LTR)</p>
-          <md-button variant="filled" @click=${() => getSheet('loc-fr')?.show()}>
+          <awc-button variant="filled" @click=${() => getSheet('loc-fr')?.show()}>
             Ouvrir les filtres
-          </md-button>
+          </awc-button>
         </div>
 
         <!-- German (LTR) -->
         <div>
           <p class="locale-label">German (LTR)</p>
-          <md-button variant="filled" @click=${() => getSheet('loc-de')?.show()}>
+          <awc-button variant="filled" @click=${() => getSheet('loc-de')?.show()}>
             Filter öffnen
-          </md-button>
+          </awc-button>
         </div>
 
         <!-- Japanese (LTR) -->
         <div>
           <p class="locale-label">Japanese (LTR)</p>
-          <md-button variant="filled" @click=${() => getSheet('loc-ja')?.show()}>
+          <awc-button variant="filled" @click=${() => getSheet('loc-ja')?.show()}>
             フィルターを開く
-          </md-button>
+          </awc-button>
         </div>
 
         <!-- Arabic (RTL) -->
         <div>
           <p class="locale-label">Arabic (RTL)</p>
           <div dir="rtl">
-            <md-button variant="filled" @click=${() => getSheet('loc-ar')?.show()}>
+            <awc-button variant="filled" @click=${() => getSheet('loc-ar')?.show()}>
               فتح الفلاتر
-            </md-button>
+            </awc-button>
           </div>
         </div>
 
@@ -486,97 +486,97 @@ export const Localization: Story = {
         <div>
           <p class="locale-label">Hebrew (RTL)</p>
           <div dir="rtl">
-            <md-button variant="filled" @click=${() => getSheet('loc-he')?.show()}>
+            <awc-button variant="filled" @click=${() => getSheet('loc-he')?.show()}>
               פתח מסננים
-            </md-button>
+            </awc-button>
           </div>
         </div>
       </div>
     </div>
 
     <!-- English -->
-    <md-side-sheet id="loc-en" variant="modal" headline="Filters" bottom-divider>
+    <awc-side-sheet id="loc-en" variant="modal" headline="Filters" bottom-divider>
       <div style="display: flex; flex-direction: column; gap: 12px;">
         <p style="margin: 0; font: 400 14px/20px Roboto, sans-serif;">Narrow your results by applying one or more filters below.</p>
-        <md-divider></md-divider>
+        <awc-divider></awc-divider>
         <label style="font-weight: 500;">Category</label>
-        <md-chip>Electronics</md-chip>
-        <md-chip>Clothing</md-chip>
-        <md-chip>Books</md-chip>
+        <awc-chip>Electronics</awc-chip>
+        <awc-chip>Clothing</awc-chip>
+        <awc-chip>Books</awc-chip>
       </div>
-      <md-button slot="actions" variant="filled" @click=${() => getSheet('loc-en')?.close()}>Apply</md-button>
-      <md-button slot="actions" variant="text"   @click=${() => getSheet('loc-en')?.close()}>Clear all</md-button>
-    </md-side-sheet>
+      <awc-button slot="actions" variant="filled" @click=${() => getSheet('loc-en')?.close()}>Apply</awc-button>
+      <awc-button slot="actions" variant="text"   @click=${() => getSheet('loc-en')?.close()}>Clear all</awc-button>
+    </awc-side-sheet>
 
     <!-- French -->
-    <md-side-sheet id="loc-fr" variant="modal" headline="Filtres" bottom-divider>
+    <awc-side-sheet id="loc-fr" variant="modal" headline="Filtres" bottom-divider>
       <div style="display: flex; flex-direction: column; gap: 12px;">
         <p style="margin: 0; font: 400 14px/20px Roboto, sans-serif;">Affinez vos résultats en appliquant un ou plusieurs filtres.</p>
-        <md-divider></md-divider>
+        <awc-divider></awc-divider>
         <label style="font-weight: 500;">Catégorie</label>
-        <md-chip>Électronique</md-chip>
-        <md-chip>Vêtements</md-chip>
-        <md-chip>Livres</md-chip>
+        <awc-chip>Électronique</awc-chip>
+        <awc-chip>Vêtements</awc-chip>
+        <awc-chip>Livres</awc-chip>
       </div>
-      <md-button slot="actions" variant="filled" @click=${() => getSheet('loc-fr')?.close()}>Appliquer</md-button>
-      <md-button slot="actions" variant="text"   @click=${() => getSheet('loc-fr')?.close()}>Tout effacer</md-button>
-    </md-side-sheet>
+      <awc-button slot="actions" variant="filled" @click=${() => getSheet('loc-fr')?.close()}>Appliquer</awc-button>
+      <awc-button slot="actions" variant="text"   @click=${() => getSheet('loc-fr')?.close()}>Tout effacer</awc-button>
+    </awc-side-sheet>
 
     <!-- German -->
-    <md-side-sheet id="loc-de" variant="modal" headline="Filter" bottom-divider>
+    <awc-side-sheet id="loc-de" variant="modal" headline="Filter" bottom-divider>
       <div style="display: flex; flex-direction: column; gap: 12px;">
         <p style="margin: 0; font: 400 14px/20px Roboto, sans-serif;">Grenzen Sie Ihre Ergebnisse durch einen oder mehrere Filter ein.</p>
-        <md-divider></md-divider>
+        <awc-divider></awc-divider>
         <label style="font-weight: 500;">Kategorie</label>
-        <md-chip>Elektronik</md-chip>
-        <md-chip>Kleidung</md-chip>
-        <md-chip>Bücher</md-chip>
+        <awc-chip>Elektronik</awc-chip>
+        <awc-chip>Kleidung</awc-chip>
+        <awc-chip>Bücher</awc-chip>
       </div>
-      <md-button slot="actions" variant="filled" @click=${() => getSheet('loc-de')?.close()}>Anwenden</md-button>
-      <md-button slot="actions" variant="text"   @click=${() => getSheet('loc-de')?.close()}>Alles löschen</md-button>
-    </md-side-sheet>
+      <awc-button slot="actions" variant="filled" @click=${() => getSheet('loc-de')?.close()}>Anwenden</awc-button>
+      <awc-button slot="actions" variant="text"   @click=${() => getSheet('loc-de')?.close()}>Alles löschen</awc-button>
+    </awc-side-sheet>
 
     <!-- Japanese -->
-    <md-side-sheet id="loc-ja" variant="modal" headline="フィルター" bottom-divider>
+    <awc-side-sheet id="loc-ja" variant="modal" headline="フィルター" bottom-divider>
       <div style="display: flex; flex-direction: column; gap: 12px;">
         <p style="margin: 0; font: 400 14px/20px Roboto, sans-serif;">1つ以上のフィルターを適用して結果を絞り込んでください。</p>
-        <md-divider></md-divider>
+        <awc-divider></awc-divider>
         <label style="font-weight: 500;">カテゴリー</label>
-        <md-chip>電子機器</md-chip>
-        <md-chip>衣類</md-chip>
-        <md-chip>書籍</md-chip>
+        <awc-chip>電子機器</awc-chip>
+        <awc-chip>衣類</awc-chip>
+        <awc-chip>書籍</awc-chip>
       </div>
-      <md-button slot="actions" variant="filled" @click=${() => getSheet('loc-ja')?.close()}>適用</md-button>
-      <md-button slot="actions" variant="text"   @click=${() => getSheet('loc-ja')?.close()}>すべてクリア</md-button>
-    </md-side-sheet>
+      <awc-button slot="actions" variant="filled" @click=${() => getSheet('loc-ja')?.close()}>適用</awc-button>
+      <awc-button slot="actions" variant="text"   @click=${() => getSheet('loc-ja')?.close()}>すべてクリア</awc-button>
+    </awc-side-sheet>
 
     <!-- Arabic (RTL) -->
-    <md-side-sheet id="loc-ar" variant="modal" side="start" headline="الفلاتر" bottom-divider>
+    <awc-side-sheet id="loc-ar" variant="modal" side="start" headline="الفلاتر" bottom-divider>
       <div dir="rtl" style="display: flex; flex-direction: column; gap: 12px;">
         <p style="margin: 0; font: 400 14px/20px Roboto, sans-serif;">قم بتضييق نتائجك من خلال تطبيق فلتر واحد أو أكثر.</p>
-        <md-divider></md-divider>
+        <awc-divider></awc-divider>
         <label style="font-weight: 500;">الفئة</label>
-        <md-chip>إلكترونيات</md-chip>
-        <md-chip>ملابس</md-chip>
-        <md-chip>كتب</md-chip>
+        <awc-chip>إلكترونيات</awc-chip>
+        <awc-chip>ملابس</awc-chip>
+        <awc-chip>كتب</awc-chip>
       </div>
-      <md-button slot="actions" variant="filled" @click=${() => getSheet('loc-ar')?.close()}>تطبيق</md-button>
-      <md-button slot="actions" variant="text"   @click=${() => getSheet('loc-ar')?.close()}>مسح الكل</md-button>
-    </md-side-sheet>
+      <awc-button slot="actions" variant="filled" @click=${() => getSheet('loc-ar')?.close()}>تطبيق</awc-button>
+      <awc-button slot="actions" variant="text"   @click=${() => getSheet('loc-ar')?.close()}>مسح الكل</awc-button>
+    </awc-side-sheet>
 
     <!-- Hebrew (RTL) -->
-    <md-side-sheet id="loc-he" variant="modal" side="start" headline="סינונים" bottom-divider>
+    <awc-side-sheet id="loc-he" variant="modal" side="start" headline="סינונים" bottom-divider>
       <div dir="rtl" style="display: flex; flex-direction: column; gap: 12px;">
         <p style="margin: 0; font: 400 14px/20px Roboto, sans-serif;">צמצם את התוצאות על ידי החלת מסנן אחד או יותר.</p>
-        <md-divider></md-divider>
+        <awc-divider></awc-divider>
         <label style="font-weight: 500;">קטגוריה</label>
-        <md-chip>אלקטרוניקה</md-chip>
-        <md-chip>ביגוד</md-chip>
-        <md-chip>ספרים</md-chip>
+        <awc-chip>אלקטרוניקה</awc-chip>
+        <awc-chip>ביגוד</awc-chip>
+        <awc-chip>ספרים</awc-chip>
       </div>
-      <md-button slot="actions" variant="filled" @click=${() => getSheet('loc-he')?.close()}>החל</md-button>
-      <md-button slot="actions" variant="text"   @click=${() => getSheet('loc-he')?.close()}>נקה הכל</md-button>
-    </md-side-sheet>
+      <awc-button slot="actions" variant="filled" @click=${() => getSheet('loc-he')?.close()}>החל</awc-button>
+      <awc-button slot="actions" variant="text"   @click=${() => getSheet('loc-he')?.close()}>נקה הכל</awc-button>
+    </awc-side-sheet>
   `,
 };
 
@@ -585,12 +585,12 @@ export const Localization: Story = {
 export const DarkTheme: Story = {
   render: (_args, { globals }) => html`
     <div data-theme="dark" style="background: var(--md-sys-color-surface); padding: 24px; border-radius: 16px;">
-      <md-button variant="filled" @click=${() => getSheet('dark-sheet')?.show()}>
+      <awc-button variant="filled" @click=${() => getSheet('dark-sheet')?.show()}>
         ${t(globals.locale, 'sideSheet.openInDarkTheme')}
-      </md-button>
-      <md-side-sheet id="dark-sheet" variant="modal" headline=${t(globals.locale, 'sideSheet.darkSheet')}>
+      </awc-button>
+      <awc-side-sheet id="dark-sheet" variant="modal" headline=${t(globals.locale, 'sideSheet.darkSheet')}>
         <p>${t(globals.locale, 'sideSheet.darkThemeBody')}</p>
-      </md-side-sheet>
+      </awc-side-sheet>
     </div>
   `,
 };
@@ -682,15 +682,15 @@ export const Customization: Story = {
         <div class="cust-row">
           <div>
             <p class="cust-label">Primary container</p>
-            <md-button variant="tonal" @click=${() => getSheet('c-primary')?.show()}>Open</md-button>
+            <awc-button variant="tonal" @click=${() => getSheet('c-primary')?.show()}>Open</awc-button>
           </div>
           <div>
             <p class="cust-label">Error container</p>
-            <md-button variant="tonal" @click=${() => getSheet('c-error')?.show()}>Open</md-button>
+            <awc-button variant="tonal" @click=${() => getSheet('c-error')?.show()}>Open</awc-button>
           </div>
           <div>
             <p class="cust-label">Dark brand</p>
-            <md-button variant="filled" @click=${() => getSheet('c-brand')?.show()}>Open</md-button>
+            <awc-button variant="filled" @click=${() => getSheet('c-brand')?.show()}>Open</awc-button>
           </div>
         </div>
       </div>
@@ -701,15 +701,15 @@ export const Customization: Story = {
         <div class="cust-row">
           <div>
             <p class="cust-label">Narrow (240 px)</p>
-            <md-button variant="outlined" @click=${() => getSheet('c-narrow')?.show()}>Open</md-button>
+            <awc-button variant="outlined" @click=${() => getSheet('c-narrow')?.show()}>Open</awc-button>
           </div>
           <div>
             <p class="cust-label">Default (360 px)</p>
-            <md-button variant="outlined" @click=${() => getSheet('c-default-w')?.show()}>Open</md-button>
+            <awc-button variant="outlined" @click=${() => getSheet('c-default-w')?.show()}>Open</awc-button>
           </div>
           <div>
             <p class="cust-label">Wide (520 px)</p>
-            <md-button variant="outlined" @click=${() => getSheet('c-wide')?.show()}>Open</md-button>
+            <awc-button variant="outlined" @click=${() => getSheet('c-wide')?.show()}>Open</awc-button>
           </div>
         </div>
       </div>
@@ -720,11 +720,11 @@ export const Customization: Story = {
         <div class="cust-row">
           <div>
             <p class="cust-label">Sharp corners (detached)</p>
-            <md-button variant="outlined" @click=${() => getSheet('c-sharp')?.show()}>Open</md-button>
+            <awc-button variant="outlined" @click=${() => getSheet('c-sharp')?.show()}>Open</awc-button>
           </div>
           <div>
             <p class="cust-label">Tinted scrim</p>
-            <md-button variant="outlined" @click=${() => getSheet('c-scrim')?.show()}>Open</md-button>
+            <awc-button variant="outlined" @click=${() => getSheet('c-scrim')?.show()}>Open</awc-button>
           </div>
         </div>
       </div>
@@ -735,45 +735,45 @@ export const Customization: Story = {
         <div class="cust-row">
           <div>
             <p class="cust-label">Gradient header, styled actions</p>
-            <md-button variant="tonal" @click=${() => getSheet('c-parts')?.show()}>Open</md-button>
+            <awc-button variant="tonal" @click=${() => getSheet('c-parts')?.show()}>Open</awc-button>
           </div>
         </div>
       </div>
     </div>
 
     <!-- Primary container sheet -->
-    <md-side-sheet id="c-primary" variant="modal" headline="Primary Style"
+    <awc-side-sheet id="c-primary" variant="modal" headline="Primary Style"
         top-divider bottom-divider class="sheet-primary">
       <p>Container background uses <code>--md-side-sheet-container-color</code> set to <code>primary-container</code>. Headline, body, and icon colours all follow the same on-primary-container token.</p>
-      <md-button slot="actions" variant="filled" @click=${() => getSheet('c-primary')?.close()}>Confirm</md-button>
-      <md-button slot="actions" variant="text"   @click=${() => getSheet('c-primary')?.close()}>Cancel</md-button>
-    </md-side-sheet>
+      <awc-button slot="actions" variant="filled" @click=${() => getSheet('c-primary')?.close()}>Confirm</awc-button>
+      <awc-button slot="actions" variant="text"   @click=${() => getSheet('c-primary')?.close()}>Cancel</awc-button>
+    </awc-side-sheet>
 
     <!-- Error container sheet -->
-    <md-side-sheet id="c-error" variant="modal" headline="Destructive Action"
+    <awc-side-sheet id="c-error" variant="modal" headline="Destructive Action"
         top-divider bottom-divider class="sheet-error">
       <p>Error-container tint signals a destructive or critical action. All tokens use the M3 error role colours.</p>
-      <md-button slot="actions" variant="filled" @click=${() => getSheet('c-error')?.close()}>Delete</md-button>
-      <md-button slot="actions" variant="text"   @click=${() => getSheet('c-error')?.close()}>Cancel</md-button>
-    </md-side-sheet>
+      <awc-button slot="actions" variant="filled" @click=${() => getSheet('c-error')?.close()}>Delete</awc-button>
+      <awc-button slot="actions" variant="text"   @click=${() => getSheet('c-error')?.close()}>Cancel</awc-button>
+    </awc-side-sheet>
 
     <!-- Dark brand sheet -->
-    <md-side-sheet id="c-brand" variant="modal" headline="Branded" class="sheet-brand" top-divider>
+    <awc-side-sheet id="c-brand" variant="modal" headline="Branded" class="sheet-brand" top-divider>
       <p>Fully custom palette via <code>--md-side-sheet-container-color</code>, <code>--md-side-sheet-headline-color</code>, and a tinted <code>--md-side-sheet-scrim-color</code>.</p>
-    </md-side-sheet>
+    </awc-side-sheet>
 
     <!-- Narrow sheet -->
-    <md-side-sheet id="c-narrow" variant="modal" headline="Compact" class="sheet-narrow">
+    <awc-side-sheet id="c-narrow" variant="modal" headline="Compact" class="sheet-narrow">
       <p>240 px width — useful for a slim navigation rail or a minimal tool panel.</p>
-    </md-side-sheet>
+    </awc-side-sheet>
 
     <!-- Default width sheet -->
-    <md-side-sheet id="c-default-w" variant="modal" headline="Default width">
+    <awc-side-sheet id="c-default-w" variant="modal" headline="Default width">
       <p>360 px — the M3 spec default for side sheets.</p>
-    </md-side-sheet>
+    </awc-side-sheet>
 
     <!-- Wide sheet -->
-    <md-side-sheet id="c-wide" variant="modal" headline="Wide panel" class="sheet-wide" top-divider>
+    <awc-side-sheet id="c-wide" variant="modal" headline="Wide panel" class="sheet-wide" top-divider>
       <p>520 px — suits rich detail views, code panels, or data tables that need more horizontal room.</p>
       <pre style="margin-top:12px; padding:16px; border-radius:12px;
            background:var(--md-sys-color-surface-container,#F3EDF7);
@@ -781,20 +781,20 @@ export const Customization: Story = {
 const total = items.reduce((sum, item) => {
   return sum + item.price * item.qty;
 }, 0);</pre>
-    </md-side-sheet>
+    </awc-side-sheet>
 
     <!-- Sharp detached sheet -->
-    <md-side-sheet id="c-sharp" variant="modal" detached headline="Sharp corners" class="sheet-sharp">
+    <awc-side-sheet id="c-sharp" variant="modal" detached headline="Sharp corners" class="sheet-sharp">
       <p><code>--md-side-sheet-container-shape: 4px</code> overrides the detached default (16 dp) with sharp corners.</p>
-    </md-side-sheet>
+    </awc-side-sheet>
 
     <!-- Tinted scrim sheet -->
-    <md-side-sheet id="c-scrim" variant="modal" headline="Tinted scrim" class="sheet-scrim">
+    <awc-side-sheet id="c-scrim" variant="modal" headline="Tinted scrim" class="sheet-scrim">
       <p><code>--md-side-sheet-scrim-color</code> set to <code>rgba(103, 80, 164, 0.45)</code> — a primary-tinted scrim instead of the default neutral.</p>
-    </md-side-sheet>
+    </awc-side-sheet>
 
     <!-- ::part() sheet -->
-    <md-side-sheet id="c-parts" variant="modal" headline="Theme Editor"
+    <awc-side-sheet id="c-parts" variant="modal" headline="Theme Editor"
         top-divider bottom-divider class="sheet-parts">
       <p>Styled exclusively with <code>::part()</code> selectors — no token overrides.</p>
       <ul style="margin:12px 0 0; padding-inline-start:20px; line-height:1.8;">
@@ -803,9 +803,9 @@ const total = items.reduce((sum, item) => {
         <li><code>::part(content)</code> — lowest-surface background</li>
         <li><code>::part(actions)</code> — surface-container + primary top border</li>
       </ul>
-      <md-button slot="actions" variant="filled" @click=${() => getSheet('c-parts')?.close()}>Apply</md-button>
-      <md-button slot="actions" variant="text"   @click=${() => getSheet('c-parts')?.close()}>Discard</md-button>
-    </md-side-sheet>
+      <awc-button slot="actions" variant="filled" @click=${() => getSheet('c-parts')?.close()}>Apply</awc-button>
+      <awc-button slot="actions" variant="text"   @click=${() => getSheet('c-parts')?.close()}>Discard</awc-button>
+    </awc-side-sheet>
   `,
 };
 
@@ -825,12 +825,12 @@ export const CSSParts: Story = {
         background-color: rgba(103, 80, 164, 0.08);
       }
     </style>
-    <md-button variant="filled" @click=${() => getSheet('parts-sheet')?.show()}>
+    <awc-button variant="filled" @click=${() => getSheet('parts-sheet')?.show()}>
       Open Parts Demo
-    </md-button>
-    <md-side-sheet id="parts-sheet" variant="modal" headline="Styled Parts" class="parts-demo" top-divider>
+    </awc-button>
+    <awc-side-sheet id="parts-sheet" variant="modal" headline="Styled Parts" class="parts-demo" top-divider>
       <p>This sheet uses ::part() selectors for custom styling.</p>
-    </md-side-sheet>
+    </awc-side-sheet>
   `,
 };
 
@@ -838,14 +838,14 @@ export const CSSParts: Story = {
 
 export const ScrollableContent: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getSheet('scroll-sheet')?.show()}>
+    <awc-button variant="filled" @click=${() => getSheet('scroll-sheet')?.show()}>
       ${t(globals.locale, 'sideSheet.openScrollableSheet')}
-    </md-button>
-    <md-side-sheet id="scroll-sheet" variant="modal" headline=${t(globals.locale, 'sideSheet.longContent')} top-divider>
+    </awc-button>
+    <awc-side-sheet id="scroll-sheet" variant="modal" headline=${t(globals.locale, 'sideSheet.longContent')} top-divider>
       ${Array.from({ length: 30 }, (_, i) => html`
         <p>Paragraph ${i + 1} — Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
       `)}
-    </md-side-sheet>
+    </awc-side-sheet>
   `,
 };
 
@@ -853,39 +853,39 @@ export const ScrollableContent: Story = {
 
 export const FilterPanel: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getSheet('filter-sheet')?.show()}>
+    <awc-button variant="filled" @click=${() => getSheet('filter-sheet')?.show()}>
       ${t(globals.locale, 'sideSheet.openFilters')}
-    </md-button>
-    <md-side-sheet id="filter-sheet" variant="modal" headline=${t(globals.locale, 'sideSheet.filters')} bottom-divider>
+    </awc-button>
+    <awc-side-sheet id="filter-sheet" variant="modal" headline=${t(globals.locale, 'sideSheet.filters')} bottom-divider>
       <div style="display: flex; flex-direction: column; gap: 16px;">
         <div>
           <label style="display: block; margin-bottom: 8px; font-weight: 500;">${t(globals.locale, 'sideSheet.category')}</label>
-          <md-chip>${t(globals.locale, 'sideSheet.electronics')}</md-chip>
-          <md-chip>${t(globals.locale, 'sideSheet.clothing')}</md-chip>
-          <md-chip>${t(globals.locale, 'sideSheet.books')}</md-chip>
+          <awc-chip>${t(globals.locale, 'sideSheet.electronics')}</awc-chip>
+          <awc-chip>${t(globals.locale, 'sideSheet.clothing')}</awc-chip>
+          <awc-chip>${t(globals.locale, 'sideSheet.books')}</awc-chip>
         </div>
-        <md-divider></md-divider>
+        <awc-divider></awc-divider>
         <div>
           <label style="display: block; margin-bottom: 8px; font-weight: 500;">${t(globals.locale, 'sideSheet.priceRange')}</label>
-          <md-slider min="0" max="500" value="250" value-indicator></md-slider>
+          <awc-slider min="0" max="500" value="250" value-indicator></awc-slider>
         </div>
-        <md-divider></md-divider>
+        <awc-divider></awc-divider>
         <div>
           <label style="display: block; margin-bottom: 8px; font-weight: 500;">${t(globals.locale, 'sideSheet.availability')}</label>
           <div style="display: flex; flex-direction: column; gap: 8px;">
-            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;"><md-checkbox aria-label=${t(globals.locale, 'sideSheet.inStock')}></md-checkbox>${t(globals.locale, 'sideSheet.inStock')}</label>
-            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;"><md-checkbox aria-label=${t(globals.locale, 'sideSheet.preOrder')}></md-checkbox>${t(globals.locale, 'sideSheet.preOrder')}</label>
-            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;"><md-checkbox aria-label=${t(globals.locale, 'sideSheet.outOfStock')}></md-checkbox>${t(globals.locale, 'sideSheet.outOfStock')}</label>
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;"><awc-checkbox aria-label=${t(globals.locale, 'sideSheet.inStock')}></awc-checkbox>${t(globals.locale, 'sideSheet.inStock')}</label>
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;"><awc-checkbox aria-label=${t(globals.locale, 'sideSheet.preOrder')}></awc-checkbox>${t(globals.locale, 'sideSheet.preOrder')}</label>
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;"><awc-checkbox aria-label=${t(globals.locale, 'sideSheet.outOfStock')}></awc-checkbox>${t(globals.locale, 'sideSheet.outOfStock')}</label>
           </div>
         </div>
       </div>
-      <md-button slot="actions" variant="filled" @click=${() => getSheet('filter-sheet')?.close()}>
+      <awc-button slot="actions" variant="filled" @click=${() => getSheet('filter-sheet')?.close()}>
         ${t(globals.locale, 'sideSheet.applyFilters')}
-      </md-button>
-      <md-button slot="actions" variant="text" @click=${() => getSheet('filter-sheet')?.close()}>
+      </awc-button>
+      <awc-button slot="actions" variant="text" @click=${() => getSheet('filter-sheet')?.close()}>
         ${t(globals.locale, 'sideSheet.clearAll')}
-      </md-button>
-    </md-side-sheet>
+      </awc-button>
+    </awc-side-sheet>
   `,
 };
 
@@ -893,35 +893,35 @@ export const FilterPanel: Story = {
 
 export const DetailView: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getSheet('detail-sheet')?.show()}>
+    <awc-button variant="filled" @click=${() => getSheet('detail-sheet')?.show()}>
       ${t(globals.locale, 'sideSheet.viewDetails')}
-    </md-button>
-    <md-side-sheet id="detail-sheet" variant="modal" headline=${t(globals.locale, 'sideSheet.orderNumber')} top-divider>
+    </awc-button>
+    <awc-side-sheet id="detail-sheet" variant="modal" headline=${t(globals.locale, 'sideSheet.orderNumber')} top-divider>
       <div style="display: flex; flex-direction: column; gap: 16px;">
         <div>
           <div style="font-weight: 500; margin-bottom: 4px;">${t(globals.locale, 'sideSheet.status')}</div>
-          <md-chip>${t(globals.locale, 'sideSheet.shipped')}</md-chip>
+          <awc-chip>${t(globals.locale, 'sideSheet.shipped')}</awc-chip>
         </div>
         <div>
           <div style="font-weight: 500; margin-bottom: 4px;">${t(globals.locale, 'sideSheet.trackingNumber')}</div>
           <div style="font-family: monospace;">1Z999AA10123456784</div>
         </div>
-        <md-divider></md-divider>
+        <awc-divider></awc-divider>
         <div>
           <div style="font-weight: 500; margin-bottom: 8px;">${t(globals.locale, 'sideSheet.items')}</div>
-          <md-list>
-            <md-list-item>Wireless Headphones × 1</md-list-item>
-            <md-list-item>USB-C Cable × 2</md-list-item>
-            <md-list-item>Phone Case × 1</md-list-item>
-          </md-list>
+          <awc-list>
+            <awc-list-item>Wireless Headphones × 1</awc-list-item>
+            <awc-list-item>USB-C Cable × 2</awc-list-item>
+            <awc-list-item>Phone Case × 1</awc-list-item>
+          </awc-list>
         </div>
-        <md-divider></md-divider>
+        <awc-divider></awc-divider>
         <div style="display: flex; justify-content: space-between;">
           <span style="font-weight: 500;">${t(globals.locale, 'sideSheet.total')}</span>
           <span style="font-weight: 500;">$127.99</span>
         </div>
       </div>
-    </md-side-sheet>
+    </awc-side-sheet>
   `,
 };
 
@@ -935,28 +935,28 @@ export const SettingsPanel: Story = {
         <p>${t(globals.locale, 'sideSheet.settingsInline')}</p>
         <p>${t(globals.locale, 'sideSheet.standardVariantNote')}</p>
       </main>
-      <md-side-sheet ?open=${viewMode !== 'docs'} variant="standard" headline=${t(globals.locale, 'settings')} top-divider>
+      <awc-side-sheet ?open=${viewMode !== 'docs'} variant="standard" headline=${t(globals.locale, 'settings')} top-divider>
         <div style="display: flex; flex-direction: column;">
           <div style="display: flex; justify-content: space-between; align-items: center; min-height: 44px;">
             <span>${t(globals.locale, 'sideSheet.darkMode')}</span>
-            <md-switch aria-label=${t(globals.locale, 'sideSheet.darkMode')}></md-switch>
+            <awc-switch aria-label=${t(globals.locale, 'sideSheet.darkMode')}></awc-switch>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; min-height: 44px;">
             <span>${t(globals.locale, 'sideSheet.notifications')}</span>
-            <md-switch aria-label=${t(globals.locale, 'sideSheet.notifications')}></md-switch>
+            <awc-switch aria-label=${t(globals.locale, 'sideSheet.notifications')}></awc-switch>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; min-height: 44px;">
             <span>${t(globals.locale, 'sideSheet.compactView')}</span>
-            <md-switch aria-label=${t(globals.locale, 'sideSheet.compactView')}></md-switch>
+            <awc-switch aria-label=${t(globals.locale, 'sideSheet.compactView')}></awc-switch>
           </div>
-          <md-divider style="margin-block: 4px 16px;"></md-divider>
-          <md-select label=${t(globals.locale, 'sideSheet.language')} style="width: 100%;">
-            <md-select-option value="en" selected>English</md-select-option>
-            <md-select-option value="es">Español</md-select-option>
-            <md-select-option value="fr">Français</md-select-option>
-          </md-select>
+          <awc-divider style="margin-block: 4px 16px;"></awc-divider>
+          <awc-select label=${t(globals.locale, 'sideSheet.language')} style="width: 100%;">
+            <awc-select-option value="en" selected>English</awc-select-option>
+            <awc-select-option value="es">Español</awc-select-option>
+            <awc-select-option value="fr">Français</awc-select-option>
+          </awc-select>
         </div>
-      </md-side-sheet>
+      </awc-side-sheet>
     </div>
   `,
 };
@@ -965,22 +965,22 @@ export const SettingsPanel: Story = {
 
 export const DetachedWithActions: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getSheet('detached-actions')?.show()}>
+    <awc-button variant="filled" @click=${() => getSheet('detached-actions')?.show()}>
       ${t(globals.locale, 'sideSheet.openDetachedWithActions')}
-    </md-button>
-    <md-side-sheet id="detached-actions" variant="modal" detached headline=${t(globals.locale, 'sideSheet.editProfile')} top-divider bottom-divider>
+    </awc-button>
+    <awc-side-sheet id="detached-actions" variant="modal" detached headline=${t(globals.locale, 'sideSheet.editProfile')} top-divider bottom-divider>
       <div style="display: flex; flex-direction: column; gap: 16px;">
-        <md-text-field label=${t(globals.locale, 'sideSheet.displayName')} value="Jane Doe"></md-text-field>
-        <md-text-field label=${t(globals.locale, 'sideSheet.email')} value="jane@example.com"></md-text-field>
-        <md-text-field label=${t(globals.locale, 'sideSheet.bio')} value="Designer & developer"></md-text-field>
+        <awc-text-field label=${t(globals.locale, 'sideSheet.displayName')} value="Jane Doe"></awc-text-field>
+        <awc-text-field label=${t(globals.locale, 'sideSheet.email')} value="jane@example.com"></awc-text-field>
+        <awc-text-field label=${t(globals.locale, 'sideSheet.bio')} value="Designer & developer"></awc-text-field>
       </div>
-      <md-button slot="actions" variant="filled" @click=${() => getSheet('detached-actions')?.close()}>
+      <awc-button slot="actions" variant="filled" @click=${() => getSheet('detached-actions')?.close()}>
         ${t(globals.locale, 'save')}
-      </md-button>
-      <md-button slot="actions" variant="outlined" @click=${() => getSheet('detached-actions')?.close()}>
+      </awc-button>
+      <awc-button slot="actions" variant="outlined" @click=${() => getSheet('detached-actions')?.close()}>
         ${t(globals.locale, 'cancel')}
-      </md-button>
-    </md-side-sheet>
+      </awc-button>
+    </awc-side-sheet>
   `,
 };
 
@@ -988,16 +988,16 @@ export const DetachedWithActions: Story = {
 
 export const NonDismissibleModal: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getSheet('nodismiss-sheet')?.show()}>
+    <awc-button variant="filled" @click=${() => getSheet('nodismiss-sheet')?.show()}>
       ${t(globals.locale, 'sideSheet.openNonDismissible')}
-    </md-button>
-    <md-side-sheet id="nodismiss-sheet" variant="modal" headline=${t(globals.locale, 'sideSheet.requiredAction')} scrim-dismissible="false" closeable="false">
+    </awc-button>
+    <awc-side-sheet id="nodismiss-sheet" variant="modal" headline=${t(globals.locale, 'sideSheet.requiredAction')} scrim-dismissible="false" closeable="false">
       <p>${t(globals.locale, 'sideSheet.nonDismissibleBody')}</p>
       <p>${t(globals.locale, 'sideSheet.onlyActionCloses')}</p>
-      <md-button slot="actions" variant="filled" @click=${() => getSheet('nodismiss-sheet')?.close()}>
+      <awc-button slot="actions" variant="filled" @click=${() => getSheet('nodismiss-sheet')?.close()}>
         ${t(globals.locale, 'sideSheet.iUnderstand')}
-      </md-button>
-    </md-side-sheet>
+      </awc-button>
+    </awc-side-sheet>
   `,
   /** With scrim-dismissible=false, neither Escape nor a scrim click can dismiss
    *  the sheet (both short-circuit before mdCancel); only the close() method
@@ -1079,42 +1079,42 @@ export const MultiStepNavigation: Story = {
     };
 
     return html`
-      <md-button variant="filled"
+      <awc-button variant="filled"
         @click=${() => { goToStep(1); getSheet('multistep-sheet')?.show(); }}>
         ${t(globals.locale, 'sideSheet.startFlow')}
-      </md-button>
+      </awc-button>
 
-      <md-side-sheet id="multistep-sheet" variant="modal" show-back
+      <awc-side-sheet id="multistep-sheet" variant="modal" show-back
           headline=${t(globals.locale, 'sideSheet.selectCategory')} top-divider bottom-divider>
 
         <!-- Step 1: categories -->
         <div class="msnav-step msnav-step-1">
-          <md-list>
-            <md-list-item
+          <awc-list>
+            <awc-list-item
               type="button"
               headline=${t(globals.locale, 'sideSheet.electronics')}
               supporting-text=${t(globals.locale, 'sideSheet.electronicsDesc')}
               leading-icon="devices"
               trailing-icon="chevron_right"
               @click=${() => selectCategory(t(globals.locale, 'sideSheet.electronics'))}
-            ></md-list-item>
-            <md-list-item
+            ></awc-list-item>
+            <awc-list-item
               type="button"
               headline=${t(globals.locale, 'sideSheet.homeGarden')}
               supporting-text=${t(globals.locale, 'sideSheet.homeGardenDesc')}
               leading-icon="home"
               trailing-icon="chevron_right"
               @click=${() => selectCategory(t(globals.locale, 'sideSheet.homeGarden'))}
-            ></md-list-item>
-            <md-list-item
+            ></awc-list-item>
+            <awc-list-item
               type="button"
               headline=${t(globals.locale, 'sideSheet.sportsOutdoors')}
               supporting-text=${t(globals.locale, 'sideSheet.sportsDesc')}
               leading-icon="sports"
               trailing-icon="chevron_right"
               @click=${() => selectCategory(t(globals.locale, 'sideSheet.sportsOutdoors'))}
-            ></md-list-item>
-          </md-list>
+            ></awc-list-item>
+          </awc-list>
         </div>
 
         <!-- Step 2: items -->
@@ -1123,61 +1123,61 @@ export const MultiStepNavigation: Story = {
               color: var(--md-sys-color-on-surface-variant, #49454F);">
             ${t(globals.locale, 'sideSheet.category')}: <strong id="msnav-cat-label"></strong>
           </p>
-          <md-list>
-            <md-list-item
+          <awc-list>
+            <awc-list-item
               type="button"
               headline="Wireless Headphones"
               supporting-text=${t(globals.locale, 'sideSheet.headphonesDesc')}
               leading-icon="headphones"
               trailing-supporting-text="$79.99"
               @click=${() => selectItem('Wireless Headphones', '$79.99')}
-            ></md-list-item>
-            <md-list-item
+            ></awc-list-item>
+            <awc-list-item
               type="button"
               headline="Smart Watch"
               supporting-text=${t(globals.locale, 'sideSheet.watchDesc')}
               leading-icon="watch"
               trailing-supporting-text="$199.99"
               @click=${() => selectItem('Smart Watch', '$199.99')}
-            ></md-list-item>
-            <md-list-item
+            ></awc-list-item>
+            <awc-list-item
               type="button"
               headline="Bluetooth Speaker"
               supporting-text=${t(globals.locale, 'sideSheet.speakerDesc')}
               leading-icon="speaker"
               trailing-supporting-text="$49.99"
               @click=${() => selectItem('Bluetooth Speaker', '$49.99')}
-            ></md-list-item>
-          </md-list>
+            ></awc-list-item>
+          </awc-list>
         </div>
 
         <!-- Step 3: confirmation -->
         <div class="msnav-step msnav-step-3" hidden>
-          <md-list>
-            <md-list-item
+          <awc-list>
+            <awc-list-item
               headline=${t(globals.locale, 'sideSheet.category')}
               supporting-text-id="msnav-confirm-cat"
             >
               <span slot="supporting-text" id="msnav-confirm-cat"></span>
-            </md-list-item>
-            <md-list-item headline=${t(globals.locale, 'sideSheet.item')}>
+            </awc-list-item>
+            <awc-list-item headline=${t(globals.locale, 'sideSheet.item')}>
               <span slot="supporting-text" id="msnav-item-name"></span>
-            </md-list-item>
-            <md-list-item headline=${t(globals.locale, 'sideSheet.price')}>
+            </awc-list-item>
+            <awc-list-item headline=${t(globals.locale, 'sideSheet.price')}>
               <span slot="supporting-text" id="msnav-item-price"></span>
-            </md-list-item>
-          </md-list>
+            </awc-list-item>
+          </awc-list>
         </div>
 
-        <md-button slot="actions" variant="filled"
+        <awc-button slot="actions" variant="filled"
             @click=${() => getSheet('multistep-sheet')?.close()}>
           ${t(globals.locale, 'sideSheet.confirmOrder')}
-        </md-button>
-        <md-button slot="actions" variant="text"
+        </awc-button>
+        <awc-button slot="actions" variant="text"
             @click=${() => getSheet('multistep-sheet')?.close()}>
           ${t(globals.locale, 'cancel')}
-        </md-button>
-      </md-side-sheet>
+        </awc-button>
+      </awc-side-sheet>
     `;
   },
   /** Drives the wizard forward through its three steps. Each step is a light-DOM
@@ -1187,7 +1187,7 @@ export const MultiStepNavigation: Story = {
    *  the header back button is event-only here (no step-decrement is wired). */
   play: async ({ canvasElement, step }) => {
     const sheet = await getHydratedSheet(canvasElement);
-    const trigger = canvasElement.querySelector('md-button') as HTMLElement;
+    const trigger = canvasElement.querySelector('awc-button') as HTMLElement;
     const stepVisible = (n: number) =>
       !(sheet.querySelector(`.msnav-step-${n}`) as HTMLElement).hidden;
     const headlineText = () => part(sheet, 'headline')!.textContent!.trim();
@@ -1208,7 +1208,7 @@ export const MultiStepNavigation: Story = {
     });
 
     await step('Picking a category advances step 1 → step 2', async () => {
-      const catRow = sheet.querySelector('.msnav-step-1 md-list-item') as HTMLElement; // Electronics
+      const catRow = sheet.querySelector('.msnav-step-1 awc-list-item') as HTMLElement; // Electronics
       await waitFor(() => expect(catRow.classList.contains('hydrated')).toBe(true));
       expect(stepVisible(1)).toBe(true);                         // before: on step 1
       expect(stepVisible(2)).toBe(false);
@@ -1220,7 +1220,7 @@ export const MultiStepNavigation: Story = {
     });
 
     await step('Picking an item advances step 2 → step 3 and fills the summary', async () => {
-      const itemRow = sheet.querySelector('.msnav-step-2 md-list-item') as HTMLElement; // Wireless Headphones
+      const itemRow = sheet.querySelector('.msnav-step-2 awc-list-item') as HTMLElement; // Wireless Headphones
       await waitFor(() => expect(itemRow.classList.contains('hydrated')).toBe(true));
       expect(stepVisible(2)).toBe(true);                         // before: on step 2
       expect(stepVisible(3)).toBe(false);
@@ -1235,7 +1235,7 @@ export const MultiStepNavigation: Story = {
     });
 
     await step('Header back emits mdBack but does NOT navigate (guard); close dismisses', async () => {
-      const backBtn = sheet.shadowRoot!.querySelector('.md-side-sheet__back md-icon-button') as HTMLElement;
+      const backBtn = sheet.shadowRoot!.querySelector('.md-side-sheet__back awc-icon-button') as HTMLElement;
       await waitFor(() => expect(backBtn.classList.contains('hydrated')).toBe(true));
       let backFired = false;
       sheet.addEventListener('mdBack', () => { backFired = true; }, { once: true });
@@ -1260,17 +1260,17 @@ export const MultiStepNavigation: Story = {
 
 export const NoCloseButton: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getSheet('noclose-sheet')?.show()}>
+    <awc-button variant="filled" @click=${() => getSheet('noclose-sheet')?.show()}>
       ${t(globals.locale, 'sideSheet.openNoCloseButton')}
-    </md-button>
-    <md-side-sheet id="noclose-sheet" variant="modal" headline=${t(globals.locale, 'sideSheet.notifications')} closeable="false">
+    </awc-button>
+    <awc-side-sheet id="noclose-sheet" variant="modal" headline=${t(globals.locale, 'sideSheet.notifications')} closeable="false">
       <p>${t(globals.locale, 'sideSheet.noCloseBody')}</p>
-      <md-list>
-        <md-list-item>${t(globals.locale, 'sideSheet.newMessageAlex')}</md-list-item>
-        <md-list-item>${t(globals.locale, 'sideSheet.orderShipped')}</md-list-item>
-        <md-list-item>${t(globals.locale, 'sideSheet.weeklyReport')}</md-list-item>
-      </md-list>
-    </md-side-sheet>
+      <awc-list>
+        <awc-list-item>${t(globals.locale, 'sideSheet.newMessageAlex')}</awc-list-item>
+        <awc-list-item>${t(globals.locale, 'sideSheet.orderShipped')}</awc-list-item>
+        <awc-list-item>${t(globals.locale, 'sideSheet.weeklyReport')}</awc-list-item>
+      </awc-list>
+    </awc-side-sheet>
   `,
 };
 
@@ -1278,10 +1278,10 @@ export const NoCloseButton: Story = {
 
 export const CustomHeadlineSlot: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${() => getSheet('headline-slot-sheet')?.show()}>
+    <awc-button variant="filled" @click=${() => getSheet('headline-slot-sheet')?.show()}>
       ${t(globals.locale, 'sideSheet.openCustomHeadline')}
-    </md-button>
-    <md-side-sheet id="headline-slot-sheet" variant="modal">
+    </awc-button>
+    <awc-side-sheet id="headline-slot-sheet" variant="modal">
       <span slot="headline" style="display: flex; align-items: center; gap: 8px;">
         <span class="material-symbols-outlined" style="font-size: 24px; color: var(--md-sys-color-primary);">palette</span>
         <span>${t(globals.locale, 'sideSheet.themeEditor')}</span>
@@ -1296,16 +1296,16 @@ export const CustomHeadlineSlot: Story = {
             <div style="width: 40px; height: 40px; border-radius: 50%; background: #4A6267; cursor: pointer;"></div>
           </div>
         </div>
-        <md-divider></md-divider>
+        <awc-divider></awc-divider>
         <div>
           <div style="font-weight: 500; margin-bottom: 8px;">${t(globals.locale, 'sideSheet.borderRadius')}</div>
-          <md-slider min="0" max="28" value="12" value-indicator stops step="4"></md-slider>
+          <awc-slider min="0" max="28" value="12" value-indicator stops step="4"></awc-slider>
         </div>
       </div>
-      <md-button slot="actions" variant="filled" @click=${() => getSheet('headline-slot-sheet')?.close()}>
+      <awc-button slot="actions" variant="filled" @click=${() => getSheet('headline-slot-sheet')?.close()}>
         ${t(globals.locale, 'sideSheet.applyTheme')}
-      </md-button>
-    </md-side-sheet>
+      </awc-button>
+    </awc-side-sheet>
   `,
 };
 
@@ -1319,10 +1319,10 @@ export const WideSheet: Story = {
         --md-side-sheet-max-width: 560px;
       }
     </style>
-    <md-button variant="filled" @click=${() => getSheet('wide-sheet')?.show()}>
+    <awc-button variant="filled" @click=${() => getSheet('wide-sheet')?.show()}>
       Open Wide Sheet
-    </md-button>
-    <md-side-sheet id="wide-sheet" variant="modal" headline="Code Review" class="wide-sheet" top-divider>
+    </awc-button>
+    <awc-side-sheet id="wide-sheet" variant="modal" headline="Code Review" class="wide-sheet" top-divider>
       <pre style="background: var(--md-sys-color-surface-container, #f3edf7); padding: 16px; border-radius: 12px; overflow-x: auto; font-size: 13px; line-height: 1.5;">
 export function calculateTotal(items: Item[]): number {
   return items.reduce((sum, item) => {
@@ -1332,7 +1332,7 @@ export function calculateTotal(items: Item[]): number {
   }, 0);
 }</pre>
       <p style="margin-top: 16px;">This wider sheet is useful for content that needs more horizontal space, like code snippets or data tables.</p>
-    </md-side-sheet>
+    </awc-side-sheet>
   `,
 };
 
@@ -1348,35 +1348,35 @@ export const Accessibility: Story = {
       </p>
 
       <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-        <md-button variant="filled" @click=${() => getSheet('a11y-modal')?.show()}>
+        <awc-button variant="filled" @click=${() => getSheet('a11y-modal')?.show()}>
           Modal (Focus Trap)
-        </md-button>
-        <md-button variant="outlined" @click=${() => getSheet('a11y-labeled')?.show()}>
+        </awc-button>
+        <awc-button variant="outlined" @click=${() => getSheet('a11y-labeled')?.show()}>
           Custom aria-label
-        </md-button>
-        <md-button variant="tonal" @click=${() => getSheet('a11y-escape')?.show()}>
+        </awc-button>
+        <awc-button variant="tonal" @click=${() => getSheet('a11y-escape')?.show()}>
           Escape to Close
-        </md-button>
+        </awc-button>
       </div>
 
       <!-- Modal with focus trap -->
-      <md-side-sheet id="a11y-modal" variant="modal" headline="Focus Trap Demo">
+      <awc-side-sheet id="a11y-modal" variant="modal" headline="Focus Trap Demo">
         <p>Focus is trapped inside this modal sheet. Try pressing <kbd style="padding: 2px 6px; border-radius: 4px; background: var(--md-sys-color-surface-container, #f3edf7); font-family: monospace;">Tab</kbd> — it cycles through the focusable elements without leaving the sheet.</p>
         <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-          <md-text-field label="First name"></md-text-field>
-          <md-text-field label="Last name"></md-text-field>
-          <md-text-field label="Email"></md-text-field>
+          <awc-text-field label="First name"></awc-text-field>
+          <awc-text-field label="Last name"></awc-text-field>
+          <awc-text-field label="Email"></awc-text-field>
         </div>
-        <md-button slot="actions" variant="filled" @click=${() => getSheet('a11y-modal')?.close()}>
+        <awc-button slot="actions" variant="filled" @click=${() => getSheet('a11y-modal')?.close()}>
           Submit
-        </md-button>
-        <md-button slot="actions" variant="text" @click=${() => getSheet('a11y-modal')?.close()}>
+        </awc-button>
+        <awc-button slot="actions" variant="text" @click=${() => getSheet('a11y-modal')?.close()}>
           Cancel
-        </md-button>
-      </md-side-sheet>
+        </awc-button>
+      </awc-side-sheet>
 
       <!-- Custom aria-label (no headline) -->
-      <md-side-sheet id="a11y-labeled" variant="modal" closeable>
+      <awc-side-sheet id="a11y-labeled" variant="modal" closeable>
         <span slot="headline" style="display: flex; align-items: center; gap: 8px;">
           <span class="material-symbols-outlined" style="font-size: 20px;">notifications</span>
           Notifications
@@ -1385,21 +1385,21 @@ export const Accessibility: Story = {
         <div style="display: flex; flex-direction: column; gap: var(--md-sys-spacing-gap-sm, 8px); margin-top: var(--md-sys-spacing-gap-md, 12px);">
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <span>Push notifications</span>
-            <md-switch aria-label="Push notifications"></md-switch>
+            <awc-switch aria-label="Push notifications"></awc-switch>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <span>Email digest</span>
-            <md-switch aria-label="Email digest"></md-switch>
+            <awc-switch aria-label="Email digest"></awc-switch>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <span>SMS alerts</span>
-            <md-switch aria-label="SMS alerts"></md-switch>
+            <awc-switch aria-label="SMS alerts"></awc-switch>
           </div>
         </div>
-      </md-side-sheet>
+      </awc-side-sheet>
 
       <!-- Escape key dismissal -->
-      <md-side-sheet id="a11y-escape" variant="modal" headline="Keyboard Dismissal">
+      <awc-side-sheet id="a11y-escape" variant="modal" headline="Keyboard Dismissal">
         <p>Press <kbd style="padding: 2px 6px; border-radius: 4px; background: var(--md-sys-color-surface-container, #f3edf7); font-family: monospace;">Escape</kbd> to close this sheet. The <code>mdCancel</code> event fires and focus returns to the button that opened it.</p>
         <div style="margin-top: 16px; padding: 16px; border-radius: 12px; background: var(--md-sys-color-surface-container, #f3edf7);">
           <div style="font-weight: 500; margin-bottom: 8px;">Keyboard shortcuts</div>
@@ -1409,7 +1409,7 @@ export const Accessibility: Story = {
             <kbd style="font-family: monospace;">Shift+Tab</kbd><span>Previous focusable element</span>
           </div>
         </div>
-      </md-side-sheet>
+      </awc-side-sheet>
     </div>
   `,
 };
@@ -1418,13 +1418,13 @@ export const Accessibility: Story = {
 
 export const DynamicSlots: Story = {
   render: () => html`
-    <md-button variant="filled" @click=${() => getSheet('dynamic-slots')?.show()}>
+    <awc-button variant="filled" @click=${() => getSheet('dynamic-slots')?.show()}>
       Open Dynamic Slots
-    </md-button>
-    <md-side-sheet id="dynamic-slots" variant="modal" show-back headline="Dynamic Slots" bottom-divider>
+    </awc-button>
+    <awc-side-sheet id="dynamic-slots" variant="modal" show-back headline="Dynamic Slots" bottom-divider>
       <p>Slotted content is added at runtime to exercise the slotchange wiring.</p>
-      <md-button slot="actions" variant="filled">Primary</md-button>
-    </md-side-sheet>
+      <awc-button slot="actions" variant="filled">Primary</awc-button>
+    </awc-side-sheet>
   `,
   /** Ships with the close/back/actions slots present (so their slotchange
    *  listeners are wired), then mutates each slot at runtime and confirms the
@@ -1432,7 +1432,7 @@ export const DynamicSlots: Story = {
    *  keeps focus inside the panel. */
   play: async ({ canvasElement, step }) => {
     const sheet = await getHydratedSheet(canvasElement);
-    const trigger = canvasElement.querySelector('md-button') as HTMLElement;
+    const trigger = canvasElement.querySelector('awc-button') as HTMLElement;
     const slot = (name: string) =>
       sheet.shadowRoot!.querySelector(`slot[name="${name}"]`) as HTMLSlotElement;
     const append = (name: string, tag: string, attrs: Record<string, string> = {}) => {
@@ -1452,20 +1452,20 @@ export const DynamicSlots: Story = {
     });
 
     await step('Adding a second action fires the actions slotchange', async () => {
-      append('actions', 'md-button', { variant: 'text' });
+      append('actions', 'awc-button', { variant: 'text' });
       await waitFor(() => expect(slot('actions').assignedElements().length).toBe(2)); // slot picked it up
       expect(part(sheet, 'actions')).not.toBeNull();        // actions bar still rendered
     });
 
     await step('A custom close element is honored via the close slotchange', async () => {
       expect(slot('close').assignedElements().length).toBe(0);  // before: default icon only
-      append('close', 'md-icon-button', { icon: 'close', variant: 'standard', 'aria-label': 'Close' });
+      append('close', 'awc-icon-button', { icon: 'close', variant: 'standard', 'aria-label': 'Close' });
       await waitFor(() => expect(slot('close').assignedElements().length).toBe(1)); // custom close assigned
     });
 
     await step('A custom back element is honored via the back slotchange', async () => {
       expect(slot('back').assignedElements().length).toBe(0);
-      append('back', 'md-icon-button', { icon: 'arrow_back', variant: 'standard', 'aria-label': 'Back' });
+      append('back', 'awc-icon-button', { icon: 'arrow_back', variant: 'standard', 'aria-label': 'Back' });
       await waitFor(() => expect(slot('back').assignedElements().length).toBe(1)); // custom back assigned
     });
 

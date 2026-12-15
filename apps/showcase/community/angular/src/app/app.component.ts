@@ -28,7 +28,7 @@ import { RailComponent } from './components/rail.component';
   styles: ':host { display: contents; }',
   template: `
     <div class="shell">
-      <awc-app-bar />
+      <awc-showcase-app-bar />
 
       <div class="shell__body">
         <awc-rail />

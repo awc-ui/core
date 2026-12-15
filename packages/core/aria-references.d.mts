@@ -6,7 +6,7 @@ export interface AriaReferences {
 
 /**
  * Reflect element references on the role-bearing node of an upgraded
- * md-text-field, md-checkbox, md-select, md-button or the leading split-button segment. Pass a complete snapshot.
+ * awc-text-field, awc-checkbox, awc-select, awc-button or the leading split-button segment. Pass a complete snapshot.
  * Omitted and empty relationships clear their previous references, and an empty
  * snapshot releases the binding.
  *

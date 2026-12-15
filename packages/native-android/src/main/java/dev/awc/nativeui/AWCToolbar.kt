@@ -29,7 +29,7 @@ import kotlin.math.roundToInt
 
 // MARK: hooks
 
-/** md-toolbar's eleven public hooks (`--md-toolbar-*`): colours `#RRGGBB(AA)`, lengths dp (the container shape one corner
+/** awc-toolbar's eleven public hooks (`--md-toolbar-*`): colours `#RRGGBB(AA)`, lengths dp (the container shape one corner
  *  radius, 9999 = full) and the opt-in overflow keywords (`overflowX` / `overflowY`: visible | hidden | clip | scroll | auto;
  *  `flexWrap`: nowrap | wrap | wrap-reverse; `scrollbarWidth`: thin | auto | none). Unset hooks keep the source defaults. */
 @Immutable
@@ -65,7 +65,7 @@ data class AWCToolbarAppearance(
 }
 internal val LocalAWCToolbarAppearance = staticCompositionLocalOf { AWCToolbarAppearance() }
 /**
- * `::part(container)` of md-toolbar: the container's background-color (floating: the pill's fill, its elevation kept; docked: a
+ * `::part(container)` of awc-toolbar: the container's background-color (floating: the pill's fill, its elevation kept; docked: a
  * fill over the content box, above the bar's own background). Part rules come from the outer tree, so they win over the
  * `--md-toolbar-container-color` hook and the standard / vibrant colours. `fab-container` — the wrapper of the slotted FAB — takes a
  * box ([AWCPartBox]: background, border, radius, padding; the bar and the host grow around it as in Chrome; gate-7 R6-17).
@@ -77,11 +77,11 @@ internal val LocalAWCToolbarAppearance = staticCompositionLocalOf { AWCToolbarAp
     companion object { fun fromValues(v: Map<String, Any?>) = AWCToolbarPartAppearance(v["containerColor"] as? String, AWCPartBox.fromValue(v["fabContainer"])) }
 }
 internal val LocalAWCToolbarPartAppearance = staticCompositionLocalOf { AWCToolbarPartAppearance() }
-/** Applies md-toolbar `::part()` styling (container, fab-container) to descendant toolbars. */
+/** Applies awc-toolbar `::part()` styling (container, fab-container) to descendant toolbars. */
 @Composable
 fun AWCToolbarPartAppearanceScope(appearance: AWCToolbarPartAppearance, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCToolbarPartAppearance provides LocalAWCToolbarPartAppearance.current.merging(appearance), content = content)
-/** The md-toolbar hooks for this subtree; nearer values win field by field. */
+/** The awc-toolbar hooks for this subtree; nearer values win field by field. */
 @Composable
 fun AWCToolbarAppearanceScope(appearance: AWCToolbarAppearance, content: @Composable () -> Unit) {
     val inherited = LocalAWCToolbarAppearance.current
@@ -124,7 +124,7 @@ internal fun awcLabelledByName(p: Props, texts: Map<String, String>): String =
     listOf(p.str("ariaLabelledby"), p.str("aria-labelledby")).firstOrNull { it.isNotBlank() }.orEmpty().trim().split(Regex("\\s+"))
         .mapNotNull { id -> texts[id]?.trim()?.takeIf { it.isNotEmpty() } }.joinToString(" ")
 
-/** The toolbar-only md-icon-button token map a toolbar supplies to its direct icon buttons (md-toolbar section 7). */
+/** The toolbar-only awc-icon-button token map a toolbar supplies to its direct icon buttons (awc-toolbar section 7). */
 internal data class AWCIconButtonScheme(val ink: String, val tonalOff: Pair<String, String>?, val tonalOn: Pair<String, String>?) {
     fun appearance(variant: String, toggle: Boolean, selected: Boolean): AWCIconButtonAppearance? = when {
         (variant == "standard" || variant == "outlined") && !selected -> AWCIconButtonAppearance(iconColor = ink, stateLayerColor = ink)
@@ -138,8 +138,8 @@ internal val LocalAWCFabFlatElevation = staticCompositionLocalOf { false }
 
 // MARK: model
 
-/** A toolbar's direct child (its layout id): the section it was composed in, roving membership (md-icon-button / md-button,
- *  visible, not hard-disabled, not aria-hidden; md-chip, md-fab, fields and composites keep their own Tab stop), the
+/** A toolbar's direct child (its layout id): the section it was composed in, roving membership (awc-icon-button / awc-button,
+ *  visible, not hard-disabled, not aria-hidden; awc-chip, awc-fab, fields and composites keep their own Tab stop), the
  *  roving stamp (`groupTabindex`) and its native focus handle. */
 internal class ToolbarChild {
     var tag by mutableStateOf("")
@@ -152,7 +152,7 @@ internal class ToolbarChild {
     var flatFab by mutableStateOf(false)
     val id get() = props.str("id")
     val hidden get() = props.bool("hidden")
-    val member get() = slot != "fab" && tag in setOf("md-icon-button", "md-button") && !props.bool("disabled") && props.str("aria-hidden") != "true" && !hidden
+    val member get() = slot != "fab" && tag in setOf("awc-icon-button", "awc-button") && !props.bool("disabled") && props.str("aria-hidden") != "true" && !hidden
     val soft get() = props.bool("softDisabled")
     /** The bar's effective density (local or inherited --md-sys-density-scale) for a child without its own. */
     var density by mutableStateOf(0.0)
@@ -264,7 +264,7 @@ internal object ToolbarFlex {
 // MARK: toolbar
 
 /**
- * md-toolbar: the docked bar (full width, surface-container, elevation 2, square corners) or the floating pill (corner-full,
+ * awc-toolbar: the docked bar (full width, surface-container, elevation 2, square corners) or the floating pill (corner-full,
  * elevation 2, the FAB beside it), standard/vibrant chrome, sections, alignment, density, the eleven hooks, the toolbar-only
  * icon-button tints, the roving Tab stop over its activators (arrows on the bar's axis, wrap, Home/End, soft-disabled members
  * reachable, modifier arrows ignored, the stop remembered), setFocus() and generic mode.
@@ -308,7 +308,7 @@ internal fun NativeToolbar(p: Props, emit: EventSink, slot: Slot?) {
     val stop = state.active?.takeIf { it in members } ?: preferred
     SideEffect {
         for (c in order) { c.tabIndex = if (toolbar && c in members) (if (c === stop) 0 else -1) else null
-            c.scheme = if (c.tag == "md-icon-button" && c.slot != "fab") scheme else null; c.flatFab = c.slot == "fab" && !m.floating; c.density = scale }
+            c.scheme = if (c.tag == "awc-icon-button" && c.slot != "fab") scheme else null; c.flatFab = c.slot == "fab" && !m.floating; c.density = scale }
     }
     LocalAWCToolbarController.current?.let { ctl -> SideEffect { ctl.handler = { if (!toolbar) false else (state.active?.takeIf { it in members } ?: preferred)?.focus?.requestFocus() ?: false } } }
     fun key(e: KeyEvent): Boolean {
@@ -339,7 +339,7 @@ internal fun NativeToolbar(p: Props, emit: EventSink, slot: Slot?) {
             "radius" to m.shape, "elevation" to 2, "floating" to m.floating, "padding" to (if (m.floating) m.padding else 0.0), "host" to state.host, "container" to state.container, "fab" to state.fab, "fabBox" to fabBox?.probe(fabInk),
             "members" to members.map { it.id }, "active" to (if (toolbar) stop?.id ?: "" else ""), "scrollMax" to state.scrollMax, "scroll" to state.scroll)
         for (c in order) probe.items[c.id] = mapOf("slot" to c.slot, "member" to (c in members), "tabStop" to (c === stop && c in members), "rect" to state.rects[c],
-            "scheme" to (if (c.tag == "md-icon-button" && c.slot != "fab") scheme.appearance(c.props.str("variant", "standard"), c.props.bool("toggle"), c.props.bool("selected"))?.values else null),
+            "scheme" to (if (c.tag == "awc-icon-button" && c.slot != "fab") scheme.appearance(c.props.str("variant", "standard"), c.props.bool("toggle"), c.props.bool("selected"))?.values else null),
             "focused" to c.focused, "focusVisible" to (c.focused && c.focus.isFocusVisible))
     }
     val hostShape = AWCCornerShape.uniform(points = m.shape)

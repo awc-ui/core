@@ -1,7 +1,7 @@
 import SwiftUI
 import QuartzCore
 
-/// Resolved values from md-button.css. Kept independent of SwiftUI layout so the
+/// Resolved values from awc-button.css. Kept independent of SwiftUI layout so the
 /// source's size/density ladder can be checked without comparing antialiased pixels.
 struct AWCNativeButtonMetrics {
     let minimumHeight: CGFloat
@@ -176,18 +176,18 @@ private func awcButtonNumber(_ value: String?, _ fallback: Double) -> Double {
     return Double(value.replacingOccurrences(of: "px", with: "").replacingOccurrences(of: "ms", with: "")) ?? fallback
 }
 
-/// md-ripple's farthest-corner geometry and 450ms grow / 150ms release fade.
+/// awc-ripple's farthest-corner geometry and 450ms grow / 150ms release fade.
 struct AWCNativeButtonRipple: View {
     let pressed: Bool
     let nativePressed: Bool
     let nativeActivation: Int
     let color: Color
     let origin: CGPoint?
-    /// md-ripple's Web Animations wave ignores reduced motion; button adapters keep their verified static fallback.
+    /// awc-ripple's Web Animations wave ignores reduced motion; button adapters keep their verified static fallback.
     var honorsReducedMotion = true
     /// Publishes the wave (origin, diameter, scale, opacity) for this node's inspection; nil for no metrics.
     var inspectNodeID: String? = nil
-    /// md-ripple sizes a wave from the host box at the wave's start; with this on, the wave keeps that box while the host
+    /// awc-ripple sizes a wave from the host box at the wave's start; with this on, the wave keeps that box while the host
     /// re-lays out (a filter chip gaining its checkmark on activation). Off keeps the live box (gate-7 R4-10).
     var freezesBoxAtStart = false
     /// The host box at a keyboard activation, read by the host before the activation re-lays it out (gate-7 R4-10).
@@ -404,8 +404,8 @@ private struct AWCNativeButtonStyleBody: View {
                     .animation(colorAnimation, value: selected)
                     .overlay {
                         if ripple {
-                            // md-ripple's wave plays under reduced motion too (Chrome: 450 ms grow, 150 ms fade). Its colour is
-                            // the host's currentColor (the label colour), not the state-layer colour. <md-ripple> precedes the state-layer
+                            // awc-ripple's wave plays under reduced motion too (Chrome: 450 ms grow, 150 ms fade). Its colour is
+                            // the host's currentColor (the label colour), not the state-layer colour. <awc-ripple> precedes the state-layer
                             // span in the shadow DOM, so the state layer paints over the wave.
                             AWCNativeButtonRipple(pressed: pointerIsPressed, nativePressed: active && nativePressed,
                                                   nativeActivation: nativeActivation, color: appearance.labelColor.map { Color(awcHex: $0) } ?? color(palette.labelRole), origin: pointerOrigin,
@@ -465,7 +465,7 @@ private struct AWCNativeButtonStyleBody: View {
             .onChange(of: enabled && buttonPressed) { _, isPressed in
                 if isPressed { pointerPressed() }
             }
-            .awcInspect(nodeID: nodeID, name: "md-button", metricSources: ["typography": "component.label"]) { _ in
+            .awcInspect(nodeID: nodeID, name: "awc-button", metricSources: ["typography": "component.label"]) { _ in
                 let horizontal = Double(metrics.horizontalPadding + metrics.outlineWidth)
                 let vertical = Double(metrics.verticalPadding)
                 return [
@@ -534,7 +534,7 @@ extension AWCNativeView {
                 let textChildren = node.children(inSlot: "")
                 if textChildren.isEmpty {
                     AWCExactTextWidth(width: buttonExactLabelWidth(label, metrics)) { AWCNativeFonts.labelText(label, size: metrics.fontSize, weight: metrics.fontWeight).fixedSize() }.frame(height: metrics.lineHeight)
-                        .awcInspect(nodeID: node.id, part: "label", parentPart: "content", name: "md-button ::part(label)") { size in
+                        .awcInspect(nodeID: node.id, part: "label", parentPart: "content", name: "awc-button ::part(label)") { size in
                             buttonLabelInspection(metrics, lineHeight: size.height)
                         }
                 }
@@ -549,7 +549,7 @@ extension AWCNativeView {
                     }
                         .frame(height: textChildren.allSatisfy { $0.tag == "#text" } ? metrics.lineHeight : nil)
                         .frame(minHeight: textChildren.allSatisfy { $0.tag == "#text" } ? nil : metrics.lineHeight)
-                        .awcInspect(nodeID: node.id, part: "label", parentPart: "content", name: "md-button ::part(label)") { size in
+                        .awcInspect(nodeID: node.id, part: "label", parentPart: "content", name: "awc-button ::part(label)") { size in
                             // Authored nested components may override inherited
                             // text styling; only homogeneous text has one font.
                             textChildren.allSatisfy { $0.tag == "#text" }
@@ -564,18 +564,18 @@ extension AWCNativeView {
                     Group {
                         if loaders.isEmpty {
                             AWCNativeButtonLoading(size: metrics.loadingSize)
-                                .awcInspect(nodeID: node.id, part: "loader", parentPart: "content", name: "md-button ::part(loader)") { _ in
+                                .awcInspect(nodeID: node.id, part: "loader", parentPart: "content", name: "awc-button ::part(loader)") { _ in
                                     buttonPartInspection(display: "SwiftUI TimelineView")
                                 }
                         } else {
                             ForEach(Array(loaders.enumerated()), id: \.element.id) { index, item in
                                 buttonSlot(item).environment(\.awcMaterialSymbolSize, metrics.loadingSize)
-                                    .awcInspect(nodeID: node.id, part: loaders.count == 1 ? "loader" : "loader.\(index)", parentPart: "content", name: "md-button ::part(loader)")
+                                    .awcInspect(nodeID: node.id, part: loaders.count == 1 ? "loader" : "loader.\(index)", parentPart: "content", name: "awc-button ::part(loader)")
                             }
                         }
                     }.modifier(AWCButtonPartColor(hex: buttonAppearance.loadingColor ?? buttonAppearance.labelColor, opacity: palette.labelOpacity))
                 }
-            }.awcInspect(nodeID: node.id, part: "content", name: "md-button ::part(content)",
+            }.awcInspect(nodeID: node.id, part: "content", name: "awc-button ::part(content)",
                          metricSources: ["typography": "component.label"]) { _ in
                 ["padding": .array(Array(repeating: 0, count: 4)), "margin": .array(Array(repeating: 0, count: 4)),
                  "border": .array(Array(repeating: 0, count: 4)),
@@ -608,7 +608,7 @@ extension AWCNativeView {
         // own explicitly authored styling while still receiving the environment.
         if item.tag == "#text" { Text(item.properties["text"]?.string ?? "") }
         else if item.tag == "#symbol" { AWCMaterialSymbol(item.properties["name"]?.string ?? "", size: item.properties["size"]?.number.map { CGFloat($0) }) }
-        else if item.tag == "md-progress-indicator", item.properties["variant"]?.string == "circular",
+        else if item.tag == "awc-progress-indicator", item.properties["variant"]?.string == "circular",
                 item.properties["indeterminate"]?.bool == true, item.properties["wave"]?.bool != true {
             AWCNativeCircularProgress(size: CGFloat(min(240, max(24, item.properties["size"]?.number ?? 40))),
                                       thickness: CGFloat(max(0.5, item.properties["thickness"]?.number ?? 4)))
@@ -624,11 +624,11 @@ extension AWCNativeView {
                 if !icons.isEmpty {
                     ForEach(Array(icons.enumerated()), id: \.element.id) { index, item in
                         buttonSlot(item).environment(\.awcMaterialSymbolSize, size).frame(width: size, height: size)
-                            .awcInspect(nodeID: node.id, part: icons.count == 1 ? slot : "\(slot).\(index)", parentPart: "content", name: "md-button ::part(\(slot))")
+                            .awcInspect(nodeID: node.id, part: icons.count == 1 ? slot : "\(slot).\(index)", parentPart: "content", name: "awc-button ::part(\(slot))")
                     }
                 } else {
                     AWCMaterialSymbol(fallback, size: size)
-                        .awcInspect(nodeID: node.id, part: slot, parentPart: "content", name: "md-button ::part(\(slot))") { bounds in
+                        .awcInspect(nodeID: node.id, part: slot, parentPart: "content", name: "awc-button ::part(\(slot))") { bounds in
                             var values = buttonPartInspection(display: "SwiftUI Text")
                             values["typography"] = .object([
                                 "size": .number(Double(size)), "lineHeight": .number(Double(bounds.height)),
@@ -652,7 +652,7 @@ extension AWCNativeView {
 }
 
 extension AWCNativeView {
-    /// The exact advance of a plain md-button label (CSS letter-spacing after every character) for the bundled Roboto weights.
+    /// The exact advance of a plain awc-button label (CSS letter-spacing after every character) for the bundled Roboto weights.
     func buttonExactLabelWidth(_ text: String, _ m: AWCNativeButtonMetrics) -> CGFloat? {
         guard !text.isEmpty, [400.0, 500, 700].contains(m.fontWeight), !text.contains("\n") else { return nil }
         return CGFloat(AWCNativeFonts.labelTextWidth(text, size: m.fontSize, weight: m.fontWeight, tracking: Double(m.letterSpacing)))

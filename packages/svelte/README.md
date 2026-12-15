@@ -1,5 +1,7 @@
 # Svelte Web Components and SvelteKit SSR — @awc-ui/svelte
 
+Svelte templates use `awc-*` tags in 2.0, including `<awc-button>` and `<awc-text-field>`. Existing `mdChange` event names stay the same. See the [migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/).
+
 `@awc-ui/svelte` supplies types for AWC UI's native custom elements in Svelte
 5.57 or later. Property types and custom-event payloads come from the core
 declarations.
@@ -15,8 +17,8 @@ you use through static imports. Import the Svelte package's types once:
 // main.ts
 import type {} from '@awc-ui/svelte';
 import '@awc-ui/core/css/tokens.css';
-import '@awc-ui/core/components/md-text-field';
-import '@awc-ui/core/components/md-button';
+import '@awc-ui/core/components/awc-text-field';
+import '@awc-ui/core/components/awc-button';
 ```
 
 Then use the native properties and custom events directly:
@@ -26,12 +28,12 @@ Then use the native properties and custom events directly:
   let name = '';
 </script>
 
-<md-text-field
+<awc-text-field
   label="Project name"
   value={name}
   on:mdInput={(event) => name = event.detail}
-></md-text-field>
-<md-button variant="filled">Create project</md-button>
+></awc-text-field>
+<awc-button variant="filled">Create project</awc-button>
 ```
 
 The `mdInput` payload is inferred as a string, and invalid component property
@@ -40,10 +42,10 @@ property spelling `onmdInput`. Use `value` plus the component's `mdInput` or
 `mdChange` event to synchronize forms; the custom elements do not expose a
 Svelte `bind:value` contract.
 
-Use Svelte `class:` directives for dynamic classes on an `md-*` host:
+Use Svelte `class:` directives for dynamic classes on an `awc-*` host:
 
 ```svelte
-<md-switch selected={enabled} class:highlighted={highlighted}></md-switch>
+<awc-switch selected={enabled} class:highlighted={highlighted}></awc-switch>
 ```
 
 Changing a whole `class={...}` value replaces the component's own classes too.

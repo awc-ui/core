@@ -17,6 +17,21 @@ export function pascal(name) {
     .join("");
 }
 
+/**
+ * awc-text-field -> MdTextField. Core tags use the awc- prefix; the Blazor
+ * component names keep their published Md* spelling.
+ */
+export function componentName(tag) {
+  return pascal(tag.replace(/^awc-/, "md-"));
+}
+
+/** awc-text-field -> md-text-field: Core's internal host class keeps the md- spelling. */
+export function hostClass(tag) {
+  if (tag === "awc-organization-chart") return "md-org-chart";
+  if (tag === "awc-tooltip") return "md-tooltip-wrapper";
+  return tag.replace(/^awc-/, "md-");
+}
+
 /** mdInput -> Input; an event without the md prefix keeps its whole name. */
 export function eventStem(name) {
   return /^md[A-Z]/.test(name) ? name.slice(2) : pascal(name);

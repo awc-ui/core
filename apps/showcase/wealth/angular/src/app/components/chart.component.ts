@@ -20,10 +20,10 @@ export interface ChartSeries {
  * `ShowcaseComponent.memo()` at the call site, or every change-detection pass
  * hands the chart a fresh reference and it redraws.
  *
- * `md-pie-chart` TAKES `data`, NOT `series` — the one member of the family
+ * `awc-pie-chart` TAKES `data`, NOT `series` — the one member of the family
  * with a different shape. The React build's overview hand-wires its donut for
  * the same reason (centre slot, `tableLabels`); a screen needing those should
- * hand-wire `md-pie-chart` too rather than grow this wrapper.
+ * hand-wire `awc-pie-chart` too rather than grow this wrapper.
  *
  * `label-plot` is defaulted here rather than at each call site. A chart's plot
  * is a focusable `role="application"` region whose accessible name comes from
@@ -38,8 +38,8 @@ export interface ChartSeries {
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     @switch (tag) {
-      @case ('md-line-chart') {
-        <md-line-chart
+      @case ('awc-line-chart') {
+        <awc-line-chart
           [series]="series"
           [xAxis]="xAxis"
           [yAxis]="yAxis"
@@ -56,10 +56,10 @@ export interface ChartSeries {
           [attr.animation]="animation"
           [attr.axis-ticks]="axisTicks ? '' : null"
           [attr.show-marks]="showMarks"
-        ></md-line-chart>
+        ></awc-line-chart>
       }
-      @case ('md-area-chart') {
-        <md-area-chart
+      @case ('awc-area-chart') {
+        <awc-area-chart
           [series]="series"
           [xAxis]="xAxis"
           [yAxis]="yAxis"
@@ -75,10 +75,10 @@ export interface ChartSeries {
           [attr.stack]="stack"
           [attr.animation]="animation"
           [attr.axis-ticks]="axisTicks ? '' : null"
-        ></md-area-chart>
+        ></awc-area-chart>
       }
-      @case ('md-pie-chart') {
-        <md-pie-chart
+      @case ('awc-pie-chart') {
+        <awc-pie-chart
           [data]="data"
           [valueFormatter]="valueFormatter"
           [attr.label]="label"
@@ -88,10 +88,10 @@ export interface ChartSeries {
           [attr.height]="height"
           [attr.legend]="legend"
           [attr.animation]="animation"
-        ></md-pie-chart>
+        ></awc-pie-chart>
       }
       @default {
-        <md-bar-chart
+        <awc-bar-chart
           [series]="series"
           [xAxis]="xAxis"
           [yAxis]="yAxis"
@@ -109,16 +109,16 @@ export interface ChartSeries {
           [attr.clickable]="clickable ? '' : null"
           [attr.corner-radius]="cornerRadius"
           [attr.axis-ticks]="axisTicks ? '' : null"
-        ></md-bar-chart>
+        ></awc-bar-chart>
       }
     }
   `,
 })
 export class ChartComponent extends ShowcaseComponent {
-  @Input() tag: 'md-bar-chart' | 'md-line-chart' | 'md-area-chart' | 'md-pie-chart' =
-    'md-bar-chart';
+  @Input() tag: 'awc-bar-chart' | 'awc-line-chart' | 'awc-area-chart' | 'awc-pie-chart' =
+    'awc-bar-chart';
   @Input() series: ChartSeries[] = [];
-  /** `md-pie-chart` only — its slices, in place of `series`. */
+  /** `awc-pie-chart` only — its slices, in place of `series`. */
   @Input() data?: Record<string, unknown>[];
   @Input() xAxis?: Record<string, unknown>;
   @Input() yAxis?: Record<string, unknown>;

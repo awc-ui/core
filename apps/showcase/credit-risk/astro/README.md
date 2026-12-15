@@ -50,7 +50,7 @@ still in `querySelectorAll`, still in the accessibility tree, still counted. The
 React build re-renders a shorter array, so this one removes the elements and
 puts them back, in their original order, when the filter widens.
 `pnpm verify:showcase-parity` at the repo root is what keeps all of this
-honest: it diffs every screen's text and `md-*` census against React.
+honest: it diffs every screen's text and `awc-*` census against React.
 
 **Charts get their axes from a script.** Two reasons, in `src/lib/charts.ts`.
 `valueFormatter` is a closure and could never travel in an attribute; and

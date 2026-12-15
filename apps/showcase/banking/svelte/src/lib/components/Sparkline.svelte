@@ -9,4 +9,4 @@
   $: props = { data, labels, valueFormatter };
 </script>
 
-<md-sparkline use:objectProps={props} {...$$restProps}></md-sparkline>
+<awc-sparkline use:objectProps={props} {...$$restProps}></awc-sparkline>

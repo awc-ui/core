@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { loadModules } from "./support/bundle.mjs";
 
 const { createTextFieldMethodDispatcher } = await loadModules(["./client/src/text-field-methods.ts"]);
-const tag = "md-text-field";
+const tag = "awc-text-field";
 const metadata = JSON.parse(readFileSync(new URL("../../metadata/awc-components.json", import.meta.url), "utf8"));
 const call = (correlationId, name, args = []) => ({ type: "methodCall", stateVersion: correlationId, correlationId, name, args });
 const reply = (correlationId, status, result) => ({

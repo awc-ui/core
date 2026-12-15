@@ -17,7 +17,7 @@ scenario('Experimental MdButtonGroup preserves keyed members, focus, layout, and
     const shell = region.locator('awc-shell');
     await expect(shell).toHaveAttribute('data-awc-ready', /\battached\b/, { timeout: 120_000 });
 
-    const group = shell.locator(':scope > md-button-group');
+    const group = shell.locator(':scope > awc-button-group');
     const member = name => group.getByRole('button', { name, exact: true });
     const list = member('List');
     const unavailable = member('Unavailable');
@@ -50,7 +50,7 @@ scenario('Experimental MdButtonGroup preserves keyed members, focus, layout, and
           selected: children.filter(child => child.selected).map(child => child.value),
         };
       })).toEqual({
-        direct: keys.map(key => [key, key === 'grid' ? 'md-icon-button' : 'md-button']),
+        direct: keys.map(key => [key, key === 'grid' ? 'awc-icon-button' : 'awc-button']),
         slotted: true,
         connected: keys.map((_, index) => [index > 0, index < keys.length - 1]),
         toggled: true,

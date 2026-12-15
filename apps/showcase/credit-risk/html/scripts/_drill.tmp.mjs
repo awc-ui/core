@@ -9,12 +9,12 @@ for (const fw of ['react', 'astro', 'html', 'vue', 'angular', 'svelte']) {
   const before = p.url();
   // Ask the chart to report a click on the third bar (Energy).
   await p.evaluate(() => {
-    document.querySelector('md-bar-chart')
+    document.querySelector('awc-bar-chart')
       ?.dispatchEvent(new CustomEvent('mdBarClick', { detail: { dataIndex: 2 }, bubbles: true }));
   });
   await new Promise((r) => setTimeout(r, 1200));
   const after = p.url();
-  const clickable = await p.evaluate(() => document.querySelector('md-bar-chart')?.hasAttribute('clickable'));
+  const clickable = await p.evaluate(() => document.querySelector('awc-bar-chart')?.hasAttribute('clickable'));
   console.log(`${fw.padEnd(8)} clickable=${clickable ? 'yes' : 'NO '}  ${before === after ? 'DID NOT NAVIGATE' : '-> ' + after.replace('http://localhost:4323', '')}`);
   await p.close();
 }

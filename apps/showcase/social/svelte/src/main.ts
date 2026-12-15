@@ -29,7 +29,7 @@ import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';
 import 'material-symbols/outlined.css';
 import '@awc-ui/core/css/tokens.css';
-// The library's pre-upgrade size floors: every layout-critical `md-*` holds its
+// The library's pre-upgrade size floors: every layout-critical `awc-*` holds its
 // settled box from the FIRST frame, before its lazy chunk arrives, and each
 // rule self-retires on `.hydrated`. The credit-risk Svelte build predates this
 // sheet; the wealth React build imports it, so this port does too.

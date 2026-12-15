@@ -10,7 +10,7 @@ scenario('Experimental MdFab delivers Server commands and preserves its host thr
     await page.goto('/md-fab-experimental');
     await page.waitForFunction(() => typeof window.awcStartBlazor === 'function');
     const fabRegion = page.getByTestId('fab-control');
-    const host = fabRegion.locator('md-fab');
+    const host = fabRegion.locator('awc-fab');
     const shell = fabRegion.locator('awc-shell');
     const fab = fabRegion.getByRole('button', { name: 'Create', exact: true });
     const commands = page.getByTestId('commands');

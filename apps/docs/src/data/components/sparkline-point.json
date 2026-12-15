@@ -1,9 +1,9 @@
 {
-  "tag": "md-sparkline-point",
+  "tag": "awc-sparkline-point",
   "title": "Sparkline Point",
   "slug": "sparkline-point",
   "category": "Charts",
-  "subComponentOf": "md-sparkline",
+  "subComponentOf": "awc-sparkline",
   "storyId": null,
   "props": [
     {

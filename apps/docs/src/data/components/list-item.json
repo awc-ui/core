@@ -1,9 +1,9 @@
 {
-  "tag": "md-list-item",
+  "tag": "awc-list-item",
   "title": "List Item",
   "slug": "list-item",
   "category": "Containment",
-  "subComponentOf": "md-list",
+  "subComponentOf": "awc-list",
   "storyId": null,
   "props": [
     {
@@ -242,7 +242,7 @@
     },
     {
       "name": "mdItemSelect",
-      "detail": "{ index: number; value: string; selected: boolean; item: HTMLMdListItemElement; }"
+      "detail": "{ index: number; value: string; selected: boolean; item: HTMLAwcListItemElement; }"
     },
     {
       "name": "mdRequestActivation",
@@ -376,7 +376,7 @@
     },
     {
       "name": "expand-button",
-      "description": "Trailing caret md-icon-button on expandable rows"
+      "description": "Trailing caret awc-icon-button on expandable rows"
     },
     {
       "name": "drag-handle",
@@ -442,11 +442,11 @@
     },
     {
       "name": "--md-list-item-container-shape-start-start",
-      "description": "Top-start corner (used by md-list grouped style)"
+      "description": "Top-start corner (used by awc-list grouped style)"
     },
     {
       "name": "--md-list-item-container-shape-start-end",
-      "description": "Top-end corner   (used by md-list grouped style)"
+      "description": "Top-end corner   (used by awc-list grouped style)"
     },
     {
       "name": "--md-list-item-container-shape-end-start",
@@ -710,10 +710,10 @@
     }
   ],
   "dependencies": [
-    "md-avatar",
-    "md-tooltip",
-    "md-icon-button",
-    "md-ripple"
+    "awc-avatar",
+    "awc-tooltip",
+    "awc-icon-button",
+    "awc-ripple"
   ],
   "dataTypes": [],
   "callableProps": [],
@@ -735,7 +735,7 @@
     },
     {
       "name": "mdItemSelect",
-      "detail": "{ index: number; value: string; selected: boolean; item: HTMLMdListItemElement; }"
+      "detail": "{ index: number; value: string; selected: boolean; item: HTMLAwcListItemElement; }"
     },
     {
       "name": "mdRequestActivation",

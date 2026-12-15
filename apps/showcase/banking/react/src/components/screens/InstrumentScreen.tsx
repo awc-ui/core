@@ -62,7 +62,7 @@ export function InstrumentScreen({ instrumentId }: { instrumentId: string }) {
     >
       <Panel>
         <div className="instrument-head">
-          <md-avatar initials={instrument.initials} size="large" />
+          <awc-avatar initials={instrument.initials} size="large" />
           <div className="stack">
             <span className="strong">{instrument.ticker}</span>
             <span className="muted">
@@ -176,13 +176,13 @@ export function InstrumentScreen({ instrumentId }: { instrumentId: string }) {
         {trades.length === 0 ? (
           <EmptyState message={t('banking.empty.trades')} />
         ) : (
-          <md-list
+          <awc-list
             label={t('banking.panel.tradeHistory')}
             interaction-mode="multi-action"
             list-style="segmented"
           >
             {trades.map((trade) => (
-              <md-list-item
+              <awc-list-item
                 key={trade.id}
                 headline={t.formatDate(trade.date, 'medium')}
                 overline={trade.id}
@@ -194,9 +194,9 @@ export function InstrumentScreen({ instrumentId }: { instrumentId: string }) {
                   <TradeStatusChip status={trade.status} />
                   <Money value={trade.amountEur} />
                 </span>
-              </md-list-item>
+              </awc-list-item>
             ))}
-          </md-list>
+          </awc-list>
         )}
       </Panel>
     </Screen>

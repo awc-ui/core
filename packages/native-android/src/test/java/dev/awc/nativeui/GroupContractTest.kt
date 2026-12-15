@@ -6,7 +6,7 @@ import org.junit.Test
 class GroupContractTest {
     @Test fun exclusiveSegmentsUseIdentityWhenValuesAreDuplicated() {
         val events = mutableListOf<AWCValue>()
-        val scope = SelectionScope("md-segmented-button-set", emptyMap()) { _, value -> events += value }
+        val scope = SelectionScope("awc-segmented-button-set", emptyMap()) { _, value -> events += value }
         val a = Any(); val b = Any()
         scope.register(a, "", false); scope.register(b, "", false)
         scope.toggle(a); scope.toggle(b)
@@ -17,7 +17,7 @@ class GroupContractTest {
     }
 
     @Test fun requiredButtonGroupCannotDeselectLastValue() {
-        val scope = SelectionScope("md-button-group", mapOf("required" to true, "selectionMode" to "multi-select")) { _, _ -> }
+        val scope = SelectionScope("awc-button-group", mapOf("required" to true, "selectionMode" to "multi-select")) { _, _ -> }
         val a = Any(); val b = Any()
         scope.register(a, "a", true); scope.register(b, "b", true)
         scope.toggle(a); scope.toggle(b)

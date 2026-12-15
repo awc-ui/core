@@ -203,7 +203,7 @@ public sealed partial class MdChip : global::Awc.Blazor.Components.MdComponentBa
     };
 }
 
-/// <summary>The values Core accepts for the property <c>appearance</c> of <c>md-chip</c>.</summary>
+/// <summary>The values Core accepts for the property <c>appearance</c> of <c>awc-chip</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -219,7 +219,7 @@ public enum MdChipAppearance
     Outlined,
 }
 
-/// <summary>The values Core accepts for the property <c>contentAlign</c> of <c>md-chip</c>.</summary>
+/// <summary>The values Core accepts for the property <c>contentAlign</c> of <c>awc-chip</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -235,7 +235,7 @@ public enum MdChipContentAlign
     Start,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-chip</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-chip</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -254,7 +254,7 @@ public enum MdChipVariant
     Suggestion,
 }
 
-/// <summary>The detail of the Core event <c>mdClick</c> of <c>md-chip</c>.</summary>
+/// <summary>The detail of the Core event <c>mdClick</c> of <c>awc-chip</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -262,7 +262,7 @@ public sealed class MdChipClickEventArgs : global::System.EventArgs
 {
 }
 
-/// <summary>The detail of the Core event <c>mdRemove</c> of <c>md-chip</c>.</summary>
+/// <summary>The detail of the Core event <c>mdRemove</c> of <c>awc-chip</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -270,7 +270,7 @@ public sealed class MdChipRemoveEventArgs : global::System.EventArgs
 {
 }
 
-/// <summary>The detail of the Core event <c>mdSelect</c> of <c>md-chip</c>.</summary>
+/// <summary>The detail of the Core event <c>mdSelect</c> of <c>awc-chip</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

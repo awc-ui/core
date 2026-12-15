@@ -60,8 +60,8 @@ function propertiesCode(properties, platform, expressions = {}) {
 
 // Shared by the Usage tab and the per-member API examples.
 export const nativeInstallNotes = Object.freeze({
-  swift: '// SwiftPM .package(url: "https://github.com/awc-ui/swiftui.git", exact: "1.3.2")\n// Target dependency .product(name: "AWCUI", package: "swiftui")',
-  android: '// Gradle repositories: google() and mavenCentral()\n// implementation("dev.awc-ui:compose:1.3.2")',
+  swift: '// SwiftPM .package(url: "https://github.com/awc-ui/swiftui.git", exact: "2.0.0")\n// Target dependency .product(name: "AWCUI", package: "swiftui")',
+  android: '// Gradle repositories: google() and mavenCentral()\n// implementation("dev.awc-ui:compose:2.0.0")',
 });
 
 function swiftExample(body, state = '') {
@@ -102,14 +102,14 @@ function componentCode(tag, properties, platform, { children = [], handler, expr
     if (!groups.has(name)) groups.set(name, []);
     groups.get(name).push(child);
   }
-  const contents = [...groups].map(([name, nodes]) => `if (slot == ${literal(name, platform)}) {\n${indent(nodes.map(child => child.symbol !== undefined ? `AWCMaterialSymbol(${literal(child.symbol, platform)})` : child.text !== undefined ? `${tag === 'md-segmented-button' || tag === 'md-fab-menu-item' && !name ? 'AWCSlotText' : 'Text'}(${literal(child.text, platform)})` : componentCode(child.tag, child.properties ?? {}, platform, { children: child.children ?? [] })).join('\n'))}\n}`);
+  const contents = [...groups].map(([name, nodes]) => `if (slot == ${literal(name, platform)}) {\n${indent(nodes.map(child => child.symbol !== undefined ? `AWCMaterialSymbol(${literal(child.symbol, platform)})` : child.text !== undefined ? `${tag === 'awc-segmented-button' || tag === 'awc-fab-menu-item' && !name ? 'AWCSlotText' : 'Text'}(${literal(child.text, platform)})` : componentCode(child.tag, child.properties ?? {}, platform, { children: child.children ?? [] })).join('\n'))}\n}`);
   return `AWCComponent(\n    tag = ${literal(tag, platform)},\n    properties = ${propertiesCode(properties, platform, expressions)},${handler ? `\n    onEvent = { name, detail ->\n${indent(handler, 8)}\n    },` : ''}\n)${contents.length ? ` { slot ->\n${indent(contents.join('\n'))}\n}` : ''}`;
 }
 
 const badgeImports = ['dev.awc.nativeui.AWCIconButtonAppearance', 'dev.awc.nativeui.AWCIconButtonAppearanceScope', 'androidx.compose.foundation.layout.requiredSize', 'androidx.compose.ui.Modifier', 'androidx.compose.ui.unit.dp'];
 function badgeContext(properties, platform, { children = [] } = {}) {
-  const parent = componentCode('md-icon-button', { icon: 'notifications', size: 'md', 'aria-label': 'Notifications' }, platform,
-    { children: [{ tag: 'md-badge', properties, children }] });
+  const parent = componentCode('awc-icon-button', { icon: 'notifications', size: 'md', 'aria-label': 'Notifications' }, platform,
+    { children: [{ tag: 'awc-badge', properties, children }] });
   return platform === 'swift' ? `${parent}\n.awcIconButtonAppearance(.init(width: 48, height: 48))`
     : `AWCIconButtonAppearanceScope(AWCIconButtonAppearance(width = 48.0, height = 48.0)) {\n${indent(parent)}\n}`;
 }
@@ -117,7 +117,7 @@ function badgeContext(properties, platform, { children = [] } = {}) {
 export const statusDotContextImports = [...badgeImports, 'dev.awc.nativeui.AWCStatusDotHost', 'androidx.compose.foundation.layout.Row', 'androidx.compose.foundation.layout.Arrangement', 'androidx.compose.ui.Alignment'];
 /** Keep the actual anchor control at48 units; inline content participates in flow. */
 export function nativeStatusDotContext(body, platform, { inline = false, parent } = {}) {
-  parent ??= componentCode('md-icon-button', { icon: 'notifications', size: 'md', 'aria-label': 'Notifications' }, platform);
+  parent ??= componentCode('awc-icon-button', { icon: 'notifications', size: 'md', 'aria-label': 'Notifications' }, platform);
   if (platform === 'swift') {
     const anchor = `${parent}\n.awcIconButtonAppearance(.init(width: 48, height: 48))\n.frame(width: 48, height: 48)`;
     return inline ? `HStack(alignment: .center, spacing: 12) {\n${indent(anchor)}\n${indent(body)}\n}` : `${anchor}\n.awcStatusDotOverlay {\n${indent(body)}\n}`;
@@ -129,25 +129,25 @@ export function nativeStatusDotContext(body, platform, { inline = false, parent 
 // Composite slots need native component children, rather than text that merely
 // occupies a slot. These are small adapter compositions, not source HTML.
 const structuralChild = {
-  'md-button-group': { tag: 'md-button', children: [{ text: 'Save' }] },
-  'md-segmented-button-set': { tag: 'md-segmented-button', properties: { value: 'one' }, children: [{ text: 'One' }] },
-  'md-accordion': { tag: 'md-accordion-item', properties: { headline: 'Details', expanded: true }, children: [{ text: 'Additional information' }] },
-  'md-list': { tag: 'md-list-item', properties: { headline: 'First item', supportingText: 'Item details' } },
-  'md-tabs': { tag: 'md-tab', properties: { label: 'Overview' } },
-  'md-tab-panels': { tag: 'md-tab-panel', properties: { active: true }, children: [{ text: 'Overview content' }] },
-  'md-navigation-bar': { tag: 'md-navigation-tab', properties: { label: 'Home', icon: 'home' } },
-  'md-navigation-rail': { tag: 'md-navigation-rail-tab', properties: { label: 'Home', icon: 'home', value: 'home' } },
-  'md-breadcrumbs': { tag: 'md-breadcrumb-item', properties: { current: true }, children: [{ text: 'Current page' }] },
-  'md-stepper': { tag: 'md-step', properties: { label: 'Details' }, children: [{ text: 'Complete this step.' }] },
-  'md-menu': { tag: 'md-menu-item', properties: { headline: 'Account' } },
-  'md-fab-menu': { tag: 'md-fab-menu-item', properties: { label: 'Create', icon: 'add' }, children: [{ text: 'Create' }] },
-  'md-menu-item-group': { tag: 'md-menu-item', properties: { headline: 'Account' } },
-  'md-table-container': { tag: 'md-table', children: [{ tag: 'md-table-row', children: [{ tag: 'md-table-cell', children: [{ text: 'Cell content' }] }] }] },
-  'md-table': { tag: 'md-table-body', children: [{ tag: 'md-table-row', properties: { value: 'project-1', selectable: true, clickable: true, expandable: true }, children: [{ tag: 'md-table-cell', children: [{ text: 'Project Atlas' }] }, { text: 'Project details', slot: 'expanded' }] }] },
-  'md-table-head': { tag: 'md-table-row', children: [{ tag: 'md-table-cell', properties: { head: true }, children: [{ text: 'Name' }] }] },
-  'md-table-body': { tag: 'md-table-row', children: [{ tag: 'md-table-cell', children: [{ text: 'Ada' }] }] },
-  'md-table-foot': { tag: 'md-table-row', children: [{ tag: 'md-table-cell', children: [{ text: 'Total' }] }] },
-  'md-table-row': { tag: 'md-table-cell', children: [{ text: 'Cell content' }] },
+  'awc-button-group': { tag: 'awc-button', children: [{ text: 'Save' }] },
+  'awc-segmented-button-set': { tag: 'awc-segmented-button', properties: { value: 'one' }, children: [{ text: 'One' }] },
+  'awc-accordion': { tag: 'awc-accordion-item', properties: { headline: 'Details', expanded: true }, children: [{ text: 'Additional information' }] },
+  'awc-list': { tag: 'awc-list-item', properties: { headline: 'First item', supportingText: 'Item details' } },
+  'awc-tabs': { tag: 'awc-tab', properties: { label: 'Overview' } },
+  'awc-tab-panels': { tag: 'awc-tab-panel', properties: { active: true }, children: [{ text: 'Overview content' }] },
+  'awc-navigation-bar': { tag: 'awc-navigation-tab', properties: { label: 'Home', icon: 'home' } },
+  'awc-navigation-rail': { tag: 'awc-navigation-rail-tab', properties: { label: 'Home', icon: 'home', value: 'home' } },
+  'awc-breadcrumbs': { tag: 'awc-breadcrumb-item', properties: { current: true }, children: [{ text: 'Current page' }] },
+  'awc-stepper': { tag: 'awc-step', properties: { label: 'Details' }, children: [{ text: 'Complete this step.' }] },
+  'awc-menu': { tag: 'awc-menu-item', properties: { headline: 'Account' } },
+  'awc-fab-menu': { tag: 'awc-fab-menu-item', properties: { label: 'Create', icon: 'add' }, children: [{ text: 'Create' }] },
+  'awc-menu-item-group': { tag: 'awc-menu-item', properties: { headline: 'Account' } },
+  'awc-table-container': { tag: 'awc-table', children: [{ tag: 'awc-table-row', children: [{ tag: 'awc-table-cell', children: [{ text: 'Cell content' }] }] }] },
+  'awc-table': { tag: 'awc-table-body', children: [{ tag: 'awc-table-row', properties: { value: 'project-1', selectable: true, clickable: true, expandable: true }, children: [{ tag: 'awc-table-cell', children: [{ text: 'Project Atlas' }] }, { text: 'Project details', slot: 'expanded' }] }] },
+  'awc-table-head': { tag: 'awc-table-row', children: [{ tag: 'awc-table-cell', properties: { head: true }, children: [{ text: 'Name' }] }] },
+  'awc-table-body': { tag: 'awc-table-row', children: [{ tag: 'awc-table-cell', children: [{ text: 'Ada' }] }] },
+  'awc-table-foot': { tag: 'awc-table-row', children: [{ tag: 'awc-table-cell', children: [{ text: 'Total' }] }] },
+  'awc-table-row': { tag: 'awc-table-cell', children: [{ text: 'Cell content' }] },
 };
 
 /** Plain-text overrides must not replace structural component children. */
@@ -162,95 +162,95 @@ export function nativeTextSlotSupported(component, name, platform) {
 
 function sampleProperties(tag, policy) {
   const choices = {
-    'md-button': { value: 'save', toggle: true },
-    'md-fab': { icon: 'add', label: 'Create' },
-    'md-card': { interactive: true },
-    'md-chip': { label: 'Filter', selectable: true, removable: true },
-    'md-list': { selectionMode: 'single-select' },
-    'md-list-item': { headline: 'Details', expandable: true, expanded: true },
-    'md-accordion-item': { headline: 'Details', expanded: true },
-    'md-text-field': { label: 'Name', value: '' },
-    'md-select': { label: 'Choice', options: [{ value: 'one', label: 'One' }, { value: 'two', label: 'Two' }], open: true },
-    'md-multi-select': { label: 'Choices', options: [{ value: 'one', label: 'One' }, { value: 'two', label: 'Two' }], open: true },
-    'md-autocomplete': { label: 'Search choices', options: [{ value: 'one', label: 'One' }, { value: 'two', label: 'Two' }], open: true },
-    'md-number-field': { label: 'Quantity', value: 1 },
-    'md-otp-field': { label: 'Verification code', value: '', length: 6 },
-    'md-checkbox': { label: 'Accept', checked: false },
-    'md-radio': { label: 'Option', value: 'one', checked: false },
-    'md-switch': { selected: false, supportingText: 'Enable notifications' },
-    'md-slider': { value: 25, min: 0, max: 100 },
-    'md-dialog': { headline: 'Details', open: true },
-    'md-snackbar': { message: 'Changes saved', open: true, closeable: true, autoHide: false },
-    'md-icon-button': { icon: 'favorite_border', selectedIcon: 'favorite', toggle: true, selected: false, 'aria-label': 'Save to favorites' },
-    'md-fab': { icon: 'add', label: 'New project', extended: true },
-    'md-fab-menu-item': { icon: 'edit', label: 'Edit project' },
-    'md-split-button': { icon: 'add', label: 'Create project', size: 'md', menuLabel: 'More actions' },
-    'md-segmented-button': { label: 'Week', value: 'week', icon: 'calendar_month' },
-    'md-select-option': { label: 'Design', value: 'design', supportingText: 'Design team' },
-    'md-rating': { value: 3, max: 5, showValueLabel: true },
-    'md-date-picker': { label: 'Start date', value: '2026-10-07', clearable: true },
-    'md-time-picker': { label: 'Meeting time', value: '14:30' },
-    'md-color-picker': { value: '#6750A4', showHex: true, presets: ['#6750A4', '#386A20', '#006A6A'] },
-    'md-avatar': { name: 'Alex Morgan', size: 'large' },
-    'md-badge': { variant: 'large', value: '12' },
-    'md-status-dot': { state: 'online', label: 'All systems operational' },
-    'md-skeleton': { lines: 3, variant: 'text', animation: 'wave', fullWidth: true },
-    'md-progress-indicator': { value: 0.65, max: 1, variant: 'linear', label: 'Upload progress' },
-    'md-meter': { value: 65, max: 100, showLabel: true, showValue: true, label: 'Storage used' },
-    'md-loading-indicator': { label: 'Loading workspace' },
-    'md-app-bar': { headline: 'Workspace', subtitle: 'Your projects', leadingIcon: 'menu' },
-    'md-navigation-tab': { label: 'Projects', icon: 'folder', active: true },
-    'md-navigation-rail-tab': { label: 'Projects', icon: 'folder', value: 'projects', active: true },
-    'md-tab': { label: 'Overview', active: true },
-    'md-tab-panel': { active: true },
-    'md-step': { label: 'Workspace', description: 'Choose a project name', active: true },
-    'md-stepper': { active: 0, nav: true },
-    'md-bottom-sheet': { headline: 'Project details', open: true },
-    'md-side-sheet': { headline: 'Project details', open: true, showBack: true },
-    'md-menu': { open: true, listLabel: 'Project actions' },
-    'md-fab-menu': { open: true, menuLabel: 'Create' },
-    'md-menu-item': { headline: 'Notifications', type: 'checkbox', supportingText: 'Project updates' },
-    'md-sub-menu-item': { headline: 'Share' },
-    'md-menu-item-group': { label: 'Workspace' },
-    'md-tooltip': { text: 'Additional information', subhead: 'Details', variant: 'rich', open: true },
-    'md-search': { placeholder: 'Search projects', value: '', open: true },
-    'md-table': { caption: 'Projects', selection: 'multiple' },
-    'md-table-row': { value: 'project-1', selectable: true, clickable: true, expandable: true },
-    'md-table-toolbar': { headline: 'Projects', supportingText: 'Workspace projects' },
-    'md-table-pagination': { count: 87, page: 0, rowsPerPage: 10, rowsPerPageOptions: [10, 20, 50], showFirstLast: true },
-    'md-table-sort-label': { column: 'name', order: 'asc', defaultOrder: 'asc' },
-    'md-table-expand-toggle': { buttonLabel: 'Expand project' },
-    'md-transfer-list': { items: [{ value: 'design', label: 'Design' }, { value: 'engineering', label: 'Engineering' }, { value: 'research', label: 'Research' }], value: ['design'], searchable: true },
-    'md-organization-chart': { selectionMode: 'multiple', nodes: [{ id: 'lead', name: 'Alex Morgan', title: 'Product lead', children: [{ id: 'design', name: 'Sam Lee', title: 'Design' }, { id: 'engineering', name: 'Robin Chen', title: 'Engineering' }] }], selectedIds: [] },
-    'md-line-chart': { label: 'Weekly activity', showMarks: true, series: [{ id: 'design', label: 'Design', data: [12, 19, 15, 26] }, { id: 'engineering', label: 'Engineering', data: [8, 12, 18, 14] }] },
-    'md-area-chart': { label: 'Weekly activity', showMarks: true, series: [{ id: 'design', label: 'Design', data: [12, 19, 15, 26] }] },
-    'md-bar-chart': { label: 'Weekly activity', series: [{ id: 'design', label: 'Design', data: [12, 19, 15, 26] }, { id: 'engineering', label: 'Engineering', data: [8, 12, 18, 14] }] },
-    'md-pie-chart': { label: 'Team distribution', innerRadius: '45%', data: [{ label: 'Design', value: 35 }, { label: 'Engineering', value: 45 }, { label: 'Research', value: 20 }] },
-    'md-sparkline': { data: [4, 7, 5, 12, 9, 15], variant: 'area' },
+    'awc-button': { value: 'save', toggle: true },
+    'awc-fab': { icon: 'add', label: 'Create' },
+    'awc-card': { interactive: true },
+    'awc-chip': { label: 'Filter', selectable: true, removable: true },
+    'awc-list': { selectionMode: 'single-select' },
+    'awc-list-item': { headline: 'Details', expandable: true, expanded: true },
+    'awc-accordion-item': { headline: 'Details', expanded: true },
+    'awc-text-field': { label: 'Name', value: '' },
+    'awc-select': { label: 'Choice', options: [{ value: 'one', label: 'One' }, { value: 'two', label: 'Two' }], open: true },
+    'awc-multi-select': { label: 'Choices', options: [{ value: 'one', label: 'One' }, { value: 'two', label: 'Two' }], open: true },
+    'awc-autocomplete': { label: 'Search choices', options: [{ value: 'one', label: 'One' }, { value: 'two', label: 'Two' }], open: true },
+    'awc-number-field': { label: 'Quantity', value: 1 },
+    'awc-otp-field': { label: 'Verification code', value: '', length: 6 },
+    'awc-checkbox': { label: 'Accept', checked: false },
+    'awc-radio': { label: 'Option', value: 'one', checked: false },
+    'awc-switch': { selected: false, supportingText: 'Enable notifications' },
+    'awc-slider': { value: 25, min: 0, max: 100 },
+    'awc-dialog': { headline: 'Details', open: true },
+    'awc-snackbar': { message: 'Changes saved', open: true, closeable: true, autoHide: false },
+    'awc-icon-button': { icon: 'favorite_border', selectedIcon: 'favorite', toggle: true, selected: false, 'aria-label': 'Save to favorites' },
+    'awc-fab': { icon: 'add', label: 'New project', extended: true },
+    'awc-fab-menu-item': { icon: 'edit', label: 'Edit project' },
+    'awc-split-button': { icon: 'add', label: 'Create project', size: 'md', menuLabel: 'More actions' },
+    'awc-segmented-button': { label: 'Week', value: 'week', icon: 'calendar_month' },
+    'awc-select-option': { label: 'Design', value: 'design', supportingText: 'Design team' },
+    'awc-rating': { value: 3, max: 5, showValueLabel: true },
+    'awc-date-picker': { label: 'Start date', value: '2026-10-07', clearable: true },
+    'awc-time-picker': { label: 'Meeting time', value: '14:30' },
+    'awc-color-picker': { value: '#6750A4', showHex: true, presets: ['#6750A4', '#386A20', '#006A6A'] },
+    'awc-avatar': { name: 'Alex Morgan', size: 'large' },
+    'awc-badge': { variant: 'large', value: '12' },
+    'awc-status-dot': { state: 'online', label: 'All systems operational' },
+    'awc-skeleton': { lines: 3, variant: 'text', animation: 'wave', fullWidth: true },
+    'awc-progress-indicator': { value: 0.65, max: 1, variant: 'linear', label: 'Upload progress' },
+    'awc-meter': { value: 65, max: 100, showLabel: true, showValue: true, label: 'Storage used' },
+    'awc-loading-indicator': { label: 'Loading workspace' },
+    'awc-app-bar': { headline: 'Workspace', subtitle: 'Your projects', leadingIcon: 'menu' },
+    'awc-navigation-tab': { label: 'Projects', icon: 'folder', active: true },
+    'awc-navigation-rail-tab': { label: 'Projects', icon: 'folder', value: 'projects', active: true },
+    'awc-tab': { label: 'Overview', active: true },
+    'awc-tab-panel': { active: true },
+    'awc-step': { label: 'Workspace', description: 'Choose a project name', active: true },
+    'awc-stepper': { active: 0, nav: true },
+    'awc-bottom-sheet': { headline: 'Project details', open: true },
+    'awc-side-sheet': { headline: 'Project details', open: true, showBack: true },
+    'awc-menu': { open: true, listLabel: 'Project actions' },
+    'awc-fab-menu': { open: true, menuLabel: 'Create' },
+    'awc-menu-item': { headline: 'Notifications', type: 'checkbox', supportingText: 'Project updates' },
+    'awc-sub-menu-item': { headline: 'Share' },
+    'awc-menu-item-group': { label: 'Workspace' },
+    'awc-tooltip': { text: 'Additional information', subhead: 'Details', variant: 'rich', open: true },
+    'awc-search': { placeholder: 'Search projects', value: '', open: true },
+    'awc-table': { caption: 'Projects', selection: 'multiple' },
+    'awc-table-row': { value: 'project-1', selectable: true, clickable: true, expandable: true },
+    'awc-table-toolbar': { headline: 'Projects', supportingText: 'Workspace projects' },
+    'awc-table-pagination': { count: 87, page: 0, rowsPerPage: 10, rowsPerPageOptions: [10, 20, 50], showFirstLast: true },
+    'awc-table-sort-label': { column: 'name', order: 'asc', defaultOrder: 'asc' },
+    'awc-table-expand-toggle': { buttonLabel: 'Expand project' },
+    'awc-transfer-list': { items: [{ value: 'design', label: 'Design' }, { value: 'engineering', label: 'Engineering' }, { value: 'research', label: 'Research' }], value: ['design'], searchable: true },
+    'awc-organization-chart': { selectionMode: 'multiple', nodes: [{ id: 'lead', name: 'Alex Morgan', title: 'Product lead', children: [{ id: 'design', name: 'Sam Lee', title: 'Design' }, { id: 'engineering', name: 'Robin Chen', title: 'Engineering' }] }], selectedIds: [] },
+    'awc-line-chart': { label: 'Weekly activity', showMarks: true, series: [{ id: 'design', label: 'Design', data: [12, 19, 15, 26] }, { id: 'engineering', label: 'Engineering', data: [8, 12, 18, 14] }] },
+    'awc-area-chart': { label: 'Weekly activity', showMarks: true, series: [{ id: 'design', label: 'Design', data: [12, 19, 15, 26] }] },
+    'awc-bar-chart': { label: 'Weekly activity', series: [{ id: 'design', label: 'Design', data: [12, 19, 15, 26] }, { id: 'engineering', label: 'Engineering', data: [8, 12, 18, 14] }] },
+    'awc-pie-chart': { label: 'Team distribution', innerRadius: '45%', data: [{ label: 'Design', value: 35 }, { label: 'Engineering', value: 45 }, { label: 'Research', value: 20 }] },
+    'awc-sparkline': { data: [4, 7, 5, 12, 9, 15], variant: 'area' },
   };
   const values = choices[tag] ?? (has(policy.properties, 'open') ? { open: true } : has(policy.properties, 'label') ? { label: 'Example' } : has(policy.properties, 'headline') ? { headline: 'Example' } : {});
-  return Object.fromEntries(Object.entries(values).filter(([key]) => has(policy.properties, key) || ['md-icon-button', 'md-fab'].includes(tag) && key === 'aria-label'));
+  return Object.fromEntries(Object.entries(values).filter(([key]) => has(policy.properties, key) || ['awc-icon-button', 'awc-fab'].includes(tag) && key === 'aria-label'));
 }
 
 function sampleChildren(tag, policy) {
-  if (['md-icon-button', 'md-fab', 'md-split-button', 'md-avatar'].includes(tag)) return []; // Keep property content visible in event/theme examples.
+  if (['awc-icon-button', 'awc-fab', 'awc-split-button', 'awc-avatar'].includes(tag)) return []; // Keep property content visible in event/theme examples.
   const multiple = {
-    'md-button-group': ['Day', 'Week', 'Month'].map((value, index) => ({ tag: 'md-button', properties: { value: value.toLowerCase(), selected: index === 0 }, children: [{ text: value }] })),
-    'md-segmented-button-set': ['Day', 'Week', 'Month'].map(value => ({ tag: 'md-segmented-button', properties: { label: value, value: value.toLowerCase() }, children: [{ text: value }] })),
-    'md-tabs': ['Overview', 'Details'].map(label => ({ tag: 'md-tab', properties: { label } })),
-    'md-navigation-bar': ['Home', 'Projects'].map((label, index) => ({ tag: 'md-navigation-tab', properties: { label, icon: index ? 'folder' : 'home' } })),
-    'md-navigation-rail': ['Home', 'Projects'].map((label, index) => ({ tag: 'md-navigation-rail-tab', properties: { label, icon: index ? 'folder' : 'home', value: label.toLowerCase() } })),
-    'md-stepper': ['Account', 'Workspace', 'Review'].map(label => ({ tag: 'md-step', properties: { label }, children: [{ text: `Complete ${label.toLowerCase()} details.` }] })),
-    'md-list': ['Design review', 'Prototype', 'Release'].map(headline => ({ tag: 'md-list-item', properties: { headline, supportingText: 'Project milestone' } })),
-    'md-toolbar': ['edit', 'share', 'delete'].map(icon => ({ tag: 'md-icon-button', properties: { icon } })),
-    'md-accordion': accordionItems(),
+    'awc-button-group': ['Day', 'Week', 'Month'].map((value, index) => ({ tag: 'awc-button', properties: { value: value.toLowerCase(), selected: index === 0 }, children: [{ text: value }] })),
+    'awc-segmented-button-set': ['Day', 'Week', 'Month'].map(value => ({ tag: 'awc-segmented-button', properties: { label: value, value: value.toLowerCase() }, children: [{ text: value }] })),
+    'awc-tabs': ['Overview', 'Details'].map(label => ({ tag: 'awc-tab', properties: { label } })),
+    'awc-navigation-bar': ['Home', 'Projects'].map((label, index) => ({ tag: 'awc-navigation-tab', properties: { label, icon: index ? 'folder' : 'home' } })),
+    'awc-navigation-rail': ['Home', 'Projects'].map((label, index) => ({ tag: 'awc-navigation-rail-tab', properties: { label, icon: index ? 'folder' : 'home', value: label.toLowerCase() } })),
+    'awc-stepper': ['Account', 'Workspace', 'Review'].map(label => ({ tag: 'awc-step', properties: { label }, children: [{ text: `Complete ${label.toLowerCase()} details.` }] })),
+    'awc-list': ['Design review', 'Prototype', 'Release'].map(headline => ({ tag: 'awc-list-item', properties: { headline, supportingText: 'Project milestone' } })),
+    'awc-toolbar': ['edit', 'share', 'delete'].map(icon => ({ tag: 'awc-icon-button', properties: { icon } })),
+    'awc-accordion': accordionItems(),
   };
   if (has(policy.slots, '') && multiple[tag]) return multiple[tag];
   if (has(policy.slots, '') && structuralChild[tag]) return [structuralChild[tag]];
-  if (tag === 'md-sub-menu-item' && has(policy.slots, 'submenu')) return [{ tag: 'md-menu-item', properties: { headline: 'Copy link' }, slot: 'submenu' }];
-  if (tag === 'md-search' && has(policy.slots, 'results')) return [{ tag: 'md-list-item', properties: { headline: 'Project Atlas' }, slot: 'results' }];
-  if (tag === 'md-list-item' && has(policy.slots, 'expanded-content')) return [{ text: 'Additional information', slot: 'expanded-content' }];
-  return has(policy.slots, '') ? [{ text: tag === 'md-button' ? 'Continue' : 'Example content' }] : [];
+  if (tag === 'awc-sub-menu-item' && has(policy.slots, 'submenu')) return [{ tag: 'awc-menu-item', properties: { headline: 'Copy link' }, slot: 'submenu' }];
+  if (tag === 'awc-search' && has(policy.slots, 'results')) return [{ tag: 'awc-list-item', properties: { headline: 'Project Atlas' }, slot: 'results' }];
+  if (tag === 'awc-list-item' && has(policy.slots, 'expanded-content')) return [{ text: 'Additional information', slot: 'expanded-content' }];
+  return has(policy.slots, '') ? [{ text: tag === 'awc-button' ? 'Continue' : 'Example content' }] : [];
 }
 
 // Payloads below are verified against the native adapters, not inferred from
@@ -258,26 +258,26 @@ function sampleChildren(tag, policy) {
 function stateContract(tag, name, platform, policy) {
   let result;
   const assign = (property, type, field = null, initial) => ({ property, type, field, initial });
-  if (['md-text-field', 'md-otp-field', 'md-select', 'md-autocomplete'].includes(tag) && ['mdInput', 'mdChange'].includes(name)) {
-    if (tag === 'md-select' && name === 'mdInput') return null;
-    result = assign(tag === 'md-autocomplete' && name === 'mdInput' ? 'inputValue' : 'value', 'String', null, '');
+  if (['awc-text-field', 'awc-otp-field', 'awc-select', 'awc-autocomplete'].includes(tag) && ['mdInput', 'mdChange'].includes(name)) {
+    if (tag === 'awc-select' && name === 'mdInput') return null;
+    result = assign(tag === 'awc-autocomplete' && name === 'mdInput' ? 'inputValue' : 'value', 'String', null, '');
   }
-  if (['md-number-field', 'md-slider'].includes(tag) && ['mdInput', 'mdChange'].includes(name)) result = assign('value', 'Double', 'value', tag === 'md-slider' ? 25 : 5);
-  if (tag === 'md-split-button' && name === 'mdTrailingClick') result = assign('trailingChecked', 'Bool', 'checked', false);
-  if (tag === 'md-rating' && name === 'mdChange') result = assign('value', 'Double', null, 3);
-  if (['md-checkbox', 'md-radio'].includes(tag) && name === 'mdChange') result = assign('checked', 'Bool', 'checked', false);
-  if (tag === 'md-switch' && ['mdInput', 'mdChange'].includes(name)) result = assign('selected', 'Bool', 'selected', false);
-  if (tag === 'md-icon-button' && name === 'mdClick' || tag === 'md-chip' && name === 'mdSelect') result = assign('selected', 'Bool', 'selected', false);
-  if (tag === 'md-segmented-button' && name === 'mdSegmentClick') result = assign('selected', 'Bool', 'selected', false);
-  if (tag === 'md-accordion-item' && name === 'mdItemToggle' || tag === 'md-list-item' && name === 'mdExpand' || tag === 'md-table-row' && name === 'mdRowExpandedChange') result = assign('expanded', 'Bool', 'expanded', false);
-  if (tag === 'md-table-row' && name === 'mdRowSelectionChange') result = assign('selected', 'Bool', 'selected', false);
-  if (tag === 'md-tabs' && name === 'mdTabChange') result = assign('activeTabIndex', 'Int', 'index', 0);
-  if (tag === 'md-navigation-bar' && name === 'mdChange' || tag === 'md-navigation-rail' && name === 'mdTabChange') result = assign('activeIndex', 'Int', 'index', 0);
-  if (tag === 'md-stepper' && name === 'mdStepChange') result = assign('active', 'Int', 'index', 0);
-  if (tag === 'md-table-pagination' && ['mdPageChange', 'mdRowsPerPageChange'].includes(name)) result = assign(name === 'mdPageChange' ? 'page' : 'rowsPerPage', 'Int', name === 'mdPageChange' ? 'page' : 'rowsPerPage', name === 'mdPageChange' ? 0 : 10);
-  if (['md-multi-select', 'md-transfer-list'].includes(tag) && name === 'mdChange') result = assign('value', 'Strings', null, []);
-  if (tag === 'md-organization-chart' && name === 'mdSelectionChange') result = assign('selectedIds', 'Strings', 'selectedIds', []);
-  if (['md-date-picker', 'md-time-picker', 'md-color-picker', 'md-search'].includes(tag) && ['mdInput', 'mdChange', 'mdSelected', 'mdSearch', 'mdSubmit'].includes(name)) result = assign('value', 'String', 'value', tag === 'md-color-picker' ? '#6750A4' : '');
+  if (['awc-number-field', 'awc-slider'].includes(tag) && ['mdInput', 'mdChange'].includes(name)) result = assign('value', 'Double', 'value', tag === 'awc-slider' ? 25 : 5);
+  if (tag === 'awc-split-button' && name === 'mdTrailingClick') result = assign('trailingChecked', 'Bool', 'checked', false);
+  if (tag === 'awc-rating' && name === 'mdChange') result = assign('value', 'Double', null, 3);
+  if (['awc-checkbox', 'awc-radio'].includes(tag) && name === 'mdChange') result = assign('checked', 'Bool', 'checked', false);
+  if (tag === 'awc-switch' && ['mdInput', 'mdChange'].includes(name)) result = assign('selected', 'Bool', 'selected', false);
+  if (tag === 'awc-icon-button' && name === 'mdClick' || tag === 'awc-chip' && name === 'mdSelect') result = assign('selected', 'Bool', 'selected', false);
+  if (tag === 'awc-segmented-button' && name === 'mdSegmentClick') result = assign('selected', 'Bool', 'selected', false);
+  if (tag === 'awc-accordion-item' && name === 'mdItemToggle' || tag === 'awc-list-item' && name === 'mdExpand' || tag === 'awc-table-row' && name === 'mdRowExpandedChange') result = assign('expanded', 'Bool', 'expanded', false);
+  if (tag === 'awc-table-row' && name === 'mdRowSelectionChange') result = assign('selected', 'Bool', 'selected', false);
+  if (tag === 'awc-tabs' && name === 'mdTabChange') result = assign('activeTabIndex', 'Int', 'index', 0);
+  if (tag === 'awc-navigation-bar' && name === 'mdChange' || tag === 'awc-navigation-rail' && name === 'mdTabChange') result = assign('activeIndex', 'Int', 'index', 0);
+  if (tag === 'awc-stepper' && name === 'mdStepChange') result = assign('active', 'Int', 'index', 0);
+  if (tag === 'awc-table-pagination' && ['mdPageChange', 'mdRowsPerPageChange'].includes(name)) result = assign(name === 'mdPageChange' ? 'page' : 'rowsPerPage', 'Int', name === 'mdPageChange' ? 'page' : 'rowsPerPage', name === 'mdPageChange' ? 0 : 10);
+  if (['awc-multi-select', 'awc-transfer-list'].includes(tag) && name === 'mdChange') result = assign('value', 'Strings', null, []);
+  if (tag === 'awc-organization-chart' && name === 'mdSelectionChange') result = assign('selectedIds', 'Strings', 'selectedIds', []);
+  if (['awc-date-picker', 'awc-time-picker', 'awc-color-picker', 'awc-search'].includes(tag) && ['mdInput', 'mdChange', 'mdSelected', 'mdSearch', 'mdSubmit'].includes(name)) result = assign('value', 'String', 'value', tag === 'awc-color-picker' ? '#6750A4' : '');
   return result && has(policy.properties, result.property) && has(policy.events, name) ? result : null;
 }
 
@@ -312,7 +312,7 @@ function controlledEvent(component, name, platform, policy, contract) {
   return {
     description: `Update the supported ${contract.property} property from ${name} using ${contract.field ? `the native payload’s ${contract.field} field` : 'the native payload itself'}.`,
     code: platform === 'swift' ? swiftExample(`VStack {\n${indent(body)}\n    Text(lastPayload)\n}`, state) : androidExample(`Column {\n${indent(body)}\n    Text(lastPayload)\n}`, state),
-    notes: [`The native ${contract.field ? `${contract.field} value` : 'detail'} is ${contract.type === 'Strings' ? 'an array of strings' : contract.type === 'Bool' ? 'a Boolean' : contract.type === 'String' ? 'a string' : 'a number'} for this configuration.`, 'Keep the application value in state and pass it back through the supported property. This API has no automatic two-way binding.', ...(component.tag === 'md-autocomplete' ? ['This example uses single selection; multiple mode changes the value payload to an array.'] : []), ...(component.tag === 'md-slider' ? ['This example uses one thumb. Range mode also exposes valueStart and valueEnd.'] : [])],
+    notes: [`The native ${contract.field ? `${contract.field} value` : 'detail'} is ${contract.type === 'Strings' ? 'an array of strings' : contract.type === 'Bool' ? 'a Boolean' : contract.type === 'String' ? 'a string' : 'a number'} for this configuration.`, 'Keep the application value in state and pass it back through the supported property. This API has no automatic two-way binding.', ...(component.tag === 'awc-autocomplete' ? ['This example uses single selection; multiple mode changes the value payload to an array.'] : []), ...(component.tag === 'awc-slider' ? ['This example uses one thumb. Range mode also exposes valueStart and valueEnd.'] : [])],
   };
 }
 
@@ -321,7 +321,7 @@ function buttonEvent(name, platform) {
     const handler = platform === 'swift'
       ? 'guard event.name == "mdChange" else { return }\nselected = event.detail["selected"].bool ?? false\nlastValue = event.detail["value"].string'
       : 'if (name == "mdChange") {\n    val payload = detail as? Map<*, *>\n    selected = payload?.get("selected") as? Boolean ?: false\n    lastValue = payload?.get("value") as? String ?: ""\n}';
-    const body = componentCode('md-button', { toggle: true, value: 'save' }, platform, {
+    const body = componentCode('awc-button', { toggle: true, value: 'save' }, platform, {
       children: [{ text: 'Save' }], handler, expressions: { selected: platform === 'swift' ? '.bool(selected)' : 'selected' },
     });
     return {
@@ -332,7 +332,7 @@ function buttonEvent(name, platform) {
       notes: ['The native payload contains selected (Boolean) and value. This example supplies a string value.', 'mdChange is not cancelable; veto activation synchronously in the mdClick native event scope.'],
     };
   }
-  const component = componentCode('md-button', { toggle: true, value: 'save' }, platform, { children: [{ text: 'Save' }] });
+  const component = componentCode('awc-button', { toggle: true, value: 'save' }, platform, { children: [{ text: 'Save' }] });
   const body = platform === 'swift'
     ? `VStack {\n    Toggle("Allow activation", isOn: $allowActivation)\n    AWCEventScope(id: "save-actions", onEvent: { context in\n        guard context.event.name == "mdClick" else { return }\n        let detail = context.event.detail\n        let proposedSelected = detail["selected"].bool ?? false\n        let value = detail["value"].string\n        lastAction = "value: \\(value); proposed selected: \\(proposedSelected)"\n        // Native fields also include toggle, href and target.\n        if !allowActivation { context.preventDefault() }\n    }) {\n${indent(component, 8)}\n    }\n    Text(lastAction)\n}`
     : `Column {\n    Text("Allow activation")\n    Switch(checked = allowActivation, onCheckedChange = { allowActivation = it })\n    AWCActionScope(onAction = { event ->\n        if (event.name == "mdClick") {\n            val proposedSelected = event.detail["selected"] as? Boolean ?: false\n            val value = event.detail["value"] as? String ?: ""\n            lastAction = "value: $value; proposed selected: $proposedSelected"\n            // Native fields also include toggle, href and target.\n            if (!allowActivation) event.preventDefault()\n        }\n    }) {\n${indent(component, 8)}\n    }\n    Text(lastAction)\n}`;
@@ -347,7 +347,7 @@ function buttonEvent(name, platform) {
 
 function groupSelectionEvent(component, platform, policy) {
   const handler = platform === 'swift'
-    ? 'guard event.tag == "md-button-group", event.name == "mdSelectionChange" else { return }\nvalues = event.detail["values"].array.map(\\.string)\nadded = event.detail["added"].array.map(\\.string)\nremoved = event.detail["removed"].array.map(\\.string)'
+    ? 'guard event.tag == "awc-button-group", event.name == "mdSelectionChange" else { return }\nvalues = event.detail["values"].array.map(\\.string)\nadded = event.detail["added"].array.map(\\.string)\nremoved = event.detail["removed"].array.map(\\.string)'
     : 'if (name == "mdSelectionChange") {\n    val payload = detail as? Map<*, *>\n    values = (payload?.get("values") as? List<*>)?.mapNotNull { it as? String } ?: emptyList()\n    added = (payload?.get("added") as? List<*>)?.mapNotNull { it as? String } ?: emptyList()\n    removed = (payload?.get("removed") as? List<*>)?.mapNotNull { it as? String } ?: emptyList()\n}';
   const body = componentCode(component.tag, { selectionMode: 'multi-select' }, platform, { handler, children: sampleChildren(component.tag, policy) });
   return {
@@ -360,10 +360,10 @@ function groupSelectionEvent(component, platform, policy) {
 }
 
 function fabActivationEvent(platform) {
-  const component = componentCode('md-fab', { icon: 'add', label: 'Create' }, platform);
+  const component = componentCode('awc-fab', { icon: 'add', label: 'Create' }, platform);
   const body = platform === 'swift'
-    ? `VStack {\n    AWCEventScope(id: "create-actions", onEvent: { context in\n        guard context.event.tag == "md-fab", context.event.name == "mdClick" else { return }\n        lastSource = context.event.activation?.source.rawValue ?? "unknown"\n    }) {\n${indent(component, 8)}\n    }\n    Text("Activation source: \\(lastSource)")\n}`
-    : `Column {\n    AWCActionScope(onAction = { event ->\n        if (event.tag == "md-fab" && event.name == "mdClick") {\n            lastSource = event.activation.source\n        }\n    }) {\n${indent(component, 8)}\n    }\n    Text("Activation source: $lastSource")\n}`;
+    ? `VStack {\n    AWCEventScope(id: "create-actions", onEvent: { context in\n        guard context.event.tag == "awc-fab", context.event.name == "mdClick" else { return }\n        lastSource = context.event.activation?.source.rawValue ?? "unknown"\n    }) {\n${indent(component, 8)}\n    }\n    Text("Activation source: \\(lastSource)")\n}`
+    : `Column {\n    AWCActionScope(onAction = { event ->\n        if (event.tag == "awc-fab" && event.name == "mdClick") {\n            lastSource = event.activation.source\n        }\n    }) {\n${indent(component, 8)}\n    }\n    Text("Activation source: $lastSource")\n}`;
   return {
     description: 'Observe FAB activation and read its native input source from the event envelope.',
     code: platform === 'swift' ? swiftExample(body, '@State private var lastSource = "No activation yet"')
@@ -376,7 +376,7 @@ function progressCompletionEvent(platform) {
   const handler = platform === 'swift'
     ? 'guard event.name == "mdComplete" else { return }\nfinished = true'
     : 'if (name == "mdComplete") finished = true';
-  let indicator = componentCode('md-progress-indicator', { value: 64, wave: true, label: 'Upload progress' }, platform, {
+  let indicator = componentCode('awc-progress-indicator', { value: 64, wave: true, label: 'Upload progress' }, platform, {
     handler, expressions: { complete: platform === 'swift' ? '.bool(complete)' : 'complete' },
   });
   indicator = platform === 'swift' ? `${indicator}\n.id(runID)` : `key(runID) {\n${indent(indicator)}\n}`;
@@ -396,8 +396,8 @@ function progressCompletionEvent(platform) {
 // ---- Accordion: verified renderer APIs (viewport, controller, typed parts and hooks).
 function accordionItems() {
   return [
-    { tag: 'md-accordion-item', properties: { headline: 'A shared design language', supportingText: 'Built for every surface', expanded: true }, children: [{ text: 'Colors, spacing, shapes, and component contracts come from the same AWC source.' }] },
-    { tag: 'md-accordion-item', properties: { headline: 'Native by design', supportingText: 'Platform-specific implementations' }, children: [{ text: 'Native views retain each platform’s own controls and behavior.' }] },
+    { tag: 'awc-accordion-item', properties: { headline: 'A shared design language', supportingText: 'Built for every surface', expanded: true }, children: [{ text: 'Colors, spacing, shapes, and component contracts come from the same AWC source.' }] },
+    { tag: 'awc-accordion-item', properties: { headline: 'Native by design', supportingText: 'Platform-specific implementations' }, children: [{ text: 'Native views retain each platform’s own controls and behavior.' }] },
   ];
 }
 const accordionViewportImports = ['androidx.compose.ui.Modifier', 'androidx.compose.foundation.layout.fillMaxWidth', 'androidx.compose.foundation.layout.heightIn', 'androidx.compose.ui.unit.dp'];
@@ -424,30 +424,30 @@ function accordionEventExample(name, platform) {
   let body;
   if (name.startsWith('mdItem') && platform === 'android') {
     // Compose delivers an item's own events to that item's callback.
-    const items = accordionItems().map(item => componentCode('md-accordion-item', item.properties, platform, { children: item.children, handler })).join('\n');
-    body = `AWCComponent(\n    tag = "md-accordion",\n    properties = ${reorder ? 'mapOf<String, AWCValue>("reorderable" to true)' : 'emptyMap()'},\n) { slot ->\n    if (slot == "") {\n${indent(items, 8)}\n    }\n}`;
-  } else body = componentCode('md-accordion', properties, platform, { handler, children: accordionItems() });
+    const items = accordionItems().map(item => componentCode('awc-accordion-item', item.properties, platform, { children: item.children, handler })).join('\n');
+    body = `AWCComponent(\n    tag = "awc-accordion",\n    properties = ${reorder ? 'mapOf<String, AWCValue>("reorderable" to true)' : 'emptyMap()'},\n) { slot ->\n    if (slot == "") {\n${indent(items, 8)}\n    }\n}`;
+  } else body = componentCode('awc-accordion', properties, platform, { handler, children: accordionItems() });
   if (floating) body = accordionViewport(body, platform);
   return {
     description: `Handle only ${name} and display its native payload in application state.`,
     code: platform === 'swift'
       ? swiftExample(`VStack {\n${indent(body)}\n    Text(lastPayload)\n}`, '@State private var lastPayload = "No event received yet."')
       : androidExample(`Column {\n${indent(body)}\n    Text(lastPayload)\n}`, 'var lastPayload by remember { mutableStateOf("No event received yet.") }', floating ? accordionViewportImports : []),
-    notes: [accordionPayloads[name], name.startsWith('mdItem') && platform === 'swift' ? 'Item events dispatched by the accordion’s own items reach the accordion view’s callback with event.tag "md-accordion-item".' : '', floating ? 'Drag the slim grip on the first item. Without awcAccordionViewport()/AWCAccordionViewport the window is the viewport.' : '',
+    notes: [accordionPayloads[name], name.startsWith('mdItem') && platform === 'swift' ? 'Item events dispatched by the accordion’s own items reach the accordion view’s callback with event.tag "awc-accordion-item".' : '', floating ? 'Drag the slim grip on the first item. Without awcAccordionViewport()/AWCAccordionViewport the window is the viewport.' : '',
       'Add the AWC native package; the callback receives native JSON-shaped data.'].filter(Boolean),
   };
 }
 function accordionMethodExample(name, platform) {
   const item = { headline: 'A shared design language', supportingText: 'Built for every surface' };
   const label = name === 'toggle' ? 'Toggle' : 'Focus header';
-  const body = componentCode('md-accordion-item', item, platform, { children: [{ text: 'Colors, spacing, shapes, and component contracts come from the same AWC source.' }] });
+  const body = componentCode('awc-accordion-item', item, platform, { children: [{ text: 'Colors, spacing, shapes, and component contracts come from the same AWC source.' }] });
   return {
     description: `Call ${name}() on the mounted native item through its controller.`,
     code: platform === 'swift'
-      ? swiftExample(`VStack {\n    Button(${literal(label, platform)}) { controller.${name}() }\n${indent(body)}\n    .awcAccordionItemController(controller, for: "md-accordion-item")\n}`, 'private let controller = AWCAccordionItemController()')
+      ? swiftExample(`VStack {\n    Button(${literal(label, platform)}) { controller.${name}() }\n${indent(body)}\n    .awcAccordionItemController(controller, for: "awc-accordion-item")\n}`, 'private let controller = AWCAccordionItemController()')
       : androidExample(`Column {\n    Button(onClick = { controller.${name}() }) { Text(${literal(label, platform)}) }\n    AWCAccordionItemControllerScope(controller) {\n${indent(body, 8)}\n    }\n}`, 'val controller = remember { AWCAccordionItemController() }', ['androidx.compose.material3.Button']),
     notes: [name === 'toggle' ? 'toggle() respects disabled and a non-collapsible open item, like the source method, and emits mdItemToggle.' : 'focusHeader() moves keyboard focus to the header with a visible focus indicator; a disabled item is not focused.',
-      platform === 'swift' ? 'The controller addresses the item whose node id matches; AWCNativeView(tag:) uses the tag as its id.' : 'The controller attaches to the md-accordion-item composed directly inside the scope.'],
+      platform === 'swift' ? 'The controller addresses the item whose node id matches; AWCNativeView(tag:) uses the tag as its id.' : 'The controller attaches to the awc-accordion-item composed directly inside the scope.'],
   };
 }
 const accordionPartValues = {
@@ -467,14 +467,14 @@ const accordionPartOrder = ['color', 'backgroundColor', 'borderColor', 'borderWi
 function accordionPartExample(tag, name, platform) {
   const separator = platform === 'swift' ? ': ' : ' = ';
   const number = value => platform === 'android' ? (Number.isInteger(value) ? `${value}.0` : String(value)) : String(value);
-  if (tag === 'md-accordion' || ['chassis-handle', 'chassis-handle-bar'].includes(name)) {
+  if (tag === 'awc-accordion' || ['chassis-handle', 'chassis-handle-bar'].includes(name)) {
     // The drop placeholder and the floating grip take typed part declarations (gate-7 r3-18); their appearance hooks apply beneath them.
-    const placeholder = tag === 'md-accordion';
+    const placeholder = tag === 'awc-accordion';
     const fields = placeholder ? `backgroundColor${separator}"#FFE08280", borderColor${separator}"#C62828", borderWidth${separator}${number(3)}`
       : name === 'chassis-handle' ? `backgroundColor${separator}"#FFCDD2"` : `backgroundColor${separator}"#D81B60", width${separator}${number(40)}, height${separator}${number(4)}`;
     const swiftPart = placeholder ? 'dropPlaceholder' : name === 'chassis-handle' ? 'chassisHandle' : 'chassisHandleBar';
     const kotlinPart = swiftPart[0].toUpperCase() + swiftPart.slice(1);
-    let body = componentCode('md-accordion', placeholder ? { reorderable: true } : { floating: true, initialX: 24, initialY: 24 }, platform, { children: accordionItems() });
+    let body = componentCode('awc-accordion', placeholder ? { reorderable: true } : { floating: true, initialX: 24, initialY: 24 }, platform, { children: accordionItems() });
     body = platform === 'swift' ? `${body}\n.${placeholder ? 'awcAccordionPartAppearance' : 'awcAccordionItemPartAppearance'}(.init(${fields}), part: .${swiftPart})`
       : `${placeholder ? 'AWCAccordionPartAppearanceScope(AWCAccordionPart' : 'AWCAccordionItemPartAppearanceScope(AWCAccordionItemPart'}.${kotlinPart}, AWCAccordionPartAppearance(${fields})) {\n${indent(body)}\n}`;
     if (!placeholder) body = accordionViewport(body, platform);
@@ -494,8 +494,8 @@ function accordionPartExample(tag, name, platform) {
   const swiftCase = { 'state-layer': 'stateLayer', 'drag-handle': 'dragHandle', 'leading-icon': 'leadingIcon', 'trailing-icon': 'trailingIcon', 'supporting-text': 'supportingText', 'content-inner': 'contentInner' }[name] ?? name;
   const kotlinCase = swiftCase[0].toUpperCase() + swiftCase.slice(1);
   const properties = { headline: 'A shared design language', supportingText: 'Built for every surface', expanded: true, ...(name === 'leading-icon' ? { icon: 'palette' } : {}) };
-  let body = componentCode('md-accordion-item', properties, platform, { children: [{ text: 'Colors, spacing, shapes, and component contracts come from the same AWC source.' }] });
-  if (name === 'drag-handle') body = componentCode('md-accordion', { reorderable: true }, platform, { children: accordionItems() });
+  let body = componentCode('awc-accordion-item', properties, platform, { children: [{ text: 'Colors, spacing, shapes, and component contracts come from the same AWC source.' }] });
+  if (name === 'drag-handle') body = componentCode('awc-accordion', { reorderable: true }, platform, { children: accordionItems() });
   body = platform === 'swift' ? `${body}\n.awcAccordionItemPartAppearance(.init(${fields}), part: .${swiftCase})`
     : `AWCAccordionItemPartAppearanceScope(AWCAccordionItemPart.${kotlinCase}, AWCAccordionPartAppearance(${fields})) {\n${indent(body)}\n}`;
   return {
@@ -508,9 +508,9 @@ function accordionPartExample(tag, name, platform) {
 // ---- List: verified renderer APIs (controllers, typed parts, events and hooks).
 function listRows(extra = {}) {
   return [
-    { tag: 'md-list-item', properties: { type: 'button', headline: 'Inbox', supportingText: '24 unread', leadingIcon: 'inbox', ...extra } },
-    { tag: 'md-list-item', properties: { type: 'button', headline: 'Starred', leadingIcon: 'star', ...extra } },
-    { tag: 'md-list-item', properties: { type: 'button', headline: 'Sent', leadingIcon: 'send', ...extra } },
+    { tag: 'awc-list-item', properties: { type: 'button', headline: 'Inbox', supportingText: '24 unread', leadingIcon: 'inbox', ...extra } },
+    { tag: 'awc-list-item', properties: { type: 'button', headline: 'Starred', leadingIcon: 'star', ...extra } },
+    { tag: 'awc-list-item', properties: { type: 'button', headline: 'Sent', leadingIcon: 'send', ...extra } },
   ];
 }
 const listPayloads = {
@@ -526,13 +526,13 @@ function listEventExample(tag, name, platform) {
     ? `guard event.name == ${literal(name, platform)} else { return }\nlastPayload = event.detail.json`
     : `if (name == ${literal(name, platform)}) {\n    lastPayload = detail?.toString() ?: "null"\n}`;
   let body;
-  if (tag === 'md-list') {
+  if (tag === 'awc-list') {
     const properties = name === 'mdSelect' ? { selectionMode: 'single-select' } : name === 'mdReorder' ? { reorderable: true } : {};
-    body = componentCode('md-list', properties, platform, { handler, children: listRows(name === 'mdSelect' ? { type: 'text' } : {}) });
+    body = componentCode('awc-list', properties, platform, { handler, children: listRows(name === 'mdSelect' ? { type: 'text' } : {}) });
   } else {
     const expand = name === 'mdExpand';
-    body = componentCode('md-list-item', expand ? { headline: 'Folders', expandable: true } : { type: 'button', headline: 'Inbox' }, platform,
-      { handler, children: expand ? [{ tag: 'md-list-item', slot: 'expanded-content', properties: { headline: 'Archive' } }] : [] });
+    body = componentCode('awc-list-item', expand ? { headline: 'Folders', expandable: true } : { type: 'button', headline: 'Inbox' }, platform,
+      { handler, children: expand ? [{ tag: 'awc-list-item', slot: 'expanded-content', properties: { headline: 'Archive' } }] : [] });
   }
   return {
     description: `Handle only ${name} and display its native payload in application state.`,
@@ -545,13 +545,13 @@ function listEventExample(tag, name, platform) {
 const transferListMethodLabels = { moveSelectedRight: 'Move checked to target', moveSelectedLeft: 'Move checked to source' };
 function transferListMethodExample(name, platform) {
   const items = [{ value: 'a', label: 'Analytics' }, { value: 'b', label: 'Billing' }, { value: 'c', label: 'Calendar' }];
-  const body = componentCode('md-transfer-list', listId('md-transfer-list', platform, { items, value: ['c'] }), platform);
+  const body = componentCode('awc-transfer-list', listId('awc-transfer-list', platform, { items, value: ['c'] }), platform);
   const call = `controller.${name}()`, label = transferListMethodLabels[name];
   return {
     description: `Call ${name}() on the mounted native transfer list through its controller.`,
     code: platform === 'swift'
-      ? swiftExample(`VStack {\n    Button(${literal(label, platform)}) { ${call} }\n${indent(body)}\n    .awcTransferListController(controller, for: "md-transfer-list")\n}`, 'private let controller = AWCTransferListController()')
-      : androidExample(`Column {\n    Button(onClick = { ${call} }) { Text(${literal(label, platform)}) }\n    AWCTransferListControllerScope(controller, "md-transfer-list") {\n${indent(body, 8)}\n    }\n}`,
+      ? swiftExample(`VStack {\n    Button(${literal(label, platform)}) { ${call} }\n${indent(body)}\n    .awcTransferListController(controller, for: "awc-transfer-list")\n}`, 'private let controller = AWCTransferListController()')
+      : androidExample(`Column {\n    Button(onClick = { ${call} }) { Text(${literal(label, platform)}) }\n    AWCTransferListControllerScope(controller, "awc-transfer-list") {\n${indent(body, 8)}\n    }\n}`,
         'val controller = remember { AWCTransferListController() }', ['androidx.compose.material3.Button']),
     notes: [{ moveSelectedRight: 'Moves the checked, visible and enabled source rows to the target and emits mdChange then mdMove, as the source method does (nothing when disabled or when nothing qualifies).',
       moveSelectedLeft: 'Moves the checked, visible and enabled target rows back to the source and emits mdChange then mdMove, as the source method does (nothing when disabled or when nothing qualifies).' }[name],
@@ -561,12 +561,12 @@ function transferListMethodExample(name, platform) {
 const listMethodLabels = { activateNext: 'Next row', activatePrevious: 'Previous row', selectItem: 'Select the second row', getSelectedIndices: 'Read the selection',
   setFocus: 'Focus with a ring', focusItem: 'Focus', toggle: 'Toggle', expand: 'Expand', collapse: 'Collapse' };
 function listMethodExample(tag, name, platform) {
-  const list = tag === 'md-list', label = listMethodLabels[name];
+  const list = tag === 'awc-list', label = listMethodLabels[name];
   const call = { selectItem: 'controller.selectItem(1)', getSelectedIndices: platform === 'swift' ? 'selected = controller.getSelectedIndices()' : 'selected = controller.getSelectedIndices()',
     setFocus: platform === 'swift' ? 'controller.setFocus(focusVisible: true)' : 'controller.setFocus(focusVisible = true)' }[name] ?? `controller.${name}()`;
   const body = list
-    ? componentCode('md-list', listId('md-list', platform, { selectionMode: 'single-select' }), platform, { children: listRows({ type: 'text' }) })
-    : componentCode('md-list-item', listId('md-list-item', platform, { headline: 'Folders', expandable: true }), platform, { children: [{ tag: 'md-list-item', slot: 'expanded-content', properties: { headline: 'Archive' } }] });
+    ? componentCode('awc-list', listId('awc-list', platform, { selectionMode: 'single-select' }), platform, { children: listRows({ type: 'text' }) })
+    : componentCode('awc-list-item', listId('awc-list-item', platform, { headline: 'Folders', expandable: true }), platform, { children: [{ tag: 'awc-list-item', slot: 'expanded-content', properties: { headline: 'Archive' } }] });
   const type = list ? 'AWCListController' : 'AWCListItemController', read = name === 'getSelectedIndices';
   return {
     description: `Call ${name}() on the mounted native ${list ? 'list' : 'list item'} through its controller.`,
@@ -592,31 +592,31 @@ const listPartOrder = ['color', 'backgroundColor', 'borderColor', 'borderWidth',
 function listPartExample(tag, name, platform) {
   const separator = platform === 'swift' ? ': ' : ' = ';
   const number = value => platform === 'android' ? (Number.isInteger(value) ? `${value}.0` : String(value)) : String(value);
-  const values = tag === 'md-list' ? { backgroundColor: '#FFE08280', borderColor: '#C62828', borderWidth: 3 } : (listPartValues[name] ?? { color: '#6750A4' });
+  const values = tag === 'awc-list' ? { backgroundColor: '#FFE08280', borderColor: '#C62828', borderWidth: 3 } : (listPartValues[name] ?? { color: '#6750A4' });
   const value = (key, item) => key === 'cornerShape' ? cornerShapeNativeValue(item, platform) : typeof item === 'string' ? literal(item, platform) : number(item);
   const fields = listPartOrder.filter(key => Object.hasOwn(values, key)).map(key => `${key}${separator}${value(key, values[key])}`).join(', ');
   let body;
-  if (tag === 'md-list' || name === 'drag-handle') body = componentCode('md-list', { reorderable: true }, platform, { children: listRows() });
+  if (tag === 'awc-list' || name === 'drag-handle') body = componentCode('awc-list', { reorderable: true }, platform, { children: listRows() });
   else {
     const properties = { type: 'button', headline: 'Inbox', overline: 'Mail', supportingText: '24 unread', trailingSupportingText: '24', leadingIcon: 'inbox', trailingIcon: 'chevron_right' };
     if (/^avatar/.test(name)) Object.assign(properties, { leadingIcon: '', leadingAvatarName: 'Ada Lovelace', ...(name === 'avatar-image' ? { leadingAvatar: 'https://example.com/ada.png', leadingAvatarAlt: 'Ada Lovelace' } : {}) });
     if (/^image/.test(name)) Object.assign(properties, { leadingIcon: '', leadingImage: 'https://example.com/photo.jpg', leadingImageAlt: 'Photo', selected: true });
     const expand = /^expand/.test(name);
     if (expand) Object.assign(properties, { type: 'text', expandable: true, expanded: true, trailingIcon: '' });
-    body = componentCode('md-list-item', properties, platform, { children: expand ? [{ tag: 'md-list-item', slot: 'expanded-content', properties: { headline: 'Archive' } }] : [] });
+    body = componentCode('awc-list-item', properties, platform, { children: expand ? [{ tag: 'awc-list-item', slot: 'expanded-content', properties: { headline: 'Archive' } }] : [] });
   }
   const swiftCase = name.replace(/-([a-z])/g, (_, c) => c.toUpperCase()), kotlinCase = swiftCase[0].toUpperCase() + swiftCase.slice(1);
-  body = tag === 'md-list'
+  body = tag === 'awc-list'
     ? (platform === 'swift' ? `${body}\n.awcListPlaceholderPartAppearance(.init(${fields}))` : `AWCListPlaceholderPartAppearanceScope(AWCAccordionPartAppearance(${fields})) {\n${indent(body)}\n}`)
     : (platform === 'swift' ? `${body}\n.awcListItemPartAppearance(.init(${fields}), part: .${swiftCase})` : `AWCListItemPartAppearanceScope(AWCListItemPart.${kotlinCase}, AWCAccordionPartAppearance(${fields})) {\n${indent(body)}\n}`);
   return {
     status: 'native-equivalent', description: `Style the actual ${name} part through its public typed native part appearance.`,
     code: platform === 'swift' ? swiftExample(body) : androidExample(body),
-    notes: ['Native views do not interpret CSS ::part() selectors; the typed fields follow the source part box.', tag === 'md-list' ? 'The placeholder appears while a row is dragged in a reorderable list.' : 'Part appearances cascade to every row in this subtree.'],
+    notes: ['Native views do not interpret CSS ::part() selectors; the typed fields follow the source part box.', tag === 'awc-list' ? 'The placeholder appears while a row is dragged in a reorderable list.' : 'Part appearances cascade to every row in this subtree.'],
   };
 }
 
-// ---- gate-7 r5 typed parts (R5-06 / R5-07): the charts, md-organization-chart and the md-table family through their typed
+// ---- gate-7 r5 typed parts (R5-06 / R5-07): the charts, awc-organization-chart and the awc-table family through their typed
 // part appearances (the shared AWCPartStyle vocabulary, built from a ::part() rule body with .init(css:) / AWCTablePartStyle.css()).
 const r5PartCSS = { header: 'color: #6750A4; font-size: 16px', canvas: 'background-color: #F7F2FA; border-radius: 12px', empty: 'color: #6750A4; background-color: #F3EDF7; padding: 16px',
   loading: 'background-color: #F3EDF7CC', footer: 'color: #625B71', center: 'color: #4A148C; background-color: #F3E5F5; padding: 4px 8px; border-radius: 8px',
@@ -635,30 +635,30 @@ const r5PartCSS = { header: 'color: #6750A4; font-size: 16px', canvas: 'backgrou
   display: 'color: #6750A4; font-weight: 500', rpp: 'background-color: #F3EDF7; border-radius: 8px', 'rpp-select': 'opacity: 0.9', nav: 'background-color: #F3EDF7; border-radius: 20px',
   'first-button': 'background-color: #E8DEF8; border-radius: 20px', 'prev-button': 'background-color: #E8DEF8; border-radius: 20px', 'next-button': 'background-color: #E8DEF8; border-radius: 20px',
   'last-button': 'background-color: #E8DEF8; border-radius: 20px' };
-const r5TablePrefix = { 'md-table': '', 'md-table-cell': 'cell', 'md-table-container': 'container', 'md-table-row': 'row', 'md-table-sort-label': 'sortLabel', 'md-table-toolbar': 'toolbar', 'md-table-pagination': 'pagination' };
+const r5TablePrefix = { 'awc-table': '', 'awc-table-cell': 'cell', 'awc-table-container': 'container', 'awc-table-row': 'row', 'awc-table-sort-label': 'sortLabel', 'awc-table-toolbar': 'toolbar', 'awc-table-pagination': 'pagination' };
 const r5Camel = name => name.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
 const r5Pascal = name => { const c = r5Camel(name); return c[0].toUpperCase() + c.slice(1); };
 function r5PartBody(tag, name, platform) {
-  if (tag === 'md-organization-chart') return componentCode(tag, { selectionMode: 'single', selectedIds: ['design'], nodes: [{ id: 'lead', name: 'Alex Morgan', title: 'Product lead', children: [{ id: 'design', name: 'Sam Lee', title: 'Design' }, { id: 'engineering', name: 'Robin Chen', title: 'Engineering' }] }],
+  if (tag === 'awc-organization-chart') return componentCode(tag, { selectionMode: 'single', selectedIds: ['design'], nodes: [{ id: 'lead', name: 'Alex Morgan', title: 'Product lead', children: [{ id: 'design', name: 'Sam Lee', title: 'Design' }, { id: 'engineering', name: 'Robin Chen', title: 'Engineering' }] }],
     ...(name === 'empty' ? { nodes: [] } : {}) }, platform);
   if (Object.hasOwn(chartExampleProperties, tag)) {
-    const props = { ...chartExampleProperties[tag], ...(name.startsWith('zoom') && tag !== 'md-pie-chart' && tag !== 'md-sparkline' ? { zoom: 'slider' } : {}), ...(name === 'empty' ? { series: [], data: [] } : {}), ...(name === 'loading' ? { loading: true } : {}),
+    const props = { ...chartExampleProperties[tag], ...(name.startsWith('zoom') && tag !== 'awc-pie-chart' && tag !== 'awc-sparkline' ? { zoom: 'slider' } : {}), ...(name === 'empty' ? { series: [], data: [] } : {}), ...(name === 'loading' ? { loading: true } : {}),
       ...(name === 'center' ? { innerRadius: '60%' } : {}) };
     const slot = { header: [{ text: 'Revenue by month', slot: 'header' }], footer: [{ text: 'Source: finance', slot: 'footer' }], center: [{ text: '86', slot: 'center' }] }[name] ?? [];
     return componentCode(tag, props, platform, { children: slot });
   }
-  if (tag === 'md-table-pagination') return componentCode(tag, { count: 87, page: 0, rowsPerPage: 10, showFirstLast: true }, platform);
-  if (tag === 'md-table-toolbar') return componentCode(tag, { headline: 'Projects', supportingText: '12 active', numSelected: name === 'selection-caption' ? 2 : 0 }, platform,
-    { children: [{ tag: 'md-icon-button', slot: name === 'selection-caption' ? 'selection-actions' : 'actions', properties: { icon: 'filter_list', ariaLabelProp: 'Filter' } }, ...(name === 'leading' ? [{ symbol: 'table', slot: 'leading' }] : [])] });
-  if (tag === 'md-table-container') return componentCode(tag, { variant: 'outlined' }, platform, { children: [{ text: 'Projects', slot: 'top' }, { tag: 'md-table', properties: { label: 'Projects' }, children: tableExampleNodes() }, { text: '3 projects', slot: 'bottom' }] });
-  const props = { label: 'Projects', ...(tag === 'md-table' ? { caption: 'Projects', ...(name === 'loading' || name === 'progress' ? { loading: true } : {}), ...(name === 'skeleton-row' ? { loading: true, loadingMode: 'skeleton' } : {}),
+  if (tag === 'awc-table-pagination') return componentCode(tag, { count: 87, page: 0, rowsPerPage: 10, showFirstLast: true }, platform);
+  if (tag === 'awc-table-toolbar') return componentCode(tag, { headline: 'Projects', supportingText: '12 active', numSelected: name === 'selection-caption' ? 2 : 0 }, platform,
+    { children: [{ tag: 'awc-icon-button', slot: name === 'selection-caption' ? 'selection-actions' : 'actions', properties: { icon: 'filter_list', ariaLabelProp: 'Filter' } }, ...(name === 'leading' ? [{ symbol: 'table', slot: 'leading' }] : [])] });
+  if (tag === 'awc-table-container') return componentCode(tag, { variant: 'outlined' }, platform, { children: [{ text: 'Projects', slot: 'top' }, { tag: 'awc-table', properties: { label: 'Projects' }, children: tableExampleNodes() }, { text: '3 projects', slot: 'bottom' }] });
+  const props = { label: 'Projects', ...(tag === 'awc-table' ? { caption: 'Projects', ...(name === 'loading' || name === 'progress' ? { loading: true } : {}), ...(name === 'skeleton-row' ? { loading: true, loadingMode: 'skeleton' } : {}),
     ...(name === 'empty' ? { empty: true } : {}), ...(/scrollbar|header-grid/.test(name) ? { frozenHeader: true, scrollbar: 'overlay' } : {}) } : {}) };
-  return componentCode('md-table', props, platform, { children: tableExampleNodes() });
+  return componentCode('awc-table', props, platform, { children: tableExampleNodes() });
 }
 function r5PartExample(tag, name, platform) {
   const swift = platform === 'swift', css = literal(r5PartCSS[name] ?? 'opacity: 0.9', platform), body = r5PartBody(tag, name, platform);
   let code;
-  if (tag === 'md-organization-chart') code = swift ? `${body}\n.awcOrgChartPartAppearance(.${r5Camel(name)}, .init(css: ${css}))`
+  if (tag === 'awc-organization-chart') code = swift ? `${body}\n.awcOrgChartPartAppearance(.${r5Camel(name)}, .init(css: ${css}))`
     : `AWCOrgChartPartAppearanceScope(AWCOrgChartPart.${name.replace(/-/g, '_').toUpperCase()}, AWCTablePartStyle.css(${css})) {\n${indent(body)}\n}`;
   else if (Object.hasOwn(chartExampleProperties, tag)) code = swift ? `${body}\n.awcChartPartAppearance(.${r5Camel(name)}, .init(css: ${css}))`
     : `AWCChartPartAppearanceScope(mapOf(AWCChartPart.${name.replace(/-/g, '_').toUpperCase()} to AWCTablePartStyle.css(${css}))) {\n${indent(body)}\n}`;
@@ -672,8 +672,8 @@ function r5PartExample(tag, name, platform) {
   };
 }
 
-// ---- Modal family (md-dialog, md-bottom-sheet, md-side-sheet): AWCModalScope, controllers, typed parts, events.
-const modalTypes = { 'md-dialog': 'Dialog', 'md-bottom-sheet': 'BottomSheet', 'md-side-sheet': 'SideSheet' };
+// ---- Modal family (awc-dialog, awc-bottom-sheet, awc-side-sheet): AWCModalScope, controllers, typed parts, events.
+const modalTypes = { 'awc-dialog': 'Dialog', 'awc-bottom-sheet': 'BottomSheet', 'awc-side-sheet': 'SideSheet' };
 const modalScopeNote = 'The component presents in the nearest AWCModalScope (the app’s own viewport: scrim, owner stack, inert content, focus and Escape/back routing); outside a scope it keeps the previous platform presentation.';
 /** Native modal components present inside an AWCModalScope placed at the content root. */
 function modalScope(body, platform) {
@@ -686,7 +686,7 @@ const modalPayloads = {
   mdBack: 'Emitted when the back control (showBack) is activated; the payload is null.',
 };
 function modalSample(tag, policy, extra = {}) {
-  return { ...sampleProperties(tag, policy), ...(tag === 'md-side-sheet' ? { variant: 'modal' } : {}), ...extra };
+  return { ...sampleProperties(tag, policy), ...(tag === 'awc-side-sheet' ? { variant: 'modal' } : {}), ...extra };
 }
 function modalEventExample(tag, name, platform, policy) {
   const handler = platform === 'swift'
@@ -736,8 +736,8 @@ function modalPartExample(tag, name, platform, policy) {
   const number = value => platform === 'android' ? (Number.isInteger(value) ? `${value}.0` : String(value)) : String(value);
   const values = modalPartValues[name] ?? { color: '#6750A4' };
   const fields = modalPartOrder.filter(key => Object.hasOwn(values, key)).map(key => `${key}${separator}${typeof values[key] === 'string' ? literal(values[key], platform) : typeof values[key] === 'boolean' ? values[key] : number(values[key])}`).join(', ');
-  const extra = { ...(tag === 'md-dialog' && ['close-button', 'divider'].includes(name) ? { fullscreen: name === 'close-button', headerDivider: name === 'divider', divider: name === 'divider' } : {}),
-    ...(tag === 'md-dialog' && name === 'icon' ? { icon: 'info' } : {}), ...(tag !== 'md-dialog' && name === 'close' ? { closeable: true } : {}),
+  const extra = { ...(tag === 'awc-dialog' && ['close-button', 'divider'].includes(name) ? { fullscreen: name === 'close-button', headerDivider: name === 'divider', divider: name === 'divider' } : {}),
+    ...(tag === 'awc-dialog' && name === 'icon' ? { icon: 'info' } : {}), ...(tag !== 'awc-dialog' && name === 'close' ? { closeable: true } : {}),
     ...(['divider-top', 'divider-bottom'].includes(name) ? { [name === 'divider-top' ? 'topDivider' : 'bottomDivider']: true } : {}) };
   const body = componentCode(tag, modalSample(tag, policy, extra), platform, { children: sampleChildren(tag, policy) });
   const swiftCase = partCase(name, 'swift'), kotlinCase = partCase(name, 'android'), type = modalTypes[tag];
@@ -761,7 +761,7 @@ function avatarEventExample(name, platform) {
   const handler = platform === 'swift'
     ? `guard event.name == ${literal(name, platform)} else { return }\nlastPayload = event.detail.json`
     : `if (name == ${literal(name, platform)}) {\n    lastPayload = detail?.toString() ?: "null"\n}`;
-  const body = componentCode('md-avatar', { src: avatarImage, name: 'Alex Morgan', alt: 'Alex Morgan', size: 'large' }, platform, { handler });
+  const body = componentCode('awc-avatar', { src: avatarImage, name: 'Alex Morgan', alt: 'Alex Morgan', size: 'large' }, platform, { handler });
   return {
     description: `Handle ${name} from an image avatar and display its native payload in application state.`,
     code: platform === 'swift'
@@ -781,7 +781,7 @@ function avatarPartExample(name, platform) {
   }[name];
   if (!fields) return null;
   const properties = name === 'image' ? { src: avatarImage, alt: 'Alex Morgan', size: 'large' } : name === 'initials' ? { name: 'Alex Morgan', size: 'large' } : { size: 'large' };
-  let body = componentCode('md-avatar', properties, platform);
+  let body = componentCode('awc-avatar', properties, platform);
   body = swift ? `${body}\n.awcAvatarPartAppearance(.init(${fields}))` : `AWCAvatarPartAppearanceScope(AWCAvatarPartAppearance(${fields})) {\n${indent(body)}\n}`;
   return {
     status: 'native-equivalent', description: `Style the avatar's ${name} part through its public typed native appearance API.`,
@@ -793,11 +793,11 @@ function avatarPartExample(name, platform) {
   };
 }
 function avatarSlotExample(platform) {
-  const body = componentCode('md-avatar', { label: 'Team', size: 'large' }, platform, { children: [{ text: '★' }] });
+  const body = componentCode('awc-avatar', { label: 'Team', size: 'large' }, platform, { children: [{ text: '★' }] });
   return {
     description: 'Replace the person icon with authored fallback content: it shows when there is no usable image and no initials.',
     code: platform === 'swift' ? swiftExample(body) : androidExample(body),
-    notes: ['Slotted content is centred in the icon box at the icon size in the label color. A slotted md-badge keeps its own size and sits on the host’s physical top-right corner, inside the clip.',
+    notes: ['Slotted content is centred in the icon box at the icon size in the label color. A slotted awc-badge keeps its own size and sits on the host’s physical top-right corner, inside the clip.',
       'An image or initials (from initials or name) take precedence over the slot, as in the source.'],
   };
 }
@@ -805,8 +805,8 @@ function avatarSlotExample(platform) {
 // ---- Selection controls: the method controller (validation and focus) and the typed parts.
 const selectionMethodLabels = { setFocus: 'Focus', setBlur: 'Blur', select: 'Select', getValidity: 'Read validity', checkValidity: 'Check',
   reportValidity: 'Report', setCustomValidity: 'Set a custom error', syncValidityFromGroup: 'Sync with the group' };
-const selectionSamples = { 'md-switch': { required: true, ariaLabel: 'Notifications' }, 'md-checkbox': { required: true, ariaLabel: 'Accept the terms' },
-  'md-radio': { name: 'plan', value: 'pro', required: true, ariaLabel: 'Pro plan' } };
+const selectionSamples = { 'awc-switch': { required: true, ariaLabel: 'Notifications' }, 'awc-checkbox': { required: true, ariaLabel: 'Accept the terms' },
+  'awc-radio': { name: 'plan', value: 'pro', required: true, ariaLabel: 'Pro plan' } };
 const selectionMethodNotes = {
   setFocus: 'Focuses the control and shows its programmatic focus ring.', setBlur: 'Removes focus from the radio.',
   select: 'Checks an enabled, unchecked radio, unchecks its group siblings silently and emits mdChange, like a user interaction.',
@@ -824,7 +824,7 @@ function selectionMethodExample(tag, name, platform) {
     : `controller.${name}()`;
   const body = componentCode(tag, listId(tag, platform, selectionSamples[tag]), platform);
   return {
-    description: `Call ${name}() on the mounted native ${tag.slice(3)} through its AWCSelectionControlController.`,
+    description: `Call ${name}() on the mounted native ${tag.slice(4)} through its AWCSelectionControlController.`,
     code: swift
       ? swiftExample(`VStack {\n    Button(${literal(label, platform)}) { ${call} }\n${indent(body)}\n    .awcSelectionControlController(controller, for: ${literal(tag, platform)})${read ? '\n    Text(status)' : ''}\n}`,
         `private let controller = AWCSelectionControlController()${read ? '\n@State private var status = ""' : ''}`)
@@ -836,55 +836,55 @@ function selectionMethodExample(tag, name, platform) {
 // gate-7 R6-17: a wrapper part takes a box (AWCPartBox: background, border, radius, padding with the layout shift).
 const selectionPartBox = { background: '#FFE0B2', borderWidth: 2, borderColor: '#E65100', cornerRadius: 8, padding: [2, 10, 4, 6] };
 const selectionPartValues = {
-  'md-switch': { track: { trackColor: '#FFF59D', trackOutlineColor: '#F57F17', trackShape: '6px' }, handle: { handleColor: '#33691E', handleShape: '3px', handleOpacity: 0.8 }, icon: { iconColor: '#FFEB3B' }, 'state-layer': { stateLayerColor: '#C2185B' } },
-  'md-checkbox': { target: { targetColor: '#FFF8E1' }, 'state-layer': { stateLayerColor: '#C2185B', stateLayerOpacity: 0.2 }, container: { containerColor: '#FFF59D', containerOutlineColor: '#F57F17', containerShape: '5px' },
+  'awc-switch': { track: { trackColor: '#FFF59D', trackOutlineColor: '#F57F17', trackShape: '6px' }, handle: { handleColor: '#33691E', handleShape: '3px', handleOpacity: 0.8 }, icon: { iconColor: '#FFEB3B' }, 'state-layer': { stateLayerColor: '#C2185B' } },
+  'awc-checkbox': { target: { targetColor: '#FFF8E1' }, 'state-layer': { stateLayerColor: '#C2185B', stateLayerOpacity: 0.2 }, container: { containerColor: '#FFF59D', containerOutlineColor: '#F57F17', containerShape: '5px' },
     icon: { iconColor: '#1A237E' }, 'supporting-text': { supportingTextColor: '#4A148C' } },
-  'md-radio': { 'state-layer': { stateLayerColor: '#C2185B', stateLayerOpacity: 0.2 }, 'outer-circle': { outerColor: '#F57F17', outerFill: '#FFF59D' }, 'inner-circle': { innerColor: '#1A237E' } },
-  'md-chip': { 'state-layer': { stateLayerColor: '#C2185B', stateLayerOpacity: 0.2 }, outline: { outlineColor: '#F57F17', outlineWidth: 2 }, label: { labelColor: '#1A237E' }, icon: { iconColor: '#33691E' },
+  'awc-radio': { 'state-layer': { stateLayerColor: '#C2185B', stateLayerOpacity: 0.2 }, 'outer-circle': { outerColor: '#F57F17', outerFill: '#FFF59D' }, 'inner-circle': { innerColor: '#1A237E' } },
+  'awc-chip': { 'state-layer': { stateLayerColor: '#C2185B', stateLayerOpacity: 0.2 }, outline: { outlineColor: '#F57F17', outlineWidth: 2 }, label: { labelColor: '#1A237E' }, icon: { iconColor: '#33691E' },
     'trailing-icon': { trailingIconColor: '#B71C1C' }, checkmark: { checkmarkColor: '#1B5E20' }, remove: { removeColor: '#B71C1C' },
     primary: { primaryBackground: '#00897B3D', primaryOutlineStyle: 'solid', primaryOutlineColor: '#E53935', primaryOutlineWidth: 2, primaryOutlineOffset: -4 } },
   // gate-7 R6-03: the tab and navigation-bar families' typed part targets.
-  'md-tab': { 'state-layer': { stateLayerColor: '#C2185B', stateLayerOpacity: 0.16 }, icon: { iconColor: '#8E24AA' }, label: { labelColor: '#3949AB' }, indicator: { indicatorColor: '#00897B' }, divider: { dividerColor: '#E53935' }, content: { content: selectionPartBox } },
-  'md-tabs': { container: { containerColor: '#FFF8E1' } },
-  'md-navigation-tab': { 'state-layer': { stateLayerColor: '#C2185B', stateLayerOpacity: 0.16 }, icon: { iconColor: '#8E24AA' }, label: { labelColor: '#3949AB' }, indicator: { indicatorColor: '#B2DFDB' }, badge: { badgeColor: '#1E88E5', badgeLabelColor: '#FFFDE7' },
+  'awc-tab': { 'state-layer': { stateLayerColor: '#C2185B', stateLayerOpacity: 0.16 }, icon: { iconColor: '#8E24AA' }, label: { labelColor: '#3949AB' }, indicator: { indicatorColor: '#00897B' }, divider: { dividerColor: '#E53935' }, content: { content: selectionPartBox } },
+  'awc-tabs': { container: { containerColor: '#FFF8E1' } },
+  'awc-navigation-tab': { 'state-layer': { stateLayerColor: '#C2185B', stateLayerOpacity: 0.16 }, icon: { iconColor: '#8E24AA' }, label: { labelColor: '#3949AB' }, indicator: { indicatorColor: '#B2DFDB' }, badge: { badgeColor: '#1E88E5', badgeLabelColor: '#FFFDE7' },
     container: { container: { background: '#B3E5FC', borderWidth: 1, borderColor: '#01579B', cornerRadius: 12, padding: [4] } }, 'icon-container': { iconContainer: selectionPartBox } },
-  'md-navigation-bar': { container: { containerColor: '#FFF8E1' } },
+  'awc-navigation-bar': { container: { containerColor: '#FFF8E1' } },
   // gate-7 R6-03 (batch 2): the breadcrumb and toolbar typed part targets.
-  'md-breadcrumb-item': { separator: { separatorColor: '#1E88E5', separatorFontSize: 20 }, icon: { iconColor: '#F4511E' }, label: { labelColor: '#8E24AA' },
+  'awc-breadcrumb-item': { separator: { separatorColor: '#1E88E5', separatorFontSize: 20 }, icon: { iconColor: '#F4511E' }, label: { labelColor: '#8E24AA' },
     link: { linkColor: '#00695C', linkUnderline: true }, static: { staticColor: '#BF360C', staticBackground: '#FFF3E0', staticBorderWidth: 2, staticBorderColor: '#43A047' },
     'state-layer': { stateLayerColor: '#000000', stateLayerOpacity: 0.16 } },
-  'md-breadcrumbs': { list: { listBackground: '#FFF8E1', listPadding: [4] }, separator: { separatorColor: '#E53935', separatorFontSize: 20 },
+  'awc-breadcrumbs': { list: { listBackground: '#FFF8E1', listPadding: [4] }, separator: { separatorColor: '#E53935', separatorFontSize: 20 },
     'overflow-button': { overflowButtonBackground: '#B2DFDB', overflowButtonColor: '#004D40' }, overflow: { overflow: selectionPartBox } },
-  'md-toolbar': { container: { containerColor: '#FFF8E1' }, 'fab-container': { fabContainer: selectionPartBox } },
+  'awc-toolbar': { container: { containerColor: '#FFF8E1' }, 'fab-container': { fabContainer: selectionPartBox } },
 };
-const selectionPartOrder = { 'md-switch': ['trackColor', 'trackOutlineColor', 'trackShape', 'handleColor', 'handleShape', 'handleOpacity', 'iconColor', 'stateLayerColor'],
-  'md-checkbox': ['targetColor', 'stateLayerColor', 'stateLayerOpacity', 'containerColor', 'containerOutlineColor', 'containerShape', 'iconColor', 'supportingTextColor'],
-  'md-radio': ['stateLayerColor', 'stateLayerOpacity', 'outerColor', 'outerFill', 'innerColor'],
-  'md-chip': ['stateLayerColor', 'stateLayerOpacity', 'outlineColor', 'outlineWidth', 'labelColor', 'iconColor', 'trailingIconColor', 'checkmarkColor', 'removeColor',
+const selectionPartOrder = { 'awc-switch': ['trackColor', 'trackOutlineColor', 'trackShape', 'handleColor', 'handleShape', 'handleOpacity', 'iconColor', 'stateLayerColor'],
+  'awc-checkbox': ['targetColor', 'stateLayerColor', 'stateLayerOpacity', 'containerColor', 'containerOutlineColor', 'containerShape', 'iconColor', 'supportingTextColor'],
+  'awc-radio': ['stateLayerColor', 'stateLayerOpacity', 'outerColor', 'outerFill', 'innerColor'],
+  'awc-chip': ['stateLayerColor', 'stateLayerOpacity', 'outlineColor', 'outlineWidth', 'labelColor', 'iconColor', 'trailingIconColor', 'checkmarkColor', 'removeColor',
     'primaryBackground', 'primaryOutlineStyle', 'primaryOutlineColor', 'primaryOutlineWidth', 'primaryOutlineOffset'],
-  'md-tab': ['stateLayerColor', 'stateLayerOpacity', 'iconColor', 'labelColor', 'indicatorColor', 'dividerColor', 'content'], 'md-tabs': ['containerColor'],
-  'md-navigation-tab': ['stateLayerColor', 'stateLayerOpacity', 'iconColor', 'labelColor', 'indicatorColor', 'badgeColor', 'badgeLabelColor', 'container', 'iconContainer'], 'md-navigation-bar': ['containerColor'],
-  'md-breadcrumb-item': ['separatorColor', 'separatorFontSize', 'iconColor', 'labelColor', 'linkColor', 'linkUnderline', 'staticColor', 'staticBackground', 'staticBorderWidth', 'staticBorderColor', 'stateLayerColor', 'stateLayerOpacity'],
-  'md-breadcrumbs': ['listBackground', 'listPadding', 'separatorColor', 'separatorFontSize', 'overflowButtonBackground', 'overflowButtonColor', 'overflow'], 'md-toolbar': ['containerColor', 'fabContainer'] };
-const selectionPartSamples = { 'md-switch': { selected: true, icons: true, ariaLabel: 'Notifications' }, 'md-checkbox': { checked: true, supportingText: 'Weekly digest', ariaLabel: 'Digest' },
-  'md-radio': { checked: true, name: 'plan', value: 'pro', ariaLabel: 'Pro plan' }, 'md-chip': { label: 'Filter', variant: 'filter', selected: true, removable: true, icon: 'palette', trailingIcon: 'expand_more' },
-  'md-tab': { label: 'Flights', icon: 'flight', active: true }, 'md-tabs': { ariaLabelProp: 'Sections' }, 'md-navigation-tab': { label: 'Mail', icon: 'mail', active: true, badge: true, badgeValue: '3' }, 'md-navigation-bar': {},
-  'md-breadcrumb-item': { href: '#docs', icon: 'folder' }, 'md-breadcrumbs': { maxItems: 4 }, 'md-toolbar': { variant: 'floating' } };
+  'awc-tab': ['stateLayerColor', 'stateLayerOpacity', 'iconColor', 'labelColor', 'indicatorColor', 'dividerColor', 'content'], 'awc-tabs': ['containerColor'],
+  'awc-navigation-tab': ['stateLayerColor', 'stateLayerOpacity', 'iconColor', 'labelColor', 'indicatorColor', 'badgeColor', 'badgeLabelColor', 'container', 'iconContainer'], 'awc-navigation-bar': ['containerColor'],
+  'awc-breadcrumb-item': ['separatorColor', 'separatorFontSize', 'iconColor', 'labelColor', 'linkColor', 'linkUnderline', 'staticColor', 'staticBackground', 'staticBorderWidth', 'staticBorderColor', 'stateLayerColor', 'stateLayerOpacity'],
+  'awc-breadcrumbs': ['listBackground', 'listPadding', 'separatorColor', 'separatorFontSize', 'overflowButtonBackground', 'overflowButtonColor', 'overflow'], 'awc-toolbar': ['containerColor', 'fabContainer'] };
+const selectionPartSamples = { 'awc-switch': { selected: true, icons: true, ariaLabel: 'Notifications' }, 'awc-checkbox': { checked: true, supportingText: 'Weekly digest', ariaLabel: 'Digest' },
+  'awc-radio': { checked: true, name: 'plan', value: 'pro', ariaLabel: 'Pro plan' }, 'awc-chip': { label: 'Filter', variant: 'filter', selected: true, removable: true, icon: 'palette', trailingIcon: 'expand_more' },
+  'awc-tab': { label: 'Flights', icon: 'flight', active: true }, 'awc-tabs': { ariaLabelProp: 'Sections' }, 'awc-navigation-tab': { label: 'Mail', icon: 'mail', active: true, badge: true, badgeValue: '3' }, 'awc-navigation-bar': {},
+  'awc-breadcrumb-item': { href: '#docs', icon: 'folder' }, 'awc-breadcrumbs': { maxItems: 4 }, 'awc-toolbar': { variant: 'floating' } };
 const possessive = noun => noun.endsWith('s') ? `${noun}'` : `${noun}'s`;
 // Container-like tags render with children (a breadcrumb part shows on the crumbs of a collapsed trail).
-const selectionPartTrail = { tag: 'md-breadcrumbs', properties: { maxItems: 4 }, children: [['Home', '#home', 'home'], ['Workspace', '#workspace'], ['Projects', '#projects'], ['Roadmap', '#roadmap'], ['Q3 plan']]
-  .map(([title, href, icon]) => ({ tag: 'md-breadcrumb-item', properties: { ...(href ? { href } : {}), ...(icon ? { icon } : {}) }, children: [{ text: title }] })) };
-const selectionPartHosts = { 'md-breadcrumb-item': selectionPartTrail, 'md-breadcrumbs': selectionPartTrail,
-  'md-tabs': { tag: 'md-tabs', properties: { ariaLabelProp: 'Sections' }, children: ['Overview', 'Details'].map(label => ({ tag: 'md-tab', properties: { label } })) },
-  'md-navigation-bar': { tag: 'md-navigation-bar', properties: {}, children: ['Home', 'Projects'].map((label, index) => ({ tag: 'md-navigation-tab', properties: { label, icon: index ? 'folder' : 'home' } })) },
-  'md-toolbar': { tag: 'md-toolbar', properties: { variant: 'floating', ariaLabelProp: 'Formatting' }, children: [...['format_bold', 'format_italic', 'format_underlined'].map(icon => ({ tag: 'md-icon-button', properties: { icon } })),
-    { tag: 'md-fab', slot: 'fab', properties: { icon: 'add' } }] } };
+const selectionPartTrail = { tag: 'awc-breadcrumbs', properties: { maxItems: 4 }, children: [['Home', '#home', 'home'], ['Workspace', '#workspace'], ['Projects', '#projects'], ['Roadmap', '#roadmap'], ['Q3 plan']]
+  .map(([title, href, icon]) => ({ tag: 'awc-breadcrumb-item', properties: { ...(href ? { href } : {}), ...(icon ? { icon } : {}) }, children: [{ text: title }] })) };
+const selectionPartHosts = { 'awc-breadcrumb-item': selectionPartTrail, 'awc-breadcrumbs': selectionPartTrail,
+  'awc-tabs': { tag: 'awc-tabs', properties: { ariaLabelProp: 'Sections' }, children: ['Overview', 'Details'].map(label => ({ tag: 'awc-tab', properties: { label } })) },
+  'awc-navigation-bar': { tag: 'awc-navigation-bar', properties: {}, children: ['Home', 'Projects'].map((label, index) => ({ tag: 'awc-navigation-tab', properties: { label, icon: index ? 'folder' : 'home' } })) },
+  'awc-toolbar': { tag: 'awc-toolbar', properties: { variant: 'floating', ariaLabelProp: 'Formatting' }, children: [...['format_bold', 'format_italic', 'format_underlined'].map(icon => ({ tag: 'awc-icon-button', properties: { icon } })),
+    { tag: 'awc-fab', slot: 'fab', properties: { icon: 'add' } }] } };
 function selectionPartExample(tag, name, platform) {
   const values = selectionPartValues[tag]?.[name];
   if (!values) return null;
   const swift = platform === 'swift', separator = swift ? ': ' : ' = ';
-  const type = { 'md-switch': 'Switch', 'md-checkbox': 'Checkbox', 'md-radio': 'Radio', 'md-chip': 'Chip', 'md-tab': 'Tab', 'md-tabs': 'Tabs', 'md-navigation-tab': 'NavigationTab', 'md-navigation-bar': 'NavigationBar',
-    'md-breadcrumb-item': 'BreadcrumbItem', 'md-breadcrumbs': 'Breadcrumbs', 'md-toolbar': 'Toolbar' }[tag];
+  const type = { 'awc-switch': 'Switch', 'awc-checkbox': 'Checkbox', 'awc-radio': 'Radio', 'awc-chip': 'Chip', 'awc-tab': 'Tab', 'awc-tabs': 'Tabs', 'awc-navigation-tab': 'NavigationTab', 'awc-navigation-bar': 'NavigationBar',
+    'awc-breadcrumb-item': 'BreadcrumbItem', 'awc-breadcrumbs': 'Breadcrumbs', 'awc-toolbar': 'Toolbar' }[tag];
   const number = value => Number.isInteger(value) ? `${value}.0` : String(value);
   const list = value => swift ? `[${value.map(number).join(', ')}]` : `listOf(${value.map(number).join(', ')})`;
   // A wrapper part's box (gate-7 R6-17): AWCPartBox(background, borderWidth, borderColor, cornerRadius, padding).
@@ -899,17 +899,17 @@ function selectionPartExample(tag, name, platform) {
   let body = host ? componentCode(host.tag, host.properties, platform, { children: host.children }) : componentCode(tag, selectionPartSamples[tag], platform);
   body = swift ? `${body}\n.awc${type}PartAppearance(.init(${fields}))` : `AWC${type}PartAppearanceScope(AWC${type}PartAppearance(${fields})) {\n${indent(body)}\n}`;
   return {
-    status: 'native-equivalent', description: `Style the ${possessive(tag.slice(3).replace(/-/g, ' '))} ${name} part through its public typed native part appearance.`,
+    status: 'native-equivalent', description: `Style the ${possessive(tag.slice(4).replace(/-/g, ' '))} ${name} part through its public typed native part appearance.`,
     code: swift ? swiftExample(body) : androidExample(body),
     notes: ['Native views do not interpret CSS ::part() selectors. Part values come from the outer tree, so they win over the hooks and every internal state and disabled rule, as ::part() rules do.'],
   };
 }
-// ---- md-breadcrumbs: expand() / collapse() through the native trail controller.
+// ---- awc-breadcrumbs: expand() / collapse() through the native trail controller.
 function breadcrumbsMethodExample(name, platform) {
   const swift = platform === 'swift', label = name === 'expand' ? 'Show full trail' : 'Collapse trail';
   const crumbs = [['Home', '#home', 'home'], ['Workspace', '#workspace'], ['Projects', '#projects'], ['Roadmap', '#roadmap'], ['Q3 plan']];
-  const children = crumbs.map(([title, href, icon]) => ({ tag: 'md-breadcrumb-item', properties: { ...(href ? { href } : {}), ...(icon ? { icon } : {}) }, children: [{ text: title }] }));
-  const trail = componentCode('md-breadcrumbs', { maxItems: 3 }, platform, { children });
+  const children = crumbs.map(([title, href, icon]) => ({ tag: 'awc-breadcrumb-item', properties: { ...(href ? { href } : {}), ...(icon ? { icon } : {}) }, children: [{ text: title }] }));
+  const trail = componentCode('awc-breadcrumbs', { maxItems: 3 }, platform, { children });
   return {
     description: `Call ${name}() on a native trail through its AWCBreadcrumbsController.`,
     code: swift
@@ -920,11 +920,11 @@ function breadcrumbsMethodExample(name, platform) {
       'The overflow toggle expands the trail itself and moves focus to the first revealed link (with the focus ring when it was used from the keyboard).'],
   };
 }
-// ---- md-tabs: selectTab(index) through the native tabs controller.
+// ---- awc-tabs: selectTab(index) through the native tabs controller.
 function tabsMethodExample(platform) {
   const swift = platform === 'swift', label = 'Show settings';
-  const children = ['Overview', 'Activity', 'Settings'].map(title => ({ tag: 'md-tab', properties: { label: title } }));
-  const tabs = componentCode('md-tabs', { ariaLabelProp: 'Workspace sections' }, platform, { children });
+  const children = ['Overview', 'Activity', 'Settings'].map(title => ({ tag: 'awc-tab', properties: { label: title } }));
+  const tabs = componentCode('awc-tabs', { ariaLabelProp: 'Workspace sections' }, platform, { children });
   return {
     description: 'Call selectTab(index) on native tabs through their AWCTabsController.',
     code: swift
@@ -932,14 +932,14 @@ function tabsMethodExample(platform) {
       : androidExample(`Column {\n    Button(onClick = { controller.selectTab(2) }) { Text(${literal(label, platform)}) }\n    AWCTabsControllerScope(controller) {\n${indent(tabs, 8)}\n    }\n}`,
         'val controller = remember { AWCTabsController() }', ['androidx.compose.material3.Button']),
     notes: ['selectTab(index) activates the tab at index and emits mdTabChange with { index, previousIndex }, like a click; an index outside the tabs is ignored and the active tab is not selected again.',
-      'Writing activeTabIndex changes the selection silently (no mdTabChange), as the source; linked md-tab-panels follow either way.'],
+      'Writing activeTabIndex changes the selection silently (no mdTabChange), as the source; linked awc-tab-panels follow either way.'],
   };
 }
-// ---- md-navigation-bar: select(index) / focusTab(index) through the native bar controller; md-navigation-tab: focusEl().
+// ---- awc-navigation-bar: select(index) / focusTab(index) through the native bar controller; awc-navigation-tab: focusEl().
 function navigationBarMethodExample(name, platform) {
   const swift = platform === 'swift', label = name === 'select' ? 'Show saved' : 'Focus saved';
-  const children = [['Home', 'home'], ['Explore', 'explore'], ['Saved', 'bookmark']].map(([title, icon]) => ({ tag: 'md-navigation-tab', properties: { label: title, icon } }));
-  const bar = componentCode('md-navigation-bar', {}, platform, { children });
+  const children = [['Home', 'home'], ['Explore', 'explore'], ['Saved', 'bookmark']].map(([title, icon]) => ({ tag: 'awc-navigation-tab', properties: { label: title, icon } }));
+  const bar = componentCode('awc-navigation-bar', {}, platform, { children });
   return {
     description: `Call ${name}(index) on a native navigation bar through its AWCNavigationBarController.`,
     code: swift
@@ -953,7 +953,7 @@ function navigationBarMethodExample(name, platform) {
 }
 function navigationTabMethodExample(platform) {
   const swift = platform === 'swift';
-  const tab = componentCode('md-navigation-tab', { label: 'Saved', icon: 'bookmark' }, platform, {});
+  const tab = componentCode('awc-navigation-tab', { label: 'Saved', icon: 'bookmark' }, platform, {});
   return {
     description: 'Call focusEl() on a native destination outside a bar through its AWCNavigationTabController.',
     code: swift
@@ -963,17 +963,17 @@ function navigationTabMethodExample(platform) {
     notes: ['focusEl() focuses the destination unless it is hard-disabled. Inside a bar, use the bar controller\'s focusTab(index).'],
   };
 }
-// ---- md-menu family: the anchored recipe menu in an AWCMenuScope; methods through AWCMenuScopeState handles.
-const MENU_FAMILY = ['md-menu', 'md-menu-item', 'md-menu-item-group', 'md-sub-menu-item'];
-const menuFamily = (tag, policy) => MENU_FAMILY.includes(tag) && (tag !== 'md-menu' || has(policy?.properties, 'anchor'));
-const MENU_TREE = { id: 'demo-menu', tag: 'md-menu', properties: { anchor: 'demo-menu-trigger' }, children: [
-  { id: 'demo-menu-group', tag: 'md-menu-item-group', properties: { label: 'Workspace' }, children: [
-    { id: 'demo-menu-new', tag: 'md-menu-item', properties: { headline: 'New project', supportingText: 'Start something new' } },
-    { id: 'demo-menu-duplicate', tag: 'md-menu-item', properties: { headline: 'Duplicate', trailingText: '⌘D' } },
-    { id: 'demo-menu-export', tag: 'md-sub-menu-item', properties: { headline: 'Export' }, children: [
-      { id: 'demo-menu-export-menu', tag: 'md-menu', slot: 'submenu', properties: {}, children: [
-        { id: 'demo-menu-swiftui', tag: 'md-menu-item', properties: { headline: 'SwiftUI' } },
-        { id: 'demo-menu-compose', tag: 'md-menu-item', properties: { headline: 'Compose' } }] }] }] }] };
+// ---- awc-menu family: the anchored recipe menu in an AWCMenuScope; methods through AWCMenuScopeState handles.
+const MENU_FAMILY = ['awc-menu', 'awc-menu-item', 'awc-menu-item-group', 'awc-sub-menu-item'];
+const menuFamily = (tag, policy) => MENU_FAMILY.includes(tag) && (tag !== 'awc-menu' || has(policy?.properties, 'anchor'));
+const MENU_TREE = { id: 'demo-menu', tag: 'awc-menu', properties: { anchor: 'demo-menu-trigger' }, children: [
+  { id: 'demo-menu-group', tag: 'awc-menu-item-group', properties: { label: 'Workspace' }, children: [
+    { id: 'demo-menu-new', tag: 'awc-menu-item', properties: { headline: 'New project', supportingText: 'Start something new' } },
+    { id: 'demo-menu-duplicate', tag: 'awc-menu-item', properties: { headline: 'Duplicate', trailingText: '⌘D' } },
+    { id: 'demo-menu-export', tag: 'awc-sub-menu-item', properties: { headline: 'Export' }, children: [
+      { id: 'demo-menu-export-menu', tag: 'awc-menu', slot: 'submenu', properties: {}, children: [
+        { id: 'demo-menu-swiftui', tag: 'awc-menu-item', properties: { headline: 'SwiftUI' } },
+        { id: 'demo-menu-compose', tag: 'awc-menu-item', properties: { headline: 'Compose' } }] }] }] }] };
 function menuSwiftNode(node) {
   const children = (node.children ?? []).map(menuSwiftNode);
   return `AWCNode(id: ${literal(node.id, 'swift')}, tag: ${literal(node.tag, 'swift')}, properties: ${propertiesCode(node.properties, 'swift')}${children.length ? `, children: [\n${indent(children.join(',\n'))}\n]` : ''}${node.slot ? `, slot: ${literal(node.slot, 'swift')}` : ''})`;
@@ -1002,11 +1002,11 @@ function menuExample(platform, { method, event, part } = {}) {
     ? 'if event.name == "mdClick" {\n    let menu = menus.menu("demo-menu")\n    if menu.isOpen { menu.close() } else { menu.show() }\n}'
     : 'if (name == "mdClick") {\n    val menu = menus.menu("demo-menu")\n    if (menu.isOpen) menu.close() else menu.show()\n}';
   const trigger = swift
-    ? `AWCNativeView(node: AWCNode(id: "demo-menu-trigger", tag: "md-button", properties: ["variant": .string("tonal")], children: [.text("Open menu")])) { event in\n${indent(toggle)}\n}`
-    : `AWCComponent(\n    tag = "md-button",\n    properties = mapOf<String, AWCValue>("id" to "demo-menu-trigger", "label" to "Open menu", "variant" to "tonal"),\n    onEvent = { name, _ ->\n${indent(toggle, 8)}\n    },\n)`;
+    ? `AWCNativeView(node: AWCNode(id: "demo-menu-trigger", tag: "awc-button", properties: ["variant": .string("tonal")], children: [.text("Open menu")])) { event in\n${indent(toggle)}\n}`
+    : `AWCComponent(\n    tag = "awc-button",\n    properties = mapOf<String, AWCValue>("id" to "demo-menu-trigger", "label" to "Open menu", "variant" to "tonal"),\n    onEvent = { name, _ ->\n${indent(toggle, 8)}\n    },\n)`;
   const menu = swift
     ? `AWCNativeView(node: ${menuSwiftNode(MENU_TREE)}${handler ? `) { event in\n${indent(handler)}\n}` : ')'}`
-    : componentCode('md-menu', { id: MENU_TREE.id, ...MENU_TREE.properties }, platform, { children: MENU_TREE.children.map(menuChild), handler });
+    : componentCode('awc-menu', { id: MENU_TREE.id, ...MENU_TREE.properties }, platform, { children: MENU_TREE.children.map(menuChild), handler });
   const scope = swift
     ? `AWCMenuScope(state: menus) {\n    VStack(spacing: 12) {\n${indent(trigger + '\n' + menu, 8)}\n    }\n    .padding(.top, 12)\n}\n.frame(width: 360, height: 480)`
     : `AWCMenuScope(menus, Modifier.requiredSize(360.dp, 480.dp)) {\n    Column(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {\n${indent(trigger + '\n' + menu, 8)}\n    }\n}`;
@@ -1020,12 +1020,12 @@ function menuExample(platform, { method, event, part } = {}) {
   const imports = ['androidx.compose.foundation.layout.Arrangement', 'androidx.compose.foundation.layout.fillMaxWidth', 'androidx.compose.foundation.layout.padding', 'androidx.compose.foundation.layout.requiredSize',
     'androidx.compose.ui.Alignment', 'androidx.compose.ui.Modifier', 'androidx.compose.ui.unit.dp', ...(method ? ['androidx.compose.material3.Button'] : []), ...(method === 'whenClosed' ? ['kotlinx.coroutines.launch'] : [])];
   const methodNotes = {
-    show: 'show({ autoFocus }) opens the menu and closes its open peers; autoFocus (default: the auto-focus property) focuses the first row. The trigger itself is the app’s: md-menu does not listen to its anchor.',
+    show: 'show({ autoFocus }) opens the menu and closes its open peers; autoFocus (default: the auto-focus property) focuses the first row. The trigger itself is the app’s: awc-menu does not listen to its anchor.',
     close: 'close() runs the 150 ms exit (instant when quick or with Reduce Motion), then open turns false and mdClose fires.',
     whenClosed: 'whenClosed() resolves after the current open cycle and its exit motion; it resolves at once while the menu is closed.',
     reposition: 'The surface is placed against the anchor’s live frame on every layout pass; reposition() requests one more pass, for an anchor moved without a layout change.',
     getScrollViewport: 'The Web method returns the scroll element; the native handle returns its geometry instead: scrollTop, scrollHeight and clientHeight (points / dp), or nil / null while the menu is closed.',
-    collapse: 'md-sub-menu-item collapse() closes the row’s flyout at once, without the exit motion; the handle names the submenu row by its node ID.',
+    collapse: 'awc-sub-menu-item collapse() closes the row’s flyout at once, without the exit motion; the handle names the submenu row by its node ID.',
     setComboboxElement: 'The element (its native ID, e.g. a search field in the menu’s header slot) keeps focus while a virtual provider’s rows are navigated: activeDescendant names the active windowed row (aria-activedescendant), which shows the focus ring without taking focus. nil / null returns to roving focus.',
     setVirtualProvider: 'Pass an AWCMenuVirtualProvider (count, label, disabled, ensureVisible, row ID of a windowed index, findPrefix): keyboard navigation, typeahead and Enter run against its indices and the surface becomes a listbox; nil / null restores the rendered rows.',
   };
@@ -1040,7 +1040,7 @@ function menuExample(platform, { method, event, part } = {}) {
   };
 }
 
-// md-menu family typed parts (gate-7 r4 R4-12): the recipe menu with one part appearance.
+// awc-menu family typed parts (gate-7 r4 R4-12): the recipe menu with one part appearance.
 const menuPartValues = { surface: { background: '#F7F2FA', cornerRadius: 12 }, 'menu-viewport': { background: '#FFFBFE' }, 'empty-text': { color: '#6750A4' },
   'state-layer': { background: '#6750A4', opacity: 0.12 }, 'leading-icon': { color: '#6750A4' }, content: { color: '#4F378B' }, headline: { color: '#4F378B', letterSpacing: 0.5 },
   'supporting-text': { color: '#625B71' }, badge: { background: '#6750A4', color: '#FFFFFF' }, trailing: { color: '#6750A4' } };
@@ -1049,7 +1049,7 @@ function menuPartWrap(tag, name, platform, body) {
   const swift = platform === 'swift', values = menuPartValues[name] ?? { color: '#6750A4' };
   const value = item => typeof item === 'string' ? literal(item, platform) : swift ? String(item) : (Number.isInteger(item) ? `${item}.0` : String(item));
   const fields = menuPartOrder.filter(key => Object.hasOwn(values, key)).map(key => `${key}${swift ? ': ' : ' = '}${value(values[key])}`).join(', ');
-  const kind = { 'md-menu': 'Menu', 'md-menu-item': 'MenuItem', 'md-sub-menu-item': 'SubMenuItem' }[tag];
+  const kind = { 'awc-menu': 'Menu', 'awc-menu-item': 'MenuItem', 'awc-sub-menu-item': 'SubMenuItem' }[tag];
   const swiftCase = name.replace(/-([a-z])/g, (_, c) => c.toUpperCase()), kotlinCase = swiftCase[0].toUpperCase() + swiftCase.slice(1);
   return swift ? `${body}\n.awc${kind}PartAppearance(.init(${fields}), part: .${swiftCase})`
     : `AWC${kind}PartAppearanceScope(AWC${kind}Part.${kotlinCase}, AWCMenuPartAppearance(${fields})) {\n${indent(body)}\n}`;
@@ -1060,14 +1060,14 @@ function menuPartExample(tag, name, platform) {
     notes: ['Native views do not interpret CSS ::part() selectors; the typed fields follow the source part box. Without `for:` / an ID the appearance reaches every element of the tag in the subtree (flyouts included), as a tag ::part rule; an element ID targets one element, as an #id rule.', ...example.notes.slice(0, 1)] };
 }
 
-// ---- md-ripple: the surface decorator with its method controller.
+// ---- awc-ripple: the surface decorator with its method controller.
 function rippleMethodExample(name, platform) {
   const swift = platform === 'swift', settled = name === 'whenSettled', label = settled ? 'Wait until settled' : 'Trigger';
   const call = !settled ? 'controller.trigger()' : swift ? 'Task { await controller.whenSettled(); status = "Settled" }' : 'scope.launch { controller.whenSettled(); status = "Settled" }';
   return {
     description: `Call ${name}() on a native ripple through its AWCRippleController.`,
     code: swift
-      ? swiftExample(`VStack {\n    Button(${literal(label, platform)}) { ${call} }\n    AWCRippleExampleSurface(node: AWCNode(id: "ripple", tag: "md-ripple"))\n        .awcRippleController(controller)${settled ? '\n    Text(status)' : ''}\n}`,
+      ? swiftExample(`VStack {\n    Button(${literal(label, platform)}) { ${call} }\n    AWCRippleExampleSurface(node: AWCNode(id: "ripple", tag: "awc-ripple"))\n        .awcRippleController(controller)${settled ? '\n    Text(status)' : ''}\n}`,
         `private let controller = AWCRippleController()${settled ? '\n@State private var status = ""' : ''}`)
       : androidExample(`Column {\n    Button(onClick = { ${call} }) { Text(${literal(label, platform)}) }\n    AWCRippleControllerScope(controller) {\n        AWCRippleExampleSurface()\n    }${settled ? '\n    Text(status)' : ''}\n}`,
         `val controller = remember { AWCRippleController() }${settled ? '\nval scope = rememberCoroutineScope()\nvar status by remember { mutableStateOf("") }' : ''}`,
@@ -1078,7 +1078,7 @@ function rippleMethodExample(name, platform) {
         : 'On your own surfaces use Modifier.awcRipple(cornerRadius, contentColor, controller, appearance); AWCRippleExampleSurface is the Laboratory recipe.'],
   };
 }
-// ---- md-date-picker: the method controller (AWCDatePickerController).
+// ---- awc-date-picker: the method controller (AWCDatePickerController).
 const datePickerMethodNotes = {
   show: 'Opens the calendar (mdOpen): the modal dialog, or the docked panel under the field; focus moves to the roving day.',
   close: 'Closes the calendar without committing the staged day (mdClose).',
@@ -1091,7 +1091,7 @@ const datePickerMethodNotes = {
 };
 function datePickerMethodExample(name, platform) {
   const swift = platform === 'swift', type = 'AWCDatePickerController';
-  const body = componentCode('md-date-picker', { label: 'Start date', value: name === 'clear' ? '2026-10-07' : '', required: true }, platform);
+  const body = componentCode('awc-date-picker', { label: 'Start date', value: name === 'clear' ? '2026-10-07' : '', required: true }, platform);
   const result = ['checkValidity', 'reportValidity', 'getValidity'].includes(name);
   const args = name === 'setCustomValidity' ? literal('Choose a weekday.', platform) : '';
   const call = !result ? `controller.${name}(${args})`
@@ -1111,16 +1111,16 @@ function datePickerMethodExample(name, platform) {
     description: `Call ${name}() on the mounted native picker through its ${type}.`,
     code: androidExample(`Column {\n    Button(onClick = { ${call} }) { Text(${label}) }${result ? '\n    Text(status)' : ''}\n    ${type}Scope(controller) {\n${indent(body, 8)}\n    }\n}`,
       `val controller = remember { ${type}() }${result ? '\nvar status by remember { mutableStateOf("") }' : ''}`, ['androidx.compose.material3.Button']),
-    notes: [datePickerMethodNotes[name], 'The controller attaches to the md-date-picker composed inside the scope; isDateDisabled on the controller disables days by predicate.'],
+    notes: [datePickerMethodNotes[name], 'The controller attaches to the awc-date-picker composed inside the scope; isDateDisabled on the controller disables days by predicate.'],
   };
 }
-// ---- md-color-picker / md-time-picker: the method controllers (AWCColorPickerController, AWCTimePickerController).
+// ---- awc-color-picker / awc-time-picker: the method controllers (AWCColorPickerController, AWCTimePickerController).
 const pickerMethodNotes = {
-  'md-color-picker': {
+  'awc-color-picker': {
     show: 'Opens the popover of a popover picker (variant popover) that is not disabled and emits mdOpenChange, as the source method does.',
     close: 'Closes the popover and emits mdOpenChange; focus inside the popover returns to the trigger.',
   },
-  'md-time-picker': {
+  'awc-time-picker': {
     show: 'Opens the dialog (mdOpen); focus moves to the hour tile.',
     hide: 'Closes the dialog as Cancel: mdCancel, then mdClose; focus returns to the trigger.',
     checkValidity: 'Returns the committed value\'s validity (required, min / max, an overnight window); a disabled picker reports true.',
@@ -1129,11 +1129,11 @@ const pickerMethodNotes = {
   },
 };
 function pickerMethodExample(tag, name, platform) {
-  const swift = platform === 'swift', color = tag === 'md-color-picker';
+  const swift = platform === 'swift', color = tag === 'awc-color-picker';
   const type = color ? 'AWCColorPickerController' : 'AWCTimePickerController';
   const body = color
-    ? componentCode('md-color-picker', { variant: 'popover', value: '#6750A4' }, platform, { children: [{ tag: 'md-button', slot: 'trigger', properties: { variant: 'tonal' }, children: [{ text: 'Choose colour' }] }] })
-    : componentCode('md-time-picker', { label: 'Meeting time', value: '14:30', required: true }, platform);
+    ? componentCode('awc-color-picker', { variant: 'popover', value: '#6750A4' }, platform, { children: [{ tag: 'awc-button', slot: 'trigger', properties: { variant: 'tonal' }, children: [{ text: 'Choose colour' }] }] })
+    : componentCode('awc-time-picker', { label: 'Meeting time', value: '14:30', required: true }, platform);
   const result = ['checkValidity', 'reportValidity', 'getValidity'].includes(name);
   const call = !result ? `controller.${name}()`
     : swift ? `status = ${name === 'getValidity' ? '"\\(controller.getValidity().validationMessage)"' : `"\\(controller.${name}())"`}`
@@ -1152,10 +1152,10 @@ function pickerMethodExample(tag, name, platform) {
     description: `Call ${name}() on the mounted native picker through its ${type}.`,
     code: androidExample(`Column {\n    Button(onClick = { ${call} }) { Text(${label}) }${result ? '\n    Text(status)' : ''}\n    ${type}Scope(controller) {\n${indent(body, 8)}\n    }\n}`,
       `val controller = remember { ${type}() }${result ? '\nvar status by remember { mutableStateOf("") }' : ''}`, ['androidx.compose.material3.Button']),
-    notes: [pickerMethodNotes[tag][name], `The controller attaches to the md-${color ? 'color' : 'time'}-picker composed inside the scope.`],
+    notes: [pickerMethodNotes[tag][name], `The controller attaches to the awc-${color ? 'color' : 'time'}-picker composed inside the scope.`],
   };
 }
-// ---- md-text-field: the method controller (focus, selection, constraint validation) and the typed parts.
+// ---- awc-text-field: the method controller (focus, selection, constraint validation) and the typed parts.
 const textFieldMethodLabels = { setFocus: 'Focus', select: 'Select all', getInputElement: 'Read the input', getValidity: 'Read validity',
   checkValidity: 'Check', reportValidity: 'Report', setCustomValidity: 'Set a custom error' };
 const textFieldMethodNotes = {
@@ -1174,11 +1174,11 @@ function textFieldMethodExample(name, platform) {
     : name === 'getInputElement' ? (swift ? 'status = controller.getInputElement()?.value ?? ""' : 'status = controller.getInputElement()?.value ?: ""')
     : read ? (swift ? `status = controller.${name}() ? "Valid" : "Invalid"` : `status = if (controller.${name}()) "Valid" else "Invalid"`)
     : `controller.${name}()`;
-  const body = componentCode('md-text-field', { label: 'Email', type: 'email', required: true, value: '' }, platform);
+  const body = componentCode('awc-text-field', { label: 'Email', type: 'email', required: true, value: '' }, platform);
   return {
     description: `Call ${name}() on the mounted native text field through its AWCTextFieldController.`,
     code: swift
-      ? swiftExample(`VStack {\n    Button(${literal(label, platform)}) { ${call} }\n${indent(body)}\n    .awcTextFieldController(controller, for: "md-text-field")${read ? '\n    Text(status)' : ''}\n}`,
+      ? swiftExample(`VStack {\n    Button(${literal(label, platform)}) { ${call} }\n${indent(body)}\n    .awcTextFieldController(controller, for: "awc-text-field")${read ? '\n    Text(status)' : ''}\n}`,
         `private let controller = AWCTextFieldController()${read ? '\n@State private var status = ""' : ''}`)
       : androidExample(`Column {\n    Button(onClick = { ${call} }) { Text(${literal(label, platform)}) }\n    AWCTextFieldControllerScope(controller) {\n${indent(body, 8)}\n    }${read ? '\n    Text(status)' : ''}\n}`,
         `val controller = remember { AWCTextFieldController() }${read ? '\nvar status by remember { mutableStateOf("") }' : ''}`, ['androidx.compose.material3.Button']),
@@ -1201,7 +1201,7 @@ function transferListPartExample(name, platform) {
   const fields = transferListPartOrder.filter(key => Object.hasOwn(values, key)).map(key => `${key}${separator}${value(values[key])}`).join(', ');
   const part = name.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
   const items = [{ value: 'a', label: 'Analytics' }, { value: 'b', label: 'Billing' }, { value: 'c', label: 'Calendar' }];
-  let body = componentCode('md-transfer-list', name.startsWith('empty') ? { items, value: [], emptyIcon: 'inbox' } : { items, value: ['c'] }, platform);
+  let body = componentCode('awc-transfer-list', name.startsWith('empty') ? { items, value: [], emptyIcon: 'inbox' } : { items, value: ['c'] }, platform);
   body = swift ? `${body}\n.awcTransferListPartAppearance(.init(${part}: .init(${fields})))`
     : `AWCTransferListPartAppearanceScope(AWCTransferListPartAppearance(${part} = AWCTransferListPartStyle(${fields}))) {\n${indent(body)}\n}`;
   return {
@@ -1221,7 +1221,7 @@ function textFieldPartExample(name, platform) {
   // chipsGap is a Double parameter: a number literal (Kotlin needs a decimal point).
   const value = v => typeof v === 'number' ? (swift || !Number.isInteger(v) ? String(v) : `${v}.0`) : literal(v, platform);
   const fields = textFieldPartOrder.filter(key => Object.hasOwn(values, key)).map(key => `${key}${separator}${value(values[key])}`).join(', ');
-  let body = componentCode('md-text-field', { label: 'Label', value: 'Input text', supportingText: 'Supporting text', maxLength: 20 }, platform);
+  let body = componentCode('awc-text-field', { label: 'Label', value: 'Input text', supportingText: 'Supporting text', maxLength: 20 }, platform);
   body = swift ? `${body}\n.awcTextFieldPartAppearance(.init(${fields}))` : `AWCTextFieldPartAppearanceScope(AWCTextFieldPartAppearance(${fields})) {\n${indent(body)}\n}`;
   return {
     status: 'native-equivalent', description: name === 'chips' ? "Style the chips box (background, gap between chips and between chipsWrap rows) through the typed native part appearance; the chips themselves take their chip appearance."
@@ -1230,7 +1230,7 @@ function textFieldPartExample(name, platform) {
     notes: ['Native views do not interpret CSS ::part() selectors. Part values come from the outer tree, so they win over the hooks and every hover, focus, error and disabled rule, as ::part() rules do.'],
   };
 }
-// md-line/area/bar/pie-chart and md-sparkline: methods through AWCChartController.
+// md-line/area/bar/pie-chart and awc-sparkline: methods through AWCChartController.
 const chartMethodLabels = { replay: 'Replay entrance', setZoom: 'Zoom to Feb–May', resetZoom: 'Reset zoom', drill: 'Drill into the first category', refreshTheme: 'Refresh theme',
   resize: 'Resize', toDataURL: 'Export PNG' };
 const chartMethodNotes = {
@@ -1242,17 +1242,17 @@ const chartMethodNotes = {
   resize: 'The plot follows the native view\'s size; the call re-renders like the source\'s ResizeObserver path.',
   toDataURL: 'Returns the canvas layer (plot geometry without the DOM-equivalent text overlay) as a PNG data URL at the display scale, like canvas.toDataURL().' };
 const chartExampleProperties = {
-  'md-line-chart': { label: 'Revenue', series: [{ label: 'Revenue', data: [12, 18, 15, 22, 28, 26] }], xAxis: { data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] }, zoom: 'slider' },
-  'md-area-chart': { label: 'Revenue', series: [{ label: 'Revenue', data: [12, 18, 15, 22, 28, 26] }], xAxis: { data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] }, zoom: 'slider' },
-  'md-bar-chart': { label: 'Revenue', series: [{ label: 'Revenue', data: [12, 18, 15, 22, 28, 26] }], xAxis: { data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] } },
-  'md-pie-chart': { label: 'Traffic', data: [{ label: 'Search', value: 42 }, { label: 'Direct', value: 26 }, { label: 'Social', value: 18 }] },
-  'md-sparkline': { data: [3, 5, 4, 7, 6, 9, 8] } };
-// n5 navigation components: methods through their controllers (md-toolbar setFocus()).
+  'awc-line-chart': { label: 'Revenue', series: [{ label: 'Revenue', data: [12, 18, 15, 22, 28, 26] }], xAxis: { data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] }, zoom: 'slider' },
+  'awc-area-chart': { label: 'Revenue', series: [{ label: 'Revenue', data: [12, 18, 15, 22, 28, 26] }], xAxis: { data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] }, zoom: 'slider' },
+  'awc-bar-chart': { label: 'Revenue', series: [{ label: 'Revenue', data: [12, 18, 15, 22, 28, 26] }], xAxis: { data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] } },
+  'awc-pie-chart': { label: 'Traffic', data: [{ label: 'Search', value: 42 }, { label: 'Direct', value: 26 }, { label: 'Social', value: 18 }] },
+  'awc-sparkline': { data: [3, 5, 4, 7, 6, 9, 8] } };
+// n5 navigation components: methods through their controllers (awc-toolbar setFocus()).
 const navMethodNotes = {
-  'md-toolbar.setFocus': 'Focuses the toolbar\'s roving Tab stop — the remembered member, else the first enabled one — with the keyboard focus ring; no-op on a generic toolbar or an empty roving group.',
+  'awc-toolbar.setFocus': 'Focuses the toolbar\'s roving Tab stop — the remembered member, else the first enabled one — with the keyboard focus ring; no-op on a generic toolbar or an empty roving group.',
 };
-// ---- md-navigation-rail / md-navigation-rail-tab (n5): methods through AWCNavigationRailController, typed part appearances.
-const railRecipe = () => ['Home', 'Saved', 'Settings'].map((label, index) => ({ tag: 'md-navigation-rail-tab', properties: { label, icon: ['home', 'favorite', 'settings'][index], ...(index ? {} : { active: true }) } }));
+// ---- awc-navigation-rail / awc-navigation-rail-tab (n5): methods through AWCNavigationRailController, typed part appearances.
+const railRecipe = () => ['Home', 'Saved', 'Settings'].map((label, index) => ({ tag: 'awc-navigation-rail-tab', properties: { label, icon: ['home', 'favorite', 'settings'][index], ...(index ? {} : { active: true }) } }));
 const railMethodNotes = {
   expand: 'Expands the rail (variant expanded) with the width transition; mdExpand fires when the variant changes.',
   collapse: 'Collapses the rail (variant standard); mdCollapse fires when the variant changes.',
@@ -1264,7 +1264,7 @@ function railMethodExample(tag, name, platform) {
   const swift = platform === 'swift';
   const call = name === 'focusTab' ? (swift ? 'controller.focusTab(1)' : 'controller.focusTab(1)')
     : name === 'clearSubmenuSelection' ? (swift ? 'controller.clearSubmenuSelection(tabIndex: 1)' : 'controller.clearSubmenuSelection(1)') : `controller.${name}()`;
-  const body = componentCode('md-navigation-rail', { expandable: true }, platform, { children: railRecipe() });
+  const body = componentCode('awc-navigation-rail', { expandable: true }, platform, { children: railRecipe() });
   const label = { expand: 'Expand', collapse: 'Collapse', toggle: 'Toggle', focusTab: 'Focus Saved', clearSubmenuSelection: 'Clear dropdown selection' }[name];
   return {
     description: `Call ${name}() on the mounted native navigation rail through its AWCNavigationRailController.`,
@@ -1276,11 +1276,11 @@ function railMethodExample(tag, name, platform) {
   };
 }
 function railPartExample(tag, name, platform) {
-  const swift = platform === 'swift', railPart = tag === 'md-navigation-rail';
+  const swift = platform === 'swift', railPart = tag === 'awc-navigation-rail';
   const fields = railPartFields(tag, name, platform, literal);
   const swiftCase = name.replace(/-([a-z])/g, (_, c) => c.toUpperCase()), kotlinCase = swiftCase[0].toUpperCase() + swiftCase.slice(1);
   const props = { expandable: true, ...(name === 'scrim' ? { modal: true, variant: 'expanded' } : {}), ...(name.startsWith('overflow') ? { maxVisible: 2 } : {}) };
-  let body = componentCode('md-navigation-rail', props, platform, { children: railRecipe() });
+  let body = componentCode('awc-navigation-rail', props, platform, { children: railRecipe() });
   body = railPart
     ? (swift ? `${body}\n.awcNavigationRailPartAppearance(.init(${fields}), part: .${swiftCase})` : `AWCNavigationRailPartAppearanceScope(AWCNavigationRailPart.${kotlinCase}, AWCAccordionPartAppearance(${fields})) {\n${indent(body)}\n}`)
     : (swift ? `${body}\n.awcNavigationRailTabPartAppearance(.init(${fields}), part: .${swiftCase})` : `AWCNavigationRailTabPartAppearanceScope(AWCNavigationRailTabPart.${kotlinCase}, AWCAccordionPartAppearance(${fields})) {\n${indent(body)}\n}`);
@@ -1292,14 +1292,14 @@ function railPartExample(tag, name, platform) {
       `This part honours ${honoured.join(', ')}.`, railPart ? 'Part appearances apply to every rail in this subtree.' : 'Part appearances apply to every destination in this subtree; pass for: to style one destination by its id.'],
   };
 }
-// ---- md-app-bar (n5): typed part appearances.
-const appBarRecipe = () => [{ tag: 'md-icon-button', slot: 'trailing', properties: { icon: 'search', 'aria-label': 'Search' } }];
+// ---- awc-app-bar (n5): typed part appearances.
+const appBarRecipe = () => [{ tag: 'awc-icon-button', slot: 'trailing', properties: { icon: 'search', 'aria-label': 'Search' } }];
 function appBarPartExample(tag, name, platform) {
   const swift = platform === 'swift';
   const fields = appBarPartFields(name, platform, literal);
   const swiftCase = name.replace(/-([a-z])/g, (_, c) => c.toUpperCase()), kotlinCase = swiftCase[0].toUpperCase() + swiftCase.slice(1);
   const props = { headline: 'Your workspace', leadingIcon: 'menu', leadingIconLabel: 'Open navigation', ...appBarPartVariant(name) };
-  let body = componentCode('md-app-bar', props, platform, { children: appBarRecipe() });
+  let body = componentCode('awc-app-bar', props, platform, { children: appBarRecipe() });
   body = swift ? `${body}\n.awcAppBarPartAppearance(.init(${fields}), part: .${swiftCase})`
     : `AWCAppBarPartAppearanceScope(AWCAppBarPart.${kotlinCase}, AWCAccordionPartAppearance(${fields})) {\n${indent(body)}\n}`;
   return {
@@ -1311,11 +1311,11 @@ function appBarPartExample(tag, name, platform) {
 }
 function navMethodExample(tag, name, platform) {
   const swift = platform === 'swift';
-  const spec = { 'md-toolbar': { type: 'AWCToolbarController', modifier: 'awcToolbarController', label: 'Focus the toolbar', props: { variant: 'floating', ariaLabelProp: 'Formatting' } } }[tag];
+  const spec = { 'awc-toolbar': { type: 'AWCToolbarController', modifier: 'awcToolbarController', label: 'Focus the toolbar', props: { variant: 'floating', ariaLabelProp: 'Formatting' } } }[tag];
   const call = `controller.${name}()`;
   const body = componentCode(tag, spec.props, platform);
   return {
-    description: `Call ${name}() on the mounted native ${tag.slice(3).replace(/-/g, ' ')} through its ${spec.type}.`,
+    description: `Call ${name}() on the mounted native ${tag.slice(4).replace(/-/g, ' ')} through its ${spec.type}.`,
     code: swift
       ? swiftExample(`VStack {\n    Button(${literal(spec.label, platform)}) { ${call} }\n${indent(body)}\n    .${spec.modifier}(controller)\n}`, `@State private var controller = ${spec.type}()`)
       : androidExample(`Column {\n    Button(onClick = { ${call} }) { Text(${literal(spec.label, platform)}) }\n    ${spec.type}Scope(controller) {\n${indent(body, 8)}\n    }\n}`,
@@ -1332,7 +1332,7 @@ function chartMethodExample(tag, name, platform) {
   const read = name === 'toDataURL';
   const body = componentCode(tag, chartExampleProperties[tag], platform);
   return {
-    description: `Call ${name}() on the mounted native ${tag.slice(3).replace('-', ' ')} through its ${type}.`,
+    description: `Call ${name}() on the mounted native ${tag.slice(4).replace('-', ' ')} through its ${type}.`,
     code: swift
       ? swiftExample(`VStack {\n    Button(${literal(chartMethodLabels[name], platform)}) { ${call} }\n${indent(body)}\n    .awcChartController(controller)${read ? '\n    Text(status)' : ''}\n}`,
         `@State private var controller = ${type}()${read ? '\n@State private var status = ""' : ''}`)
@@ -1341,7 +1341,7 @@ function chartMethodExample(tag, name, platform) {
     notes: [chartMethodNotes[name], swift ? 'The controller binds to the nearest chart below the modifier.' : 'The controller binds to the chart inside its scope.'],
   };
 }
-// md-table / md-table-row / md-table-pagination: methods through AWCTableController and AWCTablePaginationController.
+// awc-table / awc-table-row / awc-table-pagination: methods through AWCTableController and AWCTablePaginationController.
 const tableMethodLabels = { getSelection: 'Read the selection', selectAll: 'Select all', deselectAll: 'Clear the selection', toggleSelectAll: 'Toggle all',
   setSort: 'Sort by project, descending', pinColumn: 'Pin the first column', setColumnVisibility: 'Hide the members column', animateNextChange: 'Animate the next change',
   toggle: 'Toggle the details', goToPage: 'Go to page 3', setRowsPerPage: 'Show 25 rows' };
@@ -1354,23 +1354,23 @@ const tableMethodNotes = {
   pinColumn: 'Pins the original column to start or end (none unpins; the same side toggles off) and emits mdPinChange. Returns the effective side, or null when the table cannot pin (no explicit column template, a repeat() template, colspans or uneven rows).',
   setColumnVisibility: 'Hides or shows the original column (the last visible column stays) and emits mdColumnVisibilityChange. Returns the effective visibility.',
   animateNextChange: 'Glides the rows through the next order change (FLIP), as sort and pagination events do.',
-  toggle: 'md-table-row toggle(): expands or collapses an expandable row and emits mdRowExpandedChange (the source’s expanded watcher); a non-expandable row is unchanged.',
+  toggle: 'awc-table-row toggle(): expands or collapses an expandable row and emits mdRowExpandedChange (the source’s expanded watcher); a non-expandable row is unchanged.',
   goToPage: 'Moves to the page (clamped to the last page) and emits mdPageChange when it changes.',
   setRowsPerPage: 'Sets rows per page, returns to the first page and emits mdRowsPerPageChange, then mdPageChange.' };
 function tableExampleNodes() {
-  const cell = (text, extra = {}) => ({ tag: 'md-table-cell', properties: extra, children: [{ text }] });
-  const row = (id, values, extra = {}) => ({ tag: 'md-table-row', properties: { id, value: id, ...extra }, children: values.map(v => cell(v)) });
+  const cell = (text, extra = {}) => ({ tag: 'awc-table-cell', properties: extra, children: [{ text }] });
+  const row = (id, values, extra = {}) => ({ tag: 'awc-table-row', properties: { id, value: id, ...extra }, children: values.map(v => cell(v)) });
   return [
-    { tag: 'md-table-head', properties: {}, children: [{ tag: 'md-table-row', properties: {}, children: [
-      { tag: 'md-table-cell', properties: { head: true }, children: [{ tag: 'md-table-sort-label', properties: { column: 'name' }, children: [{ text: 'Project' }] }] },
+    { tag: 'awc-table-head', properties: {}, children: [{ tag: 'awc-table-row', properties: {}, children: [
+      { tag: 'awc-table-cell', properties: { head: true }, children: [{ tag: 'awc-table-sort-label', properties: { column: 'name' }, children: [{ text: 'Project' }] }] },
       cell('Status', { head: true }), cell('Members', { head: true, numeric: true })] }] },
-    { tag: 'md-table-body', properties: {}, children: [
+    { tag: 'awc-table-body', properties: {}, children: [
       { ...row('awc-native', ['AWC Native', 'In progress', '8'], { expandable: true }), children: [...row('awc-native', ['AWC Native', 'In progress', '8']).children, { text: 'Last updated today', slot: 'expanded' }] },
       row('design-tokens', ['Design tokens', 'Complete', '4']), row('playground', ['Playground', 'Review', '6'])] },
   ];
 }
 function tableMethodExample(tag, name, platform) {
-  const swift = platform === 'swift', pager = tag === 'md-table-pagination';
+  const swift = platform === 'swift', pager = tag === 'awc-table-pagination';
   const str = text => literal(text, platform);
   let call, read = false;
   switch (name) {
@@ -1384,21 +1384,21 @@ function tableMethodExample(tag, name, platform) {
     default: call = `controller.${name}()`;
   }
   const properties = pager ? { count: 87, rowsPerPage: 10, showFirstLast: true } : { label: 'Projects', selection: 'multiple', columnTemplate: '2fr 1fr 1fr' };
-  const body = componentCode(pager ? 'md-table-pagination' : 'md-table', swift ? properties : { id: pager ? 'md-table-pagination' : 'md-table', ...properties }, platform, { children: pager ? [] : tableExampleNodes() });
+  const body = componentCode(pager ? 'awc-table-pagination' : 'awc-table', swift ? properties : { id: pager ? 'awc-table-pagination' : 'awc-table', ...properties }, platform, { children: pager ? [] : tableExampleNodes() });
   const label = str(tableMethodLabels[name]);
   const state = (swift ? (pager ? 'private let pagination = AWCTablePaginationController()' : 'private let controller = AWCTableController()') + (read ? '\n@State private var status = ""' : '')
     : (pager ? 'val pagination = remember { AWCTablePaginationController() }' : 'val controller = remember { AWCTableController() }') + (read ? '\nvar status by remember { mutableStateOf("") }' : ''));
   return {
-    description: `Call ${name}() on the mounted native ${pager ? 'pagination through its AWCTablePaginationController' : `table through its AWCTableController${tag === 'md-table-row' ? ' (row methods take the row id)' : ''}`}.`,
+    description: `Call ${name}() on the mounted native ${pager ? 'pagination through its AWCTablePaginationController' : `table through its AWCTableController${tag === 'awc-table-row' ? ' (row methods take the row id)' : ''}`}.`,
     code: swift
-      ? swiftExample(`VStack {\n    Button(${label}) { ${call} }\n${indent(body)}\n    .${pager ? 'awcTablePaginationController(pagination' : 'awcTableController(controller'}, for: ${str(pager ? 'md-table-pagination' : 'md-table')})${read ? '\n    Text(status)' : ''}\n}`, state)
-      : androidExample(`Column {\n    Button(onClick = { ${call} }) { Text(${label}) }\n    AWCTableControllerScope(${pager ? `emptyMap(), mapOf(${str('md-table-pagination')} to pagination)` : `mapOf(${str('md-table')} to controller)`}) {\n${indent(body, 8)}\n    }${read ? '\n    Text(status)' : ''}\n}`,
+      ? swiftExample(`VStack {\n    Button(${label}) { ${call} }\n${indent(body)}\n    .${pager ? 'awcTablePaginationController(pagination' : 'awcTableController(controller'}, for: ${str(pager ? 'awc-table-pagination' : 'awc-table')})${read ? '\n    Text(status)' : ''}\n}`, state)
+      : androidExample(`Column {\n    Button(onClick = { ${call} }) { Text(${label}) }\n    AWCTableControllerScope(${pager ? `emptyMap(), mapOf(${str('awc-table-pagination')} to pagination)` : `mapOf(${str('awc-table')} to controller)`}) {\n${indent(body, 8)}\n    }${read ? '\n    Text(status)' : ''}\n}`,
         state, ['androidx.compose.material3.Button']),
-    notes: [tableMethodNotes[name], swift ? `The controller addresses the ${pager ? 'pagination' : 'table'} whose node id matches; AWCNativeView(tag:) uses the tag as its id${tag === 'md-table-row' ? ', and child rows get the generated ids shown (example-1-0 is the first body row)' : ''}.`
-      : `The controller attaches to the ${pager ? 'pagination' : 'table'} whose id property matches${tag === 'md-table-row' ? '; toggleRow takes the row’s id property' : ''}.`],
+    notes: [tableMethodNotes[name], swift ? `The controller addresses the ${pager ? 'pagination' : 'table'} whose node id matches; AWCNativeView(tag:) uses the tag as its id${tag === 'awc-table-row' ? ', and child rows get the generated ids shown (example-1-0 is the first body row)' : ''}.`
+      : `The controller attaches to the ${pager ? 'pagination' : 'table'} whose id property matches${tag === 'awc-table-row' ? '; toggleRow takes the row’s id property' : ''}.`],
   };
 }
-// md-rating: focusRating() through its public native controller.
+// awc-rating: focusRating() through its public native controller.
 function srMethodExample(tag, name, platform) {
   const swift = platform === 'swift';
   const body = componentCode(tag, { value: 3, ratingLabel: 'Rating' }, platform);
@@ -1413,12 +1413,12 @@ function srMethodExample(tag, name, platform) {
       swift ? 'The controller binds to the nearest rating below the modifier.' : 'The controller binds to the rating inside its scope.'],
   };
 }
-// md-stepper: next() / prev() / goTo(index) / reset() through its public native controller.
+// awc-stepper: next() / prev() / goTo(index) / reset() through its public native controller.
 function stepperMethodExample(tag, name, platform) {
   const swift = platform === 'swift';
   const call = name === 'goTo' ? 'goTo(2)' : `${name}()`;
   const label = { next: 'Next step', prev: 'Previous step', goTo: 'Go to review', reset: 'Start over' }[name];
-  const children = ['Account', 'Workspace', 'Review'].map(title => ({ tag: 'md-step', properties: { label: title } }));
+  const children = ['Account', 'Workspace', 'Review'].map(title => ({ tag: 'awc-step', properties: { label: title } }));
   const stepper = componentCode(tag, { mode: 'non-linear' }, platform, { children });
   const notes = {
     next: 'next() moves to the next enabled step (mdBeforeChange, cancelable, then mdStepChange; earlier steps auto-complete); on the last step it completes it and emits mdComplete.',
@@ -1436,7 +1436,7 @@ function stepperMethodExample(tag, name, platform) {
     notes: [notes[name], swift ? 'The controller binds to the nearest stepper below the modifier.' : 'The controller binds to the stepper inside its scope.'],
   };
 }
-// ---- md-number-field: the method controller (focus, selection, stepping, constraint validation) and the typed field part.
+// ---- awc-number-field: the method controller (focus, selection, stepping, constraint validation) and the typed field part.
 const numberFieldMethodLabels = { setFocus: 'Focus', select: 'Select all', stepUp: 'Step up', stepDown: 'Step down', getValidity: 'Read validity',
   checkValidity: 'Check', reportValidity: 'Report', setCustomValidity: 'Set a custom error' };
 const numberFieldMethodNotes = {
@@ -1456,11 +1456,11 @@ function numberFieldMethodExample(name, platform) {
     : ['stepUp', 'stepDown'].includes(name) ? `controller.${name}(${swift ? '5' : '5.0'})`
     : read ? (swift ? `status = controller.${name}() ? "Valid" : "Invalid"` : `status = if (controller.${name}()) "Valid" else "Invalid"`)
     : `controller.${name}()`;
-  const body = componentCode('md-number-field', { label: 'Guests', min: 0, max: 20, required: true }, platform);
+  const body = componentCode('awc-number-field', { label: 'Guests', min: 0, max: 20, required: true }, platform);
   return {
     description: `Call ${name}() on the mounted native number field through its AWCNumberFieldController.`,
     code: swift
-      ? swiftExample(`VStack {\n    Button(${literal(label, platform)}) { ${call} }\n${indent(body)}\n    .awcNumberFieldController(controller, for: "md-number-field")${read ? '\n    Text(status)' : ''}\n}`,
+      ? swiftExample(`VStack {\n    Button(${literal(label, platform)}) { ${call} }\n${indent(body)}\n    .awcNumberFieldController(controller, for: "awc-number-field")${read ? '\n    Text(status)' : ''}\n}`,
         `private let controller = AWCNumberFieldController()${read ? '\n@State private var status = ""' : ''}`)
       : androidExample(`Column {\n    Button(onClick = { ${call} }) { Text(${literal(label, platform)}) }\n    AWCNumberFieldControllerScope(controller) {\n${indent(body, 8)}\n    }${read ? '\n    Text(status)' : ''}\n}`,
         `val controller = remember { AWCNumberFieldController() }${read ? '\nvar status by remember { mutableStateOf("") }' : ''}`, ['androidx.compose.material3.Button']),
@@ -1471,17 +1471,17 @@ function numberFieldMethodExample(name, platform) {
 function numberFieldPartExample(name, platform) {
   if (name !== 'field') return null;
   const swift = platform === 'swift';
-  let body = componentCode('md-number-field', { label: 'Quantity', value: 3, min: 0, max: 10 }, platform);
+  let body = componentCode('awc-number-field', { label: 'Quantity', value: 3, min: 0, max: 10 }, platform);
   const c = v => literal(v, platform);
-  body = swift ? `${body}\n.awcNumberFieldPartAppearance(.init(field: .init(containerColor: ${c('#FFF59D')}, inputColor: ${c('#1A237E')}), fieldBackgroundColor: ${c('#E1F5FE')}, fieldOpacity: 0.85), for: "md-number-field")`
+  body = swift ? `${body}\n.awcNumberFieldPartAppearance(.init(field: .init(containerColor: ${c('#FFF59D')}, inputColor: ${c('#1A237E')}), fieldBackgroundColor: ${c('#E1F5FE')}, fieldOpacity: 0.85), for: "awc-number-field")`
     : `AWCNumberFieldPartAppearanceScope(AWCNumberFieldPartAppearance(field = AWCTextFieldAppearance(containerColor = ${c('#FFF59D')}, inputColor = ${c('#1A237E')}), fieldBackgroundColor = ${c('#E1F5FE')}, fieldOpacity = 0.85)) {\n${indent(body)}\n}`;
   return {
-    status: 'native-equivalent', description: "Style the number field's field part (the inner md-text-field host) through its public typed native part appearance.",
+    status: 'native-equivalent', description: "Style the number field's field part (the inner awc-text-field host) through its public typed native part appearance.",
     code: swift ? swiftExample(body) : androidExample(body),
     notes: ['Native views do not interpret CSS ::part() selectors. The part\'s text field hooks win over the number field\'s own and over hooks inherited from outside; its background and opacity cover the whole inner field.'],
   };
 }
-// ---- md-otp-field: the method controller (focus, clear, constraint validation) and the typed parts.
+// ---- awc-otp-field: the method controller (focus, clear, constraint validation) and the typed parts.
 const otpFieldMethodLabels = { setFocus: 'Focus', clear: 'Clear', getValidity: 'Read validity', setCustomValidity: 'Set a custom error', checkValidity: 'Check', reportValidity: 'Report' };
 const otpFieldMethodNotes = {
   setFocus: 'Focuses the first empty cell (the last cell when the code is complete).',
@@ -1497,11 +1497,11 @@ function otpFieldMethodExample(name, platform) {
     : name === 'getValidity' ? 'status = controller.getValidity().validationMessage'
     : read ? (swift ? `status = controller.${name}() ? "Valid" : "Invalid"` : `status = if (controller.${name}()) "Valid" else "Invalid"`)
     : `controller.${name}()`;
-  const body = componentCode('md-otp-field', { label: 'Verification code', required: true, incompleteLabel: 'Enter all six digits.' }, platform);
+  const body = componentCode('awc-otp-field', { label: 'Verification code', required: true, incompleteLabel: 'Enter all six digits.' }, platform);
   return {
     description: `Call ${name}() on the mounted native OTP field through its AWCOTPFieldController.`,
     code: swift
-      ? swiftExample(`VStack {\n    Button(${literal(label, platform)}) { ${call} }\n${indent(body)}\n    .awcOTPFieldController(controller, for: "md-otp-field")${read ? '\n    Text(status)' : ''}\n}`,
+      ? swiftExample(`VStack {\n    Button(${literal(label, platform)}) { ${call} }\n${indent(body)}\n    .awcOTPFieldController(controller, for: "awc-otp-field")${read ? '\n    Text(status)' : ''}\n}`,
         `private let controller = AWCOTPFieldController()${read ? '\n@State private var status = ""' : ''}`)
       : androidExample(`Column {\n    Button(onClick = { ${call} }) { Text(${literal(label, platform)}) }\n    AWCOTPFieldControllerScope(controller) {\n${indent(body, 8)}\n    }${read ? '\n    Text(status)' : ''}\n}`,
         `val controller = remember { AWCOTPFieldController() }${read ? '\nvar status by remember { mutableStateOf("") }' : ''}`, ['androidx.compose.material3.Button']),
@@ -1521,7 +1521,7 @@ function otpFieldPartExample(name, platform) {
   const value = v => typeof v === 'number' ? (swift || !Number.isInteger(v) ? String(v) : `${v}.0`) : literal(v, platform);
   const fields = otpFieldPartOrder.filter(key => Object.hasOwn(values, key)).map(key => `${key}${separator}${value(values[key])}`).join(', ');
   const props = { label: 'Code', value: '1234', ...(name === 'separator' ? { groupSize: 3 } : {}), ...(name === 'supporting-text' ? { supportingText: 'Sent to your phone' } : {}) };
-  let body = componentCode('md-otp-field', props, platform);
+  let body = componentCode('awc-otp-field', props, platform);
   body = swift ? `${body}\n.awcOTPFieldPartAppearance(.init(${fields}))` : `AWCOTPFieldPartAppearanceScope(AWCOTPFieldPartAppearance(${fields})) {\n${indent(body)}\n}`;
   return {
     status: 'native-equivalent', description: `Style the OTP field's ${name} part through its public typed native part appearance.`,
@@ -1529,7 +1529,7 @@ function otpFieldPartExample(name, platform) {
     notes: ['Native views do not interpret CSS ::part() selectors. Part values win over the hooks and every internal state rule, as ::part() declarations do.'],
   };
 }
-// ---- md-select / md-multi-select: the method controllers (open / close, focus, reset, options, filtering, labels, validity).
+// ---- awc-select / awc-multi-select: the method controllers (open / close, focus, reset, options, filtering, labels, validity).
 const selectMethodLabels = { show: 'Open', close: 'Close', focusTrigger: 'Focus', reset: 'Reset', loadOptions: 'Load options', setQuery: 'Filter',
   getLabels: 'Read labels', getValidity: 'Read validity', checkValidity: 'Check', reportValidity: 'Report', setCustomValidity: 'Set a custom error' };
 const selectMethodNotes = {
@@ -1546,7 +1546,7 @@ const selectMethodNotes = {
   setCustomValidity: 'A non-empty message marks the select invalid (customError) until it is cleared with an empty string; validity changes emit mdValidityChange.' };
 const selectExampleOptions = [{ label: 'London', value: 'london' }, { label: 'Paris', value: 'paris' }, { label: 'Tokyo', value: 'tokyo' }];
 function selectMethodExample(tag, name, platform) {
-  const swift = platform === 'swift', label = selectMethodLabels[name], multi = tag === 'md-multi-select';
+  const swift = platform === 'swift', label = selectMethodLabels[name], multi = tag === 'awc-multi-select';
   const type = multi ? 'AWCMultiSelectController' : 'AWCSelectController';
   const read = ['getValidity', 'checkValidity', 'reportValidity', 'getLabels'].includes(name);
   const call = name === 'setCustomValidity' ? 'controller.setCustomValidity("Choose a city.")'
@@ -1570,33 +1570,33 @@ function selectMethodExample(tag, name, platform) {
       : 'The controller attaches to the selects inside its scope.'],
   };
 }
-// fa (gate 7, R6-03): copyable typed part examples for md-slider, md-rating, md-stepper and md-step — the part's own typed
+// fa (gate 7, R6-03): copyable typed part examples for awc-slider, awc-rating, awc-stepper and awc-step — the part's own typed
 // fields (AWCAccordionPartAppearance) through the component's part modifier / scope, values from the Mac Chrome ::part cases.
-const faPartTypes = { 'md-slider': ['awcSliderPartAppearance', 'AWCSliderPartAppearanceScope', 'AWCSliderPart'],
-  'md-rating': ['awcRatingPartAppearance', 'AWCRatingPartAppearanceScope', 'AWCRatingPart'],
-  'md-stepper': ['awcStepperPartAppearance', 'AWCStepperPartAppearanceScope', 'AWCStepperPart'],
-  'md-step': ['awcStepPartAppearance', 'AWCStepPartAppearanceScope', 'AWCStepPart'] };
+const faPartTypes = { 'awc-slider': ['awcSliderPartAppearance', 'AWCSliderPartAppearanceScope', 'AWCSliderPart'],
+  'awc-rating': ['awcRatingPartAppearance', 'AWCRatingPartAppearanceScope', 'AWCRatingPart'],
+  'awc-stepper': ['awcStepperPartAppearance', 'AWCStepperPartAppearanceScope', 'AWCStepperPart'],
+  'awc-step': ['awcStepPartAppearance', 'AWCStepPartAppearanceScope', 'AWCStepPart'] };
 const faPartValues = {
-  'md-slider': { surface: { opacity: 0.6 }, track: { cornerShape: parseCornerShape('4px') }, 'track-active': { backgroundColor: '#C62828' },
+  'awc-slider': { surface: { opacity: 0.6 }, track: { cornerShape: parseCornerShape('4px') }, 'track-active': { backgroundColor: '#C62828' },
     'track-inactive': { backgroundColor: '#FFCDD2' }, 'thumb-knob': { backgroundColor: '#4A148C', width: 8 },
     'value-indicator': { backgroundColor: '#1B5E20', color: '#FFFFFF', fontSize: 14 }, inset: { color: '#E65100' } },
-  'md-rating': { items: { gap: 12 }, item: { width: 40, height: 40 }, 'icon-filled': { color: '#E65100' }, 'icon-empty': { color: '#90A4AE' },
+  'awc-rating': { items: { gap: 12 }, item: { width: 40, height: 40 }, 'icon-filled': { color: '#E65100' }, 'icon-empty': { color: '#90A4AE' },
     'state-layer': { backgroundColor: '#6750A4' }, 'value-label': { color: '#1B5E20', fontSize: 18, fontWeight: 700, letterSpacing: 1 } },
-  'md-stepper': { list: { backgroundColor: '#F3E5F5' }, content: { backgroundColor: '#FFF3E0', padding: { top: 16, right: 16, bottom: 16, left: 16 } },
+  'awc-stepper': { list: { backgroundColor: '#F3E5F5' }, content: { backgroundColor: '#FFF3E0', padding: { top: 16, right: 16, bottom: 16, left: 16 } },
     nav: { backgroundColor: '#ECEFF1', padding: { top: 8, right: 8, bottom: 8, left: 8 } }, 'mobile-nav': { backgroundColor: '#ECEFF1' } },
-  'md-step': { bubble: { backgroundColor: '#4A148C', color: '#FFF59D', cornerShape: parseCornerShape('8px') }, dot: { backgroundColor: '#C62828' },
+  'awc-step': { bubble: { backgroundColor: '#4A148C', color: '#FFF59D', cornerShape: parseCornerShape('8px') }, dot: { backgroundColor: '#C62828' },
     label: { color: '#1B5E20', fontSize: 16, fontWeight: 700, letterSpacing: 0.5 }, optional: { color: '#AD1457' }, description: { color: '#6D4C41', fontSize: 13 },
     connector: { backgroundColor: '#FF6F00' }, 'connector-trailing': { backgroundColor: '#FF6F00' }, 'state-layer': { backgroundColor: '#6750A4' },
     content: { backgroundColor: '#E3F2FD', padding: { top: 12, right: 12, bottom: 12, left: 12 } }, actions: { gap: 24 } } };
 const faPartHosts = {
-  'md-slider': () => ({ tag: 'md-slider', properties: { value: 60, size: 'lg', insetIcon: true, valueIndicator: true } }),
-  'md-rating': () => ({ tag: 'md-rating', properties: { value: 3, showValueLabel: true } }),
-  'md-stepper': name => ({ tag: 'md-stepper', properties: { active: 1, ...(name === 'mobile-nav' ? { variant: 'mobile' } : {}),
+  'awc-slider': () => ({ tag: 'awc-slider', properties: { value: 60, size: 'lg', insetIcon: true, valueIndicator: true } }),
+  'awc-rating': () => ({ tag: 'awc-rating', properties: { value: 3, showValueLabel: true } }),
+  'awc-stepper': name => ({ tag: 'awc-stepper', properties: { active: 1, ...(name === 'mobile-nav' ? { variant: 'mobile' } : {}),
     ...(name === 'content' ? {} : {}) }, children: [['Account', 'Sign in'], ['Plan', 'Choose a tier'], ['Review', '']]
-      .map(([label, description]) => ({ tag: 'md-step', properties: { label, ...(description ? { description } : {}) } })) }),
+      .map(([label, description]) => ({ tag: 'awc-step', properties: { label, ...(description ? { description } : {}) } })) }),
 };
-faPartHosts['md-step'] = name => {
-  const host = faPartHosts['md-stepper']('');
+faPartHosts['awc-step'] = name => {
+  const host = faPartHosts['awc-stepper']('');
   if (name === 'dot') host.properties.indicator = 'dot';
   if (name === 'optional') host.children[2].properties.optional = true;
   if (['content', 'actions'].includes(name)) { host.properties.orientation = 'vertical'; host.children.forEach(step => { step.children = [{ text: `${step.properties.label} fields` }]; }); }
@@ -1619,10 +1619,10 @@ function faPartExample(tag, name, platform) {
     status: 'native-equivalent', description: `Style the actual ${name} part through its public typed native part appearance.`,
     code: platform === 'swift' ? swiftExample(body) : androidExample(body),
     notes: ['Native views do not interpret CSS ::part() selectors; the typed fields follow the source part box with its CSS semantics.',
-      tag === 'md-step' ? 'Declared on the stepper (or a container of steps), the step part appearance applies to every step it contains.' : 'Part appearances cascade to every component in this subtree; nearer values win.'],
+      tag === 'awc-step' ? 'Declared on the stepper (or a container of steps), the step part appearance applies to every step it contains.' : 'Part appearances cascade to every component in this subtree; nearer values win.'],
   };
 }
-// ---- md-autocomplete: the method controller (focus, popup, options, labels, constraint validation).
+// ---- awc-autocomplete: the method controller (focus, popup, options, labels, constraint validation).
 const autocompleteMethodLabels = { focusInput: 'Focus', showMenu: 'Show suggestions', closeMenu: 'Close suggestions', loadOptions: 'Load options',
   getLabels: 'Read labels', getValidity: 'Read validity', checkValidity: 'Check', reportValidity: 'Report', setCustomValidity: 'Set a custom error' };
 const autocompleteMethodNotes = {
@@ -1645,11 +1645,11 @@ function autocompleteMethodExample(name, platform) {
     : name === 'loadOptions' ? (swift ? `controller.loadOptions([${options.map(o => valueCode(o, platform)).join(', ')}])` : `controller.loadOptions(listOf<AWCValue>(${options.map(o => valueCode(o, platform)).join(', ')}))`)
     : read ? (swift ? `status = controller.${name}() ? "Valid" : "Invalid"` : `status = if (controller.${name}()) "Valid" else "Invalid"`)
     : `controller.${name}()`;
-  const body = componentCode('md-autocomplete', { label: 'Fruit', required: true, options: [{ value: 'a', label: 'Apple' }, { value: 'b', label: 'Banana' }] }, platform);
+  const body = componentCode('awc-autocomplete', { label: 'Fruit', required: true, options: [{ value: 'a', label: 'Apple' }, { value: 'b', label: 'Banana' }] }, platform);
   return {
     description: `Call ${name}() on the mounted native autocomplete through its AWCAutocompleteController.`,
     code: swift
-      ? swiftExample(`VStack {\n    Button(${literal(label, platform)}) { ${call} }\n${indent(body)}\n    .awcAutocompleteController(controller, for: "md-autocomplete")${read ? '\n    Text(status)' : ''}\n}`,
+      ? swiftExample(`VStack {\n    Button(${literal(label, platform)}) { ${call} }\n${indent(body)}\n    .awcAutocompleteController(controller, for: "awc-autocomplete")${read ? '\n    Text(status)' : ''}\n}`,
         `private let controller = AWCAutocompleteController()${read ? '\n@State private var status = ""' : ''}`)
       : androidExample(`Column {\n    Button(onClick = { ${call} }) { Text(${literal(label, platform)}) }\n    AWCAutocompleteControllerScope(controller) {\n${indent(body, 8)}\n    }${read ? '\n    Text(status)' : ''}\n}`,
         `val controller = remember { AWCAutocompleteController() }${read ? '\nvar status by remember { mutableStateOf("") }' : ''}`, ['androidx.compose.material3.Button']),
@@ -1657,7 +1657,7 @@ function autocompleteMethodExample(name, platform) {
       : 'The controller attaches to the autocompletes inside its scope. The suggestions present in the nearest AWCMenuScope (outside one they render in flow).'],
   };
 }
-// ---- md-search: the method controller (open / close / toggle / whenClosed / focus / voice) and the typed parts.
+// ---- awc-search: the method controller (open / close / toggle / whenClosed / focus / voice) and the typed parts.
 const searchMethodLabels = { show: 'Open', close: 'Close', toggle: 'Toggle', whenClosed: 'Close and wait', focusInput: 'Focus the input',
   startVoice: 'Start voice search', stopVoice: 'Stop voice search' };
 const searchMethodNotes = {
@@ -1672,11 +1672,11 @@ function searchMethodExample(name, platform) {
   const swift = platform === 'swift', label = searchMethodLabels[name];
   const waits = name === 'whenClosed';
   const call = waits ? (swift ? 'controller.close(); controller.whenClosed { status = "Closed" }' : 'controller.close(); controller.whenClosed { status = "Closed" }') : `controller.${name}()`;
-  const body = componentCode('md-search', { layout: 'docked', placeholder: 'Search projects', value: '', ...(name.endsWith('Voice') ? { voiceSearch: true } : {}) }, platform);
+  const body = componentCode('awc-search', { layout: 'docked', placeholder: 'Search projects', value: '', ...(name.endsWith('Voice') ? { voiceSearch: true } : {}) }, platform);
   return {
     description: `Call ${name}() on the mounted native search through its AWCSearchController.`,
     code: swift
-      ? swiftExample(`VStack {\n    Button(${literal(label, platform)}) { ${call} }\n${indent(body)}\n    .awcSearchController(controller, for: "md-search")${waits ? '\n    Text(status)' : ''}\n}`,
+      ? swiftExample(`VStack {\n    Button(${literal(label, platform)}) { ${call} }\n${indent(body)}\n    .awcSearchController(controller, for: "awc-search")${waits ? '\n    Text(status)' : ''}\n}`,
         `private let controller = AWCSearchController()${waits ? '\n@State private var status = ""' : ''}`)
       : androidExample(`Column {\n    Button(onClick = { ${call} }) { Text(${literal(label, platform)}) }\n    AWCSearchControllerScope(controller) {\n${indent(body, 8)}\n    }${waits ? '\n    Text(status)' : ''}\n}`,
         `val controller = remember { AWCSearchController() }${waits ? '\nvar status by remember { mutableStateOf("") }' : ''}`, ['androidx.compose.material3.Button']),
@@ -1707,7 +1707,7 @@ function searchPartExample(name, platform) {
   // Opacity fields are Double parameters: a number literal (Kotlin needs a decimal point), never a quoted string.
   const value = v => typeof v === 'number' ? (swift || !Number.isInteger(v) ? String(v) : `${v}.0`) : literal(v, platform);
   const fields = searchPartOrder.filter(key => Object.hasOwn(values, key)).map(key => `${key}${separator}${value(values[key])}`).join(', ');
-  let body = componentCode('md-search', { placeholder: 'Search projects', ...(searchPartProperties[name] ?? { layout: 'docked', value: 'pro' }) }, platform);
+  let body = componentCode('awc-search', { placeholder: 'Search projects', ...(searchPartProperties[name] ?? { layout: 'docked', value: 'pro' }) }, platform);
   body = swift ? `${body}\n.awcSearchPartAppearance(.init(${fields}))` : `AWCSearchPartAppearanceScope(AWCSearchPartAppearance(${fields})) {\n${indent(body)}\n}`;
   return {
     status: 'native-equivalent', description: `Style the search's ${name} part through its public typed native part appearance.`,
@@ -1718,27 +1718,27 @@ function searchPartExample(name, platform) {
 }
 function eventExample(component, name, platform, policy) {
   if (nativeTooltipLifecycleSupported(component, platform)) return tooltipExample(platform, { event: name });
-  if (component.tag === 'md-accordion' || component.tag === 'md-accordion-item' && ['mdItemRequestFocus', 'mdItemRequestReorder'].includes(name)) return accordionEventExample(name, platform);
-  if (component.tag === 'md-snackbar' && has(policy.methods, 'show') && has(policy.methods, 'hide') && !has(policy.unsupportedMethods, 'show') && !has(policy.unsupportedMethods, 'hide')) return snackbarExample(platform, { event: name });
-  if (component.tag === 'md-progress-indicator' && name === 'mdComplete') return progressCompletionEvent(platform);
+  if (component.tag === 'awc-accordion' || component.tag === 'awc-accordion-item' && ['mdItemRequestFocus', 'mdItemRequestReorder'].includes(name)) return accordionEventExample(name, platform);
+  if (component.tag === 'awc-snackbar' && has(policy.methods, 'show') && has(policy.methods, 'hide') && !has(policy.unsupportedMethods, 'show') && !has(policy.unsupportedMethods, 'hide')) return snackbarExample(platform, { event: name });
+  if (component.tag === 'awc-progress-indicator' && name === 'mdComplete') return progressCompletionEvent(platform);
   if (menuFamily(component.tag, policy)) return menuExample(platform, { event: name });
-  if (component.tag === 'md-fab-menu' && has(policy.properties, 'anchor')) return fabMenuExample(platform, { event: name });
-  if (component.tag === 'md-fab' && name === 'mdClick') return fabActivationEvent(platform);
-  if (component.tag === 'md-button-group' && name === 'mdSelectionChange') return groupSelectionEvent(component, platform, policy);
-  if (component.tag === 'md-button' && ['mdClick', 'mdChange'].includes(name)) return buttonEvent(name, platform);
-  if (component.tag === 'md-card' && ['mdClick', 'mdDragStart', 'mdDragMove', 'mdDragEnd'].includes(name)) return cardEventExample(name, platform);
-  if (component.tag === 'md-avatar' && ['mdLoad', 'mdError'].includes(name)) return avatarEventExample(name, platform);
+  if (component.tag === 'awc-fab-menu' && has(policy.properties, 'anchor')) return fabMenuExample(platform, { event: name });
+  if (component.tag === 'awc-fab' && name === 'mdClick') return fabActivationEvent(platform);
+  if (component.tag === 'awc-button-group' && name === 'mdSelectionChange') return groupSelectionEvent(component, platform, policy);
+  if (component.tag === 'awc-button' && ['mdClick', 'mdChange'].includes(name)) return buttonEvent(name, platform);
+  if (component.tag === 'awc-card' && ['mdClick', 'mdDragStart', 'mdDragMove', 'mdDragEnd'].includes(name)) return cardEventExample(name, platform);
+  if (component.tag === 'awc-avatar' && ['mdLoad', 'mdError'].includes(name)) return avatarEventExample(name, platform);
   if (Object.hasOwn(modalTypes, component.tag) && ['mdOpen', 'mdClose', 'mdCancel', 'mdBack'].includes(name)) return modalEventExample(component.tag, name, platform, policy);
-  if (component.tag === 'md-list' && ['mdSelect', 'mdActivate', 'mdReorder'].includes(name) || component.tag === 'md-list-item' && ['mdClick', 'mdExpand'].includes(name)) return listEventExample(component.tag, name, platform);
+  if (component.tag === 'awc-list' && ['mdSelect', 'mdActivate', 'mdReorder'].includes(name) || component.tag === 'awc-list-item' && ['mdClick', 'mdExpand'].includes(name)) return listEventExample(component.tag, name, platform);
   const contract = stateContract(component.tag, name, platform, policy);
   if (contract) {
     const example = controlledEvent(component, name, platform, policy, contract);
-    if (component.tag === 'md-icon-button' && name === 'mdClick') example.notes.push('mdClick observes the committed selected state. Navigation and toggle occur before this event; canceling it cannot undo those effects. Its detail contains selected only.');
-    if (component.tag === 'md-split-button' && name === 'mdTrailingClick') {
+    if (component.tag === 'awc-icon-button' && name === 'mdClick') example.notes.push('mdClick observes the committed selected state. Navigation and toggle occur before this event; canceling it cannot undo those effects. Its detail contains selected only.');
+    if (component.tag === 'awc-split-button' && name === 'mdTrailingClick') {
       example.description = 'Observe the committed trailing checked state and retain it in application state.';
       example.notes.push('The control updates trailingChecked before emitting { checked }. Canceling this notification cannot undo that state. It does not automatically open a menu; application popup state is separate.');
     }
-    if (component.tag === 'md-segmented-button' && name === 'mdSegmentClick') {
+    if (component.tag === 'awc-segmented-button' && name === 'mdSegmentClick') {
       example.description = 'Explicitly accept a standalone segment’s proposed selected state in application state.';
       example.notes.push('The segment emits { value, selected } without changing its own selected property. This example commits the proposal by assigning the application state. Inside a set, the parent commits by child identity, stops propagation and emits mdChange; cancellation does not veto that commit.');
     }
@@ -1770,7 +1770,7 @@ function cardEventExample(name, platform) {
   const handler = platform === 'swift'
     ? `guard event.name == ${literal(name, platform)} else { return }\nlastPayload = event.detail.json`
     : `if (name == ${literal(name, platform)}) {\n    lastPayload = detail?.toString() ?: "null"\n}`;
-  const body = componentCode('md-card', drag ? { dragEnabled: true } : { interactive: true }, platform, { handler, children: [{ text: drag ? 'Drag this card' : 'Open project' }] });
+  const body = componentCode('awc-card', drag ? { dragEnabled: true } : { interactive: true }, platform, { handler, children: [{ text: drag ? 'Drag this card' : 'Open project' }] });
   return {
     description: `Handle ${name} from a ${drag ? 'drag-enabled' : 'interactive'} card and display its native payload in application state.`,
     code: platform === 'swift'
@@ -1784,7 +1784,7 @@ function cardPartExample(name, platform) {
   const separator = platform === 'swift' ? ': ' : ' = ';
   const fields = name === 'outline' ? `outlineColor${separator}"#006A6A", outlineWidth${separator}2.0` : name === 'state-layer' ? `stateLayerColor${separator}"#006A6A"` : null;
   if (!fields) return null;
-  let body = componentCode('md-card', name === 'outline' ? { variant: 'outlined', interactive: true } : { interactive: true }, platform, { children: [{ text: 'Open project' }] });
+  let body = componentCode('awc-card', name === 'outline' ? { variant: 'outlined', interactive: true } : { interactive: true }, platform, { children: [{ text: 'Open project' }] });
   body = platform === 'swift' ? `${body}\n.awcCardPartAppearance(.init(${fields}))` : `AWCCardPartAppearanceScope(AWCCardPartAppearance(${fields})) {\n${indent(body)}\n}`;
   return {
     status: 'native-equivalent', description: `Style the card's ${name} part through its public typed native appearance API.`,
@@ -1795,57 +1795,57 @@ function cardPartExample(name, platform) {
 }
 
 function nativePayloadNote(tag, name, platform) {
-  if (tag === 'md-split-button' && name === 'mdLeadingClick') return 'The leading notification has null detail. It is independent of the trailing checked state and does not create or open a menu.';
-  if (tag === 'md-fab' && name === 'mdClick') return 'The native callback reports the native activation data. It does not fabricate a DOM MouseEvent or selected state; disabled and soft-disabled FABs block activation.';
-  if (['md-line-chart', 'md-area-chart', 'md-bar-chart', 'md-pie-chart', 'md-sparkline'].includes(tag)) {
+  if (tag === 'awc-split-button' && name === 'mdLeadingClick') return 'The leading notification has null detail. It is independent of the trailing checked state and does not create or open a menu.';
+  if (tag === 'awc-fab' && name === 'mdClick') return 'The native callback reports the native activation data. It does not fabricate a DOM MouseEvent or selected state; disabled and soft-disabled FABs block activation.';
+  if (['awc-line-chart', 'awc-area-chart', 'awc-bar-chart', 'awc-pie-chart', 'awc-sparkline'].includes(tag)) {
     if (name === 'mdReady') return 'The native ready notification has no payload. It describes the native view lifecycle, not a web chart-engine instance.';
     if (name === 'mdLegendClick') return 'The native legend payload identifies the affected series or slice and its selected state. Native chart interactions do not expose a web chart-engine event.';
     return platform === 'swift' ? 'Native point/slice clicks include dataIndex, seriesIndex, value and source series data; Cartesian charts also include seriesId. No DOM pointer event is included.' : 'Native point/slice clicks include dataIndex, seriesIndex, value and label. The Android hit-testing payload differs from the web chart detail.';
   }
-  if (tag === 'md-button-group' && name === 'mdSelectionChange') return 'The native payload contains values, added and removed arrays. Selection is stored on the children; use unique child values when application code needs stable identifiers.';
-  if (tag === 'md-segmented-button-set' && name === 'mdChange') return 'The detail is the array of selected values, not an object with a value field.';
-  if (tag === 'md-otp-field' && name === 'mdComplete') return 'The native payload contains value with the completed code. Keep verification and server requests in the host application.';
-  if (tag === 'md-transfer-list' && name === 'mdMove') return 'The native payload contains direction, moved values and the resulting target array.';
-  if (tag === 'md-organization-chart' && name === 'mdNodeToggle') return 'The native payload contains the affected node record and its expanded Boolean state.';
-  if (tag === 'md-snackbar' && name === 'mdClose') return platform === 'swift' ? 'SwiftUI supplies a reason string in the close payload.' : 'Android emits null for mdClose; do not read a web-style reason field.';
+  if (tag === 'awc-button-group' && name === 'mdSelectionChange') return 'The native payload contains values, added and removed arrays. Selection is stored on the children; use unique child values when application code needs stable identifiers.';
+  if (tag === 'awc-segmented-button-set' && name === 'mdChange') return 'The detail is the array of selected values, not an object with a value field.';
+  if (tag === 'awc-otp-field' && name === 'mdComplete') return 'The native payload contains value with the completed code. Keep verification and server requests in the host application.';
+  if (tag === 'awc-transfer-list' && name === 'mdMove') return 'The native payload contains direction, moved values and the resulting target array.';
+  if (tag === 'awc-organization-chart' && name === 'mdNodeToggle') return 'The native payload contains the affected node record and its expanded Boolean state.';
+  if (tag === 'awc-snackbar' && name === 'mdClose') return platform === 'swift' ? 'SwiftUI supplies a reason string in the close payload.' : 'Android emits null for mdClose; do not read a web-style reason field.';
   if (name === 'mdValidityChange') return 'The SwiftUI adapter reports valid, validationMessage and flags. This is its native validation result, not a DOM ValidityState object.';
   if (name === 'mdOpen' || name === 'mdClose' || name === 'mdCancel') return 'This native lifecycle notification has no detail payload unless a component-specific adapter note says otherwise. It does not return an awaitable close promise.';
-  if (tag === 'md-list' && name === 'mdSelect') return 'Native list selection includes the changed index and selected state. Keep application selection synchronized from the adapter callback rather than querying DOM children.';
+  if (tag === 'awc-list' && name === 'mdSelect') return 'Native list selection includes the changed index and selected state. Keep application selection synchronized from the adapter callback rather than querying DOM children.';
   return '';
 }
 
 function slotExample(component, name, platform, policy) {
-  if (component.tag === 'md-avatar' && name === '') return avatarSlotExample(platform);
+  if (component.tag === 'awc-avatar' && name === '') return avatarSlotExample(platform);
   const tag = component.tag;
   if (nativeTooltipLifecycleSupported(component, platform)) return tooltipSlotExample(name, platform);
-  if (tag === 'md-snackbar' && nativeSnackbarLifecycleSupported(component, platform)) return snackbarSlotExample(name, platform);
+  if (tag === 'awc-snackbar' && nativeSnackbarLifecycleSupported(component, platform)) return snackbarSlotExample(name, platform);
   if (menuFamily(tag, policy) && ['', 'submenu'].includes(name)) return menuExample(platform);
-  if (tag === 'md-fab-menu' && name === '' && has(policy.properties, 'anchor')) return fabMenuExample(platform);
+  if (tag === 'awc-fab-menu' && name === '' && has(policy.properties, 'anchor')) return fabMenuExample(platform);
   let properties = sampleProperties(tag, policy);
   let child = name === '' && structuralChild[tag] ? structuralChild[tag] : { text: name ? `${name} content` : 'Example content' };
-  if (tag === 'md-button') {
+  if (tag === 'awc-button') {
     properties = name === 'loader' ? { loading: true } : {};
     child = name === 'loader'
-      ? { tag: 'md-progress-indicator', properties: { variant: 'circular', indeterminate: true, size: 24 } }
+      ? { tag: 'awc-progress-indicator', properties: { variant: 'circular', indeterminate: true, size: 24 } }
       : name === 'leading-icon' || name === 'trailing-icon'
         ? { symbol: name === 'leading-icon' ? 'favorite' : 'arrow_forward' }
         : { text: 'Continue' };
   }
-  if (tag === 'md-badge') { properties = { variant: 'large', value: '8', icon: 'notifications' }; child = { symbol: 'priority_high' }; }
-  if (tag === 'md-fab') {
+  if (tag === 'awc-badge') { properties = { variant: 'large', value: '8', icon: 'notifications' }; child = { symbol: 'priority_high' }; }
+  if (tag === 'awc-fab') {
     properties = { label: 'Create', icon: 'add' };
     child = { symbol: 'edit' };
   }
-  if (tag === 'md-fab-menu-item') {
+  if (tag === 'awc-fab-menu-item') {
     properties = name === 'icon' ? { label: 'New document', icon: 'edit' } : {};
     child = name === 'icon' ? { symbol: 'description' } : { text: 'New document' };
   }
-  if (tag === 'md-icon-button') {
+  if (tag === 'awc-icon-button') {
     properties = { 'aria-label': 'Save to favorites', ...(name === 'selected' ? { toggle: true, selected: true } : {}) };
     child = { symbol: name === 'selected' ? 'favorite' : 'favorite_border' };
   }
-  if (tag === 'md-split-button') { properties = { label: 'Create', icon: 'add' }; child = { text: ' project' }; }
-  if (tag === 'md-segmented-button') {
+  if (tag === 'awc-split-button') { properties = { label: 'Create', icon: 'add' }; child = { text: ' project' }; }
+  if (tag === 'awc-segmented-button') {
     properties = name ? { label: 'Week', value: 'week', icon: 'calendar_month' } : { value: 'week' };
     child = name ? { symbol: 'favorite' } : { text: 'Week' };
   }
@@ -1857,15 +1857,15 @@ function slotExample(component, name, platform, policy) {
     for (const property of ['series', 'data', 'nodes']) if (has(policy.properties, property)) properties[property] = [];
     if (has(policy.properties, 'empty')) properties.empty = true;
   }
-  const children = name === '' && !['md-button', 'md-icon-button', 'md-fab-menu-item', 'md-segmented-button', 'md-split-button'].includes(tag) ? sampleChildren(tag, policy) : [{ ...child, ...(name ? { slot: name } : {}) }];
-  if (tag === 'md-button' && name) children.unshift({ text: name === 'loader' ? 'Saving' : 'Continue' });
+  const children = name === '' && !['awc-button', 'awc-icon-button', 'awc-fab-menu-item', 'awc-segmented-button', 'awc-split-button'].includes(tag) ? sampleChildren(tag, policy) : [{ ...child, ...(name ? { slot: name } : {}) }];
+  if (tag === 'awc-button' && name) children.unshift({ text: name === 'loader' ? 'Saving' : 'Continue' });
   const componentBody = componentCode(tag, properties, platform, { children });
-  const body = tag === 'md-badge' ? badgeContext(properties, platform, { children }) : componentBody;
+  const body = tag === 'awc-badge' ? badgeContext(properties, platform, { children }) : componentBody;
   return {
     description: `Supply ${name ? `“${name}”` : 'default'} content using ${platform === 'swift' ? 'AWCNode children' : 'the native Compose slot callback'}.`,
-    code: platform === 'swift' ? swiftExample(body) : androidExample(body, '', tag === 'md-badge' ? badgeImports : []),
+    code: platform === 'swift' ? swiftExample(body) : androidExample(body, '', tag === 'awc-badge' ? badgeImports : []),
     notes: [platform === 'swift' ? 'AWCNode.slot assigns a child to a named location. Omit slot for default content.' : 'The content callback receives the requested slot name. The empty string identifies default content; compose content only for matching names.',
-      ...(tag === 'md-segmented-button' ? [name ? 'The named icon slot is additional to the built-in property icon or reserved checkmark. Both graphics remain present; selected swaps only the built-in graphic.' : 'Default content supplies the label only when the label property is empty. Initial non-whitespace content determines whether the label wrapper exists.'] : tag === 'md-fab' ? ['The named icon slot replaces the authored icon fallback. Temporary setMenuIcon presentation hides this content without deleting it; clearing the method override reveals the slot again.'] : tag === 'md-button-group' ? ['Supply md-button or md-icon-button children, retaining their own content, values and initial selected state. The group applies toggle, size and shape to its selectable descendants.'] : tag === 'md-icon-button' ? ['Material Symbols inherit the icon button’s measured icon size and color.', name === 'selected' ? 'Enable toggle and selected to show this slot. Without selected content, the default icon remains visible.' : 'Default icon content replaces the icon-property fallback; badge adornments do not suppress it.'] : tag === 'md-button' ? [name === 'loader' ? 'loading must be true to display loader content; supplied content replaces the built-in loader.' : name ? 'Provided slot content replaces the corresponding icon-property fallback.' : 'Default children supply the visible button label.'] : ['Some content is visible only in the component’s open, expanded, loading or active state.'])],
+      ...(tag === 'awc-segmented-button' ? [name ? 'The named icon slot is additional to the built-in property icon or reserved checkmark. Both graphics remain present; selected swaps only the built-in graphic.' : 'Default content supplies the label only when the label property is empty. Initial non-whitespace content determines whether the label wrapper exists.'] : tag === 'awc-fab' ? ['The named icon slot replaces the authored icon fallback. Temporary setMenuIcon presentation hides this content without deleting it; clearing the method override reveals the slot again.'] : tag === 'awc-button-group' ? ['Supply awc-button or awc-icon-button children, retaining their own content, values and initial selected state. The group applies toggle, size and shape to its selectable descendants.'] : tag === 'awc-icon-button' ? ['Material Symbols inherit the icon button’s measured icon size and color.', name === 'selected' ? 'Enable toggle and selected to show this slot. Without selected content, the default icon remains visible.' : 'Default icon content replaces the icon-property fallback; badge adornments do not suppress it.'] : tag === 'awc-button' ? [name === 'loader' ? 'loading must be true to display loader content; supplied content replaces the built-in loader.' : name ? 'Provided slot content replaces the corresponding icon-property fallback.' : 'Default children supply the visible button label.'] : ['Some content is visible only in the component’s open, expanded, loading or active state.'])],
   };
 }
 
@@ -1880,9 +1880,9 @@ const appearanceForPart = {
 };
 
 function appearanceExample(tag, name, platform, policy) {
-  if (tag === 'md-tooltip') return tooltipPartExample(name, platform);
-  if (tag === 'md-card') return cardPartExample(name, platform);
-  if (tag === 'md-snackbar') {
+  if (tag === 'awc-tooltip') return tooltipPartExample(name, platform);
+  if (tag === 'awc-card') return cardPartExample(name, platform);
+  if (tag === 'awc-snackbar') {
     const values = {
       surface: { backgroundColor: '#313033CC', borderColor: '#FFAA33', borderWidth: 2, cornerShape: parseCornerShape('12px') },
       message: { color: '#FEDCBA', fontWeight: 700 },
@@ -1903,7 +1903,7 @@ function appearanceExample(tag, name, platform, policy) {
         'These typed fields preserve the demonstrated source part effects. Authored slot content retains its own modifiers and callbacks; close-icon targets the fallback close graphic.'],
     };
   }
-  if (tag === 'md-skeleton' && ['shape', 'line', 'line-last'].includes(name)) {
+  if (tag === 'awc-skeleton' && ['shape', 'line', 'line-last'].includes(name)) {
     const part = name === 'line-last' ? 'lineLast' : name;
     const partCase = platform === 'swift' ? `.${part}` : `AWCSkeletonPart.${part[0].toUpperCase()}${part.slice(1)}`;
     const separator = platform === 'swift' ? ': ' : ' = ';
@@ -1922,7 +1922,7 @@ function appearanceExample(tag, name, platform, policy) {
     };
   }
 
-  if (tag === 'md-progress-indicator') {
+  if (tag === 'awc-progress-indicator') {
     const values = {
       'active-indicator': { activeIndicatorColor: '#006A6A80' },
       track: { trackColor: '#D0E8E5' },
@@ -1940,7 +1940,7 @@ function appearanceExample(tag, name, platform, policy) {
         'The stop is present on determinate linear indicators. The flat example keeps the active and track surfaces visible; circular and wavy paths use stroke geometry instead of CSS corner shapes.'],
     };
   }
-  if (tag === 'md-meter') {
+  if (tag === 'awc-meter') {
     const values = {
       track: { trackColor: '#D0E8E580', height: 8 },
       indicator: { indicatorColor: '#006A6A' },
@@ -1961,7 +1961,7 @@ function appearanceExample(tag, name, platform, policy) {
         'Track and indicator colors affect both variants. Height and track corners apply to linear tracks; size changes the circular diameter. Colors accept #RRGGBB or #RRGGBBAA.'],
     };
   }
-  if (tag === 'md-loading-indicator' && name === 'shape') {
+  if (tag === 'awc-loading-indicator' && name === 'shape') {
     const body = componentCode(tag, { label: 'Loading workspace' }, platform);
     return {
       status: 'native-equivalent',
@@ -1972,7 +1972,7 @@ function appearanceExample(tag, name, platform, policy) {
       notes: ['This public native scope corresponds to the shape visual; it is separate from the five component appearance hooks.', 'The source animation remains active. Container clipping and horizontal flex shrink still apply.'],
     };
   }
-  const split = tag === 'md-split-button', badge = tag === 'md-badge', icon = tag === 'md-icon-button', fab = tag === 'md-fab', item = tag === 'md-fab-menu-item', divider = tag === 'md-divider', segment = tag === 'md-segmented-button';
+  const split = tag === 'awc-split-button', badge = tag === 'awc-badge', icon = tag === 'awc-icon-button', fab = tag === 'awc-fab', item = tag === 'awc-fab-menu-item', divider = tag === 'awc-divider', segment = tag === 'awc-segmented-button';
   const examples = split ? { leading: { containerColor: '#6750A4', cornerRadius: 12 }, trailing: { containerColor: '#6750A4', cornerRadius: 12 }, icon: { iconColor: '#006A6A', iconSize: 24 }, label: { labelColor: '#4F378B' }, 'trailing-icon': { labelColor: '#006A6A' } } : badge ? { label: { labelColor: '#4F378B' }, icon: { iconColor: '#006A6A', iconSize: 12 } } : item ? { 'state-layer': { labelColor: '#006A6A' }, icon: { iconColor: '#006A6A', iconSize: 24 }, label: { labelColor: '#4F378B' } } : segment ? { 'state-layer': { labelColor: '#006A6A', selectedLabelColor: '#FFFFFF' }, checkmark: { selectedLabelColor: '#006A6A', iconSize: 20 }, icon: { labelColor: '#006A6A', iconSize: 20 }, label: { labelColor: '#4F378B', selectedLabelColor: '#FFFFFF' } } : divider ? { divider: { color: '#006A6A', thickness: 2, insetStart: 24, insetEnd: 12 } } : fab ? { icon: { iconColor: '#006A6A', iconSize: 28 }, label: { labelColor: '#4F378B' }, 'state-layer': { iconColor: '#006A6A' } } : icon ? { icon: { iconColor: '#006A6A', iconSize: 24 }, 'selected-icon': { iconColor: '#006A6A', iconSize: 24 }, 'state-layer': { stateLayerColor: '#6750A4' } } : appearanceForPart;
   const appearance = Object.fromEntries(Object.entries(examples[name] ?? {}).filter(([key]) => has(policy.appearance?.fields, key)));
   if (!Object.keys(appearance).length) return null;
@@ -1990,12 +1990,12 @@ function appearanceExample(tag, name, platform, policy) {
 }
 
 function fabMenuExample(platform, { method, event } = {}) {
-  const children = [['edit', 'New document'], ['folder', 'New folder'], ['photo', 'Upload image']].map(([icon, label]) => ({ tag: 'md-fab-menu-item', properties: { icon, label } }));
+  const children = [['edit', 'New document'], ['folder', 'New folder'], ['photo', 'Upload image']].map(([icon, label]) => ({ tag: 'awc-fab-menu-item', properties: { icon, label } }));
   const handler = event ? platform === 'swift' ? `if event.name == ${literal(event, platform)} { status = ${literal(event, platform)} }` : `if (name == ${literal(event, platform)}) status = name` : undefined;
-  const menu = componentCode('md-fab-menu', { anchor: 'demo-fab-anchor', placement: 'up', menuLabel: 'Create actions' }, platform, { children, handler });
+  const menu = componentCode('awc-fab-menu', { anchor: 'demo-fab-anchor', placement: 'up', menuLabel: 'Create actions' }, platform, { children, handler });
   const anchor = platform === 'swift'
-    ? 'AWCNativeView(node: AWCNode(id: "demo-fab-anchor", tag: "md-fab", properties: ["icon": .string("add"), "aria-label": .string("Create actions")]))'
-    : componentCode('md-fab', { id: 'demo-fab-anchor', icon: 'add', 'aria-label': 'Create actions' }, platform);
+    ? 'AWCNativeView(node: AWCNode(id: "demo-fab-anchor", tag: "awc-fab", properties: ["icon": .string("add"), "aria-label": .string("Create actions")]))'
+    : componentCode('awc-fab', { id: 'demo-fab-anchor', icon: 'add', 'aria-label': 'Create actions' }, platform);
   const attachedMenu = method ? platform === 'swift' ? `${menu}\n.awcFabMenuController(controller)` : `AWCFabMenuControllerScope(controller) {\n${indent(menu)}\n}` : menu;
   const scope = platform === 'swift'
     ? `AWCFabMenuScope {\n    ZStack(alignment: .bottom) {\n${indent(anchor + '\n' + attachedMenu, 8)}\n    }\n    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)\n}\n.frame(width: 360, height: 246)`
@@ -2017,7 +2017,7 @@ function fabMenuExample(platform, { method, event } = {}) {
 }
 
 function fabMethodExample(platform) {
-  const component = componentCode('md-fab', { icon: 'add', label: 'Create' }, platform, { children: [{ symbol: 'edit', slot: 'icon' }] });
+  const component = componentCode('awc-fab', { icon: 'add', label: 'Create' }, platform, { children: [{ symbol: 'edit', slot: 'icon' }] });
   const body = platform === 'swift'
     ? `VStack {\n${indent(component)}\n        .awcFabController(controller)\n    Button("Show temporary close icon") {\n        Task { await controller.setMenuIcon("close") }\n    }\n    Button("Restore authored icon slot") {\n        Task { await controller.setMenuIcon(nil) }\n    }\n}`
     : `Column {\n    AWCFabControllerScope(controller) {\n${indent(component, 8)}\n    }\n    Button(onClick = { applied = controller.setMenuIcon("close") }) { Text("Show temporary close icon") }\n    Button(onClick = { applied = controller.setMenuIcon(null) }) { Text("Restore authored icon slot") }\n    Text(if (applied) "Temporary presentation applied" else "No attached FAB")\n}`;
@@ -2037,14 +2037,14 @@ export function nativeTooltipContext(body, platform) {
 }
 const tooltipImports = [...skeletonImports, 'androidx.compose.foundation.layout.fillMaxSize', 'androidx.compose.material3.Button'];
 export function nativeTooltipLifecycleSupported(component, platform) {
-  if (component?.tag !== 'md-tooltip') return false;
+  if (component?.tag !== 'awc-tooltip') return false;
   const policy = component.support?.[platform === 'swift' ? 'ios' : platform];
   const properties = ['text', 'subhead', 'variant', 'position', 'autoPosition', 'offset', 'crossOffset', 'open', 'showDelay', 'hideDelay', 'disabled', 'density'];
   return ['show', 'hide'].every(name => has(policy?.methods, name) && !has(policy?.unsupportedMethods, name))
     && properties.every(name => has(policy?.properties, name) && !has(policy?.unsupportedProperties, name));
 }
 function tooltipComponent(properties, platform, options = {}) {
-  return componentCode('md-tooltip', properties, platform, { children: [{tag:'md-button',properties:{variant:'tonal'},children:[{text:'Hover or focus me'}]}], ...options });
+  return componentCode('awc-tooltip', properties, platform, { children: [{tag:'awc-button',properties:{variant:'tonal'},children:[{text:'Hover or focus me'}]}], ...options });
 }
 function tooltipExample(platform, {event,method}={}) {
   const handler = platform === 'swift'
@@ -2068,9 +2068,9 @@ function tooltipSlotExample(name,platform) {
     if(['subhead','content'].includes(name)) body+=`\n.awcTooltipSlot(.${name}, text: ${literal(text,platform)})`;
     else body+=`\n.awcTooltipSlot(.${name||'anchor'}) {\n    Button(${literal(name?'Custom action':'Hover or focus me',platform)}) { tapCount += 1 }\n}`;
   } else {
-    const anchor=componentCode('md-button',{variant:'tonal'},platform,{children:[{text:'Hover or focus me'}]});
+    const anchor=componentCode('awc-button',{variant:'tonal'},platform,{children:[{text:'Hover or focus me'}]});
     const content=['subhead','content'].includes(name)?`AWCSlotText(${literal(text,platform)})`:`Button(onClick = { tapCount += 1 }) { Text(${literal(name?'Custom action':'Hover or focus me',platform)}) }`;
-    body=componentCode('md-tooltip',properties,platform)+` { slot ->\n    if (slot == ${literal(name,platform)}) {\n${indent(content,8)}\n    }${name?`\n    if (slot == "") {\n${indent(anchor,8)}\n    }`:''}\n}`;
+    body=componentCode('awc-tooltip',properties,platform)+` { slot ->\n    if (slot == ${literal(name,platform)}) {\n${indent(content,8)}\n    }${name?`\n    if (slot == "") {\n${indent(anchor,8)}\n    }`:''}\n}`;
   }
   body=nativeTooltipContext(body,platform);
   return {status:'supported',description:`Supply authored native ${name||'anchor'} content.`,
@@ -2082,7 +2082,7 @@ function tooltipPartExample(name,platform) {
   if(!values)return null;
   const part=name==='supporting-text'?'supportingText':name;
   const partCase=platform==='swift'?`.${part}`:`AWCTooltipPart.${part[0].toUpperCase()}${part.slice(1)}`;
-  let body=tooltipComponent({text:'Helpful information',subhead:'Details',variant:name==='text'?'plain':'rich',open:true},platform,{children:[{tag:'md-button',properties:{variant:'tonal'},children:[{text:'Hover or focus me'}]},{tag:'md-button',slot:'actions',properties:{variant:'text'},children:[{text:'Details'}]}]});
+  let body=tooltipComponent({text:'Helpful information',subhead:'Details',variant:name==='text'?'plain':'rich',open:true},platform,{children:[{tag:'awc-button',properties:{variant:'tonal'},children:[{text:'Hover or focus me'}]},{tag:'awc-button',slot:'actions',properties:{variant:'text'},children:[{text:'Details'}]}]});
   const fields=Object.entries(values).map(([key,value])=>`${key}${platform==='swift'?': ':' = '}${key==='cornerShape'?cornerShapeNativeValue(value,platform):typeof value==='string'?literal(value,platform):platform==='android'&&key!=='fontWeight'?value.toFixed(2):value}`).join(', ');
   body=platform==='swift'?`${body}\n.awcTooltipPartAppearance(.init(${fields}), part: ${partCase})`:`AWCTooltipPartAppearanceScope(AWCTooltipPartAppearance(${fields}), part = ${partCase}) {\n${indent(body)}\n}`;
   body=nativeTooltipContext(body,platform);
@@ -2097,14 +2097,14 @@ export function nativeSnackbarContext(body, platform) {
 }
 
 export function nativeSnackbarLifecycleSupported(component, platform) {
-  if (component?.tag !== 'md-snackbar') return false;
+  if (component?.tag !== 'awc-snackbar') return false;
   const policy = component.support?.[platform === 'swift' ? 'ios' : platform];
   return ['show', 'hide'].every(name => has(policy?.methods, name) && !has(policy?.unsupportedMethods, name));
 }
 
 function snackbarSlotExample(name, platform) {
   const properties = { open: true, autoHide: false, message: 'Fallback message', action: 'Undo', closeable: true };
-  let body = componentCode('md-snackbar', properties, platform);
+  let body = componentCode('awc-snackbar', properties, platform);
   const slot = name || 'message';
   const content = platform === 'swift'
     ? name === 'close' ? 'Button("Dismiss") { Task { await controller.hide() } }'
@@ -2136,7 +2136,7 @@ function snackbarExample(platform, { event, method } = {}) {
   const handler = platform === 'swift'
     ? `${event ? `guard event.name == ${literal(event, platform)} else { return }\n` : ''}lastEvent = event.name + ": " + event.detail.json`
     : `${event ? `if (name == ${literal(event, platform)}) ` : ''}lastEvent = name + ": " + (detail?.toString() ?: "null")`;
-  let snackbar = componentCode('md-snackbar', { message: 'Changes saved', action: 'Undo', closeable: true, autoHide: false }, platform, { handler });
+  let snackbar = componentCode('awc-snackbar', { message: 'Changes saved', action: 'Undo', closeable: true, autoHide: false }, platform, { handler });
   snackbar = platform === 'swift' ? `${snackbar}\n.awcSnackbarController(controller)` : `AWCSnackbarControllerScope(controller) {\n${indent(snackbar)}\n}`;
   const content = platform === 'swift'
     ? `VStack {\n    Button("Show snackbar") { Task { await controller.show() } }\n    Button("Hide with action reason") { Task { await controller.hide(reason: .action) } }\n    Button("Hide with close reason") { Task { await controller.hide() } }\n    Text(lastEvent)\n    Spacer()\n}\n${snackbar}`
@@ -2154,21 +2154,21 @@ function snackbarExample(platform, { event, method } = {}) {
 }
 
 function methodAlternative(tag, name, policy) {
-  const openTags = ['md-dialog', 'md-fab-menu', 'md-side-sheet', 'md-menu', 'md-search', 'md-bottom-sheet', 'md-color-picker', 'md-snackbar', 'md-select', 'md-multi-select', 'md-autocomplete', 'md-date-picker', 'md-time-picker', 'md-tooltip'];
+  const openTags = ['awc-dialog', 'awc-fab-menu', 'awc-side-sheet', 'awc-menu', 'awc-search', 'awc-bottom-sheet', 'awc-color-picker', 'awc-snackbar', 'awc-select', 'awc-multi-select', 'awc-autocomplete', 'awc-date-picker', 'awc-time-picker', 'awc-tooltip'];
   if (openTags.includes(tag) && ['show', 'showMenu', 'close', 'closeMenu', 'hide'].includes(name) && has(policy.properties, 'open')) return { property: 'open', initial: !['show', 'showMenu'].includes(name), next: ['show', 'showMenu'].includes(name), type: 'Bool', description: 'Control visibility through the supported open property.' };
-  if (tag === 'md-search' && name === 'toggle' && has(policy.properties, 'open')) return { property: 'open', initial: false, next: true, toggle: true, type: 'Bool', description: 'Toggle visibility through the supported open property.' };
-  if (['md-list-item', 'md-table-row', 'md-accordion-item'].includes(tag) && ['expand', 'collapse', 'toggle'].includes(name) && has(policy.properties, 'expanded')) return { property: 'expanded', initial: name === 'collapse', next: name !== 'collapse', toggle: name === 'toggle', type: 'Bool', description: 'Control expansion through the supported expanded property.', properties: { expandable: true, headline: 'Details' } };
-  if (tag === 'md-otp-field' && name === 'clear' && has(policy.properties, 'value')) return { property: 'value', initial: '123456', next: '', type: 'String', description: 'Clear the code by updating the supported value property.' };
-  if (tag === 'md-date-picker' && name === 'clear' && has(policy.properties, 'value')) return { property: 'value', initial: '2026-10-07', next: '', type: 'String', description: 'Clear the selected date through the supported value property.' };
-  if (['md-select', 'md-multi-select'].includes(tag) && name === 'reset' && has(policy.properties, 'value')) return { property: 'value', initial: tag === 'md-select' ? 'one' : ['one'], next: tag === 'md-select' ? '' : [], type: tag === 'md-select' ? 'String' : 'Strings', description: 'Clear the app-owned selected value; this does not emit the source reset method’s notification.' };
-  if (['md-select', 'md-multi-select', 'md-autocomplete'].includes(tag) && name === 'loadOptions' && has(policy.properties, 'options')) return { property: 'options', initial: [{ value: 'one', label: 'One' }], next: [{ value: 'two', label: 'Two' }, { value: 'three', label: 'Three' }], type: 'Value', description: 'Replace the supported options array from application state. Source row factories and DOM virtualization APIs are not passed to native.' };
-  if (tag === 'md-radio' && name === 'select' && has(policy.properties, 'checked')) return { property: 'checked', initial: false, next: true, type: 'Bool', description: 'Set checked in host state. The host is responsible for exclusive group selection and programmatic notification policy.' };
-  if ((tag === 'md-tabs' && name === 'selectTab') || (tag === 'md-navigation-bar' && name === 'select')) {
-    const property = tag === 'md-tabs' ? 'activeTabIndex' : 'activeIndex';
+  if (tag === 'awc-search' && name === 'toggle' && has(policy.properties, 'open')) return { property: 'open', initial: false, next: true, toggle: true, type: 'Bool', description: 'Toggle visibility through the supported open property.' };
+  if (['awc-list-item', 'awc-table-row', 'awc-accordion-item'].includes(tag) && ['expand', 'collapse', 'toggle'].includes(name) && has(policy.properties, 'expanded')) return { property: 'expanded', initial: name === 'collapse', next: name !== 'collapse', toggle: name === 'toggle', type: 'Bool', description: 'Control expansion through the supported expanded property.', properties: { expandable: true, headline: 'Details' } };
+  if (tag === 'awc-otp-field' && name === 'clear' && has(policy.properties, 'value')) return { property: 'value', initial: '123456', next: '', type: 'String', description: 'Clear the code by updating the supported value property.' };
+  if (tag === 'awc-date-picker' && name === 'clear' && has(policy.properties, 'value')) return { property: 'value', initial: '2026-10-07', next: '', type: 'String', description: 'Clear the selected date through the supported value property.' };
+  if (['awc-select', 'awc-multi-select'].includes(tag) && name === 'reset' && has(policy.properties, 'value')) return { property: 'value', initial: tag === 'awc-select' ? 'one' : ['one'], next: tag === 'awc-select' ? '' : [], type: tag === 'awc-select' ? 'String' : 'Strings', description: 'Clear the app-owned selected value; this does not emit the source reset method’s notification.' };
+  if (['awc-select', 'awc-multi-select', 'awc-autocomplete'].includes(tag) && name === 'loadOptions' && has(policy.properties, 'options')) return { property: 'options', initial: [{ value: 'one', label: 'One' }], next: [{ value: 'two', label: 'Two' }, { value: 'three', label: 'Three' }], type: 'Value', description: 'Replace the supported options array from application state. Source row factories and DOM virtualization APIs are not passed to native.' };
+  if (tag === 'awc-radio' && name === 'select' && has(policy.properties, 'checked')) return { property: 'checked', initial: false, next: true, type: 'Bool', description: 'Set checked in host state. The host is responsible for exclusive group selection and programmatic notification policy.' };
+  if ((tag === 'awc-tabs' && name === 'selectTab') || (tag === 'awc-navigation-bar' && name === 'select')) {
+    const property = tag === 'awc-tabs' ? 'activeTabIndex' : 'activeIndex';
     if (has(policy.properties, property)) return { property, initial: 0, next: 1, type: 'Int', description: 'Select the second authored item through the supported zero-based active index property.' };
   }
-  if (tag === 'md-stepper' && ['next', 'prev', 'goTo'].includes(name) && has(policy.properties, 'active')) return { property: 'active', initial: name === 'prev' ? 1 : 0, next: 1, expression: name === 'next' ? { swift: 'min(value + 1, 2)', android: '(value + 1).coerceAtMost(2)' } : name === 'prev' ? { swift: 'max(value - 1, 0)', android: '(value - 1).coerceAtLeast(0)' } : null, type: 'Int', description: 'Change the active index for these three authored steps. Native host state changes do not run the source imperative navigation/completion flow.' };
-  if (tag === 'md-table-pagination' && ['goToPage', 'setRowsPerPage'].includes(name)) {
+  if (tag === 'awc-stepper' && ['next', 'prev', 'goTo'].includes(name) && has(policy.properties, 'active')) return { property: 'active', initial: name === 'prev' ? 1 : 0, next: 1, expression: name === 'next' ? { swift: 'min(value + 1, 2)', android: '(value + 1).coerceAtMost(2)' } : name === 'prev' ? { swift: 'max(value - 1, 0)', android: '(value - 1).coerceAtLeast(0)' } : null, type: 'Int', description: 'Change the active index for these three authored steps. Native host state changes do not run the source imperative navigation/completion flow.' };
+  if (tag === 'awc-table-pagination' && ['goToPage', 'setRowsPerPage'].includes(name)) {
     const property = name === 'goToPage' ? 'page' : 'rowsPerPage';
     if (has(policy.properties, property)) return { property, initial: name === 'goToPage' ? 0 : 10, next: name === 'goToPage' ? 1 : 20, type: 'Int', description: name === 'goToPage' ? 'Set the zero-based page property within the range implied by count and rowsPerPage.' : 'Update rowsPerPage and reset page to zero in host state.', properties: { page: 0 } };
   }
@@ -2182,7 +2182,7 @@ function declarativeExample(component, name, platform, policy, alternative) {
   const properties = Object.fromEntries(Object.entries({ ...sampleProperties(component.tag, policy), ...alternative.properties }).filter(([key]) => has(policy.properties, key)));
   delete properties[property];
   const statements = [];
-  const resetsPage = component.tag === 'md-table-pagination' && property === 'rowsPerPage';
+  const resetsPage = component.tag === 'awc-table-pagination' && property === 'rowsPerPage';
   for (const event of policy.events ?? []) {
     const eventName = typeof event === 'string' ? event : event.name;
     const state = stateContract(component.tag, eventName, platform, policy);
@@ -2193,7 +2193,7 @@ function declarativeExample(component, name, platform, policy, alternative) {
     if (expression) statements.push(platform === 'swift' ? `if event.tag == ${literal(component.tag, platform)}, event.name == ${literal(eventName, platform)} { value = ${expression} }` : `if (name == ${literal(eventName, platform)}) value = ${expression}`);
     if (resetsPage && eventName === 'mdPageChange') statements.push(platform === 'swift' ? 'if event.name == "mdPageChange" { page = Int(event.detail["page"].number ?? Double(page)) }' : 'if (name == "mdPageChange") page = ((detail as? Map<*, *>)?.get("page") as? Number)?.toInt() ?: page');
   }
-  const children = property === 'expanded' && component.tag === 'md-table-row' ? [...sampleChildren(component.tag, policy), { text: 'Additional information', slot: 'expanded' }] : property === 'expanded' && component.tag === 'md-accordion-item' ? [{ text: 'Additional information' }] : sampleChildren(component.tag, policy);
+  const children = property === 'expanded' && component.tag === 'awc-table-row' ? [...sampleChildren(component.tag, policy), { text: 'Additional information', slot: 'expanded' }] : property === 'expanded' && component.tag === 'awc-accordion-item' ? [{ text: 'Additional information' }] : sampleChildren(component.tag, policy);
   const body = componentCode(component.tag, properties, platform, { expressions: { [property]: stateValue(type, 'value', platform), ...(resetsPage ? { page: stateValue('Int', 'page', platform) } : {}) }, handler: statements.join('\n') || undefined, children });
   return {
     status: 'native-equivalent',
@@ -2215,24 +2215,24 @@ export function nativeUsageExample(component = {}, platform) {
   const result = { title: `${platform === 'swift' ? 'SwiftUI' : 'Compose'} component example`, description: '', code: null, language: platform === 'swift' ? 'swift' : 'kotlin', status: policy ? 'supported' : 'unknown', notes: [] };
   if (!policy || policy.status === 'missing-adapter') return { ...result, status: policy ? 'unsupported' : 'unknown', description: 'No verified native adapter policy is available for this component.' };
   if (nativeTooltipLifecycleSupported(component, platform)) return { ...result, ...tooltipExample(platform), title: result.title };
-  if (tag === 'md-snackbar' && ['show', 'hide'].every(name => has(policy.methods, name) && !has(policy.unsupportedMethods, name))) return { ...result, ...snackbarExample(platform), title: result.title };
+  if (tag === 'awc-snackbar' && ['show', 'hide'].every(name => has(policy.methods, name) && !has(policy.unsupportedMethods, name))) return { ...result, ...snackbarExample(platform), title: result.title };
   if (menuFamily(tag, policy)) return { ...result, ...menuExample(platform), title: result.title };
-  if (tag === 'md-fab-menu' && has(policy.properties, 'anchor')) return { ...result, ...fabMenuExample(platform), title: result.title };
+  if (tag === 'awc-fab-menu' && has(policy.properties, 'anchor')) return { ...result, ...fabMenuExample(platform), title: result.title };
   const overlay = methodAlternative(tag, 'show', policy);
-  if (overlay && !['md-select', 'md-multi-select', 'md-autocomplete', 'md-date-picker', 'md-time-picker', 'md-color-picker', 'md-search'].includes(tag)) return { ...result, ...declarativeExample(component, 'show', platform, policy, overlay), title: result.title };
+  if (overlay && !['awc-select', 'awc-multi-select', 'awc-autocomplete', 'awc-date-picker', 'awc-time-picker', 'awc-color-picker', 'awc-search'].includes(tag)) return { ...result, ...declarativeExample(component, 'show', platform, policy, overlay), title: result.title };
   const preferred = {
-    'md-text-field': 'mdInput', 'md-number-field': 'mdInput', 'md-otp-field': 'mdInput', 'md-slider': 'mdInput',
-    'md-tabs': 'mdTabChange', 'md-navigation-rail': 'mdTabChange', 'md-stepper': 'mdStepChange',
-    'md-accordion-item': 'mdItemToggle', 'md-list-item': 'mdExpand', 'md-chip': 'mdSelect',
-    'md-organization-chart': 'mdSelectionChange', 'md-table-pagination': 'mdPageChange', 'md-table-row': 'mdRowSelectionChange',
-    'md-line-chart': 'mdMarkerClick', 'md-area-chart': 'mdAreaClick', 'md-bar-chart': 'mdBarClick', 'md-pie-chart': 'mdSliceClick', 'md-sparkline': 'mdSparkClick',
+    'awc-text-field': 'mdInput', 'awc-number-field': 'mdInput', 'awc-otp-field': 'mdInput', 'awc-slider': 'mdInput',
+    'awc-tabs': 'mdTabChange', 'awc-navigation-rail': 'mdTabChange', 'awc-stepper': 'mdStepChange',
+    'awc-accordion-item': 'mdItemToggle', 'awc-list-item': 'mdExpand', 'awc-chip': 'mdSelect',
+    'awc-organization-chart': 'mdSelectionChange', 'awc-table-pagination': 'mdPageChange', 'awc-table-row': 'mdRowSelectionChange',
+    'awc-line-chart': 'mdMarkerClick', 'awc-area-chart': 'mdAreaClick', 'awc-bar-chart': 'mdBarClick', 'awc-pie-chart': 'mdSliceClick', 'awc-sparkline': 'mdSparkClick',
   }[tag];
   const event = [preferred, 'mdChange', 'mdClick', ...(policy.events ?? []).map(value => typeof value === 'string' ? value : value.name)].find(name => name && has(policy.events, name));
   if (event) return { ...result, ...eventExample(component, event, platform, policy) };
   const properties = sampleProperties(tag, policy);
   const componentBody = componentCode(tag, properties, platform, { children: sampleChildren(tag, policy) });
-  const body = tag === 'md-badge' ? badgeContext(properties, platform, { children: sampleChildren(tag, policy) }) : tag === 'md-status-dot' ? nativeStatusDotContext(componentBody, platform) : ['md-meter', 'md-progress-indicator'].includes(tag) ? meterContext(componentBody, platform) : tag === 'md-skeleton' ? skeletonContext(componentBody, platform) : componentBody;
-  return { ...result, description: 'Render native content and sample data using the supported properties for this platform.', code: platform === 'swift' ? swiftExample(body) : androidExample(body, '', tag === 'md-badge' ? badgeImports : tag === 'md-status-dot' ? statusDotContextImports : ['md-meter', 'md-progress-indicator'].includes(tag) ? meterImports : tag === 'md-skeleton' ? skeletonImports : []), notes: ['Replace the sample content with application data. The generated property types may contain additional source fields that this native adapter does not implement.', ...(tag === 'md-meter' ? ['Leave formatOptions absent for a localized percentage of the range. An explicit empty object formats the clamped raw number; currency and unit options are evaluated by the native formatter. Invalid locale/options use the source raw-number fallback.'] : [])] };
+  const body = tag === 'awc-badge' ? badgeContext(properties, platform, { children: sampleChildren(tag, policy) }) : tag === 'awc-status-dot' ? nativeStatusDotContext(componentBody, platform) : ['awc-meter', 'awc-progress-indicator'].includes(tag) ? meterContext(componentBody, platform) : tag === 'awc-skeleton' ? skeletonContext(componentBody, platform) : componentBody;
+  return { ...result, description: 'Render native content and sample data using the supported properties for this platform.', code: platform === 'swift' ? swiftExample(body) : androidExample(body, '', tag === 'awc-badge' ? badgeImports : tag === 'awc-status-dot' ? statusDotContextImports : ['awc-meter', 'awc-progress-indicator'].includes(tag) ? meterImports : tag === 'awc-skeleton' ? skeletonImports : []), notes: ['Replace the sample content with application data. The generated property types may contain additional source fields that this native adapter does not implement.', ...(tag === 'awc-meter' ? ['Leave formatOptions absent for a localized percentage of the range. An explicit empty object formats the clamped raw number; currency and unit options are evaluated by the native formatter. Invalid locale/options use the source raw-number fallback.'] : [])] };
 }
 
 /** Shared color-token API; this does not claim a CSS-part-to-native mapping. */
@@ -2242,20 +2242,20 @@ export function nativeThemeExample(component = {}, platform) {
   const tag = component.tag ?? component.tagName;
   const policy = component.support[platform === 'swift' ? 'ios' : 'android'];
   const properties = sampleProperties(tag, policy);
-  if (tag === 'md-meter' && has(policy.properties, 'color')) properties.color = 'Brand';
+  if (tag === 'awc-meter' && has(policy.properties, 'color')) properties.color = 'Brand';
   if (Object.hasOwn(properties, 'open')) properties.open = false;
   const componentBody = componentCode(tag, properties, platform, { children: sampleChildren(tag, policy) });
-  const body = tag === 'md-badge' ? badgeContext(properties, platform, { children: sampleChildren(tag, policy) }) : tag === 'md-status-dot' ? nativeStatusDotContext(componentBody, platform) : ['md-meter', 'md-progress-indicator'].includes(tag) ? meterContext(componentBody, platform) : tag === 'md-skeleton' ? skeletonContext(componentBody, platform) : componentBody;
+  const body = tag === 'awc-badge' ? badgeContext(properties, platform, { children: sampleChildren(tag, policy) }) : tag === 'awc-status-dot' ? nativeStatusDotContext(componentBody, platform) : ['awc-meter', 'awc-progress-indicator'].includes(tag) ? meterContext(componentBody, platform) : tag === 'awc-skeleton' ? skeletonContext(componentBody, platform) : componentBody;
   const tokens = { '--md-sys-color-primary': '#006A6A', '--md-sys-color-on-primary': '#FFFFFF', '--md-sys-color-surface-container': '#E8F5F2', '--md-sys-color-on-surface': '#173B36',
-    ...(tag === 'md-meter' && has(policy.properties, 'color') ? { '--md-sys-color-Brand': '#006A6A80', '--md-sys-color-Brand-container': '#D0E8E5' } : {}) };
+    ...(tag === 'awc-meter' && has(policy.properties, 'color') ? { '--md-sys-color-Brand': '#006A6A80', '--md-sys-color-Brand-container': '#D0E8E5' } : {}) };
   const swiftTokens = `[${Object.entries(tokens).map(([key, value]) => `${literal(key, platform)}: ${literal(value, platform)}`).join(', ')}]`;
   const kotlinTokens = `mapOf(${Object.entries(tokens).map(([key, value]) => `${literal(key, platform)} to ${literal(value, platform)}`).join(', ')})`;
-  const menu = tag === 'md-fab-menu' && has(policy.properties, 'anchor') ? fabMenuExample(platform) : menuFamily(tag, policy) ? menuExample(platform) : null;
-  const menuFrame = `.frame(width: 360, height: ${tag === 'md-fab-menu' ? 246 : 480})`;
+  const menu = tag === 'awc-fab-menu' && has(policy.properties, 'anchor') ? fabMenuExample(platform) : menuFamily(tag, policy) ? menuExample(platform) : null;
+  const menuFrame = `.frame(width: 360, height: ${tag === 'awc-fab-menu' ? 246 : 480})`;
   return {
     title: `${platform === 'swift' ? 'SwiftUI' : 'Compose'} theme colors`, language: starter.language, status: 'native-equivalent',
     description: 'Set validated system color roles for theme-aware native controls in this subtree.',
-    code: menu ? (platform === 'swift' ? menu.code.replace(menuFrame, `${menuFrame}\n        .awcTheme(.generated(tokens: ${swiftTokens}))`) : menu.code.replace('AWCTheme {', `AWCTheme(tokenOverrides = ${kotlinTokens}) {`)) : platform === 'swift' ? swiftExample(`${body}\n.awcTheme(.generated(tokens: ${swiftTokens}))`) : androidExample(body, '', tag === 'md-badge' ? badgeImports : tag === 'md-status-dot' ? statusDotContextImports : ['md-meter', 'md-progress-indicator'].includes(tag) ? meterImports : tag === 'md-skeleton' ? skeletonImports : []).replace('AWCTheme {', `AWCTheme(tokenOverrides = ${kotlinTokens}) {`),
+    code: menu ? (platform === 'swift' ? menu.code.replace(menuFrame, `${menuFrame}\n        .awcTheme(.generated(tokens: ${swiftTokens}))`) : menu.code.replace('AWCTheme {', `AWCTheme(tokenOverrides = ${kotlinTokens}) {`)) : platform === 'swift' ? swiftExample(`${body}\n.awcTheme(.generated(tokens: ${swiftTokens}))`) : androidExample(body, '', tag === 'awc-badge' ? badgeImports : tag === 'awc-status-dot' ? statusDotContextImports : ['awc-meter', 'awc-progress-indicator'].includes(tag) ? meterImports : tag === 'awc-skeleton' ? skeletonImports : []).replace('AWCTheme {', `AWCTheme(tokenOverrides = ${kotlinTokens}) {`),
     notes: ['This is a native theme API, not a mapping of CSS parts or arbitrary CSS variables.', 'Validated --md-sys-color-* roles accept #RRGGBB and #RRGGBBAA. Role names are case-sensitive. Layout, typography, selector rules, CSS expressions and component-specific custom properties are not transported.', platform === 'swift' ? 'SwiftUI system controls can keep system-defined surfaces and metrics; use preferredColorScheme when choosing a fixed system appearance.' : 'Compose maps accepted roles into MaterialTheme. Individual controls may use different roles for selected, disabled and container states.', 'Use native layout/content APIs for dimensions and composition. Button also exposes its documented AWCButtonAppearance fields.'],
   };
 }
@@ -2284,58 +2284,58 @@ export function nativeApiExample(component = {}, kind, member, platform) {
   if (policy.status === 'missing-adapter') return { ...result, status: 'unsupported', description: `No ${target} adapter is available for ${tag}.` };
   if (kind === 'method') {
     if (nativeTooltipLifecycleSupported(component, platform) && ['show', 'hide'].includes(normalizedName)) return { ...result, ...tooltipExample(platform, { method: normalizedName }) };
-    if (tag === 'md-snackbar' && ['show', 'hide'].includes(normalizedName) && ['show', 'hide'].every(name => has(policy.methods, name) && !has(policy.unsupportedMethods, name))) return { ...result, ...snackbarExample(platform, { method: normalizedName }) };
-    if ((tag === 'md-menu' && ['show', 'close', 'whenClosed', 'reposition', 'getScrollViewport', 'setComboboxElement', 'setVirtualProvider'].includes(normalizedName) || tag === 'md-sub-menu-item' && normalizedName === 'collapse') && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, ...menuExample(platform, { method: normalizedName }) };
-    if (tag === 'md-fab-menu' && ['show', 'close', 'whenClosed'].includes(normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, ...fabMenuExample(platform, { method: normalizedName }) };
-    if (tag === 'md-fab' && normalizedName === 'setMenuIcon' && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, ...fabMethodExample(platform) };
-    if (tag === 'md-list' && ['activateNext', 'activatePrevious', 'selectItem', 'getSelectedIndices'].includes(normalizedName) || tag === 'md-list-item' && ['setFocus', 'focusItem', 'toggle', 'expand', 'collapse'].includes(normalizedName)) {
+    if (tag === 'awc-snackbar' && ['show', 'hide'].includes(normalizedName) && ['show', 'hide'].every(name => has(policy.methods, name) && !has(policy.unsupportedMethods, name))) return { ...result, ...snackbarExample(platform, { method: normalizedName }) };
+    if ((tag === 'awc-menu' && ['show', 'close', 'whenClosed', 'reposition', 'getScrollViewport', 'setComboboxElement', 'setVirtualProvider'].includes(normalizedName) || tag === 'awc-sub-menu-item' && normalizedName === 'collapse') && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, ...menuExample(platform, { method: normalizedName }) };
+    if (tag === 'awc-fab-menu' && ['show', 'close', 'whenClosed'].includes(normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, ...fabMenuExample(platform, { method: normalizedName }) };
+    if (tag === 'awc-fab' && normalizedName === 'setMenuIcon' && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, ...fabMethodExample(platform) };
+    if (tag === 'awc-list' && ['activateNext', 'activatePrevious', 'selectItem', 'getSelectedIndices'].includes(normalizedName) || tag === 'awc-list-item' && ['setFocus', 'focusItem', 'toggle', 'expand', 'collapse'].includes(normalizedName)) {
       if (has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...listMethodExample(tag, normalizedName, platform) };
     }
-    if (tag === 'md-transfer-list' && ['moveSelectedRight', 'moveSelectedLeft'].includes(normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...transferListMethodExample(normalizedName, platform) };
+    if (tag === 'awc-transfer-list' && ['moveSelectedRight', 'moveSelectedLeft'].includes(normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...transferListMethodExample(normalizedName, platform) };
     if (Object.hasOwn(modalTypes, tag) && ['show', 'close', 'whenClosed'].includes(normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...modalMethodExample(tag, normalizedName, platform, policy) };
-    if (tag === 'md-accordion-item' && ['toggle', 'focusHeader'].includes(normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...accordionMethodExample(normalizedName, platform) };
-    if (tag === 'md-navigation-bar' && ['select', 'focusTab'].includes(normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...navigationBarMethodExample(normalizedName, platform) };
-    if (tag === 'md-navigation-tab' && normalizedName === 'focusEl' && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...navigationTabMethodExample(platform) };
-    if (tag === 'md-tabs' && normalizedName === 'selectTab' && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...tabsMethodExample(platform) };
-    if (tag === 'md-breadcrumbs' && ['expand', 'collapse'].includes(normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...breadcrumbsMethodExample(normalizedName, platform) };
-    if (tag === 'md-date-picker' && (PICKER_ITEM_METHODS[tag].includes(normalizedName) || PICKER_VALIDITY_METHODS[tag].includes(normalizedName)) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...datePickerMethodExample(normalizedName, platform) };
+    if (tag === 'awc-accordion-item' && ['toggle', 'focusHeader'].includes(normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...accordionMethodExample(normalizedName, platform) };
+    if (tag === 'awc-navigation-bar' && ['select', 'focusTab'].includes(normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...navigationBarMethodExample(normalizedName, platform) };
+    if (tag === 'awc-navigation-tab' && normalizedName === 'focusEl' && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...navigationTabMethodExample(platform) };
+    if (tag === 'awc-tabs' && normalizedName === 'selectTab' && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...tabsMethodExample(platform) };
+    if (tag === 'awc-breadcrumbs' && ['expand', 'collapse'].includes(normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...breadcrumbsMethodExample(normalizedName, platform) };
+    if (tag === 'awc-date-picker' && (PICKER_ITEM_METHODS[tag].includes(normalizedName) || PICKER_VALIDITY_METHODS[tag].includes(normalizedName)) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...datePickerMethodExample(normalizedName, platform) };
     if ((PICKER_ITEM_METHODS[tag]?.includes(normalizedName) || PICKER_VALIDITY_METHODS[tag]?.includes(normalizedName)) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...pickerMethodExample(tag, normalizedName, platform) };
-    if (tag === 'md-ripple' && ['trigger', 'whenSettled'].includes(normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...rippleMethodExample(normalizedName, platform) };
+    if (tag === 'awc-ripple' && ['trigger', 'whenSettled'].includes(normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...rippleMethodExample(normalizedName, platform) };
     if (nativeRailMethod(tag, normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...railMethodExample(tag, normalizedName, platform) };
     if (nativeToolbarMethod(tag, normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...navMethodExample(tag, normalizedName, platform) };
     if (nativeChartMethod(tag, normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...chartMethodExample(tag, normalizedName, platform) };
     if (nativeTableMethod(tag, normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...tableMethodExample(tag, normalizedName, platform) };
     if (nativeSrMethod(tag, normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...srMethodExample(tag, normalizedName, platform) };
     if (nativeStepperMethod(tag, normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...stepperMethodExample(tag, normalizedName, platform) };
-    if (tag === 'md-otp-field' && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName) && Object.hasOwn(otpFieldMethodLabels, normalizedName)) return { ...result, status: 'supported', ...otpFieldMethodExample(normalizedName, platform) };
-    if (tag === 'md-autocomplete' && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName) && Object.hasOwn(autocompleteMethodLabels, normalizedName)) return { ...result, status: 'supported', ...autocompleteMethodExample(normalizedName, platform) };
-    if (tag === 'md-number-field' && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName) && Object.hasOwn(numberFieldMethodLabels, normalizedName)) return { ...result, status: 'supported', ...numberFieldMethodExample(normalizedName, platform) };
+    if (tag === 'awc-otp-field' && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName) && Object.hasOwn(otpFieldMethodLabels, normalizedName)) return { ...result, status: 'supported', ...otpFieldMethodExample(normalizedName, platform) };
+    if (tag === 'awc-autocomplete' && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName) && Object.hasOwn(autocompleteMethodLabels, normalizedName)) return { ...result, status: 'supported', ...autocompleteMethodExample(normalizedName, platform) };
+    if (tag === 'awc-number-field' && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName) && Object.hasOwn(numberFieldMethodLabels, normalizedName)) return { ...result, status: 'supported', ...numberFieldMethodExample(normalizedName, platform) };
     if (nativeSelectMethod(tag, normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...selectMethodExample(tag, normalizedName, platform) };
-    if (tag === 'md-text-field' && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName) && Object.hasOwn(textFieldMethodLabels, normalizedName)) return { ...result, status: 'supported', ...textFieldMethodExample(normalizedName, platform) };
-    if (tag === 'md-search' && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName) && Object.hasOwn(searchMethodLabels, normalizedName)) return { ...result, status: 'supported', ...searchMethodExample(normalizedName, platform) };
+    if (tag === 'awc-text-field' && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName) && Object.hasOwn(textFieldMethodLabels, normalizedName)) return { ...result, status: 'supported', ...textFieldMethodExample(normalizedName, platform) };
+    if (tag === 'awc-search' && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName) && Object.hasOwn(searchMethodLabels, normalizedName)) return { ...result, status: 'supported', ...searchMethodExample(normalizedName, platform) };
     if (nativeSelectionMethod(tag, normalizedName) && has(policy.methods, normalizedName) && !has(policy.unsupportedMethods, normalizedName)) return { ...result, status: 'supported', ...selectionMethodExample(tag, normalizedName, platform) };
     const alternative = methodAlternative(tag, normalizedName, policy);
     if (alternative) return { ...result, ...declarativeExample(component, normalizedName, platform, policy, alternative) };
     return { ...result, status: 'unsupported', description: `${normalizedName}() has no public ${target} method bridge.`, notes: ['The source JavaScript method and return type are Web-only. No callable native equivalent is documented for this operation.', 'Use supported native properties and host application APIs; do not call HTMLElement methods on the native component.'] };
   }
   if (kind === 'cssPart') {
-    if (tag === 'md-search' && policy.appearance && has(policy.visualParts, normalizedName)) { const example = searchPartExample(normalizedName, platform); if (example) return { ...result, ...example }; }
-    if (tag === 'md-otp-field' && policy.appearance && has(policy.visualParts, normalizedName)) { const example = otpFieldPartExample(normalizedName, platform); if (example) return { ...result, ...example }; }
-    if (tag === 'md-number-field' && policy.appearance && has(policy.visualParts, normalizedName)) { const example = numberFieldPartExample(normalizedName, platform); if (example) return { ...result, ...example }; }
-    if (tag === 'md-transfer-list' && policy.appearance && has(policy.visualParts, normalizedName)) { const example = transferListPartExample(normalizedName, platform); if (example) return { ...result, ...example }; }
-    if (tag === 'md-text-field' && policy.appearance && has(policy.visualParts, normalizedName)) { const example = textFieldPartExample(normalizedName, platform); if (example) return { ...result, ...example }; }
+    if (tag === 'awc-search' && policy.appearance && has(policy.visualParts, normalizedName)) { const example = searchPartExample(normalizedName, platform); if (example) return { ...result, ...example }; }
+    if (tag === 'awc-otp-field' && policy.appearance && has(policy.visualParts, normalizedName)) { const example = otpFieldPartExample(normalizedName, platform); if (example) return { ...result, ...example }; }
+    if (tag === 'awc-number-field' && policy.appearance && has(policy.visualParts, normalizedName)) { const example = numberFieldPartExample(normalizedName, platform); if (example) return { ...result, ...example }; }
+    if (tag === 'awc-transfer-list' && policy.appearance && has(policy.visualParts, normalizedName)) { const example = transferListPartExample(normalizedName, platform); if (example) return { ...result, ...example }; }
+    if (tag === 'awc-text-field' && policy.appearance && has(policy.visualParts, normalizedName)) { const example = textFieldPartExample(normalizedName, platform); if (example) return { ...result, ...example }; }
     if (Object.hasOwn(selectionPartValues, tag) && policy.appearance && has(policy.visualParts, normalizedName)) { const example = selectionPartExample(tag, normalizedName, platform); if (example) return { ...result, ...example }; }
-    if (tag === 'md-avatar' && policy.appearance && has(policy.visualParts, normalizedName)) { const example = avatarPartExample(normalizedName, platform); if (example) return { ...result, ...example }; }
-    if (['md-navigation-rail', 'md-navigation-rail-tab'].includes(tag) && policy.appearance && has(policy.visualParts, normalizedName)) return { ...result, ...railPartExample(tag, normalizedName, platform) };
-    if (tag === 'md-app-bar' && policy.appearance && has(policy.visualParts, normalizedName)) return { ...result, ...appBarPartExample(tag, normalizedName, platform) };
-    if (['md-list', 'md-list-item'].includes(tag) && policy.appearance && has(policy.visualParts, normalizedName)) return { ...result, ...listPartExample(tag, normalizedName, platform) };
-    if (['md-menu', 'md-menu-item', 'md-sub-menu-item'].includes(tag) && has(policy.visualParts, normalizedName)) return { ...result, ...menuPartExample(tag, normalizedName, platform) };
+    if (tag === 'awc-avatar' && policy.appearance && has(policy.visualParts, normalizedName)) { const example = avatarPartExample(normalizedName, platform); if (example) return { ...result, ...example }; }
+    if (['awc-navigation-rail', 'awc-navigation-rail-tab'].includes(tag) && policy.appearance && has(policy.visualParts, normalizedName)) return { ...result, ...railPartExample(tag, normalizedName, platform) };
+    if (tag === 'awc-app-bar' && policy.appearance && has(policy.visualParts, normalizedName)) return { ...result, ...appBarPartExample(tag, normalizedName, platform) };
+    if (['awc-list', 'awc-list-item'].includes(tag) && policy.appearance && has(policy.visualParts, normalizedName)) return { ...result, ...listPartExample(tag, normalizedName, platform) };
+    if (['awc-menu', 'awc-menu-item', 'awc-sub-menu-item'].includes(tag) && has(policy.visualParts, normalizedName)) return { ...result, ...menuPartExample(tag, normalizedName, platform) };
     if (Object.hasOwn(modalTypes, tag) && policy.appearance && has(policy.visualParts, normalizedName)) return { ...result, ...modalPartExample(tag, normalizedName, platform, policy) };
-    if ((Object.hasOwn(chartExampleProperties, tag) || tag === 'md-organization-chart' || Object.hasOwn(r5TablePrefix, tag)) && has(policy.visualParts, normalizedName)) return { ...result, ...r5PartExample(tag, normalizedName, platform) };
+    if ((Object.hasOwn(chartExampleProperties, tag) || tag === 'awc-organization-chart' || Object.hasOwn(r5TablePrefix, tag)) && has(policy.visualParts, normalizedName)) return { ...result, ...r5PartExample(tag, normalizedName, platform) };
     if (Object.hasOwn(faPartTypes, tag) && has(policy.visualParts, normalizedName)) { const example = faPartExample(tag, normalizedName, platform); if (example) return { ...result, ...example }; }
-    const accordionPart = ['md-accordion', 'md-accordion-item'].includes(tag) && policy.appearance ? accordionPartExample(tag, normalizedName, platform) : null;
-    if (accordionPart && (has(policy.visualParts, normalizedName) || tag === 'md-accordion' || ['chassis-handle', 'chassis-handle-bar'].includes(normalizedName))) return { ...result, ...accordionPart };
-    const example = ['md-button', 'md-icon-button', 'md-fab', 'md-fab-menu-item', 'md-divider', 'md-segmented-button', 'md-badge', 'md-split-button', 'md-loading-indicator', 'md-meter', 'md-progress-indicator', 'md-skeleton', 'md-snackbar', 'md-tooltip', 'md-card'].includes(tag) && doc.support.status === 'native-equivalent' ? appearanceExample(tag, normalizedName, platform, policy) : null;
+    const accordionPart = ['awc-accordion', 'awc-accordion-item'].includes(tag) && policy.appearance ? accordionPartExample(tag, normalizedName, platform) : null;
+    if (accordionPart && (has(policy.visualParts, normalizedName) || tag === 'awc-accordion' || ['chassis-handle', 'chassis-handle-bar'].includes(normalizedName))) return { ...result, ...accordionPart };
+    const example = ['awc-button', 'awc-icon-button', 'awc-fab', 'awc-fab-menu-item', 'awc-divider', 'awc-segmented-button', 'awc-badge', 'awc-split-button', 'awc-loading-indicator', 'awc-meter', 'awc-progress-indicator', 'awc-skeleton', 'awc-snackbar', 'awc-tooltip', 'awc-card'].includes(tag) && doc.support.status === 'native-equivalent' ? appearanceExample(tag, normalizedName, platform, policy) : null;
     if (example) return { ...result, ...example };
     const theme = nativeThemeExample(component, platform);
     return { ...result, code: theme.code, description: `The ${normalizedName} CSS part is a Web styling hook. ${theme.code ? 'The example customizes the surrounding native theme; it does not target this part.' : `No copyable ${target} appearance API is declared for this part.`}`, notes: ['Native views do not support CSS selectors or ::part().', ...(theme.code ? theme.notes : [])] };

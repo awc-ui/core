@@ -78,7 +78,7 @@ func awcChartAXDescriptor(kind: AWCChartKind, props: AWCChartProps, summary: Str
         let data = props.obj("data")?.array ?? []
         guard !data.isEmpty else { return nil }
         let names = data.enumerated().map { awcChartAXLabel($0.element, $0.offset) }
-        // a11y.ts buildDataTable for the pie (md-pie-chart.tsx rebuildA11yTable): category, value and share columns, titled by
+        // a11y.ts buildDataTable for the pie (awc-pie-chart.tsx rebuildA11yTable): category, value and share columns, titled by
         // `tableLabels` (Category / Value / Share).
         let values = data.map(awcChartAXValue), total = values.compactMap { $0 }.reduce(0, +)
         let value = awcChartAXTableLabel(props, "value") ?? "Value"
@@ -94,7 +94,7 @@ func awcChartAXDescriptor(kind: AWCChartKind, props: AWCChartProps, summary: Str
         let categories = (0..<length).map { i in i < axis.count ? awcChartAXLabel(axis[i], i) : String(i + 1) }
         // The category column: the x axis's label, else `tableLabels.x` (category data) / `tableLabels.index` (no x data); an
         // unlabelled series takes `tableLabels.series` (a11y.ts buildDataTable: X / # / Series).
-        // md-bar-chart has no `tableLabels` (its table keeps the defaults).
+        // awc-bar-chart has no `tableLabels` (its table keeps the defaults).
         func label(_ k: String) -> String? { kind == .bar ? nil : awcChartAXTableLabel(props, k) }
         let xLabel = props.obj("xAxis").flatMap { o -> String? in if case .string(let t) = o["label"], !t.isEmpty { return t }; return nil }
         let xTitle = xLabel ?? (axis.isEmpty ? label("index") ?? "#" : label("x") ?? "X")

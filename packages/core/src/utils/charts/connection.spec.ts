@@ -1,20 +1,20 @@
 import { newSpecPage } from '@stencil/core/testing';
-import { MdAreaChart } from '../../components/md-area-chart/md-area-chart';
-import { MdBarChart } from '../../components/md-bar-chart/md-bar-chart';
-import { MdLineChart } from '../../components/md-line-chart/md-line-chart';
-import { MdPieChart } from '../../components/md-pie-chart/md-pie-chart';
-import { MdSparkline } from '../../components/md-sparkline/md-sparkline';
-import { MdChartSeries } from '../../components/md-chart-series/md-chart-series';
-import { MdPieSlice } from '../../components/md-pie-slice/md-pie-slice';
-import { MdSparklinePoint } from '../../components/md-sparkline-point/md-sparkline-point';
+import { MdAreaChart } from '../../components/awc-area-chart/awc-area-chart';
+import { MdBarChart } from '../../components/awc-bar-chart/awc-bar-chart';
+import { MdLineChart } from '../../components/awc-line-chart/awc-line-chart';
+import { MdPieChart } from '../../components/awc-pie-chart/awc-pie-chart';
+import { MdSparkline } from '../../components/awc-sparkline/awc-sparkline';
+import { MdChartSeries } from '../../components/awc-chart-series/awc-chart-series';
+import { MdPieSlice } from '../../components/awc-pie-slice/awc-pie-slice';
+import { MdSparklinePoint } from '../../components/awc-sparkline-point/awc-sparkline-point';
 import { installCanvas } from './engine/test-utils/canvas-harness';
 
 const fixtures = [
-  { tag: 'md-area-chart', component: MdAreaChart },
-  { tag: 'md-bar-chart', component: MdBarChart },
-  { tag: 'md-line-chart', component: MdLineChart },
-  { tag: 'md-pie-chart', component: MdPieChart },
-  ...['line', 'area', 'bar'].map(variant => ({ tag: 'md-sparkline', component: MdSparkline, variant })),
+  { tag: 'awc-area-chart', component: MdAreaChart },
+  { tag: 'awc-bar-chart', component: MdBarChart },
+  { tag: 'awc-line-chart', component: MdLineChart },
+  { tag: 'awc-pie-chart', component: MdPieChart },
+  ...['line', 'area', 'bar'].map(variant => ({ tag: 'awc-sparkline', component: MdSparkline, variant })),
 ];
 
 describe.each(fixtures)('$tag $variant connection data', fixture => {
@@ -29,13 +29,13 @@ describe.each(fixtures)('$tag $variant connection data', fixture => {
   });
 
   async function create(fallback = false) {
-    const pie = fixture.tag === 'md-pie-chart';
-    const spark = fixture.tag === 'md-sparkline';
+    const pie = fixture.tag === 'awc-pie-chart';
+    const spark = fixture.tag === 'awc-sparkline';
     const children = pie
-      ? '<md-pie-slice label="A" value="4"><md-pie-slice label="Nested" value="2"></md-pie-slice></md-pie-slice><md-pie-slice label="B" value="6"></md-pie-slice>'
+      ? '<awc-pie-slice label="A" value="4"><awc-pie-slice label="Nested" value="2"></awc-pie-slice></awc-pie-slice><awc-pie-slice label="B" value="6"></awc-pie-slice>'
       : spark
-        ? '<md-sparkline-point label="A" value="2"></md-sparkline-point><md-sparkline-point label="B" value="4"></md-sparkline-point>'
-        : '<md-chart-series label="A" data="[2,4,3]"></md-chart-series><md-chart-series label="B" data="[1,3,2]"></md-chart-series>';
+        ? '<awc-sparkline-point label="A" value="2"></awc-sparkline-point><awc-sparkline-point label="B" value="4"></awc-sparkline-point>'
+        : '<awc-chart-series label="A" data="[2,4,3]"></awc-chart-series><awc-chart-series label="B" data="[1,3,2]"></awc-chart-series>';
     const page = await newSpecPage({ components: [fixture.component, MdChartSeries, MdPieSlice, MdSparklinePoint], html: '' });
     const ready = jest.fn();
     page.doc.addEventListener('mdReady', ready);

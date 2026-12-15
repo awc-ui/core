@@ -3,7 +3,7 @@ import SwiftUI
 private struct AWCButtonFocusGroupKey: EnvironmentKey { static let defaultValue: AWCButtonFocusGroup? = nil }
 private struct AWCNativeFocusChangedKey: EnvironmentKey { static let defaultValue: ((String, Bool) -> Void)? = nil }
 private struct AWCGridCellContextKey: EnvironmentKey { static let defaultValue: AWCGridCellContext? = nil }
-/// A key at a control inside a composite, before the control's own handling (md-date-picker: the source's panel-level
+/// A key at a control inside a composite, before the control's own handling (awc-date-picker: the source's panel-level
 /// keydown listener routes the calendar, year-grid and menu keys): the Web key name and its modifiers.
 public struct AWCCompositeKey: Equatable, Sendable {
     public let key: String
@@ -58,9 +58,9 @@ struct AWCNativeFocusConfiguration {
     var inert = false
     /// Keys a composite takes before this control (`awcNativeKeyInterceptor`): true when handled.
     var intercept: ((String, Bool) -> Bool)? = nil
-    /// md-tab: the accessibility element of the panel it controls (Web aria-controls; macOS AXLinkedUIElements).
+    /// awc-tab: the accessibility element of the panel it controls (Web aria-controls; macOS AXLinkedUIElements).
     var controls: (() -> AnyObject?)? = nil
-    /// Called with the native focus surface on every update (md-tab-panel registers its surface for its tab's link).
+    /// Called with the native focus surface on every update (awc-tab-panel registers its surface for its tab's link).
     var registerView: ((AnyObject) -> Void)? = nil
     /// Web aria-grabbed (macOS AXGrabbed, as Chrome reports it); nil when the source sets none.
     var grabbed: Bool? = nil
@@ -76,7 +76,7 @@ struct AWCNativeFocusConfiguration {
 import AppKit
 
 /// An owner-supplied accessibility encoding for a focus surface (macOS): a composite whose element role SwiftUI cannot
-/// express gives its focus surface that role, name, state and children (md-table: a focusable row is the AXRow listing its cells).
+/// express gives its focus surface that role, name, state and children (awc-table: a focusable row is the AXRow listing its cells).
 struct AWCFocusAccessibilityOverride {
     var role: NSAccessibility.Role
     var label: String
@@ -282,7 +282,7 @@ final class AWCNativeButtonFocusView: UIView, UIAccessibilityContainerDataTableC
     var configuration: AWCNativeFocusConfiguration?
     /// The enclosing owner's fallback for unused ArrowLeft / ArrowRight (environment `awcUnhandledArrow`).
     var awcUnhandledArrow: ((String) -> Bool)?
-    /// An owner's data-table position for this surface (md-table: the cell holding it), over the configuration's.
+    /// An owner's data-table position for this surface (awc-table: the cell holding it), over the configuration's.
     var awcCellOverride: AWCGridCellContext?
     /// Its bridge's place in document order (Tab order, NativeDocumentOrder.swift).
     var documentToken: AWCDocumentToken?
@@ -334,7 +334,7 @@ final class AWCNativeButtonFocusView: UIView, UIAccessibilityContainerDataTableC
     override func point(inside point: CGPoint, with event: UIEvent?) -> Bool { AWCTouchPressRouter.probes(self) && bounds.contains(point) }
     override func didMoveToWindow() { super.didMoveToWindow(); if let window { AWCTouchPressRouter.install(in: window) } }
     /// AWCFocusHolder: the focus view that holds first responder status. UIKit's own "promote the view that was first responder" pass
-    /// (run when SwiftUI re-enables a disabled view that still held it, md-table-pagination last-button after click-last) must not take
+    /// (run when SwiftUI re-enables a disabled view that still held it, awc-table-pagination last-button after click-last) must not take
     /// it back from the view the user moved to; only an explicit request (`requestNativeFocus`) or the focus system moves it.
     private static weak var awcFocusHolder: AWCNativeButtonFocusView?
     private var focusSystemUpdate = false
@@ -456,7 +456,7 @@ struct AWCNativeButtonFocusSurface: UIViewRepresentable {
         // A switch is a toggle button whose value is 1/0 (SwiftUI Toggle); other selected controls carry the selected trait.
         if configuration.policy.role == .switch || configuration.policy.toggle { traits.insert(.toggleButton) } else if configuration.policy.selected { traits.insert(.selected) }; if configuration.policy.activationBlocked { traits.insert(.notEnabled) }
         if configuration.heading { traits.insert(.header) }
-        // md-tab-panel's Tab stop (gate-7 R6-20) is a focusable container, not a control: no button trait, the semantic-group
+        // awc-tab-panel's Tab stop (gate-7 R6-20) is a focusable container, not a control: no button trait, the semantic-group
         // container type and the panel's name (UIKit has no tab-panel role; the SwiftUI group stays the panel's element).
         if configuration.policy.role == .tabpanel { traits = [] }
         view.accessibilityTraits = traits

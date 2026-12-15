@@ -1,0 +1,714 @@
+{
+  "tag": "awc-transfer-list",
+  "className": "MdTransferList",
+  "properties": [
+    {
+      "name": "items",
+      "type": "MdTransferListItem[] | string",
+      "default": "[]",
+      "defaultValue": [],
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "items",
+      "optional": false,
+      "description": "The full item pool — both columns are derived from it.\n\nAccepts the array (property) or a **JSON string** (attribute), so a\nplain-HTML page can declare its data inline instead of reaching for a\nscript. Malformed JSON degrades to an empty list with a console warning."
+    },
+    {
+      "name": "value",
+      "type": "string[]",
+      "default": "[]",
+      "defaultValue": [],
+      "options": [],
+      "mutable": true,
+      "reflect": false,
+      "attribute": "value",
+      "optional": false,
+      "description": "Values currently in the *target* (right) column."
+    },
+    {
+      "name": "sourceTitle",
+      "type": "string",
+      "default": "'Choices'",
+      "defaultValue": "Choices",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "source-title",
+      "optional": false,
+      "description": "Title for the source side."
+    },
+    {
+      "name": "targetTitle",
+      "type": "string",
+      "default": "'Chosen'",
+      "defaultValue": "Chosen",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "target-title",
+      "optional": false,
+      "description": "Title for the target side."
+    },
+    {
+      "name": "searchable",
+      "type": "boolean",
+      "default": "true",
+      "defaultValue": true,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "searchable",
+      "optional": false,
+      "description": "Render search inputs above each list."
+    },
+    {
+      "name": "sourceSearchPlaceholder",
+      "type": "string",
+      "default": "'Search choices'",
+      "defaultValue": "Search choices",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "source-search-placeholder",
+      "optional": false,
+      "description": "Source-side search placeholder."
+    },
+    {
+      "name": "targetSearchPlaceholder",
+      "type": "string",
+      "default": "'Search chosen'",
+      "defaultValue": "Search chosen",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "target-search-placeholder",
+      "optional": false,
+      "description": "Target-side search placeholder."
+    },
+    {
+      "name": "showSelectAll",
+      "type": "boolean",
+      "default": "true",
+      "defaultValue": true,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "show-select-all",
+      "optional": false,
+      "description": "Show the \"select all\" select-all checkbox in each header."
+    },
+    {
+      "name": "searchIcon",
+      "type": "string",
+      "default": "'search'",
+      "defaultValue": "search",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "search-icon",
+      "optional": false,
+      "description": "Material Symbols glyph for the search fields' leading icon ('' = none)."
+    },
+    {
+      "name": "moveRightIcon",
+      "type": "string",
+      "default": "'chevron_right'",
+      "defaultValue": "chevron_right",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "move-right-icon",
+      "optional": false,
+      "description": "Material Symbols glyph for the \"move selected to target\" (>) button."
+    },
+    {
+      "name": "moveLeftIcon",
+      "type": "string",
+      "default": "'chevron_left'",
+      "defaultValue": "chevron_left",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "move-left-icon",
+      "optional": false,
+      "description": "Material Symbols glyph for the \"move selected to source\" (<) button."
+    },
+    {
+      "name": "moveAllRightIcon",
+      "type": "string",
+      "default": "'keyboard_double_arrow_right'",
+      "defaultValue": "keyboard_double_arrow_right",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "move-all-right-icon",
+      "optional": false,
+      "description": "Material Symbols glyph for the \"move all to target\" (>>) button."
+    },
+    {
+      "name": "moveAllLeftIcon",
+      "type": "string",
+      "default": "'keyboard_double_arrow_left'",
+      "defaultValue": "keyboard_double_arrow_left",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "move-all-left-icon",
+      "optional": false,
+      "description": "Material Symbols glyph for the \"move all to source\" (<<) button."
+    },
+    {
+      "name": "emptyIcon",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "empty-icon",
+      "optional": false,
+      "description": "Optional Material Symbols glyph shown above the empty-state text."
+    },
+    {
+      "name": "emptyText",
+      "type": "string",
+      "default": "'No items'",
+      "defaultValue": "No items",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "empty-text",
+      "optional": false,
+      "description": "Empty-state text (localisable)."
+    },
+    {
+      "name": "countTemplate",
+      "type": "string",
+      "default": "'{checked}/{total} selected'",
+      "defaultValue": "{checked}/{total} selected",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "count-template",
+      "optional": false,
+      "description": "Template for the header count pill (localisable). `{checked}` and\n`{total}` are replaced with the live numbers."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Density scale: 0 (default), -1, -2, -3, -4. Passed to the search text field."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "disabled",
+      "optional": false,
+      "description": "Disable the entire control."
+    },
+    {
+      "name": "singleStepOnly",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "single-step-only",
+      "optional": false,
+      "description": "Show only the >/< buttons (drop >>/<< \"move all\")."
+    },
+    {
+      "name": "moveRightLabel",
+      "type": "string",
+      "default": "'Move selected to target'",
+      "defaultValue": "Move selected to target",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "move-right-label",
+      "optional": false,
+      "description": "Accessible label for the > button (localisable). NB: deliberately NOT an\n`aria-*`-prefixed attribute — a custom attribute in the aria namespace is\ninvalid ARIA (axe aria-valid-attr)."
+    },
+    {
+      "name": "moveLeftLabel",
+      "type": "string",
+      "default": "'Move selected to source'",
+      "defaultValue": "Move selected to source",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "move-left-label",
+      "optional": false,
+      "description": "Accessible label for the < button (localisable)."
+    },
+    {
+      "name": "moveAllRightLabel",
+      "type": "string",
+      "default": "'Move all to target'",
+      "defaultValue": "Move all to target",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "move-all-right-label",
+      "optional": false,
+      "description": "Accessible label for the >> button (localisable)."
+    },
+    {
+      "name": "moveAllLeftLabel",
+      "type": "string",
+      "default": "'Move all to source'",
+      "defaultValue": "Move all to source",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "move-all-left-label",
+      "optional": false,
+      "description": "Accessible label for the << button (localisable)."
+    }
+  ],
+  "state": [
+    {
+      "name": "sourceChecked",
+      "type": "Set<string>",
+      "initializer": "new Set()"
+    },
+    {
+      "name": "targetChecked",
+      "type": "Set<string>",
+      "initializer": "new Set()"
+    },
+    {
+      "name": "sourceQuery",
+      "type": "string",
+      "initializer": "''"
+    },
+    {
+      "name": "targetQuery",
+      "type": "string",
+      "initializer": "''"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdChange",
+      "detail": "string[]",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdMove",
+      "detail": "{\n    direction: 'left' | 'right';\n    moved: string[];\n    target: string[];\n  }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [
+    {
+      "name": "moveSelectedRight",
+      "parameters": [],
+      "returnType": "inferred"
+    },
+    {
+      "name": "moveSelectedLeft",
+      "parameters": [],
+      "returnType": "inferred"
+    }
+  ],
+  "slots": [],
+  "cssParts": [
+    {
+      "name": "header",
+      "description": "Header bar"
+    },
+    {
+      "name": "header-title",
+      "description": "Header title cluster"
+    },
+    {
+      "name": "count",
+      "description": "\"{n}/{total} selected\" pill"
+    },
+    {
+      "name": "search",
+      "description": "Search field per side"
+    },
+    {
+      "name": "empty",
+      "description": "Empty-state message"
+    },
+    {
+      "name": "empty-icon",
+      "description": "Optional empty-state glyph (via `empty-icon` prop)"
+    },
+    {
+      "name": "list",
+      "description": "The <ul> listbox per side"
+    },
+    {
+      "name": "item",
+      "description": "Each <li> row"
+    },
+    {
+      "name": "controls",
+      "description": "Centre column with move buttons"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-transfer-list-width",
+      "description": "Explicit inline-size (default: auto; 100% supported)"
+    },
+    {
+      "name": "--md-transfer-list-min-width",
+      "description": "Minimum inline-size"
+    },
+    {
+      "name": "--md-transfer-list-max-width",
+      "description": "Maximum inline-size"
+    },
+    {
+      "name": "--md-transfer-list-height",
+      "description": "Explicit block-size (default: auto; 100% supported —"
+    },
+    {
+      "name": "--md-transfer-list-min-height",
+      "description": "Minimum block-size"
+    },
+    {
+      "name": "--md-transfer-list-max-height",
+      "description": "Maximum block-size"
+    },
+    {
+      "name": "--md-transfer-list-column-min-width",
+      "description": "Min-width of each column"
+    },
+    {
+      "name": "--md-transfer-list-column-max-block",
+      "description": "Max-height of each column (default 360px,"
+    },
+    {
+      "name": "--md-transfer-list-container-shape",
+      "description": "Container corner radius"
+    },
+    {
+      "name": "--md-transfer-list-container-color",
+      "description": "Column background"
+    },
+    {
+      "name": "--md-transfer-list-header-color",
+      "description": "Header background"
+    },
+    {
+      "name": "--md-transfer-list-header-text-color",
+      "description": "Header text color"
+    },
+    {
+      "name": "--md-transfer-list-item-inset",
+      "description": "Row plate inset from the panel edge"
+    },
+    {
+      "name": "--md-transfer-list-item-padding",
+      "description": "Padding of each row (derived from"
+    },
+    {
+      "name": "--md-transfer-list-item-gap",
+      "description": "Gap between checkbox and label"
+    },
+    {
+      "name": "--md-transfer-list-divider-color",
+      "description": "Divider color"
+    },
+    {
+      "name": "--md-transfer-list-controls-gap",
+      "description": "Gap between controls buttons"
+    },
+    {
+      "name": "--md-transfer-list-empty-icon-size",
+      "description": "Empty-state icon size (default 32px,"
+    },
+    {
+      "name": "--md-transfer-list-control-size"
+    },
+    {
+      "name": "--md-transfer-list-control-icon-size"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-transfer-list': true,\n          'md-transfer-list--disabled': this.disabled,\n        }"
+      },
+      {
+        "name": "role",
+        "value": "group"
+      },
+      {
+        "name": "aria-disabled",
+        "value": "this.disabled ? 'true' : 'false'"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "this.renderColumn('source')"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "this.renderControls()"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "this.renderColumn('target')"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 43
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/awc-transfer-list/awc-transfer-list.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "ea9bd1976073b925390640e9e5cfabf908a9c3d2f1d85230fc34b3f47eb28c03"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Transfer List",
+  "category": "Selection",
+  "parent": null,
+  "description": "A dual-list selector. Two columns — source and target — with per-side search, select-all headers, checkbox rows, and four movers between them. The value prop is the set of item values currently in the target column.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/awc-transfer-list.json",
+  "sources": {
+    "stencil": "packages/core/src/components/awc-transfer-list/awc-transfer-list.tsx",
+    "css": "packages/core/src/components/awc-transfer-list/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "items",
+        "value",
+        "sourceTitle",
+        "targetTitle",
+        "searchable",
+        "sourceSearchPlaceholder",
+        "targetSearchPlaceholder",
+        "showSelectAll",
+        "searchIcon",
+        "moveRightIcon",
+        "moveLeftIcon",
+        "moveAllRightIcon",
+        "moveAllLeftIcon",
+        "emptyIcon",
+        "emptyText",
+        "countTemplate",
+        "density",
+        "disabled",
+        "singleStepOnly",
+        "moveRightLabel",
+        "moveLeftLabel",
+        "moveAllRightLabel",
+        "moveAllLeftLabel"
+      ],
+      "events": [
+        "mdChange",
+        "mdMove"
+      ],
+      "methods": [
+        "moveSelectedRight",
+        "moveSelectedLeft"
+      ],
+      "slots": [],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native transfer list: all 24 properties (items as an array or its JSON string, controlled value, titles, searchable with placeholders and icon, select-all with its label template, the four movers' icons and labels, the empty state's icon and text, the count template, density, disabled, single-step-only), both events (mdChange string[], mdMove {direction, moved, target}) and both methods (moveSelectedRight/moveSelectedLeft through AWCTransferListController), with the twenty --md-transfer-list-* hooks as a typed appearance API (item padding as the CSS padding shorthand's physical sides). The host attributes full-width/full-height are read as the fullWidth/fullHeight properties, as on awc-card.",
+        "Layout is the source's CSS grid: 1fr auto 1fr with the gap, a minmax(0, 1fr) row that is the host's block size, searchable columns at the definite 360px cap (or the height hook; 100% with full-height) overflowing a shorter row, the others stretched up to the cap, the movers stretched to the row; the stacked layout at a viewport of 640 or less with rotated movers; RTL mirrors the movers. The count pill uses Roboto advances with the 0.4px letter spacing.",
+        "Interaction as in the source: a row click or Space/Enter toggles its check (checks per side in check order, dropped when a controlled value or items change takes the item away), select-all of the visible enabled rows, per-side search over label and description, movers on the visible enabled checked rows; a press focuses the row without the ring (Chrome's :focus-visible), keys show it; the row checkbox is inert (out of the focus order, presses go to the row); a disabled list keeps its scroll region focusable.",
+        "Motion: row backgrounds transition 100 ms ease in premultiplied Oklab (CSS colour interpolation), starting at the frame the change renders; the awc-ripple wave paints under the row's checkbox; reduced motion removes the transition.",
+        "Typed ::part() targets (AWCTransferListPartAppearance, one AWCTransferListPartStyle per part): column and, per side, column-source / column-target (background, border colour, corner radius; a side's values over column's), header (background, the divider under it), header-title (background), count (background, text colour, corner radius), search (background of the field's padded box), list (background), item (background, which replaces the hover / checked / focus layers as a ::part() declaration does; corner radius of the row, its focus ring and ripple), empty (background, text and icon colour), empty-icon (colour, size, opacity), controls (background). Part values come from the outer tree, so they win over the hooks and every state rule. Verified against Chrome 153's ::part() cases (web-oracle/parts.json)."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "column",
+        "column-source",
+        "column-target",
+        "header",
+        "header-title",
+        "count",
+        "search",
+        "list",
+        "item",
+        "empty",
+        "empty-icon",
+        "controls"
+      ],
+      "appearance": {
+        "api": ".awcTransferListAppearance(AWCTransferListAppearance)",
+        "fields": [
+          "width",
+          "minWidth",
+          "maxWidth",
+          "height",
+          "minHeight",
+          "maxHeight",
+          "columnMinWidth",
+          "columnMaxBlock",
+          "containerShape",
+          "containerColor",
+          "headerColor",
+          "headerTextColor",
+          "itemInset",
+          "itemPadding",
+          "itemGap",
+          "dividerColor",
+          "controlsGap",
+          "emptyIconSize",
+          "controlSize",
+          "controlIconSize"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "items",
+        "value",
+        "sourceTitle",
+        "targetTitle",
+        "searchable",
+        "sourceSearchPlaceholder",
+        "targetSearchPlaceholder",
+        "showSelectAll",
+        "searchIcon",
+        "moveRightIcon",
+        "moveLeftIcon",
+        "moveAllRightIcon",
+        "moveAllLeftIcon",
+        "emptyIcon",
+        "emptyText",
+        "countTemplate",
+        "density",
+        "disabled",
+        "singleStepOnly",
+        "moveRightLabel",
+        "moveLeftLabel",
+        "moveAllRightLabel",
+        "moveAllLeftLabel"
+      ],
+      "events": [
+        "mdChange",
+        "mdMove"
+      ],
+      "methods": [
+        "moveSelectedRight",
+        "moveSelectedLeft"
+      ],
+      "slots": [],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native transfer list: all 24 properties (items as an array or its JSON string, controlled value, titles, searchable with placeholders and icon, select-all with its label template, the four movers' icons and labels, the empty state's icon and text, the count template, density, disabled, single-step-only), both events (mdChange string[], mdMove {direction, moved, target}) and both methods (moveSelectedRight/moveSelectedLeft through AWCTransferListController), with the twenty --md-transfer-list-* hooks as a typed appearance API (item padding as the CSS padding shorthand's physical sides). The host attributes full-width/full-height are read as the fullWidth/fullHeight properties, as on awc-card.",
+        "Layout is the source's CSS grid: 1fr auto 1fr with the gap, a minmax(0, 1fr) row that is the host's block size, searchable columns at the definite 360px cap (or the height hook; 100% with full-height) overflowing a shorter row, the others stretched up to the cap, the movers stretched to the row; the stacked layout at a viewport of 640 or less with rotated movers; RTL mirrors the movers. The count pill uses Roboto advances with the 0.4px letter spacing.",
+        "Interaction as in the source: a row click or Space/Enter toggles its check (checks per side in check order, dropped when a controlled value or items change takes the item away), select-all of the visible enabled rows, per-side search over label and description, movers on the visible enabled checked rows; a press focuses the row without the ring (Chrome's :focus-visible), keys show it; the row checkbox is inert (out of the focus order, presses go to the row); a disabled list keeps its scroll region focusable.",
+        "Motion: row backgrounds transition 100 ms ease in premultiplied Oklab (CSS colour interpolation), starting at the frame the change renders; the awc-ripple wave paints under the row's checkbox; reduced motion removes the transition.",
+        "Typed ::part() targets (AWCTransferListPartAppearance, one AWCTransferListPartStyle per part): column and, per side, column-source / column-target (background, border colour, corner radius; a side's values over column's), header (background, the divider under it), header-title (background), count (background, text colour, corner radius), search (background of the field's padded box), list (background), item (background, which replaces the hover / checked / focus layers as a ::part() declaration does; corner radius of the row, its focus ring and ripple), empty (background, text and icon colour), empty-icon (colour, size, opacity), controls (background). Part values come from the outer tree, so they win over the hooks and every state rule. Verified against Chrome 153's ::part() cases (web-oracle/parts.json)."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "column",
+        "column-source",
+        "column-target",
+        "header",
+        "header-title",
+        "count",
+        "search",
+        "list",
+        "item",
+        "empty",
+        "empty-icon",
+        "controls"
+      ],
+      "appearance": {
+        "api": "AWCTransferListAppearanceScope(AWCTransferListAppearance)",
+        "fields": [
+          "width",
+          "minWidth",
+          "maxWidth",
+          "height",
+          "minHeight",
+          "maxHeight",
+          "columnMinWidth",
+          "columnMaxBlock",
+          "containerShape",
+          "containerColor",
+          "headerColor",
+          "headerTextColor",
+          "itemInset",
+          "itemPadding",
+          "itemGap",
+          "dividerColor",
+          "controlsGap",
+          "emptyIconSize",
+          "controlSize",
+          "controlIconSize"
+        ]
+      }
+    }
+  }
+}

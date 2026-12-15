@@ -50,7 +50,7 @@ public sealed partial class MdColorPicker : global::Awc.Blazor.Components.MdInpu
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-color-picker";
+    internal override string InteractiveOnlyTag => "awc-color-picker";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json, bool error, string errorText)
     {

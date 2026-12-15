@@ -6,7 +6,7 @@
  * exercised on day one, and each screen agent then deletes exactly one import
  * and one element.
  *
- * `md-skeleton` rather than a paragraph of grey text, because a skeleton is
+ * `awc-skeleton` rather than a paragraph of grey text, because a skeleton is
  * what the library ships for "this is content-shaped and not here yet" — and
  * because it makes the unfinished state obvious in a screenshot instead of
  * looking like a rendering bug.
@@ -21,20 +21,20 @@ export function PlaceholderBody() {
     <Panel title={t('wealth.empty.generic')} subtitle={t('wealth.screen.placeholder')}>
       <div className="stack">
         {/*
-          `announce={false}` on both: `md-skeleton` is a live region by default,
+          `announce={false}` on both: `awc-skeleton` is a live region by default,
           and this is not loading — nothing is on its way. Announcing "Loading"
           for a screen that is simply unbuilt would be a lie told politely.
           `aria-label` is localised because the component's default is the
           English word.
         */}
-        <md-skeleton
+        <awc-skeleton
           variant="rectangular"
           height="180px"
           full-width
           announce={false}
           aria-label={t('wealth.screen.placeholder')}
         />
-        <md-skeleton
+        <awc-skeleton
           variant="text"
           lines="3"
           full-width

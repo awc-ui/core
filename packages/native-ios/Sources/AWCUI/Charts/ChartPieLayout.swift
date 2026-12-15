@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of engine/pie-layout.ts plus md-pie-chart's spec building (flatten, harmonic palette).
+// Port of engine/pie-layout.ts plus awc-pie-chart's spec building (flatten, harmonic palette).
 
 struct AWCChartPieDatum {
     var label: String; var value: Double; var color: String; var hidden = false; var selected: Bool? = nil; var selectT: Double? = nil
@@ -295,7 +295,7 @@ func awcChartMirrorLegend(_ pos: String) -> String {
     ["left": "right", "right": "left", "top-start": "top-end", "top-end": "top-start", "bottom-start": "bottom-end", "bottom-end": "bottom-start"][pos] ?? pos
 }
 
-/// md-pie-chart `buildSpec` + `flatten`.
+/// awc-pie-chart `buildSpec` + `flatten`.
 func awcChartBuildPieSpec(_ input: AWCChartCartesianInput, theme t: AWCChartTheme, rtl: Bool) -> AWCChartPieSpec {
     let pr = input.props
     let dataValues = pr.obj("data")?.array ?? []

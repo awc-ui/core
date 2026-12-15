@@ -34,7 +34,7 @@ scenario('Experimental MdNumberField localizes the editor while keeping an invar
     for (const [locale, value] of [['de-DE', 2.5], ['cs-CZ', 3.5], ['ar-SA', 4.5]]) {
       const language = page.getByLabel('Display language');
       await language.selectOption(locale);
-      await expect(page.locator('md-number-field')).toHaveJSProperty('locale', locale);
+      await expect(page.locator('awc-number-field')).toHaveJSProperty('locale', locale);
       const formatted = new Intl.NumberFormat(locale, { useGrouping: false }).format(value);
       await input.fill(formatted);
       await input.press('Tab');
@@ -66,7 +66,7 @@ scenario('Experimental MdNumberField keeps a selected range across a managed loc
     // Change the managed parameter without pulling focus from the editor.
     // Start the selection before formatting writes the replacement text.
     await changeLanguageWithoutBlur(page, 'ar-SA');
-    await expect(page.locator('md-number-field')).toHaveJSProperty('locale', 'ar-SA');
+    await expect(page.locator('awc-number-field')).toHaveJSProperty('locale', 'ar-SA');
     const beforeTyping = await readEditorAfterRender(input);
 
     await page.keyboard.insertText('٤٫٥');
@@ -80,7 +80,7 @@ scenario('Experimental MdNumberField keeps a selected range across a managed loc
       editor.setSelectionRange(1, 1);
     });
     await changeLanguageWithoutBlur(page, 'de-DE');
-    await expect(page.locator('md-number-field')).toHaveJSProperty('locale', 'de-DE');
+    await expect(page.locator('awc-number-field')).toHaveJSProperty('locale', 'de-DE');
     expect(await readEditorAfterRender(input)).toMatchObject({ value: '4,5', start: 1, end: 1 });
   } finally { await page.close(); }
 });
@@ -98,7 +98,7 @@ scenario('Experimental MdNumberField leaves a composing editor alone across a lo
       editor.dispatchEvent(new InputEvent('input', { ...options, isComposing: true, inputType: 'insertCompositionText' }));
     });
     await changeLanguageWithoutBlur(page, 'ar-SA');
-    await expect(page.locator('md-number-field')).toHaveJSProperty('locale', 'ar-SA');
+    await expect(page.locator('awc-number-field')).toHaveJSProperty('locale', 'ar-SA');
     expect(await readEditorAfterRender(input)).toMatchObject({ value: '7,' });
     await expect(page.getByTestId('target-model')).toHaveText('1.5');
 
@@ -123,7 +123,7 @@ scenario('Experimental MdNumberField flushes a focused localized draft before Se
     await expect(editor).toBeFocused();
     await expect(page.getByTestId('target-model')).toHaveText('1.5');
     const before = transport.measure();
-    await editor.evaluate(() => document.querySelector('md-number-field').closest('form').requestSubmit());
+    await editor.evaluate(() => document.querySelector('awc-number-field').closest('form').requestSubmit());
     await expect(page.getByTestId('target-saved')).toHaveText('7.5');
     transport.assertUsed(before);
   } finally {
@@ -139,7 +139,7 @@ for (const pendingRender of [false, true]) {
     try {
       await open(page);
       const control = slider(page);
-      const surface = await page.locator('md-slider [part="surface"]').first().boundingBox();
+      const surface = await page.locator('awc-slider [part="surface"]').first().boundingBox();
       expect(surface).not.toBeNull();
       const y = surface.y + surface.height / 2;
       await page.mouse.move(surface.x + surface.width / 2, y);
@@ -212,13 +212,13 @@ for (const pendingRender of [false, true]) {
 
 scenario('Experimental numeric controls isolate a delayed NumberField and retain its newest locale', engines, async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 402, height: 850 } });
-  const entry = /\/core\/components\/md-number-field(?:[.][^/.]+)?[.]js$/;
+  const entry = /\/core\/components\/awc-number-field(?:[.][^/.]+)?[.]js$/;
   const release = Promise.withResolvers();
   try {
     await page.addInitScript(() => {
       const sample = () => {
-        const host = document.querySelector('md-number-field');
-        const field = host?.shadowRoot?.querySelector('md-text-field');
+        const host = document.querySelector('awc-number-field');
+        const field = host?.shadowRoot?.querySelector('awc-text-field');
         const input = field?.shadowRoot?.querySelector('input');
         if (!input || host.inert || getComputedStyle(input).visibility !== 'visible' ||
             !input.getBoundingClientRect().width) {
@@ -256,7 +256,7 @@ scenario('Experimental MdSlider aligns a changed step and restores native form d
   try {
     await open(page);
     const volume = slider(page);
-    const formData = key => page.locator('md-slider').first().evaluate(
+    const formData = key => page.locator('awc-slider').first().evaluate(
       (host, name) => new FormData(host.closest('form')).get(name), key);
     await press(page, 'Use step of three');
     await expect(volume).toHaveAttribute('aria-valuenow', '6');
@@ -284,7 +284,7 @@ scenario('Experimental MdSlider stops a captured drag when its fieldset becomes 
   try {
     await open(page);
     const control = slider(page);
-    const surface = await page.locator('md-slider [part="surface"]').first().boundingBox();
+    const surface = await page.locator('awc-slider [part="surface"]').first().boundingBox();
     expect(surface).not.toBeNull();
     const y = surface.y + surface.height / 2;
     await page.mouse.move(surface.x + surface.width / 2, y);
@@ -308,13 +308,13 @@ scenario('Experimental MdNumberField rejects unfinished text without losing the 
     await open(page);
     const input = number(page);
     await input.fill('-');
-    await input.evaluate(() => document.querySelector('md-number-field').closest('form').requestSubmit());
+    await input.evaluate(() => document.querySelector('awc-number-field').closest('form').requestSubmit());
     await expect(input).toHaveValue('-');
     await expect(input).toHaveAttribute('aria-invalid', 'true');
     await expect(page.getByTestId('target-model')).toHaveText('1.5');
     await expect(page.getByTestId('target-saved')).toBeEmpty();
     await input.fill('7,5');
-    await input.evaluate(() => document.querySelector('md-number-field').closest('form').requestSubmit());
+    await input.evaluate(() => document.querySelector('awc-number-field').closest('form').requestSubmit());
     await expect(page.getByTestId('target-saved')).toHaveText('7.5');
   } finally { await page.close(); }
 });
@@ -338,7 +338,7 @@ scenario('Experimental MdNumberField resets a same-value composition and accepts
     await input.evaluate(editor => {
       editor.value = '9';
       editor.dispatchEvent(new CompositionEvent('compositionend', { data: '9', bubbles: true, composed: true }));
-      document.querySelector('md-number-field').closest('form').requestSubmit();
+      document.querySelector('awc-number-field').closest('form').requestSubmit();
     });
     await expect(input).toHaveValue('1,5');
     await expect(page.getByTestId('target-saved')).toHaveText('1.5');

@@ -69,11 +69,11 @@ export function mergeComponentDocumentation(manifestComponent = {}, catalogCompo
   // Stencil can index private fallback sentinels referenced by CSS. The group
   // deliberately never defines this variable: exposing it as an override would
   // turn an implementation detail into a false public styling contract.
-  if (result.tag === 'md-button-group') result.cssProperties = result.cssProperties.filter(member => member.name !== '--md-button-group-_unset');
+  if (result.tag === 'awc-button-group') result.cssProperties = result.cssProperties.filter(member => member.name !== '--md-button-group-_unset');
   return result;
 }
 
-// Curated from md-button.tsx, md-button.css and its checked-in README. These
+// Curated from awc-button.tsx, awc-button.css and its checked-in README. These
 // complement missing JSDoc only; source descriptions always take precedence.
 const buttonProperties = {
   type: 'Selects the implicit form action: button has none, submit requests validation and submission, and reset restores the associated form. A nonempty href takes the link path instead.',
@@ -94,8 +94,8 @@ const buttonProperties = {
   mirrorIcon: 'Mirrors directional leading and trailing icon glyphs in right-to-left layouts. Leave it off for nondirectional symbols such as add or favorite.',
   suppressExpandIconFlip: 'Prevents the trailing icon from rotating 180 degrees when aria-expanded is true. Useful when the application supplies a different expanded glyph.',
   fullWidth: 'Stretches the button across its parent’s inline width while preserving its size tier’s minimum height.',
-  connectedLeft: 'Internal group input: marks the left side as connected to a neighboring button. Let md-button-group manage connected edges.',
-  connectedRight: 'Internal group input: marks the right side as connected to a neighboring button. Let md-button-group manage connected edges.',
+  connectedLeft: 'Internal group input: marks the left side as connected to a neighboring button. Let awc-button-group manage connected edges.',
+  connectedRight: 'Internal group input: marks the right side as connected to a neighboring button. Let awc-button-group manage connected edges.',
   value: 'Value included in button event details and used for button-group association. It is not automatically submitted as a form name/value entry.',
   groupTabindex: 'Internal group focus input: null keeps normal behavior, 0 allows sequential entry, and -1 omits sequential entry while preserving other supported focus and activation paths. Let the group manage it.',
   roleOverride: 'Overrides the source button role for composite widgets, such as gridcell in a date picker. Native adapters support a limited role mapping; unsupported role strings do not create arbitrary native accessibility roles.',
@@ -149,9 +149,9 @@ const chartProperties = {
   data: 'Array of pie-chart data records describing slices. See MdPieDatum for their value, label and optional presentation fields.',
 };
 const scopedProperties = {
-  'md-text-field': textFieldProperties,
-  'md-area-chart': chartProperties, 'md-bar-chart': chartProperties, 'md-pie-chart': chartProperties,
-  'md-fab': {
+  'awc-text-field': textFieldProperties,
+  'awc-area-chart': chartProperties, 'awc-bar-chart': chartProperties, 'awc-pie-chart': chartProperties,
+  'awc-fab': {
     variant: 'Chooses the floating action button’s surface or color-role palette.',
     size: 'Chooses the standard, medium or large floating action button size.',
     disabled: 'Blocks activation and removes the floating action button from sequential keyboard focus.',
@@ -161,11 +161,11 @@ const scopedProperties = {
     icon: 'Material Symbols name used when no custom icon slot or temporary menu icon replaces it.',
     label: 'Text for an extended floating action button and its accessible-name fallback. When extended is unset, a nonempty label enables the extended presentation.',
   },
-  'md-icon-button': { connectedLeft: buttonProperties.connectedLeft, connectedRight: buttonProperties.connectedRight, groupTabindex: buttonProperties.groupTabindex, value: 'Value identifying this icon button within md-button-group.' },
-  'md-list': { reorderable: 'Enables row drag handles and Alt+ArrowUp/ArrowDown reordering. Successful reordering moves children and emits mdReorder; disabled rows cannot be picked up.' },
-  'md-menu': { listLabel: 'Accessible label for the popup listbox when the menu is used with a virtualized combobox provider.' },
-  'md-ripple': { disabled: 'Prevents new pointer or programmatically triggered ripple waves.' },
-  'md-slider': {
+  'awc-icon-button': { connectedLeft: buttonProperties.connectedLeft, connectedRight: buttonProperties.connectedRight, groupTabindex: buttonProperties.groupTabindex, value: 'Value identifying this icon button within awc-button-group.' },
+  'awc-list': { reorderable: 'Enables row drag handles and Alt+ArrowUp/ArrowDown reordering. Successful reordering moves children and emits mdReorder; disabled rows cannot be picked up.' },
+  'awc-menu': { listLabel: 'Accessible label for the popup listbox when the menu is used with a virtualized combobox provider.' },
+  'awc-ripple': { disabled: 'Prevents new pointer or programmatically triggered ripple waves.' },
+  'awc-slider': {
     min: 'Lower bound of the slider’s numeric range.', max: 'Upper bound of the slider’s numeric range.',
     value: 'Current numeric value in single-thumb mode. In range mode, use valueStart and valueEnd.',
     step: 'Increment between allowed slider values and the spacing used for step/tick marks.',
@@ -175,17 +175,17 @@ const scopedProperties = {
     labeled: 'Deprecated alias for showing the value indicator bubble. Prefer valueIndicator.',
     sliderAriaLabel: 'Accessible label for the slider input, exposed through aria-label. Range-specific thumb labels take precedence when supplied.',
   },
-  'md-table-body': { presentational: 'Internal table input: removes this wrapper’s rowgroup role in frozen-header mode because its scroll wrapper already supplies the rowgroup.' },
-  'md-table-foot': { presentational: 'Internal table input: removes this wrapper’s rowgroup role in frozen-header mode because its scroll wrapper already supplies the rowgroup.' },
+  'awc-table-body': { presentational: 'Internal table input: removes this wrapper’s rowgroup role in frozen-header mode because its scroll wrapper already supplies the rowgroup.' },
+  'awc-table-foot': { presentational: 'Internal table input: removes this wrapper’s rowgroup role in frozen-header mode because its scroll wrapper already supplies the rowgroup.' },
 };
-const formMethodTags = new Set(['md-text-field', 'md-number-field', 'md-checkbox', 'md-radio', 'md-switch', 'md-select', 'md-multi-select', 'md-autocomplete', 'md-date-picker', 'md-otp-field', 'md-time-picker']);
+const formMethodTags = new Set(['awc-text-field', 'awc-number-field', 'awc-checkbox', 'awc-radio', 'awc-switch', 'awc-select', 'awc-multi-select', 'awc-autocomplete', 'awc-date-picker', 'awc-otp-field', 'awc-time-picker']);
 const formMethods = {
   getValidity: 'Reads current validity and the validation message without changing the value. The declared return type shows whether individual validity flags are nested or returned directly.',
   setCustomValidity: 'Sets an application validation error. A nonempty message keeps the control invalid until this method is called with an empty string.',
   checkValidity: 'Returns whether the control currently satisfies its constraints. This query does not reveal validation errors or move focus; use reportValidity() to request presentation.',
   reportValidity: 'Checks constraints and requests the component’s validation-error presentation when invalid, including focus where applicable. Resolves to the validity result.',
 };
-const chartMethodTags = new Set(['md-line-chart', 'md-area-chart', 'md-bar-chart', 'md-pie-chart', 'md-sparkline']);
+const chartMethodTags = new Set(['awc-line-chart', 'awc-area-chart', 'awc-bar-chart', 'awc-pie-chart', 'awc-sparkline']);
 const chartMethods = {
   refreshTheme: 'Reads the current theme and reapplies the chart engine configuration. Use after changing theme values that do not otherwise trigger an update.',
   resize: 'Asks the existing chart engine to remeasure and redraw for its current container size.',
@@ -196,38 +196,38 @@ const chartMethods = {
   resetZoom: 'Clears the current zoom window and restores the full data range.',
 };
 const scopedMethods = {
-  'md-text-field': { setFocus: 'Moves focus to the inner input or textarea.', select: 'Selects all text in the inner input or textarea; it does not change the value.', getInputElement: 'Returns the actual inner input or textarea so composite controls can wire focus or accessibility. Returns null before the first render.' },
-  'md-number-field': { setFocus: 'Moves focus to the inner number field.', select: 'Selects the inner field’s text without changing its numeric value.', stepUp: 'Increases the numeric value by the configured step multiplied by times (at least one), using the component’s normal stepping constraints.', stepDown: 'Decreases the numeric value by the configured step multiplied by times (at least one), using the component’s normal stepping constraints.' },
-  'md-radio': { setFocus: 'Focuses the radio and requests its visible programmatic focus indicator.', setBlur: 'Removes focus from the radio.', select: 'Checks an enabled, unchecked radio and emits mdChange. Does nothing when already checked or disabled.', syncValidityFromGroup: 'Recomputes validity after the associated radio group changes. Normally called by group coordination.' },
-  'md-switch': { setFocus: 'Focuses the switch and requests its visible programmatic focus indicator without toggling its value.' },
-  'md-otp-field': { setFocus: 'Focuses the first empty code cell, or the last cell when all cells are filled.', clear: 'Clears the code and committed value. This programmatic operation does not emit mdInput or mdChange.' },
-  'md-date-picker': { clear: 'Clears the selected date value and error presentation, then emits the component’s change notification. Does nothing while disabled.', focusInput: 'Focuses the date text input when present, otherwise the trigger.' },
-  'md-autocomplete': { focusInput: 'Moves focus to the autocomplete input field.', showMenu: 'Opens the suggestions popup unless the component is disabled.', closeMenu: 'Closes the suggestions popup.' },
-  'md-select': { show: 'Opens the option popup unless disabled.', close: 'Closes the option popup.', focusTrigger: 'Moves focus to the select’s trigger field.', reset: 'Clears the current selection and emits mdChange with an empty string when a selection existed.' },
-  'md-multi-select': { show: 'Opens the option popup unless disabled.', close: 'Closes the option popup.', focusTrigger: 'Moves focus to the multi-select’s trigger field.', reset: 'Clears all selected values and emits mdChange with an empty array when selections existed.' },
-  'md-list-item': { setFocus: 'Focuses this row’s appropriate interactive target, passing through optional browser FocusOptions.', focusItem: 'Convenience alias that focuses the item through setFocus().', toggle: 'Toggles an expandable, enabled row’s expanded state.', expand: 'Expands the row when expandable and enabled.', collapse: 'Collapses the row when expandable and enabled.' },
-  'md-navigation-bar': { select: 'Selects the tab at the supplied index through the bar’s selection flow.', focusTab: 'Focuses the tab at the supplied index without selecting it. Hard-disabled tabs are skipped.' },
-  'md-navigation-rail': { expand: 'Switches the rail to its expanded variant.', collapse: 'Switches the rail to its standard variant.', toggle: 'Switches between standard and expanded rail variants.', focusTab: 'Moves the rail’s roving focus to the tab at the supplied index without selecting it.' },
-  'md-navigation-tab': { focusEl: 'Focuses this tab unless it is disabled.' },
-  'md-toolbar': { setFocus: 'Focuses the retained active toolbar item, or the preferred eligible item when no active item remains.' },
-  'md-rating': { focusRating: 'Moves focus to the rating’s interactive items container.' },
-  'md-accordion-item': { focusHeader: 'Moves keyboard focus to the accordion header and requests its visible focus indicator.' },
-  'md-fab': { setMenuIcon: 'Temporarily replaces the displayed icon for menu morphing without changing the authored icon or slot. Pass null to restore authored content.' },
-  'md-ripple': { trigger: 'Starts a centered, self-releasing ripple wave unless disabled or suppressed by the ripple token.', whenSettled: 'Waits for the tracked ripple to settle, with a bounded release timeout. It is not an indefinite wait for a held pointer.' },
-  'md-stepper': { next: 'Moves to the next enabled step, or completes the sequence and emits mdComplete when no next step remains.', prev: 'Moves to the previous enabled step when one exists.', goTo: 'Requests navigation to a step index, applying the stepper’s bounds and navigation rules.', reset: 'Clears completion and error flags on all steps and restores active index zero.' },
-  'md-snackbar': { show: 'Shows the snackbar.', hide: 'Hides an open snackbar and emits mdClose with the supplied reason; the default reason is close.' },
+  'awc-text-field': { setFocus: 'Moves focus to the inner input or textarea.', select: 'Selects all text in the inner input or textarea; it does not change the value.', getInputElement: 'Returns the actual inner input or textarea so composite controls can wire focus or accessibility. Returns null before the first render.' },
+  'awc-number-field': { setFocus: 'Moves focus to the inner number field.', select: 'Selects the inner field’s text without changing its numeric value.', stepUp: 'Increases the numeric value by the configured step multiplied by times (at least one), using the component’s normal stepping constraints.', stepDown: 'Decreases the numeric value by the configured step multiplied by times (at least one), using the component’s normal stepping constraints.' },
+  'awc-radio': { setFocus: 'Focuses the radio and requests its visible programmatic focus indicator.', setBlur: 'Removes focus from the radio.', select: 'Checks an enabled, unchecked radio and emits mdChange. Does nothing when already checked or disabled.', syncValidityFromGroup: 'Recomputes validity after the associated radio group changes. Normally called by group coordination.' },
+  'awc-switch': { setFocus: 'Focuses the switch and requests its visible programmatic focus indicator without toggling its value.' },
+  'awc-otp-field': { setFocus: 'Focuses the first empty code cell, or the last cell when all cells are filled.', clear: 'Clears the code and committed value. This programmatic operation does not emit mdInput or mdChange.' },
+  'awc-date-picker': { clear: 'Clears the selected date value and error presentation, then emits the component’s change notification. Does nothing while disabled.', focusInput: 'Focuses the date text input when present, otherwise the trigger.' },
+  'awc-autocomplete': { focusInput: 'Moves focus to the autocomplete input field.', showMenu: 'Opens the suggestions popup unless the component is disabled.', closeMenu: 'Closes the suggestions popup.' },
+  'awc-select': { show: 'Opens the option popup unless disabled.', close: 'Closes the option popup.', focusTrigger: 'Moves focus to the select’s trigger field.', reset: 'Clears the current selection and emits mdChange with an empty string when a selection existed.' },
+  'awc-multi-select': { show: 'Opens the option popup unless disabled.', close: 'Closes the option popup.', focusTrigger: 'Moves focus to the multi-select’s trigger field.', reset: 'Clears all selected values and emits mdChange with an empty array when selections existed.' },
+  'awc-list-item': { setFocus: 'Focuses this row’s appropriate interactive target, passing through optional browser FocusOptions.', focusItem: 'Convenience alias that focuses the item through setFocus().', toggle: 'Toggles an expandable, enabled row’s expanded state.', expand: 'Expands the row when expandable and enabled.', collapse: 'Collapses the row when expandable and enabled.' },
+  'awc-navigation-bar': { select: 'Selects the tab at the supplied index through the bar’s selection flow.', focusTab: 'Focuses the tab at the supplied index without selecting it. Hard-disabled tabs are skipped.' },
+  'awc-navigation-rail': { expand: 'Switches the rail to its expanded variant.', collapse: 'Switches the rail to its standard variant.', toggle: 'Switches between standard and expanded rail variants.', focusTab: 'Moves the rail’s roving focus to the tab at the supplied index without selecting it.' },
+  'awc-navigation-tab': { focusEl: 'Focuses this tab unless it is disabled.' },
+  'awc-toolbar': { setFocus: 'Focuses the retained active toolbar item, or the preferred eligible item when no active item remains.' },
+  'awc-rating': { focusRating: 'Moves focus to the rating’s interactive items container.' },
+  'awc-accordion-item': { focusHeader: 'Moves keyboard focus to the accordion header and requests its visible focus indicator.' },
+  'awc-fab': { setMenuIcon: 'Temporarily replaces the displayed icon for menu morphing without changing the authored icon or slot. Pass null to restore authored content.' },
+  'awc-ripple': { trigger: 'Starts a centered, self-releasing ripple wave unless disabled or suppressed by the ripple token.', whenSettled: 'Waits for the tracked ripple to settle, with a bounded release timeout. It is not an indefinite wait for a held pointer.' },
+  'awc-stepper': { next: 'Moves to the next enabled step, or completes the sequence and emits mdComplete when no next step remains.', prev: 'Moves to the previous enabled step when one exists.', goTo: 'Requests navigation to a step index, applying the stepper’s bounds and navigation rules.', reset: 'Clears completion and error flags on all steps and restores active index zero.' },
+  'awc-snackbar': { show: 'Shows the snackbar.', hide: 'Hides an open snackbar and emits mdClose with the supplied reason; the default reason is close.' },
 };
 
 function curatedMethod(tag, name) {
   if (scopedMethods[tag]?.[name]) return scopedMethods[tag][name];
   if (formMethodTags.has(tag) && formMethods[name]) return formMethods[name];
   if (chartMethodTags.has(tag) && chartMethods[name]) return chartMethods[name];
-  if (['md-select', 'md-multi-select', 'md-autocomplete'].includes(tag)) {
+  if (['awc-select', 'awc-multi-select', 'awc-autocomplete'].includes(tag)) {
     if (name === 'loadOptions') return 'Replaces the option dataset from an array or a row-source factory. Uses virtualization when available and falls back to ordinary option rendering.';
     if (name === 'getLabels') return 'Returns the labels currently known for the requested option values. The returned record is keyed by value.';
     if (name === 'setQuery') return 'Updates the option filter query and the displayed search text.';
   }
-  if (['md-dialog', 'md-fab-menu', 'md-side-sheet', 'md-menu', 'md-search', 'md-bottom-sheet', 'md-color-picker'].includes(tag)) {
+  if (['awc-dialog', 'awc-fab-menu', 'awc-side-sheet', 'awc-menu', 'awc-search', 'awc-bottom-sheet', 'awc-color-picker'].includes(tag)) {
     if (name === 'show') return 'Requests that the component open through its own visibility and overlay lifecycle.';
     if (name === 'close') return 'Requests that the component close through its own visibility and overlay lifecycle.';
     if (name === 'whenClosed') return 'Returns a promise for completion of the component’s current close lifecycle.';
@@ -237,15 +237,15 @@ function curatedMethod(tag, name) {
 
 function parameterDescription(tag, method, name) {
   if (formMethodTags.has(tag) && method === 'setCustomValidity' && name === 'message') return 'Validation error text; pass an empty string to clear the custom error.';
-  if (tag === 'md-number-field' && ['stepUp', 'stepDown'].includes(method) && name === 'times') return 'Step multiplier. Defaults to 1; values below 1 are treated as 1.';
+  if (tag === 'awc-number-field' && ['stepUp', 'stepDown'].includes(method) && name === 'times') return 'Step multiplier. Defaults to 1; values below 1 are treated as 1.';
   if (chartMethodTags.has(tag) && method === 'setZoom' && ['startIndex', 'endIndex'].includes(name)) return name === 'startIndex' ? 'Absolute data index at the start of the requested zoom window.' : 'Absolute data index at the end of the requested zoom window.';
-  if (['md-select', 'md-multi-select', 'md-autocomplete'].includes(tag)) {
+  if (['awc-select', 'awc-multi-select', 'awc-autocomplete'].includes(tag)) {
     if (method === 'loadOptions' && name === 'source') return 'Option array or row source with count and getRow(index).';
     if (method === 'getLabels' && name === 'values') return 'Option values whose labels should be looked up.';
     if (method === 'setQuery' && name === 'query') return 'New option-filter text.';
   }
-  if (tag === 'md-fab' && method === 'setMenuIcon' && name === 'icon') return 'Temporary Material Symbols name, or null to restore the authored icon.';
-  if (tag === 'md-list-item' && method === 'setFocus' && name === 'options') return 'Optional browser FocusOptions, for example preventScroll.';
+  if (tag === 'awc-fab' && method === 'setMenuIcon' && name === 'icon') return 'Temporary Material Symbols name, or null to restore the authored icon.';
+  if (tag === 'awc-list-item' && method === 'setFocus' && name === 'options') return 'Optional browser FocusOptions, for example preventScroll.';
   return undefined;
 }
 const commonProperties = {
@@ -277,7 +277,7 @@ function memberSupport(component, kind, name, platform) {
 
 function fallbackDescription(component, kind, member) {
   const tag = component.tag || component.tagName || 'this component', name = member.name || '';
-  if (tag === 'md-button') {
+  if (tag === 'awc-button') {
     const curated = kind === 'property' ? buttonProperties[name] : kind === 'slot' ? buttonSlots[name] : kind === 'event' ? buttonEvents[name] : undefined;
     if (curated) return { description: curated, descriptionSource: 'curated' };
     if (kind === 'cssProperty' && name === '--md-button-loading-size') return { description: 'Size of the button loading indicator.', descriptionSource: 'curated' };
@@ -345,7 +345,7 @@ export function memberDocumentation(component = {}, requestedKind, requestedMemb
     const description = parameterDescription(normalized.tag, name, parameter.name);
     return !nonempty(parameter.description) && description ? { ...parameter, description } : parameter;
   });
-  if (kind === 'property' && (/@internal\b/.test(result.description) || normalized.tag === 'md-button' && ['connectedLeft', 'connectedRight', 'groupTabindex'].includes(name))) result.internal = true;
+  if (kind === 'property' && (/@internal\b/.test(result.description) || normalized.tag === 'awc-button' && ['connectedLeft', 'connectedRight', 'groupTabindex'].includes(name))) result.internal = true;
   if (kind === 'event') {
     const payload = (normalized.eventPayloads || []).find(item => item.name === name);
     if (payload) result.payload = clone(payload);
@@ -373,12 +373,12 @@ export function eventPayloadDocumentation(component = {}, doc = {}) {
   const source = doc.payloadType;
   const definition = source?.body ? source.kind === 'interface' ? `interface ${source.name}${source.extends ? ` extends ${source.extends}` : ''} {\n${source.body}\n}` : `type ${source.name} = ${source.body};` : type;
   const readableFields = fields.filter(field => !/\b(?:MouseEvent|KeyboardEvent|PointerEvent|HTMLElement|Element)\b/.test(field.type));
-  const firstFields = component.tag === 'md-button' && ['mdClick', 'mdChange'].includes(doc.name)
+  const firstFields = component.tag === 'awc-button' && ['mdClick', 'mdChange'].includes(doc.name)
     ? ['value', 'selected'].map(name => readableFields.find(field => field.name === name)).filter(Boolean)
     : readableFields.slice(0, 2);
   const access = firstFields.length ? firstFields.map(field => `event.detail[${JSON.stringify(field.name)}]`).join(', ') : 'event.detail';
-  const example = /^md-[a-z0-9-]+$/.test(component.tag || '') && nonempty(doc.name)
-    ? `document.querySelector(${JSON.stringify(component.tag)}).addEventListener(${JSON.stringify(doc.name)}, (event) => {\n  console.log(${empty ? JSON.stringify(doc.name) : access});\n${component.tag === 'md-button' && doc.name === 'mdClick' ? '  // event.preventDefault(); // Cancel this activation before its effects.\n' : ''}});`
+  const example = /^awc-[a-z0-9-]+$/.test(component.tag || '') && nonempty(doc.name)
+    ? `document.querySelector(${JSON.stringify(component.tag)}).addEventListener(${JSON.stringify(doc.name)}, (event) => {\n  console.log(${empty ? JSON.stringify(doc.name) : access});\n${component.tag === 'awc-button' && doc.name === 'mdClick' ? '  // event.preventDefault(); // Cancel this activation before its effects.\n' : ''}});`
     : '';
   return { type, fields, empty, description, definition, example };
 }

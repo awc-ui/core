@@ -80,7 +80,7 @@ export default defineConfig({
       template: {
         compilerOptions: {
           isCustomElement: (tag) =>
-            tag.startsWith("md-") || tag.startsWith("awc-"),
+            tag.startsWith("awc-"),
         },
       },
     }),

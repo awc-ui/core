@@ -1,5 +1,5 @@
 {
-  "tag": "md-navigation-rail",
+  "tag": "awc-navigation-rail",
   "title": "Navigation Rail",
   "slug": "navigation-rail",
   "category": "Navigation",
@@ -330,9 +330,9 @@
     }
   ],
   "dependencies": [
-    "md-icon-button",
-    "md-menu",
-    "md-menu-item"
+    "awc-icon-button",
+    "awc-menu",
+    "awc-menu-item"
   ],
   "dataTypes": [],
   "callableProps": [],

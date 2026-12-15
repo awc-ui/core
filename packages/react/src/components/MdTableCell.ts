@@ -11,15 +11,15 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdTableCell as MdTableCellElement, defineCustomElement as defineMdTableCell } from "@awc-ui/core/dist/components/md-table-cell.js";
+import { AwcTableCell as AwcTableCellElement, defineCustomElement as defineAwcTableCell } from "@awc-ui/core/dist/components/awc-table-cell.js";
 
 export type MdTableCellEvents = NonNullable<unknown>;
 
-export const MdTableCell: StencilReactComponent<MdTableCellElement, MdTableCellEvents, Components.MdTableCell> = /*@__PURE__*/ createComponent<MdTableCellElement, MdTableCellEvents, Components.MdTableCell>({
-    tagName: 'md-table-cell',
-    elementClass: MdTableCellElement,
+export const MdTableCell: StencilReactComponent<AwcTableCellElement, MdTableCellEvents, Components.AwcTableCell> = /*@__PURE__*/ createComponent<AwcTableCellElement, MdTableCellEvents, Components.AwcTableCell>({
+    tagName: 'awc-table-cell',
+    elementClass: AwcTableCellElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as MdTableCellEvents,
-    defineCustomElement: defineMdTableCell
+    defineCustomElement: defineAwcTableCell
 });

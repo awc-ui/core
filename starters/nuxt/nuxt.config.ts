@@ -1,10 +1,10 @@
 // AWC UI × Nuxt 3 — SSR with Declarative Shadow DOM.
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
-  // Server + client Vue compilers must accept the `md-*` custom elements.
+  // Server + client Vue compilers must accept the `awc-*` custom elements.
   vue: {
     compilerOptions: {
-      isCustomElement: (tag: string) => tag.startsWith('md-'),
+      isCustomElement: (tag: string) => tag.startsWith('awc-'),
     },
   },
   // Global MD3 tokens (--md-sys-*) referenced by the components' shadow styles.

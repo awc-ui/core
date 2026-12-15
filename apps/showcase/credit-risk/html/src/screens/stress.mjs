@@ -50,18 +50,18 @@ export function stressScreen(t, locale) {
       lgd: t.formatPercent(scenario.lgdUplift, { maximumFractionDigits: 0 }),
     });
 
-  const aside = html`<md-segmented-button-set
+  const aside = html`<awc-segmented-button-set
     data-scenario-selector${attrs({ 'aria-label': t('table.scenario') })}
   >
     ${scenarios.map(
       (s) =>
-        html`<md-segmented-button${attrs({
+        html`<awc-segmented-button${attrs({
           value: s.id,
           label: t(s.nameKey),
           selected: s.id === INITIAL_SCENARIO || undefined,
-        })}></md-segmented-button>`,
+        })}></awc-segmented-button>`,
     )}
-  </md-segmented-button-set>`;
+  </awc-segmented-button-set>`;
 
   const briefing = (scenario) => {
     const brief = stressBriefing(scenario, locale);
@@ -103,53 +103,53 @@ export function stressScreen(t, locale) {
         ${fact(t('kpi.rwaDensity'), t.formatPercent(scenario.totals.rwaDensity, { maximumFractionDigits: 1 }))}
       </dl>`;
 
-  const sectorTable = (scenario) => html`<md-table-container variant="outlined">
-    <md-table${attrs({
+  const sectorTable = (scenario) => html`<awc-table-container variant="outlined">
+    <awc-table${attrs({
       label: t('screen.stress.title'),
       'column-template': TABLES.stress.columns,
       'min-width': TABLES.stress.minWidth,
       striped: true,
     })}>
-      <md-table-head>
-        <md-table-row rowgroup="head">
-          <md-table-cell head scope="col">${t('table.sector')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${t('table.ead')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${t('table.pd')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${t('table.lgd')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${t('table.expectedLoss')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${t('table.elDelta')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${t('table.rwa')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${t('table.rwaDelta')}</md-table-cell>
-        </md-table-row>
-      </md-table-head>
-      <md-table-body>
+      <awc-table-head>
+        <awc-table-row rowgroup="head">
+          <awc-table-cell head scope="col">${t('table.sector')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${t('table.ead')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${t('table.pd')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${t('table.lgd')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${t('table.expectedLoss')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${t('table.elDelta')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${t('table.rwa')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${t('table.rwaDelta')}</awc-table-cell>
+        </awc-table-row>
+      </awc-table-head>
+      <awc-table-body>
         ${scenario.bySector.map(
-          (row) => html`<md-table-row${attrs({ value: row.sectorId })}>
-            <md-table-cell>${drill(locale, route.sector(row.sectorId), t(`sector.${row.sectorId}`))}</md-table-cell>
-            <md-table-cell numeric>${t.formatCurrency(row.ead, { notation: 'compact' })}</md-table-cell>
-            <md-table-cell numeric>${t.formatPercent(row.weightedAvgPd, { maximumFractionDigits: 2 })}</md-table-cell>
-            <md-table-cell numeric>${t.formatPercent(row.weightedAvgLgd, { maximumFractionDigits: 1 })}</md-table-cell>
-            <md-table-cell numeric>${t.formatCurrency(row.expectedLoss, { notation: 'compact' })}</md-table-cell>
-            <md-table-cell numeric>
+          (row) => html`<awc-table-row${attrs({ value: row.sectorId })}>
+            <awc-table-cell>${drill(locale, route.sector(row.sectorId), t(`sector.${row.sectorId}`))}</awc-table-cell>
+            <awc-table-cell numeric>${t.formatCurrency(row.ead, { notation: 'compact' })}</awc-table-cell>
+            <awc-table-cell numeric>${t.formatPercent(row.weightedAvgPd, { maximumFractionDigits: 2 })}</awc-table-cell>
+            <awc-table-cell numeric>${t.formatPercent(row.weightedAvgLgd, { maximumFractionDigits: 1 })}</awc-table-cell>
+            <awc-table-cell numeric>${t.formatCurrency(row.expectedLoss, { notation: 'compact' })}</awc-table-cell>
+            <awc-table-cell numeric>
               <span${attrs({ style: style({ color: row.expectedLossDelta > 0 ? 'var(--md-sys-color-error)' : undefined }) })}>${
                 row.expectedLossDelta === 0
                   ? t('common.na')
                   : t.formatCurrency(row.expectedLossDelta, { notation: 'compact' })
               }</span>
-            </md-table-cell>
-            <md-table-cell numeric>${t.formatCurrency(row.rwa, { notation: 'compact' })}</md-table-cell>
-            <md-table-cell numeric>
+            </awc-table-cell>
+            <awc-table-cell numeric>${t.formatCurrency(row.rwa, { notation: 'compact' })}</awc-table-cell>
+            <awc-table-cell numeric>
               <span${attrs({ style: style({ color: row.rwaDelta > 0 ? 'var(--md-sys-color-warning)' : undefined }) })}>${
                 row.rwaDelta === 0
                   ? t('common.na')
                   : t.formatCurrency(row.rwaDelta, { notation: 'compact' })
               }</span>
-            </md-table-cell>
-          </md-table-row>`,
+            </awc-table-cell>
+          </awc-table-row>`,
         )}
-      </md-table-body>
-    </md-table>
-  </md-table-container>`;
+      </awc-table-body>
+    </awc-table>
+  </awc-table-container>`;
 
   const comparison = (metric, label) =>
     barChart({

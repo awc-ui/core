@@ -53,7 +53,7 @@ fun AWCAccordion(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-accordion", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-accordion", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCAccordionItemRegionRole(val value: String) {
@@ -85,7 +85,7 @@ fun AWCAccordionItem(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-accordion-item", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-accordion-item", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCAppBarVariant(val value: String) {
@@ -124,7 +124,7 @@ fun AWCAppBar(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-app-bar", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-app-bar", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCAreaChartCurve(val value: String) {
@@ -201,7 +201,7 @@ fun AWCAreaChart(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-area-chart", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-area-chart", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCAutocompleteVariant(val value: String) {
@@ -281,7 +281,7 @@ fun AWCAutocomplete(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-autocomplete", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-autocomplete", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCAvatarLoading(val value: String) {
@@ -318,7 +318,7 @@ fun AWCAvatar(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-avatar", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-avatar", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCBadgeVariant(val value: String) {
@@ -349,7 +349,7 @@ fun AWCBadge(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-badge", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-badge", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCBarChartZoom(val value: String) {
@@ -409,7 +409,7 @@ fun AWCBarChart(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-bar-chart", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-bar-chart", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCBottomSheetVariant(val value: String) {
@@ -454,7 +454,7 @@ fun AWCBottomSheet(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-bottom-sheet", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-bottom-sheet", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCBreadcrumbItemProperties(
@@ -479,7 +479,7 @@ fun AWCBreadcrumbItem(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-breadcrumb-item", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-breadcrumb-item", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCBreadcrumbsProperties(
@@ -501,7 +501,7 @@ fun AWCBreadcrumbs(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-breadcrumbs", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-breadcrumbs", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCButtonType(val value: String) {
@@ -567,7 +567,7 @@ fun AWCButton(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-button", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-button", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCButtonGroupVariant(val value: String) {
@@ -612,7 +612,7 @@ fun AWCButtonGroup(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-button-group", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-button-group", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCCardVariant(val value: String) {
@@ -642,7 +642,7 @@ fun AWCCard(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-card", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-card", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCChartSeriesProperties(
@@ -681,7 +681,7 @@ fun AWCChartSeries(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-chart-series", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-chart-series", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCCheckboxProperties(
@@ -708,7 +708,7 @@ fun AWCCheckbox(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-checkbox", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-checkbox", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCChipVariant(val value: String) {
@@ -756,7 +756,7 @@ fun AWCChip(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-chip", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-chip", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCColorPickerProperties(
@@ -785,7 +785,7 @@ fun AWCColorPicker(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-color-picker", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-color-picker", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCDatePickerVariant(val value: String) {
@@ -857,7 +857,7 @@ fun AWCDatePicker(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-date-picker", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-date-picker", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCDialogProperties(
@@ -884,7 +884,7 @@ fun AWCDialog(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-dialog", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-dialog", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCDividerProperties(
@@ -903,7 +903,7 @@ fun AWCDivider(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-divider", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-divider", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCFabVariant(val value: String) {
@@ -944,7 +944,7 @@ fun AWCFab(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-fab", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-fab", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCFabMenuVariant(val value: String) {
@@ -978,7 +978,7 @@ fun AWCFabMenu(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-fab-menu", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-fab-menu", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCFabMenuItemProperties(
@@ -999,7 +999,7 @@ fun AWCFabMenuItem(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-fab-menu-item", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-fab-menu-item", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCIconButtonVariant(val value: String) {
@@ -1059,7 +1059,7 @@ fun AWCIconButton(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-icon-button", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-icon-button", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCLineChartCurve(val value: String) {
@@ -1138,7 +1138,7 @@ fun AWCLineChart(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-line-chart", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-line-chart", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCListProperties(
@@ -1161,7 +1161,7 @@ fun AWCList(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-list", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-list", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCListItemSelectionMode(val value: String) {
@@ -1215,7 +1215,7 @@ fun AWCListItem(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-list-item", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-list-item", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCLoadingIndicatorVariant(val value: String) {
@@ -1238,7 +1238,7 @@ fun AWCLoadingIndicator(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-loading-indicator", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-loading-indicator", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCMenuPlacement(val value: String) {
@@ -1287,7 +1287,7 @@ fun AWCMenu(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-menu", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-menu", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCMenuItemType(val value: String) {
@@ -1333,7 +1333,7 @@ fun AWCMenuItem(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-menu-item", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-menu-item", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCMenuItemGroupProperties(
@@ -1350,7 +1350,7 @@ fun AWCMenuItemGroup(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-menu-item-group", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-menu-item-group", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCMeterVariant(val value: String) {
@@ -1384,7 +1384,7 @@ fun AWCMeter(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-meter", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-meter", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCMultiSelectVariant(val value: String) {
@@ -1485,7 +1485,7 @@ fun AWCMultiSelect(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-multi-select", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-multi-select", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCNavigationBarProperties(
@@ -1504,7 +1504,7 @@ fun AWCNavigationBar(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-navigation-bar", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-navigation-bar", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCNavigationRailVariant(val value: String) {
@@ -1556,7 +1556,7 @@ fun AWCNavigationRail(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-navigation-rail", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-navigation-rail", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCNavigationRailTabLabelVisibility(val value: String) {
@@ -1589,7 +1589,7 @@ fun AWCNavigationRailTab(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-navigation-rail-tab", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-navigation-rail-tab", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCNavigationTabProperties(
@@ -1617,7 +1617,7 @@ fun AWCNavigationTab(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-navigation-tab", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-navigation-tab", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCNumberFieldVariant(val value: String) {
@@ -1670,7 +1670,7 @@ fun AWCNumberField(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-number-field", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-number-field", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCOrganizationChartSelectionMode(val value: String) {
@@ -1705,7 +1705,7 @@ fun AWCOrganizationChart(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-organization-chart", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-organization-chart", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCOtpFieldValidationType(val value: String) {
@@ -1753,7 +1753,7 @@ fun AWCOtpField(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-otp-field", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-otp-field", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCPieChartLabelMode(val value: String) {
@@ -1813,7 +1813,7 @@ fun AWCPieChart(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-pie-chart", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-pie-chart", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCPieSliceProperties(
@@ -1836,7 +1836,7 @@ fun AWCPieSlice(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-pie-slice", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-pie-slice", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCProgressIndicatorVariant(val value: String) {
@@ -1870,7 +1870,7 @@ fun AWCProgressIndicator(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-progress-indicator", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-progress-indicator", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCRadioProperties(
@@ -1893,7 +1893,7 @@ fun AWCRadio(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-radio", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-radio", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCRatingSize(val value: String) {
@@ -1938,7 +1938,7 @@ fun AWCRating(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-rating", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-rating", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCRippleProperties(
@@ -1954,7 +1954,7 @@ fun AWCRipple(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-ripple", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-ripple", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCSearchVariant(val value: String) {
@@ -2020,7 +2020,7 @@ fun AWCSearch(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-search", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-search", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCSegmentedButtonProperties(
@@ -2049,7 +2049,7 @@ fun AWCSegmentedButton(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-segmented-button", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-segmented-button", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCSegmentedButtonSetProperties(
@@ -2067,7 +2067,7 @@ fun AWCSegmentedButtonSet(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-segmented-button-set", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-segmented-button-set", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCSelectVariant(val value: String) {
@@ -2134,7 +2134,7 @@ fun AWCSelect(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-select", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-select", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCSelectOptionProperties(
@@ -2156,7 +2156,7 @@ fun AWCSelectOption(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-select-option", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-select-option", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCSideSheetVariant(val value: String) {
@@ -2193,7 +2193,7 @@ fun AWCSideSheet(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-side-sheet", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-side-sheet", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCSkeletonVariant(val value: String) {
@@ -2231,7 +2231,7 @@ fun AWCSkeleton(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-skeleton", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-skeleton", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCSliderVariant(val value: String) {
@@ -2293,7 +2293,7 @@ fun AWCSlider(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-slider", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-slider", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCSnackbarPosition(val value: String) {
@@ -2336,7 +2336,7 @@ fun AWCSnackbar(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-snackbar", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-snackbar", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCSparklineVariant(val value: String) {
@@ -2381,7 +2381,7 @@ fun AWCSparkline(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-sparkline", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-sparkline", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCSparklinePointProperties(
@@ -2398,7 +2398,7 @@ fun AWCSparklinePoint(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-sparkline-point", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-sparkline-point", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCSplitButtonVariant(val value: String) {
@@ -2452,7 +2452,7 @@ fun AWCSplitButton(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-split-button", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-split-button", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCStatusDotShape(val value: String) {
@@ -2479,7 +2479,7 @@ fun AWCStatusDot(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-status-dot", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-status-dot", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCStepProperties(
@@ -2510,7 +2510,7 @@ fun AWCStep(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-step", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-step", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCStepperOrientation(val value: String) {
@@ -2568,7 +2568,7 @@ fun AWCStepper(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-stepper", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-stepper", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCSubMenuItemProperties(
@@ -2592,7 +2592,7 @@ fun AWCSubMenuItem(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-sub-menu-item", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-sub-menu-item", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCSwitchProperties(
@@ -2619,7 +2619,7 @@ fun AWCSwitch(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-switch", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-switch", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCTabVariant(val value: String) {
@@ -2648,7 +2648,7 @@ fun AWCTab(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-tab", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-tab", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCTabPanelProperties(
@@ -2664,7 +2664,7 @@ fun AWCTabPanel(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-tab-panel", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-tab-panel", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCTabPanelsSizing(val value: String) {
@@ -2686,7 +2686,7 @@ fun AWCTabPanels(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-tab-panels", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-tab-panels", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCTableScrollbar(val value: String) {
@@ -2754,7 +2754,7 @@ fun AWCTable(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-table", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-table", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCTableBodyProperties(
@@ -2770,7 +2770,7 @@ fun AWCTableBody(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-table-body", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-table-body", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCTableCellAlign(val value: String) {
@@ -2830,7 +2830,7 @@ fun AWCTableCell(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-table-cell", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-table-cell", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCTableContainerVariant(val value: String) {
@@ -2866,7 +2866,7 @@ fun AWCTableContainer(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-table-container", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-table-container", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCTableExpandToggleProperties(
@@ -2883,7 +2883,7 @@ fun AWCTableExpandToggle(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-table-expand-toggle", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-table-expand-toggle", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCTableFootProperties(
@@ -2899,7 +2899,7 @@ fun AWCTableFoot(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-table-foot", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-table-foot", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 class AWCTableHeadProperties() {
@@ -2913,7 +2913,7 @@ fun AWCTableHead(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-table-head", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-table-head", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCTablePaginationProperties(
@@ -2943,7 +2943,7 @@ fun AWCTablePagination(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-table-pagination", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-table-pagination", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCTableRowRowgroup(val value: String) {
@@ -2973,7 +2973,7 @@ fun AWCTableRow(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-table-row", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-table-row", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCTableSortLabelDefaultOrder(val value: String) {
@@ -3020,7 +3020,7 @@ fun AWCTableSortLabel(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-table-sort-label", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-table-sort-label", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCTableToolbarProperties(
@@ -3042,7 +3042,7 @@ fun AWCTableToolbar(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-table-toolbar", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-table-toolbar", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCTabsVariant(val value: String) {
@@ -3073,7 +3073,7 @@ fun AWCTabs(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-tabs", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-tabs", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCTextFieldVariant(val value: String) {
@@ -3158,7 +3158,7 @@ fun AWCTextField(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-text-field", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-text-field", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCTimePickerProperties(
@@ -3210,7 +3210,7 @@ fun AWCTimePicker(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-time-picker", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-time-picker", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCToolbarVariant(val value: String) {
@@ -3260,7 +3260,7 @@ fun AWCToolbar(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-toolbar", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-toolbar", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 enum class AWCTooltipVariant(val value: String) {
@@ -3293,7 +3293,7 @@ fun AWCTooltip(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-tooltip", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-tooltip", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }
 
 data class AWCTransferListProperties(
@@ -3331,5 +3331,5 @@ fun AWCTransferList(
     onEvent: (String, AWCValue) -> Unit = { _, _ -> },
     content: (@Composable (String) -> Unit)? = null,
 ) {
-    AWCComponent(tag = "md-transfer-list", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
+    AWCComponent(tag = "awc-transfer-list", properties = properties.values, modifier = modifier, onEvent = onEvent, content = content)
 }

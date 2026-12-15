@@ -36,7 +36,7 @@ const change = (event: CustomEvent) => {
       <span>{{ label }}</span
       ><strong>{{ draft }}{{ min === 0 && max === 100 ? "%" : "" }}</strong>
     </div>
-    <md-slider
+    <awc-slider
       v-awc="{
         props: { value: draft, min, max, step, valueIndicator: true },
         on: { mdInput: input, mdChange: change },

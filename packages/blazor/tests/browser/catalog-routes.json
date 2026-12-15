@@ -4,15 +4,15 @@
     "name": "MdTextField"
   },
   {
-    "href": "md-checkbox/server/prerender-on",
+    "href": "awc-checkbox/server/prerender-on",
     "name": "MdCheckbox"
   },
   {
-    "href": "md-select/server/prerender-on",
+    "href": "awc-select/server/prerender-on",
     "name": "MdSelect"
   },
   {
-    "href": "md-button/server/prerender-on",
+    "href": "awc-button/server/prerender-on",
     "name": "MdButton"
   },
   {

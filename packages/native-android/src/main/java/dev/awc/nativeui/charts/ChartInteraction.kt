@@ -7,7 +7,7 @@ import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
 
-// The interaction half of md-line-chart / md-area-chart, platform-neutral: chart.ts (LineChartEngine pointer,
+// The interaction half of awc-line-chart / awc-area-chart, platform-neutral: chart.ts (LineChartEngine pointer,
 // click, focusIndex, legend self-toggle, hover emphasis) plus the host component (keyboard cursor, live region,
 // zoom window, drag band, pan, event payloads). Inputs are in plot-canvas coordinates; the Compose and SwiftUI
 // views feed gestures in, draw `scene` / `hover` / `dragBand`, and dispatch `onEvent`.
@@ -104,7 +104,7 @@ class ChartCartesianInteraction(val isArea: Boolean) : ChartPlotInteraction {
     var yFormatter: (Double) -> String = { jsNumberString(it) }
     var formatters = ChartFormatters()
     var renderer: ((ChartTooltipContext) -> ChartTooltipContent)? = null
-    /** Opts a series with no reading at the hovered x into a tooltip row (the charts pass `valueFormatter`; md-sparkline passes none). */
+    /** Opts a series with no reading at the hovered x into a tooltip row (the charts pass `valueFormatter`; awc-sparkline passes none). */
     var missingFormatter: ((Double?) -> String)? = null
     var locale = ""
     var labelPoint = "%x%: %values%"
@@ -359,7 +359,7 @@ class ChartCartesianInteraction(val isArea: Boolean) : ChartPlotInteraction {
 
     override fun setZoom(start: Double, end: Double) = applyZoom(start, end)
     override fun resetZoom() = applyZoom(0.0, 0.0, true)
-    /** md-slider (range) mdInput while a thumb moves. */
+    /** awc-slider (range) mdInput while a thumb moves. */
     override fun zoomSliderInput(valueStart: Double, valueEnd: Double) = applyZoom(valueStart, valueEnd)
     /** Pan grip: `frac` is the pointer's RTL-aware fraction along the slider track. */
     override fun panStart(frac: Double) { grab = Grab.Pan(frac, win()) }

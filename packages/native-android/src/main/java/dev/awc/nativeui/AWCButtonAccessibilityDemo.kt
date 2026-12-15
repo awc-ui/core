@@ -29,28 +29,28 @@ fun AWCButtonAccessibilityDemo(properties: Map<String, AWCValue> = emptyMap(), o
             Switch(rtl, { rtl = it }, Modifier.semantics { contentDescription = "Right to left" })
             Text("Right to left")
         }
-        AWCButtonFocusScope(before, changed("Before")) { AWCComponent("md-button", appearance + mapOf("label" to "Before"), onEvent = onEvent) }
+        AWCButtonFocusScope(before, changed("Before")) { AWCComponent("awc-button", appearance + mapOf("label" to "Before"), onEvent = onEvent) }
         CompositionLocalProvider(LocalLayoutDirection provides if(rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {
-            AWCComponent("md-button-group", mapOf("selectionMode" to "single-select"), onEvent = { name, detail ->
+            AWCComponent("awc-button-group", mapOf("selectionMode" to "single-select"), onEvent = { name, detail ->
                 selected = ((detail as? Map<*, *>)?.get("values") as? List<*>)?.joinToString().orEmpty()
                 onEvent(name, detail)
             }) {
                 listOf("One", "Two", "Off", "Soft", "Busy").forEach { label ->
                     val handle = remember(label) { AWCButtonFocusState() }
                     AWCButtonFocusScope(handle, changed(label)) {
-                        AWCComponent("md-button", appearance + mapOf("label" to label, "value" to label, "selected" to (label == "Two"), "toggle" to true,
+                        AWCComponent("awc-button", appearance + mapOf("label" to label, "value" to label, "selected" to (label == "Two"), "toggle" to true,
                             "disabled" to (label == "Off"), "softDisabled" to (label == "Soft"), "loading" to (label == "Busy")), onEvent = onEvent)
                     }
                 }
             }
         }
         val after = remember { AWCButtonFocusState() }
-        AWCButtonFocusScope(after, changed("After")) { AWCComponent("md-button", appearance + mapOf("label" to "After"), onEvent = onEvent) }
+        AWCButtonFocusScope(after, changed("After")) { AWCComponent("awc-button", appearance + mapOf("label" to "After"), onEvent = onEvent) }
         Text("Grid cell: selected, groupTabindex=-1", style = MaterialTheme.typography.bodySmall)
         AWCGridScope(rows = 1, columns = 1) {
             AWCGridCellScope(row = 0, column = 0) {
                 AWCButtonFocusScope(cell, changed("Day 15")) {
-                    AWCComponent("md-button", appearance + mapOf("label" to "Day 15", "roleOverride" to "gridcell", "groupTabindex" to -1, "selected" to true, "toggle" to false), onEvent = onEvent)
+                    AWCComponent("awc-button", appearance + mapOf("label" to "Day 15", "roleOverride" to "gridcell", "groupTabindex" to -1, "selected" to true, "toggle" to false), onEvent = onEvent)
                 }
             }
         }

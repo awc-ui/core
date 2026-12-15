@@ -95,7 +95,7 @@ export function ProfileHeader({
         <div className="row">
           <span className="muted">{t('social.panel.topics')}</span>
           {summary.topTopics.map((topic) => (
-            <md-chip
+            <awc-chip
               key={topic.id}
               variant="assist"
               appearance="outlined"

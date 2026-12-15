@@ -49,7 +49,7 @@ public sealed class TabsLabTests : BunitContext
     private static void AssertFrame(IRenderedComponent<MdTabs> tabs, string[] keys, string[] labels, int? declarations = null)
     {
         var shell = Assert.IsAssignableFrom<AngleSharp.Dom.IElement>(Assert.Single(tabs.Nodes));
-        Assert.True(shell.Matches("awc-shell[data-awc-mode=shell][data-awc-kind=md-tabs]"));
+        Assert.True(shell.Matches("awc-shell[data-awc-mode=shell][data-awc-kind=awc-tabs]"));
         Assert.Empty(shell.ChildNodes);
         Assert.Equal(declarations ?? keys.Length, tabs.FindComponents<MdTab>().Count);
         Assert.All(tabs.FindComponents<MdTab>(), tab => Assert.Empty(tab.Nodes));

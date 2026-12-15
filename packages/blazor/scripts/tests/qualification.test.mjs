@@ -18,7 +18,7 @@ const validateMatrix = ajv.compile(matrixSchema);
 const validateResult = ajv.compile(resultSchema);
 
 const row = (extra = {}) => ({
-  key: 'md-text-field.net10.server.prerender-on.per-page.browser-only.root.full.chromium',
+  key: 'awc-text-field.net10.server.prerender-on.per-page.browser-only.root.full.chromium',
   component: 'MdTextField',
   targetFramework: 'net10.0',
   runtime: '.NET 10',
@@ -32,7 +32,7 @@ const row = (extra = {}) => ({
   tests: ['laboratory.spec.mjs:server'],
   ...extra,
 });
-const result = (extra = {}) => ({ rowKey: 'md-text-field.a', test: 'laboratory.spec.mjs:server', outcome: 'passed', source: 'CI', executedAt: '2026-11-26T10:00:00Z', run: 'https://github.com/awc-ui/core/actions/runs/1', ...extra });
+const result = (extra = {}) => ({ rowKey: 'awc-text-field.a', test: 'laboratory.spec.mjs:server', outcome: 'passed', source: 'CI', executedAt: '2026-11-26T10:00:00Z', run: 'https://github.com/awc-ui/core/actions/runs/1', ...extra });
 const manual = (extra = {}) => { const { run, ...rest } = result({ source: 'manual record', procedure: 'docs/manual/safari.md' }); return { ...rest, ...extra }; };
 // A result's date must also exist: the schema bounds each field, the round trip rejects Feb 30.
 const isRealInstant = (value) => new Date(value).toISOString().slice(0, 19) === value.slice(0, 19);
@@ -322,7 +322,7 @@ test('enhanced SSR evidence requires exact host identity and visible adopted fra
     mode: 'Server', runtime: 'Server', dotnetMajor: 10, prerendering: 'on',
     enhanced: {
       stayedInDocument: true, runtime: 'Server', frames: [frame],
-      identity: ['md-button', 'md-checkbox', 'md-select', 'md-text-field'].map(tag => ({ tag, captured: true, same: true })),
+      identity: ['awc-button', 'awc-checkbox', 'awc-select', 'awc-text-field'].map(tag => ({ tag, captured: true, same: true })),
     },
   };
   const probe = evidence => joinConsumerReports(scoped, [], undefined, new Map([[test, [{ chromium: evidence }]]])).errors;
@@ -349,7 +349,7 @@ test('strict Browser-only CSP evidence needs the exact Auto visit and all four c
   const { joinConsumerReports } = await import('../qualification-report.mjs');
   const test = 'browser-hook.mjs#csp-form';
   const scope = matrixOf(row({ tests: [test], renderMode: 'Interactive Auto', autoVisit: 'warm', csp: 'declared CSP' }));
-  const styles = Object.fromEntries(['md-button', 'md-checkbox', 'md-select', 'md-text-field']
+  const styles = Object.fromEntries(['awc-button', 'awc-checkbox', 'awc-select', 'awc-text-field']
     .map(tag => [tag, { constructable: 1, inline: 0 }]));
   const phase = { name: 'csp-warm-form', runtime: 'WebAssembly', dotnetMajor: 10, status: 'passed',
     executedAt: '2026-11-26T10:00:00Z', csp: { violations: [], controlStyles: styles } };
@@ -361,7 +361,7 @@ test('strict Browser-only CSP evidence needs the exact Auto visit and all four c
     { ...report, csp: false },
     { ...report, phases: [{ ...phase, name: 'csp-cold-form' }] },
     { ...report, phases: [{ ...phase, csp: { ...phase.csp, violations: [{ directive: 'style-src' }] } }] },
-    { ...report, phases: [{ ...phase, csp: { ...phase.csp, controlStyles: { ...styles, 'md-select': { constructable: 0, inline: 0 } } } }] },
+    { ...report, phases: [{ ...phase, csp: { ...phase.csp, controlStyles: { ...styles, 'awc-select': { constructable: 0, inline: 0 } } } }] },
   ]) assert.match(joinConsumerReports(scope, [invalid]).errors[0], /needs one passing/);
 
   const enhancedScope = matrixOf(row({ ...scope.rows[0], navigation: 'Enhanced navigation',
@@ -407,7 +407,7 @@ test('SSR navigation verification distinguishes a persistent .NET 10 root from a
   const scope = matrixOf(row({ ...wasm, tests: [enhanced], navigation: 'Enhanced navigation', navigationTopology: 'persistent-root' }),
     row({ ...wasm, key: 'wasm.full', tests: [full] }));
   const frame = { controls: Array.from({ length: 4 }, () => ({ shadow: true, visible: true, inert: false })) };
-  const tags = ['md-button', 'md-checkbox', 'md-select', 'md-text-field'];
+  const tags = ['awc-button', 'awc-checkbox', 'awc-select', 'awc-text-field'];
   const common = {
     status: 'passed', executedAt: '2026-11-26T10:00:00Z', url: 'http://127.0.0.1:5000/packed-field',
     mode: 'WebAssembly', runtime: 'WebAssembly', dotnetMajor: 10, prerendering: 'on',
@@ -416,7 +416,7 @@ test('SSR navigation verification distinguishes a persistent .NET 10 root from a
     retainedRendererRoot: true, stayedInDocument: true, runtime: 'WebAssembly', frames: [frame],
     identity: tags.map(tag => ({ tag, captured: true, same: true })),
   } };
-  const acrossDocuments = { ...common, navigationTopology: 'stock', fullNavigation: [tags, [...tags, 'md-checkbox']]
+  const acrossDocuments = { ...common, navigationTopology: 'stock', fullNavigation: [tags, [...tags, 'awc-checkbox']]
     .map(names => ({ newDocument: true, runtime: 'WebAssembly',
       retained: names.map(tag => ({ tag, same: true, shadowRetained: true })) })) };
   const verify = (same, across) => joinConsumerReports(scope, [], undefined,

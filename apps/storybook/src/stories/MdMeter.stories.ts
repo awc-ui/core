@@ -6,7 +6,7 @@ import { drivingCoverage, exerciseProps } from '../testing/coverage-mode';
 
 const meta: Meta = {
   title: 'Communication/Meter',
-  component: 'md-meter',
+  component: 'awc-meter',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -106,7 +106,7 @@ type MeterEl = HTMLElement & {
   thickness: number;
   density: number;
 };
-const getMeter = async (canvasElement: HTMLElement, selector = 'md-meter'): Promise<MeterEl> => {
+const getMeter = async (canvasElement: HTMLElement, selector = 'awc-meter'): Promise<MeterEl> => {
   const el = canvasElement.querySelector(selector) as MeterEl;
   await waitFor(() => expect(el.classList.contains('hydrated')).toBe(true));
   return el;
@@ -125,13 +125,13 @@ export const Playground: Story = {
   parameters: {
     docs: {
       source: {
-        code: '<md-meter value="65" label="Storage used" show-label show-value></md-meter>',
+        code: '<awc-meter value="65" label="Storage used" show-label show-value></awc-meter>',
       },
     },
   },
   render: (args) => html`
     <div style="width: 320px;">
-      <md-meter
+      <awc-meter
         value=${args.value}
         min=${args.min}
         max=${args.max}
@@ -143,7 +143,7 @@ export const Playground: Story = {
         color=${args.color}
         thickness=${args.thickness}
         density=${args.density}
-      ></md-meter>
+      ></awc-meter>
     </div>
   `,
   /** The host-level meter ARIA contract plus the fill geometry variable. */
@@ -217,7 +217,7 @@ export const Colors: Story = {
       description: {
         story:
           'Every theme colour role, including the semantic status roles. The default ' +
-          "(`primary`) keeps md-progress-indicator's neutral look — primary fill on a " +
+          "(`primary`) keeps awc-progress-indicator's neutral look — primary fill on a " +
           'secondary-container track; every other role paints `role` on `role-container`. ' +
           'Any role a theme defines works (`color="brand"`), not just the seven listed.',
       },
@@ -227,25 +227,25 @@ export const Colors: Story = {
     <div style="${ROW}">
       ${['primary', 'secondary', 'tertiary', 'error', 'success', 'warning', 'info'].map(
         (c) => html`
-          <md-meter
+          <awc-meter
             color=${c}
             value="65"
             label="${c} meter"
             show-label
             show-value
-          ></md-meter>
+          ></awc-meter>
         `,
       )}
     </div>
   `,
   play: async ({ canvasElement }) => {
-    const success = await getMeter(canvasElement, 'md-meter[color="success"]');
-    // The colour role rides two inline custom-property slots (md-chip pattern).
+    const success = await getMeter(canvasElement, 'awc-meter[color="success"]');
+    // The colour role rides two inline custom-property slots (awc-chip pattern).
     expect(success.style.getPropertyValue('--_c-main')).toBe(
       'var(--md-sys-color-success, var(--md-sys-color-primary))',
     );
     // The default role sets NO inline slots — neutral CSS defaults apply.
-    const primary = await getMeter(canvasElement, 'md-meter[color="primary"]');
+    const primary = await getMeter(canvasElement, 'awc-meter[color="primary"]');
     expect(primary.style.getPropertyValue('--_c-main')).toBe('');
   },
 };
@@ -256,30 +256,30 @@ export const WithLabelAndValue: Story = {
   render: () => html`
     <div style="${ROW}">
       <p style="${CAPTION}">Bare track (label is ARIA-only)</p>
-      <md-meter value="40" label="Quota used"></md-meter>
+      <awc-meter value="40" label="Quota used"></awc-meter>
 
       <p style="${CAPTION}">show-label</p>
-      <md-meter value="40" label="Quota used" show-label></md-meter>
+      <awc-meter value="40" label="Quota used" show-label></awc-meter>
 
       <p style="${CAPTION}">show-value</p>
-      <md-meter value="40" label="Quota used" show-value></md-meter>
+      <awc-meter value="40" label="Quota used" show-value></awc-meter>
 
       <p style="${CAPTION}">show-label + show-value</p>
-      <md-meter value="40" label="Quota used" show-label show-value></md-meter>
+      <awc-meter value="40" label="Quota used" show-label show-value></awc-meter>
 
       <p style="${CAPTION}">value-text override</p>
-      <md-meter
+      <awc-meter
         value="3"
         max="10"
         label="Seats taken"
         value-text="3 of 10 seats"
         show-label
         show-value
-      ></md-meter>
+      ></awc-meter>
     </div>
   `,
   play: async ({ canvasElement }) => {
-    const meters = canvasElement.querySelectorAll('md-meter');
+    const meters = canvasElement.querySelectorAll('awc-meter');
     const bare = await getMeter(canvasElement);
     expect(bare.shadowRoot?.querySelector('.md-meter__header')).toBeNull();
     const seats = meters[meters.length - 1] as MeterEl;
@@ -310,20 +310,20 @@ export const Formatting: Story = {
   render: () => html`
     <div style="${ROW}">
       <p style="${CAPTION}">Default — percent of the range</p>
-      <md-meter value="24" label="Storage used" show-label show-value></md-meter>
+      <awc-meter value="24" label="Storage used" show-label show-value></awc-meter>
 
       <p style="${CAPTION}">Unit — gigabytes (formatOptions)</p>
-      <md-meter
+      <awc-meter
         value="256"
         max="512"
         label="Storage used"
         show-label
         show-value
         .formatOptions=${{ style: 'unit', unit: 'gigabyte' } as Intl.NumberFormatOptions}
-      ></md-meter>
+      ></awc-meter>
 
       <p style="${CAPTION}">Currency — EUR, de-DE</p>
-      <md-meter
+      <awc-meter
         value="750"
         max="1000"
         label="Budget spent"
@@ -331,21 +331,21 @@ export const Formatting: Story = {
         show-label
         show-value
         .formatOptions=${{ style: 'currency', currency: 'EUR' } as Intl.NumberFormatOptions}
-      ></md-meter>
+      ></awc-meter>
 
       <p style="${CAPTION}">Plain number — one decimal</p>
-      <md-meter
+      <awc-meter
         value="7.4"
         max="10"
         label="Signal quality"
         show-label
         show-value
         .formatOptions=${{ maximumFractionDigits: 1 } as Intl.NumberFormatOptions}
-      ></md-meter>
+      ></awc-meter>
     </div>
   `,
   play: async ({ canvasElement }) => {
-    const meters = canvasElement.querySelectorAll('md-meter');
+    const meters = canvasElement.querySelectorAll('awc-meter');
     const gb = meters[1] as MeterEl;
     await waitFor(() => expect(gb.classList.contains('hydrated')).toBe(true));
     const expectedGb = new Intl.NumberFormat(undefined, {
@@ -369,31 +369,31 @@ export const Thickness: Story = {
   render: () => html`
     <div style="${ROW}">
       <p style="${CAPTION}">2px</p>
-      <md-meter value="65" thickness="2" label="Thin meter"></md-meter>
+      <awc-meter value="65" thickness="2" label="Thin meter"></awc-meter>
 
       <p style="${CAPTION}">4px (default)</p>
-      <md-meter value="65" label="Default meter"></md-meter>
+      <awc-meter value="65" label="Default meter"></awc-meter>
 
       <p style="${CAPTION}">8px</p>
-      <md-meter value="65" thickness="8" label="Thick meter"></md-meter>
+      <awc-meter value="65" thickness="8" label="Thick meter"></awc-meter>
 
       <p style="${CAPTION}">12px</p>
-      <md-meter value="65" thickness="12" label="Extra thick meter"></md-meter>
+      <awc-meter value="65" thickness="12" label="Extra thick meter"></awc-meter>
 
       <p style="${CAPTION}">--md-meter-height override (16px)</p>
-      <md-meter
+      <awc-meter
         value="65"
         label="CSS-sized meter"
         style="--md-meter-height: 16px;"
-      ></md-meter>
+      ></awc-meter>
     </div>
   `,
   play: async ({ canvasElement }) => {
-    const thin = await getMeter(canvasElement, 'md-meter[thickness="2"]');
+    const thin = await getMeter(canvasElement, 'awc-meter[thickness="2"]');
     // Non-default thickness re-declares --_thickness inline, hook-first.
     expect(thin.style.getPropertyValue('--_thickness')).toContain('var(--md-meter-height,');
     // The default stays pure CSS — no inline override.
-    const def = await getMeter(canvasElement, 'md-meter:not([thickness])');
+    const def = await getMeter(canvasElement, 'awc-meter:not([thickness])');
     expect(def.style.getPropertyValue('--_thickness')).toBe('');
   },
 };
@@ -415,19 +415,19 @@ export const Density: Story = {
       ${[0, -1, -2, -3, -4].map(
         (d) => html`
           <p style="${CAPTION}">density="${d}"</p>
-          <md-meter
+          <awc-meter
             density=${d}
             value="65"
             label="Storage used, rung ${d}"
             show-label
             show-value
-          ></md-meter>
+          ></awc-meter>
         `,
       )}
     </div>
   `,
   play: async ({ canvasElement }) => {
-    const el = await getMeter(canvasElement, 'md-meter[density="-4"]');
+    const el = await getMeter(canvasElement, 'awc-meter[density="-4"]');
     expect(el.getAttribute('density')).toBe('-4');
   },
 };
@@ -446,14 +446,14 @@ export const RTL: Story = {
   },
   render: () => html`
     <div dir="rtl" lang="ar" style="${ROW}">
-      <md-meter value="65" label="مساحة التخزين المستخدمة" show-label show-value></md-meter>
-      <md-meter
+      <awc-meter value="65" label="مساحة التخزين المستخدمة" show-label show-value></awc-meter>
+      <awc-meter
         value="82"
         color="warning"
         label="مستوى البطارية"
         show-label
         show-value
-      ></md-meter>
+      ></awc-meter>
     </div>
   `,
   play: async ({ canvasElement }) => {
@@ -485,26 +485,26 @@ export const Localization: Story = {
   },
   render: (_args, { globals }) => html`
     <div style="${ROW}">
-      <md-meter
+      <awc-meter
         value="65"
         label=${t(globals.locale, 'meter.storageUsed')}
         show-label
         show-value
-      ></md-meter>
-      <md-meter
+      ></awc-meter>
+      <awc-meter
         value="82"
         color="success"
         label=${t(globals.locale, 'meter.batteryLevel')}
         show-label
         show-value
-      ></md-meter>
-      <md-meter
+      ></awc-meter>
+      <awc-meter
         value="35"
         color="warning"
         label=${t(globals.locale, 'meter.passwordStrength')}
         show-label
         show-value
-      ></md-meter>
+      ></awc-meter>
     </div>
   `,
 };
@@ -529,24 +529,24 @@ export const Accessibility: Story = {
       <p style="${CAPTION}">
         Announced as: "Storage used, meter, 65%"
       </p>
-      <md-meter value="65" label="Storage used" show-label show-value></md-meter>
+      <awc-meter value="65" label="Storage used" show-label show-value></awc-meter>
 
       <p style="${CAPTION}">
         value-text makes the announcement concrete: "3 of 10 seats"
       </p>
-      <md-meter
+      <awc-meter
         value="3"
         max="10"
         label="Seats taken"
         value-text="3 of 10 seats"
         show-label
         show-value
-      ></md-meter>
+      ></awc-meter>
 
       <p style="${CAPTION}">
         Status colour + visible value — never colour alone
       </p>
-      <md-meter value="96" color="error" label="Quota used" show-label show-value></md-meter>
+      <awc-meter value="96" color="error" label="Quota used" show-label show-value></awc-meter>
     </div>
   `,
   play: async ({ canvasElement, step }) => {
@@ -596,32 +596,32 @@ export const CustomCSS: Story = {
     </style>
     <div style="${ROW}">
       <p style="${CAPTION}">Default</p>
-      <md-meter value="65" label="Default meter"></md-meter>
+      <awc-meter value="65" label="Default meter"></awc-meter>
 
       <p style="${CAPTION}">Brand colours</p>
-      <md-meter class="brand-meter" value="65" label="Brand meter"></md-meter>
+      <awc-meter class="brand-meter" value="65" label="Brand meter"></awc-meter>
 
       <p style="${CAPTION}">Square corners</p>
-      <md-meter class="square-meter" value="65" label="Square meter"></md-meter>
+      <awc-meter class="square-meter" value="65" label="Square meter"></awc-meter>
 
       <p style="${CAPTION}">--md-meter-height: 12px</p>
-      <md-meter class="tall-meter" value="65" label="Tall meter"></md-meter>
+      <awc-meter class="tall-meter" value="65" label="Tall meter"></awc-meter>
 
       <p style="${CAPTION}">Toned header text</p>
-      <md-meter
+      <awc-meter
         class="toned-header"
         value="65"
         label="Toned header"
         show-label
         show-value
-      ></md-meter>
+      ></awc-meter>
 
       <p style="${CAPTION}">Inline override</p>
-      <md-meter
+      <awc-meter
         value="65"
         label="Inline meter"
         style="--md-meter-indicator-color: coral; --md-meter-track-color: #ffe0d0;"
-      ></md-meter>
+      ></awc-meter>
     </div>
   `,
 };
@@ -653,19 +653,19 @@ export const CSSParts: Story = {
     </style>
     <div style="${ROW}">
       <p style="${CAPTION}">Gradient indicator</p>
-      <md-meter class="gradient-fill" value="65" label="Gradient meter"></md-meter>
+      <awc-meter class="gradient-fill" value="65" label="Gradient meter"></awc-meter>
 
       <p style="${CAPTION}">Faded track</p>
-      <md-meter class="faded-track" value="40" label="Faded track meter"></md-meter>
+      <awc-meter class="faded-track" value="40" label="Faded track meter"></awc-meter>
 
       <p style="${CAPTION}">Styled label + value parts</p>
-      <md-meter
+      <awc-meter
         class="strong-label boxed-value"
         value="65"
         label="Styled header"
         show-label
         show-value
-      ></md-meter>
+      ></awc-meter>
     </div>
   `,
 };
@@ -689,8 +689,8 @@ export const Circular: Story = {
   },
   render: (_args, { globals }) => html`
     <div style="display:flex; align-items:flex-start; gap:32px; flex-wrap:wrap; padding:24px;">
-      <md-meter variant="circular" value="72" show-value></md-meter>
-      <md-meter
+      <awc-meter variant="circular" value="72" show-value></awc-meter>
+      <awc-meter
         variant="circular"
         value="72"
         size="72"
@@ -698,8 +698,8 @@ export const Circular: Story = {
         label="${t(globals.locale, 'meter.storageUsed')}"
         show-value
         show-label
-      ></md-meter>
-      <md-meter
+      ></awc-meter>
+      <awc-meter
         variant="circular"
         value="41"
         size="96"
@@ -708,8 +708,8 @@ export const Circular: Story = {
         label="${t(globals.locale, 'meter.batteryLevel')}"
         show-value
         show-label
-      ></md-meter>
-      <md-meter
+      ></awc-meter>
+      <awc-meter
         variant="circular"
         value="96"
         size="96"
@@ -718,11 +718,11 @@ export const Circular: Story = {
         label="${t(globals.locale, 'meter.storageUsed')}"
         show-value
         show-label
-      ></md-meter>
+      ></awc-meter>
     </div>
   `,
   play: async ({ canvasElement }) => {
-    const rings = [...canvasElement.querySelectorAll('md-meter[variant="circular"]')] as HTMLElement[];
+    const rings = [...canvasElement.querySelectorAll('awc-meter[variant="circular"]')] as HTMLElement[];
     await waitFor(() => expect(rings.every((r) => r.classList.contains('hydrated'))).toBe(true));
 
     const first = rings[0];
@@ -764,10 +764,10 @@ export const DarkTheme: Story = {
   ],
   render: () => html`
     <div style="display:flex; flex-direction:column; gap:20px; width:320px;">
-      <md-meter value="65" label="Storage used" show-label show-value></md-meter>
-      <md-meter value="82" color="success" label="Battery level" show-label show-value></md-meter>
-      <md-meter value="88" color="warning" label="Quota used" show-label show-value></md-meter>
-      <md-meter value="97" color="error" label="Disk almost full" show-label show-value></md-meter>
+      <awc-meter value="65" label="Storage used" show-label show-value></awc-meter>
+      <awc-meter value="82" color="success" label="Battery level" show-label show-value></awc-meter>
+      <awc-meter value="88" color="warning" label="Quota used" show-label show-value></awc-meter>
+      <awc-meter value="97" color="error" label="Disk almost full" show-label show-value></awc-meter>
     </div>
   `,
 };
@@ -789,38 +789,38 @@ export const StorageQuota: Story = {
   render: () => html`
     <div style="${ROW}">
       <p style="${CAPTION}">Healthy — 45 of 100 GB</p>
-      <md-meter
+      <awc-meter
         value="45"
         color="success"
         label="Storage used"
         value-text="45 GB of 100 GB"
         show-label
         show-value
-      ></md-meter>
+      ></awc-meter>
 
       <p style="${CAPTION}">Near the limit — 82 of 100 GB</p>
-      <md-meter
+      <awc-meter
         value="82"
         color="warning"
         label="Storage used"
         value-text="82 GB of 100 GB"
         show-label
         show-value
-      ></md-meter>
+      ></awc-meter>
 
       <p style="${CAPTION}">Critical — 96 of 100 GB</p>
-      <md-meter
+      <awc-meter
         value="96"
         color="error"
         label="Storage used"
         value-text="96 GB of 100 GB"
         show-label
         show-value
-      ></md-meter>
+      ></awc-meter>
     </div>
   `,
   play: async ({ canvasElement }) => {
-    const el = await getMeter(canvasElement, 'md-meter[color="success"]');
+    const el = await getMeter(canvasElement, 'awc-meter[color="success"]');
     expect(el.getAttribute('aria-valuetext')).toBe('45 GB of 100 GB');
 
     if (drivingCoverage()) {

@@ -18,16 +18,16 @@ sitting inline in a dense table row.
 <ComponentDemo
   html={`<div style="display: flex; gap: 24px; align-items: center;">
   <span style="position: relative; display: inline-flex;">
-    <md-avatar name="Ada Lovelace" size="large"></md-avatar>
-    <md-status-dot state="online" label="Online"></md-status-dot>
+    <awc-avatar name="Ada Lovelace" size="large"></awc-avatar>
+    <awc-status-dot state="online" label="Online"></awc-status-dot>
   </span>
   <span style="position: relative; display: inline-flex;">
-    <md-avatar name="Grace Hopper" size="large"></md-avatar>
-    <md-status-dot state="busy" label="Busy"></md-status-dot>
+    <awc-avatar name="Grace Hopper" size="large"></awc-avatar>
+    <awc-status-dot state="busy" label="Busy"></awc-status-dot>
   </span>
   <span style="position: relative; display: inline-flex;">
-    <md-avatar name="Alan Turing" size="large"></md-avatar>
-    <md-status-dot state="away" label="Away"></md-status-dot>
+    <awc-avatar name="Alan Turing" size="large"></awc-avatar>
+    <awc-status-dot state="away" label="Away"></awc-status-dot>
   </span>
 </div>`}
   label="Live preview"
@@ -36,7 +36,7 @@ sitting inline in a dense table row.
 
 ## Install
 
-<ComponentSetup tag="md-status-dot" example="" />
+<ComponentSetup tag="awc-status-dot" example="" />
 
 ## When to use
 
@@ -53,15 +53,15 @@ is no M3 status-dot page to cite.
 
 | Situation | Use instead |
 |---|---|
-| A count of unread items | [`md-badge`](/components/badge/) |
-| An interactive filter or tag | [`md-chip`](/components/chip/) |
-| A status with a text label the user reads | [`md-chip`](/components/chip/) |
-| Progress or loading | [`md-progress-indicator`](/components/progress-indicator/) / [`md-loading-indicator`](/components/loading-indicator/) |
-| A large, prominent state banner | [`md-card`](/components/card/) with a semantic colour |
-| Something clickable | [`md-button`](/components/button/) / [`md-icon-button`](/components/icon-button/) |
+| A count of unread items | [`awc-badge`](/components/badge/) |
+| An interactive filter or tag | [`awc-chip`](/components/chip/) |
+| A status with a text label the user reads | [`awc-chip`](/components/chip/) |
+| Progress or loading | [`awc-progress-indicator`](/components/progress-indicator/) / [`awc-loading-indicator`](/components/loading-indicator/) |
+| A large, prominent state banner | [`awc-card`](/components/card/) with a semantic colour |
+| Something clickable | [`awc-button`](/components/button/) / [`awc-icon-button`](/components/icon-button/) |
 
 :::tip[Dot vs badge]
-A status dot is **presence**; [`md-badge`](/components/badge/) is a **count**.
+A status dot is **presence**; [`awc-badge`](/components/badge/) is a **count**.
 If the answer to "what does it show?" is a number, you want the badge.
 :::
 
@@ -80,8 +80,8 @@ avatar (or row, or tile) in a `position: relative` element.
 
 ```html
 <span style="position: relative; display: inline-flex;">
-  <md-avatar name="Ada Lovelace"></md-avatar>
-  <md-status-dot state="online" label="Online"></md-status-dot>
+  <awc-avatar name="Ada Lovelace"></awc-avatar>
+  <awc-status-dot state="online" label="Online"></awc-status-dot>
 </span>
 ```
 
@@ -89,13 +89,13 @@ avatar (or row, or tile) in a `position: relative` element.
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:5.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">relative</span>
   <span style="position: relative; display: inline-flex;">
-    <md-avatar name="Ada Lovelace" size="large"></md-avatar>
-    <md-status-dot state="online" label="Online" size="large"></md-status-dot>
+    <awc-avatar name="Ada Lovelace" size="large"></awc-avatar>
+    <awc-status-dot state="online" label="Online" size="large"></awc-status-dot>
   </span>
   <span style="inline-size:5.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">static</span>
   <span style="position: relative; display: inline-flex;">
-    <md-avatar name="Grace Hopper" size="large"></md-avatar>
-    <md-status-dot state="online" label="Online" size="large" style="position: static;"></md-status-dot>
+    <awc-avatar name="Grace Hopper" size="large"></awc-avatar>
+    <awc-status-dot state="online" label="Online" size="large" style="position: static;"></awc-status-dot>
   </span>
 </div>`}
   label="A relative parent anchors the dot to the corner — position: static lets it flow instead"
@@ -116,13 +116,13 @@ out so it kisses the corner instead.
 <ComponentDemo
   html={`<div style="display: flex; gap: 32px; align-items: center;">
   <span style="position: relative; display: inline-flex; inline-size: 48px; block-size: 48px; border-radius: 50%; background: var(--md-sys-color-primary-container);">
-    <md-status-dot state="online" label="Online"></md-status-dot>
+    <awc-status-dot state="online" label="Online"></awc-status-dot>
   </span>
   <span style="position: relative; display: inline-flex; inline-size: 48px; block-size: 48px; border-radius: 12px; background: var(--md-sys-color-primary-container);">
-    <md-status-dot state="online" label="Online" style="--md-status-dot-inset-end: -3px; --md-status-dot-inset-block-end: -3px;"></md-status-dot>
+    <awc-status-dot state="online" label="Online" style="--md-status-dot-inset-end: -3px; --md-status-dot-inset-block-end: -3px;"></awc-status-dot>
   </span>
   <span style="position: relative; display: inline-flex; inline-size: 48px; block-size: 48px; border-radius: 4px; background: var(--md-sys-color-primary-container);">
-    <md-status-dot state="online" label="Online" style="--md-status-dot-inset-end: -4px; --md-status-dot-inset-block-end: -4px;"></md-status-dot>
+    <awc-status-dot state="online" label="Online" style="--md-status-dot-inset-end: -4px; --md-status-dot-inset-block-end: -4px;"></awc-status-dot>
   </span>
 </div>`}
   label="Anchor per tile shape"
@@ -137,19 +137,19 @@ corner-anchoring and flows like any inline element.
 <ComponentDemo
   html={`<ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font: 400 14px/20px system-ui, sans-serif; color: var(--md-sys-color-on-surface);">
   <li style="display: inline-flex; align-items: center; gap: 10px;">
-    <md-status-dot state="online" style="position: static;"></md-status-dot>
+    <awc-status-dot state="online" style="position: static;"></awc-status-dot>
     Available now
   </li>
   <li style="display: inline-flex; align-items: center; gap: 10px;">
-    <md-status-dot state="away" style="position: static;"></md-status-dot>
+    <awc-status-dot state="away" style="position: static;"></awc-status-dot>
     Away from desk
   </li>
   <li style="display: inline-flex; align-items: center; gap: 10px;">
-    <md-status-dot state="busy" style="position: static;"></md-status-dot>
+    <awc-status-dot state="busy" style="position: static;"></awc-status-dot>
     Do not disturb
   </li>
   <li style="display: inline-flex; align-items: center; gap: 10px;">
-    <md-status-dot state="offline" style="position: static;"></md-status-dot>
+    <awc-status-dot state="offline" style="position: static;"></awc-status-dot>
     Signed out
   </li>
 </ul>`}
@@ -174,12 +174,12 @@ Six presence states, each with its own fill and pulse colour.
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 28px; align-items: center; padding: 8px;">
-  <span style="position: relative; display: inline-flex; width: 24px; height: 24px;"><md-status-dot state="online" label="Online"></md-status-dot></span>
-  <span style="position: relative; display: inline-flex; width: 24px; height: 24px;"><md-status-dot state="away" label="Away"></md-status-dot></span>
-  <span style="position: relative; display: inline-flex; width: 24px; height: 24px;"><md-status-dot state="busy" label="Busy"></md-status-dot></span>
-  <span style="position: relative; display: inline-flex; width: 24px; height: 24px;"><md-status-dot state="offline" label="Offline"></md-status-dot></span>
-  <span style="position: relative; display: inline-flex; width: 24px; height: 24px;"><md-status-dot state="invisible" label="Invisible"></md-status-dot></span>
-  <span style="position: relative; display: inline-flex; width: 24px; height: 24px;"><md-status-dot state="neutral" label="Unknown"></md-status-dot></span>
+  <span style="position: relative; display: inline-flex; width: 24px; height: 24px;"><awc-status-dot state="online" label="Online"></awc-status-dot></span>
+  <span style="position: relative; display: inline-flex; width: 24px; height: 24px;"><awc-status-dot state="away" label="Away"></awc-status-dot></span>
+  <span style="position: relative; display: inline-flex; width: 24px; height: 24px;"><awc-status-dot state="busy" label="Busy"></awc-status-dot></span>
+  <span style="position: relative; display: inline-flex; width: 24px; height: 24px;"><awc-status-dot state="offline" label="Offline"></awc-status-dot></span>
+  <span style="position: relative; display: inline-flex; width: 24px; height: 24px;"><awc-status-dot state="invisible" label="Invisible"></awc-status-dot></span>
+  <span style="position: relative; display: inline-flex; width: 24px; height: 24px;"><awc-status-dot state="neutral" label="Unknown"></awc-status-dot></span>
 </div>`}
   label="online, away, busy, offline, invisible, neutral"
 />
@@ -201,23 +201,23 @@ the indicator, **remove the element** — don't reach for `invisible`.
 
 | `size` | Diameter | Pairs with |
 |---|---|---|
-| `small` | 8px | `md-avatar size="small"`, dense tables |
-| `medium` | 12px | **Default.** `md-avatar size="medium"` |
-| `large` | 16px | `md-avatar size="large"`, standalone use |
+| `small` | 8px | `awc-avatar size="small"`, dense tables |
+| `medium` | 12px | **Default.** `awc-avatar size="medium"` |
+| `large` | 16px | `awc-avatar size="large"`, standalone use |
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 24px; align-items: center;">
   <span style="position: relative; display: inline-flex;">
-    <md-avatar name="Ada Lovelace" size="small"></md-avatar>
-    <md-status-dot size="small" state="online" label="Online"></md-status-dot>
+    <awc-avatar name="Ada Lovelace" size="small"></awc-avatar>
+    <awc-status-dot size="small" state="online" label="Online"></awc-status-dot>
   </span>
   <span style="position: relative; display: inline-flex;">
-    <md-avatar name="Ada Lovelace" size="medium"></md-avatar>
-    <md-status-dot size="medium" state="online" label="Online"></md-status-dot>
+    <awc-avatar name="Ada Lovelace" size="medium"></awc-avatar>
+    <awc-status-dot size="medium" state="online" label="Online"></awc-status-dot>
   </span>
   <span style="position: relative; display: inline-flex;">
-    <md-avatar name="Ada Lovelace" size="large"></md-avatar>
-    <md-status-dot size="large" state="online" label="Online"></md-status-dot>
+    <awc-avatar name="Ada Lovelace" size="large"></awc-avatar>
+    <awc-status-dot size="large" state="online" label="Online"></awc-status-dot>
   </span>
 </div>`}
   label="small, medium, large"
@@ -233,29 +233,29 @@ call" or "recording".
 <ComponentDemo
   html={`<p style="margin: 0 0 10px; font: 500 12px/1.2 system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--md-sys-color-on-surface-variant);">States that pulse</p>
 <div style="display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; margin-block-end: 24px;">
-  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 28px; block-size: 28px;"><md-status-dot state="online" live label="online"></md-status-dot></span>online</span>
-  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 28px; block-size: 28px;"><md-status-dot state="away" live label="away"></md-status-dot></span>away</span>
-  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 28px; block-size: 28px;"><md-status-dot state="busy" live label="busy"></md-status-dot></span>busy</span>
+  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 28px; block-size: 28px;"><awc-status-dot state="online" live label="online"></awc-status-dot></span>online</span>
+  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 28px; block-size: 28px;"><awc-status-dot state="away" live label="away"></awc-status-dot></span>away</span>
+  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 28px; block-size: 28px;"><awc-status-dot state="busy" live label="busy"></awc-status-dot></span>busy</span>
 </div>
 <p style="margin: 0 0 10px; font: 500 12px/1.2 system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--md-sys-color-on-surface-variant);">Each size</p>
 <div style="display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; margin-block-end: 24px;">
-  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 30px; block-size: 30px;"><md-status-dot state="online" size="small" live label="Live, small"></md-status-dot></span>small</span>
-  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 30px; block-size: 30px;"><md-status-dot state="online" size="medium" live label="Live, medium"></md-status-dot></span>medium</span>
-  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 30px; block-size: 30px;"><md-status-dot state="online" size="large" live label="Live, large"></md-status-dot></span>large</span>
+  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 30px; block-size: 30px;"><awc-status-dot state="online" size="small" live label="Live, small"></awc-status-dot></span>small</span>
+  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 30px; block-size: 30px;"><awc-status-dot state="online" size="medium" live label="Live, medium"></awc-status-dot></span>medium</span>
+  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 30px; block-size: 30px;"><awc-status-dot state="online" size="large" live label="Live, large"></awc-status-dot></span>large</span>
 </div>
 <p style="margin: 0 0 10px; font: 500 12px/1.2 system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--md-sys-color-on-surface-variant);">States with no halo of their own</p>
 <div style="display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; margin-block-end: 24px;">
-  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 28px; block-size: 28px;"><md-status-dot state="offline" live label="Offline"></md-status-dot></span>offline</span>
-  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 28px; block-size: 28px;"><md-status-dot state="invisible" live label="Invisible"></md-status-dot></span>invisible</span>
-  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 28px; block-size: 28px;"><md-status-dot state="neutral" live label="Neutral"></md-status-dot></span>neutral</span>
-  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 28px; block-size: 28px;"><md-status-dot state="neutral" live label="Neutral, halo set" style="--md-status-dot-pulse-color: rgba(103, 80, 164, 0.55);"></md-status-dot></span>neutral + halo</span>
+  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 28px; block-size: 28px;"><awc-status-dot state="offline" live label="Offline"></awc-status-dot></span>offline</span>
+  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 28px; block-size: 28px;"><awc-status-dot state="invisible" live label="Invisible"></awc-status-dot></span>invisible</span>
+  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 28px; block-size: 28px;"><awc-status-dot state="neutral" live label="Neutral"></awc-status-dot></span>neutral</span>
+  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 28px; block-size: 28px;"><awc-status-dot state="neutral" live label="Neutral, halo set" style="--md-status-dot-pulse-color: rgba(103, 80, 164, 0.55);"></awc-status-dot></span>neutral + halo</span>
 </div>
 <p style="margin: 0 0 10px; font: 500 12px/1.2 system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--md-sys-color-on-surface-variant);">Tuned pulse</p>
 <div style="display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; margin-block-end: 24px;">
-  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 30px; block-size: 30px;"><md-status-dot state="busy" live label="Fast pulse" style="--md-status-dot-pulse-duration: 0.8s;"></md-status-dot></span>0.8s</span>
-  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 30px; block-size: 30px;"><md-status-dot state="busy" live label="Recording"></md-status-dot></span>1.6s (default)</span>
-  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 30px; block-size: 30px;"><md-status-dot state="busy" live label="Slow pulse" style="--md-status-dot-pulse-duration: 3s;"></md-status-dot></span>3s</span>
-  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 30px; block-size: 30px;"><md-status-dot state="busy" live label="Custom halo" style="--md-status-dot-pulse-color: rgba(103, 80, 164, 0.55);"></md-status-dot></span>custom halo</span>
+  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 30px; block-size: 30px;"><awc-status-dot state="busy" live label="Fast pulse" style="--md-status-dot-pulse-duration: 0.8s;"></awc-status-dot></span>0.8s</span>
+  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 30px; block-size: 30px;"><awc-status-dot state="busy" live label="Recording"></awc-status-dot></span>1.6s (default)</span>
+  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 30px; block-size: 30px;"><awc-status-dot state="busy" live label="Slow pulse" style="--md-status-dot-pulse-duration: 3s;"></awc-status-dot></span>3s</span>
+  <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><span style="position: relative; display: inline-flex; inline-size: 30px; block-size: 30px;"><awc-status-dot state="busy" live label="Custom halo" style="--md-status-dot-pulse-color: rgba(103, 80, 164, 0.55);"></awc-status-dot></span>custom halo</span>
 </div>`}
   label="Pulsing dots"
   storyId="communication-status-dot--live"
@@ -296,21 +296,21 @@ is what a screen reader actually reads out.
 <ComponentDemo
   html={`<div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start;">
   <span style="position: relative; display: inline-flex;">
-    <md-avatar name="Ada Lovelace" size="large"></md-avatar>
-    <md-status-dot state="online" label="Online" size="large"></md-status-dot>
+    <awc-avatar name="Ada Lovelace" size="large"></awc-avatar>
+    <awc-status-dot state="online" label="Online" size="large"></awc-status-dot>
   </span>
   <div style="display:flex;gap:8px;flex-wrap:wrap;">
-    <md-button variant="outlined" data-state="online">Online</md-button>
-    <md-button variant="outlined" data-state="away">Away</md-button>
-    <md-button variant="outlined" data-state="busy">Busy</md-button>
+    <awc-button variant="outlined" data-state="online">Online</awc-button>
+    <awc-button variant="outlined" data-state="away">Away</awc-button>
+    <awc-button variant="outlined" data-state="busy">Busy</awc-button>
   </div>
   <p data-region aria-live="polite" style="margin:0;font:400 13px/20px ui-monospace,monospace;color:var(--md-sys-color-on-surface-variant);">Ada Lovelace is online</p>
 </div>`}
-  script={`var dot = root.querySelector('md-status-dot');
+  script={`var dot = root.querySelector('awc-status-dot');
 var region = root.querySelector('[data-region]');
 var labels = { online: 'Online', away: 'Away', busy: 'Busy' };
 
-root.querySelectorAll('md-button[data-state]').forEach(function (btn) {
+root.querySelectorAll('awc-button[data-state]').forEach(function (btn) {
   btn.addEventListener('mdClick', function () {
     var next = btn.getAttribute('data-state');
     dot.state = next;
@@ -320,14 +320,14 @@ root.querySelectorAll('md-button[data-state]').forEach(function (btn) {
 });`}
   label="Presence switcher — change the state and watch the live region"
   htmlCode={`<span style="position: relative; display: inline-flex;">
-  <md-avatar name="Ada Lovelace" size="large"></md-avatar>
-  <md-status-dot id="dot" state="online" label="Online" size="large"></md-status-dot>
+  <awc-avatar name="Ada Lovelace" size="large"></awc-avatar>
+  <awc-status-dot id="dot" state="online" label="Online" size="large"></awc-status-dot>
 </span>
 
 <div style="display: flex; gap: 8px;">
-  <md-button variant="outlined" data-state="online">Online</md-button>
-  <md-button variant="outlined" data-state="away">Away</md-button>
-  <md-button variant="outlined" data-state="busy">Busy</md-button>
+  <awc-button variant="outlined" data-state="online">Online</awc-button>
+  <awc-button variant="outlined" data-state="away">Away</awc-button>
+  <awc-button variant="outlined" data-state="busy">Busy</awc-button>
 </div>
 
 <!-- .sr-only = your own visually-hidden utility class -->
@@ -338,7 +338,7 @@ root.querySelectorAll('md-button[data-state]').forEach(function (btn) {
   const dot = document.getElementById('dot');
   const region = document.getElementById('presence');
 
-  document.querySelectorAll('md-button[data-state]').forEach((btn) => {
+  document.querySelectorAll('awc-button[data-state]').forEach((btn) => {
     btn.addEventListener('mdClick', () => {
       const next = btn.dataset.state;
       dot.state = next;                                  // recolours the dot
@@ -381,14 +381,14 @@ export function PresenceCard({ name }: { name: string }) {
   selector: 'app-presence',
   template: \`
     <span style="position: relative; display: inline-flex;">
-      <md-avatar [name]="name" size="large"></md-avatar>
-      <md-status-dot [state]="state" [label]="label" size="large"></md-status-dot>
+      <awc-avatar [name]="name" size="large"></awc-avatar>
+      <awc-status-dot [state]="state" [label]="label" size="large"></awc-status-dot>
     </span>
 
     <div style="display: flex; gap: 8px;">
-      <md-button variant="outlined" (mdClick)="setPresence('online')">Online</md-button>
-      <md-button variant="outlined" (mdClick)="setPresence('away')">Away</md-button>
-      <md-button variant="outlined" (mdClick)="setPresence('busy')">Busy</md-button>
+      <awc-button variant="outlined" (mdClick)="setPresence('online')">Online</awc-button>
+      <awc-button variant="outlined" (mdClick)="setPresence('away')">Away</awc-button>
+      <awc-button variant="outlined" (mdClick)="setPresence('busy')">Busy</awc-button>
     </div>
 
     <div class="sr-only" aria-live="polite">{{ name }} is {{ state }}</div>
@@ -421,14 +421,14 @@ const label = computed(() => LABELS[state.value]);
 
 <template>
   <span style="position: relative; display: inline-flex;">
-    <md-avatar :name="name" size="large" />
-    <md-status-dot :state="state" :label="label" size="large" />
+    <awc-avatar :name="name" size="large" />
+    <awc-status-dot :state="state" :label="label" size="large" />
   </span>
 
   <div style="display: flex; gap: 8px;">
-    <md-button variant="outlined" @mdClick="state = 'online'">Online</md-button>
-    <md-button variant="outlined" @mdClick="state = 'away'">Away</md-button>
-    <md-button variant="outlined" @mdClick="state = 'busy'">Busy</md-button>
+    <awc-button variant="outlined" @mdClick="state = 'online'">Online</awc-button>
+    <awc-button variant="outlined" @mdClick="state = 'away'">Away</awc-button>
+    <awc-button variant="outlined" @mdClick="state = 'busy'">Busy</awc-button>
   </div>
 
   <div class="sr-only" aria-live="polite">{{ name }} is {{ state }}</div>
@@ -443,14 +443,14 @@ const label = computed(() => LABELS[state.value]);
 </script>
 
 <span style="position: relative; display: inline-flex;">
-  <md-avatar {name} size="large" />
-  <md-status-dot {state} {label} size="large" />
+  <awc-avatar {name} size="large" />
+  <awc-status-dot {state} {label} size="large" />
 </span>
 
 <div style="display: flex; gap: 8px;">
-  <md-button variant="outlined" on:mdClick={() => (state = 'online')}>Online</md-button>
-  <md-button variant="outlined" on:mdClick={() => (state = 'away')}>Away</md-button>
-  <md-button variant="outlined" on:mdClick={() => (state = 'busy')}>Busy</md-button>
+  <awc-button variant="outlined" on:mdClick={() => (state = 'online')}>Online</awc-button>
+  <awc-button variant="outlined" on:mdClick={() => (state = 'away')}>Away</awc-button>
+  <awc-button variant="outlined" on:mdClick={() => (state = 'busy')}>Busy</awc-button>
 </div>
 
 <div class="sr-only" aria-live="polite">{name} is {state}</div>`}
@@ -475,59 +475,59 @@ box of its own (`position: relative`) rather than letting it hunt for the
 nearest positioned ancestor — the row.
 
 <ComponentDemo
-  html={`<md-table-container variant="outlined">
-  <md-table column-template="2fr 1fr 1fr" label="Service health">
-    <md-table-head>
-      <md-table-row rowgroup="head">
-        <md-table-cell head scope="col">Service</md-table-cell>
-        <md-table-cell head scope="col">Region</md-table-cell>
-        <md-table-cell head scope="col">Status</md-table-cell>
-      </md-table-row>
-    </md-table-head>
-    <md-table-body>
-      <md-table-row value="api-gateway">
-        <md-table-cell head scope="row">api-gateway</md-table-cell>
-        <md-table-cell>eu-west-1</md-table-cell>
-        <md-table-cell>
+  html={`<awc-table-container variant="outlined">
+  <awc-table column-template="2fr 1fr 1fr" label="Service health">
+    <awc-table-head>
+      <awc-table-row rowgroup="head">
+        <awc-table-cell head scope="col">Service</awc-table-cell>
+        <awc-table-cell head scope="col">Region</awc-table-cell>
+        <awc-table-cell head scope="col">Status</awc-table-cell>
+      </awc-table-row>
+    </awc-table-head>
+    <awc-table-body>
+      <awc-table-row value="api-gateway">
+        <awc-table-cell head scope="row">api-gateway</awc-table-cell>
+        <awc-table-cell>eu-west-1</awc-table-cell>
+        <awc-table-cell>
           <span style="display: inline-flex; align-items: center; gap: 8px;">
-            <span style="position: relative; display: inline-flex; inline-size: 8px; block-size: 8px;"><md-status-dot size="small" state="online" label="Healthy"></md-status-dot></span>
+            <span style="position: relative; display: inline-flex; inline-size: 8px; block-size: 8px;"><awc-status-dot size="small" state="online" label="Healthy"></awc-status-dot></span>
             Healthy
           </span>
-        </md-table-cell>
-      </md-table-row>
-      <md-table-row value="billing-worker">
-        <md-table-cell head scope="row">billing-worker</md-table-cell>
-        <md-table-cell>eu-west-1</md-table-cell>
-        <md-table-cell>
+        </awc-table-cell>
+      </awc-table-row>
+      <awc-table-row value="billing-worker">
+        <awc-table-cell head scope="row">billing-worker</awc-table-cell>
+        <awc-table-cell>eu-west-1</awc-table-cell>
+        <awc-table-cell>
           <span style="display: inline-flex; align-items: center; gap: 8px;">
-            <span style="position: relative; display: inline-flex; inline-size: 8px; block-size: 8px;"><md-status-dot size="small" state="busy" label="Deploying"></md-status-dot></span>
+            <span style="position: relative; display: inline-flex; inline-size: 8px; block-size: 8px;"><awc-status-dot size="small" state="busy" label="Deploying"></awc-status-dot></span>
             Deploying
           </span>
-        </md-table-cell>
-      </md-table-row>
-      <md-table-row value="search-indexer">
-        <md-table-cell head scope="row">search-indexer</md-table-cell>
-        <md-table-cell>us-east-1</md-table-cell>
-        <md-table-cell>
+        </awc-table-cell>
+      </awc-table-row>
+      <awc-table-row value="search-indexer">
+        <awc-table-cell head scope="row">search-indexer</awc-table-cell>
+        <awc-table-cell>us-east-1</awc-table-cell>
+        <awc-table-cell>
           <span style="display: inline-flex; align-items: center; gap: 8px;">
-            <span style="position: relative; display: inline-flex; inline-size: 8px; block-size: 8px;"><md-status-dot size="small" state="away" label="Degraded"></md-status-dot></span>
+            <span style="position: relative; display: inline-flex; inline-size: 8px; block-size: 8px;"><awc-status-dot size="small" state="away" label="Degraded"></awc-status-dot></span>
             Degraded
           </span>
-        </md-table-cell>
-      </md-table-row>
-      <md-table-row value="legacy-cron">
-        <md-table-cell head scope="row">legacy-cron</md-table-cell>
-        <md-table-cell>us-east-1</md-table-cell>
-        <md-table-cell>
+        </awc-table-cell>
+      </awc-table-row>
+      <awc-table-row value="legacy-cron">
+        <awc-table-cell head scope="row">legacy-cron</awc-table-cell>
+        <awc-table-cell>us-east-1</awc-table-cell>
+        <awc-table-cell>
           <span style="display: inline-flex; align-items: center; gap: 8px;">
-            <span style="position: relative; display: inline-flex; inline-size: 8px; block-size: 8px;"><md-status-dot size="small" state="offline" label="Stopped"></md-status-dot></span>
+            <span style="position: relative; display: inline-flex; inline-size: 8px; block-size: 8px;"><awc-status-dot size="small" state="offline" label="Stopped"></awc-status-dot></span>
             Stopped
           </span>
-        </md-table-cell>
-      </md-table-row>
-    </md-table-body>
-  </md-table>
-</md-table-container>`}
+        </awc-table-cell>
+      </awc-table-row>
+    </awc-table-body>
+  </awc-table>
+</awc-table-container>`}
   label="A status column"
 />
 
@@ -554,14 +554,14 @@ not the comment.
   `role="presentation"` + `aria-hidden="true"`, i.e. invisible to assistive
   tech, with colour as the only cue. The one acceptable exception is a dot that
   decorates an element whose own accessible name already carries the state
-  (`<md-avatar label="Ada Lovelace, online">`).
+  (`<awc-avatar label="Ada Lovelace, online">`).
 - With a `label` and `live` off, the dot becomes `role="img"` with that label —
   a static, named status image.
 - With a `label` and `live` on, it becomes `role="status"`. That role does not
   rescue you: the name comes from `aria-label`, not from text content, so
   presence *changes* still need your own live region.
 - The dot is **not focusable** and has no interactive role. Don't attach click
-  handlers — use [`md-icon-button`](/components/icon-button/) if the indicator
+  handlers — use [`awc-icon-button`](/components/icon-button/) if the indicator
   must be actionable.
 - **WCAG 1.4.1** — never let the six state colours be the only signal. Under
   Windows High Contrast they all collapse to one system colour.
@@ -576,18 +576,18 @@ tech, the other two are named:
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:9rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">presentation</span>
   <span style="position: relative; display: inline-flex;">
-    <md-avatar name="Ada Lovelace" size="large" label="Ada Lovelace, online"></md-avatar>
-    <md-status-dot state="online" size="large"></md-status-dot>
+    <awc-avatar name="Ada Lovelace" size="large" label="Ada Lovelace, online"></awc-avatar>
+    <awc-status-dot state="online" size="large"></awc-status-dot>
   </span>
   <span style="inline-size:9rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">img</span>
   <span style="position: relative; display: inline-flex;">
-    <md-avatar name="Grace Hopper" size="large"></md-avatar>
-    <md-status-dot state="away" size="large" label="Away"></md-status-dot>
+    <awc-avatar name="Grace Hopper" size="large"></awc-avatar>
+    <awc-status-dot state="away" size="large" label="Away"></awc-status-dot>
   </span>
   <span style="inline-size:9rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">status</span>
   <span style="position: relative; display: inline-flex;">
-    <md-avatar name="Alan Turing" size="large"></md-avatar>
-    <md-status-dot state="busy" size="large" label="Busy" live></md-status-dot>
+    <awc-avatar name="Alan Turing" size="large"></awc-avatar>
+    <awc-status-dot state="busy" size="large" label="Busy" live></awc-status-dot>
   </span>
 </div>`}
   label="No label, label only, and label + live — presentation, img and status"
@@ -601,8 +601,8 @@ with no extra CSS. See [RTL](/behaviour/rtl/).
 
 ```html
 <span dir="rtl" style="position: relative; display: inline-flex;">
-  <md-avatar name="آدا لوفلايس"></md-avatar>
-  <md-status-dot state="online" label="متصل"></md-status-dot>
+  <awc-avatar name="آدا لوفلايس"></awc-avatar>
+  <awc-status-dot state="online" label="متصل"></awc-status-dot>
 </span>
 ```
 
@@ -610,13 +610,13 @@ with no extra CSS. See [RTL](/behaviour/rtl/).
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr" style="display:flex;gap:20px;align-items:center;">
-    <span style="position: relative; display: inline-flex;"><md-avatar name="Ada Lovelace" size="large"></md-avatar><md-status-dot state="online" size="large" label="Online"></md-status-dot></span>
-    <span style="position: relative; display: inline-flex;"><md-avatar name="Grace Hopper" size="large"></md-avatar><md-status-dot state="busy" size="large" label="Busy"></md-status-dot></span>
+    <span style="position: relative; display: inline-flex;"><awc-avatar name="Ada Lovelace" size="large"></awc-avatar><awc-status-dot state="online" size="large" label="Online"></awc-status-dot></span>
+    <span style="position: relative; display: inline-flex;"><awc-avatar name="Grace Hopper" size="large"></awc-avatar><awc-status-dot state="busy" size="large" label="Busy"></awc-status-dot></span>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" style="display:flex;gap:20px;align-items:center;">
-    <span style="position: relative; display: inline-flex;"><md-avatar name="Ada Lovelace" size="large"></md-avatar><md-status-dot state="online" size="large" label="متصل"></md-status-dot></span>
-    <span style="position: relative; display: inline-flex;"><md-avatar name="Grace Hopper" size="large"></md-avatar><md-status-dot state="busy" size="large" label="مشغول"></md-status-dot></span>
+    <span style="position: relative; display: inline-flex;"><awc-avatar name="Ada Lovelace" size="large"></awc-avatar><awc-status-dot state="online" size="large" label="متصل"></awc-status-dot></span>
+    <span style="position: relative; display: inline-flex;"><awc-avatar name="Grace Hopper" size="large"></awc-avatar><awc-status-dot state="busy" size="large" label="مشغول"></awc-status-dot></span>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl — the dot swaps corners on its own"
@@ -633,11 +633,11 @@ pinned to the right-hand corner in RTL, drifting off the tile it belongs to.
   html={`<div dir="rtl" style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">correct</span>
   <span style="position: relative; display: inline-flex; inline-size: 48px; block-size: 48px; border-radius: 12px; background: var(--md-sys-color-primary-container);">
-    <md-status-dot state="online" label="متصل" style="--md-status-dot-inset-end: -3px; --md-status-dot-inset-block-end: -3px;"></md-status-dot>
+    <awc-status-dot state="online" label="متصل" style="--md-status-dot-inset-end: -3px; --md-status-dot-inset-block-end: -3px;"></awc-status-dot>
   </span>
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">wrong</span>
   <span style="position: relative; display: inline-flex; inline-size: 48px; block-size: 48px; border-radius: 12px; background: var(--md-sys-color-primary-container);">
-    <md-status-dot state="online" label="متصل" style="right: -3px; bottom: -3px;"></md-status-dot>
+    <awc-status-dot state="online" label="متصل" style="right: -3px; bottom: -3px;"></awc-status-dot>
   </span>
 </div>`}
   label="dir=rtl — logical insets flip, hard-coded right/bottom do not"
@@ -654,15 +654,15 @@ absence of the prop:
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
-  <div style="display:flex;gap:20px;align-items:center;"><md-status-dot state="online" size="small" style="position: static;"></md-status-dot><md-status-dot state="online" style="position: static;"></md-status-dot><md-status-dot state="online" size="large" style="position: static;"></md-status-dot></div>
+  <div style="display:flex;gap:20px;align-items:center;"><awc-status-dot state="online" size="small" style="position: static;"></awc-status-dot><awc-status-dot state="online" style="position: static;"></awc-status-dot><awc-status-dot state="online" size="large" style="position: static;"></awc-status-dot></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
-  <div style="display:flex;gap:20px;align-items:center;"><md-status-dot state="online" size="small" density="-1" style="position: static;"></md-status-dot><md-status-dot state="online" density="-1" style="position: static;"></md-status-dot><md-status-dot state="online" size="large" density="-1" style="position: static;"></md-status-dot></div>
+  <div style="display:flex;gap:20px;align-items:center;"><awc-status-dot state="online" size="small" density="-1" style="position: static;"></awc-status-dot><awc-status-dot state="online" density="-1" style="position: static;"></awc-status-dot><awc-status-dot state="online" size="large" density="-1" style="position: static;"></awc-status-dot></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-  <div style="display:flex;gap:20px;align-items:center;"><md-status-dot state="online" size="small" density="-2" style="position: static;"></md-status-dot><md-status-dot state="online" density="-2" style="position: static;"></md-status-dot><md-status-dot state="online" size="large" density="-2" style="position: static;"></md-status-dot></div>
+  <div style="display:flex;gap:20px;align-items:center;"><awc-status-dot state="online" size="small" density="-2" style="position: static;"></awc-status-dot><awc-status-dot state="online" density="-2" style="position: static;"></awc-status-dot><awc-status-dot state="online" size="large" density="-2" style="position: static;"></awc-status-dot></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
-  <div style="display:flex;gap:20px;align-items:center;"><md-status-dot state="online" size="small" density="-3" style="position: static;"></md-status-dot><md-status-dot state="online" density="-3" style="position: static;"></md-status-dot><md-status-dot state="online" size="large" density="-3" style="position: static;"></md-status-dot></div>
+  <div style="display:flex;gap:20px;align-items:center;"><awc-status-dot state="online" size="small" density="-3" style="position: static;"></awc-status-dot><awc-status-dot state="online" density="-3" style="position: static;"></awc-status-dot><awc-status-dot state="online" size="large" density="-3" style="position: static;"></awc-status-dot></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <div style="display:flex;gap:20px;align-items:center;"><md-status-dot state="online" size="small" density="-4" style="position: static;"></md-status-dot><md-status-dot state="online" density="-4" style="position: static;"></md-status-dot><md-status-dot state="online" size="large" density="-4" style="position: static;"></md-status-dot></div>
+  <div style="display:flex;gap:20px;align-items:center;"><awc-status-dot state="online" size="small" density="-4" style="position: static;"></awc-status-dot><awc-status-dot state="online" density="-4" style="position: static;"></awc-status-dot><awc-status-dot state="online" size="large" density="-4" style="position: static;"></awc-status-dot></div>
 </div>`}
   label="Density 0 (no attribute) through -4 — small, medium and large in each row"
 />
@@ -679,12 +679,12 @@ Every state stays legible at the rung you pick, since the outline tapers with it
 
 <ComponentDemo
   html={`<div style="display:flex; gap:20px; align-items:center; flex-wrap:wrap;">
-  <span style="display: inline-flex; align-items: center; gap: 6px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><md-status-dot state="online" density="-2" style="position: static;"></md-status-dot>online</span>
-  <span style="display: inline-flex; align-items: center; gap: 6px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><md-status-dot state="away" density="-2" style="position: static;"></md-status-dot>away</span>
-  <span style="display: inline-flex; align-items: center; gap: 6px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><md-status-dot state="busy" density="-2" style="position: static;"></md-status-dot>busy</span>
-  <span style="display: inline-flex; align-items: center; gap: 6px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><md-status-dot state="offline" density="-2" style="position: static;"></md-status-dot>offline</span>
-  <span style="display: inline-flex; align-items: center; gap: 6px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><md-status-dot state="invisible" density="-2" style="position: static;"></md-status-dot>invisible</span>
-  <span style="display: inline-flex; align-items: center; gap: 6px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><md-status-dot state="neutral" density="-2" style="position: static;"></md-status-dot>neutral</span>
+  <span style="display: inline-flex; align-items: center; gap: 6px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><awc-status-dot state="online" density="-2" style="position: static;"></awc-status-dot>online</span>
+  <span style="display: inline-flex; align-items: center; gap: 6px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><awc-status-dot state="away" density="-2" style="position: static;"></awc-status-dot>away</span>
+  <span style="display: inline-flex; align-items: center; gap: 6px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><awc-status-dot state="busy" density="-2" style="position: static;"></awc-status-dot>busy</span>
+  <span style="display: inline-flex; align-items: center; gap: 6px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><awc-status-dot state="offline" density="-2" style="position: static;"></awc-status-dot>offline</span>
+  <span style="display: inline-flex; align-items: center; gap: 6px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><awc-status-dot state="invisible" density="-2" style="position: static;"></awc-status-dot>invisible</span>
+  <span style="display: inline-flex; align-items: center; gap: 6px; font: 400 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);"><awc-status-dot state="neutral" density="-2" style="position: static;"></awc-status-dot>neutral</span>
 </div>`}
   label="Every state at density -2"
 />
@@ -701,15 +701,15 @@ the only thing that actually escapes the ambient rung:
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr" data-density="-2" style="display:flex;gap:20px;align-items:center;">
-    <span style="position: relative; display: inline-flex;"><md-avatar name="Ada Lovelace" size="large"></md-avatar><md-status-dot state="online" size="large" label="Online"></md-status-dot></span>
-    <span style="position: relative; display: inline-flex;"><md-avatar name="Grace Hopper" size="large"></md-avatar><md-status-dot state="away" size="large" label="Away" density="-4"></md-status-dot></span>
-    <span style="position: relative; display: inline-flex;"><md-avatar name="Alan Turing" size="large"></md-avatar><md-status-dot state="busy" size="large" label="Busy" style="--md-sys-density-scale: 0;"></md-status-dot></span>
+    <span style="position: relative; display: inline-flex;"><awc-avatar name="Ada Lovelace" size="large"></awc-avatar><awc-status-dot state="online" size="large" label="Online"></awc-status-dot></span>
+    <span style="position: relative; display: inline-flex;"><awc-avatar name="Grace Hopper" size="large"></awc-avatar><awc-status-dot state="away" size="large" label="Away" density="-4"></awc-status-dot></span>
+    <span style="position: relative; display: inline-flex;"><awc-avatar name="Alan Turing" size="large"></awc-avatar><awc-status-dot state="busy" size="large" label="Busy" style="--md-sys-density-scale: 0;"></awc-status-dot></span>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" data-density="-2" style="display:flex;gap:20px;align-items:center;">
-    <span style="position: relative; display: inline-flex;"><md-avatar name="Ada Lovelace" size="large"></md-avatar><md-status-dot state="online" size="large" label="متصل"></md-status-dot></span>
-    <span style="position: relative; display: inline-flex;"><md-avatar name="Grace Hopper" size="large"></md-avatar><md-status-dot state="away" size="large" label="غائب" density="-4"></md-status-dot></span>
-    <span style="position: relative; display: inline-flex;"><md-avatar name="آلان تورينج" size="large"></md-avatar><md-status-dot state="busy" size="large" label="مشغول" style="--md-sys-density-scale: 0;"></md-status-dot></span>
+    <span style="position: relative; display: inline-flex;"><awc-avatar name="Ada Lovelace" size="large"></awc-avatar><awc-status-dot state="online" size="large" label="متصل"></awc-status-dot></span>
+    <span style="position: relative; display: inline-flex;"><awc-avatar name="Grace Hopper" size="large"></awc-avatar><awc-status-dot state="away" size="large" label="غائب" density="-4"></awc-status-dot></span>
+    <span style="position: relative; display: inline-flex;"><awc-avatar name="آلان تورينج" size="large"></awc-avatar><awc-status-dot state="busy" size="large" label="مشغول" style="--md-sys-density-scale: 0;"></awc-status-dot></span>
   </div>
 </div>`}
   label="data-density=-2 in both directions — second dot pushed to -4, third reset with --md-sys-density-scale: 0"
@@ -748,25 +748,25 @@ than hard-coding a corner.
 <ComponentDemo
   html={`<div style="display:flex;gap:32px;align-items:center;">
   <span style="position: relative; display: inline-flex;">
-    <md-avatar name="Ada Lovelace" size="large"></md-avatar>
-    <md-status-dot state="online" label="Online"></md-status-dot>
+    <awc-avatar name="Ada Lovelace" size="large"></awc-avatar>
+    <awc-status-dot state="online" label="Online"></awc-status-dot>
   </span>
   <span style="position: relative; display: inline-flex;">
-    <md-avatar name="Grace Hopper" size="large"></md-avatar>
-    <md-status-dot
+    <awc-avatar name="Grace Hopper" size="large"></awc-avatar>
+    <awc-status-dot
       state="online"
       label="Online"
       style="--md-status-dot-size: 14px; --md-status-dot-outline-width: 3px; --md-status-dot-inset-end: 0px; --md-status-dot-inset-block-end: 0px;"
-    ></md-status-dot>
+    ></awc-status-dot>
   </span>
   <span style="position: relative; display: inline-flex;">
-    <md-avatar name="Alan Turing" size="large"></md-avatar>
-    <md-status-dot
+    <awc-avatar name="Alan Turing" size="large"></awc-avatar>
+    <awc-status-dot
       state="neutral"
       label="On brand"
       live
       style="--md-status-dot-color: var(--md-sys-color-primary); --md-status-dot-pulse-color: rgba(103, 80, 164, 0.55); --md-status-dot-outline-color: var(--md-sys-color-surface-container-high);"
-    ></md-status-dot>
+    ></awc-status-dot>
   </span>
 </div>`}
   label="Default, resized, and fully themed instances"
@@ -775,7 +775,7 @@ than hard-coding a corner.
 Set them per instance, or once for every dot in a region:
 
 ```css
-md-status-dot {
+awc-status-dot {
   --md-status-dot-size: 14px;
   --md-status-dot-outline-width: 3px;
   --md-status-dot-outline-color: var(--md-sys-color-surface-container-high);
@@ -795,12 +795,12 @@ the dark theme.
 
 ## Related
 
-[`md-badge`](/components/badge/) ·
-[`md-avatar`](/components/avatar/) ·
-[`md-chip`](/components/chip/) ·
-[`md-list`](/components/list/) ·
-[`md-progress-indicator`](/components/progress-indicator/)
+[`awc-badge`](/components/badge/) ·
+[`awc-avatar`](/components/avatar/) ·
+[`awc-chip`](/components/chip/) ·
+[`awc-list`](/components/list/) ·
+[`awc-progress-indicator`](/components/progress-indicator/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-status-dot" />
+<LLMContext tag="awc-status-dot" />

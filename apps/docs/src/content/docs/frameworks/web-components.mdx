@@ -8,8 +8,12 @@ sidebar:
 
 AWC UI is an open-source **Web Components UI library** built with Stencil and
 the browser's Custom Elements, Shadow DOM, and form-associated element APIs.
-The same `md-*` elements work in plain HTML and in React, Angular, Vue, or
+The same `awc-*` elements work in plain HTML and in React, Angular, Vue, or
 Svelte without rebuilding the component implementation for each framework.
+
+In 2.0, register `<awc-button>` by importing `@awc-ui/core/define` or use the
+individual `@awc-ui/core/components/awc-button` entry. The
+[migration guide](/guides/migrating-to-awc-prefix/) covers all 84 tag names.
 
 ## Install the Web Components
 
@@ -26,16 +30,16 @@ import "@awc-ui/core/define";
 Then use standards-based HTML:
 
 ```html
-<md-button variant="filled" icon="add">Create project</md-button>
-<md-text-field label="Project name" required></md-text-field>
+<awc-button variant="filled" icon="add">Create project</awc-button>
+<awc-text-field label="Project name" required></awc-text-field>
 ```
 
 For smaller bundles, import only the Web Components you use:
 
 ```ts
 import "@awc-ui/core/css/tokens.css";
-import { defineCustomElement as defineButton } from "@awc-ui/core/components/md-button";
-import { defineCustomElement as defineTextField } from "@awc-ui/core/components/md-text-field";
+import { defineCustomElement as defineButton } from "@awc-ui/core/components/awc-button";
+import { defineCustomElement as defineTextField } from "@awc-ui/core/components/awc-text-field";
 
 defineButton();
 defineTextField();

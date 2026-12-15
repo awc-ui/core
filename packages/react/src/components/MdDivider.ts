@@ -11,15 +11,15 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdDivider as MdDividerElement, defineCustomElement as defineMdDivider } from "@awc-ui/core/dist/components/md-divider.js";
+import { AwcDivider as AwcDividerElement, defineCustomElement as defineAwcDivider } from "@awc-ui/core/dist/components/awc-divider.js";
 
 export type MdDividerEvents = NonNullable<unknown>;
 
-export const MdDivider: StencilReactComponent<MdDividerElement, MdDividerEvents, Components.MdDivider> = /*@__PURE__*/ createComponent<MdDividerElement, MdDividerEvents, Components.MdDivider>({
-    tagName: 'md-divider',
-    elementClass: MdDividerElement,
+export const MdDivider: StencilReactComponent<AwcDividerElement, MdDividerEvents, Components.AwcDivider> = /*@__PURE__*/ createComponent<AwcDividerElement, MdDividerEvents, Components.AwcDivider>({
+    tagName: 'awc-divider',
+    elementClass: AwcDividerElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as MdDividerEvents,
-    defineCustomElement: defineMdDivider
+    defineCustomElement: defineAwcDivider
 });

@@ -58,22 +58,22 @@ the `html` build routes the locale.
 - **The frame outlives navigation.** `App.vue` wraps the route outlet in ONE
   `AppFrame` (app bar, navigation rail, compact navigation bar, dock) instead
   of rendering a `Shell` inside every screen. A brand-new
-  `md-navigation-rail` per navigation has nothing to animate FROM — the active
+  `awc-navigation-rail` per navigation has nothing to animate FROM — the active
   indicator jumps instead of sliding — and the rail's expansion state would
   reset per click. `composables/useShell.ts` holds that state in a module ref.
 - **Screen + skeleton system.** `Screen.vue` renders the trail row (always,
-  even empty), the heading, the one `md-toolbar`, then a stage where the REAL
+  even empty), the heading, the one `awc-toolbar`, then a stage where the REAL
   children render from the first frame (hidden via `data-placeholder`) and a
   plain-div skeleton is absolutely overlaid for a 550ms once-per-screen beat.
   `?skeleton=hold` / `?skeleton=<ms>` are the inspection handles. Skeletons are
-  divs, not `md-skeleton` — a lazily-hydrated placeholder pops open exactly
+  divs, not `awc-skeleton` — a lazily-hydrated placeholder pops open exactly
   like the content it hides.
 - **Extra stylesheet.** `main.ts` imports `@awc-ui/core/css/pre-upgrade.css`
   (per-component pre-hydration size floors) which credit-risk predates.
 - **Navigation surfaces.** The rail intercepts the NATIVE click via
   `composedPath()` (plain `@click` — `mdTabChange` does not fire on
   re-activating the current destination); the bar vetoes in the CAPTURE phase
-  (`@click.capture` — `md-navigation-tab` reads `defaultPrevented` before it
+  (`@click.capture` — `awc-navigation-tab` reads `defaultPrevented` before it
   calls `location.assign`); the breadcrumbs veto `mdSelect` through `v-awc`.
 - **The dock carries `label`.** Its heading falls back to the FIRST vertical's
   title, so an unlabelled dock here would announce "Credit Risk Console".

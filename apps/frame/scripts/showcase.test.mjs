@@ -29,7 +29,7 @@ test('the docs build is self-contained at a nested showcase URL and preserves si
       await access(join(destination, dependency));
     }
   }
-  assert.match(await readFile(join(destination, 'awc/md3.esm.js'), 'utf8'), /md-navigation-rail/);
+  assert.match(await readFile(join(destination, 'awc/md3.esm.js'), 'utf8'), /awc-navigation-rail/);
   assert.equal(await readFile(sibling, 'utf8'), 'Existing design showcase');
   assert.equal(relative(temporary, destination), 'showcase/frame/html');
 });

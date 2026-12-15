@@ -4,7 +4,7 @@
   Belongs to the overview screen and to nothing else: a household screen shows
   ONE household, so there is no second caller to generalise for.
 
-  THE TABLE SORTS NOTHING. `md-table`'s `sort-by` / `sort-order` are display
+  THE TABLE SORTS NOTHING. `awc-table`'s `sort-by` / `sort-order` are display
   state and `mdSortChange` is a REQUEST — the handler pushes it into a ref and
   the rows are re-read through `getHouseholds()`, whose filter takes the same
   six sort keys the header offers. The comparator therefore lives in the kit,
@@ -12,7 +12,7 @@
   "sorted by next review" means. The same is true of the two filters: `search`
   and `segment` go into the selector, never into a `.filter()` over its result.
 
-  COMPOSITION. `md-table-container` WRAPS `md-table` (§7.1) and carries the
+  COMPOSITION. `awc-table-container` WRAPS `awc-table` (§7.1) and carries the
   toolbar in its `top` slot, outside the scroll region, so the filters stay put
   while the rows scroll. There is no pagination: eight households fit, and a
   pagination bar reading "1–8 of 8" tells the reader nothing.
@@ -144,18 +144,18 @@ const columns = computed<{ key: HouseholdSortKey | null; label: string; numeric?
 
 <template>
   <div class="table-host">
-    <md-table-container variant="outlined">
-      <md-table-toolbar
+    <awc-table-container variant="outlined">
+      <awc-table-toolbar
         slot="top"
         :headline="t('wealth.panel.book')"
         :supporting-text="t('wealth.common.showing', { shown: rows.length, total })"
-      ></md-table-toolbar>
+      ></awc-table-toolbar>
 
       <!--
         THE FILTERS ARE A SECOND `top` CHILD, not the toolbar's `actions` slot,
         and that was measured rather than guessed.
 
-        `md-table-toolbar` lays its band out as one non-wrapping row whose
+        `awc-table-toolbar` lays its band out as one non-wrapping row whose
         actions container is `flex: 0 0 auto` — sized for the icon buttons its
         manual shows. Two form fields are ~440px of intrinsic width, so at
         420px the band overflowed and the fields were drawn straight over the
@@ -178,7 +178,7 @@ const columns = computed<{ key: HouseholdSortKey | null; label: string; numeric?
              enum, and the bare form only reads as "internal" when it arrives
              as an ATTRIBUTE — which a framework binding does not guarantee
              after upgrade. -->
-        <md-text-field
+        <awc-text-field
           v-awc="{ on: searchListeners }"
           variant="outlined"
           type="search"
@@ -186,8 +186,8 @@ const columns = computed<{ key: HouseholdSortKey | null; label: string; numeric?
           :label="t('wealth.action.searchHouseholds')"
           density="-2"
           :style="{ flex: '1 1 200px', maxInlineSize: '300px' }"
-        ></md-text-field>
-        <md-select
+        ></awc-text-field>
+        <awc-select
           v-awc="{ on: segmentListeners }"
           variant="outlined"
           clearable
@@ -198,16 +198,16 @@ const columns = computed<{ key: HouseholdSortKey | null; label: string; numeric?
           :clear-label="t('wealth.action.clearFilters')"
           :style="{ flex: '0 1 200px', maxInlineSize: '240px' }"
         >
-          <md-select-option v-for="value in segments" :key="value" :value="value">
+          <awc-select-option v-for="value in segments" :key="value" :value="value">
             {{ t(`wealth.segment.${value}`) }}
-          </md-select-option>
-        </md-select>
+          </awc-select-option>
+        </awc-select>
       </div>
 
       <!-- The ratchet is measured once and never recomputed, so filtering
            down to two rows would leave the height of eight behind it —
            `keep-height="false"`. -->
-      <md-table
+      <awc-table
         v-awc="{ on: tableListeners }"
         :label="t('wealth.panel.book')"
         :column-template="layout.columns"
@@ -219,32 +219,32 @@ const columns = computed<{ key: HouseholdSortKey | null; label: string; numeric?
         :empty="rows.length === 0 || undefined"
         :row-count="rows.length"
       >
-        <md-table-head>
-          <!-- No `active` / `order` on the labels: `md-table` declares the sort
+        <awc-table-head>
+          <!-- No `active` / `order` on the labels: `awc-table` declares the sort
                above and pushes both down into every label itself, so anything
                written here could only ever disagree with it. -->
-          <md-table-row rowgroup="head">
-            <md-table-cell
+          <awc-table-row rowgroup="head">
+            <awc-table-cell
               v-for="column in columns"
               :key="column.label"
               head
               scope="col"
               :numeric="column.numeric || undefined"
             >
-              <md-table-sort-label
+              <awc-table-sort-label
                 v-if="column.key"
                 :column="column.key"
                 :default-order="NUMERIC_KEYS.includes(column.key) ? 'desc' : 'asc'"
                 :icon-position="column.numeric ? 'start' : 'end'"
-              >{{ column.label }}</md-table-sort-label>
+              >{{ column.label }}</awc-table-sort-label>
               <template v-else>{{ column.label }}</template>
-            </md-table-cell>
-          </md-table-row>
-        </md-table-head>
+            </awc-table-cell>
+          </awc-table-row>
+        </awc-table-head>
 
-        <md-table-body>
-          <md-table-row v-for="household in rows" :key="household.id" :value="household.id">
-            <md-table-cell>
+        <awc-table-body>
+          <awc-table-row v-for="household in rows" :key="household.id" :value="household.id">
+            <awc-table-cell>
               <NameCell>
                 <template #dot><KycDot :status="household.kycStatus" /></template>
                 <!-- The name is the only searched field this table shows —
@@ -255,33 +255,33 @@ const columns = computed<{ key: HouseholdSortKey | null; label: string; numeric?
                   <Highlight :text="household.name" :query="search" />
                 </Drill>
               </NameCell>
-            </md-table-cell>
-            <md-table-cell>
+            </awc-table-cell>
+            <awc-table-cell>
               <SegmentChip :segment="household.segment" />
-            </md-table-cell>
-            <md-table-cell>
+            </awc-table-cell>
+            <awc-table-cell>
               <MandateChip :mandate="household.mandate" />
-            </md-table-cell>
-            <md-table-cell>
+            </awc-table-cell>
+            <awc-table-cell>
               <StrategyChip :strategy="household.strategy" />
-            </md-table-cell>
-            <md-table-cell numeric>
+            </awc-table-cell>
+            <awc-table-cell numeric>
               <Money :value="household.totalAum" compact />
-            </md-table-cell>
-            <md-table-cell numeric>
+            </awc-table-cell>
+            <awc-table-cell numeric>
               <Signed :value="household.ytdReturn" kind="percent" />
-            </md-table-cell>
-            <md-table-cell numeric>
+            </awc-table-cell>
+            <awc-table-cell numeric>
               <Signed :value="household.unrealisedPl" compact />
-            </md-table-cell>
-            <md-table-cell numeric>
+            </awc-table-cell>
+            <awc-table-cell numeric>
               <Num :value="household.memberCount" />
-            </md-table-cell>
-            <md-table-cell>
+            </awc-table-cell>
+            <awc-table-cell>
               <DateText :value="household.nextReviewDate" />
-            </md-table-cell>
-          </md-table-row>
-        </md-table-body>
+            </awc-table-cell>
+          </awc-table-row>
+        </awc-table-body>
 
         <!--
           The empty state stays INSIDE the container rather than replacing it.
@@ -299,7 +299,7 @@ const columns = computed<{ key: HouseholdSortKey | null; label: string; numeric?
             :hint="filtered"
           />
         </div>
-      </md-table>
-    </md-table-container>
+      </awc-table>
+    </awc-table-container>
   </div>
 </template>

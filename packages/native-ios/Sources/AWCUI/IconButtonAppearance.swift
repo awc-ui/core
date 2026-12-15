@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The nine public md-icon-button CSS hooks, in native points and #RRGGBB or #RRGGBBAA colors.
+/// The nine public awc-icon-button CSS hooks, in native points and #RRGGBB or #RRGGBBAA colors.
 /// Nil inherits; invalid local values cannot erase a valid ancestor override.
 public struct AWCIconButtonAppearance: Equatable, Sendable {
     public let containerColor: String?

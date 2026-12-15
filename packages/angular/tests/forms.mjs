@@ -43,7 +43,7 @@ try {
   const registry = new RadioValueAccessorRegistry();
   const plan = new FormControl('pro');
   function radio(value, control = plan, form = 'one', name = 'plan') {
-    const el = dom.window.document.createElement('md-radio');
+    const el = dom.window.document.createElement('awc-radio');
     Object.assign(el, { value, checked: false, disabled: false, name });
     dom.window.document.getElementById(form).append(el);
     const accessor = createAccessor(RadioValueAccessor, { nativeElement: el }, registry, { get: () => ({ control }) });
@@ -93,7 +93,7 @@ try {
   const { ValueAccessor } = await import(pathToFileURL(join(out, 'ssr-value-accessor.mjs')));
   const { BooleanValueAccessor } = await import(pathToFileURL(join(out, 'boolean-value-accessor.mjs')));
   const { SwitchValueAccessor } = await import(pathToFileURL(join(out, 'switch-value-accessor.mjs')));
-  const field = dom.window.document.createElement('md-text-field');
+  const field = dom.window.document.createElement('awc-text-field');
   createAccessor(ValueAccessor, { nativeElement: field }).writeValue('browser');
   assert.equal(field.getAttribute('value'), null, 'client CVAs must not add reflected attributes');
   const serverText = createServerAccessor(ValueAccessor, { nativeElement: field });
@@ -103,20 +103,20 @@ try {
   serverText.writeValue(null); assert.equal(field.getAttribute('value'), '');
   serverText.setDisabledState(true); assert.equal(field.hasAttribute('disabled'), true);
   serverText.setDisabledState(false); assert.equal(field.hasAttribute('disabled'), false);
-  for (const [tag, Type, property] of [['md-checkbox', BooleanValueAccessor, 'checked'], ['md-switch', SwitchValueAccessor, 'selected']]) {
+  for (const [tag, Type, property] of [['awc-checkbox', BooleanValueAccessor, 'checked'], ['awc-switch', SwitchValueAccessor, 'selected']]) {
     const element = dom.window.document.createElement(tag);
     const accessor = createServerAccessor(Type, { nativeElement: element });
     accessor.writeValue(true); assert.equal(element.hasAttribute(property), true);
     accessor.writeValue(false); assert.equal(element.hasAttribute(property), false);
     accessor.writeValue(null); assert.equal(element[property], false);
   }
-  const multiElement = dom.window.document.createElement('md-multi-select');
+  const multiElement = dom.window.document.createElement('awc-multi-select');
   const serverMulti = createServerAccessor(MultiSelectValueAccessor, { nativeElement: multiElement });
   serverMulti.writeValue(['b', 'unknown', 'a']);
   assert.equal(multiElement.getAttribute('data-awc-initial-values'), '["b","unknown","a"]');
   serverMulti.writeValue(null); assert.equal(multiElement.getAttribute('data-awc-initial-values'), '[]');
   assert.equal(multiElement.hasAttribute('value'), false);
-  const radioElement = dom.window.document.createElement('md-radio');
+  const radioElement = dom.window.document.createElement('awc-radio');
   const serverRadio = createServerAccessor(RadioValueAccessor, { nativeElement: radioElement }, registry, { get: () => null });
   serverRadio.value = 'pro'; serverRadio.name = 'plan'; serverRadio.writeValue('pro');
   assert.equal(radioElement.getAttribute('value'), 'pro'); assert.equal(radioElement.getAttribute('name'), 'plan');
@@ -138,7 +138,7 @@ try {
     ssrAttributes: { readOnly: 'readonly', sheetAriaLabel: 'aria-label', value: [null, 'values'], options: ['options', 'json'], callback: false },
   })(InputProxy);
   assert.equal(registrations, 1, 'upstream component registration is unchanged');
-  const serverElement = dom.window.document.createElement('md-multi-select');
+  const serverElement = dom.window.document.createElement('awc-multi-select');
   serverElement.execute = value => `result:${value}`;
   const serverProxy = createServerAccessor(InputProxy, serverElement);
   // All writes happen outside the DI context after construction.
@@ -154,7 +154,7 @@ try {
   serverProxy.value = []; assert.equal(serverElement.getAttribute('data-awc-initial-values'), '[]');
   serverProxy.value = null; assert.equal(serverElement.hasAttribute('data-awc-initial-values'), false);
   assert.equal(serverProxy.execute('ok'), 'result:ok', 'upstream method proxy is unchanged');
-  const browserElement = dom.window.document.createElement('md-multi-select');
+  const browserElement = dom.window.document.createElement('awc-multi-select');
   const browserProxy = createAccessor(InputProxy, browserElement);
   browserProxy.label = 'Client'; browserProxy.value = ['a']; browserProxy.readOnly = true;
   assert.equal(browserElement.getAttributeNames().length, 0, 'browser platform remains property-only even when no global window exists');

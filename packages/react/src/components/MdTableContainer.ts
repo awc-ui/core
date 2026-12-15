@@ -11,15 +11,15 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdTableContainer as MdTableContainerElement, defineCustomElement as defineMdTableContainer } from "@awc-ui/core/dist/components/md-table-container.js";
+import { AwcTableContainer as AwcTableContainerElement, defineCustomElement as defineAwcTableContainer } from "@awc-ui/core/dist/components/awc-table-container.js";
 
 export type MdTableContainerEvents = NonNullable<unknown>;
 
-export const MdTableContainer: StencilReactComponent<MdTableContainerElement, MdTableContainerEvents, Components.MdTableContainer> = /*@__PURE__*/ createComponent<MdTableContainerElement, MdTableContainerEvents, Components.MdTableContainer>({
-    tagName: 'md-table-container',
-    elementClass: MdTableContainerElement,
+export const MdTableContainer: StencilReactComponent<AwcTableContainerElement, MdTableContainerEvents, Components.AwcTableContainer> = /*@__PURE__*/ createComponent<AwcTableContainerElement, MdTableContainerEvents, Components.AwcTableContainer>({
+    tagName: 'awc-table-container',
+    elementClass: AwcTableContainerElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as MdTableContainerEvents,
-    defineCustomElement: defineMdTableContainer
+    defineCustomElement: defineAwcTableContainer
 });

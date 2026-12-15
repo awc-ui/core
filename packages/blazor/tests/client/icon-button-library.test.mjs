@@ -7,7 +7,7 @@ import { loadModules } from "./support/bundle.mjs";
 const { createIconButtonLibrary, metadata } = await loadModules([
   "./client/src/action-library.ts", "./client/src/generated/metadata.ts",
 ]);
-const tag = "md-icon-button";
+const tag = "awc-icon-button";
 const control = "a".repeat(32);
 const first = "b".repeat(32);
 const second = "c".repeat(32);

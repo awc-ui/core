@@ -37,7 +37,7 @@ import {
  * `partially-filled`) and what a search matches (ticker, security name,
  * household, id). Re-deciding either in this file is how two ports end up
  * disagreeing about which rows a filter keeps. Paging is the one thing this
- * component does own — `md-table-pagination` renders the readout and the
+ * component does own — `awc-table-pagination` renders the readout and the
  * controls and emits a REQUEST, exactly like a sort header, and taking the
  * slice is ours.
  *
@@ -47,7 +47,7 @@ import {
  * second ordering the kit knows nothing about, so the headers stay plain and
  * the missing filter fields are reported upward instead.
  *
- * §7.1's table rule: `md-table-container` WRAPS `md-table`, with the toolbar
+ * §7.1's table rule: `awc-table-container` WRAPS `awc-table`, with the toolbar
  * in its `top` slot and the pagination in its `bottom` slot. Neither goes
  * inside the table, where they would become children of a grid whose columns
  * belong to the rows.
@@ -112,16 +112,16 @@ const NO_FACETS: FacetState = { working: false, mine: false, fromAdvice: false }
   ],
   template: `
     <div class="table-host">
-      <md-table-container variant="outlined">
+      <awc-table-container variant="outlined">
         <!--
           The toolbar goes in the CONTAINER's top slot, outside the table's
           scroll port, so it stays put while thirteen columns scroll under it.
         -->
-        <md-table-toolbar
+        <awc-table-toolbar
           slot="top"
           [attr.headline]="t('wealth.panel.blotter')"
           [attr.supporting-text]="t('wealth.common.showing', { shown: total, total: bookTotal })"
-        ></md-table-toolbar>
+        ></awc-table-toolbar>
 
         <!--
           A SECOND top child, under the toolbar — the projected facet row. The
@@ -132,7 +132,7 @@ const NO_FACETS: FacetState = { working: false, mine: false, fromAdvice: false }
         <ng-content select="[facetRow]" />
 
         <!--
-          keep-height="false": md-table ratchets its height by default so
+          keep-height="false": awc-table ratchets its height by default so
           paging cannot make the page jump, but that baseline is measured once
           and never recomputed — a density change then strands the taller
           height as dead space. Pagination already holds the row count steady
@@ -143,7 +143,7 @@ const NO_FACETS: FacetState = { working: false, mine: false, fromAdvice: false }
           whole blotter. row-count takes the BODY total; the table adds the
           head and foot rows itself.
         -->
-        <md-table
+        <awc-table
           [attr.label]="t('wealth.panel.blotter')"
           [attr.column-template]="layout.columns"
           [attr.min-width]="layout.minWidth"
@@ -152,19 +152,19 @@ const NO_FACETS: FacetState = { working: false, mine: false, fromAdvice: false }
           [attr.row-offset]="page * rowsPerPage"
           [attr.row-count]="total"
         >
-          <md-table-head>
-            <md-table-row rowgroup="head">
+          <awc-table-head>
+            <awc-table-row rowgroup="head">
               @for (header of headers; track header.key) {
-                <md-table-cell head scope="col" [attr.numeric]="header.numeric ? '' : null">
+                <awc-table-cell head scope="col" [attr.numeric]="header.numeric ? '' : null">
                   {{ header.label }}
-                </md-table-cell>
+                </awc-table-cell>
               }
-            </md-table-row>
-          </md-table-head>
+            </awc-table-row>
+          </awc-table-head>
 
-          <md-table-body>
+          <awc-table-body>
             @for (order of rows; track order.id) {
-              <md-table-row [attr.value]="order.id">
+              <awc-table-row [attr.value]="order.id">
                 <!--
                   The query marks only what getOrders actually matched on —
                   ticker, instrument name, household name and id — so those
@@ -172,31 +172,31 @@ const NO_FACETS: FacetState = { working: false, mine: false, fromAdvice: false }
                   Marking a fifth would claim the query hit something it never
                   looked at.
                 -->
-                <md-table-cell>
+                <awc-table-cell>
                   <awc-highlight [text]="order.id" [query]="query" />
-                </md-table-cell>
-                <md-table-cell>
-                  <md-chip awcChip kind="orderSide" [value]="order.side"></md-chip>
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
+                  <awc-chip awcChip kind="orderSide" [value]="order.side"></awc-chip>
+                </awc-table-cell>
+                <awc-table-cell>
                   <awc-highlight [text]="order.ticker" [query]="query" />
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <awc-highlight [text]="order.instrumentName" [query]="query" />
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <a class="drill" [routerLink]="appPath(route.household(order.householdId))">
                     <awc-highlight [text]="order.householdName" [query]="query" />
                   </a>
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <span awcNum [value]="order.quantity"></span>
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <span awcNum [value]="order.filledQuantity"></span>
-                </md-table-cell>
-                <md-table-cell>{{ t(order.orderTypeKey) }}</md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell>{{ t(order.orderTypeKey) }}</awc-table-cell>
+                <awc-table-cell numeric>
                   @if (order.limitPrice === null) {
                     <span class="muted">{{ t('wealth.common.na') }}</span>
                   } @else {
@@ -207,8 +207,8 @@ const NO_FACETS: FacetState = { working: false, mine: false, fromAdvice: false }
                       [digits]="2"
                     ></span>
                   }
-                </md-table-cell>
-                <md-table-cell>{{ t(order.timeInForceKey) }}</md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>{{ t(order.timeInForceKey) }}</awc-table-cell>
                 <!--
                   THE CURRENCY TRAP. estimatedValue is in the security's own
                   currency and estimatedValueEur is the converted twin. This
@@ -216,7 +216,7 @@ const NO_FACETS: FacetState = { working: false, mine: false, fromAdvice: false }
                   leads and the local one sits under it — the other way round
                   would quietly report a CHF ticket as if it were euros.
                 -->
-                <md-table-cell numeric>
+                <awc-table-cell numeric>
                   <span awcMoney [value]="order.estimatedValueEur" [compact]="true"></span>
                   @if (order.currency !== 'EUR') {
                     <br />
@@ -227,19 +227,19 @@ const NO_FACETS: FacetState = { working: false, mine: false, fromAdvice: false }
                       })
                     }}</span>
                   }
-                </md-table-cell>
-                <md-table-cell>
-                  <md-chip awcChip kind="orderStatus" [value]="order.status"></md-chip>
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
+                  <awc-chip awcChip kind="orderStatus" [value]="order.status"></awc-chip>
+                </awc-table-cell>
+                <awc-table-cell>
                   <time awcDate [value]="order.createdDate" dateStyle="short"></time>
-                </md-table-cell>
-              </md-table-row>
+                </awc-table-cell>
+              </awc-table-row>
             }
-          </md-table-body>
-        </md-table>
+          </awc-table-body>
+        </awc-table>
 
-        <md-table-pagination
+        <awc-table-pagination
           slot="bottom"
           [attr.count]="total"
           [attr.page]="page"
@@ -255,8 +255,8 @@ const NO_FACETS: FacetState = { working: false, mine: false, fromAdvice: false }
           [attr.label-all]="t('wealth.table.all')"
           (mdPageChange)="onPage($event)"
           (mdRowsPerPageChange)="onRowsPerPage($event)"
-        ></md-table-pagination>
-      </md-table-container>
+        ></awc-table-pagination>
+      </awc-table-container>
     </div>
   `,
 })
@@ -286,7 +286,7 @@ export class BlotterTableComponent extends ShowcaseComponent {
   }
 
   protected onRowsPerPage(event: Event): void {
-    // No pageChange.emit(0) here: md-table-pagination has already reset the
+    // No pageChange.emit(0) here: awc-table-pagination has already reset the
     // page and emitted mdPageChange, which the handler above consumes.
     // Resetting again is that component's documented anti-pattern.
     this.rowsPerPageChange.emit(
@@ -326,7 +326,7 @@ export class BlotterTableComponent extends ShowcaseComponent {
       <div class="stack">
         <div class="row trade-filters">
           <!--
-            md-text-field type="search", not md-search: md-search owns a
+            awc-text-field type="search", not awc-search: awc-search owns a
             results surface of its own, and this box filters a table that is
             already on screen (§5.2).
 
@@ -336,7 +336,7 @@ export class BlotterTableComponent extends ShowcaseComponent {
             "clear filters" has to push the empty string back into the element
             by hand; that is the whole reason the #searchField ref exists.
           -->
-          <md-text-field
+          <awc-text-field
             #searchField
             variant="outlined"
             type="search"
@@ -344,9 +344,9 @@ export class BlotterTableComponent extends ShowcaseComponent {
             clearable="internal"
             (mdInput)="onSearch($event)"
             (mdClear)="onSearchClear()"
-          ></md-text-field>
+          ></awc-text-field>
 
-          <md-select
+          <awc-select
             variant="outlined"
             [attr.label]="t('wealth.table.side')"
             [attr.placeholder]="t('wealth.common.all')"
@@ -356,14 +356,14 @@ export class BlotterTableComponent extends ShowcaseComponent {
             (mdChange)="onSide($event)"
           >
             @for (value of sideOptions; track value) {
-              <md-select-option
+              <awc-select-option
                 [attr.value]="value"
                 [attr.label]="t('wealth.orderSide.' + value)"
-              >{{ t('wealth.orderSide.' + value) }}</md-select-option>
+              >{{ t('wealth.orderSide.' + value) }}</awc-select-option>
             }
-          </md-select>
+          </awc-select>
 
-          <md-select
+          <awc-select
             variant="outlined"
             [attr.label]="t('wealth.table.status')"
             [attr.placeholder]="t('wealth.common.all')"
@@ -373,12 +373,12 @@ export class BlotterTableComponent extends ShowcaseComponent {
             (mdChange)="onStatus($event)"
           >
             @for (value of statusOptions; track value) {
-              <md-select-option
+              <awc-select-option
                 [attr.value]="value"
                 [attr.label]="t('wealth.orderStatus.' + value)"
-              >{{ t('wealth.orderStatus.' + value) }}</md-select-option>
+              >{{ t('wealth.orderStatus.' + value) }}</awc-select-option>
             }
-          </md-select>
+          </awc-select>
 
           <!--
             §7.2: an icon-only control and the tooltip that supplies the
@@ -387,21 +387,21 @@ export class BlotterTableComponent extends ShowcaseComponent {
             rather than in the table's toolbar so it survives the empty state,
             which is exactly when a reader wants it.
 
-            (mdClick), not (click): md-icon-button's soft-disabled path calls
+            (mdClick), not (click): awc-icon-button's soft-disabled path calls
             preventDefault() and returns — it does NOT stop propagation — so a
             native click listener would still "clear" filters that are already
             clear. mdClick is emitted only when the control is genuinely live,
             which leaves the guard with the component instead of duplicating
             it here where it could drift.
           -->
-          <md-tooltip [attr.text]="t('wealth.action.clearFilters')">
-            <md-icon-button
+          <awc-tooltip [attr.text]="t('wealth.action.clearFilters')">
+            <awc-icon-button
               icon="filter_alt_off"
               [attr.aria-label]="t('wealth.action.clearFilters')"
               [attr.soft-disabled]="filtered ? null : ''"
               (mdClick)="clearFilters()"
-            ></md-icon-button>
-          </md-tooltip>
+            ></awc-icon-button>
+          </awc-tooltip>
         </div>
 
         @if (rows.length === 0) {
@@ -419,7 +419,7 @@ export class BlotterTableComponent extends ShowcaseComponent {
           >
             <!--
               The facet row travels as projected CONTENT rather than as state:
-              it has to render inside md-table-container's top band, under the
+              it has to render inside awc-table-container's top band, under the
               toolbar and outside the scroll port — but the state it drives
               belongs up here with every other filter.
 
@@ -428,7 +428,7 @@ export class BlotterTableComponent extends ShowcaseComponent {
               landed on — so the app never has to infer the new value from the
               old one, and a press that did not activate the chip cannot
               desynchronise the two. One listener for the whole set: mdSelect
-              bubbles and is composed, so it retargets to the md-chip host and
+              bubbles and is composed, so it retargets to the awc-chip host and
               its data-facet reads straight off event.target.
             -->
             <div
@@ -440,12 +440,12 @@ export class BlotterTableComponent extends ShowcaseComponent {
               (mdSelect)="onFacet($event)"
             >
               @for (facet of facetList; track facet.id) {
-                <md-chip
+                <awc-chip
                   [attr.data-facet]="facet.id"
                   variant="filter"
                   [attr.label]="t(facet.labelKey)"
                   [attr.selected]="facets[facet.id] ? '' : null"
-                ></md-chip>
+                ></awc-chip>
               }
             </div>
           </awc-blotter-table>
@@ -492,7 +492,7 @@ export class OrderBlotterComponent extends ShowcaseComponent {
   }
 
   protected onFacet(event: Event): void {
-    const chip = (event.target as HTMLElement | null)?.closest?.('md-chip') as HTMLElement | null;
+    const chip = (event.target as HTMLElement | null)?.closest?.('awc-chip') as HTMLElement | null;
     const id = chip?.dataset['facet'] as FacetId | undefined;
     if (!id) return;
     this.facets = {

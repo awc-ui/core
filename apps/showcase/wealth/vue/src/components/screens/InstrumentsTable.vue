@@ -1,7 +1,7 @@
 <!--
   The instrument universe behind the book — the holdings screen's second table.
 
-  Same architecture as `PositionsTable.vue`: `md-table` displays, the kit
+  Same architecture as `PositionsTable.vue`: `awc-table` displays, the kit
   sorts, this file only pages. The column template is `TABLES.instruments`,
   eleven tracks, verbatim.
 -->
@@ -87,14 +87,14 @@ function priceFormatterFor(instrument: Instrument): (value: number | null) => st
 </script>
 
 <template>
-  <md-table-container variant="outlined" max-height="70vh" class="table-host">
-    <md-table-toolbar
+  <awc-table-container variant="outlined" max-height="70vh" class="table-host">
+    <awc-table-toolbar
       slot="top"
       :headline="t('wealth.panel.universe')"
       :supporting-text="t('wealth.common.showing', { shown: pageRows.length, total: rows.length })"
-    ></md-table-toolbar>
+    ></awc-table-toolbar>
 
-    <md-table
+    <awc-table
       ref="tableEl"
       v-awc="{ on: tableListeners }"
       :label="t('wealth.panel.universe')"
@@ -115,37 +115,37 @@ function priceFormatterFor(instrument: Instrument): (value: number | null) => st
 
       <HoldingsTableHead :columns="columns" />
 
-      <md-table-body>
-        <md-table-row v-for="instrument in pageRows" :key="instrument.id" :value="instrument.id">
-          <md-table-cell>
+      <awc-table-body>
+        <awc-table-row v-for="instrument in pageRows" :key="instrument.id" :value="instrument.id">
+          <awc-table-cell>
             <span class="strong">
               <Highlight :text="instrument.ticker" :query="query" />
             </span>
-          </md-table-cell>
-          <md-table-cell>
+          </awc-table-cell>
+          <awc-table-cell>
             <Highlight :text="instrument.name" :query="query" />
-          </md-table-cell>
-          <md-table-cell>
+          </awc-table-cell>
+          <awc-table-cell>
             <InstrumentTypeChip :type="instrument.type" />
-          </md-table-cell>
-          <md-table-cell>
+          </awc-table-cell>
+          <awc-table-cell>
             <AssetClassChip :asset-class="instrument.assetClass" />
-          </md-table-cell>
-          <md-table-cell>{{ t(instrument.sectorKey) }}</md-table-cell>
-          <md-table-cell>{{ t(instrument.regionKey) }}</md-table-cell>
-          <md-table-cell>{{ instrument.currency }}</md-table-cell>
-          <md-table-cell numeric>
+          </awc-table-cell>
+          <awc-table-cell>{{ t(instrument.sectorKey) }}</awc-table-cell>
+          <awc-table-cell>{{ t(instrument.regionKey) }}</awc-table-cell>
+          <awc-table-cell>{{ instrument.currency }}</awc-table-cell>
+          <awc-table-cell numeric>
             <Money :value="instrument.price" :currency="instrument.currency" :digits="2" />
-          </md-table-cell>
-          <md-table-cell numeric>
+          </awc-table-cell>
+          <awc-table-cell numeric>
             <Signed :value="instrument.dayChangePct" kind="percent" />
-          </md-table-cell>
-          <md-table-cell numeric>
+          </awc-table-cell>
+          <awc-table-cell numeric>
             <Signed :value="instrument.twelveMonthReturn" kind="percent" />
-          </md-table-cell>
-          <md-table-cell>
+          </awc-table-cell>
+          <awc-table-cell>
             <!--
-              `aria-hidden`, and deliberately. md-sparkline names itself with
+              `aria-hidden`, and deliberately. awc-sparkline names itself with
               a generated English sentence, and twenty-five of those would be
               read out in a table whose previous three columns already carry
               the price, the day's move and the twelve-month return in
@@ -165,12 +165,12 @@ function priceFormatterFor(instrument: Instrument): (value: number | null) => st
                 height="28px"
               />
             </div>
-          </md-table-cell>
-        </md-table-row>
-      </md-table-body>
-    </md-table>
+          </awc-table-cell>
+        </awc-table-row>
+      </awc-table-body>
+    </awc-table>
 
-    <md-table-pagination
+    <awc-table-pagination
       v-awc="{ on: pagerListeners }"
       slot="bottom"
       :count="rows.length"
@@ -179,6 +179,6 @@ function priceFormatterFor(instrument: Instrument): (value: number | null) => st
       rows-per-page-options="10,25,50,all"
       show-first-last
       v-bind="paginationLabels(t)"
-    ></md-table-pagination>
-  </md-table-container>
+    ></awc-table-pagination>
+  </awc-table-container>
 </template>

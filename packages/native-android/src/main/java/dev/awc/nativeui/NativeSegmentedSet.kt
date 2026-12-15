@@ -119,7 +119,7 @@ internal fun Modifier.segmentTree(scope:SegmentedSetScope?=null,child:Any?=null)
     SideEffect { scope.emitChange={ values,activation ->
         // onEvent preserves the source array. The existing scoped dispatcher is
         // map-shaped, so its documented native equivalent carries the same array.
-        dispatchNativeAction(AWCActionEvent("mdChange","md-segmented-button-set",mapOf("values" to values),cancelable=true,
+        dispatchNativeAction(AWCActionEvent("mdChange","awc-segmented-button-set",mapOf("values" to values),cancelable=true,
             targetID=target?.id ?: targetID,activation=activation,rawDetail=values),actions,target?.listeners?.invoke().orEmpty())
         emit("mdChange",values)
     } }
@@ -140,7 +140,7 @@ internal fun Modifier.segmentTree(scope:SegmentedSetScope?=null,child:Any?=null)
     },modifier=Modifier.segmentTree(scope=scope)
         .then(if(!p.bool("multiselect")) Modifier.selectableGroup() else Modifier)
         .semantics { collectionInfo=CollectionInfo(1,scope.entries.size) }
-        .inspectAWCNode(inspection,"","md-segmented-button-set",AWCInspectionMetrics(padding=AWCInspectionInsets(),margin=AWCInspectionInsets(),
+        .inspectAWCNode(inspection,"","awc-segmented-button-set",AWCInspectionMetrics(padding=AWCInspectionInsets(),margin=AWCInspectionInsets(),
             border=AWCInspectionInsets(),gap=AWCInspectionGap(0.0,0.0),display="Grid",direction=if(LocalLayoutDirection.current==LayoutDirection.Rtl) "rtl" else "ltr"))) { children,constraints ->
         val natural=children.map { it.measure(Constraints()) }
         val one=1.dp.roundToPx()

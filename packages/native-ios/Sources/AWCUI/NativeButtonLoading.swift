@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Exact source polygon coordinates and keyframe offsets from md-loading-indicator.css.
+/// Exact source polygon coordinates and keyframe offsets from awc-loading-indicator.css.
 /// Source SHA-256: 356db6c4479fc710cfaf6f8acd246e8a869971d41b8959af54eff03ba670e5fc
 struct AWCNativeButtonLoadingMotion {
     static let duration = 4.55

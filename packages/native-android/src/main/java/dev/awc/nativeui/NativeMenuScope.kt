@@ -23,7 +23,7 @@ import androidx.compose.ui.semantics.semantics
 internal class NativeMenuEntry(val id:String,val depth:Int,val content:State<@Composable ()->Unit>)
 
 /**
- * Anchors, open surfaces and dismissal for the md-menu family. Anchored menus present in the nearest [AWCMenuScope]
+ * Anchors, open surfaces and dismissal for the awc-menu family. Anchored menus present in the nearest [AWCMenuScope]
  * (the top layer: above content, positioned in the scope's viewport); outside one they render in flow.
  * Geometry is in dp relative to the scope.
  */
@@ -93,12 +93,12 @@ internal class NativeMenuEntry(val id:String,val depth:Int,val content:State<@Co
 internal val LocalNativeMenuRegistry=staticCompositionLocalOf<NativeMenuRegistry?> { null }
 
 /**
- * Hosts anchored md-menu surfaces above [content] within this composable's bounds (the menu viewport). Author the
+ * Hosts anchored awc-menu surfaces above [content] within this composable's bounds (the menu viewport). Author the
  * anchor and the menu as separate components; the anchor's source `id` (or [awcMenuAnchor]) matches the menu's `anchor`.
  * Pointer presses outside every open, non-persistent menu dismiss it (on release, after the target's own handler);
  * Escape closes the open anchored menus.
  */
-/** The menus presented in one [AWCMenuScope]: md-menu handles by source id (methods, Laboratory and test hooks). */
+/** The menus presented in one [AWCMenuScope]: awc-menu handles by source id (methods, Laboratory and test hooks). */
 @Stable class AWCMenuScopeState {
     internal val registry=NativeMenuRegistry()
     fun menu(id:String)=AWCMenuHandle({ registry },id)
@@ -144,7 +144,7 @@ internal val LocalNativeMenuRegistry=staticCompositionLocalOf<NativeMenuRegistry
 }
 
 /**
- * Reports this element's bounds as the md-menu anchor `id` to the nearest [AWCMenuScope]. Focus restoration
+ * Reports this element's bounds as the awc-menu anchor `id` to the nearest [AWCMenuScope]. Focus restoration
  * (Escape, Tab, activation) moves focus to the first focusable element inside it.
  */
 @Composable fun Modifier.awcMenuAnchor(id:String,label:String?=null):Modifier {
@@ -165,7 +165,7 @@ internal val LocalNativeMenuRegistry=staticCompositionLocalOf<NativeMenuRegistry
     return if(id.isNotEmpty() && registry.wanted.containsKey(id)) awcMenuAnchor(id,label) else this
 }
 /**
- * The md-menu state of an anchor button, on the button's own semantics node (Web aria-expanded on a role="button"
+ * The awc-menu state of an anchor button, on the button's own semantics node (Web aria-expanded on a role="button"
  * anchor while its menu is open): TalkBack's expand / collapse open and close the anchored menu.
  */
 @Composable internal fun Modifier.nativeMenuAnchorSemantics(id:String):Modifier {

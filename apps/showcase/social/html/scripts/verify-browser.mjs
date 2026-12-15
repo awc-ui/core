@@ -119,19 +119,19 @@ async function click(page, selector, index = 0) {
  *
  * TWO THINGS ARE NOT WHERE YOU WOULD GUESS.
  *
- * The Back / Continue bar is not a child of `md-stepper` and not in the
- * stepper's own shadow root either: in vertical orientation EACH `md-step`
- * renders its own actions inside ITS shadow root, which is why `md-step` has a
+ * The Back / Continue bar is not a child of `awc-stepper` and not in the
+ * stepper's own shadow root either: in vertical orientation EACH `awc-step`
+ * renders its own actions inside ITS shadow root, which is why `awc-step` has a
  * `hide-actions` prop at all. Puppeteer's `>>>` combinator pierces it.
  *
  * And `element.click()` is not enough. The stepper listens for the composed
  * `mdClick` its footer buttons emit, and that is raised by the `<button>`
- * inside `md-button`'s own shadow root — which a programmatic click on the HOST
+ * inside `awc-button`'s own shadow root — which a programmatic click on the HOST
  * never reaches. Puppeteer's click is a real pointer event at real
  * coordinates, so it lands where a reader's would.
  */
 async function pressStepperNext(page) {
-  const buttons = await page.$$('md-step >>> md-button');
+  const buttons = await page.$$('awc-step >>> awc-button');
   for (const button of buttons) {
     const label = await button.evaluate((el) => el.textContent?.trim() ?? '');
     if (/continue|next|înainte|continuă|publică|التالي|متابعة|انشر/i.test(label)) {
@@ -287,7 +287,7 @@ async function pressStepperNext(page) {
         [...document.querySelectorAll(selector)].filter((el) => el.closest('a') !== null).length;
       return {
         anchors: inAnchor('a a'),
-        buttons: inAnchor('md-icon-button, md-button'),
+        buttons: inAnchor('awc-icon-button, awc-button'),
       };
     });
     ok('no anchor is nested inside another', nested.anchors === 0, `${nested.anchors} nested`);
@@ -303,7 +303,7 @@ async function pressStepperNext(page) {
    */
   {
     const shown = await page.evaluate(() => document.querySelectorAll('.post-card').length);
-    await click(page, '.feed__more md-button');
+    await click(page, '.feed__more awc-button');
     const all = await page.evaluate(() => ({
       posts: document.querySelectorAll('.post-card').length,
       more: document.querySelector('.feed__more')?.hasAttribute('hidden'),
@@ -315,11 +315,11 @@ async function pressStepperNext(page) {
 
   /* ---- a follow, from the aside ---- */
   const followBefore = await page.evaluate(
-    () => document.querySelector('.suggest-row md-button')?.textContent?.trim(),
+    () => document.querySelector('.suggest-row awc-button')?.textContent?.trim(),
   );
-  await click(page, '.suggest-row md-button');
+  await click(page, '.suggest-row awc-button');
   const followAfter = await page.evaluate(
-    () => document.querySelector('.suggest-row md-button')?.textContent?.trim(),
+    () => document.querySelector('.suggest-row awc-button')?.textContent?.trim(),
   );
   ok('the follow button changes state', followAfter !== followBefore,
     `${followBefore} -> ${followAfter}`);
@@ -391,8 +391,8 @@ async function pressStepperNext(page) {
   const all = await page.evaluate(() => ({
     tiles: document.querySelectorAll('.explore-tile').length,
     wide: document.querySelectorAll('.explore-tile[data-span="2"]').length,
-    facets: document.querySelectorAll('.facet-row md-chip').length,
-    reset: !!document.querySelector('.facet-foot md-button'),
+    facets: document.querySelectorAll('.facet-row awc-chip').length,
+    reset: !!document.querySelector('.facet-foot awc-button'),
     showing: document.querySelector('.facet-foot .muted')?.textContent?.trim(),
   }));
   ok('the grid is populated', all.tiles > 20, `${all.tiles} tiles`);
@@ -400,27 +400,27 @@ async function pressStepperNext(page) {
   ok('every topic has a facet', all.facets === 10, `${all.facets} chips`);
   ok('with no reset, nothing being filtered', !all.reset);
 
-  await click(page, '.facet-row md-chip');
+  await click(page, '.facet-row awc-chip');
   const shown = await visible();
   const filtered = await page.evaluate(() => ({
-    reset: !!document.querySelector('.facet-foot md-button'),
+    reset: !!document.querySelector('.facet-foot awc-button'),
     showing: document.querySelector('.facet-foot .muted')?.textContent?.trim(),
   }));
   ok('a topic narrows the grid', shown > 0 && shown < all.tiles, `${all.tiles} -> ${shown}`);
   ok('the count follows', filtered.showing !== all.showing, filtered.showing);
   ok('and the reset appears', filtered.reset);
 
-  await click(page, '.facet-foot md-button');
+  await click(page, '.facet-foot awc-button');
   const reset = await visible();
   ok('the reset restores every tile', reset === all.tiles, `${reset} tiles`);
   ok('and takes itself away again',
-    await page.evaluate(() => !document.querySelector('.facet-foot md-button')));
+    await page.evaluate(() => !document.querySelector('.facet-foot awc-button')));
   await page.close();
 }
 
 /* ------------------------------------------------- 4. the composer's veto */
 /*
- * `md-stepper` asks before it moves and reads `defaultPrevented`. A wizard that
+ * `awc-stepper` asks before it moves and reads `defaultPrevented`. A wizard that
  * lets you reach the last step empty and THEN says no has wasted four clicks;
  * this asserts the refusal happens at the step that is actually invalid.
  */
@@ -429,10 +429,10 @@ async function pressStepperNext(page) {
   const page = await open('/create/');
 
   const start = await page.evaluate(() => ({
-    steps: document.querySelectorAll('md-step').length,
+    steps: document.querySelectorAll('awc-step').length,
     library: document.querySelectorAll('.composer__pick').length,
     preview: !document.querySelector('.composer__placeholder')?.hasAttribute('hidden'),
-    index: document.querySelector('md-stepper')?.getAttribute('active'),
+    index: document.querySelector('awc-stepper')?.getAttribute('active'),
   }));
   ok('four steps and a library', start.steps === 4 && start.library === 12,
     `${start.steps} steps, ${start.library} pictures`);
@@ -440,8 +440,8 @@ async function pressStepperNext(page) {
 
   await pressStepperNext(page);
   const blocked = await page.evaluate(() => ({
-    index: document.querySelector('md-stepper')?.getAttribute('active'),
-    snack: document.querySelector('md-snackbar')?.getAttribute('message'),
+    index: document.querySelector('awc-stepper')?.getAttribute('active'),
+    snack: document.querySelector('awc-snackbar')?.getAttribute('message'),
   }));
   ok('it does not advance', blocked.index === start.index, `active=${blocked.index}`);
   ok('and says why', (blocked.snack ?? '').length > 0, blocked.snack ?? '(none)');
@@ -460,7 +460,7 @@ async function pressStepperNext(page) {
 
   await pressStepperNext(page);
   const advanced = await page.evaluate(() =>
-    document.querySelector('md-stepper')?.getAttribute('active'),
+    document.querySelector('awc-stepper')?.getAttribute('active'),
   );
   ok('now it advances', advanced !== start.index, `active=${advanced}`);
   await page.close();
@@ -474,10 +474,10 @@ async function pressStepperNext(page) {
   const shape = await page.evaluate(() => ({
     carousel: document.querySelectorAll('.post-media__dot').length,
     onFirst: document.querySelector('.post-media__nav--prev')?.hasAttribute('soft-disabled'),
-    comments: document.querySelectorAll('.post-detail__side md-list-item').length,
-    replies: document.querySelectorAll('md-list-item[data-reply]').length,
-    crumbs: document.querySelectorAll('md-breadcrumb-item').length,
-    crumbLast: [...document.querySelectorAll('md-breadcrumb-item')].at(-1)?.textContent?.trim(),
+    comments: document.querySelectorAll('.post-detail__side awc-list-item').length,
+    replies: document.querySelectorAll('awc-list-item[data-reply]').length,
+    crumbs: document.querySelectorAll('awc-breadcrumb-item').length,
+    crumbLast: [...document.querySelectorAll('awc-breadcrumb-item')].at(-1)?.textContent?.trim(),
   }));
   ok('the carousel has dots', shape.carousel > 1, `${shape.carousel} pictures`);
   ok('and cannot page back from the first', shape.onFirst === true);
@@ -500,17 +500,17 @@ async function pressStepperNext(page) {
 
   /* The comment composer gates on an empty draft. */
   const gated = await page.evaluate(() =>
-    document.querySelector('.comment-compose md-button')?.hasAttribute('soft-disabled'),
+    document.querySelector('.comment-compose awc-button')?.hasAttribute('soft-disabled'),
   );
   ok('the comment button is gated while the draft is empty', gated === true);
 
   const countBefore = await page.evaluate(
-    () => document.querySelectorAll('.post-detail__side md-list-item').length,
+    () => document.querySelectorAll('.post-detail__side awc-list-item').length,
   );
   await page.evaluate(() => {
-    const field = document.querySelector('.comment-compose md-text-field');
+    const field = document.querySelector('.comment-compose awc-text-field');
     /* `mdInput`, whose detail IS the bare string — not the native `input`
-       event, and not `md-search`'s `{ value }`. Binding the wrong one is
+       event, and not `awc-search`'s `{ value }`. Binding the wrong one is
        silent, which is why this is typed rather than assumed. */
     field.dispatchEvent(
       new CustomEvent('mdInput', { detail: 'Lovely.', bubbles: true, composed: true }),
@@ -518,13 +518,13 @@ async function pressStepperNext(page) {
   });
   await settle(page);
   const ungated = await page.evaluate(() =>
-    document.querySelector('.comment-compose md-button')?.hasAttribute('soft-disabled'),
+    document.querySelector('.comment-compose awc-button')?.hasAttribute('soft-disabled'),
   );
   ok('and opens once there is a draft', ungated === false);
 
-  await click(page, '.comment-compose md-button');
+  await click(page, '.comment-compose awc-button');
   const countAfter = await page.evaluate(
-    () => document.querySelectorAll('.post-detail__side md-list-item').length,
+    () => document.querySelectorAll('.post-detail__side awc-list-item').length,
   );
   ok('a posted comment joins the thread', countAfter === countBefore + 1,
     `${countBefore} -> ${countAfter}`);
@@ -537,7 +537,7 @@ async function pressStepperNext(page) {
   const page = await open('/profile/');
 
   const shape = await page.evaluate(() => ({
-    tabs: document.querySelectorAll('md-tab').length,
+    tabs: document.querySelectorAll('awc-tab').length,
     tiles: document.querySelectorAll('[data-tab-panel="posts"] .post-grid__cell').length,
     /* SCOPED TO THE POSTS PANEL, unlike the React build's version of this
        line, which can count globally because only one grid is mounted there.
@@ -545,7 +545,7 @@ async function pressStepperNext(page) {
        still pinned in the saved grid — so an unscoped count found three. */
     pinned: document.querySelectorAll('[data-tab-panel="posts"] .post-grid__pin').length,
     stats: document.querySelectorAll('.stat-row > div').length,
-    follow: document.querySelectorAll('.profile-head__action md-button').length,
+    follow: document.querySelectorAll('.profile-head__action awc-button').length,
   }));
   ok('three tabs', shape.tabs === 3, `${shape.tabs} tabs`);
   ok('the grid is populated', shape.tiles > 0, `${shape.tiles} tiles`);
@@ -575,17 +575,17 @@ async function pressStepperNext(page) {
   console.log('\n[7] another profile');
   const page = await open('/people/ada.lind/');
   const shape = await page.evaluate(() => ({
-    follow: document.querySelector('.profile-head__action md-button')?.textContent?.trim(),
-    tabs: document.querySelectorAll('md-tab').length,
+    follow: document.querySelector('.profile-head__action awc-button')?.textContent?.trim(),
+    tabs: document.querySelectorAll('awc-tab').length,
     grid: document.querySelectorAll('.post-grid__cell').length,
   }));
   ok('a follow button is offered', (shape.follow ?? '').length > 0, shape.follow);
   ok('and no saved/tagged tabs — those are yours, not theirs', shape.tabs === 0);
   ok('their grid renders', shape.grid >= 0, `${shape.grid} tiles`);
 
-  await click(page, '.profile-head__action md-button');
+  await click(page, '.profile-head__action awc-button');
   const after = await page.evaluate(() =>
-    document.querySelector('.profile-head__action md-button')?.textContent?.trim(),
+    document.querySelector('.profile-head__action awc-button')?.textContent?.trim(),
   );
   ok('following changes the button', after !== shape.follow, `${shape.follow} -> ${after}`);
   await page.close();
@@ -593,8 +593,8 @@ async function pressStepperNext(page) {
 {
   const page = await open('/people/mara.ilves/');
   const own = await page.evaluate(() => ({
-    tabs: document.querySelectorAll('md-tab').length,
-    follow: document.querySelectorAll('.profile-head__action md-button').length,
+    tabs: document.querySelectorAll('awc-tab').length,
+    follow: document.querySelectorAll('.profile-head__action awc-button').length,
   }));
   /*
    * The viewer's own handle resolves to their own screen rather than a

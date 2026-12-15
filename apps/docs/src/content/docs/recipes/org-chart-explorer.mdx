@@ -1,6 +1,6 @@
 ---
 title: Org chart explorer
-description: "Build a searchable people directory with md-organization-chart, highlighted matches, profile details, contact actions, and breadcrumb reporting lines."
+description: "Build a searchable people directory with awc-organization-chart, highlighted matches, profile details, contact actions, and breadcrumb reporting lines."
 tableOfContents:
   maxHeadingLevel: 2
 ---
@@ -8,11 +8,11 @@ tableOfContents:
 import ComponentDemo from "../../../components/ComponentDemo.astro";
 
 **A hierarchy you can actually interrogate.** A nine-person company rendered
-with [`md-organization-chart`](/components/organization-chart/) — a real ARIA
+with [`awc-organization-chart`](/components/organization-chart/) — a real ARIA
 tree with roving tabindex and arrow-key navigation — fronted by an
-[`md-search`](/components/search/) bar that filters people by name or role and
+[`awc-search`](/components/search/) bar that filters people by name or role and
 tints the matching nodes. Selecting anyone (click, or Enter on a focused node)
-opens a modal [`md-side-sheet`](/components/side-sheet/) profile: initials
+opens a modal [`awc-side-sheet`](/components/side-sheet/) profile: initials
 avatar with a direct-report count badge, contact chips, and the full reporting
 line up to the CEO drawn as breadcrumbs.
 
@@ -23,25 +23,25 @@ line up to the CEO drawn as breadcrumbs.
     <span style="font: var(--md-sys-typescale-headline-small); color: var(--md-sys-color-on-surface);">Meridian Robotics</span>
     <span style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);">People directory — 9 people across Engineering, Design and Finance</span>
   </div>
-  <md-search layout="docked" trigger="bar" full-width debounce="200"
+  <awc-search layout="docked" trigger="bar" full-width debounce="200"
     placeholder="Search people and roles"
     results-label="{count} people found"
     no-results-label="No one matches that search">
     <div slot="results" data-results style="display: grid; gap: 2px; padding: 8px;"></div>
-  </md-search>
-  <md-organization-chart selection-mode="single" density="-2"
+  </awc-search>
+  <awc-organization-chart selection-mode="single" density="-2"
     label="Meridian Robotics reporting structure"
     style="--md-org-chart-node-min-width: 150px; --md-org-chart-node-max-width: 190px; width: 100%; max-width: 100%; min-width: 0;">
     <div slot="empty">No people loaded.</div>
-  </md-organization-chart>
+  </awc-organization-chart>
   <span style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">The tree scrolls sideways when it outgrows the panel.</span>
 </div>
-<md-side-sheet data-profile variant="modal" headline="Profile">
+<awc-side-sheet data-profile variant="modal" headline="Profile">
   <div style="display: grid; gap: 20px;">
     <div style="display: flex; align-items: center; gap: 16px;">
       <span style="position: relative; display: inline-block;">
-        <md-avatar data-p-avatar size="large"></md-avatar>
-        <md-badge data-p-badge></md-badge>
+        <awc-avatar data-p-avatar size="large"></awc-avatar>
+        <awc-badge data-p-badge></awc-badge>
       </span>
       <div style="display: grid; gap: 2px;">
         <span data-p-name style="font: var(--md-sys-typescale-title-medium); color: var(--md-sys-color-on-surface);"></span>
@@ -51,40 +51,40 @@ line up to the CEO drawn as breadcrumbs.
     </div>
     <div style="display: grid; gap: 8px;">
       <span style="font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface);">Reporting line</span>
-      <md-breadcrumbs data-p-crumbs label="Reporting line" separator="›"></md-breadcrumbs>
+      <awc-breadcrumbs data-p-crumbs label="Reporting line" separator="›"></awc-breadcrumbs>
     </div>
     <div style="display: grid; gap: 8px;">
       <span style="font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface);">Contact</span>
       <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-        <md-chip data-p-email variant="assist" icon="mail" label=""></md-chip>
-        <md-chip data-p-phone variant="assist" icon="call" label=""></md-chip>
+        <awc-chip data-p-email variant="assist" icon="mail" label=""></awc-chip>
+        <awc-chip data-p-phone variant="assist" icon="call" label=""></awc-chip>
       </div>
     </div>
   </div>
-</md-side-sheet>`}
-  htmlForCode={`<md-search id="people-search" layout="docked" trigger="bar" full-width
+</awc-side-sheet>`}
+  htmlForCode={`<awc-search id="people-search" layout="docked" trigger="bar" full-width
   debounce="200" placeholder="Search people and roles"
   results-label="{count} people found"
   no-results-label="No one matches that search">
   <div slot="results" id="people-results"></div>
-</md-search>
+</awc-search>
 
-<md-organization-chart id="org" selection-mode="single"
+<awc-organization-chart id="org" selection-mode="single"
   label="Meridian Robotics reporting structure">
   <div slot="empty">No people loaded.</div>
-</md-organization-chart>
+</awc-organization-chart>
 
-<md-side-sheet id="profile" variant="modal" headline="Profile">
+<awc-side-sheet id="profile" variant="modal" headline="Profile">
   <span style="position: relative; display: inline-block;">
-    <md-avatar id="profile-avatar" size="large"></md-avatar>
-    <md-badge id="report-count"></md-badge>
+    <awc-avatar id="profile-avatar" size="large"></awc-avatar>
+    <awc-badge id="report-count"></awc-badge>
   </span>
-  <md-breadcrumbs id="reporting-line" label="Reporting line" separator="›"></md-breadcrumbs>
-  <md-chip id="email-chip" variant="assist" icon="mail"></md-chip>
-  <md-chip id="phone-chip" variant="assist" icon="call"></md-chip>
-</md-side-sheet>`}
+  <awc-breadcrumbs id="reporting-line" label="Reporting line" separator="›"></awc-breadcrumbs>
+  <awc-chip id="email-chip" variant="assist" icon="mail"></awc-chip>
+  <awc-chip id="phone-chip" variant="assist" icon="call"></awc-chip>
+</awc-side-sheet>`}
   script={`
-    const chart = root.querySelector('md-organization-chart');
+    const chart = root.querySelector('awc-organization-chart');
     // The component scrolls internally via its exported viewport part when the
     // tree outgrows the container. Start centered on the root node so the
     // first paint shows the CEO, not a cropped corner.
@@ -94,7 +94,7 @@ line up to the CEO drawn as breadcrumbs.
         viewport.scrollLeft = Math.max(0, (viewport.scrollWidth - viewport.clientWidth) / 2);
       }
     }, 400);
-    const search = root.querySelector('md-search');
+    const search = root.querySelector('awc-search');
     const resultsHost = root.querySelector('[data-results]');
     const sheet = root.querySelector('[data-profile]');
     const avatarEl = root.querySelector('[data-p-avatar]');
@@ -167,7 +167,7 @@ line up to the CEO drawn as breadcrumbs.
       const person = byId.get(id);
       if (!person) return;
       // The sheet repeats the name as text, so the avatar stays decorative:
-      // initials only, no name/label (see the md-avatar manual).
+      // initials only, no name/label (see the awc-avatar manual).
       avatarEl.initials = initialsOf(person.name);
       nameEl.textContent = person.name;
       titleEl.textContent = person.title;
@@ -186,7 +186,7 @@ line up to the CEO drawn as breadcrumbs.
         cursor = cursor.manager ? byId.get(cursor.manager) : null;
       }
       chain.forEach(function (p) {
-        const crumb = document.createElement('md-breadcrumb-item');
+        const crumb = document.createElement('awc-breadcrumb-item');
         crumb.textContent = p.name;
         crumbsEl.appendChild(crumb);
       });
@@ -467,7 +467,7 @@ export class OrgChartExplorerComponent {
     this.selectedId.set(e.detail.selectedIds[0] ?? null);
   }
 
-  // md-search's close() is proxied onto the Angular wrapper, so the
+  // awc-search's close() is proxied onto the Angular wrapper, so the
   // template reference variable can call it directly.
   pick(id: string, search: MdSearch): void {
     search.close();
@@ -481,7 +481,7 @@ export class OrgChartExplorerComponent {
 }
 
 <!-- org-chart-explorer.component.html -->
-<md-search #search layout="docked" trigger="bar" [fullWidth]="true"
+<awc-search #search layout="docked" trigger="bar" [fullWidth]="true"
   [debounce]="200" placeholder="Search people and roles"
   resultsLabel="{count} people found"
   noResultsLabel="No one matches that search"
@@ -493,37 +493,37 @@ export class OrgChartExplorerComponent {
       </button>
     }
   </div>
-</md-search>
+</awc-search>
 
-<md-organization-chart selectionMode="single" [nodes]="nodes()"
+<awc-organization-chart selectionMode="single" [nodes]="nodes()"
   [selectedIds]="selectedIds()"
   label="Meridian Robotics reporting structure"
   (mdSelectionChange)="onSelection($event)">
   <div slot="empty">No people loaded.</div>
-</md-organization-chart>
+</awc-organization-chart>
 
 <!-- Clearing the selection on close lets the same card be re-selected. -->
-<md-side-sheet variant="modal" headline="Profile"
+<awc-side-sheet variant="modal" headline="Profile"
   [open]="person() !== null" (mdClose)="selectedId.set(null)">
   @if (person(); as p) {
     <span style="position: relative; display: inline-block;">
-      <md-avatar size="large" [initials]="initialsOf(p.name)"></md-avatar>
+      <awc-avatar size="large" [initials]="initialsOf(p.name)"></awc-avatar>
       @if (reportCount() > 0) {
-        <md-badge [value]="'' + reportCount()"></md-badge>
+        <awc-badge [value]="'' + reportCount()"></awc-badge>
       }
     </span>
     <div>{{ p.name }}</div>
     <div>{{ p.title }}</div>
     <div>{{ reportsLabel() }}</div>
-    <md-breadcrumbs label="Reporting line" separator="›">
+    <awc-breadcrumbs label="Reporting line" separator="›">
       @for (c of chain(); track c.id) {
-        <md-breadcrumb-item>{{ c.name }}</md-breadcrumb-item>
+        <awc-breadcrumb-item>{{ c.name }}</awc-breadcrumb-item>
       }
-    </md-breadcrumbs>
-    <md-chip variant="assist" icon="mail" [label]="p.email"></md-chip>
-    <md-chip variant="assist" icon="call" [label]="p.phone"></md-chip>
+    </awc-breadcrumbs>
+    <awc-chip variant="assist" icon="mail" [label]="p.email"></awc-chip>
+    <awc-chip variant="assist" icon="call" [label]="p.phone"></awc-chip>
   }
-</md-side-sheet>`}
+</awc-side-sheet>`}
   vue={`<script setup lang="ts">
 import { computed, ref } from 'vue';
 import {
@@ -547,7 +547,7 @@ const PEOPLE = [
 
 const query = ref('');
 const selectedId = ref<string | null>(null);
-// The wrapper's root node IS the md-search element, so its close()
+// The wrapper's root node IS the awc-search element, so its close()
 // method is reachable through the component ref's $el.
 const searchRef = ref<any>(null);
 
@@ -653,7 +653,7 @@ function onSelection(e: CustomEvent<{ selectedIds: string[] }>) {
 </template>`}
   svelte={`<script>
   import { onMount } from 'svelte';
-  // Registers every md-* element once on the client. In SvelteKit run this
+  // Registers every awc-* element once on the client. In SvelteKit run this
   // browser-side only: if (browser) defineCustomElements(window);
   import { defineCustomElements } from '@awc-ui/svelte';
   defineCustomElements(window);
@@ -679,7 +679,7 @@ function onSelection(e: CustomEvent<{ selectedIds: string[] }>) {
   let chartReady = false;
 
   onMount(async () => {
-    await customElements.whenDefined('md-organization-chart');
+    await customElements.whenDefined('awc-organization-chart');
     chartReady = true;
   });
 
@@ -735,7 +735,7 @@ function onSelection(e: CustomEvent<{ selectedIds: string[] }>) {
   }
 </script>
 
-<md-search bind:this={searchEl} layout="docked" trigger="bar" full-width
+<awc-search bind:this={searchEl} layout="docked" trigger="bar" full-width
   debounce="200" placeholder="Search people and roles"
   results-label={'{count} people found'}
   no-results-label="No one matches that search"
@@ -748,49 +748,49 @@ function onSelection(e: CustomEvent<{ selectedIds: string[] }>) {
       </button>
     {/each}
   </div>
-</md-search>
+</awc-search>
 
-<md-organization-chart bind:this={chartEl} selection-mode="single"
+<awc-organization-chart bind:this={chartEl} selection-mode="single"
   label="Meridian Robotics reporting structure"
   on:mdSelectionChange={(e) => (selectedId = e.detail.selectedIds[0] || null)}>
   <div slot="empty">No people loaded.</div>
-</md-organization-chart>
+</awc-organization-chart>
 
 <!-- Clearing the selection on close lets the same card be re-selected. -->
-<md-side-sheet variant="modal" headline="Profile" open={person !== null}
+<awc-side-sheet variant="modal" headline="Profile" open={person !== null}
   on:mdClose={() => (selectedId = null)}>
   {#if person}
     <span style="position: relative; display: inline-block;">
-      <md-avatar size="large" initials={initialsOf(person.name)}></md-avatar>
+      <awc-avatar size="large" initials={initialsOf(person.name)}></awc-avatar>
       {#if reportCount > 0}
-        <md-badge value={String(reportCount)}></md-badge>
+        <awc-badge value={String(reportCount)}></awc-badge>
       {/if}
     </span>
     <div>{person.name}</div>
     <div>{person.title}</div>
     <div>{reportsLabel}</div>
-    <md-breadcrumbs label="Reporting line" separator="›">
+    <awc-breadcrumbs label="Reporting line" separator="›">
       {#each chain as c (c.id)}
-        <md-breadcrumb-item>{c.name}</md-breadcrumb-item>
+        <awc-breadcrumb-item>{c.name}</awc-breadcrumb-item>
       {/each}
-    </md-breadcrumbs>
-    <md-chip variant="assist" icon="mail" label={person.email}></md-chip>
-    <md-chip variant="assist" icon="call" label={person.phone}></md-chip>
+    </awc-breadcrumbs>
+    <awc-chip variant="assist" icon="mail" label={person.email}></awc-chip>
+    <awc-chip variant="assist" icon="call" label={person.phone}></awc-chip>
   {/if}
-</md-side-sheet>`}
+</awc-side-sheet>`}
 />
 
 ## How it's built
 
 | Component | Role in this screen |
 |---|---|
-| [`md-organization-chart`](/components/organization-chart/) | The directory itself. `nodes` is derived from flat records with a `manager` field; `selection-mode="single"` makes every card selectable and `mdSelectionChange` drives the profile sheet. Search matches get a per-node `accent` tint. |
-| [`md-search`](/components/search/) | Docked bar above the tree. `mdSearch` (debounced 200 ms) filters the people list, re-renders result rows into the `results` slot, and re-tints the chart. `results-label` announces the match count. |
-| [`md-side-sheet`](/components/side-sheet/) | The profile panel, `variant="modal"`: scrim, focus trap, Escape to dismiss, and focus restored to the chart on close. `show()` / `close()` keep `open` the single source of truth. |
-| [`md-avatar`](/components/avatar/) | Initials with a name-hashed container colour, so each person keeps the same tint every time the sheet opens. Left nameless on purpose — the name is adjacent text, so the avatar stays decorative. |
-| [`md-badge`](/components/badge/) | Direct-report count pinned to the avatar's corner; the wrapper `span` provides the `position: relative` anchor. The count is mirrored as visible text below the name. |
-| [`md-chip`](/components/chip/) | Email and phone as assist chips with `mail` / `call` glyphs — contextual actions attached to the profile. |
-| [`md-breadcrumbs`](/components/breadcrumbs/) | The reporting line, CEO first. Crumbs are rebuilt by walking the `manager` chain; the last one is auto-promoted to `current`. |
+| [`awc-organization-chart`](/components/organization-chart/) | The directory itself. `nodes` is derived from flat records with a `manager` field; `selection-mode="single"` makes every card selectable and `mdSelectionChange` drives the profile sheet. Search matches get a per-node `accent` tint. |
+| [`awc-search`](/components/search/) | Docked bar above the tree. `mdSearch` (debounced 200 ms) filters the people list, re-renders result rows into the `results` slot, and re-tints the chart. `results-label` announces the match count. |
+| [`awc-side-sheet`](/components/side-sheet/) | The profile panel, `variant="modal"`: scrim, focus trap, Escape to dismiss, and focus restored to the chart on close. `show()` / `close()` keep `open` the single source of truth. |
+| [`awc-avatar`](/components/avatar/) | Initials with a name-hashed container colour, so each person keeps the same tint every time the sheet opens. Left nameless on purpose — the name is adjacent text, so the avatar stays decorative. |
+| [`awc-badge`](/components/badge/) | Direct-report count pinned to the avatar's corner; the wrapper `span` provides the `position: relative` anchor. The count is mirrored as visible text below the name. |
+| [`awc-chip`](/components/chip/) | Email and phone as assist chips with `mail` / `call` glyphs — contextual actions attached to the profile. |
+| [`awc-breadcrumbs`](/components/breadcrumbs/) | The reporting line, CEO first. Crumbs are rebuilt by walking the `manager` chain; the last one is auto-promoted to `current`. |
 
 ## The details that make it production-grade
 
@@ -805,7 +805,7 @@ function onSelection(e: CustomEvent<{ selectedIds: string[] }>) {
 - **The modal sheet manages focus for you.** It traps Tab while open, closes on
   Escape and scrim click, and restores focus to the previously focused element
   — the org-chart node you selected — on close.
-- **The badge is not the only carrier of the count.** `md-badge` exposes
+- **The badge is not the only carrier of the count.** `awc-badge` exposes
   `role="status"`, but the sheet also prints "3 direct reports" as plain text,
   following the M3 rule that the host content reflects what the badge says.
 - **RTL comes free.** The sheet's `side` is logical (`end`), the chart mirrors
@@ -830,7 +830,7 @@ function onSelection(e: CustomEvent<{ selectedIds: string[] }>) {
 
 - Recipe: [Two-factor verification](/recipes/two-factor-verification/) — the
   same demo pattern applied to an auth flow.
-- Component manuals: [`md-organization-chart`](/components/organization-chart/)
+- Component manuals: [`awc-organization-chart`](/components/organization-chart/)
   — node data format, selection and toggle events, keyboard map — and
-  [`md-side-sheet`](/components/side-sheet/) — the standard vs. modal
+  [`awc-side-sheet`](/components/side-sheet/) — the standard vs. modal
   accessibility contract.

@@ -95,7 +95,7 @@ function cardControls(t, card) {
   const terminal = card.state === 'blocked';
   const frozen = card.state === 'frozen';
 
-  return html`<md-list${attrs({
+  return html`<awc-list${attrs({
     'data-controls': true,
     label: t('banking.panel.controls'),
     class: 'table-host',
@@ -103,32 +103,32 @@ function cardControls(t, card) {
   })}>
     <!-- Freeze first: the control someone opens this screen to find, and it
          gates the meaning of the three below it. -->
-    <md-list-item${attrs({ headline: t('banking.action.freeze'), 'leading-icon': 'ac_unit', lines: '1' })}>
-      <md-switch${attrs({
+    <awc-list-item${attrs({ headline: t('banking.action.freeze'), 'leading-icon': 'ac_unit', lines: '1' })}>
+      <awc-switch${attrs({
         slot: 'trailing',
         'data-control': 'freeze',
         selected: frozen || undefined,
         disabled: terminal || undefined,
         'aria-label': t('banking.action.freeze'),
-      })}></md-switch>
-    </md-list-item>
+      })}></awc-switch>
+    </awc-list-item>
 
     ${CONTROLS.map(
-      (control) => html`<md-list-item${attrs({
+      (control) => html`<awc-list-item${attrs({
         headline: t(control.labelKey),
         'leading-icon': control.icon,
         lines: '1',
       })}>
-        <md-switch${attrs({
+        <awc-switch${attrs({
           slot: 'trailing',
           'data-control': control.key,
           selected: card[control.key] || undefined,
           disabled: terminal || frozen || undefined,
           'aria-label': t(control.labelKey),
-        })}></md-switch>
-      </md-list-item>`,
+        })}></awc-switch>
+      </awc-list-item>`,
     )}
-  </md-list>`;
+  </awc-list>`;
 }
 
 /** One card's spending limit. */
@@ -164,11 +164,11 @@ function cardRows(t, card) {
   if (rows.length === 0) {
     return html`<div class="empty"><p>${t('banking.empty.transactions')}</p></div>`;
   }
-  return html`<md-list${attrs({
+  return html`<awc-list${attrs({
     label: t('banking.panel.recent'),
     'interaction-mode': 'multi-action',
     'list-style': 'segmented',
-  })}>${rows.map((txn) => statementRow(t, txn))}</md-list>`;
+  })}>${rows.map((txn) => statementRow(t, txn))}</awc-list>`;
 }
 
 export function cardsScreen(t, locale) {
@@ -199,7 +199,7 @@ export function cardsScreen(t, locale) {
         ${panel({
           title: t('banking.panel.cards'),
           actions: count(t, cards.length),
-          children: html`<md-list${attrs({
+          children: html`<awc-list${attrs({
             'data-card-list': true,
             label: t('banking.panel.cards'),
             'interaction-mode': 'navigation',
@@ -207,7 +207,7 @@ export function cardsScreen(t, locale) {
             'list-style': 'segmented',
           })}>
             ${cards.map(
-              (card) => html`<md-list-item${attrs({
+              (card) => html`<awc-list-item${attrs({
                 'data-card': card.id,
                 type: 'button',
                 selected: card.id === first.id || undefined,
@@ -218,9 +218,9 @@ export function cardsScreen(t, locale) {
                 'leading-icon': 'credit_card',
               })}>
                 <span slot="trailing">${cardStateChip(t, card.state)}</span>
-              </md-list-item>`,
+              </awc-list-item>`,
             )}
-          </md-list>`,
+          </awc-list>`,
         })}
 
         ${panel({
@@ -267,13 +267,13 @@ export function cardsScreen(t, locale) {
         <p class="muted" data-state-hint="frozen">${t('banking.hint.frozen')}</p>
       </template>
 
-      <md-snackbar${attrs({
+      <awc-snackbar${attrs({
         'data-snackbar': true,
         class: 'app-snackbar',
         position: 'bottom',
         closeable: true,
         'auto-hide': true,
         'dismiss-label': t('banking.action.close'),
-      })}></md-snackbar>`,
+      })}></awc-snackbar>`,
   });
 }

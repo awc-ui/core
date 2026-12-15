@@ -1,5 +1,5 @@
 {
-  "tag": "md-multi-select",
+  "tag": "awc-multi-select",
   "title": "Multi Select",
   "slug": "multi-select",
   "category": "Selection",
@@ -750,13 +750,13 @@
     }
   ],
   "dependencies": [
-    "md-select-option",
-    "md-text-field",
-    "md-button",
-    "md-chip",
-    "md-menu-item",
-    "md-menu",
-    "md-progress-indicator"
+    "awc-select-option",
+    "awc-text-field",
+    "awc-button",
+    "awc-chip",
+    "awc-menu-item",
+    "awc-menu",
+    "awc-progress-indicator"
   ],
   "dataTypes": [
     {

@@ -9,13 +9,13 @@ import { loadModules, packageRoot } from "./support/bundle.mjs";
 const { createMeterLibrary, metadata, readMeterFormatOptions } = await loadModules([
   "./client/src/action-library.ts", "./client/src/generated/metadata.ts", "./client/src/meter-format-options.ts",
 ]);
-const tag = "md-meter";
+const tag = "awc-meter";
 const control = "a".repeat(32);
 const connection = "b".repeat(32);
 const core = await build({
   ...bundleOptions,
   absWorkingDir: packageRoot,
-  entryPoints: ["./node_modules/@awc-ui/core/dist/components/md-meter.js"],
+  entryPoints: ["./node_modules/@awc-ui/core/dist/components/awc-meter.js"],
   format: "iife",
   write: false,
 });
@@ -27,7 +27,7 @@ const base = {
 };
 
 async function fixture(t) {
-  const { window } = new JSDOM('<awc-shell><md-meter></md-meter></awc-shell>', {
+  const { window } = new JSDOM('<awc-shell><awc-meter></awc-meter></awc-shell>', {
     pretendToBeVisual: true, runScripts: "outside-only",
   });
   const shell = window.document.querySelector("awc-shell");

@@ -10,7 +10,7 @@
  * Use `route.*` with SvelteKit's `base`: write `href="{base}{route.sector(id)}"`,
  * because `base` is what SvelteKit's own asset URLs already carry and passing an
  * already-prefixed path would double the segment. Use `withBase()` for raw
- * `href` attributes on custom elements (`md-breadcrumb-item`, `md-button`) and
+ * `href` attributes on custom elements (`awc-breadcrumb-item`, `awc-button`) and
  * for `goto`, where nothing prefixes anything for us.
  *
  * WHY THIS DOES NOT CALL `createRoutes()`

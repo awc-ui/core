@@ -10,7 +10,7 @@
  * Use `route.*` with this app's `<Link>` and `useRouter().push()`: they prefix
  * `BASE_PATH` themselves. Passing an already-prefixed path would double the
  * segment. Use `withBase()` for raw `href`s on custom elements
- * (`md-breadcrumb-item`, `md-navigation-rail-tab`, `md-button`), where nothing
+ * (`awc-breadcrumb-item`, `awc-navigation-rail-tab`, `awc-button`), where nothing
  * prefixes anything for us.
  *
  * `FRAMEWORKS`, `DESTINATIONS` and `crumbsFor` are re-exported straight from

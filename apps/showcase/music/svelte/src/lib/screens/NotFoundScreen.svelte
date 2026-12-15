@@ -15,8 +15,8 @@
 <Screen title={$t('music.screen.notFound.title')} subtitle={$t('music.screen.notFound.subtitle')}>
   <EmptyState message={$t('music.screen.notFound.subtitle')} />
   <div class="row">
-    <md-button class="notfound__home" variant="filled" icon="home" on:click={() => navigate(route.home())}>
+    <awc-button class="notfound__home" variant="filled" icon="home" on:click={() => navigate(route.home())}>
       {$t('music.nav.home')}
-    </md-button>
+    </awc-button>
   </div>
 </Screen>

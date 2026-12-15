@@ -52,7 +52,7 @@ const updateRadioReadout = (form: HTMLFormElement) => {
     const valid = form.checkValidity();
     const out = form.querySelector("[data-output]") as HTMLElement;
     const submit = form.querySelector(
-      'md-button[type="submit"]',
+      'awc-button[type="submit"]',
     ) as HTMLElement & {
       disabled?: boolean;
     };
@@ -113,7 +113,7 @@ const formStyles = html`
       gap: 16px;
       align-items: center;
       flex-wrap: wrap;
-      /* md-switch / md-checkbox hosts are 48px for the touch target while the
+      /* awc-switch / awc-checkbox hosts are 48px for the touch target while the
          visible control is 32px, so 8px of invisible padding sits above and
          below. Left alone it reads as a 16px hole next to the 8px rhythm
          between fields. Pull it back so the VISIBLE spacing matches; the touch
@@ -152,7 +152,7 @@ export const CompleteForm: Story = {
         // Attached so failures render INLINE under each control instead of as
         // the browser's validation balloon — which is unstyled, points at the
         // control rather than the field, and vanishes on the next click. The
-        // controller also suppresses that balloon, and gives md-checkbox its
+        // controller also suppresses that balloon, and gives awc-checkbox its
         // supporting line (it has no other place to put a message).
         attach({}),
       )}
@@ -170,87 +170,87 @@ export const CompleteForm: Story = {
         }, 0);
       }}
     >
-      <md-text-field
+      <awc-text-field
         name="name"
         label="Full name"
         variant="outlined"
         required
-      ></md-text-field>
-      <md-text-field
+      ></awc-text-field>
+      <awc-text-field
         name="email"
         label="Email"
         type="email"
         variant="outlined"
         required
-      ></md-text-field>
+      ></awc-text-field>
 
-      <md-select name="country" label="Country" variant="outlined" required>
-        <md-select-option value="pt">Portugal</md-select-option>
-        <md-select-option value="ro">Romania</md-select-option>
-        <md-select-option value="nl">Netherlands</md-select-option>
-      </md-select>
+      <awc-select name="country" label="Country" variant="outlined" required>
+        <awc-select-option value="pt">Portugal</awc-select-option>
+        <awc-select-option value="ro">Romania</awc-select-option>
+        <awc-select-option value="nl">Netherlands</awc-select-option>
+      </awc-select>
 
-      <md-multi-select name="skills" label="Skills" variant="outlined">
-        <md-select-option value="ts">TypeScript</md-select-option>
-        <md-select-option value="css">CSS</md-select-option>
-        <md-select-option value="a11y">Accessibility</md-select-option>
-      </md-multi-select>
+      <awc-multi-select name="skills" label="Skills" variant="outlined">
+        <awc-select-option value="ts">TypeScript</awc-select-option>
+        <awc-select-option value="css">CSS</awc-select-option>
+        <awc-select-option value="a11y">Accessibility</awc-select-option>
+      </awc-multi-select>
 
-      <md-date-picker
+      <awc-date-picker
         name="start"
         label="Start date"
         variant="outlined"
-      ></md-date-picker>
-      <md-time-picker
+      ></awc-date-picker>
+      <awc-time-picker
         name="time"
         label="Preferred time"
         variant="outlined"
-      ></md-time-picker>
+      ></awc-time-picker>
 
       <fieldset>
         <legend>Plan</legend>
         <label
-          ><md-radio
+          ><awc-radio
             name="plan"
             value="free"
             aria-label="Free"
             checked
-          ></md-radio>
+          ></awc-radio>
           Free</label
         >
         <label
-          ><md-radio name="plan" value="pro" aria-label="Pro"></md-radio>
+          ><awc-radio name="plan" value="pro" aria-label="Pro"></awc-radio>
           Pro</label
         >
         <label
-          ><md-radio name="plan" value="team" aria-label="Team"></md-radio>
+          ><awc-radio name="plan" value="team" aria-label="Team"></awc-radio>
           Team</label
         >
       </fieldset>
 
       <div class="recipe-row">
         <label
-          ><md-checkbox
+          ><awc-checkbox
             name="terms"
             required
             aria-label="I accept the terms"
-          ></md-checkbox>
+          ></awc-checkbox>
           I accept the terms</label
         >
         <label
-          ><md-switch name="newsletter" aria-label="Newsletter"></md-switch>
+          ><awc-switch name="newsletter" aria-label="Newsletter"></awc-switch>
           Newsletter</label
         >
       </div>
 
       <div class="recipe-row">
         <span>Experience</span>
-        <md-rating name="experience" rating-label="Experience"></md-rating>
+        <awc-rating name="experience" rating-label="Experience"></awc-rating>
       </div>
 
       <div class="recipe-actions">
-        <md-button type="submit" variant="filled">Submit</md-button>
-        <md-button type="reset" variant="text">Reset</md-button>
+        <awc-button type="submit" variant="filled">Submit</awc-button>
+        <awc-button type="reset" variant="text">Reset</awc-button>
       </div>
 
       <pre class="recipe-output" data-output>
@@ -260,9 +260,9 @@ Submit to see the FormData payload.</pre
   `,
   play: async ({ canvasElement }) => {
     const form = canvasElement.querySelector("form") as HTMLFormElement;
-    const email = await hydrated(canvasElement, 'md-text-field[name="email"]');
-    await hydrated(canvasElement, "md-select");
-    const terms = await hydrated(canvasElement, "md-checkbox");
+    const email = await hydrated(canvasElement, 'awc-text-field[name="email"]');
+    await hydrated(canvasElement, "awc-select");
+    const terms = await hydrated(canvasElement, "awc-checkbox");
 
     // Empty required controls must BLOCK submission — this is the assertion the
     // whole recipe rests on, and it was not true before the controls published
@@ -271,10 +271,10 @@ Submit to see the FormData payload.</pre
 
     // Fill everything required, then it must submit.
     (
-      canvasElement.querySelector('md-text-field[name="name"]') as FormControl
+      canvasElement.querySelector('awc-text-field[name="name"]') as FormControl
     ).value = "Ada Lovelace";
     email.value = "ada@example.com";
-    (canvasElement.querySelector("md-select") as FormControl).value = "pt";
+    (canvasElement.querySelector("awc-select") as FormControl).value = "pt";
     terms.checked = true;
     await waitFor(() => expect(form.checkValidity()).toBe(true));
 
@@ -316,28 +316,28 @@ export const CustomValidation: Story = {
           "Accepted — passwords match.";
       }}
     >
-      <md-text-field
+      <awc-text-field
         name="password"
         label="Password"
         type="password"
         variant="outlined"
         required
-      ></md-text-field>
-      <md-text-field
+      ></awc-text-field>
+      <awc-text-field
         name="confirm"
         label="Confirm password"
         type="password"
         variant="outlined"
         required
-      ></md-text-field>
-      <md-button type="submit" variant="filled">Change password</md-button>
+      ></awc-text-field>
+      <awc-button type="submit" variant="filled">Change password</awc-button>
       <pre class="recipe-output" data-output>Passwords must match.</pre>
     </form>
   `,
   play: async ({ canvasElement }) => {
     const form = canvasElement.querySelector("form") as HTMLFormElement;
-    const pw = await hydrated(canvasElement, 'md-text-field[name="password"]');
-    const cf = await hydrated(canvasElement, 'md-text-field[name="confirm"]');
+    const pw = await hydrated(canvasElement, 'awc-text-field[name="password"]');
+    const cf = await hydrated(canvasElement, 'awc-text-field[name="confirm"]');
 
     pw.value = "correct-horse";
     cf.value = "battery-staple";
@@ -379,24 +379,24 @@ export const RadioGroupRequired: Story = {
       <fieldset>
         <legend>Delivery (required)</legend>
         <label
-          ><md-radio
+          ><awc-radio
             name="delivery"
             value="standard"
             required
             aria-label="Standard"
-          ></md-radio>
+          ></awc-radio>
           Standard</label
         >
         <label
-          ><md-radio
+          ><awc-radio
             name="delivery"
             value="express"
             aria-label="Express"
-          ></md-radio>
+          ></awc-radio>
           Express</label
         >
       </fieldset>
-      <md-button type="submit" variant="filled" disabled>Continue</md-button>
+      <awc-button type="submit" variant="filled" disabled>Continue</awc-button>
       <pre class="recipe-output" data-output>
 No selection yet — Continue is disabled until you choose one.</pre
       >
@@ -404,8 +404,8 @@ No selection yet — Continue is disabled until you choose one.</pre
   `,
   play: async ({ canvasElement }) => {
     const form = canvasElement.querySelector("form") as HTMLFormElement;
-    const radios = canvasElement.querySelectorAll("md-radio");
-    await hydrated(canvasElement, "md-radio");
+    const radios = canvasElement.querySelectorAll("awc-radio");
+    await hydrated(canvasElement, "awc-radio");
 
     await expect(form.checkValidity()).toBe(false);
 
@@ -492,23 +492,23 @@ export const ConditionalRequired: Story = {
         }),
       )}
     >
-      <md-select name="reason" label="Reason" variant="outlined">
-        <md-select-option value="bug">Bug report</md-select-option>
-        <md-select-option value="other">Other</md-select-option>
-      </md-select>
-      <md-text-field
+      <awc-select name="reason" label="Reason" variant="outlined">
+        <awc-select-option value="bug">Bug report</awc-select-option>
+        <awc-select-option value="other">Other</awc-select-option>
+      </awc-select>
+      <awc-text-field
         name="otherReason"
         label="Details"
         variant="outlined"
-      ></md-text-field>
-      <md-button type="submit" variant="filled">Submit</md-button>
+      ></awc-text-field>
+      <awc-button type="submit" variant="filled">Submit</awc-button>
       <pre class="recipe-output" data-output-conditional>Pick a reason.</pre>
     </form>
   `,
   play: async ({ canvasElement }) => {
     const c = await controllerFor(canvasElement);
-    const reason = canvasElement.querySelector("md-select") as FormControl;
-    const details = canvasElement.querySelector("md-text-field") as FormControl;
+    const reason = canvasElement.querySelector("awc-select") as FormControl;
+    const details = canvasElement.querySelector("awc-text-field") as FormControl;
 
     reason.value = "bug";
     commit(reason);
@@ -557,18 +557,18 @@ export const ChainedFields: Story = {
         }),
       )}
     >
-      <md-text-field
+      <awc-text-field
         name="password"
         label="Password"
         type="password"
         variant="outlined"
-      ></md-text-field>
-      <md-text-field
+      ></awc-text-field>
+      <awc-text-field
         name="confirm"
         label="Confirm password"
         type="password"
         variant="outlined"
-      ></md-text-field>
+      ></awc-text-field>
       <pre class="recipe-output" data-output-chained>
 Type a password, then confirm it.</pre
       >
@@ -577,7 +577,7 @@ Type a password, then confirm it.</pre
   play: async ({ canvasElement }) => {
     const c = await controllerFor(canvasElement);
     const [pw, cf] = Array.from(
-      canvasElement.querySelectorAll("md-text-field"),
+      canvasElement.querySelectorAll("awc-text-field"),
     ) as FormControl[];
 
     pw.value = "correct-horse";
@@ -629,18 +629,18 @@ export const AsyncValidation: Story = {
         }),
       )}
     >
-      <md-text-field
+      <awc-text-field
         name="email"
         label="Email"
         type="email"
         variant="outlined"
-      ></md-text-field>
+      ></awc-text-field>
       <pre class="recipe-output" data-output-async>Try taken@example.com</pre>
     </form>
   `,
   play: async ({ canvasElement }) => {
     const c = await controllerFor(canvasElement);
-    const email = canvasElement.querySelector("md-text-field") as FormControl;
+    const email = canvasElement.querySelector("awc-text-field") as FormControl;
 
     email.value = "taken@example.com";
     await expect((await c.validate()).errors.email).toBe(
@@ -684,23 +684,23 @@ export const ErrorSummary: Story = {
       )}
     >
       <div class="recipe-output" data-summary role="alert">Press Validate.</div>
-      <md-text-field
+      <awc-text-field
         name="name"
         label="Full name"
         variant="outlined"
         required
-      ></md-text-field>
-      <md-text-field
+      ></awc-text-field>
+      <awc-text-field
         name="email"
         label="Email"
         type="email"
         variant="outlined"
         required
-      ></md-text-field>
-      <md-select name="country" label="Country" variant="outlined" required>
-        <md-select-option value="pt">Portugal</md-select-option>
-      </md-select>
-      <md-button type="submit" variant="filled">Validate</md-button>
+      ></awc-text-field>
+      <awc-select name="country" label="Country" variant="outlined" required>
+        <awc-select-option value="pt">Portugal</awc-select-option>
+      </awc-select>
+      <awc-button type="submit" variant="filled">Validate</awc-button>
     </form>
   `,
   play: async ({ canvasElement }) => {
@@ -756,32 +756,32 @@ export const ValidationTiming: Story = {
         Tab out of an empty field to see its error. Type to clear it. Submit
         reveals every field.
       </p>
-      <md-text-field
+      <awc-text-field
         name="name"
         label="Full name"
         variant="outlined"
         required
-      ></md-text-field>
-      <md-text-field
+      ></awc-text-field>
+      <awc-text-field
         name="email"
         label="Email"
         type="email"
         variant="outlined"
         required
-      ></md-text-field>
-      <md-text-field
+      ></awc-text-field>
+      <awc-text-field
         name="nickname"
         label="Nickname (optional)"
         variant="outlined"
-      ></md-text-field>
-      <md-button type="submit" variant="filled">Submit</md-button>
+      ></awc-text-field>
+      <awc-button type="submit" variant="filled">Submit</awc-button>
       <pre class="recipe-output" data-output-timing>Nothing validated yet.</pre>
     </form>
   `,
   play: async ({ canvasElement }) => {
     await controllerFor(canvasElement);
     const [name, email] = Array.from(
-      canvasElement.querySelectorAll("md-text-field"),
+      canvasElement.querySelectorAll("awc-text-field"),
     ) as Array<FormControl & { error?: boolean; errorText?: string }>;
     await waitFor(() => expect(name.classList.contains("hydrated")).toBe(true));
 
@@ -800,7 +800,7 @@ export const ValidationTiming: Story = {
 
     // ON SUBMIT: every field is revealed, including ones never visited.
     (
-      canvasElement.querySelector('md-button[type="submit"]') as HTMLElement
+      canvasElement.querySelector('awc-button[type="submit"]') as HTMLElement
     ).click();
     await waitFor(() => expect(!!email.error).toBe(true));
 
@@ -892,42 +892,42 @@ export const AllTriggers: Story = {
           press Submit.
         </p>
 
-        <md-text-field
+        <awc-text-field
           name="email"
           label="Email"
           type="email"
           variant="outlined"
           required
-        ></md-text-field>
-        <md-text-field
+        ></awc-text-field>
+        <awc-text-field
           name="confirmEmail"
           label="Confirm email"
           variant="outlined"
-        ></md-text-field>
-        <md-text-field
+        ></awc-text-field>
+        <awc-text-field
           name="username"
           label="Username (try admin)"
           variant="outlined"
-        ></md-text-field>
+        ></awc-text-field>
 
         <div class="recipe-row">
           <label
-            ><md-switch
+            ><awc-switch
               name="isCompany"
               aria-label="Company account"
-            ></md-switch>
+            ></awc-switch>
             Company account</label
           >
         </div>
-        <md-text-field
+        <awc-text-field
           name="vatNumber"
           label="VAT number"
           variant="outlined"
-        ></md-text-field>
+        ></awc-text-field>
 
         <div class="recipe-actions">
-          <md-button type="submit" variant="filled">Submit</md-button>
-          <md-button type="reset" variant="text">Reset</md-button>
+          <awc-button type="submit" variant="filled">Submit</awc-button>
+          <awc-button type="reset" variant="text">Reset</awc-button>
         </div>
 
         <pre class="recipe-output" data-trigger-state>
@@ -989,7 +989,7 @@ Nothing validated yet.</pre
     // 6. RESET — clears values AND the error display, so the form does not
     //    keep complaining about values that no longer exist.
     (
-      canvasElement.querySelector('md-button[type="reset"]') as HTMLElement
+      canvasElement.querySelector('awc-button[type="reset"]') as HTMLElement
     ).click();
     await waitFor(() => expect(!!f("email").error).toBe(false));
   },

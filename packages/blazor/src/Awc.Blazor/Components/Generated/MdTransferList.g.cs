@@ -2,7 +2,7 @@
 #nullable enable
 namespace Awc.Blazor.Components;
 
-/// <summary><c>md-transfer-list</c> — Material Design 3 dual-list selector.</summary>
+/// <summary><c>awc-transfer-list</c> — Material Design 3 dual-list selector.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// <para>The following Core members remain deferred:</para>
@@ -88,7 +88,7 @@ public sealed partial class MdTransferList : global::Awc.Blazor.Components.MdInp
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-transfer-list";
+    internal override string InteractiveOnlyTag => "awc-transfer-list";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json, bool error, string errorText)
     {

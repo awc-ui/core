@@ -63,10 +63,10 @@ export function createDatePickerLibrary(options: LibraryOptions, kind: Reconcile
           recoveredDraft = false;
         },
         nativeEditor() {
-          return host.shadowRoot?.querySelector('md-text-field[part~="field"]')?.shadowRoot?.querySelector<HTMLElement>('input,textarea') ?? undefined;
+          return host.shadowRoot?.querySelector('awc-text-field[part~="field"]')?.shadowRoot?.querySelector<HTMLElement>('input,textarea') ?? undefined;
         },
         onNativeBlur(editor) {
-          const field = host.shadowRoot?.querySelector('md-text-field[part~="field"]');
+          const field = host.shadowRoot?.querySelector('awc-text-field[part~="field"]');
           if (!recoveredDraft || !host.hasAttribute("data-awc-date-draft") || editor.getRootNode() !== field?.shadowRoot) return;
           // Rehoming/restoring a native editor can reset its browser change
           // baseline. Commit that recovered draft on the next real blur only;
@@ -97,7 +97,7 @@ export function createDatePickerLibrary(options: LibraryOptions, kind: Reconcile
           const root = host.shadowRoot;
           return waitForReadoutHandoff(options.scope, signal, readAssetFailureMs(host.ownerDocument), () => {
             if (superseded()) return true;
-            const field = root?.querySelector<HTMLElement & { value: string }>('md-text-field[part="field"]');
+            const field = root?.querySelector<HTMLElement & { value: string }>('awc-text-field[part="field"]');
             const input = field?.shadowRoot?.querySelector<HTMLInputElement>("input,textarea");
             const draft = readCatalogDraft(options.scope, host);
             return host.hasAttribute("data-awc-motion-ready") && !!input &&

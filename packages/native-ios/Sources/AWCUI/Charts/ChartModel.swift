@@ -1,7 +1,7 @@
 import Foundation
 import CoreText
 
-// Component-side model shared by md-line-chart / md-area-chart (and the cartesian parts of the bar
+// Component-side model shared by awc-line-chart / awc-area-chart (and the cartesian parts of the bar
 // chart): properties → engine spec, the theme read (theme.ts readMdChartTheme), xy.ts normalisation,
 // the legend measurement pass and the RTL mirror (chart.ts render()).
 
@@ -290,7 +290,7 @@ func awcChartLocaleNumber(_ v: Double, _ locale: String) -> String { AWCChartInt
 
 func awcChartBuildCartesianSpec(_ input: AWCChartCartesianInput, theme t: AWCChartTheme) -> AWCChartLineSpec {
     let pr = input.props
-    let isArea = input.tag == "md-area-chart"
+    let isArea = input.tag == "awc-area-chart"
     let stack = pr.str("stack", isArea ? "normal" : "none")
     let percentage = stack == "percentage"
     let locale = pr.str("locale", "")

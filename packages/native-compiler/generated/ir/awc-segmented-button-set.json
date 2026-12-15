@@ -1,0 +1,224 @@
+{
+  "tag": "awc-segmented-button-set",
+  "className": "MdSegmentedButtonSet",
+  "properties": [
+    {
+      "name": "multiselect",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "multiselect",
+      "optional": false,
+      "description": "Single-select or multi-select mode"
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Density: 0 = 40px, -1 = 36px, -2 = 32px, -3 = 28px, -4 = 24px"
+    },
+    {
+      "name": "value",
+      "type": "string[] | null",
+      "default": "null",
+      "defaultValue": null,
+      "options": [],
+      "mutable": true,
+      "reflect": false,
+      "attribute": "value",
+      "optional": false,
+      "description": "Property-only selection model for direct segments with unique, nonempty values.\nIn null mode the children own the initial selection. Setting the model\nback to null keeps the currently rendered selection."
+    }
+  ],
+  "state": [],
+  "events": [
+    {
+      "name": "mdChange",
+      "detail": "string[]",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": ""
+    }
+  ],
+  "cssParts": [],
+  "cssProperties": [],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-segmented-button-set': true,\n          [`md-segmented-button-set--density-${Math.abs(this.density)}`]: this.density !== 0,\n        }"
+      },
+      {
+        "name": "role",
+        "value": "this.multiselect ? 'group' : 'radiogroup'"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "div",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-segmented-button-set__segments"
+          },
+          {
+            "name": "tabindex",
+            "value": "-1"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "element",
+            "tag": "slot",
+            "attributes": [
+              {
+                "name": "onSlotchange",
+                "value": "this.handleSlotChange"
+              }
+            ],
+            "children": []
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_OBSERVER",
+      "severity": "warning",
+      "message": "DOM mutation observation has no direct native counterpart.",
+      "line": 43
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 13
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/awc-segmented-button-set/awc-segmented-button-set.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "601b6956831fa5f5a5bed52d6727264cafefa13f559a9cc163e0bbfa0686d514"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Segmented Button Set",
+  "category": "Actions",
+  "parent": null,
+  "description": "A choice between 2–5 exclusive options, all visible at once. Wraps awc-segmented-button children, owns the selection, and stamps each child with its position so the fused container renders correct end caps.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/awc-segmented-button-set.json",
+  "sources": {
+    "stencil": "packages/core/src/components/awc-segmented-button-set/awc-segmented-button-set.tsx",
+    "css": "packages/core/src/components/awc-segmented-button-set/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "multiselect",
+        "density"
+      ],
+      "events": [
+        "mdChange"
+      ],
+      "methods": [],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [
+        "value"
+      ],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated equal-column native layout preserves the source final-segment negative seam, clipping, logical corner placement and source-order RTL traversal. All descendant segment identities participate, including wrapped/nested sets; latest parent synchronization wins managed properties.",
+        "The nearest set consumes mdSegmentClick and commits identity-based state before emitting the exact ordered mdChange string array, retaining duplicate/empty values. preventDefault on the child event does not veto this source behavior; stopping propagation before the parent does.",
+        "Actual ordered selection is available through View.awcSegmentedSelection(rootID:onChange:); new/removed child state follows authored identity. Preview context uses real Day/Week/Month siblings and styles the selected first child without changing siblings. Validation and platform boundaries are recorded in audits/awc-segmented-button.md."
+      ],
+      "verification": "not-device-verified"
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "density",
+        "multiselect"
+      ],
+      "events": [
+        "mdChange"
+      ],
+      "methods": [],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [
+        "value"
+      ],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native set uses equal grid tracks, joined segment outlines and authored descendant order. Single-select arrows activate the next hard-enabled child; multiselect arrows only move focus. onEvent mdChange detail is the exact ordered values array; scoped AWCActionEvent.rawDetail preserves the array and segmentedSelectionValues provides a typed accessor. AWCSegmentedButtonSetStateScope exposes ordered Boolean state without conflating duplicate values."
+      ],
+      "verification": "not-device-verified",
+      "nativeEquivalents": {
+        "CANCELABLE_EVENT": {
+          "status": "implemented",
+          "api": "AWCActionScope / AWCActionTargetScope / onEvent",
+          "description": "Synchronous native event phases preserve selection proposals, propagation stops and parent commit ordering. Cancellation does not undo the set commit.",
+          "limitations": [
+            "DOM events are not fabricated. Set onEvent detail is the source values array; scoped rawDetail preserves the same array; segmentedSelectionValues exposes typed values."
+          ]
+        }
+      }
+    }
+  }
+}

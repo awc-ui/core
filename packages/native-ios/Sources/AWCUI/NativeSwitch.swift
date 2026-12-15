@@ -3,7 +3,7 @@ import QuartzCore
 
 // MARK: Source model
 
-/// md-switch's render/class logic (md-switch.tsx) as a pure model.
+/// awc-switch's render/class logic (awc-switch.tsx) as a pure model.
 struct AWCSwitchModel: Equatable {
     var selected = false, disabled = false, softDisabled = false, icons = false, showOnlySelectedIcon = false, hidden = false
     var selectedIcon = "check", unselectedIcon = "close"
@@ -24,7 +24,7 @@ struct AWCSwitchModel: Equatable {
 /// Pseudo-class and class inputs of the cascade: `:hover`, `:focus-visible`, `:active` and `.md-switch--pressed`.
 struct AWCSwitchStates: Equatable, Hashable { var hover = false, focusVisible = false, active = false, pressed = false, focusRing = false }
 
-/// Every value md-switch.css derives, rule by rule in specificity and source order.
+/// Every value awc-switch.css derives, rule by rule in specificity and source order.
 struct AWCSwitchStyle {
     let model: AWCSwitchModel, appearance: AWCSwitchAppearance, parts: AWCSwitchPartAppearance, tokens: [String: String], density: Double
     func token(_ name: String, _ fallback: String) -> String { tokens["--md-sys-color-" + name] ?? fallback }
@@ -249,7 +249,7 @@ struct AWCNativeSwitch<SelectedIcon: View, UnselectedIcon: View>: View {
                     return key == "Enter"   // the source handles Space only; Enter is inert
                 }))
         }
-        .awcInspect(nodeID: node.id, name: "md-switch") { _ in
+        .awcInspect(nodeID: node.id, name: "awc-switch") { _ in
             func rgba(_ c: Color) -> AWCValue { let r = c.resolve(in: EnvironmentValues()); return .array([.number(Double(r.red)), .number(Double(r.green)), .number(Double(r.blue)), .number(Double(r.opacity))]) }
             return ["renderTime": .number(t), "containerX": .number(containerX), "containerY": .number(containerY), "layerSize": .number(sl),
                     "handleSize": .number(size), "layerOpacity": .number(st.layerVisible ? layer : -1), "handleColor": rgba(handleFill), "trackColor": rgba(trackFill),
@@ -289,7 +289,7 @@ struct AWCNativeSwitch<SelectedIcon: View, UnselectedIcon: View>: View {
 }
 
 extension AWCNativeView {
-    /// md-switch: the dedicated renderer. The source has no default slot (authored text is not rendered);
+    /// awc-switch: the dedicated renderer. The source has no default slot (authored text is not rendered);
     /// `selected-icon` / `unselected-icon` replace the glyphs.
     var nativeSwitch: some View {
         let selectedSlot = node.children(inSlot: "selected-icon"), unselectedSlot = node.children(inSlot: "unselected-icon")

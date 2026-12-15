@@ -34,7 +34,7 @@ test('all 24 descriptor fields survive React SSR, including structured values, f
   assert.equal(Object.keys(values).length, 24);
   const html = renderToStaticMarkup(await MdChartSeries(values));
   const document = new JSDOM(html).window.document;
-  const descriptor = document.querySelector('md-chart-series');
+  const descriptor = document.querySelector('awc-chart-series');
   for (const [key, value] of Object.entries(values)) {
     if (structured[key]) assert.deepEqual(JSON.parse(descriptor.getAttribute(structured[key])), value, key);
     else assert.equal(descriptor.getAttribute(scalar[key] || key), String(value), key);
@@ -42,7 +42,7 @@ test('all 24 descriptor fields survive React SSR, including structured values, f
   assert.equal(document.querySelector('safe'), null);
 });
 
-for (const [tag, Component] of [['md-line-chart', MdLineChart], ['md-area-chart', MdAreaChart], ['md-bar-chart', MdBarChart]]) {
+for (const [tag, Component] of [['awc-line-chart', MdLineChart], ['awc-area-chart', MdAreaChart], ['awc-bar-chart', MdBarChart]]) {
   test(`${tag} renders populated nested React descriptors into its initial accessible table`, async () => {
     const document = await stream(React.createElement(Component, {
       label: 'Chart title', series: [{ label: 'Legacy fallback', data: [99] }],
@@ -54,12 +54,12 @@ for (const [tag, Component] of [['md-line-chart', MdLineChart], ['md-area-chart'
     assert.match(table.textContent, /Actual series/);
     assert.deepEqual([...table.querySelectorAll('tbody td')].map(cell => cell.textContent.trim()), ['11', '—', '33']);
     assert.doesNotMatch(table.textContent, /Legacy fallback|Ignored header/);
-    assert.deepEqual(JSON.parse(chart.querySelector('md-chart-series').getAttribute('data')), [11, null, 33]);
+    assert.deepEqual(JSON.parse(chart.querySelector('awc-chart-series').getAttribute('data')), [11, null, 33]);
   });
 
   test(`${tag} hydrate accepts serialized descriptor data and rejects malformed JSON safely`, async () => {
     for (const [data, expected] of [['[11,22,33]', ['11', '22', '33']], ['not-json', []], ['{}', []]]) {
-      const result = await renderToString(`<${tag} label="Chart"><md-chart-series label="Actual series" data="${data}"></md-chart-series></${tag}>`, {
+      const result = await renderToString(`<${tag} label="Chart"><awc-chart-series label="Actual series" data="${data}"></awc-chart-series></${tag}>`, {
         fullDocument: false, serializeShadowRoot: 'declarative-shadow-dom',
       });
       assert.deepEqual(result.diagnostics.filter(diagnostic => diagnostic.level === 'error'), [], data);

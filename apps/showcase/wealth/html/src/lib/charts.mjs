@@ -21,7 +21,7 @@
  * conditional on JavaScript in all five builds. Doing the same for the tables
  * would have cost something real, which is why those are written out complete.
  *
- * ONE WEALTH-SPECIFIC TRAP, inherited from the React build: `md-pie-chart`
+ * ONE WEALTH-SPECIFIC TRAP, inherited from the React build: `awc-pie-chart`
  * takes `data`, NOT `series`. `pieChart` below writes the right attribute so a
  * screen cannot get it wrong.
  */
@@ -30,7 +30,7 @@ import { attrs, html, raw } from './html.mjs';
 import { prop } from './props.mjs';
 
 /**
- * @param {string} tag one of md-bar-chart / md-line-chart / md-area-chart
+ * @param {string} tag one of awc-bar-chart / awc-line-chart / awc-area-chart
  * @param {object} options
  *   `series`     — plotted data, serialised into the attribute
  *   `config`     — { xAxis, yAxis, yAxes, format, axisFormats } for the client
@@ -44,9 +44,9 @@ function chart(tag, { series, config = {}, attributes = {} }) {
   })}></${raw(tag)}>`;
 }
 
-export const barChart = (options) => chart('md-bar-chart', options);
-export const lineChart = (options) => chart('md-line-chart', options);
-export const areaChart = (options) => chart('md-area-chart', options);
+export const barChart = (options) => chart('awc-bar-chart', options);
+export const lineChart = (options) => chart('awc-line-chart', options);
+export const areaChart = (options) => chart('awc-area-chart', options);
 
 /**
  * The donut / pie. `data` is the payload prop on this component — the one
@@ -54,11 +54,11 @@ export const areaChart = (options) => chart('md-area-chart', options);
  * center slot the overview's donut fills.
  */
 export function pieChart({ data, config = {}, attributes = {}, children }) {
-  return html`<md-pie-chart${attrs({
+  return html`<awc-pie-chart${attrs({
     data: prop(data),
     'data-chart': JSON.stringify(config),
     ...attributes,
-  })}>${children}</md-pie-chart>`;
+  })}>${children}</awc-pie-chart>`;
 }
 
 /**
@@ -74,12 +74,12 @@ export function pieChart({ data, config = {}, attributes = {}, children }) {
  * the payload when absent, so every existing call site is unchanged.
  */
 export function sparkline({ data, labels, format = 'currency', currency, digits, attributes = {} }) {
-  return html`<md-sparkline${attrs({
+  return html`<awc-sparkline${attrs({
     data: prop(data),
     labels: prop(labels),
     'data-chart': JSON.stringify({ format, currency, digits }),
     ...attributes,
-  })}></md-sparkline>`;
+  })}></awc-sparkline>`;
 }
 
 /**
@@ -88,8 +88,8 @@ export function sparkline({ data, labels, format = 'currency', currency, digits,
  * renders as a child of the element rather than as a prop.
  */
 export function organizationChart({ nodes, attributes = {}, children = '' }) {
-  return html`<md-organization-chart${attrs({
+  return html`<awc-organization-chart${attrs({
     nodes: prop(nodes),
     ...attributes,
-  })}>${children}</md-organization-chart>`;
+  })}>${children}</awc-organization-chart>`;
 }

@@ -27,8 +27,8 @@ public sealed class MdNavigationBarTests : BunitContext
             .Add(component => component.Density, -1)
             .Add(component => component.ChildContent, Children("overview", "orders")));
 
-        Assert.Single(bar.FindAll("awc-shell[data-awc-kind=md-navigation-bar]"));
-        Assert.Empty(bar.FindAll("md-navigation-tab"));
+        Assert.Single(bar.FindAll("awc-shell[data-awc-kind=awc-navigation-bar]"));
+        Assert.Empty(bar.FindAll("awc-navigation-tab"));
         Assert.All(bar.FindComponents<MdNavigationTab>(), child => Assert.Empty(child.Nodes));
         bar.WaitForAssertion(() => Assert.Single(Snapshots(peer)));
         var first = Snapshots(peer).Single();

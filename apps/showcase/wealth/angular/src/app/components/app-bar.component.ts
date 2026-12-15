@@ -23,19 +23,19 @@ import { ShellService } from '../lib/shell.service';
  * SLOT rather than the `headline` prop because the two are alternatives, and
  * the slot renders inside the same `part="title"` span the prop does — so the
  * brand keeps the app bar's own title typography and the chip simply sits next
- * to it. `md-tooltip` carries the full sentence; the chip's own label already
+ * to it. `awc-tooltip` carries the full sentence; the chip's own label already
  * says the load-bearing part.
  *
  * The trailing slot is CAPPED AT THREE elements by the component, and M3 wants
  * it sparse. Two are used: the reporting context, and the signed-in advisor.
  */
 @Component({
-  selector: 'awc-app-bar',
+  selector: 'awc-showcase-app-bar',
   standalone: true,
   styles: ':host { display: contents; }',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <md-app-bar
+    <awc-app-bar
       class="shell__appbar"
       variant="small"
       [attr.subtitle]="t('wealth.app.title')"
@@ -45,14 +45,14 @@ import { ShellService } from '../lib/shell.service';
     >
       <span slot="headline" class="shell__brand">
         {{ t('wealth.app.brand') }}
-        <md-tooltip [attr.text]="t('wealth.app.demoNotice')">
-          <md-chip
+        <awc-tooltip [attr.text]="t('wealth.app.demoNotice')">
+          <awc-chip
             [attr.label]="t('wealth.app.demo')"
             appearance="outlined"
             color="warning"
             icon="science"
-          ></md-chip>
-        </md-tooltip>
+          ></awc-chip>
+        </awc-tooltip>
       </span>
 
       <div slot="trailing" class="shell__meta">
@@ -62,13 +62,13 @@ import { ShellService } from '../lib/shell.service';
       </div>
       <!-- label is the accessible name; name only supplies the initials.
            Presentational — the avatar is not a control and opens nothing. -->
-      <md-avatar
+      <awc-avatar
         slot="trailing"
         [attr.name]="advisor.name"
         [attr.label]="t('wealth.app.advisor', { name: advisor.name })"
         size="small"
-      ></md-avatar>
-    </md-app-bar>
+      ></awc-avatar>
+    </awc-app-bar>
   `,
 })
 export class AppBarComponent extends ShowcaseComponent {

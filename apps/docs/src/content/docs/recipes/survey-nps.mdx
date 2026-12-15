@@ -8,17 +8,17 @@ tableOfContents:
 import ComponentDemo from "../../../components/ComponentDemo.astro";
 
 **One question per page, progress always visible.** A questionnaire built on
-[`md-stepper`](/components/stepper/): four linear steps with a
-[`md-progress-indicator`](/components/progress-indicator/) header that counts
-answered questions, an [`md-rating`](/components/rating/) satisfaction score, a
-0-10 NPS scale made of toggle [`md-button`](/components/button/)s (a
+[`awc-stepper`](/components/stepper/): four linear steps with a
+[`awc-progress-indicator`](/components/progress-indicator/) header that counts
+answered questions, an [`awc-rating`](/components/rating/) satisfaction score, a
+0-10 NPS scale made of toggle [`awc-button`](/components/button/)s (a
 [segmented set](/components/segmented-button/) caps at five options, so eleven
-segments would break its M3 contract), an [`md-slider`](/components/slider/)
+segments would break its M3 contract), an [`awc-slider`](/components/slider/)
 for renewal likelihood, radio and checkbox question types, and a
-[`md-multi-select`](/components/multi-select/) for feature usage. Continue
+[`awc-multi-select`](/components/multi-select/) for feature usage. Continue
 stays disabled until the current question is answered, and finishing plays the
 progress bar's closing animation before the thank-you
-[`md-card`](/components/card/) appears.
+[`awc-card`](/components/card/) appears.
 
 <ComponentDemo
   label="Live preview — answer all four questions to reach the thank-you card"
@@ -28,133 +28,133 @@ progress bar's closing animation before the thank-you
       <span style="font: var(--md-sys-typescale-title-large); color: var(--md-sys-color-on-surface);">Quarterly product survey</span>
       <span data-progress-caption style="font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant);">Question 1 of 4</span>
     </div>
-    <md-progress-indicator data-progress value="0" max="4" label="Survey progress"></md-progress-indicator>
+    <awc-progress-indicator data-progress value="0" max="4" label="Survey progress"></awc-progress-indicator>
   </div>
   <div data-survey>
-    <md-stepper data-stepper label="Survey questions" next-disabled finish-label="Submit survey">
-      <md-step label="Satisfaction" description="Overall experience">
+    <awc-stepper data-stepper label="Survey questions" next-disabled finish-label="Submit survey">
+      <awc-step label="Satisfaction" description="Overall experience">
         <div style="display: grid; gap: 16px; justify-items: center; padding: 24px 8px; text-align: center;">
           <span style="font: var(--md-sys-typescale-body-large); color: var(--md-sys-color-on-surface);">How satisfied are you with Meridian CRM overall?</span>
-          <md-rating data-rating size="lg" rating-label="Overall satisfaction"></md-rating>
+          <awc-rating data-rating size="lg" rating-label="Overall satisfaction"></awc-rating>
           <span style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Tap a star — tapping it again clears your answer.</span>
         </div>
-      </md-step>
-      <md-step label="Recommend" description="0-10 scale">
+      </awc-step>
+      <awc-step label="Recommend" description="0-10 scale">
         <div style="display: grid; gap: 12px; padding: 24px 8px;">
           <span style="font: var(--md-sys-typescale-body-large); color: var(--md-sys-color-on-surface);">How likely are you to recommend Meridian CRM to a colleague?</span>
           <div data-nps role="group" aria-label="Likelihood to recommend, 0 to 10" style="display: flex; flex-wrap: wrap; gap: 6px; --md-button-width: 46px;">
-            <md-button variant="outlined" size="xs" toggle value="0">0</md-button>
-            <md-button variant="outlined" size="xs" toggle value="1">1</md-button>
-            <md-button variant="outlined" size="xs" toggle value="2">2</md-button>
-            <md-button variant="outlined" size="xs" toggle value="3">3</md-button>
-            <md-button variant="outlined" size="xs" toggle value="4">4</md-button>
-            <md-button variant="outlined" size="xs" toggle value="5">5</md-button>
-            <md-button variant="outlined" size="xs" toggle value="6">6</md-button>
-            <md-button variant="outlined" size="xs" toggle value="7">7</md-button>
-            <md-button variant="outlined" size="xs" toggle value="8">8</md-button>
-            <md-button variant="outlined" size="xs" toggle value="9">9</md-button>
-            <md-button variant="outlined" size="xs" toggle value="10">10</md-button>
+            <awc-button variant="outlined" size="xs" toggle value="0">0</awc-button>
+            <awc-button variant="outlined" size="xs" toggle value="1">1</awc-button>
+            <awc-button variant="outlined" size="xs" toggle value="2">2</awc-button>
+            <awc-button variant="outlined" size="xs" toggle value="3">3</awc-button>
+            <awc-button variant="outlined" size="xs" toggle value="4">4</awc-button>
+            <awc-button variant="outlined" size="xs" toggle value="5">5</awc-button>
+            <awc-button variant="outlined" size="xs" toggle value="6">6</awc-button>
+            <awc-button variant="outlined" size="xs" toggle value="7">7</awc-button>
+            <awc-button variant="outlined" size="xs" toggle value="8">8</awc-button>
+            <awc-button variant="outlined" size="xs" toggle value="9">9</awc-button>
+            <awc-button variant="outlined" size="xs" toggle value="10">10</awc-button>
           </div>
           <div style="display: flex; justify-content: space-between; font: var(--md-sys-typescale-label-small); color: var(--md-sys-color-on-surface-variant);">
             <span>Not at all likely</span>
             <span>Extremely likely</span>
           </div>
         </div>
-      </md-step>
-      <md-step label="Usage" description="How you work">
+      </awc-step>
+      <awc-step label="Usage" description="How you work">
         <div style="display: grid; gap: 24px; padding: 24px 8px;">
           <div style="display: grid; gap: 8px;">
             <span style="font: var(--md-sys-typescale-body-large); color: var(--md-sys-color-on-surface);">How often do you use Meridian?</span>
             <div data-frequency role="radiogroup" aria-label="Usage frequency" style="display: grid; gap: 4px;">
-              <label style="display: flex; align-items: center; gap: 8px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);"><md-radio name="survey-frequency" value="daily"></md-radio>Every day</label>
-              <label style="display: flex; align-items: center; gap: 8px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);"><md-radio name="survey-frequency" value="weekly"></md-radio>A few times a week</label>
-              <label style="display: flex; align-items: center; gap: 8px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);"><md-radio name="survey-frequency" value="monthly"></md-radio>A few times a month</label>
-              <label style="display: flex; align-items: center; gap: 8px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);"><md-radio name="survey-frequency" value="rarely"></md-radio>Rarely</label>
+              <label style="display: flex; align-items: center; gap: 8px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);"><awc-radio name="survey-frequency" value="daily"></awc-radio>Every day</label>
+              <label style="display: flex; align-items: center; gap: 8px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);"><awc-radio name="survey-frequency" value="weekly"></awc-radio>A few times a week</label>
+              <label style="display: flex; align-items: center; gap: 8px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);"><awc-radio name="survey-frequency" value="monthly"></awc-radio>A few times a month</label>
+              <label style="display: flex; align-items: center; gap: 8px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);"><awc-radio name="survey-frequency" value="rarely"></awc-radio>Rarely</label>
             </div>
           </div>
-          <md-multi-select label="Features you use regularly" supporting-text="Optional — pick any that apply">
-            <md-select-option value="pipelines">Pipelines</md-select-option>
-            <md-select-option value="email-sync">Email sync</md-select-option>
-            <md-select-option value="reports">Reports</md-select-option>
-            <md-select-option value="automations">Automations</md-select-option>
-            <md-select-option value="mobile">Mobile app</md-select-option>
-          </md-multi-select>
+          <awc-multi-select label="Features you use regularly" supporting-text="Optional — pick any that apply">
+            <awc-select-option value="pipelines">Pipelines</awc-select-option>
+            <awc-select-option value="email-sync">Email sync</awc-select-option>
+            <awc-select-option value="reports">Reports</awc-select-option>
+            <awc-select-option value="automations">Automations</awc-select-option>
+            <awc-select-option value="mobile">Mobile app</awc-select-option>
+          </awc-multi-select>
         </div>
-      </md-step>
-      <md-step label="Wrap-up" description="Almost done">
+      </awc-step>
+      <awc-step label="Wrap-up" description="Almost done">
         <div style="display: grid; gap: 24px; padding: 24px 8px;">
           <div style="display: grid; gap: 20px;">
             <span style="font: var(--md-sys-typescale-body-large); color: var(--md-sys-color-on-surface);">How likely are you to renew your subscription next quarter?</span>
-            <md-slider data-renew min="0" max="100" step="10" stops value="60" value-indicator aria-label="Likelihood to renew" value-text="60 percent"></md-slider>
+            <awc-slider data-renew min="0" max="100" step="10" stops value="60" value-indicator aria-label="Likelihood to renew" value-text="60 percent"></awc-slider>
           </div>
-          <!-- Grid, not a flex row: md-checkbox renders supporting-text INSIDE
+          <!-- Grid, not a flex row: awc-checkbox renders supporting-text INSIDE
                its own host, which makes the host two rows tall — in a flex row
                align-items: center then centres the box against box+support
                (lifting it off the label's baseline) and the support line starts
                at the box's left edge instead of under the label. Putting the
                support text in the label's own second row, column 2, aligns it
                with the label text and keeps the box centred on line one. -->
-          <label style="display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 8px; row-gap: 2px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);"><md-checkbox data-contact name="contact" value="yes"></md-checkbox><span>You can contact me about this feedback</span><span style="grid-column: 2; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">We only follow up on specific feedback</span></label>
+          <label style="display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 8px; row-gap: 2px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);"><awc-checkbox data-contact name="contact" value="yes"></awc-checkbox><span>You can contact me about this feedback</span><span style="grid-column: 2; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">We only follow up on specific feedback</span></label>
         </div>
-      </md-step>
-    </md-stepper>
+      </awc-step>
+    </awc-stepper>
   </div>
   <div data-thanks hidden>
-    <md-card variant="filled" style="padding: 24px;">
+    <awc-card variant="filled" style="padding: 24px;">
       <span style="font: var(--md-sys-typescale-headline-small); color: var(--md-sys-color-on-surface);">Thanks — your feedback is in.</span>
       <span data-summary style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);"></span>
       <span style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Responses feed the Q3 product review on September 12.</span>
-    </md-card>
+    </awc-card>
   </div>
 </div>`}
   htmlForCode={`<div style="display: grid; gap: 8px;">
   <span>Quarterly product survey</span>
-  <md-progress-indicator value="0" max="4" label="Survey progress"></md-progress-indicator>
+  <awc-progress-indicator value="0" max="4" label="Survey progress"></awc-progress-indicator>
 </div>
 
-<md-stepper label="Survey questions" next-disabled finish-label="Submit survey">
-  <md-step label="Satisfaction" description="Overall experience">
-    <md-rating size="lg" rating-label="Overall satisfaction"></md-rating>
-  </md-step>
-  <md-step label="Recommend" description="0-10 scale">
+<awc-stepper label="Survey questions" next-disabled finish-label="Submit survey">
+  <awc-step label="Satisfaction" description="Overall experience">
+    <awc-rating size="lg" rating-label="Overall satisfaction"></awc-rating>
+  </awc-step>
+  <awc-step label="Recommend" description="0-10 scale">
     <div role="group" aria-label="Likelihood to recommend, 0 to 10">
-      <md-button variant="outlined" size="xs" toggle value="0">0</md-button>
+      <awc-button variant="outlined" size="xs" toggle value="0">0</awc-button>
       <!-- ...one toggle button per score, 1 through 9... -->
-      <md-button variant="outlined" size="xs" toggle value="10">10</md-button>
+      <awc-button variant="outlined" size="xs" toggle value="10">10</awc-button>
     </div>
-  </md-step>
-  <md-step label="Usage" description="How you work">
+  </awc-step>
+  <awc-step label="Usage" description="How you work">
     <div role="radiogroup" aria-label="Usage frequency">
-      <label><md-radio name="survey-frequency" value="daily"></md-radio>Every day</label>
-      <label><md-radio name="survey-frequency" value="weekly"></md-radio>A few times a week</label>
-      <label><md-radio name="survey-frequency" value="monthly"></md-radio>A few times a month</label>
-      <label><md-radio name="survey-frequency" value="rarely"></md-radio>Rarely</label>
+      <label><awc-radio name="survey-frequency" value="daily"></awc-radio>Every day</label>
+      <label><awc-radio name="survey-frequency" value="weekly"></awc-radio>A few times a week</label>
+      <label><awc-radio name="survey-frequency" value="monthly"></awc-radio>A few times a month</label>
+      <label><awc-radio name="survey-frequency" value="rarely"></awc-radio>Rarely</label>
     </div>
-    <md-multi-select label="Features you use regularly" supporting-text="Optional — pick any that apply">
-      <md-select-option value="pipelines">Pipelines</md-select-option>
-      <md-select-option value="email-sync">Email sync</md-select-option>
-      <md-select-option value="reports">Reports</md-select-option>
-      <md-select-option value="automations">Automations</md-select-option>
-      <md-select-option value="mobile">Mobile app</md-select-option>
-    </md-multi-select>
-  </md-step>
-  <md-step label="Wrap-up" description="Almost done">
-    <md-slider min="0" max="100" step="10" stops value="60" value-indicator
-      aria-label="Likelihood to renew" value-text="60 percent"></md-slider>
-    <label><md-checkbox name="contact" value="yes"></md-checkbox>You can contact me about this feedback</label>
-  </md-step>
-</md-stepper>
+    <awc-multi-select label="Features you use regularly" supporting-text="Optional — pick any that apply">
+      <awc-select-option value="pipelines">Pipelines</awc-select-option>
+      <awc-select-option value="email-sync">Email sync</awc-select-option>
+      <awc-select-option value="reports">Reports</awc-select-option>
+      <awc-select-option value="automations">Automations</awc-select-option>
+      <awc-select-option value="mobile">Mobile app</awc-select-option>
+    </awc-multi-select>
+  </awc-step>
+  <awc-step label="Wrap-up" description="Almost done">
+    <awc-slider min="0" max="100" step="10" stops value="60" value-indicator
+      aria-label="Likelihood to renew" value-text="60 percent"></awc-slider>
+    <label><awc-checkbox name="contact" value="yes"></awc-checkbox>You can contact me about this feedback</label>
+  </awc-step>
+</awc-stepper>
 
-<md-card variant="filled" hidden>
+<awc-card variant="filled" hidden>
   <span>Thanks — your feedback is in.</span>
-</md-card>`}
+</awc-card>`}
   script={`
     const stepper = root.querySelector('[data-stepper]');
     const progress = root.querySelector('[data-progress]');
     const caption = root.querySelector('[data-progress-caption]');
     const rating = root.querySelector('[data-rating]');
     const npsGroup = root.querySelector('[data-nps]');
-    const npsButtons = Array.from(npsGroup.querySelectorAll('md-button'));
+    const npsButtons = Array.from(npsGroup.querySelectorAll('awc-button'));
     const frequencyGroup = root.querySelector('[data-frequency]');
     const renew = root.querySelector('[data-renew]');
     const contact = root.querySelector('[data-contact]');
@@ -184,7 +184,7 @@ progress bar's closing animation before the thank-you
     // mdClick's detail.selected is the POST-click state, and preventDefault()
     // vetoes the flip — so re-clicking the chosen score can't empty the scale.
     npsGroup.addEventListener('mdClick', (e) => {
-      const btn = e.target.closest('md-button');
+      const btn = e.target.closest('awc-button');
       if (!btn) return;
       if (e.detail.selected === false) {
         e.preventDefault();
@@ -372,56 +372,56 @@ import {
     '    <span>Quarterly product survey</span>' +
     '    <span>{{ caption }}</span>' +
     '  </header>' +
-    '  <md-progress-indicator [value]="done ? 4 : active" [max]="4" [complete]="done" label="Survey progress"></md-progress-indicator>' +
+    '  <awc-progress-indicator [value]="done ? 4 : active" [max]="4" [complete]="done" label="Survey progress"></awc-progress-indicator>' +
     '  @if (!done) {' +
-    '  <md-stepper label="Survey questions" finishLabel="Submit survey" [nextDisabled]="nextDisabled"' +
+    '  <awc-stepper label="Survey questions" finishLabel="Submit survey" [nextDisabled]="nextDisabled"' +
     '    (mdStepChange)="active = $event.detail.index" (mdComplete)="done = true">' +
-    '    <md-step label="Satisfaction" description="Overall experience">' +
+    '    <awc-step label="Satisfaction" description="Overall experience">' +
     '      <p>How satisfied are you with Meridian CRM overall?</p>' +
-    '      <md-rating size="lg" ratingLabel="Overall satisfaction" [getLabel]="labelFor" [(ngModel)]="rating"></md-rating>' +
-    '    </md-step>' +
-    '    <md-step label="Recommend" description="0-10 scale">' +
+    '      <awc-rating size="lg" ratingLabel="Overall satisfaction" [getLabel]="labelFor" [(ngModel)]="rating"></awc-rating>' +
+    '    </awc-step>' +
+    '    <awc-step label="Recommend" description="0-10 scale">' +
     '      <p>How likely are you to recommend Meridian CRM to a colleague?</p>' +
     '      <div role="group" aria-label="Likelihood to recommend, 0 to 10">' +
     '        @for (s of scores; track s) {' +
-    '        <md-button variant="outlined" size="xs" toggle [value]="s" [selected]="nps === s"' +
-    '          (mdClick)="onNps($event, s)">{{ s }}</md-button>' +
+    '        <awc-button variant="outlined" size="xs" toggle [value]="s" [selected]="nps === s"' +
+    '          (mdClick)="onNps($event, s)">{{ s }}</awc-button>' +
     '        }' +
     '      </div>' +
-    '    </md-step>' +
-    '    <md-step label="Usage" description="How you work">' +
+    '    </awc-step>' +
+    '    <awc-step label="Usage" description="How you work">' +
     '      <div role="radiogroup" aria-label="Usage frequency">' +
     '        @for (f of frequencies; track f.value) {' +
     '        <label>' +
-    '          <md-radio name="survey-frequency" [value]="f.value" [checked]="frequency === f.value"' +
-    '            (mdChange)="frequency = f.value"></md-radio>' +
+    '          <awc-radio name="survey-frequency" [value]="f.value" [checked]="frequency === f.value"' +
+    '            (mdChange)="frequency = f.value"></awc-radio>' +
     '          {{ f.label }}' +
     '        </label>' +
     '        }' +
     '      </div>' +
-    '      <md-multi-select label="Features you use regularly" supportingText="Optional — pick any that apply"' +
+    '      <awc-multi-select label="Features you use regularly" supportingText="Optional — pick any that apply"' +
     '        [(ngModel)]="features">' +
-    '        <md-select-option value="pipelines">Pipelines</md-select-option>' +
-    '        <md-select-option value="email-sync">Email sync</md-select-option>' +
-    '        <md-select-option value="reports">Reports</md-select-option>' +
-    '      </md-multi-select>' +
-    '    </md-step>' +
-    '    <md-step label="Wrap-up" description="Almost done">' +
+    '        <awc-select-option value="pipelines">Pipelines</awc-select-option>' +
+    '        <awc-select-option value="email-sync">Email sync</awc-select-option>' +
+    '        <awc-select-option value="reports">Reports</awc-select-option>' +
+    '      </awc-multi-select>' +
+    '    </awc-step>' +
+    '    <awc-step label="Wrap-up" description="Almost done">' +
     '      <p>How likely are you to renew your subscription next quarter?</p>' +
-    '      <md-slider [min]="0" [max]="100" [step]="10" stops valueIndicator [value]="renew"' +
+    '      <awc-slider [min]="0" [max]="100" [step]="10" stops valueIndicator [value]="renew"' +
     '        [valueText]="renewText" sliderAriaLabel="Likelihood to renew"' +
-    '        (mdInput)="renew = $event.detail.value"></md-slider>' +
+    '        (mdInput)="renew = $event.detail.value"></awc-slider>' +
     '      <label>' +
-    '        <md-checkbox [(ngModel)]="contact"></md-checkbox>' +
+    '        <awc-checkbox [(ngModel)]="contact"></awc-checkbox>' +
     '        You can contact me about this feedback' +
     '      </label>' +
-    '    </md-step>' +
-    '  </md-stepper>' +
+    '    </awc-step>' +
+    '  </awc-stepper>' +
     '  } @else {' +
-    '  <md-card variant="filled">' +
+    '  <awc-card variant="filled">' +
     '    <span>Thanks — your feedback is in.</span>' +
     '    <span>{{ summary }}</span>' +
-    '  </md-card>' +
+    '  </awc-card>' +
     '  }' +
     '</div>',
 })
@@ -646,63 +646,63 @@ function onNpsClick(e: CustomEvent, score: number) {
     <span>Quarterly product survey</span>
     <span>{caption}</span>
   </header>
-  <md-progress-indicator value={done ? 4 : active} max={4} complete={done}
-    label="Survey progress"></md-progress-indicator>
+  <awc-progress-indicator value={done ? 4 : active} max={4} complete={done}
+    label="Survey progress"></awc-progress-indicator>
 
   {#if !done}
-    <md-stepper label="Survey questions" finish-label="Submit survey"
+    <awc-stepper label="Survey questions" finish-label="Submit survey"
       nextDisabled={nextDisabled}
       on:mdStepChange={(e) => (active = e.detail.index)}
       on:mdComplete={() => (done = true)}>
-      <md-step label="Satisfaction" description="Overall experience">
+      <awc-step label="Satisfaction" description="Overall experience">
         <p>How satisfied are you with Meridian CRM overall?</p>
-        <md-rating size="lg" rating-label="Overall satisfaction" getLabel={labelFor}
-          on:mdChange={(e) => (rating = e.detail)}></md-rating>
-      </md-step>
-      <md-step label="Recommend" description="0-10 scale">
+        <awc-rating size="lg" rating-label="Overall satisfaction" getLabel={labelFor}
+          on:mdChange={(e) => (rating = e.detail)}></awc-rating>
+      </awc-step>
+      <awc-step label="Recommend" description="0-10 scale">
         <p>How likely are you to recommend Meridian CRM to a colleague?</p>
         <div role="group" aria-label="Likelihood to recommend, 0 to 10">
           {#each scores as score (score)}
-            <md-button variant="outlined" size="xs" toggle value={String(score)}
-              selected={nps === score} on:mdClick={(e) => onNpsClick(e, score)}>{score}</md-button>
+            <awc-button variant="outlined" size="xs" toggle value={String(score)}
+              selected={nps === score} on:mdClick={(e) => onNpsClick(e, score)}>{score}</awc-button>
           {/each}
         </div>
-      </md-step>
-      <md-step label="Usage" description="How you work">
+      </awc-step>
+      <awc-step label="Usage" description="How you work">
         <div role="radiogroup" aria-label="Usage frequency">
           {#each frequencies as f (f.value)}
             <label>
-              <md-radio name="survey-frequency" value={f.value} checked={frequency === f.value}
-                on:mdChange={() => (frequency = f.value)}></md-radio>
+              <awc-radio name="survey-frequency" value={f.value} checked={frequency === f.value}
+                on:mdChange={() => (frequency = f.value)}></awc-radio>
               {f.label}
             </label>
           {/each}
         </div>
-        <md-multi-select label="Features you use regularly"
+        <awc-multi-select label="Features you use regularly"
           supporting-text="Optional — pick any that apply"
           value={features} on:mdChange={(e) => (features = e.detail)}>
-          <md-select-option value="pipelines">Pipelines</md-select-option>
-          <md-select-option value="email-sync">Email sync</md-select-option>
-          <md-select-option value="reports">Reports</md-select-option>
-        </md-multi-select>
-      </md-step>
-      <md-step label="Wrap-up" description="Almost done">
+          <awc-select-option value="pipelines">Pipelines</awc-select-option>
+          <awc-select-option value="email-sync">Email sync</awc-select-option>
+          <awc-select-option value="reports">Reports</awc-select-option>
+        </awc-multi-select>
+      </awc-step>
+      <awc-step label="Wrap-up" description="Almost done">
         <p>How likely are you to renew your subscription next quarter?</p>
-        <md-slider min={0} max={100} step={10} stops value-indicator value={renew}
+        <awc-slider min={0} max={100} step={10} stops value-indicator value={renew}
           valueText={renew + ' percent'} aria-label="Likelihood to renew"
-          on:mdInput={(e) => (renew = e.detail.value)}></md-slider>
+          on:mdInput={(e) => (renew = e.detail.value)}></awc-slider>
         <label>
-          <md-checkbox checked={contact}
-            on:mdChange={(e) => (contact = e.detail.checked)}></md-checkbox>
+          <awc-checkbox checked={contact}
+            on:mdChange={(e) => (contact = e.detail.checked)}></awc-checkbox>
           You can contact me about this feedback
         </label>
-      </md-step>
-    </md-stepper>
+      </awc-step>
+    </awc-stepper>
   {:else}
-    <md-card variant="filled">
+    <awc-card variant="filled">
       <span>Thanks — your feedback is in.</span>
       <span>{summary}</span>
-    </md-card>
+    </awc-card>
   {/if}
 </div>`}
 />
@@ -711,15 +711,15 @@ function onNpsClick(e: CustomEvent, score: number) {
 
 | Component | Role in this screen |
 |---|---|
-| [`md-stepper`](/components/stepper/) | Owns the flow: four `md-step` children with per-step panels, `mode="linear"` (the default) so headers ahead are unreachable, `next-disabled` re-bound to the active question's validity, and `mdComplete` as the submit signal. |
-| [`md-progress-indicator`](/components/progress-indicator/) | The header bar: `value` counts answered questions against `max="4"`, and `complete` plays the closing animation on submit — `mdComplete` follows that flag, never `value === max`. |
-| [`md-rating`](/components/rating/) | Five-star satisfaction. `getLabel` makes every value announce as "3 out of 5 stars"; re-clicking the current value clears back to `default-value` (0), which the gate treats as unanswered. |
-| [`md-button`](/components/button/) | Eleven `toggle` buttons form the 0-10 NPS scale — a [`md-segmented-button-set`](/components/segmented-button/) is capped at five segments by M3, so it is the wrong tool here. One delegated `mdClick` listener keeps the row single-select. |
-| [`md-slider`](/components/slider/) | Renewal likelihood: `step="10"` with `stops` for honest increments, `value-indicator` for the always-visible bubble, `value-text` for the spoken units. |
-| [`md-radio`](/components/radio/) | Usage frequency — four options sharing one `name` form the exclusive group with arrow-key selection and a roving tabstop. |
-| [`md-checkbox`](/components/checkbox/) | Contact consent, wrapped in a `<label>` (the component has no slot) with `supporting-text` under the box. |
-| [`md-multi-select`](/components/multi-select/) | Feature usage: several values from a list, shown as removable chips after the menu closes. |
-| [`md-card`](/components/card/) | The thank-you surface, filled variant, with a summary line computed from the answers. |
+| [`awc-stepper`](/components/stepper/) | Owns the flow: four `awc-step` children with per-step panels, `mode="linear"` (the default) so headers ahead are unreachable, `next-disabled` re-bound to the active question's validity, and `mdComplete` as the submit signal. |
+| [`awc-progress-indicator`](/components/progress-indicator/) | The header bar: `value` counts answered questions against `max="4"`, and `complete` plays the closing animation on submit — `mdComplete` follows that flag, never `value === max`. |
+| [`awc-rating`](/components/rating/) | Five-star satisfaction. `getLabel` makes every value announce as "3 out of 5 stars"; re-clicking the current value clears back to `default-value` (0), which the gate treats as unanswered. |
+| [`awc-button`](/components/button/) | Eleven `toggle` buttons form the 0-10 NPS scale — a [`awc-segmented-button-set`](/components/segmented-button/) is capped at five segments by M3, so it is the wrong tool here. One delegated `mdClick` listener keeps the row single-select. |
+| [`awc-slider`](/components/slider/) | Renewal likelihood: `step="10"` with `stops` for honest increments, `value-indicator` for the always-visible bubble, `value-text` for the spoken units. |
+| [`awc-radio`](/components/radio/) | Usage frequency — four options sharing one `name` form the exclusive group with arrow-key selection and a roving tabstop. |
+| [`awc-checkbox`](/components/checkbox/) | Contact consent, wrapped in a `<label>` (the component has no slot) with `supporting-text` under the box. |
+| [`awc-multi-select`](/components/multi-select/) | Feature usage: several values from a list, shown as removable chips after the menu closes. |
+| [`awc-card`](/components/card/) | The thank-you surface, filled variant, with a summary line computed from the answers. |
 
 ## The details that make it production-grade
 
@@ -754,7 +754,7 @@ function onNpsClick(e: CustomEvent, score: number) {
   double-submit), then commit by assigning `stepper.active = e.detail.index` —
   never by calling `next()` from the handler, which would re-enter it.
 - **Five-point scales:** for CSAT-style 1-5 questions, a
-  [`md-segmented-button-set`](/components/segmented-button/) is the right
+  [`awc-segmented-button-set`](/components/segmented-button/) is the right
   control — it owns exclusivity for you and stays within M3's five-segment cap.
 - **Long questionnaires:** `orientation="vertical"` puts each panel inline
   under its step, and `lazy` mounts only the active panel when steps carry
@@ -764,8 +764,8 @@ function onNpsClick(e: CustomEvent, score: number) {
 
 - Recipe: [Checkout wizard](/recipes/checkout-wizard/) — the same stepper
   spine driving a purchase flow with validation per step.
-- Recipe: [Product reviews](/recipes/product-reviews/) — `md-rating` on the
+- Recipe: [Product reviews](/recipes/product-reviews/) — `awc-rating` on the
   display side: aggregates, distributions, and read-only scores.
-- Component manuals: [`md-stepper`](/components/stepper/) and
-  [`md-rating`](/components/rating/) — full API, keyboard maps, and
+- Component manuals: [`awc-stepper`](/components/stepper/) and
+  [`awc-rating`](/components/rating/) — full API, keyboard maps, and
   anti-pattern lists.

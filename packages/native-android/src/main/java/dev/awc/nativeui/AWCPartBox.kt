@@ -17,8 +17,8 @@ import kotlin.math.min
  * A wrapper part's CSS box as a typed `::part()` target (gate-7 R6-17): `background-color`, `border` (width and colour),
  * `border-radius` and the `padding` shorthand. Border and padding take layout space around the wrapper's content (the source's
  * boxes are content-box), so everything inside and after the wrapper shifts as in Chrome; the padding edges are physical (left
- * stays left in right-to-left layouts). Colours `#RRGGBB(AA)`, lengths dp. Used by md-tab `content`, md-navigation-tab
- * `container` / `icon-container`, md-breadcrumbs `overflow` and md-toolbar `fab-container`.
+ * stays left in right-to-left layouts). Colours `#RRGGBB(AA)`, lengths dp. Used by awc-tab `content`, awc-navigation-tab
+ * `container` / `icon-container`, awc-breadcrumbs `overflow` and awc-toolbar `fab-container`.
  */
 @Immutable data class AWCPartBox(val background: String? = null, val borderWidth: Double? = null, val borderColor: String? = null,
     val cornerRadius: Double? = null, val padding: List<Double>? = null) {

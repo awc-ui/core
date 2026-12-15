@@ -1,10 +1,10 @@
 // One-shot migration: replace the wrapper-span + inset-override workaround with
-// md-status-dot's `inline` mode (added in core 0a41564).
+// awc-status-dot's `inline` mode (added in core 0a41564).
 //
 // Before: <span style="position: relative; display: inline-flex; inline-size: Npx;
 //           block-size: Npx; --md-status-dot-inset-end: 0px;
-//           --md-status-dot-inset-block-end: 0px;"><md-status-dot ...></md-status-dot></span>
-// After:  <md-status-dot inline ...></md-status-dot>
+//           --md-status-dot-inset-block-end: 0px;"><awc-status-dot ...></awc-status-dot></span>
+// After:  <awc-status-dot inline ...></awc-status-dot>
 //
 // Only dots that sit beside text are migrated. Dots anchored to an avatar or
 // tile (a real badge) keep the wrapper — those are matched by the absence of
@@ -20,11 +20,11 @@ for (const file of files) {
   // Wrapper spans carrying BOTH inset overrides, wrapping exactly one dot.
   // [\s\S]*? spans newlines so multi-line anchors are caught too.
   const re =
-    /<span[^>]*--md-status-dot-inset-end[^>]*>\s*(<md-status-dot\b[^>]*?)(\s*\/?>)\s*(?:<\/md-status-dot>)?\s*<\/span>/g;
+    /<span[^>]*--md-status-dot-inset-end[^>]*>\s*(<awc-status-dot\b[^>]*?)(\s*\/?>)\s*(?:<\/awc-status-dot>)?\s*<\/span>/g;
 
   const after = before.replace(re, (_m, openTag, close) => {
     const tag = /\binline\b/.test(openTag) ? openTag : openTag + ' inline';
-    return tag + close.replace(/\s*\/?>/, '>') + '</md-status-dot>';
+    return tag + close.replace(/\s*\/?>/, '>') + '</awc-status-dot>';
   });
 
   const hits = (before.match(re) || []).length;

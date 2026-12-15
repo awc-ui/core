@@ -1,0 +1,675 @@
+{
+  "tag": "awc-otp-field",
+  "className": "MdOtpField",
+  "properties": [
+    {
+      "name": "length",
+      "type": "number",
+      "default": "6",
+      "defaultValue": 6,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "length",
+      "optional": false,
+      "description": "Number of character cells."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": true,
+      "reflect": false,
+      "attribute": "value",
+      "optional": false,
+      "description": "The current code. Mutable, deliberately NOT reflected — entered codes\nmust never appear as a DOM attribute (value privacy, like awc-text-field).\nProgrammatic writes run through the same sanitizing pipeline as typing."
+    },
+    {
+      "name": "validationType",
+      "type": "'numeric' | 'alpha' | 'alphanumeric' | 'none'",
+      "default": "'numeric'",
+      "defaultValue": "numeric",
+      "options": [
+        "numeric",
+        "alpha",
+        "alphanumeric",
+        "none"
+      ],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "validation-type",
+      "optional": false,
+      "description": "Which characters are accepted. `none` accepts anything (still whitespace-stripped)."
+    },
+    {
+      "name": "transform",
+      "type": "'none' | 'uppercase'",
+      "default": "'none'",
+      "defaultValue": "none",
+      "options": [
+        "none",
+        "uppercase"
+      ],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "transform",
+      "optional": false,
+      "description": "Case normalization as an attribute value, not a callback (attributes\ncan't carry functions): `uppercase` upper-cases every accepted character\n(recovery-code entry)."
+    },
+    {
+      "name": "mask",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "mask",
+      "optional": false,
+      "description": "Obscure the entered characters (cells render as `type=\"password\"`)."
+    },
+    {
+      "name": "autoSubmit",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "auto-submit",
+      "optional": false,
+      "description": "Submit the owning form (`requestSubmit()`) when the code becomes complete."
+    },
+    {
+      "name": "groupSize",
+      "type": "number",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "group-size",
+      "optional": false,
+      "description": "Chunk the cells into groups of this size with a separator between groups. 0 = ungrouped."
+    },
+    {
+      "name": "inputMode",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "inputmode",
+      "optional": false,
+      "description": "Virtual-keyboard hint override. Empty derives from `validationType`\n(`numeric` → `numeric`, everything else → `text`)."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "name",
+      "optional": false,
+      "description": "Form field name — ElementInternals submits the code under it."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "disabled",
+      "optional": false,
+      "description": "Disables every cell."
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "readonly",
+      "optional": false,
+      "description": "Value not user-changeable; cells stay focusable and arrow-navigable."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "required",
+      "optional": false,
+      "description": "The code must be complete before the owning form submits."
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "error",
+      "optional": false,
+      "description": "Error visual state — colors cells and swaps supporting text to `errorText`."
+    },
+    {
+      "name": "errorText",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "error-text",
+      "optional": false,
+      "description": "Translatable error message; replaces `supportingText` while `error` is true."
+    },
+    {
+      "name": "supportingText",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "supporting-text",
+      "optional": false,
+      "description": "Translatable supporting text shown under the cells."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "'One-time code'",
+      "defaultValue": "One-time code",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "label",
+      "optional": false,
+      "description": "Accessible group label (translatable). Rendered as `aria-label` on the cell group."
+    },
+    {
+      "name": "cellLabelTemplate",
+      "type": "string",
+      "default": "'Character {index} of {length}'",
+      "defaultValue": "Character {index} of {length}",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "cell-label-template",
+      "optional": false,
+      "description": "Per-cell `aria-label` template (translatable). `{index}` is 1-based,\n`{length}` is the cell count."
+    },
+    {
+      "name": "valueMissingLabel",
+      "type": "string",
+      "default": "'Please enter the complete code.'",
+      "defaultValue": "Please enter the complete code.",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "value-missing-label",
+      "optional": false,
+      "description": "Translatable constraint-validation message when `required` and empty."
+    },
+    {
+      "name": "incompleteLabel",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "incomplete-label",
+      "optional": false,
+      "description": "When non-empty AND `required`, a started-but-incomplete code is also\ninvalid, reported with this message. Empty (default) = only a fully empty\nrequired field blocks submission."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal a\nglobal `data-density` ancestor sets; local wins. 0 = default, -4 = compact."
+    },
+    {
+      "name": "reserveSupportingSpace",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "reserve-supporting-space",
+      "optional": false,
+      "description": "Always reserve the supporting-text line so error text causes no layout jump."
+    }
+  ],
+  "state": [
+    {
+      "name": "validationMessage",
+      "type": "inferred",
+      "initializer": "''"
+    },
+    {
+      "name": "formDisabled",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdInput",
+      "detail": "string",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdChange",
+      "detail": "string",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdComplete",
+      "detail": "MdOtpFieldCompleteDetail",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdInvalidInput",
+      "detail": "MdOtpFieldInvalidDetail",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdValidityChange",
+      "detail": "MdOtpFieldValidityDetail",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": false
+    }
+  ],
+  "methods": [
+    {
+      "name": "setFocus",
+      "parameters": [],
+      "returnType": "inferred"
+    },
+    {
+      "name": "clear",
+      "parameters": [],
+      "returnType": "inferred"
+    },
+    {
+      "name": "getValidity",
+      "parameters": [],
+      "returnType": "Promise<MdOtpFieldValidityDetail>"
+    },
+    {
+      "name": "setCustomValidity",
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "returnType": "inferred"
+    },
+    {
+      "name": "checkValidity",
+      "parameters": [],
+      "returnType": "Promise<boolean>"
+    },
+    {
+      "name": "reportValidity",
+      "parameters": [],
+      "returnType": "Promise<boolean>"
+    }
+  ],
+  "slots": [
+    {
+      "name": "separator",
+      "description": "Custom separator content between cell groups (falls back to a"
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "separator",
+      "description": "Each group separator wrapper"
+    },
+    {
+      "name": "cell",
+      "description": "Every character input"
+    },
+    {
+      "name": "cells",
+      "description": "The cell row (role=\"group\" container)"
+    },
+    {
+      "name": "supporting-text",
+      "description": "Supporting / error text line"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-otp-field-cell-width",
+      "description": "Cell inline size (48px, tapers with density, 32px floor)"
+    },
+    {
+      "name": "--md-otp-field-cell-height",
+      "description": "Cell block size (56px, tapers with density, 40px floor)"
+    },
+    {
+      "name": "--md-otp-field-cell-gap",
+      "description": "Gap between cells (spacing-gap-sm token)"
+    },
+    {
+      "name": "--md-otp-field-cell-shape",
+      "description": "Cell corner radius (shape-corner-small)"
+    },
+    {
+      "name": "--md-otp-field-outline-color",
+      "description": "Resting cell border colour"
+    },
+    {
+      "name": "--md-otp-field-focus-color",
+      "description": "Focused cell border + caret colour"
+    },
+    {
+      "name": "--md-otp-field-font-size",
+      "description": "Cell glyph size (24px, tapers with density, 16px floor)"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-otp-field': true,\n          'md-otp-field--disabled': disabled,\n          'md-otp-field--readonly': this.readOnly,\n          'md-otp-field--error': this.error || !!this.validationMessage,\n          'md-otp-field--masked': this.mask,\n        }"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "div",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-otp-field__cells"
+          },
+          {
+            "name": "part",
+            "value": "cells"
+          },
+          {
+            "name": "role",
+            "value": "group"
+          },
+          {
+            "name": "aria-label",
+            "value": "this.label || undefined"
+          },
+          {
+            "name": "dir",
+            "value": "ltr"
+          },
+          {
+            "name": "ref",
+            "value": "(el?: HTMLElement) => {\n            this.cellsEl = el;\n          }"
+          },
+          {
+            "name": "onFocusout",
+            "value": "this.handleFocusOut"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "expression",
+            "source": "nodes"
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "showSupport && (\n          <div class=\"md-otp-field__support-row\">\n            <span\n              id={`${this.uid}-support`}\n              part=\"supporting-text\"\n              role={(this.error || !!this.validationMessage) && supportText ? 'alert' : undefined}\n              class={{\n                'md-otp-field__support-text': true,\n                'md-otp-field__support-text--error': this.error || !!this.validationMessage,\n              }}\n            >\n              {supportText || '\\u200B'}\n            </span>\n          </div>\n        )"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "HTML_FORM",
+      "severity": "warning",
+      "message": "HTML form association requires explicit native form state.",
+      "line": 68
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 54
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/awc-otp-field/awc-otp-field.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": true,
+    "sha256": "9ebb5e3f540874621708aa045252d7f9b35a4d1de590951dd064ef71c0bdf982"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "OTP Field",
+  "category": "Text Inputs",
+  "parent": null,
+  "description": "One-time-code entry. Renders length real cells in its own shadow root (it owns the inputs, so every cell carries full ARIA), routes all entry — typing, paste, SMS autofill — through one sanitizing pipeline, and participates in forms via ElementInternals with the full constraint-validation API. No hidden input, no wrapper awc-text-field.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/awc-otp-field.json",
+  "sources": {
+    "stencil": "packages/core/src/components/awc-otp-field/awc-otp-field.tsx",
+    "css": "packages/core/src/components/awc-otp-field/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "length",
+        "value",
+        "validationType",
+        "transform",
+        "mask",
+        "autoSubmit",
+        "groupSize",
+        "inputMode",
+        "name",
+        "disabled",
+        "readOnly",
+        "required",
+        "error",
+        "errorText",
+        "supportingText",
+        "label",
+        "cellLabelTemplate",
+        "valueMissingLabel",
+        "incompleteLabel",
+        "density",
+        "reserveSupportingSpace"
+      ],
+      "events": [
+        "mdInput",
+        "mdChange",
+        "mdComplete",
+        "mdInvalidInput",
+        "mdValidityChange"
+      ],
+      "methods": [
+        "setFocus",
+        "clear",
+        "getValidity",
+        "setCustomValidity",
+        "checkValidity",
+        "reportValidity"
+      ],
+      "slots": [
+        "separator"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native OTP field (SwiftUI on AppKit / UIKit inputs, Compose BasicTextField): one real input per character with the source's single pipeline — strip whitespace → transform → validation-type filter → clamp — for typing, paste, autofill bursts and programmatic writes; the contiguous value model; groups with the separator slot; mask; density 0…−4; seven hooks.",
+        "Keyboard: Backspace clears the cell (or the previous one from an empty cell), Delete removes the character at the cell, ←/→/Home/End move between cells, every cell is a Tab stop, Enter submits the form; a paste anywhere replaces the whole code from cell 0; mdInput, mdChange (on completion and when focus leaves the group), mdComplete (a complete paste re-announces it), mdInvalidInput with the rejected text, mdValidityChange; auto-submit requests the form submission after mdComplete.",
+        "Methods through AWCOTPFieldController: setFocus() (first empty cell), clear() (silent), getValidity / setCustomValidity / checkValidity / reportValidity (customError, valueMissing with valueMissingLabel or incompleteLabel).",
+        "Forms: the code is the form value; an empty code submits no entry; reset clears it. Cell 0 carries the one-time-code content type (SMS autofill).",
+        "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Chrome 153 (paint, per-frame border motion, events). iOS has no pointer hover (touch), so the hover outline does not apply there."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "separator",
+        "cell",
+        "cells",
+        "supporting-text"
+      ],
+      "appearance": {
+        "api": ".awcOTPFieldAppearance(AWCOTPFieldAppearance)",
+        "fields": [
+          "cellGap",
+          "cellHeight",
+          "cellShape",
+          "cellWidth",
+          "focusColor",
+          "fontSize",
+          "outlineColor"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "length",
+        "value",
+        "validationType",
+        "transform",
+        "mask",
+        "autoSubmit",
+        "groupSize",
+        "inputMode",
+        "name",
+        "disabled",
+        "readOnly",
+        "required",
+        "error",
+        "errorText",
+        "supportingText",
+        "label",
+        "cellLabelTemplate",
+        "valueMissingLabel",
+        "incompleteLabel",
+        "density",
+        "reserveSupportingSpace"
+      ],
+      "events": [
+        "mdInput",
+        "mdChange",
+        "mdComplete",
+        "mdInvalidInput",
+        "mdValidityChange"
+      ],
+      "methods": [
+        "setFocus",
+        "clear",
+        "getValidity",
+        "setCustomValidity",
+        "checkValidity",
+        "reportValidity"
+      ],
+      "slots": [
+        "separator"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native OTP field (SwiftUI on AppKit / UIKit inputs, Compose BasicTextField): one real input per character with the source's single pipeline — strip whitespace → transform → validation-type filter → clamp — for typing, paste, autofill bursts and programmatic writes; the contiguous value model; groups with the separator slot; mask; density 0…−4; seven hooks.",
+        "Keyboard: Backspace clears the cell (or the previous one from an empty cell), Delete removes the character at the cell, ←/→/Home/End move between cells, every cell is a Tab stop, Enter submits the form; a paste anywhere replaces the whole code from cell 0; mdInput, mdChange (on completion and when focus leaves the group), mdComplete (a complete paste re-announces it), mdInvalidInput with the rejected text, mdValidityChange; auto-submit requests the form submission after mdComplete.",
+        "Methods through AWCOTPFieldController: setFocus() (first empty cell), clear() (silent), getValidity / setCustomValidity / checkValidity / reportValidity (customError, valueMissing with valueMissingLabel or incompleteLabel).",
+        "Forms: the code is the form value; an empty code submits no entry; reset clears it. Cell 0 carries the one-time-code content type (SMS autofill).",
+        "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Chrome 153 (paint, per-frame border motion, events). iOS has no pointer hover (touch), so the hover outline does not apply there."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "separator",
+        "cell",
+        "cells",
+        "supporting-text"
+      ],
+      "appearance": {
+        "api": "AWCOTPFieldAppearanceScope(AWCOTPFieldAppearance)",
+        "fields": [
+          "cellGap",
+          "cellHeight",
+          "cellShape",
+          "cellWidth",
+          "focusColor",
+          "fontSize",
+          "outlineColor"
+        ]
+      }
+    }
+  }
+}

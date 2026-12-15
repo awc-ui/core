@@ -1,10 +1,10 @@
 import { Build, h } from '@stencil/core';
 import { newSpecPage } from '@stencil/core/testing';
-import { MdAreaChart } from '../../../components/md-area-chart/md-area-chart';
-import { MdBarChart } from '../../../components/md-bar-chart/md-bar-chart';
-import { MdLineChart } from '../../../components/md-line-chart/md-line-chart';
-import { MdPieChart } from '../../../components/md-pie-chart/md-pie-chart';
-import { MdSparkline } from '../../../components/md-sparkline/md-sparkline';
+import { MdAreaChart } from '../../../components/awc-area-chart/awc-area-chart';
+import { MdBarChart } from '../../../components/awc-bar-chart/awc-bar-chart';
+import { MdLineChart } from '../../../components/awc-line-chart/awc-line-chart';
+import { MdPieChart } from '../../../components/awc-pie-chart/awc-pie-chart';
+import { MdSparkline } from '../../../components/awc-sparkline/awc-sparkline';
 import { LineChartEngine } from './chart';
 import { BarChartEngine } from './bar-chart';
 import { PieChartEngine } from './pie-chart';
@@ -32,12 +32,12 @@ const spec: LineChartSpec = {
 };
 
 const cases = [
-  ['md-area-chart', MdAreaChart, { series: [{ label: 'A', data: [1, 5, -2] }] }],
-  ['md-bar-chart', MdBarChart, { series: [{ label: 'A', data: [1, 5, -2] }] }],
-  ['md-line-chart', MdLineChart, { series: [{ label: 'A', data: [1, 5, -2] }] }],
-  ['md-pie-chart', MdPieChart, { data: [{ label: 'A', value: 3 }, { label: 'B', value: 8 }] }],
-  ['md-sparkline', MdSparkline, { data: [1, 5, -2], variant: 'area' }],
-  ['md-sparkline', MdSparkline, { data: [1, 5, -2], variant: 'bar' }],
+  ['awc-area-chart', MdAreaChart, { series: [{ label: 'A', data: [1, 5, -2] }] }],
+  ['awc-bar-chart', MdBarChart, { series: [{ label: 'A', data: [1, 5, -2] }] }],
+  ['awc-line-chart', MdLineChart, { series: [{ label: 'A', data: [1, 5, -2] }] }],
+  ['awc-pie-chart', MdPieChart, { data: [{ label: 'A', value: 3 }, { label: 'B', value: 8 }] }],
+  ['awc-sparkline', MdSparkline, { data: [1, 5, -2], variant: 'area' }],
+  ['awc-sparkline', MdSparkline, { data: [1, 5, -2], variant: 'bar' }],
 ] as const;
 
 describe('Core SSR chart frame', () => {
@@ -54,13 +54,13 @@ describe('Core SSR chart frame', () => {
     expect(frame).not.toBeNull();
     expect(frame.getAttribute('data-reference-width')).toBe('428');
     expect(frame.getAttribute('data-reference-height')).toBe('188');
-    if (tag === 'md-bar-chart' || ('variant' in props && props.variant === 'bar')) {
+    if (tag === 'awc-bar-chart' || ('variant' in props && props.variant === 'bar')) {
       expect(frame.querySelectorAll('[data-md-chart-rect]')).toHaveLength(3);
     } else expect(frame.querySelectorAll('path').length).toBeGreaterThan(1);
     expect(frame.outerHTML).toContain('var(--md-sys-color-primary');
     expect(frame.outerHTML).not.toMatch(/NaN|Infinity|<unsafe/);
     expect(shadow.querySelector('canvas')).toBeNull();
-    if (tag !== 'md-sparkline') {
+    if (tag !== 'awc-sparkline') {
       expect(frame.querySelector('foreignObject')).toBeNull();
       expect(frame.querySelector('[data-key]')).not.toBeNull();
       expect(frame.querySelector('[data-key]')!.closest('svg')).toBeNull();
@@ -82,7 +82,7 @@ describe('Core SSR chart frame', () => {
     Object.defineProperty(globalThis, 'CSS', { configurable: true, value: undefined });
     try {
       const page = await newSpecPage({ components: [MdBarChart], hydrateServerSide: true,
-        template: () => h('md-bar-chart', { series: [{ label: 'A', color, data: [1, 2] }, { label: 'B', color, data: [3, 4] }] }),
+        template: () => h('awc-bar-chart', { series: [{ label: 'A', color, data: [1, 2] }, { label: 'B', color, data: [3, 4] }] }),
       });
       const frame = (page.root!.shadowRoot ?? page.root!).querySelector('[data-md-chart-prerender]')!;
       expect(frame.querySelectorAll('[data-md-chart-rect]')).toHaveLength(4);
@@ -101,7 +101,7 @@ describe('Core SSR chart frame', () => {
     const warning = jest.spyOn(console, 'warn').mockImplementation(() => {});
     try {
       const input = 'series' in props ? { ...props, series: props.series.map(s => ({ ...s, color })) }
-        : tag === 'md-pie-chart' ? { ...props, data: [{ label: 'A', value: 3, color }] } : { ...props, color };
+        : tag === 'awc-pie-chart' ? { ...props, data: [{ label: 'A', value: 3, color }] } : { ...props, color };
       const page = await newSpecPage({ components: [component], hydrateServerSide: true, template: () => h(tag, input) });
       const frame = (page.root!.shadowRoot ?? page.root!).querySelector('[data-md-chart-prerender]')!;
       expect(frame.outerHTML).not.toContain('chart-color.invalid');
@@ -127,7 +127,7 @@ describe('Core SSR chart frame', () => {
 
   it('keeps gradients symbolic instead of baking the server light palette', async () => {
     const page = await newSpecPage({ components: [MdAreaChart], hydrateServerSide: true,
-      template: () => h('md-area-chart', { stack: 'none', series: [{ label: 'A', data: [-3, 5, 2] }] }),
+      template: () => h('awc-area-chart', { stack: 'none', series: [{ label: 'A', data: [-3, 5, 2] }] }),
     });
     const stops = Array.from((page.root!.shadowRoot ?? page.root!).querySelectorAll('stop'));
     expect(stops.length).toBeGreaterThan(1);

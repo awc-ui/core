@@ -57,8 +57,8 @@ export function createCanvasInspector({ getState, document: ownerDocument = glob
     const stage = ownerDocument.querySelector('#preview-stage');
     if (!stage) return;
     loadStyles(ownerDocument);
-    panel = ownerDocument.createElement('md-card'); panel.id = 'canvas-inspector-panel'; panel.className = 'canvas-inspector-panel'; panel.setAttribute('variant', 'filled'); panel.setAttribute('full-width', '');
-    panel.innerHTML = '<div class="canvas-inspector-heading"><div><strong>Measurements</strong><code data-inspector-selection></code></div><md-button id="canvas-inspector-hover" variant="text" size="xs" toggle icon="touch_app">Inspect hovered parts</md-button></div><div data-inspector-content></div>';
+    panel = ownerDocument.createElement('awc-card'); panel.id = 'canvas-inspector-panel'; panel.className = 'canvas-inspector-panel'; panel.setAttribute('variant', 'filled'); panel.setAttribute('full-width', '');
+    panel.innerHTML = '<div class="canvas-inspector-heading"><div><strong>Measurements</strong><code data-inspector-selection></code></div><awc-button id="canvas-inspector-hover" variant="text" size="xs" toggle icon="touch_app">Inspect hovered parts</awc-button></div><div data-inspector-content></div>';
     stage.after(panel);
     content = panel.querySelector('[data-inspector-content]'); heading = panel.querySelector('[data-inspector-selection]'); hoverButton = panel.querySelector('#canvas-inspector-hover');
     hoverButton.addEventListener('mdClick', event => { if (event.target !== hoverButton) return; hovered = Boolean(event.detail?.selected); selected = target; snapshot = ''; draw(); });

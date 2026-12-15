@@ -2,7 +2,7 @@ import type { MiddlewareHandler } from 'astro';
 import { renderToString } from '@awc-ui/core/hydrate';
 
 /**
- * Server-render every `md-*` element into declarative shadow DOM.
+ * Server-render every `awc-*` element into declarative shadow DOM.
  *
  * This is the thing that makes the Astro build worth having as a separate
  * entry in the framework switcher. The other builds ship inert custom-element
@@ -40,7 +40,7 @@ export const onRequest: MiddlewareHandler = async (_context, next) => {
 
   const html = await response.text();
   // Nothing to hydrate: skip the parse rather than pay for it on a 404 page.
-  if (!html.includes('<md-')) {
+  if (!html.includes('<awc-')) {
     return new Response(html, { status: response.status, headers: response.headers });
   }
 

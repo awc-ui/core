@@ -1,14 +1,14 @@
 <!--
   The counterparty table, used by the overview and by every sector screen.
 
-  SORTING. `md-table` sorts nothing by itself — `sort-by`/`sort-order` are
+  SORTING. `awc-table` sorts nothing by itself — `sort-by`/`sort-order` are
   display state and `mdSortChange` is a REQUEST. The handler pushes the request
   into component state, and the rows are re-read through `getCounterparties()`,
   whose filter takes the same sort keys the header offers. So the sort is done by
   the selector that owns the data, not by a second comparator here that could
   disagree with it.
 
-  PAGING. `md-table-pagination` is display state plus a REQUEST too: it renders
+  PAGING. `awc-table-pagination` is display state plus a REQUEST too: it renders
   the readout and the controls, and this component owns which slice is rendered.
 
   DRILLING. The legal name is a real anchor, not a row click: reachable by
@@ -106,7 +106,7 @@ const paginationListeners = {
     page.value = (event as CustomEvent<{ page: number }>).detail.page;
   },
   mdRowsPerPageChange(event: Event) {
-    // No `page = 0` here: md-table-pagination has already reset the page and
+    // No `page = 0` here: awc-table-pagination has already reset the page and
     // emitted mdPageChange, which the handler above consumes. Resetting again is
     // the component's documented anti-pattern.
     rowsPerPage.value = (event as CustomEvent<{ rowsPerPage: number }>).detail.rowsPerPage;
@@ -116,9 +116,9 @@ const paginationListeners = {
 
 <template>
   <EmptyState v-if="rows.length === 0" :message="t('empty.counterparties')" hint />
-  <md-table-container v-else variant="outlined">
+  <awc-table-container v-else variant="outlined">
     <!--
-      keep-height: md-table ratchets its height by default so paging cannot make
+      keep-height: awc-table ratchets its height by default so paging cannot make
       the page jump. That baseline is measured once and never recomputed, so a
       density change strands the taller height and leaves dead space below the
       rows — 176px at rung -4. Pagination already holds the row count steady
@@ -126,9 +126,9 @@ const paginationListeners = {
 
       row-offset / row-count: without them assistive tech announces "row 1 of 10"
       on every page instead of the row's position in the whole book. row-count
-      takes the BODY total; md-table adds the head and foot rows itself.
+      takes the BODY total; awc-table adds the head and foot rows itself.
     -->
-    <md-table
+    <awc-table
       v-awc="{ on: tableListeners }"
       :label="t('screen.counterparties.title')"
       :column-template="layout.columns"
@@ -140,61 +140,61 @@ const paginationListeners = {
       :row-offset="safePage * rowsPerPage"
       :row-count="allRows.length"
     >
-      <md-table-head>
-        <!-- The sort labels carry no active/order: md-table already declares
+      <awc-table-head>
+        <!-- The sort labels carry no active/order: awc-table already declares
              sort-by / sort-order above and pushes both down into every label on
              sync, so anything written here could only ever disagree with it. -->
-        <md-table-row rowgroup="head">
-          <md-table-cell
+        <awc-table-row rowgroup="head">
+          <awc-table-cell
             v-for="column in columns"
             :key="column.label"
             head
             scope="col"
             :numeric="column.numeric || undefined"
           >
-            <md-table-sort-label
+            <awc-table-sort-label
               v-if="column.key"
               :column="column.key"
               :default-order="NUMERIC_KEYS.includes(column.key) ? 'desc' : 'asc'"
               :icon-position="column.numeric ? 'start' : 'end'"
             >
               {{ column.label }}
-            </md-table-sort-label>
+            </awc-table-sort-label>
             <template v-else>{{ column.label }}</template>
-          </md-table-cell>
-        </md-table-row>
-      </md-table-head>
-      <md-table-body>
-        <md-table-row v-for="cp in rows" :key="cp.id" :value="cp.id">
-          <md-table-cell>
+          </awc-table-cell>
+        </awc-table-row>
+      </awc-table-head>
+      <awc-table-body>
+        <awc-table-row v-for="cp in rows" :key="cp.id" :value="cp.id">
+          <awc-table-cell>
             <span class="row" style="gap: var(--md-sys-spacing-gap-xs, 4px)">
               <Dot kind="watch" :value="cp.watchlist" />
               <Drill :to="route.counterparty(cp.id)">{{ cp.legalName }}</Drill>
             </span>
-          </md-table-cell>
-          <md-table-cell v-if="showSector">
+          </awc-table-cell>
+          <awc-table-cell v-if="showSector">
             <Drill :to="route.sector(cp.sectorId)">{{ t(`sector.${cp.sectorId}`) }}</Drill>
-          </md-table-cell>
-          <md-table-cell>{{ t(`country.${cp.country}`) }}</md-table-cell>
-          <md-table-cell>
+          </awc-table-cell>
+          <awc-table-cell>{{ t(`country.${cp.country}`) }}</awc-table-cell>
+          <awc-table-cell>
             <Chip kind="rating" :value="cp.ratingLabel" :band="cp.ratingBand" :grade="cp.grade" />
-          </md-table-cell>
-          <md-table-cell numeric>{{ t.formatPercent(cp.pd, { maximumFractionDigits: 2 }) }}</md-table-cell>
-          <md-table-cell numeric>{{ t.formatPercent(cp.lgd, { maximumFractionDigits: 0 }) }}</md-table-cell>
-          <md-table-cell numeric>{{ t.formatCurrency(cp.ead, { notation: 'compact' }) }}</md-table-cell>
-          <md-table-cell numeric>
+          </awc-table-cell>
+          <awc-table-cell numeric>{{ t.formatPercent(cp.pd, { maximumFractionDigits: 2 }) }}</awc-table-cell>
+          <awc-table-cell numeric>{{ t.formatPercent(cp.lgd, { maximumFractionDigits: 0 }) }}</awc-table-cell>
+          <awc-table-cell numeric>{{ t.formatCurrency(cp.ead, { notation: 'compact' }) }}</awc-table-cell>
+          <awc-table-cell numeric>
             {{ t.formatCurrency(cp.expectedLoss, { notation: 'compact' }) }}
-          </md-table-cell>
-          <md-table-cell numeric>{{ t.formatCurrency(cp.rwa, { notation: 'compact' }) }}</md-table-cell>
-          <md-table-cell numeric>
+          </awc-table-cell>
+          <awc-table-cell numeric>{{ t.formatCurrency(cp.rwa, { notation: 'compact' }) }}</awc-table-cell>
+          <awc-table-cell numeric>
             <span :style="`color: var(--md-sys-color-${utilisationColor(cp.utilisation)})`">
               {{ t.formatPercent(cp.utilisation, { maximumFractionDigits: 0 }) }}
             </span>
-          </md-table-cell>
-        </md-table-row>
-      </md-table-body>
-    </md-table>
-    <md-table-pagination
+          </awc-table-cell>
+        </awc-table-row>
+      </awc-table-body>
+    </awc-table>
+    <awc-table-pagination
       v-awc="{ on: paginationListeners }"
       slot="bottom"
       :count="allRows.length"
@@ -209,6 +209,6 @@ const paginationListeners = {
       :label-next-page="t('table.nextPage')"
       :label-last-page="t('table.lastPage')"
       :label-all="t('table.all')"
-    ></md-table-pagination>
-  </md-table-container>
+    ></awc-table-pagination>
+  </awc-table-container>
 </template>

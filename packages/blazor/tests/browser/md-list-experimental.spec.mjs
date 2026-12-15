@@ -4,12 +4,12 @@ import { engines, scenario } from './scenario.mjs';
 const path = '/md-list-experimental';
 const row = (list, name) => list.getByRole('option', { name, exact: true });
 const button = (page, name) => page.getByRole('button', { name, exact: true });
-const key = (page, name) => page.locator(`md-list-item[data-awc-child-key="${name}"]`);
+const key = (page, name) => page.locator(`awc-list-item[data-awc-child-key="${name}"]`);
 
 async function open(page) {
   await page.goto(path, { waitUntil: 'domcontentloaded' });
   await expect(page.getByTestId('runtime')).toHaveText('Server', { timeout: 30_000 });
-  await expect(page.locator('awc-shell[data-awc-kind="md-list"][data-awc-ready~="attached"]'))
+  await expect(page.locator('awc-shell[data-awc-kind="awc-list"][data-awc-ready~="attached"]'))
     .toHaveCount(3, { timeout: 30_000 });
 }
 
@@ -22,7 +22,7 @@ scenario('Experimental MdList keeps direct semantic rows and sends one keyed act
       const note = list.getByRole('button', { name: 'New note', exact: true });
       const link = list.getByRole('link', { name: 'Workspace details', exact: true });
       await expect(list.getByRole('listitem')).toHaveCount(4);
-      await expect(list.locator(':scope > md-list-item')).toHaveCount(4);
+      await expect(list.locator(':scope > awc-list-item')).toHaveCount(4);
       await expect(list.getByRole('listitem').first()).toContainText('Workspace summary');
       await note.press('Enter');
       await expect(page.getByTestId('list-clicked')).toHaveText('note');

@@ -180,7 +180,7 @@ export const defineContainer = <Props, VModelType = string | number | boolean>(
         if (props[MODEL_VALUE] !== EMPTY_PROP) {
           propsToAdd = {
             ...propsToAdd,
-            ...(name === 'md-radio'
+            ...(name === 'awc-radio'
               ? { checked: props[MODEL_VALUE] != null && Object.is(props[MODEL_VALUE], props.value) }
               : { [modelProp]: props[MODEL_VALUE] }),
           };
@@ -207,7 +207,7 @@ export const defineContainer = <Props, VModelType = string | number | boolean>(
         // Vue's onMdInput DOM fallback listens for md-input. The on: prefix
         // preserves the actual case-sensitive CustomEvent name instead.
         propsToAdd[`on:${eventName}`] = (event: Event) => {
-          if (modelProp && eventName === modelUpdateEvent && event.target === event.currentTarget && (name !== 'md-radio' || (event.target as any).checked)) {
+          if (modelProp && eventName === modelUpdateEvent && event.target === event.currentTarget && (name !== 'awc-radio' || (event.target as any).checked)) {
             emit(UPDATE_VALUE_EVENT, (event.target as any)[modelProp]);
           }
           emit(eventName, event);

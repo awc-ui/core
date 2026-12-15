@@ -234,7 +234,7 @@ public sealed class SsrRequestAbortTests
                 Assert.Equal("text/html", response.Content.Headers.ContentType?.MediaType);
                 var html = await response.Content.ReadAsStringAsync(cancellation);
                 Assert.Contains("<awc-shell", html);
-                Assert.Contains("data-awc-browser-placeholder=\"md-text-field\"", html);
+                Assert.Contains("data-awc-browser-placeholder=\"awc-text-field\"", html);
                 Assert.Contains($">Private &lt;{scenario}&gt;</span>", html);
                 Assert.Contains(">Private &lt;draft&gt; &amp; data</span>", html);
                 Assert.DoesNotContain("shadowrootmode", html);
@@ -334,7 +334,7 @@ public sealed class SsrRequestAbortTests
                 continue;
               }
               await send({ type: 'result', id, outcome: 'host',
-                html: '<md-text-field><template shadowrootmode="open"></template></md-text-field>' });
+                html: '<awc-text-field><template shadowrootmode="open"></template></awc-text-field>' });
             }
             """, cancellation);
 

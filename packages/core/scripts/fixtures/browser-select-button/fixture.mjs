@@ -1,5 +1,5 @@
-const hosts = [...document.querySelectorAll('md-select, md-button')];
-const buttons = hosts.filter(host => host.localName === 'md-button');
+const hosts = [...document.querySelectorAll('awc-select, awc-button')];
+const buttons = hosts.filter(host => host.localName === 'awc-button');
 const pending = 'data-awc-browser-pending';
 const prepared = 'data-awc-button-prepared';
 const placeholderSlot = 'slot[name="awc-browser-placeholder"]';
@@ -20,12 +20,12 @@ document.addEventListener('securitypolicyviolation', event => run.violations.pus
 document.addEventListener('mdClick', () => run.clicks++);
 
 const readoutFor = host => host.querySelector('[data-awc-browser-placeholder]');
-const fieldFor = host => host.shadowRoot.querySelector('md-text-field').shadowRoot;
+const fieldFor = host => host.shadowRoot.querySelector('awc-text-field').shadowRoot;
 const text = element => element?.textContent.trim() ?? '';
 
 function describe(host) {
   const readout = readoutFor(host);
-  const select = host.localName === 'md-select';
+  const select = host.localName === 'awc-select';
   const field = !readout && select ? fieldFor(host) : null;
   const label = readout
     ? select ? readout.querySelector('[data-awc-placeholder-label]') : readout
@@ -72,7 +72,7 @@ async function handoff() {
       });
     }
     if (!motion(host, () => {
-      if (host.localName === 'md-select') {
+      if (host.localName === 'awc-select') {
         host.label = text(readout.querySelector('[data-awc-placeholder-label]'));
         host.supportingText = text(readout.querySelector('[data-awc-placeholder-support]'));
         host.value = host.dataset.value ?? '';
@@ -94,23 +94,23 @@ async function handoff() {
       pending: host.hasAttribute(pending),
       prepared: host.hasAttribute(prepared),
       label: !!root.querySelector('[part="label"]'),
-      ripple: !!root.querySelector('md-ripple'),
+      ripple: !!root.querySelector('awc-ripple'),
       anchor: !!root.querySelector('[part="anchor"]'),
       liveHidden: liveChildren.length > 0 && liveChildren.every(child => getComputedStyle(child).display === 'none'),
       readoutVisible: readout.getClientRects().length > 0 && getComputedStyle(readout).visibility === 'visible',
     };
   });
   for (const host of hosts) {
-    if (host.localName === 'md-select' &&
+    if (host.localName === 'awc-select' &&
         fieldFor(host).querySelector('input').value !== text(readoutFor(host).querySelector('[data-awc-placeholder-value]'))) {
       throw new Error('Select displayed a different value before release');
     }
     readoutFor(host).remove();
     host.removeAttribute(pending);
-    if (host.localName === 'md-button') host.removeAttribute(prepared);
+    if (host.localName === 'awc-button') host.removeAttribute(prepared);
   }
   await frame(); await frame(); await frame();
-  run.sameHosts = hosts.every((host, index) => host === document.querySelectorAll('md-select, md-button')[index]);
+  run.sameHosts = hosts.every((host, index) => host === document.querySelectorAll('awc-select, awc-button')[index]);
   run.finished = true;
 }
 
@@ -120,7 +120,7 @@ run.attach = async () => {
 };
 run.upgrade = async () => {
   try {
-    await Promise.all([import('/dist/components/md-select.js'), import('/dist/components/md-button.js')]);
+    await Promise.all([import('/dist/components/awc-select.js'), import('/dist/components/awc-button.js')]);
     while (hosts.some(host => !host.classList.contains('hydrated') || !host.hasAttribute('data-awc-motion-ready'))) await frame();
     ({ applyWithoutInteractionMotion: motion } = await import('/interaction-motion.mjs'));
     run.pendingButtonChildren = buttons.map(host => [...host.shadowRoot.children]

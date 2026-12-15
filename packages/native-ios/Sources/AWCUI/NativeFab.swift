@@ -53,7 +53,7 @@ struct AWCNativeFabSlots {
         else { children=node.children(inSlot:"icon").filter{$0.tag != "#text"};glyph=children.isEmpty ? properties["icon"]?.string ?? "":"" }
     }
 }
-/// md-fab's extend / collapse on the CSS transition's clock (gate-7 R1-12). A CSS transition computes its progress from the
+/// awc-fab's extend / collapse on the CSS transition's clock (gate-7 R1-12). A CSS transition computes its progress from the
 /// time of the style change, so a first frame that comes late already shows the value Chrome has at that moment. SwiftUI's
 /// implicit animation starts its clock at its own first frame instead (three display frames after the change on iOS), which
 /// kept the whole morph behind Chrome. The layout fraction follows the spatial curve (cubic-bezier(0.38, 1.21, 0.22, 1) over
@@ -140,7 +140,7 @@ private struct AWCNativeFabStyle: ButtonStyle {
 private struct AWCNativeFabSurface: View {
     let style:AWCNativeFabStyle,configuration:ButtonStyleConfiguration
     @Environment(\.awcNativePointerState) private var pointer
-    /// A docked md-toolbar flattens its paired FAB (box-shadow: none on the slotted host).
+    /// A docked awc-toolbar flattens its paired FAB (box-shadow: none on the slotted host).
     @Environment(\.awcFabFlatElevation) private var flatElevation
     @Environment(\.awcTouchPress) private var touchPress
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
@@ -169,7 +169,7 @@ private struct AWCNativeFabSurface: View {
         let content=configuration.label.foregroundStyle(inheritedInk)
         let filled=content.background {
             shape.fill(background).animation(paint,value:background)
-                .overlay { shape.fill(inheritedInk).opacity(alpha).animation(paint,value:alpha).awcInspect(nodeID:style.nodeID,part:"state-layer",name:"md-fab ::part(state-layer)") }
+                .overlay { shape.fill(inheritedInk).opacity(alpha).animation(paint,value:alpha).awcInspect(nodeID:style.nodeID,part:"state-layer",name:"awc-fab ::part(state-layer)") }
                 .overlay { if style.ripple { AWCNativeButtonRipple(pressed:pressed,nativePressed:!style.disabled && style.nativePressed,nativeActivation:style.activation,color:inheritedInk,origin:origin).opacity(style.disabled ? 0:1) } }
         }.clipShape(shape).contentShape(shape)
         return AnyView(filled).background {
@@ -183,7 +183,7 @@ private struct AWCNativeFabSurface: View {
             .onHover{hovered=$0}.onChange(of:configuration.awcPressed(touchPress)){_,down in if down {style.pointerPressed()}}
             .animation(!ready || reduceMotion ? nil:.timingCurve(0.2,0,0,1,duration:awcFabNumber(tokens["--md-sys-motion-duration-short4"],200)/1000),value:style.menuCircle)
             .onAppear{ready=true}
-            .awcInspect(nodeID:style.nodeID,name:"md-fab") { _ in
+            .awcInspect(nodeID:style.nodeID,name:"awc-fab") { _ in
                 let p=m.padding(m.extended ? 1:0)
                 var result:[String:AWCValue]=["padding":[0,.number(Double(direction == .rightToLeft ? p.0:p.1)),0,.number(Double(direction == .rightToLeft ? p.1:p.0))],"border":[0,0,0,0],"margin":[0,0,0,0],"gap":["row":0,"column":.number(Double(m.extended && m.hasIcon ? m.gap:0))],"direction":.string(direction == .rightToLeft ? "rtl":"ltr"),"display":"SwiftUI Button"]
                 if m.hasLabel {result["typography"]=["size":.number(Double(m.fontSize)),"lineHeight":.number(Double(m.lineHeight)),"weight":.number(AWCNativeFonts.resolvedLabelWeight(m.fontWeight)),"spacing":.number(Double(m.letterSpacing)),"family":.string(AWCNativeFonts.labelFamily(regular:m.fontWeight<500)),"unit":"pt"]}
@@ -204,7 +204,7 @@ private struct AWCNativeFabShape:InsettableShape {
         let rect=rect.insetBy(dx:insetAmount,dy:insetAmount)
         let initial=min(max(0,radius-insetAmount),min(rect.width,rect.height)/2)
         // CSS border-radius corners are circular/elliptical arcs; the menu morph's 50% radius makes an extended anchor an
-        // ellipse (md-fab `:host([data-shape="circle"]) { border-radius: 50% }`), so the corner style is .circular.
+        // ellipse (awc-fab `:host([data-shape="circle"]) { border-radius: 50% }`), so the corner style is .circular.
         return Path(roundedRect:rect,cornerSize:.init(width:initial+(rect.width/2-initial)*circleFraction,
                                                      height:initial+(rect.height/2-initial)*circleFraction),style:.circular)
     }
@@ -255,13 +255,13 @@ extension AWCNativeView {
                 if !slots.glyph.isEmpty {AWCMaterialSymbol(slots.glyph,size:metrics.iconSize)}
             }.fixedSize().modifier(AWCFabPartColor(hex:appearance.iconColor))
                 .modifier(AWCFabMenuIconMotion(opacity:menu?.iconOpacity ?? 1))
-                .awcInspect(nodeID:node.id,part:"icon",name:"md-fab ::part(icon)")
+                .awcInspect(nodeID:node.id,part:"icon",name:"awc-fab ::part(icon)")
                 .environment(\.layoutDirection,direction)
             if metrics.hasLabel {
                 AWCNativeFabLabelLayout {Text(s("label")).font(AWCNativeFonts.label(size:metrics.fontSize,weight:metrics.fontWeight)).tracking(metrics.letterSpacing).fixedSize().frame(height:metrics.lineHeight)}
                     .clipped().opacity(labelOpacity)
                     .modifier(AWCFabPartColor(hex:appearance.labelColor))
-                    .awcInspect(nodeID:node.id,part:"label",name:"md-fab ::part(label)")
+                    .awcInspect(nodeID:node.id,part:"label",name:"awc-fab ::part(label)")
                     .environment(\.layoutDirection,direction)
             }
             }

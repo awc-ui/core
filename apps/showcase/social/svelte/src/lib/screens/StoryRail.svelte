@@ -68,13 +68,13 @@
 </script>
 
 <section class="story-rail" aria-label={$t('social.panel.stories')}>
-  <md-icon-button
+  <awc-icon-button
     on:mdClick={() => page(false)}
     class="story-rail__nav story-rail__nav--prev"
     icon="chevron_left"
     aria-label={$t('social.action.previous')}
     soft-disabled={atStart || undefined}
-  ></md-icon-button>
+  ></awc-icon-button>
 
   <div bind:this={scroller} class="story-rail__scroller">
     {#each rings as ring (ring.person.id)}
@@ -87,11 +87,11 @@
     {/each}
   </div>
 
-  <md-icon-button
+  <awc-icon-button
     on:mdClick={() => page(true)}
     class="story-rail__nav story-rail__nav--next"
     icon="chevron_right"
     aria-label={$t('social.action.next')}
     soft-disabled={atEnd || undefined}
-  ></md-icon-button>
+  ></awc-icon-button>
 </section>

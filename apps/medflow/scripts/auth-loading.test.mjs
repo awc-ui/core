@@ -59,10 +59,10 @@ function element(localName) {
 function mountForm(id, data, state, callbacks) {
   const listeners = new Map();
   const form = element("form");
-  const button = element("md-button");
+  const button = element("awc-button");
   const caption = { nodeType: 3, textContent: "Continue" };
   const alert = { textContent: "" };
-  const control = { localName: "md-text-field", setFocus() {} };
+  const control = { localName: "awc-text-field", setFocus() {} };
   button.loading = false;
   button.append(caption);
   Object.assign(form, {
@@ -74,7 +74,7 @@ function mountForm(id, data, state, callbacks) {
       listeners.set(type, callback);
     },
     querySelector(selector) {
-      if (selector === 'md-button[type="submit"]') return button;
+      if (selector === 'awc-button[type="submit"]') return button;
       if (selector === "#auth-error") return alert;
       return control;
     },
@@ -121,7 +121,7 @@ function assertBusy({ form, button, caption }, label) {
   assert.equal(button.loading, true);
   assert.equal(caption.textContent, label);
   const indicator = button.childNodes.find(
-    (node) => node.localName === "md-progress-indicator",
+    (node) => node.localName === "awc-progress-indicator",
   );
   assert.ok(indicator, "the real feedback helper mounts an AWC indicator");
   assert.equal(indicator.getAttribute("slot"), "loader");

@@ -1,5 +1,5 @@
 {
-  "tag": "md-search",
+  "tag": "awc-search",
   "title": "Search",
   "slug": "search",
   "category": "Text Inputs",
@@ -634,8 +634,8 @@
     }
   ],
   "dependencies": [
-    "md-icon-button",
-    "md-ripple"
+    "awc-icon-button",
+    "awc-ripple"
   ],
   "dataTypes": [],
   "callableProps": [],

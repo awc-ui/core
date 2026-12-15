@@ -18,15 +18,15 @@ along* something is. Two variants, a five-rung density ladder, a themable
 `shape` part, and a three-prop API on purpose.
 
 <ComponentDemo
-  html={`<md-loading-indicator label="Loading"></md-loading-indicator>
-<md-loading-indicator variant="contained" label="Loading results"></md-loading-indicator>`}
+  html={`<awc-loading-indicator label="Loading"></awc-loading-indicator>
+<awc-loading-indicator variant="contained" label="Loading results"></awc-loading-indicator>`}
   label="Live preview"
   storyId="communication-loading-indicator--playground"
 />
 
 ## Install
 
-<ComponentSetup tag="md-loading-indicator" example="" />
+<ComponentSetup tag="awc-loading-indicator" example="" />
 
 ## When to use
 
@@ -34,24 +34,24 @@ along* something is. Two variants, a five-rung density ladder, a themable
   search, an initial fetch.
 - Pull-to-refresh and similar whole-screen refresh moments.
 - Inside pickers while options load — which is exactly how
-  [`md-select`](/components/select/),
-  [`md-multi-select`](/components/multi-select/),
-  [`md-autocomplete`](/components/autocomplete/) and
-  [`md-search`](/components/search/) use it internally.
+  [`awc-select`](/components/select/),
+  [`awc-multi-select`](/components/multi-select/),
+  [`awc-autocomplete`](/components/autocomplete/) and
+  [`awc-search`](/components/search/) use it internally.
 
 ### When not to use
 
 | Situation | Use instead |
 |---|---|
-| You know how far along the operation is | [`md-progress-indicator`](/components/progress-indicator/) (determinate) |
-| Content whose shape is known | [`md-skeleton`](/components/skeleton/) |
-| A button working after a click | [`md-button`](/components/button/) with `loading` |
-| An operation that will become determinate | [`md-progress-indicator`](/components/progress-indicator/) — M3 says don't transition *from* a loading indicator |
-| A long background job not blocking the view | Linear [`md-progress-indicator`](/components/progress-indicator/) |
+| You know how far along the operation is | [`awc-progress-indicator`](/components/progress-indicator/) (determinate) |
+| Content whose shape is known | [`awc-skeleton`](/components/skeleton/) |
+| A button working after a click | [`awc-button`](/components/button/) with `loading` |
+| An operation that will become determinate | [`awc-progress-indicator`](/components/progress-indicator/) — M3 says don't transition *from* a loading indicator |
+| A long background job not blocking the view | Linear [`awc-progress-indicator`](/components/progress-indicator/) |
 
 :::caution[Always indeterminate — there is no `value`]
 That is the whole distinction from
-[`md-progress-indicator`](/components/progress-indicator/). Three props, no
+[`awc-progress-indicator`](/components/progress-indicator/). Three props, no
 events, no methods, no slots. If you are reaching for more control, you want the
 progress indicator instead.
 :::
@@ -69,8 +69,8 @@ against that backdrop.
 | `contained` | Over content or imagery, where the shape needs its own backdrop |
 
 <ComponentDemo
-  html={`<md-loading-indicator label="Uncontained"></md-loading-indicator>
-<md-loading-indicator variant="contained" label="Contained"></md-loading-indicator>`}
+  html={`<awc-loading-indicator label="Uncontained"></awc-loading-indicator>
+<awc-loading-indicator variant="contained" label="Contained"></awc-loading-indicator>`}
   label="Uncontained and contained"
 />
 
@@ -87,12 +87,12 @@ keep that proportion.
 | `--md-loading-indicator-shape-size` | `38px` | The morphing shape inside it |
 
 <ComponentDemo
-  html={`<md-loading-indicator label="Small" style="--md-loading-indicator-size: 32px; --md-loading-indicator-shape-size: 24px;"></md-loading-indicator>
-<md-loading-indicator label="Default"></md-loading-indicator>
-<md-loading-indicator label="Large" style="--md-loading-indicator-size: 64px; --md-loading-indicator-shape-size: 52px;"></md-loading-indicator>
-<md-loading-indicator variant="contained" label="Small contained" style="--md-loading-indicator-size: 32px; --md-loading-indicator-shape-size: 24px;"></md-loading-indicator>
-<md-loading-indicator variant="contained" label="Default contained"></md-loading-indicator>
-<md-loading-indicator variant="contained" label="Large contained" style="--md-loading-indicator-size: 64px; --md-loading-indicator-shape-size: 52px;"></md-loading-indicator>`}
+  html={`<awc-loading-indicator label="Small" style="--md-loading-indicator-size: 32px; --md-loading-indicator-shape-size: 24px;"></awc-loading-indicator>
+<awc-loading-indicator label="Default"></awc-loading-indicator>
+<awc-loading-indicator label="Large" style="--md-loading-indicator-size: 64px; --md-loading-indicator-shape-size: 52px;"></awc-loading-indicator>
+<awc-loading-indicator variant="contained" label="Small contained" style="--md-loading-indicator-size: 32px; --md-loading-indicator-shape-size: 24px;"></awc-loading-indicator>
+<awc-loading-indicator variant="contained" label="Default contained"></awc-loading-indicator>
+<awc-loading-indicator variant="contained" label="Large contained" style="--md-loading-indicator-size: 64px; --md-loading-indicator-shape-size: 52px;"></awc-loading-indicator>`}
   label="Sizes — 32px, 48px (default), 64px, in both variants"
 />
 
@@ -112,11 +112,11 @@ belongs to one component rather than the screen — pin it.
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 420px; display: flex; flex-direction: column; gap: 16px;">
   <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-block-size: 160px; padding: 16px; border-radius: 12px; background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface);">
-    <md-loading-indicator variant="contained" label="Loading content"></md-loading-indicator>
+    <awc-loading-indicator variant="contained" label="Loading content"></awc-loading-indicator>
     <span style="font-size: 14px; color: var(--md-sys-color-on-surface-variant);">Loading content…</span>
   </div>
   <div style="display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 12px; background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface);">
-    <md-loading-indicator label="Fetching results" style="--md-loading-indicator-size: 32px; --md-loading-indicator-shape-size: 24px;"></md-loading-indicator>
+    <awc-loading-indicator label="Fetching results" style="--md-loading-indicator-size: 32px; --md-loading-indicator-shape-size: 24px;"></awc-loading-indicator>
     <span style="font-size: 14px;">Fetching results…</span>
   </div>
 </div>`}
@@ -132,19 +132,19 @@ indicator just as the succeeding one does, and shows an error in its place.
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 16px; max-inline-size: 420px;">
   <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-    <md-button variant="filled" data-load="ok">Load (succeeds)</md-button>
-    <md-button variant="outlined" data-load="fail">Load (fails)</md-button>
+    <awc-button variant="filled" data-load="ok">Load (succeeds)</awc-button>
+    <awc-button variant="outlined" data-load="fail">Load (fails)</awc-button>
   </div>
   <div data-results style="display: flex; align-items: center; justify-content: center; min-block-size: 96px; padding: 16px; border-radius: 12px; background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface); font: 400 14px/1.4 system-ui, sans-serif; text-align: center;">Press a button to start.</div>
 </div>`}
   script={`var out = root.querySelector('[data-results]');
 var timer = null;
 root.addEventListener('mdClick', function (e) {
-  var btn = e.target && e.target.closest ? e.target.closest('md-button[data-load]') : null;
+  var btn = e.target && e.target.closest ? e.target.closest('awc-button[data-load]') : null;
   if (!btn || !out) return;
   if (timer) clearTimeout(timer);
   var willFail = btn.getAttribute('data-load') === 'fail';
-  out.innerHTML = '<md-loading-indicator variant="contained" label="Loading results"></md-loading-indicator>';
+  out.innerHTML = '<awc-loading-indicator variant="contained" label="Loading results"></awc-loading-indicator>';
   timer = setTimeout(function () {
     out.innerHTML = willFail
       ? '<span style="color: var(--md-sys-color-error);">Could not load results — the indicator was removed anyway.</span>'
@@ -153,8 +153,8 @@ root.addEventListener('mdClick', function (e) {
 });`}
   label="Resolve on failure too — the spinner is never the end state"
   htmlCode={`<div style="display: flex; gap: 12px;">
-  <md-button variant="filled" id="load-ok">Load (succeeds)</md-button>
-  <md-button variant="outlined" id="load-fail">Load (fails)</md-button>
+  <awc-button variant="filled" id="load-ok">Load (succeeds)</awc-button>
+  <awc-button variant="outlined" id="load-fail">Load (fails)</awc-button>
 </div>
 <div id="results">Press a button to start.</div>
 
@@ -163,7 +163,7 @@ root.addEventListener('mdClick', function (e) {
 
   async function load(shouldFail) {
     results.innerHTML =
-      '<md-loading-indicator variant="contained" label="Loading results"></md-loading-indicator>';
+      '<awc-loading-indicator variant="contained" label="Loading results"></awc-loading-indicator>';
     try {
       results.textContent = await fetchResults(shouldFail);
     } catch {
@@ -208,10 +208,10 @@ export function Results() {
 @Component({
   selector: 'app-results',
   template: \`
-    <md-button variant="filled" (mdClick)="load(false)">Load (succeeds)</md-button>
-    <md-button variant="outlined" (mdClick)="load(true)">Load (fails)</md-button>
+    <awc-button variant="filled" (mdClick)="load(false)">Load (succeeds)</awc-button>
+    <awc-button variant="outlined" (mdClick)="load(true)">Load (fails)</awc-button>
 
-    <md-loading-indicator *ngIf="loading" variant="contained" label="Loading results"></md-loading-indicator>
+    <awc-loading-indicator *ngIf="loading" variant="contained" label="Loading results"></awc-loading-indicator>
     <p *ngIf="!loading">{{ text }}</p>
   \`,
 })
@@ -249,10 +249,10 @@ async function load(shouldFail: boolean) {
 </script>
 
 <template>
-  <md-button variant="filled" @mdClick="load(false)">Load (succeeds)</md-button>
-  <md-button variant="outlined" @mdClick="load(true)">Load (fails)</md-button>
+  <awc-button variant="filled" @mdClick="load(false)">Load (succeeds)</awc-button>
+  <awc-button variant="outlined" @mdClick="load(true)">Load (fails)</awc-button>
 
-  <md-loading-indicator v-if="loading" variant="contained" label="Loading results" />
+  <awc-loading-indicator v-if="loading" variant="contained" label="Loading results" />
   <p v-else>{{ text }}</p>
 </template>`}
   svelte={`<script lang="ts">
@@ -271,11 +271,11 @@ async function load(shouldFail: boolean) {
   }
 </script>
 
-<md-button variant="filled" on:mdClick={() => load(false)}>Load (succeeds)</md-button>
-<md-button variant="outlined" on:mdClick={() => load(true)}>Load (fails)</md-button>
+<awc-button variant="filled" on:mdClick={() => load(false)}>Load (succeeds)</awc-button>
+<awc-button variant="outlined" on:mdClick={() => load(true)}>Load (fails)</awc-button>
 
 {#if loading}
-  <md-loading-indicator variant="contained" label="Loading results" />
+  <awc-loading-indicator variant="contained" label="Loading results" />
 {:else}
   <p>{text}</p>
 {/if}`}
@@ -286,7 +286,7 @@ The same promise for a fetch that starts on mount — note the `finally` /
 
 <TechnologyTabs
   html={`<div id="results-slot">
-  <md-loading-indicator label="Loading results"></md-loading-indicator>
+  <awc-loading-indicator label="Loading results"></awc-loading-indicator>
 </div>
 
 <script type="module">
@@ -297,7 +297,7 @@ The same promise for a fetch that starts on mount — note the `finally` /
   } catch {
     renderError();
   } finally {
-    slot.querySelector('md-loading-indicator')?.remove();   // success or failure
+    slot.querySelector('awc-loading-indicator')?.remove();   // success or failure
   }
 </script>`}
   react={`import { MdLoadingIndicator } from '@awc-ui/react';
@@ -322,7 +322,7 @@ export function Results() {
 @Component({
   selector: 'app-results',
   template: \`
-    <md-loading-indicator *ngIf="state === 'loading'" label="Loading results"></md-loading-indicator>
+    <awc-loading-indicator *ngIf="state === 'loading'" label="Loading results"></awc-loading-indicator>
     <app-error-state *ngIf="state === 'error'"></app-error-state>
     <app-row-list *ngIf="state === 'ready'" [rows]="rows"></app-row-list>
   \`,
@@ -357,7 +357,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <md-loading-indicator v-if="state === 'loading'" label="Loading results" />
+  <awc-loading-indicator v-if="state === 'loading'" label="Loading results" />
   <ErrorState v-else-if="state === 'error'" />
   <RowList v-else :rows="rows" />
 </template>`}
@@ -378,7 +378,7 @@ onMounted(async () => {
 </script>
 
 {#if state === 'loading'}
-  <md-loading-indicator label="Loading results" />
+  <awc-loading-indicator label="Loading results" />
 {:else if state === 'error'}
   <ErrorState />
 {:else}
@@ -421,17 +421,17 @@ remove.
   html={`<div style="display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-items: center;">
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">focus</span>
   <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center;">
-    <md-loading-indicator tabindex="0" label="Refreshing messages"></md-loading-indicator>
-    <md-loading-indicator variant="contained" tabindex="0" label="Refreshing messages"></md-loading-indicator>
+    <awc-loading-indicator tabindex="0" label="Refreshing messages"></awc-loading-indicator>
+    <awc-loading-indicator variant="contained" tabindex="0" label="Refreshing messages"></awc-loading-indicator>
   </div>
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">label</span>
   <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center;">
-    <md-loading-indicator label="Loading"></md-loading-indicator>
-    <md-loading-indicator label="Refreshing messages"></md-loading-indicator>
+    <awc-loading-indicator label="Loading"></awc-loading-indicator>
+    <awc-loading-indicator label="Refreshing messages"></awc-loading-indicator>
   </div>
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">result</span>
   <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center;">
-    <md-loading-indicator label="Searching invoices"></md-loading-indicator>
+    <awc-loading-indicator label="Searching invoices"></awc-loading-indicator>
     <output role="status" style="font: 400 14px/1.4 system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);">Your app announces "12 invoices found" here — the component cannot.</output>
   </div>
 </div>`}
@@ -451,7 +451,7 @@ put *next to* it, which is where the mirroring actually happens. See
 
 ```html
 <div dir="rtl">
-  <md-loading-indicator variant="contained" label="جارٍ التحميل"></md-loading-indicator>
+  <awc-loading-indicator variant="contained" label="جارٍ التحميل"></awc-loading-indicator>
 </div>
 ```
 
@@ -464,15 +464,15 @@ own:
   html={`<div style="display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-items: center;">
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">ltr</span>
   <div dir="ltr" style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font: 400 14px/1.4 system-ui, sans-serif;">
-    <md-loading-indicator label="Loading results"></md-loading-indicator>
+    <awc-loading-indicator label="Loading results"></awc-loading-indicator>
     <span>Loading results…</span>
-    <md-loading-indicator variant="contained" label="Refreshing"></md-loading-indicator>
+    <awc-loading-indicator variant="contained" label="Refreshing"></awc-loading-indicator>
   </div>
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">rtl</span>
   <div dir="rtl" style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; font: 400 14px/1.4 system-ui, sans-serif;">
-    <md-loading-indicator label="جارٍ تحميل النتائج"></md-loading-indicator>
+    <awc-loading-indicator label="جارٍ تحميل النتائج"></awc-loading-indicator>
     <span>…جارٍ تحميل النتائج</span>
-    <md-loading-indicator variant="contained" label="جارٍ التحديث"></md-loading-indicator>
+    <awc-loading-indicator variant="contained" label="جارٍ التحديث"></awc-loading-indicator>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl"
@@ -490,12 +490,12 @@ the label jammed against the shape. Both rows below are `dir="rtl"`:
   html={`<div style="display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-items: center;">
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">correct</span>
   <div dir="rtl" style="display: flex; gap: 0; flex-wrap: wrap; align-items: center; font: 400 14px/1.4 system-ui, sans-serif;">
-    <md-loading-indicator label="جارٍ التحميل" style="margin-inline-end: 12px;"></md-loading-indicator>
+    <awc-loading-indicator label="جارٍ التحميل" style="margin-inline-end: 12px;"></awc-loading-indicator>
     <span>…جارٍ تحميل النتائج</span>
   </div>
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">wrong</span>
   <div dir="rtl" style="display: flex; gap: 0; flex-wrap: wrap; align-items: center; font: 400 14px/1.4 system-ui, sans-serif;">
-    <md-loading-indicator label="جارٍ التحميل" style="margin-right: 12px;"></md-loading-indicator>
+    <awc-loading-indicator label="جارٍ التحميل" style="margin-right: 12px;"></awc-loading-indicator>
     <span>…جارٍ تحميل النتائج</span>
   </div>
 </div>`}
@@ -511,15 +511,15 @@ inside it **38 → 35 → 32 → 29 → 26px**, so the proportion holds at every
 <ComponentDemo
   html={`<div style="display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-items: center;">
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">0</span>
-  <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center;"><md-loading-indicator density="0" label="Loading, rung 0"></md-loading-indicator><md-loading-indicator variant="contained" density="0" label="Loading, rung 0"></md-loading-indicator></div>
+  <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center;"><awc-loading-indicator density="0" label="Loading, rung 0"></awc-loading-indicator><awc-loading-indicator variant="contained" density="0" label="Loading, rung 0"></awc-loading-indicator></div>
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">-1</span>
-  <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center;"><md-loading-indicator density="-1" label="Loading, rung -1"></md-loading-indicator><md-loading-indicator variant="contained" density="-1" label="Loading, rung -1"></md-loading-indicator></div>
+  <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center;"><awc-loading-indicator density="-1" label="Loading, rung -1"></awc-loading-indicator><awc-loading-indicator variant="contained" density="-1" label="Loading, rung -1"></awc-loading-indicator></div>
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">-2</span>
-  <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center;"><md-loading-indicator density="-2" label="Loading, rung -2"></md-loading-indicator><md-loading-indicator variant="contained" density="-2" label="Loading, rung -2"></md-loading-indicator></div>
+  <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center;"><awc-loading-indicator density="-2" label="Loading, rung -2"></awc-loading-indicator><awc-loading-indicator variant="contained" density="-2" label="Loading, rung -2"></awc-loading-indicator></div>
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">-3</span>
-  <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center;"><md-loading-indicator density="-3" label="Loading, rung -3"></md-loading-indicator><md-loading-indicator variant="contained" density="-3" label="Loading, rung -3"></md-loading-indicator></div>
+  <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center;"><awc-loading-indicator density="-3" label="Loading, rung -3"></awc-loading-indicator><awc-loading-indicator variant="contained" density="-3" label="Loading, rung -3"></awc-loading-indicator></div>
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">-4</span>
-  <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center;"><md-loading-indicator density="-4" label="Loading, rung -4"></md-loading-indicator><md-loading-indicator variant="contained" density="-4" label="Loading, rung -4"></md-loading-indicator></div>
+  <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center;"><awc-loading-indicator density="-4" label="Loading, rung -4"></awc-loading-indicator><awc-loading-indicator variant="contained" density="-4" label="Loading, rung -4"></awc-loading-indicator></div>
 </div>`}
   label="Density 0 through -4 — box and shape taper together, both variants"
 />
@@ -550,11 +550,11 @@ reset the signal directly: `style="--md-sys-density-scale: 0"`.
 
 <ComponentDemo
   html={`<div dir="rtl" data-density="-2" style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font: 400 14px/1.4 system-ui, sans-serif;">
-  <md-loading-indicator label="جارٍ التحميل"></md-loading-indicator>
-  <md-loading-indicator variant="contained" label="جارٍ التحديث"></md-loading-indicator>
+  <awc-loading-indicator label="جارٍ التحميل"></awc-loading-indicator>
+  <awc-loading-indicator variant="contained" label="جارٍ التحديث"></awc-loading-indicator>
   <span>…جارٍ التحميل</span>
-  <md-loading-indicator density="-4" label="أكثر إحكاما"></md-loading-indicator>
-  <md-loading-indicator label="افتراضي" style="--md-sys-density-scale: 0;"></md-loading-indicator>
+  <awc-loading-indicator density="-4" label="أكثر إحكاما"></awc-loading-indicator>
+  <awc-loading-indicator label="افتراضي" style="--md-sys-density-scale: 0;"></awc-loading-indicator>
 </div>`}
   label="dir=rtl with data-density=-2: two inherit, one tightens to -4, one resets the signal to 0"
 />
@@ -580,11 +580,11 @@ Every one is a plain custom property, so a class, an inline `style`, or an
 ancestor rule all work — there is no themable API beyond the cascade.
 
 <ComponentDemo
-  html={`<md-loading-indicator label="Tertiary toned" style="--md-loading-indicator-color: var(--md-sys-color-tertiary);"></md-loading-indicator>
-<md-loading-indicator label="Error toned" style="--md-loading-indicator-color: var(--md-sys-color-error);"></md-loading-indicator>
-<md-loading-indicator variant="contained" label="Brand contained" style="--md-loading-indicator-color: #ffffff; --md-loading-indicator-container-color: #6200ee;"></md-loading-indicator>
-<md-loading-indicator variant="contained" label="Squared container" style="--md-loading-indicator-container-color: var(--md-sys-color-secondary-container); --md-loading-indicator-container-shape: 8px;"></md-loading-indicator>
-<md-loading-indicator label="Inline override" style="--md-loading-indicator-color: coral;"></md-loading-indicator>`}
+  html={`<awc-loading-indicator label="Tertiary toned" style="--md-loading-indicator-color: var(--md-sys-color-tertiary);"></awc-loading-indicator>
+<awc-loading-indicator label="Error toned" style="--md-loading-indicator-color: var(--md-sys-color-error);"></awc-loading-indicator>
+<awc-loading-indicator variant="contained" label="Brand contained" style="--md-loading-indicator-color: #ffffff; --md-loading-indicator-container-color: #6200ee;"></awc-loading-indicator>
+<awc-loading-indicator variant="contained" label="Squared container" style="--md-loading-indicator-container-color: var(--md-sys-color-secondary-container); --md-loading-indicator-container-shape: 8px;"></awc-loading-indicator>
+<awc-loading-indicator label="Inline override" style="--md-loading-indicator-color: coral;"></awc-loading-indicator>`}
   label="Themed instances"
   storyId="communication-loading-indicator--custom-css"
 />
@@ -606,13 +606,13 @@ token cannot express: opacity, or a filter.
   .low-opacity::part(shape) { opacity: 0.87; }
   .shadow-shape::part(shape) { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3)); }
 </style>
-<md-loading-indicator class="low-opacity" label="Reduced opacity"></md-loading-indicator>
-<md-loading-indicator class="shadow-shape" label="Drop shadow"></md-loading-indicator>`}
+<awc-loading-indicator class="low-opacity" label="Reduced opacity"></awc-loading-indicator>
+<awc-loading-indicator class="shadow-shape" label="Drop shadow"></awc-loading-indicator>`}
   label="::part(shape) overrides"
 />
 
 ```css
-md-loading-indicator::part(shape) {
+awc-loading-indicator::part(shape) {
   opacity: 0.87;
   filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.3));
 }
@@ -632,13 +632,13 @@ something worse.
 
 ## Related
 
-[`md-progress-indicator`](/components/progress-indicator/) ·
-[`md-skeleton`](/components/skeleton/) ·
-[`md-select`](/components/select/) ·
-[`md-multi-select`](/components/multi-select/) ·
-[`md-autocomplete`](/components/autocomplete/) ·
-[`md-search`](/components/search/)
+[`awc-progress-indicator`](/components/progress-indicator/) ·
+[`awc-skeleton`](/components/skeleton/) ·
+[`awc-select`](/components/select/) ·
+[`awc-multi-select`](/components/multi-select/) ·
+[`awc-autocomplete`](/components/autocomplete/) ·
+[`awc-search`](/components/search/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-loading-indicator" />
+<LLMContext tag="awc-loading-indicator" />

@@ -2,7 +2,7 @@
  * The composer — the form screen, and the one that argues back.
  *
  * FOUR STEPS IN A LINEAR STEPPER: pick a picture, write a caption, choose an
- * audience, check it. `md-stepper` in `linear` mode refuses to advance while a
+ * audience, check it. `awc-stepper` in `linear` mode refuses to advance while a
  * step is invalid, which is the behaviour worth demonstrating — a wizard that
  * lets you reach the last step with nothing filled in and then says no is a
  * wizard that wasted four clicks.
@@ -56,7 +56,7 @@ export function CreateScreen() {
   const [tagged, setTagged] = useState<string[]>([]);
 
   const captionRef = useRef<HTMLElement | null>(null);
-  /* `md-text-field`'s `mdInput` detail IS the bare string — unlike `md-search`,
+  /* `awc-text-field`'s `mdInput` detail IS the bare string — unlike `awc-search`,
      which carries `{ value }`. Two different components, two different shapes;
      assuming one from the other has cost this repo two silent bugs, one of
      which blanked a field and one of which set a filter to an object. */
@@ -132,7 +132,7 @@ export function CreateScreen() {
             `active-index` is not a prop at all, so the stepper was running
             uncontrolled while this file believed it was driving it.
           */}
-          <md-stepper
+          <awc-stepper
             ref={stepperRef}
             mode="linear"
             active={step}
@@ -149,7 +149,7 @@ export function CreateScreen() {
             finish-label={t('social.stepper.finish')}
           >
             {/* ---------------------------------------------------- step 1 */}
-            <md-step label={t('social.panel.media')} icon="image" completed={media !== null || undefined}>
+            <awc-step label={t('social.panel.media')} icon="image" completed={media !== null || undefined}>
               <p className="muted">{t('social.hint.pickPicture')}</p>
               <ul className="composer__library">
                 {library.map((item) => (
@@ -167,15 +167,15 @@ export function CreateScreen() {
                   </li>
                 ))}
               </ul>
-            </md-step>
+            </awc-step>
 
             {/* ---------------------------------------------------- step 2 */}
-            <md-step
+            <awc-step
               label={t('social.panel.caption')}
               icon="edit"
               completed={caption.trim() !== '' || undefined}
             >
-              <md-text-field
+              <awc-text-field
                 ref={captionRef}
                 label={t('social.panel.caption')}
                 value={caption}
@@ -188,10 +188,10 @@ export function CreateScreen() {
               <p className="muted composer__count">
                 {t('social.common.characters', { count: caption.length, max: CAPTION_MAX })}
               </p>
-            </md-step>
+            </awc-step>
 
             {/* ---------------------------------------------------- step 3 */}
-            <md-step label={t('social.panel.audience')} icon="visibility" completed>
+            <awc-step label={t('social.panel.audience')} icon="visibility" completed>
               {/*
                 A RADIO GROUP, NOT A SELECT. Four options, each of which needs a
                 sentence of explanation — a select shows one at a time and hides
@@ -201,7 +201,7 @@ export function CreateScreen() {
               <div className="composer__audience" role="radiogroup" aria-label={t('social.panel.audience')}>
                 {AUDIENCES.map((option) => (
                   <label key={option.value} className="composer__option" data-on={audience === option.value ? '' : undefined}>
-                    <md-radio
+                    <awc-radio
                       name="audience"
                       value={option.value}
                       checked={audience === option.value || undefined}
@@ -225,7 +225,7 @@ export function CreateScreen() {
               <p className="muted">{t('social.hint.tapToTag')}</p>
               <div className="facet-row">
                 {people.slice(0, 8).map((person) => (
-                  <md-chip
+                  <awc-chip
                     key={person.id}
                     variant="filter"
                     appearance="outlined"
@@ -241,12 +241,12 @@ export function CreateScreen() {
                   />
                 ))}
               </div>
-            </md-step>
+            </awc-step>
 
             {/* ---------------------------------------------------- step 4 */}
-            <md-step label={t('social.panel.preview')} icon="task_alt">
+            <awc-step label={t('social.panel.preview')} icon="task_alt">
               <div className="row">
-                <md-button
+                <awc-button
                   variant="filled"
                   icon="send"
                   onClick={() => {
@@ -255,13 +255,13 @@ export function CreateScreen() {
                   }}
                 >
                   {t('social.action.post')}
-                </md-button>
-                <md-button variant="text" onClick={reset}>
+                </awc-button>
+                <awc-button variant="text" onClick={reset}>
                   {t('social.action.cancel')}
-                </md-button>
+                </awc-button>
               </div>
-            </md-step>
-          </md-stepper>
+            </awc-step>
+          </awc-stepper>
         </div>
 
         {/*
@@ -284,7 +284,7 @@ export function CreateScreen() {
                     <PersonName person={viewer} />
                   </span>
                 </span>
-                <md-chip
+                <awc-chip
                   variant="assist"
                   appearance="outlined"
                   color="secondary"

@@ -1,7 +1,7 @@
 import type { Entry } from '../index';
 
 /** Split Button demo strings — only genuine VISIBLE `label` / menu-item content
- *  an end-user reads: the primary "Create" action and its md-menu items, plus the
+ *  an end-user reads: the primary "Create" action and its awc-menu items, plus the
  *  full-width responsive labels (Upload / Save changes / Save and continue…) and
  *  the custom-CSS "Like" button. Per the established convention (see MdFab /
  *  MdIconButton / MdButtonGroup): the generic placeholder `label="Label"` filler,

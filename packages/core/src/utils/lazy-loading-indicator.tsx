@@ -1,11 +1,11 @@
 import { FunctionalComponent, h } from '@stencil/core';
 
 /**
- * Lazily registered <md-loading-indicator> for host components.
+ * Lazily registered <awc-loading-indicator> for host components.
  *
- * A literal `<md-loading-indicator>` JSX tag makes the Stencil compiler add
+ * A literal `<awc-loading-indicator>` JSX tag makes the Stencil compiler add
  * the spinner to the consumer's STATIC dependency graph, so every app using
- * md-button/md-select/... shipped its ~3 kB gz eagerly even though the tag
+ * awc-button/awc-select/... shipped its ~3 kB gz eagerly even though the tag
  * only renders while `loading`/`searching` is active. This wrapper renders
  * the tag through a computed string the compiler cannot trace, and registers
  * the element on first actual render via a dynamic import — the bundler emits
@@ -26,7 +26,7 @@ import { FunctionalComponent, h } from '@stencil/core';
  */
 
 // Computed, not a literal, so no compiler string-scan can re-add the edge.
-const TAG = 'md-loading-' + 'indicator';
+const TAG = 'awc-loading-' + 'indicator';
 
 let requested = false;
 
@@ -39,7 +39,7 @@ export function ensureLoadingIndicator(): void {
   if (!registry) return;
   requested = true;
   if (registry.get(TAG)) return;
-  import('../components/md-loading-indicator/md-loading-indicator').then(
+  import('../components/awc-loading-indicator/awc-loading-indicator').then(
     (m: Record<string, unknown>) => {
       if (registry.get(TAG)) return;
       const define = m.defineCustomElement;
@@ -60,7 +60,7 @@ export function ensureLoadingIndicator(): void {
 }
 
 /**
- * Drop-in replacement for a literal <md-loading-indicator> tag: forwards all
+ * Drop-in replacement for a literal <awc-loading-indicator> tag: forwards all
  * props/children and kicks off the lazy registration on first render.
  */
 export const LazyLoadingIndicator: FunctionalComponent<Record<string, unknown>> = (

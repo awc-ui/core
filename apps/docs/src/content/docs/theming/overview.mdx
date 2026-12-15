@@ -49,18 +49,18 @@ Override the primary color across your entire app:
 Override a specific component instance:
 
 ```html
-<md-button
+<awc-button
   variant="filled"
   style="--md-button-container-color: coral; --md-button-label-color: white;"
 >
   Custom Button
-</md-button>
+</awc-button>
 ```
 
 Style internal elements via CSS parts:
 
 ```css
-md-button::part(label) {
+awc-button::part(label) {
   text-transform: uppercase;
   letter-spacing: 1.5px;
 }

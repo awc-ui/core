@@ -2,7 +2,7 @@
 #nullable enable
 namespace Awc.Blazor.Components;
 
-/// <summary><c>md-date-picker</c> — a Material Design 3 date picker.</summary>
+/// <summary><c>awc-date-picker</c> — a Material Design 3 date picker.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// <para>The following Core members remain deferred:</para>
@@ -103,7 +103,7 @@ public sealed partial class MdDatePicker : global::Awc.Blazor.Components.MdInput
     [global::Microsoft.AspNetCore.Components.Parameter] public string EnterDatesLabel { get; set; } = "Enter dates";
 
     /// <summary>
-    /// Visual variant of the trigger <c>md-text-field</c> (<c>modal-input</c> and <c>docked</c>).
+    /// Visual variant of the trigger <c>awc-text-field</c> (<c>modal-input</c> and <c>docked</c>).
     /// Use <c>filled</c> with <c>--md-date-picker-field-container-color</c> for branded fills.
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdDatePickerFieldVariant FieldVariant { get; set; } = global::Awc.Blazor.Components.MdDatePickerFieldVariant.Outlined;
@@ -170,7 +170,7 @@ public sealed partial class MdDatePicker : global::Awc.Blazor.Components.MdInput
     /// <summary>
     /// Always occupy the supporting-text line, even when there is no message, so a
     /// validation error does not push the content below it down. Forwarded to the
-    /// embedded md-text-field. See that component for why it is opt-in.
+    /// embedded awc-text-field. See that component for why it is opt-in.
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool ReserveSupportingSpace { get; set; }
 
@@ -191,7 +191,7 @@ public sealed partial class MdDatePicker : global::Awc.Blazor.Components.MdInput
 
     /// <summary>
     /// <para>Localized constraint-validation message shown when <c>required</c> is unmet.</para>
-    /// <para>A prop rather than a hardcoded string, matching md-time-picker's
+    /// <para>A prop rather than a hardcoded string, matching awc-time-picker's
     /// <c>value-missing-label</c>: components stay i18n-engine-agnostic and the
     /// consumer localizes through its own dictionary. Native inputs get their
     /// message from the browser's locale for free; a form-associated custom
@@ -225,7 +225,7 @@ public sealed partial class MdDatePicker : global::Awc.Blazor.Components.MdInput
     public global::System.Threading.Tasks.Task ShowAsync(global::System.Threading.CancellationToken cancellationToken = default) =>
         CallVoidMethodAsync("show", NoMethodArgs, cancellationToken);
 
-    internal override string InteractiveOnlyTag => "md-date-picker";
+    internal override string InteractiveOnlyTag => "awc-date-picker";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json, bool error, string errorText)
     {
@@ -283,7 +283,7 @@ public sealed partial class MdDatePicker : global::Awc.Blazor.Components.MdInput
     };
 }
 
-/// <summary>The values Core accepts for the property <c>fieldVariant</c> of <c>md-date-picker</c>.</summary>
+/// <summary>The values Core accepts for the property <c>fieldVariant</c> of <c>awc-date-picker</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

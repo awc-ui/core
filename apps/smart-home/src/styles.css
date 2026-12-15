@@ -162,7 +162,7 @@ input {
   gap: 8px;
   min-block-size: 48px;
 }
-.account-content > md-tooltip {
+.account-content > awc-tooltip {
   flex: 0 0 auto;
 }
 .account-copy {
@@ -302,7 +302,7 @@ input {
   font-size: 14px;
   color: #e7e9f1;
 }
-.banner-content md-button {
+.banner-content awc-button {
   margin-block-start: 4px;
 }
 .quick-scenes {
@@ -381,7 +381,7 @@ input {
 .device-level {
   margin-block-start: 10px;
 }
-.device-level md-slider {
+.device-level awc-slider {
   inline-size: 100%;
   margin-block-start: 2px;
 }
@@ -389,7 +389,7 @@ input {
   min-block-size: 40px;
   padding-block-start: 9px;
 }
-.device-card md-divider {
+.device-card awc-divider {
   margin-block-start: 15px;
 }
 .device-offline .device-symbol {
@@ -416,12 +416,12 @@ input {
   justify-content: space-between;
   gap: 8px;
 }
-.climate-panel md-segmented-button-set {
+.climate-panel awc-segmented-button-set {
   display: flex;
   inline-size: 100%;
   margin-block-start: 7px;
 }
-.climate-panel md-segmented-button {
+.climate-panel awc-segmented-button {
   flex: 1;
   min-inline-size: 0;
 }
@@ -444,7 +444,7 @@ input {
   letter-spacing: 0;
   color: var(--md-sys-color-on-surface-variant);
 }
-.energy-summary md-button {
+.energy-summary awc-button {
   align-self: flex-start;
 }
 .activity-list {
@@ -526,7 +526,7 @@ input {
 .scene-detail .symbol {
   font-size: 19px;
 }
-.scene-card md-button {
+.scene-card awc-button {
   align-self: flex-start;
 }
 .scene-explanation,
@@ -577,7 +577,7 @@ input {
 .energy-layout .section-heading {
   flex-wrap: wrap;
 }
-.energy-layout md-bar-chart {
+.energy-layout awc-bar-chart {
   display: block;
   inline-size: 100%;
   min-inline-size: 0;
@@ -587,7 +587,7 @@ input {
   margin-block-start: 18px;
   font-size: 13px;
 }
-.room-energy md-meter {
+.room-energy awc-meter {
   margin-block-start: 12px;
   inline-size: 100%;
 }
@@ -628,7 +628,7 @@ input {
 .settings-content section h3 {
   margin-block-end: 18px;
 }
-.settings-content md-color-picker {
+.settings-content awc-color-picker {
   inline-size: 100%;
 }
 .sheet-content .device-card {
@@ -640,12 +640,12 @@ input {
   gap: 20px;
   padding-block: 8px;
 }
-.form-stack md-text-field,
-.form-stack md-select,
-.form-stack md-time-picker {
+.form-stack awc-text-field,
+.form-stack awc-select,
+.form-stack awc-time-picker {
   inline-size: 100%;
 }
-.form-stack md-time-picker::part(trigger) {
+.form-stack awc-time-picker::part(trigger) {
   inline-size: 100%;
   min-inline-size: 0;
 }
@@ -839,7 +839,7 @@ input {
   .routine-copy {
     flex-basis: calc(100% - 72px);
   }
-  .routine-card md-button {
+  .routine-card awc-button {
     margin-inline-start: auto;
   }
   .routine-intro h2 {
@@ -849,7 +849,7 @@ input {
     align-items: flex-start;
     flex-direction: column;
   }
-  .page-heading > md-button {
+  .page-heading > awc-button {
     flex-shrink: 0;
   }
 }
@@ -877,14 +877,14 @@ input {
   .scene-card {
     --md-card-padding: 24px;
   }
-  .page-heading:has(> md-button) {
+  .page-heading:has(> awc-button) {
     flex-direction: column;
     gap: 16px;
   }
   .home-location > .symbol {
     display: none;
   }
-  .home-appbar md-avatar {
+  .home-appbar awc-avatar {
     display: none;
   }
 }

@@ -3,14 +3,14 @@ import { parse } from 'parse5';
 
 // Independent inventory of the roots rendered by PackedCatalog.razor.in.
 export const shellCounts = {
-  'md-text-field': 1, 'md-checkbox': 1, 'md-select': 1, 'md-button': 2,
-  'md-fab': 1, 'md-switch': 1, 'md-segmented-button-set': 1, 'md-search': 1,
-  'md-number-field': 1, 'md-date-picker': 1, 'md-accordion': 1,
-  'md-navigation-bar': 1, 'md-dialog': 1, 'md-menu': 1, 'md-snackbar': 1,
-  'md-avatar': 1, 'md-divider': 1, 'md-meter': 1, 'md-status-dot': 1,
-  'md-table': 1, 'md-sparkline': 1, 'md-organization-chart': 1,
+  'awc-text-field': 1, 'awc-checkbox': 1, 'awc-select': 1, 'awc-button': 2,
+  'awc-fab': 1, 'awc-switch': 1, 'awc-segmented-button-set': 1, 'awc-search': 1,
+  'awc-number-field': 1, 'awc-date-picker': 1, 'awc-accordion': 1,
+  'awc-navigation-bar': 1, 'awc-dialog': 1, 'awc-menu': 1, 'awc-snackbar': 1,
+  'awc-avatar': 1, 'awc-divider': 1, 'awc-meter': 1, 'awc-status-dot': 1,
+  'awc-table': 1, 'awc-sparkline': 1, 'awc-organization-chart': 1,
 };
-export const hiddenInitially = ['md-dialog', 'md-menu', 'md-snackbar'];
+export const hiddenInitially = ['awc-dialog', 'awc-menu', 'awc-snackbar'];
 
 const attribute = (node, name) => node.attrs?.find(attr => attr.name === name)?.value;
 const children = node => node.content?.childNodes ?? node.childNodes ?? [];
@@ -45,8 +45,8 @@ export function inspectPrerenderHtml(html) {
     const templates = children(host).filter(child => child.tagName === 'template' && attribute(child, 'shadowrootmode') === 'open');
     // The existing baseline SSR provider deliberately falls back for Submit.
     // Permit only this named fixture; every other root still requires Core DSD.
-    if (tag === 'md-button' && templates.length === 0) {
-      const placeholders = children(host).filter(node => attribute(node, 'data-awc-browser-placeholder') === 'md-button');
+    if (tag === 'awc-button' && templates.length === 0) {
+      const placeholders = children(host).filter(node => attribute(node, 'data-awc-browser-placeholder') === 'awc-button');
       assert.equal(placeholders.length, 1, 'Submit fallback must contain its visible readout');
       assert.equal(textContent(placeholders[0]).trim(), 'Save delivery', 'Only the Submit fixture may use baseline fallback');
       assert.equal(attribute(placeholders[0], 'aria-busy'), 'true');
@@ -56,7 +56,7 @@ export function inspectPrerenderHtml(html) {
     }
     assert.equal(templates.length, 1, `${tag}: missing direct declarative shadow root`);
     const elements = descendants(templates[0]).filter(node => node.tagName && !['style', 'script', 'link', 'template'].includes(node.tagName));
-    if (tag === 'md-status-dot') {
+    if (tag === 'awc-status-dot') {
       // Core paints this labelled primitive directly on its host; its DSD is CSS-only.
       assert.equal(attribute(host, 'role'), 'img');
       assert.equal(attribute(host, 'aria-label'), 'Delivery service online');
@@ -70,27 +70,27 @@ export function inspectPrerenderHtml(html) {
   assert.deepEqual(actual, shellCounts, 'The initial HTML must contain every catalog root');
   assert.equal(evidence.filter(row => row.markup === 'baseline-submit-readout').length, 1, 'Exactly the baseline Submit fixture uses its documented readout');
   for (const [tag, childTag, count] of [
-    ['md-select', 'md-select-option', 2], ['md-segmented-button-set', 'md-segmented-button', 2],
-    ['md-accordion', 'md-accordion-item', 1], ['md-navigation-bar', 'md-navigation-tab', 2],
-    ['md-menu', 'md-menu-item', 1], ['md-table', 'md-table-row', 3],
-    ['md-table', 'md-table-cell', 3], ['md-table', 'md-table-sort-label', 1],
+    ['awc-select', 'awc-select-option', 2], ['awc-segmented-button-set', 'awc-segmented-button', 2],
+    ['awc-accordion', 'awc-accordion-item', 1], ['awc-navigation-bar', 'awc-navigation-tab', 2],
+    ['awc-menu', 'awc-menu-item', 1], ['awc-table', 'awc-table-row', 3],
+    ['awc-table', 'awc-table-cell', 3], ['awc-table', 'awc-table-sort-label', 1],
   ]) {
     assert.equal(descendants(hosts.get(tag)).filter(node => node.tagName === childTag).length, count,
       `${tag}: incomplete initial ${childTag} declarations`);
   }
   for (const [tag, expected] of [
-    ['md-text-field', 'Initial'], ['md-number-field', '1.5'], ['md-date-picker', '28.02.2024'],
+    ['awc-text-field', 'Initial'], ['awc-number-field', '1.5'], ['awc-date-picker', '28.02.2024'],
   ]) {
     assert.ok(descendants(hosts.get(tag)).some(node => node.tagName === 'input' && attribute(node, 'value') === expected),
       `${tag}: missing initial native input value ${expected}`);
   }
   for (const [tag, labels] of [
-    ['md-fab', ['Create delivery']], ['md-segmented-button-set', ['List view', 'Grid view']],
-    ['md-accordion', ['Delivery details', 'Packed catalog details']],
-    ['md-navigation-bar', ['Delivery overview', 'Delivery history']],
-    ['md-dialog', ['Delivery dialog', 'Review the delivery']], ['md-menu', ['Archive delivery']],
-    ['md-snackbar', ['Delivery archived', 'Undo delivery']], ['md-table', ['Delivery project', 'Beta', 'Alpha']],
-    ['md-organization-chart', ['Delivery director', 'Delivery analyst']],
+    ['awc-fab', ['Create delivery']], ['awc-segmented-button-set', ['List view', 'Grid view']],
+    ['awc-accordion', ['Delivery details', 'Packed catalog details']],
+    ['awc-navigation-bar', ['Delivery overview', 'Delivery history']],
+    ['awc-dialog', ['Delivery dialog', 'Review the delivery']], ['awc-menu', ['Archive delivery']],
+    ['awc-snackbar', ['Delivery archived', 'Undo delivery']], ['awc-table', ['Delivery project', 'Beta', 'Alpha']],
+    ['awc-organization-chart', ['Delivery director', 'Delivery analyst']],
   ]) {
     const text = textContent(hosts.get(tag)).replace(/\s+/g, ' ');
     for (const label of labels) assert.ok(text.includes(label), `${tag}: missing initial content ${label}`);

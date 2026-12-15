@@ -11,7 +11,7 @@
  * `BASE_PATH` themselves, exactly as Nuxt's `<NuxtLink>` prefixed `app.baseURL`
  * in the twin next door. Passing an already-prefixed path would double the
  * segment. Use `withBase()` for raw `href` attributes on custom elements
- * (`md-button`, `md-breadcrumb-item`), where nothing prefixes anything for us.
+ * (`awc-button`, `awc-breadcrumb-item`), where nothing prefixes anything for us.
  *
  * WHY THIS CALLS `createRoutes()` AND RE-EXPORTS `FRAMEWORKS` rather than
  * spelling either out: `vue` is already a member of the kit's `Framework` union

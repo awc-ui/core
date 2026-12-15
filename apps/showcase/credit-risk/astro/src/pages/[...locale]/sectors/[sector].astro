@@ -42,13 +42,13 @@ const share = sector.portfolioShare;
     crumbs={[{ label: t('nav.overview'), href: route.overview() }, { label: t(sector.nameKey) }]}
   >
     <Fragment slot="aside">
-      <md-chip
+      <awc-chip
         variant="assist"
         appearance="filled"
         color={share > CONCENTRATION_CAP ? 'error' : 'secondary'}
         icon="donut_large"
         label={`${t('table.share')} ${t.formatPercent(share, { maximumFractionDigits: 1 })}`}
-      ></md-chip>
+      ></awc-chip>
     </Fragment>
 
     <SectorScreen locale={locale} sector={sector} />

@@ -113,8 +113,8 @@ const clear = () => {
       header carries the count so a filtered list never looks like the whole
       one.
     -->
-    <md-accordion v-if="phone" variant="outlined" heading-level="2">
-      <md-accordion-item
+    <awc-accordion v-if="phone" variant="outlined" heading-level="2">
+      <awc-accordion-item
         :headline="t('banking.action.filter')"
         icon="filter_list"
         :supporting-text="activeCount > 0 ? t('banking.common.showing', { shown: rows.length, total }) : undefined"
@@ -135,8 +135,8 @@ const clear = () => {
           :filtered="filtered"
           @clear="clear"
         />
-      </md-accordion-item>
-    </md-accordion>
+      </awc-accordion-item>
+    </awc-accordion>
 
     <Panel v-else :title="t('banking.action.filter')">
       <TransactionsFilters
@@ -164,13 +164,13 @@ const clear = () => {
           <span><DateText :value="day.date" format="long" /></span>
           <Flow :value="day.netEur" />
         </div>
-        <md-list
+        <awc-list
           :label="t.formatDate(day.date, 'long')"
           interaction-mode="multi-action"
           list-style="segmented"
         >
           <StatementRow v-for="txn in day.rows" :key="txn.id" :txn="txn" :show-date="false" />
-        </md-list>
+        </awc-list>
       </div>
     </Panel>
   </Screen>

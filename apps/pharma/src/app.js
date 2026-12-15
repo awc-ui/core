@@ -44,7 +44,7 @@ const ready = async (element) => {
 async function readyTree(root) {
   await Promise.all(
     [...root.querySelectorAll("*")]
-      .filter((el) => el.localName.startsWith("md-"))
+      .filter((el) => el.localName.startsWith("awc-"))
       .map(ready),
   );
 }
@@ -56,7 +56,7 @@ async function toast(message) {
   await bar.show();
 }
 const loadingView = () =>
-  `<div aria-busy="true"><p class="eyebrow">Preparing your research workspace</p><md-skeleton width="280px" height="44px" aria-label="Loading laboratory records"></md-skeleton><div class="loading-grid">${Array.from({ length: 4 }, () => '<md-skeleton variant="rounded" height="150px" announce="false"></md-skeleton>').join("")}</div><md-skeleton variant="rounded" full-width height="350px" announce="false"></md-skeleton></div>`;
+  `<div aria-busy="true"><p class="eyebrow">Preparing your research workspace</p><awc-skeleton width="280px" height="44px" aria-label="Loading laboratory records"></awc-skeleton><div class="loading-grid">${Array.from({ length: 4 }, () => '<awc-skeleton variant="rounded" height="150px" announce="false"></awc-skeleton>').join("")}</div><awc-skeleton variant="rounded" full-width height="350px" announce="false"></awc-skeleton></div>`;
 function initials(name) {
   return name
     .trim()
@@ -149,7 +149,7 @@ function wireView(main) {
     });
   }
   main
-    .querySelector("md-table-pagination")
+    .querySelector("awc-table-pagination")
     ?.addEventListener("mdPageChange", (event) => {
       filters = { ...filters, page: event.detail.page };
       updateRunResults(main);
@@ -181,14 +181,14 @@ function syncRail() {
 async function mountWorkspace(profile) {
   session = profile;
   auth?.dispose();
-  app.innerHTML = `<div class="app-shell"><md-navigation-rail id="rail" variant="${prefs.expanded ? "expanded" : "standard"}" expandable full-height label-visibility="${prefs.expanded ? "all" : "none"}" toggle-label="Expand or collapse navigation" label="Vela workspace navigation" active-index="0">
+  app.innerHTML = `<div class="app-shell"><awc-navigation-rail id="rail" variant="${prefs.expanded ? "expanded" : "standard"}" expandable full-height label-visibility="${prefs.expanded ? "all" : "none"}" toggle-label="Expand or collapse navigation" label="Vela workspace navigation" active-index="0">
     <span slot="logo" class="brand-mark" aria-label="Vela">v</span>
     <div slot="logo-expanded" class="brand-full"><span class="brand-word">vela</span><span class="brand-caption">Research operations</span></div>
-    ${destinations.map(([key, label, icon]) => `<md-navigation-rail-tab value="${key}" href="#/${key}" label="${label}" icon="${icon}"></md-navigation-rail-tab>`).join("")}
-    <md-icon-button slot="footer-leading" size="xs" aria-label="Your account" data-action="account"><md-avatar initials="${escape(initials(session.name))}" size="32"></md-avatar></md-icon-button>
-    <div slot="footer-content" class="rail-account"><div class="rail-account-copy"><strong>${escape(session.name)}</strong><span>${escape(session.role)}</span></div><md-tooltip text="Sign out"><md-icon-button size="xs" icon="logout" aria-label="Sign out" data-action="sign-out"></md-icon-button></md-tooltip></div>
-  </md-navigation-rail><div class="workspace"><md-app-bar id="appbar"><div slot="headline" class="bar-headline"><span class="icon" aria-hidden="true">biotech</span> Vela laboratories <small>Research workspace</small></div><md-tooltip slot="trailing" text="Make it yours"><md-icon-button icon="tune" aria-label="Make it yours" data-action="settings"></md-icon-button></md-tooltip><md-tooltip slot="trailing" text="Your account"><md-icon-button class="account-button" aria-label="Your account" data-action="account"><md-avatar initials="${escape(initials(session.name))}" size="36"></md-avatar></md-icon-button></md-tooltip></md-app-bar><main id="main" tabindex="-1">${loadingView()}</main><footer class="workspace-footer"><span>Vela · Pharmaceutical research &nbsp; / &nbsp; Fictional demonstration data</span><span><a href="#/overview">Overview</a> &nbsp; · &nbsp; <a href="#/team">Research team</a> &nbsp; · &nbsp; Built with awc-ui</span></footer></div>
-  <md-navigation-bar class="mobile-navigation" id="mobile-nav" aria-label="Vela mobile navigation" active-index="0">${mobileDestinations.map(([, label, icon]) => `<md-navigation-tab label="${label === "Review queue" ? "Reviews" : label}" icon="${icon}" active-icon="${icon}"></md-navigation-tab>`).join("")}</md-navigation-bar></div>`;
+    ${destinations.map(([key, label, icon]) => `<awc-navigation-rail-tab value="${key}" href="#/${key}" label="${label}" icon="${icon}"></awc-navigation-rail-tab>`).join("")}
+    <awc-icon-button slot="footer-leading" size="xs" aria-label="Your account" data-action="account"><awc-avatar initials="${escape(initials(session.name))}" size="32"></awc-avatar></awc-icon-button>
+    <div slot="footer-content" class="rail-account"><div class="rail-account-copy"><strong>${escape(session.name)}</strong><span>${escape(session.role)}</span></div><awc-tooltip text="Sign out"><awc-icon-button size="xs" icon="logout" aria-label="Sign out" data-action="sign-out"></awc-icon-button></awc-tooltip></div>
+  </awc-navigation-rail><div class="workspace"><awc-app-bar id="appbar"><div slot="headline" class="bar-headline"><span class="icon" aria-hidden="true">biotech</span> Vela laboratories <small>Research workspace</small></div><awc-tooltip slot="trailing" text="Make it yours"><awc-icon-button icon="tune" aria-label="Make it yours" data-action="settings"></awc-icon-button></awc-tooltip><awc-tooltip slot="trailing" text="Your account"><awc-icon-button class="account-button" aria-label="Your account" data-action="account"><awc-avatar initials="${escape(initials(session.name))}" size="36"></awc-avatar></awc-icon-button></awc-tooltip></awc-app-bar><main id="main" tabindex="-1">${loadingView()}</main><footer class="workspace-footer"><span>Vela · Pharmaceutical research &nbsp; / &nbsp; Fictional demonstration data</span><span><a href="#/overview">Overview</a> &nbsp; · &nbsp; <a href="#/team">Research team</a> &nbsp; · &nbsp; Built with awc-ui</span></footer></div>
+  <awc-navigation-bar class="mobile-navigation" id="mobile-nav" aria-label="Vela mobile navigation" active-index="0">${mobileDestinations.map(([, label, icon]) => `<awc-navigation-tab label="${label === "Review queue" ? "Reviews" : label}" icon="${icon}" active-icon="${icon}"></awc-navigation-tab>`).join("")}</awc-navigation-bar></div>`;
   await readyTree(app);
   const rail = document.getElementById("rail");
   rail.addEventListener("mdTabChange", (event) => navigate(event.detail.value));

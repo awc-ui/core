@@ -36,7 +36,7 @@
 .appearance-choices {
   inline-size: 100%;
 }
-.appearance-sheet md-color-picker {
+.appearance-sheet awc-color-picker {
   --md-color-picker-width: 100%;
   --md-color-picker-plate-height: 7rem;
   --md-color-picker-radius: var(--md-sys-shape-corner-medium);
@@ -50,7 +50,7 @@
   gap: 1rem;
   margin-block: 1.5rem;
 }
-.appearance-direction md-switch {
+.appearance-direction awc-switch {
   flex-shrink: 0;
 }
 .appearance-direction p {

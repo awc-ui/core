@@ -1,8 +1,8 @@
 import SwiftUI
 import QuartzCore
 
-// md-table family public methods on native: md-table (getSelection, selectAll, deselectAll, toggleSelectAll, setSort,
-// pinColumn, setColumnVisibility, animateNextChange), md-table-row (toggle) and md-table-pagination (goToPage,
+// awc-table family public methods on native: awc-table (getSelection, selectAll, deselectAll, toggleSelectAll, setSort,
+// pinColumn, setColumnVisibility, animateNextChange), awc-table-row (toggle) and awc-table-pagination (goToPage,
 // setRowsPerPage). Controllers attach by node id, like AWCListController.
 
 /// The live table a controller drives (closures refreshed on every render, so they see the current rows).
@@ -17,7 +17,7 @@ final class AWCTableHandle {
     var toggleRow: (String) -> Void = { _ in }
 }
 
-/// Native counterpart of md-table's methods.
+/// Native counterpart of awc-table's methods.
 public final class AWCTableController {
     var handle: AWCTableHandle?
     public init() {}
@@ -37,7 +37,7 @@ public final class AWCTableController {
     @discardableResult public func setColumnVisibility(_ column: Int, _ visible: Bool) -> Bool { handle?.setColumnVisibility(column, visible) ?? true }
     /// Glides the rows through the next order change (FLIP), as sort and pagination events do.
     public func animateNextChange() { handle?.animateNextChange() }
-    /// md-table-row `toggle()` for the row with node id `row`.
+    /// awc-table-row `toggle()` for the row with node id `row`.
     public func toggleRow(_ row: String) { handle?.toggleRow(row) }
 }
 
@@ -46,7 +46,7 @@ final class AWCTablePaginationHandle {
     var setRowsPerPage: (Int) -> Void = { _ in }
     var state: () -> (page: Int, rowsPerPage: Int) = { (0, 10) }
 }
-/// Native counterpart of md-table-pagination's methods.
+/// Native counterpart of awc-table-pagination's methods.
 public final class AWCTablePaginationController {
     var handle: AWCTablePaginationHandle?
     public init() {}
@@ -76,13 +76,13 @@ private struct AWCTablePaginationControllerModifier: ViewModifier {
     func body(content: Content) -> some View { var c = inherited; c[id] = controller; return content.environment(\.awcTablePaginationControllers, c) }
 }
 public extension View {
-    /// Attach a controller to the md-table with node id `id` rendered inside this view.
+    /// Attach a controller to the awc-table with node id `id` rendered inside this view.
     func awcTableController(_ controller: AWCTableController, for id: String) -> some View { modifier(AWCTableControllerModifier(id: id, controller: controller)) }
-    /// Attach a controller to the md-table-pagination with node id `id` rendered inside this view.
+    /// Attach a controller to the awc-table-pagination with node id `id` rendered inside this view.
     func awcTablePaginationController(_ controller: AWCTablePaginationController, for id: String) -> some View { modifier(AWCTablePaginationControllerModifier(id: id, controller: controller)) }
 }
 
-// MARK: Column pinning / visibility (md-table.tsx ensurePinBase / applyPinLayout)
+// MARK: Column pinning / visibility (awc-table.tsx ensurePinBase / applyPinLayout)
 
 /// Pin base: the ORIGINAL tracks of an explicit template (no repeat()), one cell per column in every row, no colspans.
 /// Pins seed from the head row's `sticky` cells; display order = start pins, the rest, end pins; hidden columns drop out.
@@ -122,7 +122,7 @@ struct AWCTablePinLayout: Equatable {
     }
 }
 
-// MARK: Keyboard scrolling of a frozen body (md-table.tsx onBodyKeyDown + the browser's native keys)
+// MARK: Keyboard scrolling of a frozen body (awc-table.tsx onBodyKeyDown + the browser's native keys)
 
 extension AWCTableScrollController {
     /// Current logical offsets and the scrollable ranges.
@@ -202,7 +202,7 @@ struct AWCTableBodyKeys {
         func now(_ x: Double?, _ y: Double?) { MainActor.assumeIsolated { _ = controller.scroll(x: x, y: y) } }
         func smooth(_ y: Double) { MainActor.assumeIsolated { _ = controller.animate(x: nil, y: y) } }
         switch key {
-        // md-table.tsx onBodyKeyDown: ArrowRight is dx = isRtl ? -48 : 48 on scrollLeft, i.e. 48 toward the inline end in both
+        // awc-table.tsx onBodyKeyDown: ArrowRight is dx = isRtl ? -48 : 48 on scrollLeft, i.e. 48 toward the inline end in both
         // directions (RTL scrollLeft runs negative from the inline start).
         case "ArrowRight": guard p.maxX > 0 else { return false }; now(p.x + 48, nil); return true
         case "ArrowLeft": guard p.maxX > 0 else { return false }; now(p.x - 48, nil); return true
@@ -248,7 +248,7 @@ extension EnvironmentValues {
     var awcTableMotionRecorder: AWCTableMotionRecorder? { get { self[AWCTableMotionRecorderKey.self] } set { self[AWCTableMotionRecorderKey.self] = newValue } }
 }
 public extension View {
-    /// Installs a motion recorder for the md-table family inside this view.
+    /// Installs a motion recorder for the awc-table family inside this view.
     func awcTableMotionRecorder(_ recorder: AWCTableMotionRecorder?) -> some View { environment(\.awcTableMotionRecorder, recorder) }
 }
 extension View {

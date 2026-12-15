@@ -90,7 +90,7 @@ public sealed partial class MdBadge : global::Awc.Blazor.Components.MdComponentB
     };
 }
 
-/// <summary>The values Core accepts for the property <c>shape</c> of <c>md-badge</c>.</summary>
+/// <summary>The values Core accepts for the property <c>shape</c> of <c>awc-badge</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -103,7 +103,7 @@ public enum MdBadgeShape
     Rect,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-badge</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-badge</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

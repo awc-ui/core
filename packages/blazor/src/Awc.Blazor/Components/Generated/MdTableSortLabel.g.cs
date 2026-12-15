@@ -14,7 +14,7 @@ namespace Awc.Blazor.Components;
 public sealed partial class MdTableSortLabel : global::Microsoft.AspNetCore.Components.ComponentBase
 {
     /// <summary>
-    /// Column id — matched against the <c>&lt;md-table&gt;</c>'s <c>sort-by</c> value.
+    /// Column id — matched against the <c>&lt;awc-table&gt;</c>'s <c>sort-by</c> value.
     /// Required.
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string Column { get; set; } = "";
@@ -93,7 +93,7 @@ public sealed partial class MdTableSortLabel : global::Microsoft.AspNetCore.Comp
     };
 }
 
-/// <summary>The values Core accepts for the property <c>defaultOrder</c> of <c>md-table-sort-label</c>.</summary>
+/// <summary>The values Core accepts for the property <c>defaultOrder</c> of <c>awc-table-sort-label</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -106,7 +106,7 @@ public enum MdTableSortLabelDefaultOrder
     Desc,
 }
 
-/// <summary>The values Core accepts for the property <c>iconPosition</c> of <c>md-table-sort-label</c>.</summary>
+/// <summary>The values Core accepts for the property <c>iconPosition</c> of <c>awc-table-sort-label</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -119,7 +119,7 @@ public enum MdTableSortLabelIconPosition
     Start,
 }
 
-/// <summary>The values Core accepts for the property <c>inactiveIcon</c> of <c>md-table-sort-label</c>.</summary>
+/// <summary>The values Core accepts for the property <c>inactiveIcon</c> of <c>awc-table-sort-label</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

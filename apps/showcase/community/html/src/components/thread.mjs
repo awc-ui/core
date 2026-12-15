@@ -128,21 +128,21 @@ export function commentThread(t, locale, postId) {
       <!-- OUTLINED and auto-grow: a filled field reserves 28px above the
            textarea for its label and 8px below, which on a one-row box puts the
            label near the bottom under a strip of nothing. -->
-      <md-text-field${attrs({
+      <awc-text-field${attrs({
         class: 'comment-draft',
         variant: 'outlined',
         label: t('community.action.comment'),
         multiline: 'auto-grow',
         rows: '1',
         'full-width': true,
-      })}></md-text-field>
-      <md-button${attrs({
+      })}></awc-text-field>
+      <awc-button${attrs({
         class: 'comment-post',
         variant: 'filled',
         icon: 'send',
         'soft-disabled': true,
         'data-msg': t('community.msg.commentPosted'),
-      })}>${t('community.action.post')}</md-button>
+      })}>${t('community.action.post')}</awc-button>
     </div>
   </div>`;
 }

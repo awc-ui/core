@@ -140,7 +140,7 @@ watchLifecycle(
       previousFocus.value = null;
       // A chosen command may open another dialog in this same render. Let it
       // own focus; otherwise return to the still-connected palette trigger.
-      if (target?.isConnected && !document.querySelector("md-dialog[open]"))
+      if (target?.isConnected && !document.querySelector("awc-dialog[open]"))
         target.focus({ preventScroll: true });
       return;
     }
@@ -269,7 +269,7 @@ watch(
 </script>
 <template>
   <template v-if="open"
-    ><md-dialog
+    ><awc-dialog
       :locale="t.locale"
       ref="dialog"
       class="pictor-command-dialog"
@@ -359,9 +359,9 @@ watch(
         ><span><kbd>Enter</kbd> {{ t("to open") }}</span
         ><span><kbd>Esc</kbd> {{ t("to close") }}</span>
       </div>
-    </md-dialog></template
+    </awc-dialog></template
   ><template v-else></template>
-  <md-snackbar
+  <awc-snackbar
     ref="snackbar"
     v-awc="{
       props: {
@@ -371,5 +371,5 @@ watch(
       },
       on: {},
     }"
-  ></md-snackbar>
+  ></awc-snackbar>
 </template>

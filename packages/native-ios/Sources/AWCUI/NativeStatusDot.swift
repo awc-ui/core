@@ -206,7 +206,7 @@ struct AWCNativeStatusDotView: View {
                     AccessibilityNotification.Announcement(announcement).post()
                 }
             }
-            .awcInspect(nodeID: nodeID, name: "md-status-dot") { _ in
+            .awcInspect(nodeID: nodeID, name: "awc-status-dot") { _ in
                 ["padding": [0,0,0,0], "margin": [0,0,0,0], "border": [0,0,0,0],
                  "direction": .string(resolvedDirection == .rightToLeft ? "rtl" : "ltr"),
                  "display": "SwiftUI Circle", "outlineWidth": .number(m.outlineWidth)]

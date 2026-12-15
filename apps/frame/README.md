@@ -24,7 +24,7 @@ The preview server binds to loopback only. The root redirects to `/html/`; `/rea
 
 ## Framework switching and documentation
 
-Use the **Framework** select beside the logo. It uses `md-select` and `md-select-option`, keeps the hash route and URL query, and navigates within the same origin. Likes, saves, themes, comments, subscriptions, and IndexedDB video files therefore remain available across frameworks. Playback starts paused when another framework loads; the current playback time is not transferred.
+Use the **Framework** select beside the logo. It uses `awc-select` and `awc-select-option`, keeps the hash route and URL query, and navigates within the same origin. Likes, saves, themes, comments, subscriptions, and IndexedDB video files therefore remain available across frameworks. Playback starts paused when another framework loads; the current playback time is not transferred.
 
 The four framework hosts compile actual AWC shell elements with JSX, Vue/Svelte templates, or an Angular standalone component. Their mount and destroy hooks attach and dispose the shared controller. The feed, watch-page rendering, AWC events, media controller, and storage are shared JavaScript, rather than independently rewritten route views. No build embeds another in an iframe.
 
@@ -55,7 +55,7 @@ Cached covers appear immediately; failures remove the skeleton and show the
 existing fallback. One startup region announces loading, while decorative
 skeletons stay silent. A failed startup offers a reload instead of staying busy.
 
-Import and clipboard actions use `md-button loading` with an AWC circular
+Import and clipboard actions use `awc-button loading` with an AWC circular
 progress indicator in the library’s `loader` slot. A shared linear indicator
 tracks pending actions, and the import dialog explains that storage happens in
 this browser. Duplicate submissions are blocked, errors restore the controls,
@@ -69,14 +69,14 @@ percentages. The skeleton component handles the OS reduced-motion preference.
 
 | Purpose | AWC UI components |
 | --- | --- |
-| Shell and navigation | `md-app-bar`, `md-navigation-rail`, `md-navigation-rail-tab`, `md-navigation-bar`, `md-navigation-tab`, `md-select`, `md-select-option` |
-| Discovery | `md-search`, `md-list`, `md-list-item`, `md-chip`, `md-card`, `md-avatar` |
-| Actions | `md-button`, `md-icon-button`, `md-tooltip`, `md-menu`, `md-menu-item` |
-| Video controls | `md-toolbar`, `md-slider`, `md-progress-indicator`, plus the shared icon buttons, tooltips, and radio menu items |
-| Preferences | `md-side-sheet`, `md-switch`, `md-segmented-button-set`, `md-segmented-button` |
-| Forms and feedback | `md-dialog`, `md-text-field`, `md-snackbar`, `md-divider`, `md-skeleton` |
+| Shell and navigation | `awc-app-bar`, `awc-navigation-rail`, `awc-navigation-rail-tab`, `awc-navigation-bar`, `awc-navigation-tab`, `awc-select`, `awc-select-option` |
+| Discovery | `awc-search`, `awc-list`, `awc-list-item`, `awc-chip`, `awc-card`, `awc-avatar` |
+| Actions | `awc-button`, `awc-icon-button`, `awc-tooltip`, `awc-menu`, `awc-menu-item` |
+| Video controls | `awc-toolbar`, `awc-slider`, `awc-progress-indicator`, plus the shared icon buttons, tooltips, and radio menu items |
+| Preferences | `awc-side-sheet`, `awc-switch`, `awc-segmented-button-set`, `awc-segmented-button` |
+| Forms and feedback | `awc-dialog`, `awc-text-field`, `awc-snackbar`, `awc-divider`, `awc-skeleton` |
 
-The app uses documented `md*` events, public CSS properties, and exposed parts. Theme palettes come from `@awc-ui/theme`; the neutral surface roles are overridden in `styles.css`. Creator lists, comments, and preference rows use `md-list` / `md-list-item`; the import area uses `md-card`. The search component owns its background and focus feedback inside the transparent app-bar search slot.
+The app uses documented `md*` events, public CSS properties, and exposed parts. Theme palettes come from `@awc-ui/theme`; the neutral surface roles are overridden in `styles.css`. Creator lists, comments, and preference rows use `awc-list` / `awc-list-item`; the import area uses `awc-card`. The search component owns its background and focus feedback inside the transparent app-bar search slot.
 
 Custom HTML/CSS is limited to content and page composition: the video grid, editorial thumbnails, typography, responsive placement, media-event wiring, and the native file input (AWC has no file picker). Every visible playback control uses AWC. The toolbar, sliders, menus, navigation, and cards keep their own keyboard behavior; the app doesn’t add a second focus trap. With focus in the player, K/Space play or pause, J/L seek ten seconds, M mutes, and F toggles fullscreen. Arrow keys adjust focused sliders or move among toolbar buttons. Unsupported fullscreen controls are hidden.
 

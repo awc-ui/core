@@ -19,7 +19,7 @@
  *
  * `auto-fit` rather than a fixed two-column rule: the ticket sits in the wide
  * half of a `.grid-wide` above 900px and full width below it, and at the narrow
- * end an `md-select` with a floating label needs ~230px before its label starts
+ * end an `awc-select` with a floating label needs ~230px before its label starts
  * truncating. `align-items: start` keeps a field with supporting text from
  * stretching its neighbour's outline to match.
  *
@@ -97,8 +97,8 @@
  * already has its own horizontal scroll port would produce a SECOND scrollbar,
  * on the document.
  */
-.trade-filters md-text-field,
-.trade-filters md-select {
+.trade-filters awc-text-field,
+.trade-filters awc-select {
   flex: 1 1 200px;
   min-inline-size: 170px;
   max-inline-size: 280px;
@@ -107,7 +107,7 @@
 /* ------------------------------------------------------------------- sheet */
 
 /*
- * The order-book sheet's facts row. `md-bottom-sheet` scrolls its own content,
+ * The order-book sheet's facts row. `awc-bottom-sheet` scrolls its own content,
  * so nothing here needs a height.
  */
 .trade-sheet__facts {

@@ -34,18 +34,18 @@ import { FactComponent } from '../components/bits.component';
   template: `
     <awc-shell [title]="t('screen.stress.title')" [subtitle]="t('screen.stress.subtitle')">
       <ng-container aside>
-        <md-segmented-button-set
+        <awc-segmented-button-set
           [attr.aria-label]="t('table.scenario')"
           (mdChange)="onScenarioChange($event)"
         >
           @for (s of scenarios; track s.id) {
-            <md-segmented-button
+            <awc-segmented-button
               [attr.value]="s.id"
               [attr.label]="t(s.nameKey)"
               [attr.selected]="s.id === 'adverse' ? '' : null"
-            ></md-segmented-button>
+            ></awc-segmented-button>
           }
-        </md-segmented-button-set>
+        </awc-segmented-button-set>
       </ng-container>
 
       <awc-panel [title]="t(scenario.nameKey)" [subtitle]="description">
@@ -119,7 +119,7 @@ import { FactComponent } from '../components/bits.component';
       <section class="grid-2">
         <awc-panel>
           <awc-chart
-            tag="md-bar-chart"
+            tag="awc-bar-chart"
             [series]="elSeries"
             [xAxis]="sectorAxis"
             [yAxis]="elAxis"
@@ -134,7 +134,7 @@ import { FactComponent } from '../components/bits.component';
 
         <awc-panel>
           <awc-chart
-            tag="md-bar-chart"
+            tag="awc-bar-chart"
             [series]="rwaSeries"
             [xAxis]="sectorAxis"
             [yAxis]="rwaAxis"
@@ -152,48 +152,48 @@ import { FactComponent } from '../components/bits.component';
         [title]="t('table.sector')"
         [subtitle]="t(scenario.nameKey) + ' · ' + t('scenario.vsBaseline')"
       >
-        <md-table-container variant="outlined">
-          <md-table
+        <awc-table-container variant="outlined">
+          <awc-table
             [attr.label]="t('screen.stress.title')"
             [attr.column-template]="columns"
             [attr.min-width]="minWidth"
             striped
           >
-            <md-table-head>
-              <md-table-row rowgroup="head">
-                <md-table-cell head scope="col">{{ t('table.sector') }}</md-table-cell>
-                <md-table-cell head scope="col" numeric>{{ t('table.ead') }}</md-table-cell>
-                <md-table-cell head scope="col" numeric>{{ t('table.pd') }}</md-table-cell>
-                <md-table-cell head scope="col" numeric>{{ t('table.lgd') }}</md-table-cell>
-                <md-table-cell head scope="col" numeric>{{
+            <awc-table-head>
+              <awc-table-row rowgroup="head">
+                <awc-table-cell head scope="col">{{ t('table.sector') }}</awc-table-cell>
+                <awc-table-cell head scope="col" numeric>{{ t('table.ead') }}</awc-table-cell>
+                <awc-table-cell head scope="col" numeric>{{ t('table.pd') }}</awc-table-cell>
+                <awc-table-cell head scope="col" numeric>{{ t('table.lgd') }}</awc-table-cell>
+                <awc-table-cell head scope="col" numeric>{{
                   t('table.expectedLoss')
-                }}</md-table-cell>
-                <md-table-cell head scope="col" numeric>{{ t('table.elDelta') }}</md-table-cell>
-                <md-table-cell head scope="col" numeric>{{ t('table.rwa') }}</md-table-cell>
-                <md-table-cell head scope="col" numeric>{{ t('table.rwaDelta') }}</md-table-cell>
-              </md-table-row>
-            </md-table-head>
-            <md-table-body>
+                }}</awc-table-cell>
+                <awc-table-cell head scope="col" numeric>{{ t('table.elDelta') }}</awc-table-cell>
+                <awc-table-cell head scope="col" numeric>{{ t('table.rwa') }}</awc-table-cell>
+                <awc-table-cell head scope="col" numeric>{{ t('table.rwaDelta') }}</awc-table-cell>
+              </awc-table-row>
+            </awc-table-head>
+            <awc-table-body>
               @for (row of scenario.bySector; track row.sectorId) {
-                <md-table-row [attr.value]="row.sectorId">
-                  <md-table-cell>
+                <awc-table-row [attr.value]="row.sectorId">
+                  <awc-table-cell>
                     <a class="drill" [routerLink]="appPath(route.sector(row.sectorId))">
                       {{ t('sector.' + row.sectorId) }}
                     </a>
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     {{ t.formatCurrency(row.ead, { notation: 'compact' }) }}
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     {{ t.formatPercent(row.weightedAvgPd, { maximumFractionDigits: 2 }) }}
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     {{ t.formatPercent(row.weightedAvgLgd, { maximumFractionDigits: 1 }) }}
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     {{ t.formatCurrency(row.expectedLoss, { notation: 'compact' }) }}
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     <span
                       [style.color]="row.expectedLossDelta > 0 ? 'var(--md-sys-color-error)' : null"
                     >
@@ -203,11 +203,11 @@ import { FactComponent } from '../components/bits.component';
                           : t.formatCurrency(row.expectedLossDelta, { notation: 'compact' })
                       }}
                     </span>
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     {{ t.formatCurrency(row.rwa, { notation: 'compact' }) }}
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     <span [style.color]="row.rwaDelta > 0 ? 'var(--md-sys-color-warning)' : null">
                       {{
                         row.rwaDelta === 0
@@ -215,12 +215,12 @@ import { FactComponent } from '../components/bits.component';
                           : t.formatCurrency(row.rwaDelta, { notation: 'compact' })
                       }}
                     </span>
-                  </md-table-cell>
-                </md-table-row>
+                  </awc-table-cell>
+                </awc-table-row>
               }
-            </md-table-body>
-          </md-table>
-        </md-table-container>
+            </awc-table-body>
+          </awc-table>
+        </awc-table-container>
       </awc-panel>
     </awc-shell>
   `,

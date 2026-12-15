@@ -5,7 +5,7 @@ import { JSDOM } from "jsdom";
 import { loadModules } from "./support/bundle.mjs";
 
 const { createMultiSelectLibrary } = await loadModules(["./client/src/multi-select-library.ts"]);
-const tag = "md-multi-select";
+const tag = "awc-multi-select";
 const id = "a".repeat(32);
 const channel = "b".repeat(32);
 const connected = JSON.stringify({ type: "connected", stateVersion: 1, environment: "Production", verbosity: "none" });
@@ -19,7 +19,7 @@ test("projects stale keys without replacing equal arrays and sends only native s
   t.after(() => window.close());
   window.customElements.define(tag, class extends window.HTMLElement { value = []; });
   const host = window.document.querySelector(tag);
-  const trigger = window.document.createElement("md-text-field");
+  const trigger = window.document.createElement("awc-text-field");
   trigger.setAttribute("part", "field");
   trigger.attachShadow({ mode: "open" }).append(window.document.createElement("input"));
   host.attachShadow({ mode: "open" }).append(trigger);

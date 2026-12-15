@@ -2,7 +2,7 @@
 #nullable enable
 namespace Awc.Blazor.Components;
 
-/// <summary><c>md-select-option</c> — declarative option for <c>md-select</c> / <c>md-multi-select</c>.</summary>
+/// <summary><c>awc-select-option</c> — declarative option for <c>awc-select</c> / <c>awc-multi-select</c>.</summary>
 public sealed partial class MdSelectOption : global::Microsoft.AspNetCore.Components.ComponentBase
 {
     /// <summary>Disabled options stay visible in the menu but cannot be selected.</summary>

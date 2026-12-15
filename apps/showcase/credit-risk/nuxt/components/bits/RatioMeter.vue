@@ -16,7 +16,7 @@ const value = computed(() => Math.max(0, Math.min(max.value, props.fraction)) * 
 </script>
 
 <template>
-  <md-meter
+  <awc-meter
     :value="value"
     min="0"
     :max="max * 100"
@@ -26,5 +26,5 @@ const value = computed(() => Math.max(0, Math.min(max.value, props.fraction)) * 
     show-label
     show-value
     :value-text="t.formatPercent(fraction, { maximumFractionDigits: 1 })"
-  ></md-meter>
+  ></awc-meter>
 </template>

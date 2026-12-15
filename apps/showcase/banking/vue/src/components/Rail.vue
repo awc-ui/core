@@ -20,7 +20,7 @@
 
   The one FAB on the screen lives here, in `slot="fab"`, which is where M3 puts
   it: at the top, above the destinations. The rail drives its `extended` state
-  from its own expansion, so `extended` is never set here. `mdClick` on md-fab
+  from its own expansion, so `extended` is never set here. `mdClick` on awc-fab
   is dispatched cancelable but the component never reads `defaultPrevented` —
   there is no veto hook — so the FAB listens and routes rather than pretending
   to intercept. It routes to the exchange screen, which is a real destination with a
@@ -49,7 +49,7 @@ function intercept(event: MouseEvent) {
     .composedPath()
     .find(
       (node): node is HTMLElement =>
-        node instanceof HTMLElement && node.tagName === 'MD-NAVIGATION-RAIL-TAB',
+        node instanceof HTMLElement && node.tagName === 'AWC-NAVIGATION-RAIL-TAB',
     );
   const value = tab?.getAttribute('value');
   const destination = DESTINATIONS.find((d) => d.value === value);
@@ -62,7 +62,7 @@ const fabListeners = { mdClick: () => router.push(route.exchange()) };
 </script>
 
 <template>
-  <md-navigation-rail
+  <awc-navigation-rail
     class="shell__rail"
     :label="t('banking.nav.label')"
     :variant="railExpanded ? 'expanded' : 'standard'"
@@ -70,14 +70,14 @@ const fabListeners = { mdClick: () => router.push(route.exchange()) };
     label-visibility="all"
     @click="intercept"
   >
-    <md-fab
+    <awc-fab
       v-awc="{ on: fabListeners }"
       slot="fab"
       icon="currency_exchange"
       :label="t('banking.action.exchange')"
-    ></md-fab>
+    ></awc-fab>
 
-    <md-navigation-rail-tab
+    <awc-navigation-rail-tab
       v-for="destination in DESTINATIONS"
       :key="destination.value"
       :icon="destination.icon"
@@ -89,6 +89,6 @@ const fabListeners = { mdClick: () => router.push(route.exchange()) };
           ? String(totals.pendingCount)
           : undefined
       "
-    ></md-navigation-rail-tab>
-  </md-navigation-rail>
+    ></awc-navigation-rail-tab>
+  </awc-navigation-rail>
 </template>

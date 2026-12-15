@@ -1,9 +1,9 @@
 {
-  "tag": "md-select-option",
+  "tag": "awc-select-option",
   "title": "Select Option",
   "slug": "select-option",
   "category": "Selection",
-  "subComponentOf": "md-select",
+  "subComponentOf": "awc-select",
   "storyId": null,
   "props": [
     {
@@ -79,7 +79,7 @@
   "cssParts": [],
   "cssCustomProps": [],
   "dependencies": [
-    "md-select"
+    "awc-select"
   ],
   "dataTypes": [],
   "callableProps": [],

@@ -32,9 +32,9 @@ public sealed class MdAutocompleteTests : BunitContext
         Assert.Equal(typeof(MdInputBase<string>), field.Instance.GetType().BaseType);
         field.WaitForAssertion(() => Assert.Equal(new AwcUiStrings().Slow, field.Find("[data-awc-catalog-status][role=status]").TextContent));
         Assert.Null(typeof(MdAutocomplete).GetCustomAttribute<ExperimentalAttribute>());
-        Assert.Equal("md-autocomplete", Assert.IsType<AwcCatalogPrerenderRequest>(Assert.Single(port.Requests)).Tag);
-        Assert.NotNull(field.Find("awc-shell > md-autocomplete[data-awc-catalog-pending]"));
-        Assert.Equal("md-autocomplete", field.Find("awc-shell").GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-autocomplete", Assert.IsType<AwcCatalogPrerenderRequest>(Assert.Single(port.Requests)).Tag);
+        Assert.NotNull(field.Find("awc-shell > awc-autocomplete[data-awc-catalog-pending]"));
+        Assert.Equal("awc-autocomplete", field.Find("awc-shell").GetAttribute("data-awc-kind"));
     }
 
     [Fact]
@@ -64,7 +64,7 @@ public sealed class MdAutocompleteTests : BunitContext
             .Add(x => x.OnMdClear, (MdAutocompleteClearEventArgs _) => commands.Add("clear")));
         field.WaitForAssertion(() => Assert.True(Sent(peer).Length >= 2));
 
-        Assert.Equal("md-autocomplete", field.Find("awc-shell").GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-autocomplete", field.Find("awc-shell").GetAttribute("data-awc-kind"));
         var snapshot = Assert.IsType<SnapshotMessage>(Sent(peer)[0]);
         Assert.Equal(["east", "sea"], snapshot.Children!.Select(option => option.Key));
         var option = snapshot.Children![0].Data;

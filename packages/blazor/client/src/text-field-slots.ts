@@ -1,7 +1,7 @@
 import { metadata } from "./generated/metadata";
 import type { Presentation } from "./protocol/presentation";
 
-const supportedSlots = metadata["md-text-field"].slots;
+const supportedSlots = metadata["awc-text-field"].slots;
 const ownedSlot = "data-awc-slot";
 const iconClass = "material-symbols-outlined";
 

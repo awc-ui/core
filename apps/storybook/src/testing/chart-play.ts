@@ -36,7 +36,7 @@ export const alive = async (el: ChartEl): Promise<ChartEl> => {
 export const chartsIn = (canvasElement: HTMLElement): ChartEl[] =>
   Array.from(
     canvasElement.querySelectorAll(
-      "md-pie-chart, md-line-chart, md-bar-chart, md-area-chart",
+      "awc-pie-chart, awc-line-chart, awc-bar-chart, awc-area-chart",
     ),
   ) as ChartEl[];
 
@@ -63,7 +63,7 @@ export interface ChartPlayOptions {
    *
    * NOT the same as `blank`. A chart with no series still paints its axes and
    * gridlines; the empty state is a DOM overlay (`part="empty"`), not an
-   * unpainted canvas. Measured on md-line-chart: ~1200 sample pixels at alpha
+   * unpainted canvas. Measured on awc-line-chart: ~1200 sample pixels at alpha
    * 160 — exactly the grid. `blank` asserted a belief the components have never
    * held, and only surfaced now because these tests had never run.
    */

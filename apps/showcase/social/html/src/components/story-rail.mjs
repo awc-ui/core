@@ -29,12 +29,12 @@ import { avatar } from '../lib/bits.mjs';
 
 export function storyRailSection(t, rings) {
   return html`<section class="story-rail"${attrs({ 'aria-label': t('social.panel.stories') })}>
-    <md-icon-button${attrs({
+    <awc-icon-button${attrs({
       class: 'story-rail__nav story-rail__nav--prev',
       icon: 'chevron_left',
       'aria-label': t('social.action.previous'),
       'soft-disabled': true,
-    })}></md-icon-button>
+    })}></awc-icon-button>
 
     <div class="story-rail__scroller">
       ${rings.map(
@@ -45,10 +45,10 @@ export function storyRailSection(t, rings) {
       )}
     </div>
 
-    <md-icon-button${attrs({
+    <awc-icon-button${attrs({
       class: 'story-rail__nav story-rail__nav--next',
       icon: 'chevron_right',
       'aria-label': t('social.action.next'),
-    })}></md-icon-button>
+    })}></awc-icon-button>
   </section>`;
 }

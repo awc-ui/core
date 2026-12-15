@@ -108,8 +108,8 @@ jobs:
       - name: Segment child-first prerender and Skeleton reduced motion
         run: >-
           pnpm --filter @awc-ui/core exec node --test
-          src/components/md-segmented-button-set/staggered-upgrade.test.mjs
-          src/components/md-skeleton/md-skeleton.styles.spec.mjs
+          src/components/awc-segmented-button-set/staggered-upgrade.test.mjs
+          src/components/awc-skeleton/awc-skeleton.styles.spec.mjs
 
       - name: Upload chart prerender evidence
         if: always()
@@ -357,6 +357,11 @@ jobs:
 
       # The test:ct script builds @awc-ui/core itself before running Playwright.
       - run: pnpm --filter @awc-ui/test-react test:ct
+
+      # Reuses the Core build and Playwright Chromium above: exact awc-* inventory,
+      # no md-* aliases, foreign md-text-field preserved on every registration path.
+      - name: Core awc-* tag prefix (registration paths + hydrated button/text field)
+        run: pnpm --filter @awc-ui/core test:tag-prefix
 
       - uses: actions/upload-artifact@v4
         if: always()

@@ -10,20 +10,20 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdSideSheetCustomEvent } from "@awc-ui/core";
+import type { AwcSideSheetCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdSideSheet as MdSideSheetElement, defineCustomElement as defineMdSideSheet } from "@awc-ui/core/dist/components/md-side-sheet.js";
+import { AwcSideSheet as AwcSideSheetElement, defineCustomElement as defineAwcSideSheet } from "@awc-ui/core/dist/components/awc-side-sheet.js";
 
 export type MdSideSheetEvents = {
-    onMdOpen: EventName<MdSideSheetCustomEvent<void>>,
-    onMdClose: EventName<MdSideSheetCustomEvent<void>>,
-    onMdCancel: EventName<MdSideSheetCustomEvent<void>>,
-    onMdBack: EventName<MdSideSheetCustomEvent<void>>
+    onMdOpen: EventName<AwcSideSheetCustomEvent<void>>,
+    onMdClose: EventName<AwcSideSheetCustomEvent<void>>,
+    onMdCancel: EventName<AwcSideSheetCustomEvent<void>>,
+    onMdBack: EventName<AwcSideSheetCustomEvent<void>>
 };
 
-export const MdSideSheet: StencilReactComponent<MdSideSheetElement, MdSideSheetEvents, Components.MdSideSheet> = /*@__PURE__*/ createComponent<MdSideSheetElement, MdSideSheetEvents, Components.MdSideSheet>({
-    tagName: 'md-side-sheet',
-    elementClass: MdSideSheetElement,
+export const MdSideSheet: StencilReactComponent<AwcSideSheetElement, MdSideSheetEvents, Components.AwcSideSheet> = /*@__PURE__*/ createComponent<AwcSideSheetElement, MdSideSheetEvents, Components.AwcSideSheet>({
+    tagName: 'awc-side-sheet',
+    elementClass: AwcSideSheetElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -32,5 +32,5 @@ export const MdSideSheet: StencilReactComponent<MdSideSheetElement, MdSideSheetE
         onMdCancel: 'mdCancel',
         onMdBack: 'mdBack'
     } as MdSideSheetEvents,
-    defineCustomElement: defineMdSideSheet
+    defineCustomElement: defineAwcSideSheet
 });

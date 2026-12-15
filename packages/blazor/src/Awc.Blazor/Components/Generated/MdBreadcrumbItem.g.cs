@@ -50,10 +50,10 @@ public sealed partial class MdBreadcrumbItem : global::Microsoft.AspNetCore.Comp
     /// "Open in new tab" still work), then intercept <c>mdSelect</c> to push the
     /// route through your client-side router instead of a full page reload.</para>
     /// <para>The event bubbles, so consumers can attach a single listener on the
-    /// parent <c>&lt;md-breadcrumbs&gt;</c> for delegation. The event is composed, so
+    /// parent <c>&lt;awc-breadcrumbs&gt;</c> for delegation. The event is composed, so
     /// listeners outside the shadow tree (the typical case) receive it.</para>
     /// <para>```ts
-    /// document.querySelector('md-breadcrumbs')!
+    /// document.querySelector('awc-breadcrumbs')!
     /// .addEventListener('mdSelect', (e) =&gt; {
     /// const { href, label, itemIndex } = (e as CustomEvent).detail;
     /// e.preventDefault();              // stop the &lt;a&gt; from navigating
@@ -64,7 +64,7 @@ public sealed partial class MdBreadcrumbItem : global::Microsoft.AspNetCore.Comp
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Microsoft.AspNetCore.Components.EventCallback<global::Awc.Blazor.Components.MdBreadcrumbItemSelectEventArgs> OnMdSelect { get; set; }
 }
 
-/// <summary>The detail of the Core event <c>mdSelect</c> of <c>md-breadcrumb-item</c>.</summary>
+/// <summary>The detail of the Core event <c>mdSelect</c> of <c>awc-breadcrumb-item</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

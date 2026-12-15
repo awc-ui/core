@@ -37,12 +37,12 @@ awc-shell[data-awc-app-bar-layout]:empty::before {
   content: "";
 }
 awc-shell[data-awc-app-bar-layout]:empty::before,
-awc-shell[data-awc-app-bar-layout]:not([data-awc-ready~="capture-ready"]) > md-app-bar {
+awc-shell[data-awc-app-bar-layout]:not([data-awc-ready~="capture-ready"]) > awc-app-bar {
   display: block;
   min-block-size: max(var(--_awc-app-bar-min), calc(var(--_awc-app-bar-row) + var(--_awc-app-bar-row-padding) + var(--_awc-app-bar-headline) + var(--_awc-app-bar-subtitle) + var(--_awc-app-bar-padding)));
 }
 
-md-app-bar[data-awc-app-bar-icon-pending]::part(leading-icon) {
+awc-app-bar[data-awc-app-bar-icon-pending]::part(leading-icon) {
   visibility: hidden;
 }
 
@@ -53,22 +53,22 @@ awc-shell[data-awc-chart-height]:not([data-awc-ready~="attached"], [data-awc-rea
 }
 
 /* Keep a rendered host visible across attachment and connection replacement. */
-awc-shell[data-awc-ready~="mounting"]:not([data-awc-ready~="capture-ready"], [data-awc-ready~="presentation-ready"]) > :is(md-area-chart, md-bar-chart, md-line-chart, md-pie-chart, md-dialog, md-bottom-sheet, md-side-sheet, md-sparkline, md-snackbar, md-app-bar, md-tooltip, md-tabs, md-stepper, md-navigation-bar, md-breadcrumbs, md-text-field, md-checkbox, md-radio, md-time-picker, md-color-picker, md-transfer-list, md-avatar, md-card, md-accordion, md-list, md-organization-chart, md-table, md-table-container, md-badge, md-chip, md-date-picker, md-divider, md-loading-indicator, md-meter, md-progress-indicator, md-skeleton, md-status-dot, md-select, md-autocomplete, md-search, md-otp-field, md-rating, md-number-field, md-slider, md-switch, md-button, md-fab, md-icon-button, md-split-button, md-button-group, md-segmented-button-set, md-multi-select):not([data-awc-browser-pending]) {
+awc-shell[data-awc-ready~="mounting"]:not([data-awc-ready~="capture-ready"], [data-awc-ready~="presentation-ready"]) > :is(awc-area-chart, awc-bar-chart, awc-line-chart, awc-pie-chart, awc-dialog, awc-bottom-sheet, awc-side-sheet, awc-sparkline, awc-snackbar, awc-app-bar, awc-tooltip, awc-tabs, awc-stepper, awc-navigation-bar, awc-breadcrumbs, awc-text-field, awc-checkbox, awc-radio, awc-time-picker, awc-color-picker, awc-transfer-list, awc-avatar, awc-card, awc-accordion, awc-list, awc-organization-chart, awc-table, awc-table-container, awc-badge, awc-chip, awc-date-picker, awc-divider, awc-loading-indicator, awc-meter, awc-progress-indicator, awc-skeleton, awc-status-dot, awc-select, awc-autocomplete, awc-search, awc-otp-field, awc-rating, awc-number-field, awc-slider, awc-switch, awc-button, awc-fab, awc-icon-button, awc-split-button, awc-button-group, awc-segmented-button-set, awc-multi-select):not([data-awc-browser-pending]) {
   visibility: hidden;
 }
 
 /* Toolbar chooses its Tab stop from computed visibility. Its inert host
    uses opacity until Core finishes assigning the direct children. */
-awc-shell[data-awc-ready~="mounting"]:not([data-awc-ready~="capture-ready"]) > :is(md-toolbar, md-navigation-rail) {
+awc-shell[data-awc-ready~="mounting"]:not([data-awc-ready~="capture-ready"]) > :is(awc-toolbar, awc-navigation-rail) {
   opacity: 0;
 }
 
-awc-shell[data-awc-ready~="failed"] > :is(md-area-chart, md-bar-chart, md-line-chart, md-pie-chart, md-dialog, md-bottom-sheet, md-side-sheet, md-sparkline, md-snackbar, md-fab-menu, md-menu, md-app-bar, md-tooltip, md-tabs, md-stepper, md-navigation-bar, md-breadcrumbs, md-toolbar, md-navigation-rail, md-text-field, md-checkbox, md-radio, md-time-picker, md-color-picker, md-transfer-list, md-avatar, md-card, md-accordion, md-list, md-organization-chart, md-table, md-table-container, md-badge, md-chip, md-date-picker, md-divider, md-loading-indicator, md-meter, md-progress-indicator, md-skeleton, md-status-dot, md-select, md-autocomplete, md-search, md-otp-field, md-rating, md-number-field, md-slider, md-switch, md-button, md-fab, md-icon-button, md-split-button, md-button-group, md-segmented-button-set, md-multi-select) {
+awc-shell[data-awc-ready~="failed"] > :is(awc-area-chart, awc-bar-chart, awc-line-chart, awc-pie-chart, awc-dialog, awc-bottom-sheet, awc-side-sheet, awc-sparkline, awc-snackbar, awc-fab-menu, awc-menu, awc-app-bar, awc-tooltip, awc-tabs, awc-stepper, awc-navigation-bar, awc-breadcrumbs, awc-toolbar, awc-navigation-rail, awc-text-field, awc-checkbox, awc-radio, awc-time-picker, awc-color-picker, awc-transfer-list, awc-avatar, awc-card, awc-accordion, awc-list, awc-organization-chart, awc-table, awc-table-container, awc-badge, awc-chip, awc-date-picker, awc-divider, awc-loading-indicator, awc-meter, awc-progress-indicator, awc-skeleton, awc-status-dot, awc-select, awc-autocomplete, awc-search, awc-otp-field, awc-rating, awc-number-field, awc-slider, awc-switch, awc-button, awc-fab, awc-icon-button, awc-split-button, awc-button-group, awc-segmented-button-set, awc-multi-select) {
   opacity: .6;
 }
 
 /* Core's pulse and wave run on shadow content. Suppress the host entrance. */
-awc-shell[data-awc-kind="md-skeleton"] > md-skeleton {
+awc-shell[data-awc-kind="awc-skeleton"] > awc-skeleton {
   animation-name: none;
 }
 

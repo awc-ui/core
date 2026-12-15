@@ -10,19 +10,19 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdBottomSheetCustomEvent } from "@awc-ui/core";
+import type { AwcBottomSheetCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdBottomSheet as MdBottomSheetElement, defineCustomElement as defineMdBottomSheet } from "@awc-ui/core/dist/components/md-bottom-sheet.js";
+import { AwcBottomSheet as AwcBottomSheetElement, defineCustomElement as defineAwcBottomSheet } from "@awc-ui/core/dist/components/awc-bottom-sheet.js";
 
 export type MdBottomSheetEvents = {
-    onMdOpen: EventName<MdBottomSheetCustomEvent<void>>,
-    onMdClose: EventName<MdBottomSheetCustomEvent<void>>,
-    onMdCancel: EventName<MdBottomSheetCustomEvent<void>>
+    onMdOpen: EventName<AwcBottomSheetCustomEvent<void>>,
+    onMdClose: EventName<AwcBottomSheetCustomEvent<void>>,
+    onMdCancel: EventName<AwcBottomSheetCustomEvent<void>>
 };
 
-export const MdBottomSheet: StencilReactComponent<MdBottomSheetElement, MdBottomSheetEvents, Components.MdBottomSheet> = /*@__PURE__*/ createComponent<MdBottomSheetElement, MdBottomSheetEvents, Components.MdBottomSheet>({
-    tagName: 'md-bottom-sheet',
-    elementClass: MdBottomSheetElement,
+export const MdBottomSheet: StencilReactComponent<AwcBottomSheetElement, MdBottomSheetEvents, Components.AwcBottomSheet> = /*@__PURE__*/ createComponent<AwcBottomSheetElement, MdBottomSheetEvents, Components.AwcBottomSheet>({
+    tagName: 'awc-bottom-sheet',
+    elementClass: AwcBottomSheetElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -30,5 +30,5 @@ export const MdBottomSheet: StencilReactComponent<MdBottomSheetElement, MdBottom
         onMdClose: 'mdClose',
         onMdCancel: 'mdCancel'
     } as MdBottomSheetEvents,
-    defineCustomElement: defineMdBottomSheet
+    defineCustomElement: defineAwcBottomSheet
 });

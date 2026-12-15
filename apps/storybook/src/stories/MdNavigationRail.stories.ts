@@ -19,23 +19,23 @@ type RailEl = HTMLElement & {
   focusTab: (index: number) => Promise<void>;
 };
 const getRail = async (canvasElement: HTMLElement): Promise<RailEl> => {
-  const rail = canvasElement.querySelector('md-navigation-rail') as RailEl;
+  const rail = canvasElement.querySelector('awc-navigation-rail') as RailEl;
   await waitFor(() => expect(rail.classList.contains('hydrated')).toBe(true));
-  const tabs = [...rail.querySelectorAll('md-navigation-rail-tab')] as HTMLElement[];
+  const tabs = [...rail.querySelectorAll('awc-navigation-rail-tab')] as HTMLElement[];
   await waitFor(() =>
     expect(tabs.every((t) => t.classList.contains('hydrated'))).toBe(true),
   );
   return rail;
 };
 const tabsOf = (rail: RailEl) =>
-  [...rail.querySelectorAll('md-navigation-rail-tab')] as HTMLElement[];
+  [...rail.querySelectorAll('awc-navigation-rail-tab')] as HTMLElement[];
 /** Destinations currently carrying the reflected `active` attribute. */
 const activeCount = (rail: RailEl) =>
-  rail.querySelectorAll('md-navigation-rail-tab[active]').length;
+  rail.querySelectorAll('awc-navigation-rail-tab[active]').length;
 
 const meta: Meta = {
   title: 'Navigation/Navigation Rail',
-  component: 'md-navigation-rail',
+  component: 'awc-navigation-rail',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -62,7 +62,7 @@ treatment. Use **labels-selected** / **labels-none** to control label visibility
 \`logo\` leads, the destinations region grows to take the middle, and \`footer\`
 trails — the slot for an account avatar. \`max-visible\` collapses the extra
 destinations into an overflow menu, and any destination can own a dropdown by
-slotting an \`md-menu\` into its \`submenu\` slot. The expand/collapse toggle is
+slotting an \`awc-menu\` into its \`submenu\` slot. The expand/collapse toggle is
 vertical-only; \`expandable\` is ignored on a bar.
         `,
       },
@@ -145,7 +145,7 @@ const HEADING =
 export const Playground: Story = {
   render: (args, { globals }) => html`
     <div style="${STAGE}">
-      <md-navigation-rail
+      <awc-navigation-rail
         variant=${args.variant}
         ?modal=${args.modal}
         ?full-height=${args.fullHeight}
@@ -155,14 +155,14 @@ export const Playground: Story = {
         active-index=${args.activeIndex}
         label=${args.label}
       >
-        <md-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" value="home"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}" value="search"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="favorite" label="${t(globals.locale, 'nav-rail.favorites')}" value="favorites"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}" value="settings"></md-navigation-rail-tab>
-      </md-navigation-rail>
+        <awc-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" value="home"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}" value="search"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="favorite" label="${t(globals.locale, 'nav-rail.favorites')}" value="favorites"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}" value="settings"></awc-navigation-rail-tab>
+      </awc-navigation-rail>
       <main style="${CONTENT_STAGE}">
         <h2 style="margin-top:0">Content area</h2>
-        <p>Use the controls panel to explore every prop on <code>&lt;md-navigation-rail&gt;</code>.</p>
+        <p>Use the controls panel to explore every prop on <code>&lt;awc-navigation-rail&gt;</code>.</p>
       </main>
     </div>
   `,
@@ -289,12 +289,12 @@ export const FullHeight: Story = {
   },
   render: (_args, { globals }) => html`
     <div style="display:flex; min-height:100dvh; align-items:stretch; font-family:Roboto, sans-serif;">
-      <md-navigation-rail full-height expandable label="App" active-index="0">
-        <md-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" value="home"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}" value="search"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="favorite" label="${t(globals.locale, 'nav-rail.favorites')}" value="favorites"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}" value="settings"></md-navigation-rail-tab>
-      </md-navigation-rail>
+      <awc-navigation-rail full-height expandable label="App" active-index="0">
+        <awc-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" value="home"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}" value="search"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="favorite" label="${t(globals.locale, 'nav-rail.favorites')}" value="favorites"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}" value="settings"></awc-navigation-rail-tab>
+      </awc-navigation-rail>
       <main
         style="flex:1; padding:32px; background:var(--md-sys-color-surface-container-low,#F7F2FA); color:var(--md-sys-color-on-surface,#1C1B1F);"
       >
@@ -318,11 +318,11 @@ export const Alignments: Story = {
       ${(['top', 'middle', 'bottom'] as const).map(
         (alignment) => html`
           <div style="${STAGE} width: 280px;">
-            <md-navigation-rail alignment=${alignment} label=${`${alignment} aligned`}>
-              <md-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" active></md-navigation-rail-tab>
-              <md-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}"></md-navigation-rail-tab>
-              <md-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}"></md-navigation-rail-tab>
-            </md-navigation-rail>
+            <awc-navigation-rail alignment=${alignment} label=${`${alignment} aligned`}>
+              <awc-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" active></awc-navigation-rail-tab>
+              <awc-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}"></awc-navigation-rail-tab>
+              <awc-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}"></awc-navigation-rail-tab>
+            </awc-navigation-rail>
             <main style="${CONTENT_STAGE}">
               <strong style="text-transform: capitalize;">${alignment}</strong>
             </main>
@@ -342,11 +342,11 @@ export const LabelVisibility: Story = {
       ${(['all', 'selected', 'none'] as const).map(
         (mode) => html`
           <div style="${STAGE} width: 280px;">
-            <md-navigation-rail label-visibility=${mode} label=${`labels: ${mode}`}>
-              <md-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" active></md-navigation-rail-tab>
-              <md-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}"></md-navigation-rail-tab>
-              <md-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}"></md-navigation-rail-tab>
-            </md-navigation-rail>
+            <awc-navigation-rail label-visibility=${mode} label=${`labels: ${mode}`}>
+              <awc-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" active></awc-navigation-rail-tab>
+              <awc-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}"></awc-navigation-rail-tab>
+              <awc-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}"></awc-navigation-rail-tab>
+            </awc-navigation-rail>
             <main style="${CONTENT_STAGE}">
               <p style="${HEADING}">label-visibility="${mode}"</p>
             </main>
@@ -363,13 +363,13 @@ export const LabelVisibility: Story = {
 export const WithFab: Story = {
   render: (_args, { globals }) => html`
     <div style="${STAGE}">
-      <md-navigation-rail label="Mail">
-        <md-fab slot="fab" icon="edit" size="standard" aria-label="Compose"></md-fab>
-        <md-navigation-rail-tab icon="inbox" label="${t(globals.locale, 'nav-rail.inbox')}" active badge-value="3"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="send" label="${t(globals.locale, 'nav-rail.sent')}"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="schedule" label="${t(globals.locale, 'nav-rail.scheduled')}"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="drafts" label="${t(globals.locale, 'nav-rail.drafts')}"></md-navigation-rail-tab>
-      </md-navigation-rail>
+      <awc-navigation-rail label="Mail">
+        <awc-fab slot="fab" icon="edit" size="standard" aria-label="Compose"></awc-fab>
+        <awc-navigation-rail-tab icon="inbox" label="${t(globals.locale, 'nav-rail.inbox')}" active badge-value="3"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="send" label="${t(globals.locale, 'nav-rail.sent')}"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="schedule" label="${t(globals.locale, 'nav-rail.scheduled')}"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="drafts" label="${t(globals.locale, 'nav-rail.drafts')}"></awc-navigation-rail-tab>
+      </awc-navigation-rail>
       <main style="${CONTENT_STAGE}">
         <h2 style="margin-top:0">Mail</h2>
         <p>Navigation rail with a leading FAB — the most common MD3 layout.</p>
@@ -384,14 +384,14 @@ export const WithFab: Story = {
 export const WithHeaderAndFooter: Story = {
   render: (_args, { globals }) => html`
     <div style="${STAGE}">
-      <md-navigation-rail label="App navigation">
-        <md-icon-button slot="header" icon="menu" aria-label="Open drawer"></md-icon-button>
-        <md-fab slot="fab" icon="add" aria-label="Create"></md-fab>
-        <md-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" active></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="explore" label="${t(globals.locale, 'nav-rail.explore')}"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="library_music" label="${t(globals.locale, 'nav-rail.library')}"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="person" label="${t(globals.locale, 'nav-rail.profile')}" href="#" slot="footer"></md-navigation-rail-tab>
-      </md-navigation-rail>
+      <awc-navigation-rail label="App navigation">
+        <awc-icon-button slot="header" icon="menu" aria-label="Open drawer"></awc-icon-button>
+        <awc-fab slot="fab" icon="add" aria-label="Create"></awc-fab>
+        <awc-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" active></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="explore" label="${t(globals.locale, 'nav-rail.explore')}"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="library_music" label="${t(globals.locale, 'nav-rail.library')}"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="person" label="${t(globals.locale, 'nav-rail.profile')}" href="#" slot="footer"></awc-navigation-rail-tab>
+      </awc-navigation-rail>
       <main style="${CONTENT_STAGE}">
         <h2 style="margin-top:0">With header &amp; footer</h2>
         <p>
@@ -423,7 +423,7 @@ export const LogoAndUserMenu: Story = {
   },
   render: (_args, { globals }) => html`
     <div style="${STAGE} position: relative;">
-      <md-navigation-rail variant="expanded" expandable label="Acme" style="--md-navigation-rail-logo-icon-size: 30px;">
+      <awc-navigation-rail variant="expanded" expandable label="Acme" style="--md-navigation-rail-logo-icon-size: 30px;">
         <!-- Contracted logo: shown while collapsed (centred) -->
         <span
           slot="logo"
@@ -442,35 +442,35 @@ export const LogoAndUserMenu: Story = {
           <strong style="font-family:Roboto,sans-serif;font-size:20px;letter-spacing:0.2px;color:var(--md-sys-color-on-surface,#1C1B1F);">Acme</strong>
         </span>
 
-        <md-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" active></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="dashboard" label="${t(globals.locale, 'nav-rail.dashboard')}" badge-value="3"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}"></md-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" active></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="dashboard" label="${t(globals.locale, 'nav-rail.dashboard')}" badge-value="3"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}"></awc-navigation-rail-tab>
 
         <!-- User menu (bottom): an account button that opens a menu -->
-        <md-icon-button
+        <awc-icon-button
           slot="footer"
           id="rail-account-anchor"
           icon="account_circle"
           aria-label="Account — Jane Doe"
           aria-haspopup="menu"
           onclick="document.getElementById('rail-account-menu').show()"
-        ></md-icon-button>
-      </md-navigation-rail>
+        ></awc-icon-button>
+      </awc-navigation-rail>
 
-      <md-menu id="rail-account-menu" anchor="rail-account-anchor" placement="top-start" variant="vibrant">
-        <md-menu-item headline="Jane Doe" supporting-text="jane@acme.com"></md-menu-item>
-        <md-menu-item headline="${t(globals.locale, 'nav-rail.profile')}"></md-menu-item>
-        <md-menu-item headline="${t(globals.locale, 'settings')}"></md-menu-item>
-        <md-menu-item headline="${t(globals.locale, 'nav-rail.sign-out')}"></md-menu-item>
-      </md-menu>
+      <awc-menu id="rail-account-menu" anchor="rail-account-anchor" placement="top-start" variant="vibrant">
+        <awc-menu-item headline="Jane Doe" supporting-text="jane@acme.com"></awc-menu-item>
+        <awc-menu-item headline="${t(globals.locale, 'nav-rail.profile')}"></awc-menu-item>
+        <awc-menu-item headline="${t(globals.locale, 'settings')}"></awc-menu-item>
+        <awc-menu-item headline="${t(globals.locale, 'nav-rail.sign-out')}"></awc-menu-item>
+      </awc-menu>
 
       <main style="${CONTENT_STAGE}">
         <h2 style="margin-top:0">Logo &amp; user menu</h2>
         <p>
           The <code>logo</code> (contracted) and <code>logo-expanded</code> slots
           cross-fade in place as the rail expands — no drift. The <code>footer</code>
-          slot holds the account button, which opens a <code>md-menu</code>. Toggle
+          slot holds the account button, which opens a <code>awc-menu</code>. Toggle
           the rail and click the account avatar to try it.
         </p>
         <p>
@@ -488,13 +488,13 @@ export const LogoAndUserMenu: Story = {
 export const ExpandedVariant: Story = {
   render: (_args, { globals }) => html`
     <div style="${STAGE}">
-      <md-navigation-rail variant="expanded" expandable label="Music">
-        <md-fab slot="fab" icon="add" label="${t(globals.locale, 'nav-rail.create')}" aria-label="Create"></md-fab>
-        <md-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" active></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="library_music" label="${t(globals.locale, 'nav-rail.your-library')}"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="favorite" label="${t(globals.locale, 'nav-rail.liked-songs')}"></md-navigation-rail-tab>
-      </md-navigation-rail>
+      <awc-navigation-rail variant="expanded" expandable label="Music">
+        <awc-fab slot="fab" icon="add" label="${t(globals.locale, 'nav-rail.create')}" aria-label="Create"></awc-fab>
+        <awc-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" active></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="library_music" label="${t(globals.locale, 'nav-rail.your-library')}"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="favorite" label="${t(globals.locale, 'nav-rail.liked-songs')}"></awc-navigation-rail-tab>
+      </awc-navigation-rail>
       <main style="${CONTENT_STAGE}">
         <h2 style="margin-top:0">Expanded rail</h2>
         <p>
@@ -531,19 +531,19 @@ export const SectionHeaders: Story = {
   },
   render: (_args, { globals }) => html`
     <div style="${STAGE}">
-      <md-navigation-rail variant="expanded" expandable label="Library">
-        <md-fab slot="fab" icon="add" label="${t(globals.locale, 'nav-rail.create')}" aria-label="Create"></md-fab>
+      <awc-navigation-rail variant="expanded" expandable label="Library">
+        <awc-fab slot="fab" icon="add" label="${t(globals.locale, 'nav-rail.create')}" aria-label="Create"></awc-fab>
 
         <div data-section-header>${t(globals.locale, 'nav-rail.browse')}</div>
-        <md-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" active></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="explore" label="${t(globals.locale, 'nav-rail.explore')}"></md-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" active></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="explore" label="${t(globals.locale, 'nav-rail.explore')}"></awc-navigation-rail-tab>
 
         <div data-section-header>${t(globals.locale, 'nav-rail.your-music')}</div>
-        <md-navigation-rail-tab icon="library_music" label="${t(globals.locale, 'nav-rail.your-library')}"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="favorite" label="${t(globals.locale, 'nav-rail.liked-songs')}"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="schedule" label="${t(globals.locale, 'nav-rail.recently-played')}"></md-navigation-rail-tab>
-      </md-navigation-rail>
+        <awc-navigation-rail-tab icon="library_music" label="${t(globals.locale, 'nav-rail.your-library')}"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="favorite" label="${t(globals.locale, 'nav-rail.liked-songs')}"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="schedule" label="${t(globals.locale, 'nav-rail.recently-played')}"></awc-navigation-rail-tab>
+      </awc-navigation-rail>
       <main style="${CONTENT_STAGE}">
         <h2 style="margin-top:0">Section headers</h2>
         <p>
@@ -577,12 +577,12 @@ export const ModalExpanded: Story = {
   },
   render: (_args, { globals }) => html`
     <div style="${STAGE} position: relative;">
-      <md-navigation-rail variant="expanded" modal expandable label="Music">
-        <md-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" active></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="library_music" label="${t(globals.locale, 'nav-rail.your-library')}"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="favorite" label="${t(globals.locale, 'nav-rail.liked-songs')}"></md-navigation-rail-tab>
-      </md-navigation-rail>
+      <awc-navigation-rail variant="expanded" modal expandable label="Music">
+        <awc-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" active></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="library_music" label="${t(globals.locale, 'nav-rail.your-library')}"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="favorite" label="${t(globals.locale, 'nav-rail.liked-songs')}"></awc-navigation-rail-tab>
+      </awc-navigation-rail>
       <main style="${CONTENT_STAGE} background: #ffffff;">
         <h2 style="margin-top:0;">Content behind the modal rail</h2>
         <p>Click the scrim or press Escape to dismiss; the rail returns to its docked collapsed state.</p>
@@ -613,26 +613,26 @@ export const ExpandedLayouts: Story = {
       <div>
         <p style="${HEADING}">1 · Expanded layout: standard</p>
         <div style="${STAGE} width: 520px;">
-          <md-navigation-rail variant="expanded" expandable label="Standard expanded">
-            <md-fab slot="fab" icon="edit" label="Label" aria-label="Compose"></md-fab>
-            <md-navigation-rail-tab icon="star" label="Label" active></md-navigation-rail-tab>
-            <md-navigation-rail-tab icon="star" label="Label" badge-value="3"></md-navigation-rail-tab>
-            <md-navigation-rail-tab icon="star" label="Label" badge></md-navigation-rail-tab>
-            <md-navigation-rail-tab icon="star" label="Label"></md-navigation-rail-tab>
-          </md-navigation-rail>
+          <awc-navigation-rail variant="expanded" expandable label="Standard expanded">
+            <awc-fab slot="fab" icon="edit" label="Label" aria-label="Compose"></awc-fab>
+            <awc-navigation-rail-tab icon="star" label="Label" active></awc-navigation-rail-tab>
+            <awc-navigation-rail-tab icon="star" label="Label" badge-value="3"></awc-navigation-rail-tab>
+            <awc-navigation-rail-tab icon="star" label="Label" badge></awc-navigation-rail-tab>
+            <awc-navigation-rail-tab icon="star" label="Label"></awc-navigation-rail-tab>
+          </awc-navigation-rail>
           <main style="${CONTENT_STAGE}"></main>
         </div>
       </div>
       <div>
         <p style="${HEADING}">2 · Expanded layout: modal</p>
         <div style="${STAGE} width: 520px; position: relative;">
-          <md-navigation-rail variant="expanded" modal expandable label="Modal expanded">
-            <md-fab slot="fab" icon="edit" label="Label" aria-label="Compose"></md-fab>
-            <md-navigation-rail-tab icon="star" label="Label" active></md-navigation-rail-tab>
-            <md-navigation-rail-tab icon="star" label="Label" badge-value="3"></md-navigation-rail-tab>
-            <md-navigation-rail-tab icon="star" label="Label" badge></md-navigation-rail-tab>
-            <md-navigation-rail-tab icon="star" label="Label"></md-navigation-rail-tab>
-          </md-navigation-rail>
+          <awc-navigation-rail variant="expanded" modal expandable label="Modal expanded">
+            <awc-fab slot="fab" icon="edit" label="Label" aria-label="Compose"></awc-fab>
+            <awc-navigation-rail-tab icon="star" label="Label" active></awc-navigation-rail-tab>
+            <awc-navigation-rail-tab icon="star" label="Label" badge-value="3"></awc-navigation-rail-tab>
+            <awc-navigation-rail-tab icon="star" label="Label" badge></awc-navigation-rail-tab>
+            <awc-navigation-rail-tab icon="star" label="Label"></awc-navigation-rail-tab>
+          </awc-navigation-rail>
           <main style="${CONTENT_STAGE} background: var(--md-sys-color-surface-dim, #DED8E1);"></main>
         </div>
       </div>
@@ -684,48 +684,48 @@ export const ExpandedItemStates: Story = {
         <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
           <span style="${NUM_BUBBLE}">1</span>
           <div style="${RAIL_WRAP}">
-            <md-navigation-rail variant="expanded">
-              <md-icon-button slot="header" icon="menu_open" aria-label="Collapse"></md-icon-button>
-              <md-navigation-rail-tab icon="star" label="Label" active></md-navigation-rail-tab>
-              <md-navigation-rail-tab icon="star" label="Label"></md-navigation-rail-tab>
-              <md-navigation-rail-tab icon="star" label="Label"></md-navigation-rail-tab>
-            </md-navigation-rail>
+            <awc-navigation-rail variant="expanded">
+              <awc-icon-button slot="header" icon="menu_open" aria-label="Collapse"></awc-icon-button>
+              <awc-navigation-rail-tab icon="star" label="Label" active></awc-navigation-rail-tab>
+              <awc-navigation-rail-tab icon="star" label="Label"></awc-navigation-rail-tab>
+              <awc-navigation-rail-tab icon="star" label="Label"></awc-navigation-rail-tab>
+            </awc-navigation-rail>
           </div>
         </div>
         <!-- 2 · Hovered -->
         <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
           <span style="${NUM_BUBBLE}">2</span>
           <div style="${RAIL_WRAP}">
-            <md-navigation-rail variant="expanded">
-              <md-icon-button slot="header" icon="menu_open" aria-label="Collapse"></md-icon-button>
-              <md-navigation-rail-tab icon="star" label="Label" active></md-navigation-rail-tab>
-              <md-navigation-rail-tab icon="star" label="Label" class="force-hover"></md-navigation-rail-tab>
-              <md-navigation-rail-tab icon="star" label="Label"></md-navigation-rail-tab>
-            </md-navigation-rail>
+            <awc-navigation-rail variant="expanded">
+              <awc-icon-button slot="header" icon="menu_open" aria-label="Collapse"></awc-icon-button>
+              <awc-navigation-rail-tab icon="star" label="Label" active></awc-navigation-rail-tab>
+              <awc-navigation-rail-tab icon="star" label="Label" class="force-hover"></awc-navigation-rail-tab>
+              <awc-navigation-rail-tab icon="star" label="Label"></awc-navigation-rail-tab>
+            </awc-navigation-rail>
           </div>
         </div>
         <!-- 3 · Focused -->
         <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
           <span style="${NUM_BUBBLE}">3</span>
           <div style="${RAIL_WRAP}">
-            <md-navigation-rail variant="expanded">
-              <md-icon-button slot="header" icon="menu_open" aria-label="Collapse"></md-icon-button>
-              <md-navigation-rail-tab icon="star" label="Label" active></md-navigation-rail-tab>
-              <md-navigation-rail-tab icon="star" label="Label" class="force-focus"></md-navigation-rail-tab>
-              <md-navigation-rail-tab icon="star" label="Label"></md-navigation-rail-tab>
-            </md-navigation-rail>
+            <awc-navigation-rail variant="expanded">
+              <awc-icon-button slot="header" icon="menu_open" aria-label="Collapse"></awc-icon-button>
+              <awc-navigation-rail-tab icon="star" label="Label" active></awc-navigation-rail-tab>
+              <awc-navigation-rail-tab icon="star" label="Label" class="force-focus"></awc-navigation-rail-tab>
+              <awc-navigation-rail-tab icon="star" label="Label"></awc-navigation-rail-tab>
+            </awc-navigation-rail>
           </div>
         </div>
         <!-- 4 · Pressed -->
         <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
           <span style="${NUM_BUBBLE}">4</span>
           <div style="${RAIL_WRAP}">
-            <md-navigation-rail variant="expanded">
-              <md-icon-button slot="header" icon="menu_open" aria-label="Collapse"></md-icon-button>
-              <md-navigation-rail-tab icon="star" label="Label" active></md-navigation-rail-tab>
-              <md-navigation-rail-tab icon="star" label="Label" class="force-press"></md-navigation-rail-tab>
-              <md-navigation-rail-tab icon="star" label="Label"></md-navigation-rail-tab>
-            </md-navigation-rail>
+            <awc-navigation-rail variant="expanded">
+              <awc-icon-button slot="header" icon="menu_open" aria-label="Collapse"></awc-icon-button>
+              <awc-navigation-rail-tab icon="star" label="Label" active></awc-navigation-rail-tab>
+              <awc-navigation-rail-tab icon="star" label="Label" class="force-press"></awc-navigation-rail-tab>
+              <awc-navigation-rail-tab icon="star" label="Label"></awc-navigation-rail-tab>
+            </awc-navigation-rail>
           </div>
         </div>
       </div>
@@ -755,12 +755,12 @@ export const ExpandedItemStates: Story = {
 export const Badges: Story = {
   render: (_args, { globals }) => html`
     <div style="${STAGE}">
-      <md-navigation-rail label="Messages">
-        <md-navigation-rail-tab icon="chat" label="${t(globals.locale, 'nav-rail.chats')}" active badge-value="3"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="group" label="${t(globals.locale, 'nav-rail.groups')}" badge></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="notifications" label="${t(globals.locale, 'nav-rail.alerts')}" badge-value="1200"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}"></md-navigation-rail-tab>
-      </md-navigation-rail>
+      <awc-navigation-rail label="Messages">
+        <awc-navigation-rail-tab icon="chat" label="${t(globals.locale, 'nav-rail.chats')}" active badge-value="3"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="group" label="${t(globals.locale, 'nav-rail.groups')}" badge></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="notifications" label="${t(globals.locale, 'nav-rail.alerts')}" badge-value="1200"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}"></awc-navigation-rail-tab>
+      </awc-navigation-rail>
       <main style="${CONTENT_STAGE}">
         <h2 style="margin-top:0">Badges</h2>
         <ul>
@@ -780,12 +780,12 @@ export const States: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">Default states</p>
       <div style="${STAGE} width:240px;">
-        <md-navigation-rail label="States">
-          <md-navigation-rail-tab icon="home" label="Default"></md-navigation-rail-tab>
-          <md-navigation-rail-tab icon="search" label="Active" active></md-navigation-rail-tab>
-          <md-navigation-rail-tab icon="block" label="Disabled" disabled></md-navigation-rail-tab>
-          <md-navigation-rail-tab icon="link" label="Link" href="#" slot="footer"></md-navigation-rail-tab>
-        </md-navigation-rail>
+        <awc-navigation-rail label="States">
+          <awc-navigation-rail-tab icon="home" label="Default"></awc-navigation-rail-tab>
+          <awc-navigation-rail-tab icon="search" label="Active" active></awc-navigation-rail-tab>
+          <awc-navigation-rail-tab icon="block" label="Disabled" disabled></awc-navigation-rail-tab>
+          <awc-navigation-rail-tab icon="link" label="Link" href="#" slot="footer"></awc-navigation-rail-tab>
+        </awc-navigation-rail>
       </div>
     </div>
   `,
@@ -797,7 +797,7 @@ export const States: Story = {
 export const Controlled: Story = {
   render: (_args, { globals }) => html`
     <div style="${STAGE}">
-      <md-navigation-rail
+      <awc-navigation-rail
         id="ctrlRail"
         label="Controlled"
         active-index="0"
@@ -806,10 +806,10 @@ export const Controlled: Story = {
           if (out) out.textContent = `Selected: ${e.detail.value} (index ${e.detail.index})`;
         }}"
       >
-        <md-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" value="home"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}" value="search"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="favorite" label="${t(globals.locale, 'nav-rail.favorites')}" value="favorites"></md-navigation-rail-tab>
-      </md-navigation-rail>
+        <awc-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" value="home"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}" value="search"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="favorite" label="${t(globals.locale, 'nav-rail.favorites')}" value="favorites"></awc-navigation-rail-tab>
+      </awc-navigation-rail>
       <main style="${CONTENT_STAGE}">
         <h2 style="margin-top:0">Controlled rail</h2>
         <p>Click a destination — the parent receives the <code>mdTabChange</code> event:</p>
@@ -873,22 +873,22 @@ export const Controlled: Story = {
 export const SlottedIcons: Story = {
   render: () => html`
     <div style="${STAGE}">
-      <md-navigation-rail label="Custom icons">
-        <md-navigation-rail-tab label="SVG" active>
+      <awc-navigation-rail label="Custom icons">
+        <awc-navigation-rail-tab label="SVG" active>
           <svg slot="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
             <path d="M12 2 3 7v2h18V7l-9-5zm-7 9v9h4v-5h6v5h4v-9H5z" />
           </svg>
-        </md-navigation-rail-tab>
-        <md-navigation-rail-tab label="Star">
+        </awc-navigation-rail-tab>
+        <awc-navigation-rail-tab label="Star">
           <svg slot="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
           </svg>
-        </md-navigation-rail-tab>
-        <md-navigation-rail-tab label="Emoji">
+        </awc-navigation-rail-tab>
+        <awc-navigation-rail-tab label="Emoji">
           <span slot="icon" style="font-size:20px;">🚀</span>
-        </md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="settings" label="Prop"></md-navigation-rail-tab>
-      </md-navigation-rail>
+        </awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="settings" label="Prop"></awc-navigation-rail-tab>
+      </awc-navigation-rail>
       <main style="${CONTENT_STAGE}">
         <h2 style="margin-top:0">Custom icons via slot</h2>
         <p>Drop any <code>&lt;svg&gt;</code>, font icon, emoji or custom element into the <code>icon</code> slot — the prop is used as fallback.</p>
@@ -907,7 +907,7 @@ export const CustomCSS: Story = {
         --md-navigation-rail-container-color: #1A1F36;
         --md-navigation-rail-content-color: #C7D0FF;
       }
-      .brand-rail md-navigation-rail-tab {
+      .brand-rail awc-navigation-rail-tab {
         --md-navigation-rail-tab-active-icon-color: #FFFFFF;
         --md-navigation-rail-tab-active-label-color: #FFFFFF;
         --md-navigation-rail-tab-indicator-color: #4F6FFF;
@@ -915,7 +915,7 @@ export const CustomCSS: Story = {
         --md-navigation-rail-tab-label-color: #97A4D8;
       }
       /* CSS Parts — pierce the shadow root */
-      .uppercase-rail md-navigation-rail-tab::part(label) {
+      .uppercase-rail awc-navigation-rail-tab::part(label) {
         text-transform: uppercase;
         letter-spacing: 1.2px;
         font-size: 10px;
@@ -924,17 +924,17 @@ export const CustomCSS: Story = {
 
     <div style="${ROW}">
       <div style="${STAGE} width:240px;">
-        <md-navigation-rail class="brand-rail" label="Brand">
-          <md-navigation-rail-tab icon="dashboard" label="${t(globals.locale, 'nav-rail.dashboard')}" active></md-navigation-rail-tab>
-          <md-navigation-rail-tab icon="bar_chart" label="${t(globals.locale, 'nav-rail.analytics')}"></md-navigation-rail-tab>
-          <md-navigation-rail-tab icon="people" label="${t(globals.locale, 'nav-rail.team')}"></md-navigation-rail-tab>
-        </md-navigation-rail>
+        <awc-navigation-rail class="brand-rail" label="Brand">
+          <awc-navigation-rail-tab icon="dashboard" label="${t(globals.locale, 'nav-rail.dashboard')}" active></awc-navigation-rail-tab>
+          <awc-navigation-rail-tab icon="bar_chart" label="${t(globals.locale, 'nav-rail.analytics')}"></awc-navigation-rail-tab>
+          <awc-navigation-rail-tab icon="people" label="${t(globals.locale, 'nav-rail.team')}"></awc-navigation-rail-tab>
+        </awc-navigation-rail>
       </div>
       <div style="${STAGE} width:240px;">
-        <md-navigation-rail class="uppercase-rail" label="Uppercase labels">
-          <md-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" active></md-navigation-rail-tab>
-          <md-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}"></md-navigation-rail-tab>
-        </md-navigation-rail>
+        <awc-navigation-rail class="uppercase-rail" label="Uppercase labels">
+          <awc-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" active></awc-navigation-rail-tab>
+          <awc-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}"></awc-navigation-rail-tab>
+        </awc-navigation-rail>
       </div>
     </div>
   `,
@@ -1046,7 +1046,7 @@ export const Localization: Story = {
       if (rail) {
         rail.setAttribute('label', loc.nav);
         rail.setAttribute('lang', loc.code);
-        const tabs = rail.querySelectorAll('md-navigation-rail-tab');
+        const tabs = rail.querySelectorAll('awc-navigation-rail-tab');
         loc.labels.forEach((label, i) => tabs[i]?.setAttribute('label', label));
       }
 
@@ -1083,12 +1083,12 @@ export const Localization: Story = {
         </div>
 
         <div id="l10n-stage" dir=${DEFAULT.dir} style="${STAGE}">
-          <md-navigation-rail id="l10n-rail" lang=${DEFAULT.code} label=${DEFAULT.nav} active-index="0">
-            <md-navigation-rail-tab icon="home" label=${DEFAULT.labels[0]} value="home"></md-navigation-rail-tab>
-            <md-navigation-rail-tab icon="search" label=${DEFAULT.labels[1]} value="search"></md-navigation-rail-tab>
-            <md-navigation-rail-tab icon="favorite" label=${DEFAULT.labels[2]} value="favorites"></md-navigation-rail-tab>
-            <md-navigation-rail-tab icon="settings" label=${DEFAULT.labels[3]} value="settings"></md-navigation-rail-tab>
-          </md-navigation-rail>
+          <awc-navigation-rail id="l10n-rail" lang=${DEFAULT.code} label=${DEFAULT.nav} active-index="0">
+            <awc-navigation-rail-tab icon="home" label=${DEFAULT.labels[0]} value="home"></awc-navigation-rail-tab>
+            <awc-navigation-rail-tab icon="search" label=${DEFAULT.labels[1]} value="search"></awc-navigation-rail-tab>
+            <awc-navigation-rail-tab icon="favorite" label=${DEFAULT.labels[2]} value="favorites"></awc-navigation-rail-tab>
+            <awc-navigation-rail-tab icon="settings" label=${DEFAULT.labels[3]} value="settings"></awc-navigation-rail-tab>
+          </awc-navigation-rail>
           <main style="${CONTENT_STAGE}">
             <h2 id="l10n-heading" style="margin-top:0; text-align:start;">${DEFAULT.heading}</h2>
             <p id="l10n-body" style="text-align:start;">${DEFAULT.body}</p>
@@ -1105,11 +1105,11 @@ export const Localization: Story = {
 export const RTL: Story = {
   render: () => html`
     <div dir="rtl" style="${STAGE}">
-      <md-navigation-rail label="التنقل">
-        <md-navigation-rail-tab icon="home" label="الرئيسية" active></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="search" label="البحث"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="settings" label="الإعدادات"></md-navigation-rail-tab>
-      </md-navigation-rail>
+      <awc-navigation-rail label="التنقل">
+        <awc-navigation-rail-tab icon="home" label="الرئيسية" active></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="search" label="البحث"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="settings" label="الإعدادات"></awc-navigation-rail-tab>
+      </awc-navigation-rail>
       <main style="${CONTENT_STAGE}">
         <h2 style="margin-top:0; text-align:start;">RTL layout</h2>
         <p>
@@ -1134,13 +1134,13 @@ export const DarkTheme: Story = {
   ],
   render: (_args, { globals }) => html`
     <div style="${STAGE} background:#1C1B1F;">
-      <md-navigation-rail label="Dark">
-        <md-fab slot="fab" icon="edit" aria-label="Compose"></md-fab>
-        <md-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" active></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="favorite" label="${t(globals.locale, 'nav-rail.favorites')}" badge></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}"></md-navigation-rail-tab>
-      </md-navigation-rail>
+      <awc-navigation-rail label="Dark">
+        <awc-fab slot="fab" icon="edit" aria-label="Compose"></awc-fab>
+        <awc-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" active></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="favorite" label="${t(globals.locale, 'nav-rail.favorites')}" badge></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}"></awc-navigation-rail-tab>
+      </awc-navigation-rail>
       <main style="${CONTENT_STAGE} background:#211F26; color:#E6E1E5;">
         <h2 style="margin-top:0">Dark theme</h2>
       </main>
@@ -1173,13 +1173,13 @@ export const Accessibility: Story = {
   },
   render: (_args, { globals }) => html`
     <div style="${STAGE}">
-      <md-navigation-rail label="Accessible rail">
-        <md-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" active></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="favorite" label="${t(globals.locale, 'nav-rail.favorites')}" badge></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="block" label="Disabled" disabled></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}"></md-navigation-rail-tab>
-      </md-navigation-rail>
+      <awc-navigation-rail label="Accessible rail">
+        <awc-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" active></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="search" label="${t(globals.locale, 'search')}"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="favorite" label="${t(globals.locale, 'nav-rail.favorites')}" badge></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="block" label="Disabled" disabled></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}"></awc-navigation-rail-tab>
+      </awc-navigation-rail>
       <main style="${CONTENT_STAGE}">
         <h2 style="margin-top:0">Try the keyboard</h2>
         <ol>
@@ -1212,11 +1212,11 @@ export const ExpandableToggleAndModalDismiss: Story = {
   },
   render: () => html`
     <div style="${STAGE} position: relative;">
-      <md-navigation-rail variant="expanded" modal expandable label="App">
-        <md-navigation-rail-tab icon="home" label="Home" value="home" active></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="search" label="Search" value="search"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="settings" label="Settings" value="settings"></md-navigation-rail-tab>
-      </md-navigation-rail>
+      <awc-navigation-rail variant="expanded" modal expandable label="App">
+        <awc-navigation-rail-tab icon="home" label="Home" value="home" active></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="search" label="Search" value="search"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="settings" label="Settings" value="settings"></awc-navigation-rail-tab>
+      </awc-navigation-rail>
       <main style="${CONTENT_STAGE}">
         <h2 style="margin-top:0">Toggle &amp; modal dismiss</h2>
         <p>Content behind the modal rail. Escape or a scrim click collapses it.</p>
@@ -1240,7 +1240,7 @@ export const ExpandableToggleAndModalDismiss: Story = {
     await step('The built-in toggle reflects the expanded state (menu_open icon, aria-expanded=true)', async () => {
       await waitFor(() => expect(toggle()).not.toBe(null));
       expect(toggle()!.getAttribute('aria-expanded')).toBe('true');
-      // `icon` is an md-icon-button @Prop (not reflected), so read the property.
+      // `icon` is an awc-icon-button @Prop (not reflected), so read the property.
       expect(toggle()!.icon).toBe('menu_open');
     });
 
@@ -1307,11 +1307,11 @@ export const LinkDestinationsRole: Story = {
   },
   render: () => html`
     <div style="${STAGE}">
-      <md-navigation-rail label="Site">
-        <md-navigation-rail-tab icon="home" label="Home" href="#home"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="info" label="About" href="#about"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="mail" label="Contact" href="#contact"></md-navigation-rail-tab>
-      </md-navigation-rail>
+      <awc-navigation-rail label="Site">
+        <awc-navigation-rail-tab icon="home" label="Home" href="#home"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="info" label="About" href="#about"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="mail" label="Contact" href="#contact"></awc-navigation-rail-tab>
+      </awc-navigation-rail>
       <main style="${CONTENT_STAGE}">
         <h2 style="margin-top:0">Link destinations</h2>
         <p>Each destination has an <code>href</code>, so the container is not a tablist.</p>
@@ -1342,7 +1342,7 @@ export const HorizontalOverflowAndSubmenus: Story = {
     docs: {
       description: {
         story:
-          '`orientation="horizontal"` lays the rail out as a top-of-page bar. `max-visible` collapses the destinations past the cap into an overflow menu (the trigger is a `button` with `aria-haspopup="menu"`, deliberately outside the `tablist`). A destination can also own a dropdown by slotting an `md-menu` into its `submenu` slot — activating it opens the menu instead of navigating.',
+          '`orientation="horizontal"` lays the rail out as a top-of-page bar. `max-visible` collapses the destinations past the cap into an overflow menu (the trigger is a `button` with `aria-haspopup="menu"`, deliberately outside the `tablist`). A destination can also own a dropdown by slotting an `awc-menu` into its `submenu` slot — activating it opens the menu instead of navigating.',
       },
     },
   },
@@ -1350,54 +1350,54 @@ export const HorizontalOverflowAndSubmenus: Story = {
     <div style="display: flex; flex-direction: column; gap: 32px; padding: 24px; font-family: sans-serif;">
       <div style="display: grid; gap: 8px;">
         <h3 style="margin: 0; font-size: 13px; color: #666;">orientation="horizontal"</h3>
-        <md-navigation-rail id="rail-horiz" orientation="horizontal" label="${t(globals.locale, 'nav-rail.dashboard')}" active-index="0">
-          <md-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" value="home"></md-navigation-rail-tab>
-          <md-navigation-rail-tab icon="folder" label="${t(globals.locale, 'nav-rail.library')}" value="library"></md-navigation-rail-tab>
-          <md-navigation-rail-tab icon="star" label="${t(globals.locale, 'nav-rail.favorites')}" value="favorites"></md-navigation-rail-tab>
-          <md-navigation-rail-tab id="rail-bar-menu" icon="bar_chart" label="${t(globals.locale, 'nav-rail.analytics')}" value="analytics">
-            <md-menu variant="vibrant" slot="submenu">
-              <md-menu-item headline="Usage"><span slot="leading-icon" class="material-symbols-outlined">insights</span></md-menu-item>
-              <md-menu-item headline="Revenue"><span slot="leading-icon" class="material-symbols-outlined">payments</span></md-menu-item>
-              <md-sub-menu-item headline="Exports" supporting-text="Pick a format"><span slot="leading-icon" class="material-symbols-outlined">download</span>
-                <md-menu variant="vibrant" slot="submenu">
-                  <md-menu-item headline="CSV"><span slot="leading-icon" class="material-symbols-outlined">table_chart</span></md-menu-item>
-                  <md-menu-item headline="PDF"><span slot="leading-icon" class="material-symbols-outlined">picture_as_pdf</span></md-menu-item>
-                </md-menu>
-              </md-sub-menu-item>
-            </md-menu>
-          </md-navigation-rail-tab>
-          <md-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}" value="settings"></md-navigation-rail-tab>
-        </md-navigation-rail>
+        <awc-navigation-rail id="rail-horiz" orientation="horizontal" label="${t(globals.locale, 'nav-rail.dashboard')}" active-index="0">
+          <awc-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" value="home"></awc-navigation-rail-tab>
+          <awc-navigation-rail-tab icon="folder" label="${t(globals.locale, 'nav-rail.library')}" value="library"></awc-navigation-rail-tab>
+          <awc-navigation-rail-tab icon="star" label="${t(globals.locale, 'nav-rail.favorites')}" value="favorites"></awc-navigation-rail-tab>
+          <awc-navigation-rail-tab id="rail-bar-menu" icon="bar_chart" label="${t(globals.locale, 'nav-rail.analytics')}" value="analytics">
+            <awc-menu variant="vibrant" slot="submenu">
+              <awc-menu-item headline="Usage"><span slot="leading-icon" class="material-symbols-outlined">insights</span></awc-menu-item>
+              <awc-menu-item headline="Revenue"><span slot="leading-icon" class="material-symbols-outlined">payments</span></awc-menu-item>
+              <awc-sub-menu-item headline="Exports" supporting-text="Pick a format"><span slot="leading-icon" class="material-symbols-outlined">download</span>
+                <awc-menu variant="vibrant" slot="submenu">
+                  <awc-menu-item headline="CSV"><span slot="leading-icon" class="material-symbols-outlined">table_chart</span></awc-menu-item>
+                  <awc-menu-item headline="PDF"><span slot="leading-icon" class="material-symbols-outlined">picture_as_pdf</span></awc-menu-item>
+                </awc-menu>
+              </awc-sub-menu-item>
+            </awc-menu>
+          </awc-navigation-rail-tab>
+          <awc-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}" value="settings"></awc-navigation-rail-tab>
+        </awc-navigation-rail>
       </div>
 
       <div style="display: flex; gap: 32px;">
         <div style="display: grid; gap: 8px;">
           <h3 style="margin: 0; font-size: 13px; color: #666;">max-visible="3"</h3>
           <div style="display: flex; block-size: 360px;">
-            <md-navigation-rail id="rail-overflow" label="${t(globals.locale, 'nav-rail.dashboard')}" active-index="0" max-visible="3">
-              <md-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" value="home"></md-navigation-rail-tab>
-              <md-navigation-rail-tab icon="folder" label="${t(globals.locale, 'nav-rail.library')}" value="library"></md-navigation-rail-tab>
-              <md-navigation-rail-tab icon="star" label="${t(globals.locale, 'nav-rail.favorites')}" value="favorites"></md-navigation-rail-tab>
-              <md-navigation-rail-tab icon="drafts" label="${t(globals.locale, 'nav-rail.drafts')}" value="drafts"></md-navigation-rail-tab>
-              <md-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}" value="settings"></md-navigation-rail-tab>
-            </md-navigation-rail>
+            <awc-navigation-rail id="rail-overflow" label="${t(globals.locale, 'nav-rail.dashboard')}" active-index="0" max-visible="3">
+              <awc-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" value="home"></awc-navigation-rail-tab>
+              <awc-navigation-rail-tab icon="folder" label="${t(globals.locale, 'nav-rail.library')}" value="library"></awc-navigation-rail-tab>
+              <awc-navigation-rail-tab icon="star" label="${t(globals.locale, 'nav-rail.favorites')}" value="favorites"></awc-navigation-rail-tab>
+              <awc-navigation-rail-tab icon="drafts" label="${t(globals.locale, 'nav-rail.drafts')}" value="drafts"></awc-navigation-rail-tab>
+              <awc-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}" value="settings"></awc-navigation-rail-tab>
+            </awc-navigation-rail>
           </div>
         </div>
 
         <div style="display: grid; gap: 8px;">
           <h3 style="margin: 0; font-size: 13px; color: #666;">A destination with a submenu</h3>
           <div style="display: flex; block-size: 360px;">
-            <md-navigation-rail id="rail-submenu" label="${t(globals.locale, 'nav-rail.dashboard')}" active-index="0">
-              <md-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" value="home"></md-navigation-rail-tab>
-              <md-navigation-rail-tab id="rail-submenu-trigger" icon="category" label="${t(globals.locale, 'nav-rail.library')}" value="library">
-                <md-menu variant="vibrant" slot="submenu">
-                  <md-menu-item headline="Overview"><span slot="leading-icon" class="material-symbols-outlined">dashboard</span></md-menu-item>
-                  <md-menu-item headline="Pricing"><span slot="leading-icon" class="material-symbols-outlined">sell</span></md-menu-item>
-                  <md-menu-item headline="Changelog"><span slot="leading-icon" class="material-symbols-outlined">history</span></md-menu-item>
-                </md-menu>
-              </md-navigation-rail-tab>
-              <md-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}" value="settings"></md-navigation-rail-tab>
-            </md-navigation-rail>
+            <awc-navigation-rail id="rail-submenu" label="${t(globals.locale, 'nav-rail.dashboard')}" active-index="0">
+              <awc-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" value="home"></awc-navigation-rail-tab>
+              <awc-navigation-rail-tab id="rail-submenu-trigger" icon="category" label="${t(globals.locale, 'nav-rail.library')}" value="library">
+                <awc-menu variant="vibrant" slot="submenu">
+                  <awc-menu-item headline="Overview"><span slot="leading-icon" class="material-symbols-outlined">dashboard</span></awc-menu-item>
+                  <awc-menu-item headline="Pricing"><span slot="leading-icon" class="material-symbols-outlined">sell</span></awc-menu-item>
+                  <awc-menu-item headline="Changelog"><span slot="leading-icon" class="material-symbols-outlined">history</span></awc-menu-item>
+                </awc-menu>
+              </awc-navigation-rail-tab>
+              <awc-navigation-rail-tab icon="settings" label="${t(globals.locale, 'settings')}" value="settings"></awc-navigation-rail-tab>
+            </awc-navigation-rail>
           </div>
         </div>
       </div>
@@ -1408,7 +1408,7 @@ export const HorizontalOverflowAndSubmenus: Story = {
     await waitFor(() => expect(horiz.classList.contains('hydrated')).toBe(true));
 
     await step('Horizontal lays the destinations in a row and says so', async () => {
-      const tabs = [...horiz.querySelectorAll('md-navigation-rail-tab')] as HTMLElement[];
+      const tabs = [...horiz.querySelectorAll('awc-navigation-rail-tab')] as HTMLElement[];
       const a = tabs[0].getBoundingClientRect();
       const b = tabs[1].getBoundingClientRect();
       expect(Math.abs(a.top - b.top)).toBeLessThan(2);
@@ -1419,14 +1419,14 @@ export const HorizontalOverflowAndSubmenus: Story = {
 
     await step('A bar destination can open a menu that nests one level further', async () => {
       const trigger = canvasElement.querySelector('#rail-bar-menu') as HTMLElement;
-      const menu = trigger.querySelector('md-menu[slot="submenu"]') as HTMLElement & { open: boolean };
+      const menu = trigger.querySelector('awc-menu[slot="submenu"]') as HTMLElement & { open: boolean };
       trigger.click();
       await waitFor(() => expect(menu.open).toBe(true));
-      const branch = menu.querySelector('md-sub-menu-item') as HTMLElement;
+      const branch = menu.querySelector('awc-sub-menu-item') as HTMLElement;
       branch.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
-      const inner = branch.querySelector('md-menu[slot="submenu"]') as HTMLElement & { open: boolean };
+      const inner = branch.querySelector('awc-menu[slot="submenu"]') as HTMLElement & { open: boolean };
       await waitFor(() => expect(inner.open).toBe(true));
-      expect([...inner.querySelectorAll('md-menu-item')]).toHaveLength(2);
+      expect([...inner.querySelectorAll('awc-menu-item')]).toHaveLength(2);
       trigger.click(); // close again so it doesn't cover the next step
       await waitFor(() => expect(menu.open).toBe(false));
     });
@@ -1440,9 +1440,9 @@ export const HorizontalOverflowAndSubmenus: Story = {
       expect(trigger.getAttribute('aria-haspopup')).toBe('menu');
       expect(trigger.closest('[role="tablist"]')).toBe(null);
       trigger.click();
-      const menu = rail.shadowRoot!.querySelector('md-menu') as HTMLElement & { open: boolean };
+      const menu = rail.shadowRoot!.querySelector('awc-menu') as HTMLElement & { open: boolean };
       await waitFor(() => expect(menu.open).toBe(true));
-      const items = [...menu.querySelectorAll('md-menu-item')] as HTMLElement[];
+      const items = [...menu.querySelectorAll('awc-menu-item')] as HTMLElement[];
       items[items.length - 1].click();
       await waitFor(() => expect(rail.activeIndex).toBe(4));
     });
@@ -1453,7 +1453,7 @@ export const HorizontalOverflowAndSubmenus: Story = {
       await waitFor(() => expect(trigger.getAttribute('aria-haspopup')).toBe('menu'));
       const before = rail.activeIndex;
       trigger.click();
-      const menu = trigger.querySelector('md-menu[slot="submenu"]') as HTMLElement & { open: boolean };
+      const menu = trigger.querySelector('awc-menu[slot="submenu"]') as HTMLElement & { open: boolean };
       await waitFor(() => expect(menu.open).toBe(true));
       await waitFor(() => expect(trigger.getAttribute('aria-expanded')).toBe('true'));
       expect(rail.activeIndex).toBe(before);
@@ -1471,13 +1471,13 @@ export const HorizontalAppBar: Story = {
     docs: {
       description: {
         story:
-          'A horizontal rail used as an application bar. The `logo` slot leads, the destinations region grows to take the space between, and the `footer` slot trails with the signed-in user. The avatar is a real `button` with `aria-haspopup="menu"` that opens an anchored `md-menu` — the rail drops its `isolation: isolate` while any slotted menu is open so the dropdown paints above the page.',
+          'A horizontal rail used as an application bar. The `logo` slot leads, the destinations region grows to take the space between, and the `footer` slot trails with the signed-in user. The avatar is a real `button` with `aria-haspopup="menu"` that opens an anchored `awc-menu` — the rail drops its `isolation: isolate` while any slotted menu is open so the dropdown paints above the page.',
       },
     },
   },
   render: (_args, { globals }) => html`
     <div style="padding: 24px; font-family: sans-serif;">
-      <md-navigation-rail
+      <awc-navigation-rail
         id="rail-app-bar"
         orientation="horizontal"
         label="${t(globals.locale, 'nav-rail.dashboard')}"
@@ -1488,13 +1488,13 @@ export const HorizontalAppBar: Story = {
           <span>Acme</span>
         </span>
 
-        <md-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" value="home"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="dashboard" label="${t(globals.locale, 'nav-rail.dashboard')}" value="dashboard"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="folder" label="${t(globals.locale, 'nav-rail.library')}" value="library"></md-navigation-rail-tab>
-        <md-navigation-rail-tab icon="bar_chart" label="${t(globals.locale, 'nav-rail.analytics')}" value="analytics"></md-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="home" label="${t(globals.locale, 'home')}" value="home"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="dashboard" label="${t(globals.locale, 'nav-rail.dashboard')}" value="dashboard"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="folder" label="${t(globals.locale, 'nav-rail.library')}" value="library"></awc-navigation-rail-tab>
+        <awc-navigation-rail-tab icon="bar_chart" label="${t(globals.locale, 'nav-rail.analytics')}" value="analytics"></awc-navigation-rail-tab>
 
         <div slot="footer">
-          <md-icon-button
+          <awc-icon-button
             id="app-bar-account"
             size="md"
             aria-haspopup="menu"
@@ -1506,26 +1506,26 @@ export const HorizontalAppBar: Story = {
               menu?.show();
             }}
           >
-            <md-avatar name="Ada Lovelace" initials="AL" size="40px"></md-avatar>
-          </md-icon-button>
-          <md-menu variant="vibrant" id="app-bar-account-menu" anchor="app-bar-account" placement="bottom-end">
-            <md-menu-item headline="Ada Lovelace" supporting-text="ada@acme.example">
+            <awc-avatar name="Ada Lovelace" initials="AL" size="40px"></awc-avatar>
+          </awc-icon-button>
+          <awc-menu variant="vibrant" id="app-bar-account-menu" anchor="app-bar-account" placement="bottom-end">
+            <awc-menu-item headline="Ada Lovelace" supporting-text="ada@acme.example">
               <span slot="leading-icon" class="material-symbols-outlined">account_circle</span>
-            </md-menu-item>
-            <md-divider></md-divider>
-            <md-menu-item headline="${t(globals.locale, 'nav-rail.profile')}">
+            </awc-menu-item>
+            <awc-divider></awc-divider>
+            <awc-menu-item headline="${t(globals.locale, 'nav-rail.profile')}">
               <span slot="leading-icon" class="material-symbols-outlined">person</span>
-            </md-menu-item>
-            <md-menu-item headline="${t(globals.locale, 'settings')}">
+            </awc-menu-item>
+            <awc-menu-item headline="${t(globals.locale, 'settings')}">
               <span slot="leading-icon" class="material-symbols-outlined">settings</span>
-            </md-menu-item>
-            <md-divider></md-divider>
-            <md-menu-item headline="${t(globals.locale, 'nav-rail.sign-out')}">
+            </awc-menu-item>
+            <awc-divider></awc-divider>
+            <awc-menu-item headline="${t(globals.locale, 'nav-rail.sign-out')}">
               <span slot="leading-icon" class="material-symbols-outlined">logout</span>
-            </md-menu-item>
-          </md-menu>
+            </awc-menu-item>
+          </awc-menu>
         </div>
-      </md-navigation-rail>
+      </awc-navigation-rail>
     </div>
   `,
   play: async ({ canvasElement, step }) => {

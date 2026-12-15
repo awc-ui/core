@@ -88,13 +88,13 @@ export function StateChip({
   appearance?: 'outlined' | 'filled';
 }) {
   const t = useT();
-  return <md-chip variant="assist" appearance={appearance} color={color} icon={icon} label={t(labelKey)} />;
+  return <awc-chip variant="assist" appearance={appearance} color={color} icon={icon} label={t(labelKey)} />;
 }
 
 export function TopicChip({ id, selected }: { id: string; selected?: boolean }) {
   const t = useT();
   return (
-    <md-chip
+    <awc-chip
       variant="filter"
       appearance="outlined"
       data-topic={id}
@@ -114,7 +114,7 @@ export function TopicChip({ id, selected }: { id: string; selected?: boolean }) 
 /**
  * An avatar, with the story ring when there is a story behind it.
  *
- * THE RING IS A CLASS, NOT A BORDER PROP. `md-avatar` has no ring of its own,
+ * THE RING IS A CLASS, NOT A BORDER PROP. `awc-avatar` has no ring of its own,
  * and giving it one with a `style` attribute would be refused outright by the
  * deployed Content-Security-Policy (`style-src-attr 'none'`). So the state goes
  * on a wrapping span as a data attribute and `app.css` draws the ring, which
@@ -134,7 +134,7 @@ export function Avatar({
 
   return (
     <span className="avatar" data-ring={state}>
-      <md-avatar
+      <awc-avatar
         src={person.avatar}
         name={person.displayName}
         initials={person.initials}
@@ -160,11 +160,11 @@ export function Verified({ person }: { person: Person }) {
   const t = useT();
   if (!person.verified) return null;
   return (
-    <md-tooltip text={t('social.verified')}>
+    <awc-tooltip text={t('social.verified')}>
       <span className="verified material-symbols-outlined" role="img" aria-label={t('social.verified')}>
         verified
       </span>
-    </md-tooltip>
+    </awc-tooltip>
   );
 }
 
@@ -259,14 +259,14 @@ export function FollowButton({
   if (!action) return null;
 
   return (
-    <md-button
+    <awc-button
       variant={action.variant}
       size={size}
       icon={action.icon ?? undefined}
       onClick={() => onToggle(!following)}
     >
       {t(action.labelKey)}
-    </md-button>
+    </awc-button>
   );
 }
 
@@ -372,14 +372,14 @@ export function PostMedia({
 
       {total > 1 ? (
         <>
-          <md-icon-button
+          <awc-icon-button
             class="post-media__nav post-media__nav--prev"
             icon="chevron_left"
             aria-label={t('social.action.previous')}
             soft-disabled={index === 0 || undefined}
             onClick={() => setIndex((i) => Math.max(0, i - 1))}
           />
-          <md-icon-button
+          <awc-icon-button
             class="post-media__nav post-media__nav--next"
             icon="chevron_right"
             aria-label={t('social.action.next')}
@@ -431,7 +431,7 @@ export function PostActions({
   const t = useT();
   return (
     <div className="post-actions">
-      <md-icon-button
+      <awc-icon-button
         class="post-actions__like"
         icon={liked ? 'favorite' : 'favorite_border'}
         color={liked ? 'error' : undefined}
@@ -439,10 +439,10 @@ export function PostActions({
         aria-label={t(liked ? 'social.action.unlike' : 'social.action.like')}
         onClick={onLike}
       />
-      <md-icon-button icon="mode_comment" aria-label={t('social.action.comment')} onClick={onComment} />
-      <md-icon-button icon="send" aria-label={t('social.action.share')} onClick={onShare} />
+      <awc-icon-button icon="mode_comment" aria-label={t('social.action.comment')} onClick={onComment} />
+      <awc-icon-button icon="send" aria-label={t('social.action.share')} onClick={onShare} />
       <span className="post-actions__spacer" />
-      <md-icon-button
+      <awc-icon-button
         icon={saved ? 'bookmark' : 'bookmark_border'}
         data-on={saved ? '' : undefined}
         aria-label={t(saved ? 'social.action.unsave' : 'social.action.save')}

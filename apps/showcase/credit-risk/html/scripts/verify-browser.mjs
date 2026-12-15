@@ -79,7 +79,7 @@ const DEEP_CANVAS = `(() => {
   await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded', timeout: 60000 });
 
   const probe = await page.evaluate(() => {
-    const rows = document.querySelectorAll('md-table-body md-table-row');
+    const rows = document.querySelectorAll('awc-table-body awc-table-row');
     return {
       rows: rows.length,
       inTemplate: document.querySelector('template[data-rows]')?.content.children.length ?? 0,
@@ -87,9 +87,9 @@ const DEEP_CANVAS = `(() => {
       // The figures are in the markup, not fetched: a compact euro amount is
       // in the row text before anything upgrades it.
       figures: /€|EUR/.test(document.body.textContent),
-      charts: document.querySelectorAll('md-bar-chart,md-area-chart').length,
+      charts: document.querySelectorAll('awc-bar-chart,awc-area-chart').length,
       // `series` rode in the attribute precisely so this is true.
-      seriesInMarkup: [...document.querySelectorAll('md-bar-chart')].every((c) =>
+      seriesInMarkup: [...document.querySelectorAll('awc-bar-chart')].every((c) =>
         (c.getAttribute('series') || '').startsWith('serialized:'),
       ),
     };
@@ -117,24 +117,24 @@ const DEEP_CANVAS = `(() => {
 
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle0', timeout: 90000 });
   await page.waitForFunction(
-    () => document.querySelector('md-table-container')?.classList.contains('hydrated'),
+    () => document.querySelector('awc-table-container')?.classList.contains('hydrated'),
     { timeout: 60000 },
   );
   await new Promise((r) => setTimeout(r, 2500));
 
   const probe = await page.evaluate(`(() => {
     // Stencil components only. awc-showcase-dock is hand-written and never
-    // carries a hydrated class; its own check is the one below. (The md-*
+    // carries a hydrated class; its own check is the one below. (The awc-*
     // controls it builds are Stencil, but they live in its shadow root, which
     // this query does not reach — hence the separate walk.)
-    const els = [...document.querySelectorAll('md-card,md-chip,md-table,md-bar-chart,md-area-chart,md-sparkline,md-button,md-status-dot,md-meter')];
+    const els = [...document.querySelectorAll('awc-card,awc-chip,awc-table,awc-bar-chart,awc-area-chart,awc-sparkline,awc-button,awc-status-dot,awc-meter')];
     const isPainted = (c) => {
       if (!c.width || !c.height) return false;
       const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
       for (let i = 3; i < d.length; i += 400) if (d[i] !== 0) return true;
       return false;
     };
-    const charts = [...document.querySelectorAll('md-bar-chart,md-line-chart,md-area-chart,md-sparkline')];
+    const charts = [...document.querySelectorAll('awc-bar-chart,awc-line-chart,awc-area-chart,awc-sparkline')];
     const canvases = ${DEEP_CANVAS};
     return {
       total: els.length,
@@ -145,7 +145,7 @@ const DEEP_CANVAS = `(() => {
       chartsPainted: charts.filter((ch) => [...(ch.shadowRoot?.querySelectorAll('canvas') ?? [])].some(isPainted)).length,
       charts: charts.length,
       canvases: canvases.length,
-      // The dock's controls are md-* components now, so a shadow root on its
+      // The dock's controls are awc-* components now, so a shadow root on its
       // own no longer says they work. It creates them by TAG NAME, without
       // importing the library, so a runtime that never registered leaves a bar
       // full of zero-size unknown elements — and the bar reserves its height in
@@ -153,7 +153,7 @@ const DEEP_CANVAS = `(() => {
       dock: (() => {
         const dockRoot = document.querySelector('awc-showcase-dock')?.shadowRoot;
         if (!dockRoot) return null;
-        const controls = [...dockRoot.querySelectorAll('md-select,md-segmented-button-set,md-switch,md-button,md-icon-button')];
+        const controls = [...dockRoot.querySelectorAll('awc-select,awc-segmented-button-set,awc-switch,awc-button,awc-icon-button')];
         return { total: controls.length, upgraded: controls.filter((el) => el.shadowRoot).length };
       })(),
       // The axes could not travel in an attribute; the client script had to
@@ -182,7 +182,7 @@ const DEEP_CANVAS = `(() => {
   await page.setViewport({ width: 1400, height: 900 });
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle0', timeout: 90000 });
   await page.waitForFunction(
-    () => document.querySelector('md-table[data-paged]')?.hasAttribute('data-paged-bound'),
+    () => document.querySelector('awc-table[data-paged]')?.hasAttribute('data-paged-bound'),
     { timeout: 60000 },
   );
 
@@ -191,10 +191,10 @@ const DEEP_CANVAS = `(() => {
   // The live page must hold ONE page of rows, not the whole book — the template
   // beside it is inert and must not put anything into the document tree.
   const shape = await page.evaluate(() => ({
-    live: document.querySelectorAll('md-table-body md-table-row').length,
+    live: document.querySelectorAll('awc-table-body awc-table-row').length,
     inTemplate: document.querySelector('template[data-rows]')?.content.children.length ?? 0,
-    rowCount: document.querySelector('md-table')?.getAttribute('row-count'),
-    pagination: !!document.querySelector('md-table-pagination'),
+    rowCount: document.querySelector('awc-table')?.getAttribute('row-count'),
+    pagination: !!document.querySelector('awc-table-pagination'),
   }));
   ok('one page of rows is live', shape.live === 10, `${shape.live} live`);
   ok('the rest ride in an inert template', shape.inTemplate === 24, `${shape.inTemplate} in template`);
@@ -203,16 +203,16 @@ const DEEP_CANVAS = `(() => {
 
   // Sorting: ask for legal name ascending and check the page changed.
   const sorted = await page.evaluate(async () => {
-    const table = document.querySelector('md-table[data-paged]');
+    const table = document.querySelector('awc-table[data-paged]');
     const first = () =>
-      table.querySelector('md-table-body md-table-row')?.getAttribute('data-sort-legalname');
+      table.querySelector('awc-table-body awc-table-row')?.getAttribute('data-sort-legalname');
     const before = first();
     table.dispatchEvent(
       new CustomEvent('mdSortChange', { detail: { column: 'legalName', order: 'asc' }, bubbles: true }),
     );
     await new Promise((r) => setTimeout(r, 300));
     const after = first();
-    return { before, after, count: table.querySelectorAll('md-table-body md-table-row').length };
+    return { before, after, count: table.querySelectorAll('awc-table-body awc-table-row').length };
   });
   ok(
     'the table re-sorts on mdSortChange',
@@ -223,16 +223,16 @@ const DEEP_CANVAS = `(() => {
   // Paging: page 2 must be a different, non-overlapping slice of the same size.
   const paged = await page.evaluate(async () => {
     const ids = () =>
-      [...document.querySelectorAll('md-table-body md-table-row')].map((r) => r.getAttribute('value'));
+      [...document.querySelectorAll('awc-table-body awc-table-row')].map((r) => r.getAttribute('value'));
     const before = ids();
     document
-      .querySelector('md-table-pagination')
+      .querySelector('awc-table-pagination')
       .dispatchEvent(new CustomEvent('mdPageChange', { detail: { page: 1 }, bubbles: true }));
     await new Promise((r) => setTimeout(r, 300));
     return {
       before,
       after: ids(),
-      offset: document.querySelector('md-table')?.getAttribute('row-offset'),
+      offset: document.querySelector('awc-table')?.getAttribute('row-offset'),
     };
   });
   ok(
@@ -255,7 +255,7 @@ const DEEP_CANVAS = `(() => {
   );
 
   const filtered = await page.evaluate(async () => {
-    const rows = () => document.querySelectorAll('md-table-row[data-severity]').length;
+    const rows = () => document.querySelectorAll('awc-table-row[data-severity]').length;
     const before = rows();
     document
       .querySelector('[data-filter-severity]')
@@ -282,7 +282,7 @@ const DEEP_CANVAS = `(() => {
       // to be scoped through is gone — it was swallowing the screen's flex gap
       // by becoming the single flex item in the column.
       facts: document.querySelectorAll('[data-stress-facts]').length,
-      tables: document.querySelectorAll('[data-stress-table] md-table').length,
+      tables: document.querySelectorAll('[data-stress-table] awc-table').length,
       subtitle: document.querySelector('[data-stress-table] .panel__sub')?.textContent?.trim(),
     });
     const before = read();

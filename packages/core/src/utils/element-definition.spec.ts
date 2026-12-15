@@ -7,9 +7,9 @@ describe('observeElementDefinition', () => {
     const registry = { whenDefined } as unknown as CustomElementRegistry;
     const removed = jest.fn();
     const live = jest.fn();
-    const cancel = observeElementDefinition(registry, 'md-fab', removed);
+    const cancel = observeElementDefinition(registry, 'awc-fab', removed);
     cancel();
-    observeElementDefinition(registry, 'md-fab', live);
+    observeElementDefinition(registry, 'awc-fab', live);
 
     expect(whenDefined).toHaveBeenCalledTimes(1);
     define();

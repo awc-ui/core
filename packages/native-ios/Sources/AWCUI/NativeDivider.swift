@@ -69,7 +69,7 @@ struct AWCNativeDividerView: View {
             Color(awcHex: appearance.color ?? theme.tokens["--md-sys-color-outline-variant"] ?? "#CAC4D0")
         return AWCNativeDividerLayout(metrics: metrics, rtl: rtl, minimumLength: minimumLength) {
             Rectangle().fill(color)
-                .awcInspect(nodeID: nodeID, part: "divider", name: "md-divider ::part(divider)") { _ in
+                .awcInspect(nodeID: nodeID, part: "divider", name: "awc-divider ::part(divider)") { _ in
                     ["margin": metrics.vertical ? [.number(Double(metrics.start)), 0, .number(Double(metrics.end)), 0] :
                         [0, .number(Double(rtl ? metrics.start : metrics.end)), 0, .number(Double(rtl ? metrics.end : metrics.start))],
                      "direction": .string(rtl ? "rtl" : "ltr"), "display": "SwiftUI Rectangle"]
@@ -78,7 +78,7 @@ struct AWCNativeDividerView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Separator")
         .accessibilityValue(metrics.vertical ? "Vertical" : "Horizontal")
-        .awcInspect(nodeID: nodeID, name: "md-divider") { _ in
+        .awcInspect(nodeID: nodeID, name: "awc-divider") { _ in
             ["padding": [0,0,0,0], "margin": [0,0,0,0], "border": [0,0,0,0],
              "direction": .string(rtl ? "rtl" : "ltr"), "display": "SwiftUI Layout"]
         }

@@ -27,7 +27,7 @@ async function parentFixture(browser, tag, query = '') {
 const ready = frame => expect(frame.locator('[data-playground-root]')).toHaveAttribute('data-preview-state', 'ready', { timeout: 60_000 });
 
 scenario('Playground uses real Blazor startup and managed action/input callbacks', engines, async ({ browser }) => {
-  const fixture = await parentFixture(browser, 'md-button');
+  const fixture = await parentFixture(browser, 'awc-button');
   let release;
   const gate = new Promise(resolve => { release = resolve; });
   try {
@@ -41,9 +41,9 @@ scenario('Playground uses real Blazor startup and managed action/input callbacks
     await expect(frame.getByTestId('managed-value')).toHaveText('C# model: 1');
     await expect.poll(() => fixture.page.evaluate(() => window.messages.filter(m => m.type === 'ready').length)).toBe(1);
     const message = await fixture.page.evaluate(() => window.messages.find(m => m.type === 'ready'));
-    expect(message).toMatchObject({ channel, type: 'ready', tag: 'md-button', origin: host });
+    expect(message).toMatchObject({ channel, type: 'ready', tag: 'awc-button', origin: host });
     expect(message.version).toBeTruthy();
-    await frame.goto(`${host}/playground/md-text-field?parentOrigin=${encodeURIComponent(fixture.origin)}`);
+    await frame.goto(`${host}/playground/awc-text-field?parentOrigin=${encodeURIComponent(fixture.origin)}`);
     await ready(frame);
     await frame.getByRole('textbox', { name: 'Project name' }).fill('North star');
     await frame.getByRole('textbox', { name: 'Project name' }).press('Tab');
@@ -52,12 +52,12 @@ scenario('Playground uses real Blazor startup and managed action/input callbacks
 });
 
 scenario('Playground validates parent messages and centers without a viewport height feedback loop', engines, async ({ browser }) => {
-  const fixture = await parentFixture(browser, 'md-button', '&mode=dark&direction=rtl');
+  const fixture = await parentFixture(browser, 'awc-button', '&mode=dark&direction=rtl');
   try {
     const frame = await fixture.load(); await ready(frame);
     const root = frame.locator('[data-playground-root]');
     await expect(root).toHaveAttribute('dir', 'rtl'); await expect(root).toHaveAttribute('data-mode', 'dark');
-    const configure = { channel, type: 'configure', tag: 'md-button', mode: 'light', direction: 'ltr', tokens: { '--md-sys-color-primary': '#123abc' } };
+    const configure = { channel, type: 'configure', tag: 'awc-button', mode: 'light', direction: 'ltr', tokens: { '--md-sys-color-primary': '#123abc' } };
     await frame.evaluate(({ configure, origin }) => {
       // Same declared origin with a different Window is still untrusted.
       dispatchEvent(new MessageEvent('message', { data: configure, origin, source: window }));
@@ -66,7 +66,7 @@ scenario('Playground validates parent messages and centers without a viewport he
     await fixture.page.evaluate(({ configure, host }) => document.querySelector('iframe').contentWindow.postMessage(configure, host), { configure, host });
     await expect(root).toHaveAttribute('data-mode', 'light'); await expect(root).toHaveAttribute('dir', 'ltr');
     expect(await root.evaluate(e => getComputedStyle(e).getPropertyValue('--md-sys-color-primary').trim())).toBe('#123abc');
-    for (const bad of [{ ...configure, tag: 'md-checkbox', mode: 'dark' }, { ...configure, mode: 'dark', tokens: { '--md-sys-color-primary': 'url(https://example.com)' } }]) {
+    for (const bad of [{ ...configure, tag: 'awc-checkbox', mode: 'dark' }, { ...configure, mode: 'dark', tokens: { '--md-sys-color-primary': 'url(https://example.com)' } }]) {
       await fixture.page.evaluate(({ bad, host }) => document.querySelector('iframe').contentWindow.postMessage(bad, host), { bad, host });
     }
     await expect(root).toHaveAttribute('data-mode', 'light');
@@ -84,7 +84,7 @@ scenario('Playground validates parent messages and centers without a viewport he
 });
 
 scenario('Playground unknown and unsupported tags are visible and report errors instead of ready', engines, async ({ browser }) => {
-  for (const tag of ['md-ripple', 'md-chart-series', 'md-does-not-exist']) {
+  for (const tag of ['awc-ripple', 'awc-chart-series', 'md-does-not-exist']) {
     const fixture = await parentFixture(browser, tag);
     try {
       const frame = await fixture.load();

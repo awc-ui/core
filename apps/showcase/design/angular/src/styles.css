@@ -25,20 +25,20 @@ pictor-controls {
 
 /* Angular control hosts stay transparent while their native AWC children
    retain the same flex/grid measurements as the other framework views. */
-.pictor-filterbar > pictor-text > md-text-field {
+.pictor-filterbar > pictor-text > awc-text-field {
   flex: 1;
   min-inline-size: 160px;
 }
-.pictor-filterbar > pictor-select > md-select {
+.pictor-filterbar > pictor-select > awc-select {
   inline-size: 175px;
 }
-.pictor-library-filters > pictor-text > md-text-field {
+.pictor-library-filters > pictor-text > awc-text-field {
   flex: 1;
 }
-.pictor-library-filters > pictor-select > md-select {
+.pictor-library-filters > pictor-select > awc-select {
   inline-size: 220px;
 }
-.studio-layers > pictor-text > md-text-field {
+.studio-layers > pictor-text > awc-text-field {
   display: block;
   inline-size: calc(100% - 32px);
   min-inline-size: 0;
@@ -47,7 +47,7 @@ pictor-controls {
 .studio-dialog__actions > [actions] {
   display: contents;
 }
-.pictor-command-host > md-dialog {
+.pictor-command-host > awc-dialog {
   --md-dialog-min-width: 320px;
   --md-dialog-max-width: 600px;
 }
@@ -58,13 +58,13 @@ pictor-controls {
   display: flex;
 }
 @media (max-width: 700px) {
-  .pictor-filterbar > pictor-text > md-text-field,
-  .pictor-filterbar > pictor-select > md-select {
+  .pictor-filterbar > pictor-text > awc-text-field,
+  .pictor-filterbar > pictor-select > awc-select {
     inline-size: 100%;
   }
 }
 @media (max-width: 600px) {
-  .pictor-library-filters > pictor-select > md-select {
+  .pictor-library-filters > pictor-select > awc-select {
     inline-size: 100%;
   }
 }

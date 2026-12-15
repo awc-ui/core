@@ -25,5 +25,5 @@ const objectProps = computed(() => ({
 </script>
 
 <template>
-  <md-sparkline v-awc="{ props: objectProps }"></md-sparkline>
+  <awc-sparkline v-awc="{ props: objectProps }"></awc-sparkline>
 </template>

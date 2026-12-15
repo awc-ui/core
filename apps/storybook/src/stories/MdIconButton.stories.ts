@@ -18,7 +18,7 @@ const selectedLayerOn = (btn: IconButtonEl) =>
 
 const meta: Meta = {
   title: 'Actions/Icon Button',
-  component: 'md-icon-button',
+  component: 'awc-icon-button',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -71,7 +71,7 @@ export const Playground: Story = {
    *  event counts/payloads the component actually produced and the reflected
    *  disabled transition — never a value the play set on itself. */
   play: async ({ canvasElement, step }) => {
-    const btn = await hydrate(canvasElement.querySelector('md-icon-button') as HTMLElement);
+    const btn = await hydrate(canvasElement.querySelector('awc-icon-button') as HTMLElement);
 
     await step('Hydrates as an enabled, non-toggle button', async () => {
       await waitFor(() => expect(btn.getAttribute('role')).toBe('button'));
@@ -158,7 +158,7 @@ export const Playground: Story = {
       await waitFor(() => expect(btn.classList.contains('md-icon-button--pressed')).toBe(false));
     });
 
-    await step('groupTabindex override drives the roving tabindex (md-button-group contract)', async () => {
+    await step('groupTabindex override drives the roving tabindex (awc-button-group contract)', async () => {
       // Enabled + standalone → the host is tabbable at '0'.
       expect(btn.getAttribute('tabindex')).toBe('0');
       const grouped = btn as HTMLElement & { groupTabindex: number | null };
@@ -200,7 +200,7 @@ export const Playground: Story = {
   render: (args) => html`
     <div style="${SECTION}">
       <div style="${ROW}">
-        <md-icon-button
+        <awc-icon-button
           variant="${args.variant}"
           size="${args.size}"
           shape="${args.shape}"
@@ -214,7 +214,7 @@ export const Playground: Story = {
           icon="${args.icon}"
           aria-label="${args.icon || 'Icon button'}"
           selected-icon="${args.selectedIcon}"
-        ></md-icon-button>
+        ></awc-icon-button>
       </div>
     </div>
   `,
@@ -232,7 +232,7 @@ export const Variants: Story = {
         ${(['standard', 'filled', 'tonal', 'outlined'] as const).map(
           (v) => html`
             <div style="text-align:center;">
-              <md-icon-button variant="${v}" icon="settings" aria-label="Settings"></md-icon-button>
+              <awc-icon-button variant="${v}" icon="settings" aria-label="Settings"></awc-icon-button>
               <div style="${LABEL}">${v}</div>
             </div>
           `,
@@ -244,7 +244,7 @@ export const Variants: Story = {
         ${(['standard', 'filled', 'tonal', 'outlined'] as const).map(
           (v) => html`
             <div style="text-align:center;">
-              <md-icon-button variant="${v}" toggle selected icon="favorite" aria-label="Favorite"></md-icon-button>
+              <awc-icon-button variant="${v}" toggle selected icon="favorite" aria-label="Favorite"></awc-icon-button>
               <div style="${LABEL}">${v}</div>
             </div>
           `,
@@ -256,7 +256,7 @@ export const Variants: Story = {
         ${(['standard', 'filled', 'tonal', 'outlined'] as const).map(
           (v) => html`
             <div style="text-align:center;">
-              <md-icon-button variant="${v}" disabled icon="settings" aria-label="Settings"></md-icon-button>
+              <awc-icon-button variant="${v}" disabled icon="settings" aria-label="Settings"></awc-icon-button>
               <div style="${LABEL}">${v}</div>
             </div>
           `,
@@ -278,7 +278,7 @@ export const Sizes: Story = {
         ${(['xs', 'sm', 'md', 'lg', 'xl'] as const).map(
           (s) => html`
             <div style="text-align:center;">
-              <md-icon-button variant="filled" size="${s}" icon="favorite" aria-label="Favorite"></md-icon-button>
+              <awc-icon-button variant="filled" size="${s}" icon="favorite" aria-label="Favorite"></awc-icon-button>
               <div style="${LABEL}">${s}</div>
             </div>
           `,
@@ -290,7 +290,7 @@ export const Sizes: Story = {
         ${(['xs', 'sm', 'md', 'lg', 'xl'] as const).map(
           (s) => html`
             <div style="text-align:center;">
-              <md-icon-button variant="filled" size="${s}" shape="square" icon="favorite" aria-label="Favorite"></md-icon-button>
+              <awc-icon-button variant="filled" size="${s}" shape="square" icon="favorite" aria-label="Favorite"></awc-icon-button>
               <div style="${LABEL}">${s}</div>
             </div>
           `,
@@ -303,10 +303,10 @@ export const Sizes: Story = {
           <div style="margin-bottom:16px;">
             <div style="font-size:11px; color:#49454F; margin-bottom:4px;">${s.toUpperCase()}</div>
             <div style="${ROW}">
-              <md-icon-button variant="standard" size="${s}" icon="settings" aria-label="Settings"></md-icon-button>
-              <md-icon-button variant="filled" size="${s}" icon="settings" aria-label="Settings"></md-icon-button>
-              <md-icon-button variant="tonal" size="${s}" icon="settings" aria-label="Settings"></md-icon-button>
-              <md-icon-button variant="outlined" size="${s}" icon="settings" aria-label="Settings"></md-icon-button>
+              <awc-icon-button variant="standard" size="${s}" icon="settings" aria-label="Settings"></awc-icon-button>
+              <awc-icon-button variant="filled" size="${s}" icon="settings" aria-label="Settings"></awc-icon-button>
+              <awc-icon-button variant="tonal" size="${s}" icon="settings" aria-label="Settings"></awc-icon-button>
+              <awc-icon-button variant="outlined" size="${s}" icon="settings" aria-label="Settings"></awc-icon-button>
             </div>
           </div>
         `,
@@ -327,11 +327,11 @@ export const Shapes: Story = {
           <p style="${HEADING}">${v}</p>
           <div style="${ROW}">
             <div style="text-align:center;">
-              <md-icon-button variant="${v}" shape="round" icon="favorite" aria-label="Favorite"></md-icon-button>
+              <awc-icon-button variant="${v}" shape="round" icon="favorite" aria-label="Favorite"></awc-icon-button>
               <div style="${LABEL}">round</div>
             </div>
             <div style="text-align:center;">
-              <md-icon-button variant="${v}" shape="square" icon="favorite" aria-label="Favorite"></md-icon-button>
+              <awc-icon-button variant="${v}" shape="square" icon="favorite" aria-label="Favorite"></awc-icon-button>
               <div style="${LABEL}">square</div>
             </div>
           </div>
@@ -355,7 +355,7 @@ export const Widths: Story = {
             ${(['xs', 'sm', 'md', 'lg', 'xl'] as const).map(
               (s) => html`
                 <div style="text-align:center;">
-                  <md-icon-button variant="filled" size="${s}" button-width="${w}" icon="favorite" aria-label="Favorite"></md-icon-button>
+                  <awc-icon-button variant="filled" size="${s}" button-width="${w}" icon="favorite" aria-label="Favorite"></awc-icon-button>
                   <div style="${LABEL}">${s}</div>
                 </div>
               `,
@@ -369,7 +369,7 @@ export const Widths: Story = {
         ${(['standard', 'filled', 'tonal', 'outlined'] as const).map(
           (v) => html`
             <div style="text-align:center;">
-              <md-icon-button variant="${v}" button-width="wide" icon="settings" aria-label="Settings"></md-icon-button>
+              <awc-icon-button variant="${v}" button-width="wide" icon="settings" aria-label="Settings"></awc-icon-button>
               <div style="${LABEL}">${v}</div>
             </div>
           `,
@@ -381,7 +381,7 @@ export const Widths: Story = {
         ${(['standard', 'filled', 'tonal', 'outlined'] as const).map(
           (v) => html`
             <div style="text-align:center;">
-              <md-icon-button variant="${v}" button-width="narrow" icon="settings" aria-label="Settings"></md-icon-button>
+              <awc-icon-button variant="${v}" button-width="narrow" icon="settings" aria-label="Settings"></awc-icon-button>
               <div style="${LABEL}">${v}</div>
             </div>
           `,
@@ -393,7 +393,7 @@ export const Widths: Story = {
         ${(['xs', 'sm', 'md', 'lg', 'xl'] as const).map(
           (s) => html`
             <div style="text-align:center;">
-              <md-icon-button variant="tonal" size="${s}" shape="square" button-width="wide" icon="favorite" aria-label="Favorite"></md-icon-button>
+              <awc-icon-button variant="tonal" size="${s}" shape="square" button-width="wide" icon="favorite" aria-label="Favorite"></awc-icon-button>
               <div style="${LABEL}">${s}</div>
             </div>
           `,
@@ -405,7 +405,7 @@ export const Widths: Story = {
         ${(['xs', 'sm', 'md', 'lg', 'xl'] as const).map(
           (s) => html`
             <div style="text-align:center;">
-              <md-icon-button variant="tonal" size="${s}" shape="square" button-width="narrow" icon="favorite" aria-label="Favorite"></md-icon-button>
+              <awc-icon-button variant="tonal" size="${s}" shape="square" button-width="narrow" icon="favorite" aria-label="Favorite"></awc-icon-button>
               <div style="${LABEL}">${s}</div>
             </div>
           `,
@@ -427,7 +427,7 @@ export const ShapeMorphing: Story = {
         ${(['xs', 'sm', 'md', 'lg', 'xl'] as const).map(
           (s) => html`
             <div style="text-align:center;">
-              <md-icon-button variant="filled" size="${s}" icon="edit" aria-label="Edit"></md-icon-button>
+              <awc-icon-button variant="filled" size="${s}" icon="edit" aria-label="Edit"></awc-icon-button>
               <div style="${LABEL}">${s} round</div>
             </div>
           `,
@@ -437,7 +437,7 @@ export const ShapeMorphing: Story = {
         ${(['xs', 'sm', 'md', 'lg', 'xl'] as const).map(
           (s) => html`
             <div style="text-align:center;">
-              <md-icon-button variant="filled" size="${s}" shape="square" icon="edit" aria-label="Edit"></md-icon-button>
+              <awc-icon-button variant="filled" size="${s}" shape="square" icon="edit" aria-label="Edit"></awc-icon-button>
               <div style="${LABEL}">${s} square</div>
             </div>
           `,
@@ -449,7 +449,7 @@ export const ShapeMorphing: Story = {
         ${(['xs', 'sm', 'md', 'lg', 'xl'] as const).map(
           (s) => html`
             <div style="text-align:center;">
-              <md-icon-button variant="filled" size="${s}" toggle icon="favorite_border" selected-icon="favorite" aria-label="Favorite"></md-icon-button>
+              <awc-icon-button variant="filled" size="${s}" toggle icon="favorite_border" selected-icon="favorite" aria-label="Favorite"></awc-icon-button>
               <div style="${LABEL}">${s}</div>
             </div>
           `,
@@ -461,7 +461,7 @@ export const ShapeMorphing: Story = {
         ${(['xs', 'sm', 'md', 'lg', 'xl'] as const).map(
           (s) => html`
             <div style="text-align:center;">
-              <md-icon-button variant="tonal" size="${s}" shape="square" toggle icon="bookmark_border" selected-icon="bookmark" aria-label="Bookmark"></md-icon-button>
+              <awc-icon-button variant="tonal" size="${s}" shape="square" toggle icon="bookmark_border" selected-icon="bookmark" aria-label="Bookmark"></awc-icon-button>
               <div style="${LABEL}">${s}</div>
             </div>
           `,
@@ -473,7 +473,7 @@ export const ShapeMorphing: Story = {
         ${(['standard', 'filled', 'tonal', 'outlined'] as const).map(
           (v) => html`
             <div style="text-align:center;">
-              <md-icon-button variant="${v}" toggle icon="star_border" selected-icon="star" aria-label="Star"></md-icon-button>
+              <awc-icon-button variant="${v}" toggle icon="star_border" selected-icon="star" aria-label="Star"></awc-icon-button>
               <div style="${LABEL}">${v}</div>
             </div>
           `,
@@ -485,7 +485,7 @@ export const ShapeMorphing: Story = {
         ${(['standard', 'filled', 'tonal', 'outlined'] as const).map(
           (v) => html`
             <div style="text-align:center;">
-              <md-icon-button variant="${v}" toggle selected icon="favorite_border" selected-icon="favorite" aria-label="Favorite"></md-icon-button>
+              <awc-icon-button variant="${v}" toggle selected icon="favorite_border" selected-icon="favorite" aria-label="Favorite"></awc-icon-button>
               <div style="${LABEL}">${v} selected</div>
             </div>
           `,
@@ -504,7 +504,7 @@ export const Toggle: Story = {
    *  `mdClick` with the new state; clicking again flips it back OFF. Asserts
    *  both transitions from live DOM/event reads, not the values we set. */
   play: async ({ canvasElement, step }) => {
-    const btn = await hydrate(canvasElement.querySelector('md-icon-button') as HTMLElement);
+    const btn = await hydrate(canvasElement.querySelector('awc-icon-button') as HTMLElement);
 
     await step('Toggle button starts unpressed', async () => {
       await waitFor(() => expect(btn.getAttribute('role')).toBe('button'));
@@ -548,7 +548,7 @@ export const Toggle: Story = {
 
     await step('Pre-selected toggle starts pressed and clears on click', async () => {
       const pre = await hydrate(
-        canvasElement.querySelector('md-icon-button[selected]') as HTMLElement,
+        canvasElement.querySelector('awc-icon-button[selected]') as HTMLElement,
       );
       await waitFor(() => expect(pre.getAttribute('aria-pressed')).toBe('true'));
       expect(pre.selected).toBe(true);
@@ -583,25 +583,25 @@ export const Toggle: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">Click to toggle (same icon)</p>
       <div style="${ROW}">
-        <md-icon-button toggle variant="standard" icon="favorite" aria-label="Favorite"></md-icon-button>
-        <md-icon-button toggle variant="filled" icon="bookmark" aria-label="Bookmark"></md-icon-button>
-        <md-icon-button toggle variant="tonal" icon="star" aria-label="Star"></md-icon-button>
-        <md-icon-button toggle variant="outlined" icon="notifications" aria-label="Notifications"></md-icon-button>
+        <awc-icon-button toggle variant="standard" icon="favorite" aria-label="Favorite"></awc-icon-button>
+        <awc-icon-button toggle variant="filled" icon="bookmark" aria-label="Bookmark"></awc-icon-button>
+        <awc-icon-button toggle variant="tonal" icon="star" aria-label="Star"></awc-icon-button>
+        <awc-icon-button toggle variant="outlined" icon="notifications" aria-label="Notifications"></awc-icon-button>
       </div>
 
       <p style="${HEADING}">Toggle with different selected icon</p>
       <div style="${ROW}">
-        <md-icon-button toggle variant="standard" icon="favorite_border" selected-icon="favorite" aria-label="Favorite"></md-icon-button>
-        <md-icon-button toggle variant="filled" icon="bookmark_border" selected-icon="bookmark" aria-label="Bookmark"></md-icon-button>
-        <md-icon-button toggle variant="tonal" icon="star_border" selected-icon="star" aria-label="Star"></md-icon-button>
-        <md-icon-button toggle variant="outlined" icon="notifications_none" selected-icon="notifications" aria-label="Notifications"></md-icon-button>
+        <awc-icon-button toggle variant="standard" icon="favorite_border" selected-icon="favorite" aria-label="Favorite"></awc-icon-button>
+        <awc-icon-button toggle variant="filled" icon="bookmark_border" selected-icon="bookmark" aria-label="Bookmark"></awc-icon-button>
+        <awc-icon-button toggle variant="tonal" icon="star_border" selected-icon="star" aria-label="Star"></awc-icon-button>
+        <awc-icon-button toggle variant="outlined" icon="notifications_none" selected-icon="notifications" aria-label="Notifications"></awc-icon-button>
       </div>
 
       <p style="${HEADING}">Pre-selected</p>
       <div style="${ROW}">
-        <md-icon-button toggle selected variant="filled" icon="favorite_border" selected-icon="favorite" aria-label="Favorite"></md-icon-button>
-        <md-icon-button toggle selected variant="tonal" icon="bookmark_border" selected-icon="bookmark" aria-label="Bookmark"></md-icon-button>
-        <md-icon-button toggle selected variant="outlined" icon="star_border" selected-icon="star" aria-label="Star"></md-icon-button>
+        <awc-icon-button toggle selected variant="filled" icon="favorite_border" selected-icon="favorite" aria-label="Favorite"></awc-icon-button>
+        <awc-icon-button toggle selected variant="tonal" icon="bookmark_border" selected-icon="bookmark" aria-label="Bookmark"></awc-icon-button>
+        <awc-icon-button toggle selected variant="outlined" icon="star_border" selected-icon="star" aria-label="Star"></awc-icon-button>
       </div>
     </div>
   `,
@@ -616,33 +616,33 @@ export const CustomIcons: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">SVG icon via default slot</p>
       <div style="${ROW}">
-        <md-icon-button variant="filled" aria-label="Star">
+        <awc-icon-button variant="filled" aria-label="Star">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
           </svg>
-        </md-icon-button>
+        </awc-icon-button>
 
-        <md-icon-button variant="tonal" aria-label="Security">
+        <awc-icon-button variant="tonal" aria-label="Security">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
             <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
           </svg>
-        </md-icon-button>
+        </awc-icon-button>
 
-        <md-icon-button variant="outlined" aria-label="Close">
+        <awc-icon-button variant="outlined" aria-label="Close">
           <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
             <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
           </svg>
-        </md-icon-button>
+        </awc-icon-button>
       </div>
 
       <p style="${HEADING}">Emoji via slot</p>
       <div style="${ROW}">
-        <md-icon-button variant="filled" aria-label="Fire">
+        <awc-icon-button variant="filled" aria-label="Fire">
           <span style="font-size:24px; line-height:1;">🔥</span>
-        </md-icon-button>
-        <md-icon-button variant="tonal" aria-label="Flash">
+        </awc-icon-button>
+        <awc-icon-button variant="tonal" aria-label="Flash">
           <span style="font-size:24px; line-height:1;">⚡</span>
-        </md-icon-button>
+        </awc-icon-button>
       </div>
     </div>
   `,
@@ -660,7 +660,7 @@ export const SoftDisabled: Story = {
    *  distinguishes it from a hard `disabled` button. */
   play: async ({ canvasElement, step }) => {
     const btn = await hydrate(
-      canvasElement.querySelector('md-icon-button[soft-disabled]') as HTMLElement,
+      canvasElement.querySelector('awc-icon-button[soft-disabled]') as HTMLElement,
     );
 
     await step('Soft-disabled is announced disabled yet remains focusable', async () => {
@@ -691,19 +691,19 @@ export const SoftDisabled: Story = {
       <p style="${HEADING}">Soft-disabled (focusable, visually disabled)</p>
       <div style="${ROW}">
         <div style="text-align:center;">
-          <md-icon-button soft-disabled variant="standard" icon="content_paste" aria-label="Paste"></md-icon-button>
+          <awc-icon-button soft-disabled variant="standard" icon="content_paste" aria-label="Paste"></awc-icon-button>
           <div style="${LABEL}">standard</div>
         </div>
         <div style="text-align:center;">
-          <md-icon-button soft-disabled variant="filled" icon="content_paste" aria-label="Paste"></md-icon-button>
+          <awc-icon-button soft-disabled variant="filled" icon="content_paste" aria-label="Paste"></awc-icon-button>
           <div style="${LABEL}">filled</div>
         </div>
         <div style="text-align:center;">
-          <md-icon-button soft-disabled variant="tonal" icon="content_paste" aria-label="Paste"></md-icon-button>
+          <awc-icon-button soft-disabled variant="tonal" icon="content_paste" aria-label="Paste"></awc-icon-button>
           <div style="${LABEL}">tonal</div>
         </div>
         <div style="text-align:center;">
-          <md-icon-button soft-disabled variant="outlined" icon="content_paste" aria-label="Paste"></md-icon-button>
+          <awc-icon-button soft-disabled variant="outlined" icon="content_paste" aria-label="Paste"></awc-icon-button>
           <div style="${LABEL}">outlined</div>
         </div>
       </div>
@@ -711,15 +711,15 @@ export const SoftDisabled: Story = {
       <p style="${HEADING}">Comparison: disabled vs soft-disabled (try tabbing)</p>
       <div style="${ROW}">
         <div style="text-align:center;">
-          <md-icon-button disabled variant="filled" icon="content_paste" aria-label="Paste"></md-icon-button>
+          <awc-icon-button disabled variant="filled" icon="content_paste" aria-label="Paste"></awc-icon-button>
           <div style="${LABEL}">disabled</div>
         </div>
         <div style="text-align:center;">
-          <md-icon-button soft-disabled variant="filled" icon="content_paste" aria-label="Paste"></md-icon-button>
+          <awc-icon-button soft-disabled variant="filled" icon="content_paste" aria-label="Paste"></awc-icon-button>
           <div style="${LABEL}">soft-disabled</div>
         </div>
         <div style="text-align:center;">
-          <md-icon-button variant="filled" icon="content_paste" aria-label="Paste"></md-icon-button>
+          <awc-icon-button variant="filled" icon="content_paste" aria-label="Paste"></awc-icon-button>
           <div style="${LABEL}">enabled</div>
         </div>
       </div>
@@ -737,30 +737,30 @@ export const CustomCSS: Story = {
       <p style="${HEADING}">Custom colors</p>
       <div style="${ROW}">
         <div style="text-align:center;">
-          <md-icon-button
+          <awc-icon-button
             variant="filled"
             icon="delete"
             aria-label="Delete"
             style="--md-icon-button-container-color: #B3261E; --md-icon-button-icon-color: #FFFFFF;"
-          ></md-icon-button>
+          ></awc-icon-button>
           <div style="${LABEL}">Error</div>
         </div>
         <div style="text-align:center;">
-          <md-icon-button
+          <awc-icon-button
             variant="filled"
             icon="check"
             aria-label="Confirm"
             style="--md-icon-button-container-color: #1B5E20; --md-icon-button-icon-color: #FFFFFF;"
-          ></md-icon-button>
+          ></awc-icon-button>
           <div style="${LABEL}">Success</div>
         </div>
         <div style="text-align:center;">
-          <md-icon-button
+          <awc-icon-button
             variant="filled"
             icon="warning"
             aria-label="Warning"
             style="--md-icon-button-container-color: #E65100; --md-icon-button-icon-color: #FFFFFF;"
-          ></md-icon-button>
+          ></awc-icon-button>
           <div style="${LABEL}">Warning</div>
         </div>
       </div>
@@ -768,12 +768,12 @@ export const CustomCSS: Story = {
       <p style="${HEADING}">Custom size override</p>
       <div style="${ROW}">
         <div style="text-align:center;">
-          <md-icon-button
+          <awc-icon-button
             variant="filled"
             icon="favorite"
             aria-label="Favorite"
             style="--md-icon-button-container-width: 64px; --md-icon-button-container-height: 64px; --md-icon-button-icon-size: 32px;"
-          ></md-icon-button>
+          ></awc-icon-button>
           <div style="${LABEL}">64x64</div>
         </div>
       </div>
@@ -781,21 +781,21 @@ export const CustomCSS: Story = {
       <p style="${HEADING}">Custom shape</p>
       <div style="${ROW}">
         <div style="text-align:center;">
-          <md-icon-button
+          <awc-icon-button
             variant="filled"
             icon="settings"
             aria-label="Settings"
             style="--md-icon-button-container-shape: 4px;"
-          ></md-icon-button>
+          ></awc-icon-button>
           <div style="${LABEL}">4px radius</div>
         </div>
         <div style="text-align:center;">
-          <md-icon-button
+          <awc-icon-button
             variant="filled"
             icon="settings"
             aria-label="Settings"
             style="--md-icon-button-container-shape: 0;"
-          ></md-icon-button>
+          ></awc-icon-button>
           <div style="${LABEL}">Sharp</div>
         </div>
       </div>
@@ -803,12 +803,12 @@ export const CustomCSS: Story = {
       <p style="${HEADING}">Custom outline</p>
       <div style="${ROW}">
         <div style="text-align:center;">
-          <md-icon-button
+          <awc-icon-button
             variant="outlined"
             icon="edit"
             aria-label="Edit"
             style="--md-icon-button-outline-color: #6750A4; --md-icon-button-outline-width: 2px;"
-          ></md-icon-button>
+          ></awc-icon-button>
           <div style="${LABEL}">Purple 2px</div>
         </div>
       </div>
@@ -850,9 +850,9 @@ export const Accessibility: Story = {
           Without one, users hear only "button".
         </p>
         <div class="row">
-          <md-icon-button variant="filled" icon="settings" aria-label="Settings"></md-icon-button>
-          <md-icon-button variant="tonal" icon="search" aria-label="Search"></md-icon-button>
-          <md-icon-button variant="outlined" icon="more_vert" aria-label="More options"></md-icon-button>
+          <awc-icon-button variant="filled" icon="settings" aria-label="Settings"></awc-icon-button>
+          <awc-icon-button variant="tonal" icon="search" aria-label="Search"></awc-icon-button>
+          <awc-icon-button variant="outlined" icon="more_vert" aria-label="More options"></awc-icon-button>
         </div>
       </section>
 
@@ -864,8 +864,8 @@ export const Accessibility: Story = {
           both fire <code>mdClick</code>.
         </p>
         <div class="row">
-          <md-icon-button variant="filled" icon="add" aria-label="Add"></md-icon-button>
-          <md-icon-button variant="standard" icon="close" aria-label="Close"></md-icon-button>
+          <awc-icon-button variant="filled" icon="add" aria-label="Add"></awc-icon-button>
+          <awc-icon-button variant="standard" icon="close" aria-label="Close"></awc-icon-button>
         </div>
       </section>
 
@@ -878,8 +878,8 @@ export const Accessibility: Story = {
           (focusable for discoverability) but blocks activation.
         </p>
         <div class="row">
-          <md-icon-button variant="filled" disabled icon="delete" aria-label="Delete (disabled)"></md-icon-button>
-          <md-icon-button variant="filled" soft-disabled icon="delete" aria-label="Delete (soft-disabled)"></md-icon-button>
+          <awc-icon-button variant="filled" disabled icon="delete" aria-label="Delete (disabled)"></awc-icon-button>
+          <awc-icon-button variant="filled" soft-disabled icon="delete" aria-label="Delete (soft-disabled)"></awc-icon-button>
         </div>
       </section>
 
@@ -891,9 +891,9 @@ export const Accessibility: Story = {
           toggle button, pressed" when selected.
         </p>
         <div class="row">
-          <md-icon-button toggle variant="standard" icon="favorite_border" selected-icon="favorite" aria-label="Favorite"></md-icon-button>
-          <md-icon-button toggle selected variant="filled" icon="favorite_border" selected-icon="favorite" aria-label="Favorite"></md-icon-button>
-          <md-icon-button toggle variant="tonal" icon="bookmark_border" selected-icon="bookmark" aria-label="Bookmark"></md-icon-button>
+          <awc-icon-button toggle variant="standard" icon="favorite_border" selected-icon="favorite" aria-label="Favorite"></awc-icon-button>
+          <awc-icon-button toggle selected variant="filled" icon="favorite_border" selected-icon="favorite" aria-label="Favorite"></awc-icon-button>
+          <awc-icon-button toggle variant="tonal" icon="bookmark_border" selected-icon="bookmark" aria-label="Bookmark"></awc-icon-button>
         </div>
       </section>
 
@@ -905,10 +905,10 @@ export const Accessibility: Story = {
         </p>
         <div class="row">
           <input type="text" placeholder="Tab from here" aria-label="Tab from here" />
-          <md-icon-button variant="standard" icon="settings" aria-label="Settings"></md-icon-button>
-          <md-icon-button variant="filled" icon="edit" aria-label="Edit"></md-icon-button>
-          <md-icon-button variant="tonal" icon="share" aria-label="Share"></md-icon-button>
-          <md-icon-button variant="outlined" icon="delete" aria-label="Delete"></md-icon-button>
+          <awc-icon-button variant="standard" icon="settings" aria-label="Settings"></awc-icon-button>
+          <awc-icon-button variant="filled" icon="edit" aria-label="Edit"></awc-icon-button>
+          <awc-icon-button variant="tonal" icon="share" aria-label="Share"></awc-icon-button>
+          <awc-icon-button variant="outlined" icon="delete" aria-label="Delete"></awc-icon-button>
         </div>
       </section>
     </div>
@@ -980,10 +980,10 @@ export const Localization: Story = {
                 <span class="name">${r.name}</span>
               </div>
               <div class="buttons">
-                <md-icon-button variant="standard" icon="settings" aria-label="${r.settings}"></md-icon-button>
-                <md-icon-button variant="filled" icon="favorite" aria-label="${r.favorite}"></md-icon-button>
-                <md-icon-button variant="tonal" icon="share" aria-label="${r.share}"></md-icon-button>
-                <md-icon-button variant="outlined" icon="delete" aria-label="${r.delete}"></md-icon-button>
+                <awc-icon-button variant="standard" icon="settings" aria-label="${r.settings}"></awc-icon-button>
+                <awc-icon-button variant="filled" icon="favorite" aria-label="${r.favorite}"></awc-icon-button>
+                <awc-icon-button variant="tonal" icon="share" aria-label="${r.share}"></awc-icon-button>
+                <awc-icon-button variant="outlined" icon="delete" aria-label="${r.delete}"></awc-icon-button>
               </div>
             </div>
           `)}
@@ -1012,31 +1012,31 @@ export const RTL: Story = {
     <div dir="rtl" lang="ar" style="${SECTION}">
       <p style="${HEADING}">All variants (Arabic aria-labels)</p>
       <div style="${ROW}">
-        <md-icon-button variant="standard" icon="settings" aria-label="الإعدادات"></md-icon-button>
-        <md-icon-button variant="filled" icon="edit" aria-label="تحرير"></md-icon-button>
-        <md-icon-button variant="tonal" icon="share" aria-label="مشاركة"></md-icon-button>
-        <md-icon-button variant="outlined" icon="delete" aria-label="حذف"></md-icon-button>
+        <awc-icon-button variant="standard" icon="settings" aria-label="الإعدادات"></awc-icon-button>
+        <awc-icon-button variant="filled" icon="edit" aria-label="تحرير"></awc-icon-button>
+        <awc-icon-button variant="tonal" icon="share" aria-label="مشاركة"></awc-icon-button>
+        <awc-icon-button variant="outlined" icon="delete" aria-label="حذف"></awc-icon-button>
       </div>
 
       <p style="${HEADING}">Toggle selected (Arabic)</p>
       <div style="${ROW}">
-        <md-icon-button toggle selected variant="filled" icon="favorite_border" selected-icon="favorite" aria-label="مفضلة"></md-icon-button>
-        <md-icon-button toggle variant="tonal" icon="bookmark_border" selected-icon="bookmark" aria-label="إشارة مرجعية"></md-icon-button>
-        <md-icon-button toggle variant="outlined" icon="notifications_none" selected-icon="notifications" aria-label="إشعارات"></md-icon-button>
+        <awc-icon-button toggle selected variant="filled" icon="favorite_border" selected-icon="favorite" aria-label="مفضلة"></awc-icon-button>
+        <awc-icon-button toggle variant="tonal" icon="bookmark_border" selected-icon="bookmark" aria-label="إشارة مرجعية"></awc-icon-button>
+        <awc-icon-button toggle variant="outlined" icon="notifications_none" selected-icon="notifications" aria-label="إشعارات"></awc-icon-button>
       </div>
 
       <p style="${HEADING}">All sizes (Arabic)</p>
       <div style="${ROW}; align-items: flex-end;">
         ${(['xs', 'sm', 'md', 'lg', 'xl'] as const).map(
-          (s) => html`<md-icon-button variant="filled" size="${s}" icon="add" aria-label="إضافة"></md-icon-button>`,
+          (s) => html`<awc-icon-button variant="filled" size="${s}" icon="add" aria-label="إضافة"></awc-icon-button>`,
         )}
       </div>
 
       <p style="${HEADING}">Hebrew (עברית)</p>
       <div style="${ROW}" lang="he">
-        <md-icon-button variant="filled" icon="settings" aria-label="הגדרות"></md-icon-button>
-        <md-icon-button variant="tonal" icon="favorite" aria-label="מועדף"></md-icon-button>
-        <md-icon-button toggle variant="outlined" icon="star_border" selected-icon="star" aria-label="כוכב"></md-icon-button>
+        <awc-icon-button variant="filled" icon="settings" aria-label="הגדרות"></awc-icon-button>
+        <awc-icon-button variant="tonal" icon="favorite" aria-label="מועדף"></awc-icon-button>
+        <awc-icon-button toggle variant="outlined" icon="star_border" selected-icon="star" aria-label="כוכב"></awc-icon-button>
       </div>
     </div>
   `,
@@ -1059,24 +1059,24 @@ export const DarkTheme: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}; color:#CAC4D0;">All Variants</p>
       <div style="${ROW}">
-        <md-icon-button variant="standard" icon="settings" aria-label="Settings"></md-icon-button>
-        <md-icon-button variant="filled" icon="settings" aria-label="Settings"></md-icon-button>
-        <md-icon-button variant="tonal" icon="settings" aria-label="Settings"></md-icon-button>
-        <md-icon-button variant="outlined" icon="settings" aria-label="Settings"></md-icon-button>
+        <awc-icon-button variant="standard" icon="settings" aria-label="Settings"></awc-icon-button>
+        <awc-icon-button variant="filled" icon="settings" aria-label="Settings"></awc-icon-button>
+        <awc-icon-button variant="tonal" icon="settings" aria-label="Settings"></awc-icon-button>
+        <awc-icon-button variant="outlined" icon="settings" aria-label="Settings"></awc-icon-button>
       </div>
 
       <p style="${HEADING}; color:#CAC4D0;">Toggle Selected</p>
       <div style="${ROW}">
-        <md-icon-button toggle selected variant="standard" icon="favorite_border" selected-icon="favorite" aria-label="Favorite"></md-icon-button>
-        <md-icon-button toggle selected variant="filled" icon="favorite_border" selected-icon="favorite" aria-label="Favorite"></md-icon-button>
-        <md-icon-button toggle selected variant="tonal" icon="favorite_border" selected-icon="favorite" aria-label="Favorite"></md-icon-button>
-        <md-icon-button toggle selected variant="outlined" icon="favorite_border" selected-icon="favorite" aria-label="Favorite"></md-icon-button>
+        <awc-icon-button toggle selected variant="standard" icon="favorite_border" selected-icon="favorite" aria-label="Favorite"></awc-icon-button>
+        <awc-icon-button toggle selected variant="filled" icon="favorite_border" selected-icon="favorite" aria-label="Favorite"></awc-icon-button>
+        <awc-icon-button toggle selected variant="tonal" icon="favorite_border" selected-icon="favorite" aria-label="Favorite"></awc-icon-button>
+        <awc-icon-button toggle selected variant="outlined" icon="favorite_border" selected-icon="favorite" aria-label="Favorite"></awc-icon-button>
       </div>
 
       <p style="${HEADING}; color:#CAC4D0;">Sizes (Filled)</p>
       <div style="${ROW}; align-items: flex-end;">
         ${(['xs', 'sm', 'md', 'lg', 'xl'] as const).map(
-          (s) => html`<md-icon-button variant="filled" size="${s}" icon="favorite" aria-label="Favorite"></md-icon-button>`,
+          (s) => html`<awc-icon-button variant="filled" size="${s}" icon="favorite" aria-label="Favorite"></awc-icon-button>`,
         )}
       </div>
     </div>
@@ -1145,11 +1145,11 @@ export const Responsiveness: Story = {
               <div class="ib-resp-vp" style="inline-size: ${vp.width}; max-inline-size: 100%;">
                 <p style="margin: 0 0 8px; font-size: 14px;">${t(globals.locale, 'icon-button.documentTitle')}</p>
                 <div class="ib-resp-toolbar">
-                  <md-icon-button variant="standard" icon="search" aria-label="Search"></md-icon-button>
-                  <md-icon-button variant="standard" icon="filter_alt" aria-label="Filter"></md-icon-button>
-                  <md-icon-button variant="standard" icon="sort" aria-label="Sort"></md-icon-button>
-                  <md-icon-button variant="tonal" icon="share" aria-label="Share"></md-icon-button>
-                  <md-icon-button variant="filled" icon="edit" aria-label="Edit"></md-icon-button>
+                  <awc-icon-button variant="standard" icon="search" aria-label="Search"></awc-icon-button>
+                  <awc-icon-button variant="standard" icon="filter_alt" aria-label="Filter"></awc-icon-button>
+                  <awc-icon-button variant="standard" icon="sort" aria-label="Sort"></awc-icon-button>
+                  <awc-icon-button variant="tonal" icon="share" aria-label="Share"></awc-icon-button>
+                  <awc-icon-button variant="filled" icon="edit" aria-label="Edit"></awc-icon-button>
                 </div>
               </div>
             </div>
@@ -1164,10 +1164,10 @@ export const Responsiveness: Story = {
         </p>
         <div class="ib-resp-vp" style="inline-size: 320px; max-inline-size: 100%;">
           <div class="ib-resp-toolbar">
-            <md-icon-button class="ib-resp-secondary" variant="standard" icon="search" aria-label="Search"></md-icon-button>
-            <md-icon-button class="ib-resp-secondary" variant="standard" icon="filter_alt" aria-label="Filter"></md-icon-button>
-            <md-icon-button class="ib-resp-secondary" variant="standard" icon="sort" aria-label="Sort"></md-icon-button>
-            <md-icon-button variant="filled" icon="add" aria-label="Create"></md-icon-button>
+            <awc-icon-button class="ib-resp-secondary" variant="standard" icon="search" aria-label="Search"></awc-icon-button>
+            <awc-icon-button class="ib-resp-secondary" variant="standard" icon="filter_alt" aria-label="Filter"></awc-icon-button>
+            <awc-icon-button class="ib-resp-secondary" variant="standard" icon="sort" aria-label="Sort"></awc-icon-button>
+            <awc-icon-button variant="filled" icon="add" aria-label="Create"></awc-icon-button>
           </div>
         </div>
       </section>
@@ -1179,11 +1179,11 @@ export const Responsiveness: Story = {
         </p>
         <div class="ib-resp-vp ib-resp-live">
           <div class="ib-resp-toolbar">
-            <md-icon-button class="ib-resp-secondary" variant="standard" icon="search" aria-label="Search"></md-icon-button>
-            <md-icon-button class="ib-resp-secondary" variant="standard" icon="filter_alt" aria-label="Filter"></md-icon-button>
-            <md-icon-button class="ib-resp-secondary" variant="standard" icon="sort" aria-label="Sort"></md-icon-button>
-            <md-icon-button class="ib-resp-secondary" variant="tonal" icon="share" aria-label="Share"></md-icon-button>
-            <md-icon-button variant="filled" icon="edit" aria-label="Edit"></md-icon-button>
+            <awc-icon-button class="ib-resp-secondary" variant="standard" icon="search" aria-label="Search"></awc-icon-button>
+            <awc-icon-button class="ib-resp-secondary" variant="standard" icon="filter_alt" aria-label="Filter"></awc-icon-button>
+            <awc-icon-button class="ib-resp-secondary" variant="standard" icon="sort" aria-label="Sort"></awc-icon-button>
+            <awc-icon-button class="ib-resp-secondary" variant="tonal" icon="share" aria-label="Share"></awc-icon-button>
+            <awc-icon-button variant="filled" icon="edit" aria-label="Edit"></awc-icon-button>
           </div>
         </div>
       </section>
@@ -1210,7 +1210,7 @@ export const LinkButton: Story = {
    *  it calls window.open with the configured href + target. We stub window.open
    *  to capture the call (avoids opening a real popup in CI), then restore it. */
   play: async ({ canvasElement, step }) => {
-    const btn = await hydrate(canvasElement.querySelector('md-icon-button') as HTMLElement);
+    const btn = await hydrate(canvasElement.querySelector('awc-icon-button') as HTMLElement);
 
     await step('Click opens the href in the configured target and still emits mdClick', async () => {
       const originalOpen = window.open;
@@ -1239,13 +1239,13 @@ export const LinkButton: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">Icon button as a link (opens in a new tab)</p>
       <div style="${ROW}">
-        <md-icon-button
+        <awc-icon-button
           variant="filled"
           icon="open_in_new"
           href="https://example.com/awc"
           target="_blank"
           aria-label="Open AWC docs"
-        ></md-icon-button>
+        ></awc-icon-button>
       </div>
     </div>
   `,
@@ -1270,7 +1270,7 @@ export const SlottedTextIcon: Story = {
    *  exercises its TEXT_NODE branch, flips `hasSlottedIcon` true, and the
    *  re-render drops the `icon`-prop font glyph. */
   play: async ({ canvasElement, step }) => {
-    const btn = await hydrate(canvasElement.querySelector('md-icon-button') as HTMLElement);
+    const btn = await hydrate(canvasElement.querySelector('awc-icon-button') as HTMLElement);
 
     await step('Slotted text is detected and suppresses the icon-font glyph', async () => {
       const slot = btn.shadowRoot!.querySelector('slot:not([name])') as HTMLSlotElement;
@@ -1291,7 +1291,7 @@ export const SlottedTextIcon: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">Emoji text node in the default slot</p>
       <div style="${ROW}">
-        <md-icon-button variant="filled" icon="favorite" aria-label="Fire">🔥</md-icon-button>
+        <awc-icon-button variant="filled" icon="favorite" aria-label="Fire">🔥</awc-icon-button>
       </div>
     </div>
   `,

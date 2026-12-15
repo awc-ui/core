@@ -6,7 +6,7 @@
  * spans and computes nothing. The default estimate is priced into the document,
  * so the ticket is correct before this runs.
  *
- * A QUANTITY IS A NUMBER, AND EMPTY IS NOT ZERO. md-number-field emits
+ * A QUANTITY IS A NUMBER, AND EMPTY IS NOT ZERO. awc-number-field emits
  * `{ value: number | null }` already parsed — null is a cleared field, 0 is an
  * amount somebody typed, and the gate distinguishes them.
  *

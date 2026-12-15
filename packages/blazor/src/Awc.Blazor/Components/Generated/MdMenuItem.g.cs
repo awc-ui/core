@@ -3,7 +3,7 @@
 namespace Awc.Blazor.Components;
 
 /// <summary>
-/// **One row in a <c>md-menu</c>.** A command, or a checkbox/radio option, with
+/// **One row in a <c>awc-menu</c>.** A command, or a checkbox/radio option, with
 /// optional icons, supporting text, a badge and trailing text.
 /// </summary>
 /// <remarks>
@@ -87,7 +87,7 @@ public sealed partial class MdMenuItem : global::Microsoft.AspNetCore.Components
     };
 }
 
-/// <summary>The values Core accepts for the property <c>checkPosition</c> of <c>md-menu-item</c>.</summary>
+/// <summary>The values Core accepts for the property <c>checkPosition</c> of <c>awc-menu-item</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -100,7 +100,7 @@ public enum MdMenuItemCheckPosition
     Start,
 }
 
-/// <summary>The values Core accepts for the property <c>type</c> of <c>md-menu-item</c>.</summary>
+/// <summary>The values Core accepts for the property <c>type</c> of <c>awc-menu-item</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -116,7 +116,7 @@ public enum MdMenuItemType
     Radio,
 }
 
-/// <summary>The detail of the Core event <c>mdClick</c> of <c>md-menu-item</c>.</summary>
+/// <summary>The detail of the Core event <c>mdClick</c> of <c>awc-menu-item</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

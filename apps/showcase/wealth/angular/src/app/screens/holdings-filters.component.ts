@@ -34,7 +34,7 @@ import { MoneyComponent } from '../components/bits.component';
  * writes — `search`, `assetClass`, `region`, `currency` — exists on BOTH
  * `PositionFilter` and `InstrumentFilter` with the same meaning, so one bar
  * narrows the book and the tabs only choose how you look at what is left. It
- * also keeps the element ids the two `md-menu`s anchor to unique: a per-table
+ * also keeps the element ids the two `awc-menu`s anchor to unique: a per-table
  * copy of this bar would put two `#wealth-holdings-export` triggers in one
  * document and the menus would anchor to whichever the browser found first.
  *
@@ -93,7 +93,7 @@ export interface SortSpec {
 /** Which dataset the export acts on. */
 export type ExportTarget = 'holdings' | 'instruments' | 'concentration';
 
-/** The `md-menu` / `md-search` methods used here. All of them are async. */
+/** The `awc-menu` / `awc-search` methods used here. All of them are async. */
 type PopupElement = HTMLElement & {
   show?: (options?: unknown) => Promise<void>;
   close?: () => Promise<void>;
@@ -110,7 +110,7 @@ interface ActiveChip {
 /*
  * Element ids, written out rather than generated.
  *
- * `md-menu` resolves `anchor` with `getElementById`, so the trigger needs a
+ * `awc-menu` resolves `anchor` with `getElementById`, so the trigger needs a
  * stable id in the document. Exactly one holdings screen is ever mounted, so a
  * literal is both safe and greppable. They appear verbatim in the template:
  * wealth-holdings-export / wealth-holdings-export-menu / wealth-holdings-more /
@@ -127,7 +127,7 @@ interface ActiveChip {
     <div class="stack">
       <div class="row">
         <!--
-          A SEARCH SURFACE, not a text field with a magnifier. md-search earns
+          A SEARCH SURFACE, not a text field with a magnifier. awc-search earns
           its keep here because it has a results panel: the matches appear as
           you type and picking one narrows the table to that instrument. The
           query also drives the table itself, so the panel is a shortcut rather
@@ -145,7 +145,7 @@ interface ActiveChip {
           panel cap is deliberate: the default min(400px, 60vh) drawer is long
           enough to cover the table it is filtering.
         -->
-        <md-search
+        <awc-search
           #search
           layout="docked"
           trigger="bar"
@@ -163,12 +163,12 @@ interface ActiveChip {
           style="flex: 1 1 260px; --md-search-container-min-inline-size: 240px; --md-search-panel-max-block-size: 232px"
           (mdSearch)="onSearch($event)"
         >
-          <!-- The rows are md-list-item type="button", so each one emits
+          <!-- The rows are awc-list-item type="button", so each one emits
                mdClick and it bubbles: one delegated listener on the list
                covers every result. -->
-          <md-list slot="results" (mdClick)="onResultClick($event)">
+          <awc-list slot="results" (mdClick)="onResultClick($event)">
             @for (position of suggestions; track position.id) {
-              <md-list-item
+              <awc-list-item
                 type="button"
                 [attr.data-instrument]="position.instrumentId"
                 [attr.overline]="position.ticker"
@@ -179,10 +179,10 @@ interface ActiveChip {
                 <span slot="trailing-supporting-text">
                   <span awcMoney [value]="position.marketValueEur" [compact]="true"></span>
                 </span>
-              </md-list-item>
+              </awc-list-item>
             }
-          </md-list>
-        </md-search>
+          </awc-list>
+        </awc-search>
 
         <!--
           Several values from a closed list of five-ish — the multi-select.
@@ -193,7 +193,7 @@ interface ActiveChip {
           a stable array reference so the element is not re-assigned on every
           change-detection pass.
         -->
-        <md-multi-select
+        <awc-multi-select
           [value]="classesValue"
           [attr.label]="t('wealth.table.assetClass')"
           [attr.placeholder]="t('wealth.common.all')"
@@ -207,7 +207,7 @@ interface ActiveChip {
             <!-- t.formatCurrency rather than span[awcMoney]: supporting-text
                  is a PROP, so it has to be a string and a component cannot
                  render into it. Still the kit's locale-bound formatter. -->
-            <md-select-option
+            <awc-select-option
               [attr.value]="option.assetClass"
               [attr.label]="t(option.assetClassKey)"
               [attr.supporting-text]="
@@ -216,19 +216,19 @@ interface ActiveChip {
                   maximumFractionDigits: 1
                 })
               "
-            ></md-select-option>
+            ></awc-select-option>
           }
-        </md-multi-select>
+        </awc-multi-select>
 
         <!--
-          Type-to-find over forty instruments: md-autocomplete, not a select.
+          Type-to-find over forty instruments: awc-autocomplete, not a select.
           The label carries the ticker AND the name so substring matching finds
           either, and the committed value is the instrument id the kit filters
           by. status-template's {count} survives on purpose: the translator
-          leaves a token it was not given in place, and md-autocomplete
+          leaves a token it was not given in place, and awc-autocomplete
           substitutes it with the number of visible suggestions.
         -->
-        <md-autocomplete
+        <awc-autocomplete
           [attr.label]="t('wealth.table.instrument')"
           variant="outlined"
           density="-2"
@@ -242,13 +242,13 @@ interface ActiveChip {
           (mdChange)="onInstrument($event)"
         >
           @for (instrument of instruments; track instrument.id) {
-            <md-select-option
+            <awc-select-option
               [attr.value]="instrument.id"
               [attr.label]="instrument.ticker + ' · ' + instrument.name"
               [attr.supporting-text]="t(instrument.assetClassKey)"
-            ></md-select-option>
+            ></awc-select-option>
           }
-        </md-autocomplete>
+        </awc-autocomplete>
 
         <!--
           Export: one default action plus variations of it. The leading half
@@ -262,7 +262,7 @@ interface ActiveChip {
           state; writing it back here would double-toggle it. The mdClose
           mirror below covers Escape, an outside click and a pick.
         -->
-        <md-split-button
+        <awc-split-button
           #split
           id="wealth-holdings-export"
           controls="wealth-holdings-export-menu"
@@ -273,21 +273,21 @@ interface ActiveChip {
           [attr.menu-label]="t('wealth.action.export')"
           (mdLeadingClick)="exportPick.emit(defaultTarget)"
           (mdTrailingClick)="onTrailing($event)"
-        ></md-split-button>
+        ></awc-split-button>
 
         <!--
           The overflow trigger's name is composed from the two things behind
           it: "Screen actions" is already the shell toolbar's name and
           "Filter" alone would hide the sort group.
         -->
-        <md-icon-button
+        <awc-icon-button
           id="wealth-holdings-more"
           icon="more_vert"
           variant="standard"
           size="sm"
           [attr.aria-label]="t('wealth.action.filter') + ' · ' + t('wealth.action.sortBy')"
           (mdClick)="onMoreOpen()"
-        ></md-icon-button>
+        ></awc-icon-button>
       </div>
 
       <!--
@@ -321,32 +321,32 @@ interface ActiveChip {
           <!-- variant="input" with selectable="false": a token whose only
                action is its ✕. The chip's own accessible name for that button
                is generated as "Remove {label}". -->
-          <md-chip
+          <awc-chip
             [attr.data-filter]="chip.id"
             variant="input"
             appearance="outlined"
             selectable="false"
             removable
             [attr.label]="chip.label"
-          ></md-chip>
+          ></awc-chip>
         }
         @if (chips.length) {
-          <md-button variant="text" size="xs" icon="filter_alt_off">
+          <awc-button variant="text" size="xs" icon="filter_alt_off">
             {{ t('wealth.action.clearFilters') }}
-          </md-button>
+          </awc-button>
         }
       </div>
 
       <!--
-        Never rendered "open": md-menu wires positioning and dismissal from the
+        Never rendered "open": awc-menu wires positioning and dismissal from the
         "open" CHANGE handler, and an attribute that is already there at first
         paint never fires it. Both menus are opened by a method call instead.
 
         variant="vibrant" on every menu surface, submenus included — a submenu
-        does NOT inherit the parent's variant, because it is its own md-menu
+        does NOT inherit the parent's variant, because it is its own awc-menu
         element, so each one carries it.
       -->
-      <md-menu
+      <awc-menu
         #exportMenu
         id="wealth-holdings-export-menu"
         anchor="wealth-holdings-export"
@@ -355,27 +355,27 @@ interface ActiveChip {
         (mdClose)="onExportMenuClose()"
         (mdClick)="onExportPick($event)"
       >
-        <md-menu-item data-export="holdings" [attr.headline]="t('wealth.panel.holdings')"></md-menu-item>
-        <md-menu-item data-export="instruments" [attr.headline]="t('wealth.panel.universe')"></md-menu-item>
-        <md-menu-item
+        <awc-menu-item data-export="holdings" [attr.headline]="t('wealth.panel.holdings')"></awc-menu-item>
+        <awc-menu-item data-export="instruments" [attr.headline]="t('wealth.panel.universe')"></awc-menu-item>
+        <awc-menu-item
           data-export="concentration"
           [attr.headline]="t('wealth.panel.concentration')"
-        ></md-menu-item>
-      </md-menu>
+        ></awc-menu-item>
+      </awc-menu>
 
       <!--
         One delegated listener for the whole overflow tree: mdClick bubbles out
         of the nested submenus too, so the rows carry data-* rather than being
-        told apart by position. A click on the md-sub-menu-item row itself also
+        told apart by position. A click on the awc-sub-menu-item row itself also
         lands in the handler and carries no data-action, which is exactly
         right: opening a branch is a hover / ArrowRight gesture, not a command.
 
-        EACH BRANCH CARRIES ITS OWN GROUP. md-menu-item resolves radio
-        exclusivity with closest('md-menu-item-group'), and a row inside a
+        EACH BRANCH CARRIES ITS OWN GROUP. awc-menu-item resolves radio
+        exclusivity with closest('awc-menu-item-group'), and a row inside a
         submenu is still a DOM descendant of the OUTER group — so without an
         inner group, picking a region would silently clear the currency.
       -->
-      <md-menu
+      <awc-menu
         #moreMenu
         id="wealth-holdings-more-menu"
         anchor="wealth-holdings-more"
@@ -383,79 +383,79 @@ interface ActiveChip {
         variant="vibrant"
         (mdClick)="onMorePick($event)"
       >
-        <md-menu-item-group [attr.label]="t('wealth.action.filter')">
-          <md-sub-menu-item [attr.headline]="t('wealth.table.region')">
-            <md-menu slot="submenu" variant="vibrant">
-              <md-menu-item-group [attr.label]="t('wealth.table.region')">
-                <md-menu-item
+        <awc-menu-item-group [attr.label]="t('wealth.action.filter')">
+          <awc-sub-menu-item [attr.headline]="t('wealth.table.region')">
+            <awc-menu slot="submenu" variant="vibrant">
+              <awc-menu-item-group [attr.label]="t('wealth.table.region')">
+                <awc-menu-item
                   data-action="region"
                   data-value=""
                   type="radio"
                   [attr.selected]="!state.region ? '' : null"
                   [attr.headline]="t('wealth.common.all')"
-                ></md-menu-item>
+                ></awc-menu-item>
                 @for (option of regionOptions; track option.region) {
-                  <md-menu-item
+                  <awc-menu-item
                     data-action="region"
                     [attr.data-value]="option.region"
                     type="radio"
                     [attr.selected]="state.region === option.region ? '' : null"
                     [attr.headline]="t(option.regionKey)"
                     [attr.trailing-text]="option.positionCount"
-                  ></md-menu-item>
+                  ></awc-menu-item>
                 }
-              </md-menu-item-group>
-            </md-menu>
-          </md-sub-menu-item>
+              </awc-menu-item-group>
+            </awc-menu>
+          </awc-sub-menu-item>
 
-          <md-sub-menu-item [attr.headline]="t('wealth.table.currency')" divider>
-            <md-menu slot="submenu" variant="vibrant">
-              <md-menu-item-group [attr.label]="t('wealth.table.currency')">
-                <md-menu-item
+          <awc-sub-menu-item [attr.headline]="t('wealth.table.currency')" divider>
+            <awc-menu slot="submenu" variant="vibrant">
+              <awc-menu-item-group [attr.label]="t('wealth.table.currency')">
+                <awc-menu-item
                   data-action="currency"
                   data-value=""
                   type="radio"
                   [attr.selected]="!state.currency ? '' : null"
                   [attr.headline]="t('wealth.common.all')"
-                ></md-menu-item>
+                ></awc-menu-item>
                 @for (option of currencyOptions; track option.currency) {
-                  <md-menu-item
+                  <awc-menu-item
                     data-action="currency"
                     [attr.data-value]="option.currency"
                     type="radio"
                     [attr.selected]="state.currency === option.currency ? '' : null"
                     [attr.headline]="option.currency"
                     [attr.trailing-text]="option.positionCount"
-                  ></md-menu-item>
+                  ></awc-menu-item>
                 }
-              </md-menu-item-group>
-            </md-menu>
-          </md-sub-menu-item>
+              </awc-menu-item-group>
+            </awc-menu>
+          </awc-sub-menu-item>
 
-          <md-menu-item
+          <awc-menu-item
             data-action="clear"
             [attr.headline]="t('wealth.action.clearFilters')"
             [attr.disabled]="filtered ? null : ''"
-          ></md-menu-item>
-        </md-menu-item-group>
+          ></awc-menu-item>
+        </awc-menu-item-group>
 
         <!--
           The sort group mirrors whichever table is on screen — its rows are
           the same column keys the sort labels emit, so the menu and the
           headers can never disagree about what is sortable.
         -->
-        <md-menu-item-group [attr.label]="t('wealth.action.sortBy')">
+        <awc-menu-item-group [attr.label]="t('wealth.action.sortBy')">
           @for (column of sortColumns; track column.key) {
-            <md-menu-item
+            <awc-menu-item
               data-action="sort"
               [attr.data-value]="column.key"
               type="radio"
               [attr.selected]="sortBy === column.key ? '' : null"
               [attr.headline]="column.label"
-            ></md-menu-item>
+            ></awc-menu-item>
           }
-        </md-menu-item-group>
-      </md-menu>
+        </awc-menu-item-group>
+      </awc-menu>
     </div>
   `,
 })
@@ -495,7 +495,7 @@ export class HoldingsFiltersComponent extends ShowcaseComponent {
 
   protected onResultClick(event: Event): void {
     const row = (event.target as HTMLElement | null)?.closest?.(
-      'md-list-item',
+      'awc-list-item',
     ) as HTMLElement | null;
     const instrumentId = row?.dataset.instrument;
     if (!instrumentId) return;
@@ -580,14 +580,14 @@ export class HoldingsFiltersComponent extends ShowcaseComponent {
 
   protected onChipRemove(event: Event): void {
     event.preventDefault();
-    const chip = (event.target as HTMLElement | null)?.closest?.('md-chip') as HTMLElement | null;
+    const chip = (event.target as HTMLElement | null)?.closest?.('awc-chip') as HTMLElement | null;
     const id = chip?.dataset.filter;
     const match = this.chips.find((entry) => entry.id === id);
     if (match) this.stateChange.emit(match.next);
   }
 
   protected onChipsRowClick(event: Event): void {
-    if ((event.target as HTMLElement | null)?.closest?.('md-button')) {
+    if ((event.target as HTMLElement | null)?.closest?.('awc-button')) {
       this.stateChange.emit(NO_FILTERS);
     }
   }
@@ -611,7 +611,7 @@ export class HoldingsFiltersComponent extends ShowcaseComponent {
 
   protected onExportPick(event: Event): void {
     const item = (event.target as HTMLElement | null)?.closest?.(
-      'md-menu-item',
+      'awc-menu-item',
     ) as HTMLElement | null;
     const target = item?.dataset.export as ExportTarget | undefined;
     if (target) this.exportPick.emit(target);
@@ -623,7 +623,7 @@ export class HoldingsFiltersComponent extends ShowcaseComponent {
 
   protected onMorePick(event: Event): void {
     const row = (event.target as HTMLElement | null)?.closest?.(
-      'md-menu-item',
+      'awc-menu-item',
     ) as HTMLElement | null;
     const action = row?.dataset.action;
     const value = row?.dataset.value ?? '';

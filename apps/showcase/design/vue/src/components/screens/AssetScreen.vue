@@ -78,9 +78,9 @@ const insert = () => {
             t("YOUR CREATIVE INGREDIENT")
           }}</span>
           <h2>{{ asset.name }}</h2>
-          <md-chip
+          <awc-chip
             v-awc="{ props: { label: t(asset.kindKey) }, on: {} }"
-          ></md-chip>
+          ></awc-chip>
           <p>
             {{
               t(
@@ -91,14 +91,14 @@ const insert = () => {
           <template v-if="asset.color"
             ><code>{{ colorOf(asset.color) }}</code></template
           ><template v-else></template
-          ><md-button variant="filled" icon="add" @click="insert">{{
+          ><awc-button variant="filled" icon="add" @click="insert">{{
             t("Use in my design")
-          }}</md-button
-          ><md-button
+          }}</awc-button
+          ><awc-button
             variant="text"
             icon="arrow_back"
             @click="() => router.push(route.assets())"
-            >{{ t("Explore the library") }}</md-button
+            >{{ t("Explore the library") }}</awc-button
           >
         </div>
       </div>
@@ -111,7 +111,7 @@ const insert = () => {
         </div>
         <div class="pictor-file-grid">
           <template v-for="file in usage" :key="file.id"
-            ><md-card class="pictor-file-card" variant="outlined"
+            ><awc-card class="pictor-file-card" variant="outlined"
               ><Link :href="route.file(file.id)" class="pictor-file-preview"
                 ><img
                   :src="`data:image/svg+xml,${encodeURIComponent(documentSvg(doc.layersForFile(file.id), t))}`"
@@ -127,7 +127,7 @@ const insert = () => {
                 ><span class="material-symbols-outlined" aria-hidden="true"
                   >arrow_outward</span
                 >
-              </div></md-card
+              </div></awc-card
             ></template
           >
         </div>
@@ -142,9 +142,9 @@ const insert = () => {
         ><template v-else></template>
       </section>
       <template #aside
-        ><md-button variant="filled" icon="add" @click="insert">{{
+        ><awc-button variant="filled" icon="add" @click="insert">{{
           t("Add to canvas")
-        }}</md-button></template
+        }}</awc-button></template
       ></Screen
     ></template
   >

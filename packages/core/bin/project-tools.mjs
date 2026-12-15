@@ -19,7 +19,7 @@ export function setupInstruction(framework) {
     case 'sveltekit': return `${styles} Use @awc-ui/core/ssr/sveltekit to preserve server annotations before Svelte hydration, then register the SSR-capable components. Follow the SvelteKit starter.`;
     case 'react': return `${styles} Import typed components from @awc-ui/react; wrappers register the components they use.`;
     case 'angular': return `${styles} Add AWC standalone components or AwcUiModule to each Angular component's imports, plus FormsModule or ReactiveFormsModule for forms. Providers alone do not establish template scope.`;
-    case 'vue': return `${styles} Import typed components from @awc-ui/vue. For raw md-* tags, configure isCustomElement in the build-time Vue compiler.`;
+    case 'vue': return `${styles} Import typed components from @awc-ui/vue. For raw awc-* tags, configure isCustomElement in the build-time Vue compiler.`;
     case 'svelte': return `${styles} Register only used custom elements from @awc-ui/core/components/* in browser code. Import @awc-ui/svelte for its element typing.`;
     default: return "For a client app with a bundler, import '@awc-ui/core/define' once to register elements and load tokens. For per-component imports, load '@awc-ui/core/css/tokens.css' explicitly. Plain browsers need browser-resolvable URLs.";
   }

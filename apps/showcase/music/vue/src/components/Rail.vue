@@ -24,7 +24,7 @@
   the composer inline at the top of the feed — which is where this kind of app
   has always put it, and why `route` has no `create()` to route to. A FAB would
   therefore either duplicate a control already on screen, or point at a screen
-  that does not exist. `md-navigation-rail` renders nothing for an empty
+  that does not exist. `awc-navigation-rail` renders nothing for an empty
   `slot="fab"`, so leaving it out costs no layout.
 -->
 <script setup lang="ts">
@@ -47,7 +47,7 @@ function intercept(event: MouseEvent) {
     .composedPath()
     .find(
       (node): node is HTMLElement =>
-        node instanceof HTMLElement && node.tagName === 'MD-NAVIGATION-RAIL-TAB',
+        node instanceof HTMLElement && node.tagName === 'AWC-NAVIGATION-RAIL-TAB',
     );
   const value = tab?.getAttribute('value');
   const destination = DESTINATIONS.find((d) => d.value === value);
@@ -59,7 +59,7 @@ function intercept(event: MouseEvent) {
 </script>
 
 <template>
-  <md-navigation-rail
+  <awc-navigation-rail
     class="shell__rail"
     :label="t('music.nav.label')"
     :variant="railExpanded ? 'expanded' : 'standard'"
@@ -68,13 +68,13 @@ function intercept(event: MouseEvent) {
     @click="intercept"
   >
 
-    <md-navigation-rail-tab
+    <awc-navigation-rail-tab
       v-for="destination in DESTINATIONS"
       :key="destination.value"
       :icon="destination.icon"
       :label="t(destination.labelKey)"
       :value="destination.value"
       :href="withBase(destination.path)"
-    ></md-navigation-rail-tab>
-  </md-navigation-rail>
+    ></awc-navigation-rail-tab>
+  </awc-navigation-rail>
 </template>

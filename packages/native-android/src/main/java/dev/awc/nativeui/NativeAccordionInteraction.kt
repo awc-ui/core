@@ -124,7 +124,7 @@ internal data class AccordionStyleTiming(val effectsDuration:Double,val effectsC
 }
 
 /**
- * md-ripple wave: grows from the press point to the farthest corner of the header
+ * awc-ripple wave: grows from the press point to the farthest corner of the header
  * (450 ms, standard easing, opacity 0.12) and fades over 150 ms once both the growth
  * and the press have ended. It ignores `transition="none"` and reduced motion, as
  * the source ripple (its own shadow tree) does.
@@ -191,7 +191,7 @@ internal class NativeAccordionItemStyle {
         return stateOpacity.value!=t.stateOpacity || gripOpacity.value!=t.gripOpacity || gripColor.value!=t.gripColor || gripScale.value!=t.gripScale
     }
     fun press(origin:Offset,width:Double,height:Double) {
-        // A new press finishes the previous cycle (md-ripple finishCycle).
+        // A new press finishes the previous cycle (awc-ripple finishCycle).
         val wave=AccordionRippleWave(origin,AccordionRippleWave.radius(origin,width,height))
         waves.clear();waves+=wave;waveHistory+=wave;if(waveHistory.size>16) waveHistory.removeAt(0)
         request()
@@ -281,7 +281,7 @@ class AWCAccordionItemStyleInspection internal constructor(private val style:Nat
     val springCurve:List<Double> get()=style.timing.springCurve
 }
 internal val LocalAWCAccordionStyleInspector=androidx.compose.runtime.staticCompositionLocalOf<((String,AWCAccordionItemStyleInspection)->Unit)?> { null }
-/** Opt-in: reports each md-accordion-item's interaction styles, keyed by its headline. */
+/** Opt-in: reports each awc-accordion-item's interaction styles, keyed by its headline. */
 @androidx.compose.runtime.Composable
 fun AWCAccordionStyleInspectionScope(onItem:(String,AWCAccordionItemStyleInspection)->Unit,content:@androidx.compose.runtime.Composable ()->Unit) {
     androidx.compose.runtime.CompositionLocalProvider(LocalAWCAccordionStyleInspector provides onItem,content=content)
@@ -325,7 +325,7 @@ internal class AccordionHeaderGeometry {
     }
 }
 
-/** md-ripple waves of a header, drawn below its content at the frame-clock time. */
+/** awc-ripple waves of a header, drawn below its content at the frame-clock time. */
 internal fun androidx.compose.ui.Modifier.accordionRipple(style:NativeAccordionItemStyle,color:Color)=
     this.then(androidx.compose.ui.Modifier.drawWithContent {
         @Suppress("UNUSED_VARIABLE") val v=style.version

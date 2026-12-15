@@ -1,6 +1,6 @@
 /**
  * The planning screen's own pieces: two hooks, three thin wrappers around
- * `md-*` elements that need an event listener, and the four render-only blocks.
+ * `awc-*` elements that need an event listener, and the four render-only blocks.
  *
  * Split out of `PlanningScreen.tsx` because that file is the screen's LAYOUT and
  * its what-if state machine, and neither is easier to follow with three hundred
@@ -43,9 +43,9 @@ import { useCustomEvent } from '../elements';
  * The 900px breakpoint the shell already swaps the rail and the bar at.
  *
  * The adjust controls are rendered in exactly ONE place — inline in the panel
- * above it, inside an `md-bottom-sheet` below it. Rendering both and hiding one
+ * above it, inside an `awc-bottom-sheet` below it. Rendering both and hiding one
  * with CSS would put two identically-labelled sliders in the document, and
- * `md-bottom-sheet` never unmounts its content, so the copy in the sheet would
+ * `awc-bottom-sheet` never unmounts its content, so the copy in the sheet would
  * be permanent.
  */
 export function useCompact(): boolean {
@@ -68,7 +68,7 @@ export function useCompact(): boolean {
 /**
  * Resolve MD3 colour roles to the hex strings the current theme defines.
  *
- * `md-color-picker` needs concrete colours for `value` and `presets` — a
+ * `awc-color-picker` needs concrete colours for `value` and `presets` — a
  * `var(--md-sys-color-primary)` reference is not something it can parse. Rather
  * than inline a palette (which §9 forbids and which would ignore the accent
  * preset entirely), the values are read back off the token sheet, which is the
@@ -97,7 +97,7 @@ export function useRoleColors(roles: readonly string[], signature: string): stri
 /* --------------------------------------------------------- small wrappers */
 
 /**
- * NEVER WRITE `false` INTO A BOOLEAN ATTRIBUTE ON AN `md-*` ELEMENT. Omit it.
+ * NEVER WRITE `false` INTO A BOOLEAN ATTRIBUTE ON AN `awc-*` ELEMENT. Omit it.
  *
  * This one cost an hour, so it is written down. React renders `foo={false}` on
  * a custom element as the literal attribute `foo="false"`, and Stencil does
@@ -105,8 +105,8 @@ export function useRoleColors(roles: readonly string[], signature: string): stri
  * disabled class is absent, `pointer-events` is `auto`. The element is still
  * dead.
  *
- * The reason is the platform, not the library. `md-button`, `md-select` and
- * `md-slider` are `formAssociated: true`, and HTML says a form-associated
+ * The reason is the platform, not the library. `awc-button`, `awc-select` and
+ * `awc-slider` are `formAssociated: true`, and HTML says a form-associated
  * custom element carrying the `disabled` ATTRIBUTE is "actually disabled" — the
  * browser then dispatches no click to it at all. Presence is what counts; the
  * value is never looked at. So `disabled="false"` is a disabled button, and it
@@ -114,7 +114,7 @@ export function useRoleColors(roles: readonly string[], signature: string): stri
  * browser: `pointerdown` and `pointerup` still fire on it, `click` never does.
  *
  * The same shape of bug, without the platform involvement, applies to any
- * attribute a component's CSS selects on — `md-select`'s own stylesheet has a
+ * attribute a component's CSS selects on — `awc-select`'s own stylesheet has a
  * `:host([full-width])` rule, and `[full-width]` matches `full-width="false"`.
  *
  * `undefined` is the fix: React omits the attribute entirely. Every boolean
@@ -123,7 +123,7 @@ export function useRoleColors(roles: readonly string[], signature: string): stri
 export const flag = (on: boolean | undefined) => on || undefined;
 
 /**
- * An `md-button` that reports its activation.
+ * An `awc-button` that reports its activation.
  *
  * `mdClick` rather than React's `onClick`: it is the event the component
  * documents, it is cancelable, and it fires for Enter and Space as well as for
@@ -144,13 +144,13 @@ export function ActionButton({
   const ref = useRef<HTMLElement | null>(null);
   useCustomEvent(ref, 'mdClick', () => onAction());
   return (
-    <md-button ref={ref} disabled={flag(disabled)} {...attributes}>
+    <awc-button ref={ref} disabled={flag(disabled)} {...attributes}>
       {children}
-    </md-button>
+    </awc-button>
   );
 }
 
-/** An `md-select` bound to state. `mdChange`'s detail is the new value, a string. */
+/** An `awc-select` bound to state. `mdChange`'s detail is the new value, a string. */
 export function SelectField({
   label,
   value,
@@ -167,7 +167,7 @@ export function SelectField({
   const ref = useRef<HTMLElement | null>(null);
   useCustomEvent<CustomEvent<string>>(ref, 'mdChange', (event) => onChange(event.detail ?? ''));
   return (
-    <md-select
+    <awc-select
       ref={ref}
       variant="outlined"
       label={label}
@@ -175,7 +175,7 @@ export function SelectField({
       full-width={flag(fullWidth)}
     >
       {children}
-    </md-select>
+    </awc-select>
   );
 }
 
@@ -231,7 +231,7 @@ export function SliderControl({
         <span className="plan-control__value">{display}</span>
       </div>
       <div className="plan-control__rail">
-        <md-slider
+        <awc-slider
           ref={ref}
           controlled
           size="sm"
@@ -250,7 +250,7 @@ export function SliderControl({
 
 /* ------------------------------------------------------------------ pieces */
 
-/** One objective, as a card. Read-only: selection is the panel's `md-select`. */
+/** One objective, as a card. Read-only: selection is the panel's `awc-select`. */
 export function GoalCard({
   goal,
   selected,
@@ -269,7 +269,7 @@ export function GoalCard({
      *
      * `class` on a custom element is a plain attribute, so React writes it with
      * `setAttribute('class', …)`, which REPLACES the whole list. Stencil owns
-     * that list: the host classes it renders (`md-card`, `md-card--filled`, …)
+     * that list: the host classes it renders (`awc-card`, `md-card--filled`, …)
      * AND the runtime's `hydrated` flag live there. The flag is applied once,
      * at hydration, and the hydratedFlag CSS paints anything without it at
      * `visibility: hidden`. So the moment `selected` flipped, React overwrote
@@ -286,13 +286,13 @@ export function GoalCard({
      * `undefined` rather than `false` for the off state: React omits the
      * attribute entirely, so `[data-selected]` matches only when it is on.
      */
-    <md-card
+    <awc-card
       variant={selected ? 'filled' : 'outlined'}
       data-selected={selected ? '' : undefined}
       full-width
       full-height
     >
-      {/* `--in-card`: the md-card around this already draws the surface, so the
+      {/* `--in-card`: the awc-card around this already draws the surface, so the
           body must not draw a second one — see the note in app.css. */}
       <div className="goal-row goal-row--in-card">
         <div className="row row--between">
@@ -364,7 +364,7 @@ export function GoalCard({
           </bdi>
         </p>
       </div>
-    </md-card>
+    </awc-card>
   );
 }
 
@@ -397,7 +397,7 @@ export function AdviceInFlight({ householdId, t }: { householdId: string; t: T }
               <span className="strong">{t(proposal.typeKey)}</span>
               <bdi className="muted">{position}</bdi>
             </div>
-            <md-progress-indicator
+            <awc-progress-indicator
               variant="linear"
               value={proposal.completedStepCount}
               max={proposal.stepCount}
@@ -425,7 +425,7 @@ export function MandateAssumptions({ householdId, t }: { householdId: string; t:
   if (!household) return null;
 
   return (
-    <md-accordion-item headline={t('wealth.panel.mandate')} icon="account_balance">
+    <awc-accordion-item headline={t('wealth.panel.mandate')} icon="account_balance">
       <div className="row">
         <RiskProfileChip profile={household.riskProfile} />
         <StrategyChip strategy={household.strategy} />
@@ -443,7 +443,7 @@ export function MandateAssumptions({ householdId, t }: { householdId: string; t:
           <DateText value={household.nextReviewDate} />
         </Fact>
       </dl>
-    </md-accordion-item>
+    </awc-accordion-item>
   );
 }
 

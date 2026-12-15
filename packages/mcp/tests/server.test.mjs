@@ -25,7 +25,7 @@ test('published MCP protocol exposes accurate offline Core documentation', { tim
   });
   await t.test('search ranks exact tags and paginates the complete catalog', async () => {
     const match = value(await client.callTool({ name: 'search_components', arguments: { query: 'button', limit: 2 } }));
-    assert.equal(match.components[0].tag, 'md-button');
+    assert.equal(match.components[0].tag, 'awc-button');
     assert.equal(match.nextOffset, 2);
     const tags = [];
     let offset = 0;
@@ -39,7 +39,7 @@ test('published MCP protocol exposes accurate offline Core documentation', { tim
     assert.equal(value(await client.callTool({ name: 'search_components', arguments: { query: 'no-such-component-xyz' } })).total, 0);
   });
   await t.test('manual and API tools match the source bundle', async () => {
-    const expected = bundle.components.find(({ tag }) => tag === 'md-text-field');
+    const expected = bundle.components.find(({ tag }) => tag === 'awc-text-field');
     const result = value(await client.callTool({ name: 'get_component', arguments: { tag: expected.tag } }));
     assert.equal(result.manual, expected.manual);
     assert.deepEqual(result.api, expected.api);
@@ -53,10 +53,10 @@ test('published MCP protocol exposes accurate offline Core documentation', { tim
     assert.equal(resources.length, bundle.components.length * 2 + bundle.guides.length + 1);
     const { resourceTemplates } = await client.listResourceTemplates();
     assert.equal(resourceTemplates.length, 3);
-    const manual = await client.readResource({ uri: 'awc://components/md-button/manual' });
-    assert.equal(manual.contents[0].text, bundle.components.find(({ tag }) => tag === 'md-button').manual);
-    const api = await client.readResource({ uri: 'awc://components/md-button/api' });
-    assert.equal(JSON.parse(api.contents[0].text).tagName, 'md-button');
+    const manual = await client.readResource({ uri: 'awc://components/awc-button/manual' });
+    assert.equal(manual.contents[0].text, bundle.components.find(({ tag }) => tag === 'awc-button').manual);
+    const api = await client.readResource({ uri: 'awc://components/awc-button/api' });
+    assert.equal(JSON.parse(api.contents[0].text).tagName, 'awc-button');
   });
   await t.test('framework guides and prompts are discoverable', async () => {
     const guides = value(await client.callTool({ name: 'list_guides', arguments: {} })).guides;
@@ -75,7 +75,7 @@ test('published MCP protocol exposes accurate offline Core documentation', { tim
     }
   });
   await t.test('invalid requests cannot read files or silently return other components', async () => {
-    for (const args of [{ tag: '../package.json' }, { tag: 'md-does-not-exist' }, { tag: 'md-button', format: 'raw' }]) {
+    for (const args of [{ tag: '../package.json' }, { tag: 'md-does-not-exist' }, { tag: 'awc-button', format: 'raw' }]) {
       const response = await client.callTool({ name: 'get_component', arguments: args });
       assert.equal(response.isError, true);
     }

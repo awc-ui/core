@@ -10,7 +10,7 @@ const t = useT();
 </script>
 
 <template>
-  <md-avatar
+  <awc-avatar
     :class="props.className"
     :src="props.person.avatar"
     :name="props.person.displayName"

@@ -2,14 +2,14 @@
 #nullable enable
 namespace Awc.Blazor.Prerendering;
 
-/// <summary>The prerender request of <c>MdBadge</c> (<c>md-badge</c>): its values when its prerender pass calls the port.</summary>
+/// <summary>The prerender request of <c>MdBadge</c> (<c>awc-badge</c>): its values when its prerender pass calls the port.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
 public sealed record MdBadgePrerenderRequest : global::Awc.Blazor.Prerendering.AwcPrerenderRequest
 {
-    /// <summary>The Core tag, <c>md-badge</c>.</summary>
-    public override string Tag => "md-badge";
+    /// <summary>The Core tag, <c>awc-badge</c>.</summary>
+    public override string Tag => "awc-badge";
 
     /// <summary>The <see cref="global::Awc.Blazor.Components.MdBadge.Density"/> parameter.</summary>
     public int Density { get; init; }

@@ -15,8 +15,8 @@
  * what React writes for a boolean JSX value.
  *
  * THE CONTRACT FOR SCREENS. Charts go through the wrappers below; do not emit
- * `md-line-chart` yourself, because the `series` prop will silently do nothing.
- * Anything else is a plain `md-*` tag with plain attributes.
+ * `awc-line-chart` yourself, because the `series` prop will silently do nothing.
+ * Anything else is a plain `awc-*` tag with plain attributes.
  */
 
 import { useCallback, useEffect, useRef, type MutableRefObject } from 'react';
@@ -99,7 +99,7 @@ export function useCustomEvent<E extends CustomEvent>(
  * The shell needs this and nothing else does: a rail tab and a navigation tab
  * both act on the native `click`, so vetoing their navigation means getting in
  * front of them rather than listening for the `md*` event they emit afterwards.
- * `md-navigation-tab` in particular checks `event.defaultPrevented` BEFORE it
+ * `awc-navigation-tab` in particular checks `event.defaultPrevented` BEFORE it
  * acts, which only a capture-phase listener on an ancestor can have set.
  */
 export function useDomEvent<K extends keyof HTMLElementEventMap>(
@@ -185,23 +185,23 @@ function useChart(props: ChartProps) {
 
 export function BarChart(props: ChartProps) {
   const { setRef, attributes } = useChart(props);
-  return <md-bar-chart ref={setRef} {...attributes} />;
+  return <awc-bar-chart ref={setRef} {...attributes} />;
 }
 
 export function LineChart(props: ChartProps) {
   const { setRef, attributes } = useChart(props);
-  return <md-line-chart ref={setRef} {...attributes} />;
+  return <awc-line-chart ref={setRef} {...attributes} />;
 }
 
 export function AreaChart(props: ChartProps) {
   const { setRef, attributes } = useChart(props);
-  return <md-area-chart ref={setRef} {...attributes} />;
+  return <awc-area-chart ref={setRef} {...attributes} />;
 }
 
 /**
  * The donut / pie.
  *
- * `md-pie-chart`'s payload prop is `data`, NOT `series` — it is the one chart
+ * `awc-pie-chart`'s payload prop is `data`, NOT `series` — it is the one chart
  * in the library that differs. Routing it through the shared `useChart` would
  * assign `series` and render an empty ring, which is why this takes its own
  * prop and assigns it directly. The wealth build hit the same trap and worked
@@ -228,7 +228,7 @@ export function PieChart({
   ]);
 
   return (
-    <md-pie-chart
+    <awc-pie-chart
       ref={(node: HTMLElement | null) => {
         ref.current = node;
         if (elementRef) elementRef.current = node;
@@ -259,5 +259,5 @@ export function Sparkline({
     JSON.stringify(labels),
     locale,
   ]);
-  return <md-sparkline ref={ref} {...attributes} />;
+  return <awc-sparkline ref={ref} {...attributes} />;
 }

@@ -6,7 +6,7 @@ import type { LibraryOptions } from "./library";
 import type { ChildEntry } from "./protocol/messages";
 import type { ReconcileKind } from "./reconcile";
 
-const rowTag = "md-list-item";
+const rowTag = "awc-list-item";
 const textFields = [
   "type", "headline", "overline", "supporting-text", "trailing-supporting-text", "leading-icon",
   "trailing-icon", "href", "target",

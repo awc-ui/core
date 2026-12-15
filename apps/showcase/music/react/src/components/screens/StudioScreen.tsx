@@ -129,7 +129,7 @@ export function StudioScreen({ slug }: { slug?: string }) {
               <div className="project-card__text">
                 <h2 className="release-head__title">{project.title}</h2>
                 <div className="row">
-                  <md-chip
+                  <awc-chip
                     variant="assist"
                     appearance="outlined"
                     color={projectStateTone[project.state]}
@@ -157,7 +157,7 @@ export function StudioScreen({ slug }: { slug?: string }) {
                * comes from the edit's own key, so it is translated and it
                * cannot drift from what the history list shows.
                */}
-              <md-button
+              <awc-button
                 class="studio__undo"
                 variant="text"
                 icon="undo"
@@ -176,8 +176,8 @@ export function StudioScreen({ slug }: { slug?: string }) {
                 }}
               >
                 {t('music.action.undo')}
-              </md-button>
-              <md-button
+              </awc-button>
+              <awc-button
                 class="studio__redo"
                 variant="text"
                 icon="redo"
@@ -196,9 +196,9 @@ export function StudioScreen({ slug }: { slug?: string }) {
                 }}
               >
                 {t('music.action.redo')}
-              </md-button>
+              </awc-button>
 
-              <md-icon-button
+              <awc-icon-button
                 class="studio__zoom-out"
                 icon="zoom_out"
                 size="sm"
@@ -206,7 +206,7 @@ export function StudioScreen({ slug }: { slug?: string }) {
                 aria-label={t('music.action.zoomOut')}
                 onClick={() => setZoom(ZOOMS[Math.max(0, ZOOMS.indexOf(zoom) - 1)]!)}
               />
-              <md-icon-button
+              <awc-icon-button
                 class="studio__zoom-in"
                 icon="zoom_in"
                 size="sm"
@@ -226,35 +226,35 @@ export function StudioScreen({ slug }: { slug?: string }) {
               <Count value={clips.length} />
               {selectedClip ? (
                 <>
-                  <md-icon-button
+                  <awc-icon-button
                     class="studio__nudge-back"
                     icon="chevron_left"
                     size="sm"
                     aria-label={`${t('music.edit.clipMove')}: ${t(selectedClip.labelKey)}`}
                     onClick={() => nudge(selectedClip, -1)}
                   />
-                  <md-icon-button
+                  <awc-icon-button
                     class="studio__nudge-forward"
                     icon="chevron_right"
                     size="sm"
                     aria-label={`${t('music.edit.clipMove')}: ${t(selectedClip.labelKey)}`}
                     onClick={() => nudge(selectedClip, 1)}
                   />
-                  <md-icon-button
+                  <awc-icon-button
                     class="studio__shrink"
                     icon="compress"
                     size="sm"
                     aria-label={`${t('music.edit.clipResize')}: ${t(selectedClip.labelKey)}`}
                     onClick={() => stretch(selectedClip, -1)}
                   />
-                  <md-icon-button
+                  <awc-icon-button
                     class="studio__grow"
                     icon="expand"
                     size="sm"
                     aria-label={`${t('music.edit.clipResize')}: ${t(selectedClip.labelKey)}`}
                     onClick={() => stretch(selectedClip, 1)}
                   />
-                  <md-icon-button
+                  <awc-icon-button
                     class="studio__delete"
                     icon="delete"
                     size="sm"

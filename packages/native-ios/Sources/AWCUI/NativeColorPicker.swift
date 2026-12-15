@@ -6,11 +6,11 @@ import AppKit
 import UIKit
 #endif
 
-// md-color-picker: dedicated SwiftUI renderer (inline panel and popover variant) of the Web component
-// (packages/core/src/components/md-color-picker): HSV plate, hue and alpha tracks, preview, hex and channel fields,
+// awc-color-picker: dedicated SwiftUI renderer (inline panel and popover variant) of the Web component
+// (packages/core/src/components/awc-color-picker): HSV plate, hue and alpha tracks, preview, hex and channel fields,
 // presets; pointer drags with clamping, keyboard steps, events (mdInput / mdChange / mdOpenChange), methods
 // (show / close), hooks (AWCColorPickerAppearance), density, RTL, reduced motion. Geometry and paint follow
-// md-color-picker.css; behaviour follows md-color-picker.tsx statement by statement (see the source review).
+// awc-color-picker.css; behaviour follows awc-color-picker.tsx statement by statement (see the source review).
 
 /// Resolved geometry: hooks, density scale (panel padding / gap) and the spacing-token rung (field insets / gaps).
 struct AWCColorPickerMetrics {
@@ -182,7 +182,7 @@ struct AWCNativeColorPicker: View {
     private var stateAnimation: Animation? { reduceMotion ? AWCColorPickerMotion.nextFrame : .timingCurve(0.34, 0.80, 0.34, 1.00, duration: 0.2).delay(AWCColorPickerMotion.frame) }
     private var springAnimation: Animation? { reduceMotion ? AWCColorPickerMotion.nextFrame : .timingCurve(0.42, 1.67, 0.21, 0.90, duration: 0.35).delay(AWCColorPickerMotion.frame) }
 
-    // MARK: Behaviour (md-color-picker.tsx)
+    // MARK: Behaviour (awc-color-picker.tsx)
     private func applyValue(_ input: String, emit doEmit: Bool) {
         if let parsed = AWCColorMath.parse(input) {
             rt.hsva = parsed; rt.hexInput = AWCColorMath.hex(parsed, withAlpha: alpha && parsed.a < 1); rt.hexInvalid = false
@@ -309,7 +309,7 @@ struct AWCNativeColorPicker: View {
     }
     private func escape() -> Bool { guard popover && open else { return false }; setOpen(false); return true }
     /// Escape that reached the picker's host (Web: the keydown listener of the open picker, which stops propagation, so an
-    /// enclosing md-dialog stays open): consumed when focus is inside the picker or on its trigger.
+    /// enclosing awc-dialog stays open): consumed when focus is inside the picker or on its trigger.
     /// The popover's first rendered frame starts its pop-in clock; a closed popover keeps no part transitions (the reopened
     /// panel renders fresh, as the source re-creates it).
     private func notePopoverOpen() {
@@ -353,7 +353,7 @@ struct AWCNativeColorPicker: View {
             } else {
                 panel(m, inPopover: false)
                     .accessibilityElement(children: .contain).accessibilityLabel(ariaLabel)
-                    .awcInspect(nodeID: node.id, name: "md-color-picker") { _ in ["variant": "inline"] }
+                    .awcInspect(nodeID: node.id, name: "awc-color-picker") { _ in ["variant": "inline"] }
             }
         }
         .onAppear { AWCColorPickerRuntime.mounted[node.id] = .init(rt); if !rt.loaded { rt.loaded = true; rt.appliedValue = value; applyValue(value, emit: false) } }
@@ -375,7 +375,7 @@ struct AWCNativeColorPicker: View {
             }
         }
         .fixedSize()
-        .awcInspect(nodeID: node.id, name: "md-color-picker") { _ in ["variant": "popover", "open": .bool(open)] }
+        .awcInspect(nodeID: node.id, name: "awc-color-picker") { _ in ["variant": "popover", "open": .bool(open)] }
         .overlay(alignment: .topLeading) {
             if open {
                 GeometryReader { g in

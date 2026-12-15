@@ -43,18 +43,18 @@ import {
 import { datePickerLabels, timePickerLabels } from './proposal-copy';
 
 /**
- * The proposal builder — `md-stepper` driving a four-step advice document.
+ * The proposal builder — `awc-stepper` driving a four-step advice document.
  * Ported from the React build's `ProposalBuilder.tsx`; its header carries the
  * full reasoning, summarised here where the port depends on it.
  *
  * THE COMPOSITION RULE THIS FILE EXISTS TO OBEY (§7.3). A multi-step flow is
- * `md-stepper` inside ONE `md-dialog` — at most. Here it is inside NONE: step 1
- * opens `md-date-picker` and `md-time-picker`, and each of those IS its own
- * modal, so the stepper lives on the page and the single `md-dialog` on this
+ * `awc-stepper` inside ONE `awc-dialog` — at most. Here it is inside NONE: step 1
+ * opens `awc-date-picker` and `awc-time-picker`, and each of those IS its own
+ * modal, so the stepper lives on the page and the single `awc-dialog` on this
  * screen is the submit confirmation.
  *
  * WHY EVERY CONTROL IS UNCONTROLLED. These components own their value and
- * treat a property write as a commit — `md-number-field` reformats the display
+ * treat a property write as a commit — `awc-number-field` reformats the display
  * under the caret. So a field is authored with an INITIAL value, state is
  * updated from the component's own `md*` event, and nothing ever writes a
  * value back mid-edit. Where React re-keys a subtree to deliver new defaults
@@ -63,7 +63,7 @@ import { datePickerLabels, timePickerLabels } from './proposal-copy';
  * view when the tracked value changes, which is the same remount with the
  * framework's own mechanism.
  *
- * VALIDATION IS REAL, and enforced where `md-stepper`'s readme says to enforce
+ * VALIDATION IS REAL, and enforced where `awc-stepper`'s readme says to enforce
  * it: `mdBeforeChange` is cancelable, an invalid step vetoes the forward move
  * (backward is always allowed), and Finish is the one declaratively gated
  * action (`next-disabled` on the WHOLE form, because `auto-complete` +
@@ -71,8 +71,8 @@ import { datePickerLabels, timePickerLabels } from './proposal-copy';
  * forward to a Finish that only ever looked at step 4).
  *
  * WHERE REACT NEEDS A COMPONENT PER STEP (hook-count rules), this build does
- * not: Angular's event bindings are template syntax, so all four `md-step`s
- * are written inline and stay DIRECT children of `md-stepper` — which is the
+ * not: Angular's event bindings are template syntax, so all four `awc-step`s
+ * are written inline and stay DIRECT children of `awc-stepper` — which is the
  * only thing the stepper cares about (§7.1).
  *
  * ARITHMETIC. Rule zero says arithmetic belongs in the kit. What survives here
@@ -210,12 +210,12 @@ type SnackbarElement = HTMLElement & {
  * uncontrolled custom element's own value. There is no reset routine to keep
  * in sync with the field list, which is the point.
  *
- * FIELD-ERROR RENDERING. `md-text-field`, `md-select`, `md-number-field`,
- * `md-otp-field`, `md-date-picker` and `md-time-picker` carry
- * `error` + `error-text` and are used that way. `md-slider`, `md-rating`,
- * `md-switch`, `md-transfer-list` and a group of `md-checkbox`es have no such
+ * FIELD-ERROR RENDERING. `awc-text-field`, `awc-select`, `awc-number-field`,
+ * `awc-otp-field`, `awc-date-picker` and `awc-time-picker` carry
+ * `error` + `error-text` and are used that way. `awc-slider`, `awc-rating`,
+ * `awc-switch`, `awc-transfer-list` and a group of `awc-checkbox`es have no such
  * prop, so those messages render as the single supporting line under the
- * control — the hint, or the error, NEVER both, exactly as `md-text-field`
+ * control — the hint, or the error, NEVER both, exactly as `awc-text-field`
  * treats its own pair, so nothing moves when a message appears. The colour is
  * the `error` ROLE via `.field-error`, not a borrowed P/L class.
  */
@@ -242,20 +242,20 @@ type SnackbarElement = HTMLElement & {
       @if (submitted) {
         <div class="stack">
           <div class="row">
-            <md-chip
+            <awc-chip
               variant="assist"
               appearance="filled"
               color="success"
               icon="check"
               [attr.label]="t('wealth.proposal.builder.done')"
-            ></md-chip>
+            ></awc-chip>
             <span class="strong">{{ title }}</span>
           </div>
           <p class="muted">{{ t('wealth.proposal.builder.doneHint') }}</p>
           <div class="row row--end">
-            <md-button variant="tonal" icon="note_add" (mdClick)="restart.emit()">
+            <awc-button variant="tonal" icon="note_add" (mdClick)="restart.emit()">
               {{ t('wealth.proposal.builder.restart') }}
-            </md-button>
+            </awc-button>
           </div>
         </div>
       } @else {
@@ -268,7 +268,7 @@ type SnackbarElement = HTMLElement & {
           confirming action until the choice is made, and the OTP field beneath
           it says what is missing.
         -->
-        <md-stepper
+        <awc-stepper
           [attr.active]="active"
           mode="linear"
           [attr.next-disabled]="active === lastStep && !formValid ? '' : null"
@@ -288,7 +288,7 @@ type SnackbarElement = HTMLElement & {
           (mdComplete)="onComplete()"
         >
           <!-- ------------------------------------------------------ step 1 -->
-          <md-step
+          <awc-step
             [attr.label]="t('wealth.proposal.step.client')"
             [attr.description]="t('wealth.proposal.step.clientHint')"
             editable
@@ -300,7 +300,7 @@ type SnackbarElement = HTMLElement & {
                 <!-- No value binding at all: the field owns its text, and
                      writing state back into it on every change-detection pass
                      would reformat under the caret. -->
-                <md-text-field
+                <awc-text-field
                   variant="outlined"
                   name="proposalTitle"
                   [attr.label]="t('wealth.proposal.field.title')"
@@ -311,9 +311,9 @@ type SnackbarElement = HTMLElement & {
                   max-length="80"
                   required
                   (mdInput)="onTitle($event)"
-                ></md-text-field>
+                ></awc-text-field>
 
-                <md-select
+                <awc-select
                   variant="outlined"
                   name="householdId"
                   [attr.label]="t('wealth.proposal.field.household')"
@@ -328,13 +328,13 @@ type SnackbarElement = HTMLElement & {
                   (mdChange)="onHousehold($event)"
                 >
                   @for (option of households; track option.id) {
-                    <md-select-option
+                    <awc-select-option
                       [attr.value]="option.id"
                       [attr.label]="option.name"
                       [attr.supporting-text]="t(option.segmentKey)"
-                    ></md-select-option>
+                    ></awc-select-option>
                   }
-                </md-select>
+                </awc-select>
               </div>
 
               <div class="grid-2">
@@ -343,7 +343,7 @@ type SnackbarElement = HTMLElement & {
                      remount is what lets the new default reach the element as
                      an initial value rather than as a write. -->
                 @for (hid of [householdId]; track hid) {
-                  <md-select
+                  <awc-select
                     variant="outlined"
                     name="clientId"
                     [attr.label]="t('wealth.proposal.field.client')"
@@ -359,15 +359,15 @@ type SnackbarElement = HTMLElement & {
                     (mdChange)="onClient($event)"
                   >
                     @for (member of clients; track member.id) {
-                      <md-select-option
+                      <awc-select-option
                         [attr.value]="member.id"
                         [attr.label]="member.name"
                         [attr.supporting-text]="t(member.roleKey)"
-                      ></md-select-option>
+                      ></awc-select-option>
                     }
-                  </md-select>
+                  </awc-select>
 
-                  <md-select
+                  <awc-select
                     variant="outlined"
                     name="goalId"
                     [attr.label]="t('wealth.proposal.field.objective')"
@@ -381,21 +381,21 @@ type SnackbarElement = HTMLElement & {
                     (mdChange)="onGoal($event)"
                   >
                     @for (goal of goals; track goal.id) {
-                      <md-select-option
+                      <awc-select-option
                         [attr.value]="goal.id"
                         [attr.label]="t(goal.typeKey)"
                         [attr.supporting-text]="
                           t('wealth.goal.monthsRemaining', { count: goal.monthsRemaining })
                         "
-                      ></md-select-option>
+                      ></awc-select-option>
                     }
-                  </md-select>
+                  </awc-select>
                 }
               </div>
 
               <!--
                 Five mutually exclusive options, all visible — §5.3 puts that
-                on md-radio, not on a select. md-radio has no slot, so each one
+                on awc-radio, not on a select. awc-radio has no slot, so each one
                 is wrapped in a native label (which names it and enlarges the
                 hit target), and the GROUP's name comes from a wrapper, because
                 the component cannot supply it. One delegated listener is
@@ -413,13 +413,13 @@ type SnackbarElement = HTMLElement & {
                 <div class="row">
                   @for (option of proposalTypes; track option) {
                     <label class="row" style="cursor: pointer">
-                      <md-radio
+                      <awc-radio
                         name="proposalType"
                         [attr.value]="option"
                         [attr.checked]="option === type ? '' : null"
                         required
                         [attr.value-missing-label]="t('wealth.proposal.error.step1')"
-                      ></md-radio>
+                      ></awc-radio>
                       <span>{{ t('wealth.proposalType.' + option) }}</span>
                     </label>
                   }
@@ -435,7 +435,7 @@ type SnackbarElement = HTMLElement & {
                    flow says is required. -->
               <div class="grid-2">
                 @for (hid of [householdId]; track hid) {
-                  <md-date-picker
+                  <awc-date-picker
                     name="reviewDate"
                     [attr.label]="t('wealth.proposal.field.reviewDate')"
                     [attr.value]="reviewDate"
@@ -470,13 +470,13 @@ type SnackbarElement = HTMLElement & {
                     [attr.cancel-label]="dateLabels['cancel-label']"
                     [attr.ok-label]="dateLabels['ok-label']"
                     (mdChange)="onDate($event)"
-                  ></md-date-picker>
+                  ></awc-date-picker>
                 }
 
                 <!-- Its own error / error-text / reserve-supporting-space, the
                      same three the date picker beside it uses, so a message
                      replaces the hint in a line that was already there. -->
-                <md-time-picker
+                <awc-time-picker
                   name="reviewTime"
                   [attr.label]="t('wealth.proposal.field.reviewTime')"
                   [attr.value]="reviewTime"
@@ -506,13 +506,13 @@ type SnackbarElement = HTMLElement & {
                   [attr.cancel-label]="timeLabels['cancel-label']"
                   [attr.ok-label]="timeLabels['ok-label']"
                   (mdChange)="onTime($event)"
-                ></md-time-picker>
+                ></awc-time-picker>
               </div>
             </div>
-          </md-step>
+          </awc-step>
 
           <!-- ------------------------------------------------------ step 2 -->
-          <md-step
+          <awc-step
             [attr.label]="t('wealth.proposal.step.risk')"
             [attr.description]="t('wealth.proposal.step.riskHint')"
             editable
@@ -527,7 +527,7 @@ type SnackbarElement = HTMLElement & {
               reading-order reasoning.
             -->
             <div class="grid-2">
-              <md-card variant="outlined" full-width class="surface-card step-card">
+              <awc-card variant="outlined" full-width class="surface-card step-card">
                 <div class="stack form-stack">
                   <div class="stack">
                     <p class="field-label">{{ t('wealth.proposal.field.horizon') }}</p>
@@ -537,7 +537,7 @@ type SnackbarElement = HTMLElement & {
                          mdChange: the horizon rule has to recompute while the
                          thumb moves, or the advisor drags past the objective
                          and only learns about it after letting go. -->
-                    <md-slider
+                    <awc-slider
                       name="horizonMonths"
                       [attr.aria-label]="t('wealth.proposal.field.horizon')"
                       [attr.min]="horizonMin"
@@ -548,7 +548,7 @@ type SnackbarElement = HTMLElement & {
                       value-indicator
                       [attr.value-text]="t('wealth.unit.months', { value: horizon })"
                       (mdInput)="onHorizon($event)"
-                    ></md-slider>
+                    ></awc-slider>
                     @if (err(1, 'horizon'); as message) {
                       <p class="field-error" role="alert">{{ message }}</p>
                     } @else {
@@ -566,7 +566,7 @@ type SnackbarElement = HTMLElement & {
 
                   <!--
                     Several of a few, all visible — checkboxes, not a
-                    multi-select (§5.3). md-checkbox has no slot either, so
+                    multi-select (§5.3). awc-checkbox has no slot either, so
                     each is wrapped in a label. One delegated mdChange on the
                     group is enough: the event bubbles and is composed, and a
                     composed event retargets to the checkbox HOST, so
@@ -576,11 +576,11 @@ type SnackbarElement = HTMLElement & {
                     <p class="field-label">{{ t('wealth.proposal.field.constraints') }}</p>
                     @for (instrumentType of instrumentTypes; track instrumentType) {
                       <label class="row" style="cursor: pointer">
-                        <md-checkbox
+                        <awc-checkbox
                           name="excludedTypes"
                           [attr.value]="instrumentType"
                           [attr.checked]="excluded.includes(instrumentType) ? '' : null"
-                        ></md-checkbox>
+                        ></awc-checkbox>
                         <span>{{ t('wealth.instrumentType.' + instrumentType) }}</span>
                       </label>
                     }
@@ -591,18 +591,18 @@ type SnackbarElement = HTMLElement & {
                     }
                   </div>
                 </div>
-              </md-card>
+              </awc-card>
 
-              <md-card variant="outlined" full-width class="surface-card step-card">
+              <awc-card variant="outlined" full-width class="surface-card step-card">
                 <div class="stack form-stack">
                   <div class="stack">
                     <p class="field-label">{{ t('wealth.proposal.field.conviction') }}</p>
                     <!-- A subjective score on a small scale — §5.3 sends that
-                         to md-rating and away from a slider. getLabel is a
+                         to awc-rating and away from a slider. getLabel is a
                          FUNCTION prop with no attribute form: a property
                          binding, memoised per locale, driving both
                          aria-valuetext and the visible value label. -->
-                    <md-rating
+                    <awc-rating
                       name="conviction"
                       [attr.max]="convictionMax"
                       precision="1"
@@ -611,7 +611,7 @@ type SnackbarElement = HTMLElement & {
                       [attr.rating-label]="t('wealth.proposal.field.conviction')"
                       [getLabel]="ratingLabel"
                       (mdChange)="onConviction($event)"
-                    ></md-rating>
+                    ></awc-rating>
                     @if (err(1, 'conviction'); as message) {
                       <p class="field-error" role="alert">{{ message }}</p>
                     } @else {
@@ -625,19 +625,19 @@ type SnackbarElement = HTMLElement & {
                          a checkbox (§5.3). It re-screens the universe the
                          moment it flips. -->
                     <label class="row" style="cursor: pointer">
-                      <md-switch
+                      <awc-switch
                         name="esgScreening"
                         icons
                         [attr.selected]="esg ? '' : null"
                         (mdChange)="onEsg($event)"
-                      ></md-switch>
+                      ></awc-switch>
                       <span>{{ t('wealth.proposal.field.esgHint') }}</span>
                     </label>
 
                     <dl class="dl">
                       <div awcFact [label]="t('wealth.table.strategy')">
                         @if (household) {
-                          <md-chip awcChip kind="strategy" [value]="household.strategy"></md-chip>
+                          <awc-chip awcChip kind="strategy" [value]="household.strategy"></awc-chip>
                         } @else {
                           —
                         }
@@ -652,12 +652,12 @@ type SnackbarElement = HTMLElement & {
                     </dl>
                   </div>
                 </div>
-              </md-card>
+              </awc-card>
             </div>
-          </md-step>
+          </awc-step>
 
           <!-- ------------------------------------------------------ step 3 -->
-          <md-step
+          <awc-step
             [attr.label]="t('wealth.proposal.step.allocation')"
             [attr.description]="t('wealth.proposal.step.allocationHint')"
             editable
@@ -669,7 +669,7 @@ type SnackbarElement = HTMLElement & {
                  weights that have to add up, readable in a single pass — and
                  the total that judges them sits directly underneath. -->
             <div class="stack form-stack">
-              <md-card variant="outlined" full-width class="surface-card step-card">
+              <awc-card variant="outlined" full-width class="surface-card step-card">
                 <div class="stack">
                   <p class="field-label">{{ t('wealth.proposal.alloc.title') }}</p>
                   <p class="muted">{{ t('wealth.proposal.alloc.hint') }}</p>
@@ -680,14 +680,14 @@ type SnackbarElement = HTMLElement & {
                     @for (hid of [householdId]; track hid) {
                       @for (cls of assetClassOrder; track cls) {
                         <div class="stack weight-field">
-                          <md-chip awcChip kind="assetClass" [value]="cls"></md-chip>
+                          <awc-chip awcChip kind="assetClass" [value]="cls"></awc-chip>
                           <!-- A number with steppers and locale formatting —
-                               §5.2 rules out md-text-field type="number".
+                               §5.2 rules out awc-text-field type="number".
                                style: percent keeps the VALUE a fraction, the
                                fixture's convention for every ratio, so 0.35 in
                                state renders as 35% with no multiplication
                                anywhere. -->
-                          <md-number-field
+                          <awc-number-field
                             variant="outlined"
                             [attr.name]="'weight-' + cls"
                             [attr.label]="t('wealth.proposal.field.weight')"
@@ -703,7 +703,7 @@ type SnackbarElement = HTMLElement & {
                             [attr.increment-label]="t('wealth.proposal.field.weight')"
                             [attr.decrement-label]="t('wealth.proposal.field.weight')"
                             (mdInput)="onWeight(cls, $event)"
-                          ></md-number-field>
+                          ></awc-number-field>
                           <p class="muted">
                             {{ t('wealth.table.actual') }}
                             <span awcPercent [value]="actualFor(cls)" [digits]="1"></span
@@ -715,12 +715,12 @@ type SnackbarElement = HTMLElement & {
                     }
                   </div>
                 </div>
-              </md-card>
+              </awc-card>
 
-              <md-card variant="outlined" full-width class="surface-card step-card">
+              <awc-card variant="outlined" full-width class="surface-card step-card">
                 <div class="stack">
-                  <!-- A read-only value inside a known range — md-meter, not
-                       md-progress-indicator: nothing here is loading (§5.5).
+                  <!-- A read-only value inside a known range — awc-meter, not
+                       awc-progress-indicator: nothing here is loading (§5.5).
                        driftColor is literally the right map: the distance from
                        a balanced book IS a drift, on the same 2% / 5% bands
                        the fixture classifies an allocation on. -->
@@ -737,7 +737,7 @@ type SnackbarElement = HTMLElement & {
                   }
                   <dl class="dl">
                     <div awcFact [label]="t('wealth.proposal.summary.instruments')">
-                      <md-chip awcCount [value]="proposed.length"></md-chip>
+                      <awc-chip awcCount [value]="proposed.length"></awc-chip>
                     </div>
                     <div awcFact [label]="t('wealth.kpi.aum.short')">
                       @if (portfolio) {
@@ -748,20 +748,20 @@ type SnackbarElement = HTMLElement & {
                     </div>
                   </dl>
                 </div>
-              </md-card>
+              </awc-card>
 
               <div class="stack">
                 <p class="field-label">{{ t('wealth.proposal.instruments.title') }}</p>
                 <!--
                   Assigning a subset out of a bounded pool with both sides
-                  visible — §5.3's row for md-transfer-list. items and value
+                  visible — §5.3's row for awc-transfer-list. items and value
                   are JS PROPERTIES (value has no attribute at all), so they
                   are property bindings with cached references. The four mover
                   glyphs are left at their defaults because the stylesheet
                   mirrors them under dir="rtl" and passing pre-mirrored names
                   would flip them twice.
                 -->
-                <md-transfer-list
+                <awc-transfer-list
                   [items]="transferItems"
                   [value]="proposed"
                   [attr.source-title]="t('wealth.proposal.transfer.source')"
@@ -779,7 +779,7 @@ type SnackbarElement = HTMLElement & {
                   full-width
                   style="--md-transfer-list-height: 360px"
                   (mdChange)="onChosen($event)"
-                ></md-transfer-list>
+                ></awc-transfer-list>
                 @if (err(2, 'instruments'); as message) {
                   <p class="field-error" role="alert">{{ message }}</p>
                 } @else {
@@ -787,10 +787,10 @@ type SnackbarElement = HTMLElement & {
                 }
               </div>
             </div>
-          </md-step>
+          </awc-step>
 
           <!-- ------------------------------------------------------ step 4 -->
-          <md-step
+          <awc-step
             [attr.label]="t('wealth.proposal.step.sign')"
             [attr.description]="t('wealth.proposal.step.signHint')"
             [attr.error]="stepError(3) ? '' : null"
@@ -801,7 +801,7 @@ type SnackbarElement = HTMLElement & {
                  belongs to the thing it signs, and carrying it there closes
                  most of the columns' height gap from the short side. -->
             <div class="grid-wide">
-              <md-card variant="outlined" full-width class="surface-card step-card">
+              <awc-card variant="outlined" full-width class="surface-card step-card">
                 <div class="stack">
                   <p class="field-label">{{ t('wealth.proposal.summary.title') }}</p>
                   <p class="muted">{{ t('wealth.proposal.summary.hint') }}</p>
@@ -817,7 +817,7 @@ type SnackbarElement = HTMLElement & {
                       {{ clientName || '—' }}
                     </div>
                     <div awcFact [label]="t('wealth.proposal.field.type')">
-                      <md-chip awcChip kind="proposalType" [value]="type"></md-chip>
+                      <awc-chip awcChip kind="proposalType" [value]="type"></awc-chip>
                     </div>
                     <div awcFact [label]="t('wealth.proposal.field.objective')">
                       {{ goalLabel }}
@@ -856,7 +856,7 @@ type SnackbarElement = HTMLElement & {
                   <div class="alloc-summary">
                     @for (cls of nonZeroClasses; track cls) {
                       <span>
-                        <md-chip awcChip kind="assetClass" [value]="cls"></md-chip>
+                        <awc-chip awcChip kind="assetClass" [value]="cls"></awc-chip>
                         <span awcPercent [value]="weights[cls]" [digits]="1"></span>
                       </span>
                     }
@@ -866,20 +866,20 @@ type SnackbarElement = HTMLElement & {
                     <div class="row">
                       <span class="muted">{{ t('wealth.proposal.summary.excluded') }}</span>
                       @for (entry of excluded; track entry) {
-                        <md-chip
+                        <awc-chip
                           variant="assist"
                           appearance="outlined"
                           color="warning"
                           icon="block"
                           [attr.label]="t('wealth.instrumentType.' + entry)"
-                        ></md-chip>
+                        ></awc-chip>
                       }
                     </div>
                   }
 
                   <div class="sign-block">
                     <!--
-                      A one-time code goes in md-otp-field, never a row of text
+                      A one-time code goes in awc-otp-field, never a row of text
                       fields (§5.2). incomplete-label is what makes a
                       half-typed code invalid rather than merely empty.
 
@@ -891,7 +891,7 @@ type SnackbarElement = HTMLElement & {
                       actually enforces the rule is next-disabled on the
                       stepper, where a confirming action belongs.
                     -->
-                    <md-otp-field
+                    <awc-otp-field
                       name="confirmationCode"
                       [attr.length]="codeLength"
                       validation-type="numeric"
@@ -906,23 +906,23 @@ type SnackbarElement = HTMLElement & {
                       reserve-supporting-space
                       required
                       (mdInput)="onCode($event)"
-                    ></md-otp-field>
+                    ></awc-otp-field>
                   </div>
                 </div>
-              </md-card>
+              </awc-card>
 
-              <md-card variant="outlined" full-width class="surface-card step-card">
+              <awc-card variant="outlined" full-width class="surface-card step-card">
                 <div class="stack">
                   <div class="row row--between">
                     <p class="field-label">{{ t('wealth.proposal.summary.instruments') }}</p>
-                    <md-chip awcCount [value]="proposedInstruments.length"></md-chip>
+                    <awc-chip awcCount [value]="proposedInstruments.length"></awc-chip>
                   </div>
                   <!-- A vertical set of records, not a table (§5.5). lines
                        matches what is actually passed — a headline and one
                        supporting line. -->
-                  <md-list [attr.aria-label]="t('wealth.proposal.summary.instruments')">
+                  <awc-list [attr.aria-label]="t('wealth.proposal.summary.instruments')">
                     @for (instrument of summaryInstruments; track instrument.id) {
-                      <md-list-item
+                      <awc-list-item
                         lines="2"
                         [attr.headline]="instrument.name"
                         [attr.supporting-text]="
@@ -932,9 +932,9 @@ type SnackbarElement = HTMLElement & {
                             currency: instrument.currency
                           })
                         "
-                      ></md-list-item>
+                      ></awc-list-item>
                     }
-                  </md-list>
+                  </awc-list>
                   @if (proposedInstruments.length > summaryListLimit) {
                     <p class="muted">
                       {{
@@ -945,10 +945,10 @@ type SnackbarElement = HTMLElement & {
                     </p>
                   }
                 </div>
-              </md-card>
+              </awc-card>
             </div>
-          </md-step>
-        </md-stepper>
+          </awc-step>
+        </awc-stepper>
       }
     </awc-panel>
 
@@ -958,7 +958,7 @@ type SnackbarElement = HTMLElement & {
       its own. The two pickers in step 1 are modals too, which is exactly why
       the stepper is not wrapped in a dialog (§7.3).
     -->
-    <md-dialog
+    <awc-dialog
       [attr.open]="confirmOpen ? '' : null"
       [attr.headline]="t('wealth.proposal.confirm.headline')"
       icon="fact_check"
@@ -974,10 +974,10 @@ type SnackbarElement = HTMLElement & {
           {{ household ? household.name : '—' }}
         </div>
         <div awcFact [label]="t('wealth.proposal.field.type')">
-          <md-chip awcChip kind="proposalType" [value]="type"></md-chip>
+          <awc-chip awcChip kind="proposalType" [value]="type"></awc-chip>
         </div>
         <div awcFact [label]="t('wealth.proposal.summary.instruments')">
-          <md-chip awcCount [value]="proposed.length"></md-chip>
+          <awc-chip awcCount [value]="proposed.length"></awc-chip>
         </div>
       </dl>
 
@@ -985,39 +985,39 @@ type SnackbarElement = HTMLElement & {
            of its own above it: the fact grid ends on a chip and the wave would
            otherwise read as part of the last row. -->
       @if (submitting) {
-        <md-progress-indicator
+        <awc-progress-indicator
           class="submit-progress"
           variant="linear"
           [attr.value]="progress"
           max="100"
           wave
           [attr.label]="t('wealth.proposal.submitting')"
-        ></md-progress-indicator>
+        ></awc-progress-indicator>
       }
 
       <!-- M3 puts the dismissive action on the LEADING side and the component
            does not reorder them. Neither slotted button closes the dialog on
-           its own — md-dialog's readme is explicit, and M3 says a dismissive
+           its own — awc-dialog's readme is explicit, and M3 says a dismissive
            action is never disabled, so Cancel stays live during the submit
            and abandons it. -->
-      <md-button slot="actions" variant="text" (mdClick)="abandon()">
+      <awc-button slot="actions" variant="text" (mdClick)="abandon()">
         {{ t('wealth.action.cancel') }}
-      </md-button>
-      <md-button
+      </awc-button>
+      <awc-button
         slot="actions"
         variant="filled"
         [attr.loading]="submitting ? '' : null"
         (mdClick)="onSend()"
       >
         {{ t('wealth.proposal.confirm.submit') }}
-      </md-button>
-    </md-dialog>
+      </awc-button>
+    </awc-dialog>
 
     <!-- Brief confirmation of something that already happened, with a single
          reversing action — the snackbar's whole remit (§5.5). Centred on the
          bottom edge like every other toast in the app, and lifted clear of the
          dock and the navigation bar by .wealth-snackbar (snackbar.css). -->
-    <md-snackbar
+    <awc-snackbar
       #snackbar
       class="wealth-snackbar"
       [attr.message]="t('wealth.proposal.submitted')"
@@ -1027,7 +1027,7 @@ type SnackbarElement = HTMLElement & {
       [attr.dismiss-label]="t('wealth.action.close')"
       (mdAction)="onSnackbarAction()"
       (mdClose)="onSnackbarClose($event)"
-    ></md-snackbar>
+    ></awc-snackbar>
   `,
 })
 export class ProposalFormComponent extends ShowcaseComponent implements OnInit, OnDestroy {
@@ -1195,7 +1195,7 @@ export class ProposalFormComponent extends ShowcaseComponent implements OnInit, 
    * labels (the React reference only rebuilds them on the next eligibility
    * change — flagged in the hand-off notes).
    *
-   * THE PROPOSED SET IS DERIVED-PRUNED, never stored: `md-transfer-list`
+   * THE PROPOSED SET IS DERIVED-PRUNED, never stored: `awc-transfer-list`
    * never moves a `disabled` item in EITHER direction, so an instrument that
    * becomes ineligible after it was added would be stranded in the proposal
    * with no way to take it out. Deriving the value means the pruned ones are
@@ -1402,7 +1402,7 @@ export class ProposalFormComponent extends ShowcaseComponent implements OnInit, 
     return this.memo('timeLabels', () => timePickerLabels(this.t));
   }
 
-  /** `md-rating`'s function prop, memoised per locale — a property binding. */
+  /** `awc-rating`'s function prop, memoised per locale — a property binding. */
   protected get ratingLabel() {
     return this.memo('ratingLabel', () => (value: number) =>
       this.t('wealth.proposal.summary.conviction', { value, max: CONVICTION_MAX }),
@@ -1457,7 +1457,7 @@ export class ProposalFormComponent extends ShowcaseComponent implements OnInit, 
   }
 
   // Delegated over the checkbox list; a composed event retargets to the
-  // md-checkbox HOST, so event.target carries the value attribute.
+  // awc-checkbox HOST, so event.target carries the value attribute.
   protected onConstraint(event: Event): void {
     const detail = (event as CustomEvent<{ checked: boolean }>).detail;
     const value = (event.target as HTMLElement | null)?.getAttribute?.(

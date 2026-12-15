@@ -7,7 +7,7 @@
   resulting rows down. The filter bar reports intent, the tables page and render
   — neither of them decides which rows exist.
 
-  TWO VIEWS OF ONE BOOK, so `md-tabs` is legitimate here and only here: holdings
+  TWO VIEWS OF ONE BOOK, so `awc-tabs` is legitimate here and only here: holdings
   and the instrument universe are sibling views of the same data, not
   destinations (§7.3). The rail and the bar own destinations, and the shell owns
   those.
@@ -79,7 +79,7 @@
   let positionSort = POSITION_SORT;
   let instrumentSort = INSTRUMENT_SORT;
   let tab = 0;
-  // md-tab-panels does not lazily render, so the second table would mount with
+  // awc-tab-panels does not lazily render, so the second table would mount with
   // the screen. It is built on first activation instead, which is what the
   // manual asks for and what keeps forty sparklines off the first paint.
   let universeSeen = false;
@@ -352,8 +352,8 @@
   </section>
 
   <!--
-    The filter bar is NOT wrapped in a card. `md-search`'s docked panel and
-    both `md-menu`s are popups, and a card is the surface most likely to clip
+    The filter bar is NOT wrapped in a card. `awc-search`'s docked panel and
+    both `awc-menu`s are popups, and a card is the surface most likely to clip
     one — the same `overflow: hidden` that slices a badge in half.
   -->
   <HoldingsFilters
@@ -373,25 +373,25 @@
   />
 
   <!--
-    Two views of one book. `md-tabs` renders no content of its own;
-    `md-tab-panels` finds the strip, follows `mdTabChange` and wires the
+    Two views of one book. `awc-tabs` renders no content of its own;
+    `awc-tab-panels` finds the strip, follows `mdTabChange` and wires the
     tab↔panel ARIA both ways, so the listener here is for the side effect
     only. `sizing="active"` because the two tables differ in height by
     hundreds of pixels and a region sized to the taller one would leave the
     shorter view sitting in a hole.
   -->
-  <md-tabs
+  <awc-tabs
     aria-label={$t('wealth.screen.holdings.title')}
     active-tab-index={tab}
     tab-width="auto"
     on:mdTabChange={onTabChange}
   >
-    <md-tab label={$t('wealth.panel.holdings')}></md-tab>
-    <md-tab label={$t('wealth.panel.universe')}></md-tab>
-  </md-tabs>
+    <awc-tab label={$t('wealth.panel.holdings')}></awc-tab>
+    <awc-tab label={$t('wealth.panel.universe')}></awc-tab>
+  </awc-tabs>
 
-  <md-tab-panels sizing="active">
-    <md-tab-panel>
+  <awc-tab-panels sizing="active">
+    <awc-tab-panel>
       <PositionsTable
         rows={positions}
         query={filters.search}
@@ -401,13 +401,13 @@
       />
       <!-- `query` is the search itself, so the rows can mark what it matched.
            The screen owns the search; the tables only show where it landed. -->
-    </md-tab-panel>
-    <md-tab-panel>
+    </awc-tab-panel>
+    <awc-tab-panel>
       <!--
         A SKELETON, NOT NOTHING, WHILE THE TABLE IS STILL UNMOUNTED.
 
-        `md-tab-panels sizing="active"` takes its height from whichever panel
-        is active. `md-tabs` flips that on click, from its own state, in the
+        `awc-tab-panels sizing="active"` takes its height from whichever panel
+        is active. `awc-tabs` flips that on click, from its own state, in the
         same frame — but this table only mounts on the NEXT update, because
         `universeSeen` is set by the event handler. For exactly one frame the
         active panel was empty, so the container measured 0 and the whole page
@@ -430,8 +430,8 @@
       {:else}
         <TableSkeleton rows={19} />
       {/if}
-    </md-tab-panel>
-  </md-tab-panels>
+    </awc-tab-panel>
+  </awc-tab-panels>
 
   <!-- Everything below reads the FILTERED rows, so the breakdowns answer
        questions about what is on screen rather than about the whole book. -->
@@ -494,7 +494,7 @@
   <Panel title={$t('wealth.panel.concentration')} subtitle={$t('wealth.table.bookWeight')}>
     <div class="grid-2">
       {#each concentrated as holding (holding.instrumentId)}
-        <md-card variant="outlined" full-width class="alloc-row">
+        <awc-card variant="outlined" full-width class="alloc-row">
           <div class="alloc-row__head">
             <p class="alloc-row__name">
               {holding.ticker} · {holding.instrumentName}
@@ -526,7 +526,7 @@
             max={concentrated[0]?.weight || 1}
             thickness={6}
           />
-        </md-card>
+        </awc-card>
       {/each}
     </div>
   </Panel>
@@ -547,7 +547,7 @@
 
       .kpi-grid      four tiles          152px
       .stack         the filter bar      108px  (field row + filter-chip row)
-      md-tabs        two tabs             48px
+      awc-tabs        two tabs             48px
       the table                          840px
       .grid-3        three panels        268px
       the panel      concentration       498px
@@ -572,7 +572,7 @@
       THE FILTER BAR, AS FIVE FIELDS AND A CHIP ROW — not two solid slabs.
 
       The `.stack` is 56 + 12 + 40 = 108, the real bar's own two rows,
-      measured on it: the field row is 56 because `md-search` is 56 (the two
+      measured on it: the field row is 56 because `awc-search` is 56 (the two
       outlined fields beside it are 48 and the two buttons 40, and a `.row` is
       as tall as its tallest child), and the chip row is the reservation
       `HoldingsFilters` keeps so that picking a filter never pushes the table
@@ -603,7 +603,7 @@
 
       <!--
         THE CHIP ROW IS A RESERVATION, and the pills say what it reserves.
-        Three of them rather than a bar: the row holds `md-chip variant="input"`
+        Three of them rather than a bar: the row holds `awc-chip variant="input"`
         tokens with an 8px corner, so three short pills read as "your filters
         will appear here" where a 662px slab read as content about to land.
         No `min-block-size`: the placeholder does not occupy layout, so the
@@ -619,7 +619,7 @@
     <!--
       The tab bar. A single bar rather than two tab-shaped blocks: the real one
       is a continuous band with a divider under it, and two stubs would read as
-      buttons. 28px and nothing around it — the 48px band the real `md-tabs`
+      buttons. 28px and nothing around it — the 48px band the real `awc-tabs`
       occupies is already held by the content underneath.
     -->
     <div class="skel" style="inline-size: 100%; block-size: 28px" />

@@ -7,16 +7,16 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
 
 /**
- * md-multi-select's re-exported parts (`exportparts` of the source): menu-header (its own box around the menu-header slot),
- * button-desc (the description under the button trigger), menu-surface (md-menu's surface), chip-remove (md-chip's remove)
- * and field-input (md-text-field's input). See `AWCMultiSelectPart` in MultiSelectParts.swift.
+ * awc-multi-select's re-exported parts (`exportparts` of the source): menu-header (its own box around the menu-header slot),
+ * button-desc (the description under the button trigger), menu-surface (awc-menu's surface), chip-remove (awc-chip's remove)
+ * and field-input (awc-text-field's input). See `AWCMultiSelectPart` in MultiSelectParts.swift.
  */
 enum class AWCMultiSelectPart(val source:String) {
     MenuHeader("menu-header"),MenuSurface("menu-surface"),ChipRemove("chip-remove"),ButtonDesc("button-desc"),FieldInput("field-input");
     companion object { fun fromSource(name:String)=entries.firstOrNull { it.source==name } }
 }
 
-/** Typed `::part()` declarations: boxes for menu-header and button-desc, md-menu's surface, the chips' remove ink, the input's text and caret colour. */
+/** Typed `::part()` declarations: boxes for menu-header and button-desc, awc-menu's surface, the chips' remove ink, the input's text and caret colour. */
 @Immutable data class AWCMultiSelectPartAppearance(
     val menuHeader:AWCAccordionPartAppearance?=null,val buttonDesc:AWCAccordionPartAppearance?=null,val menuSurface:AWCMenuPartAppearance?=null,
     val chipRemoveColor:String?=null,val fieldInputColor:String?=null,val fieldCaretColor:String?=null,
@@ -27,7 +27,7 @@ enum class AWCMultiSelectPart(val source:String) {
     internal val fieldPart get()=if(fieldInputColor!=null || fieldCaretColor!=null) AWCTextFieldPartAppearance(inputColor=fieldInputColor,caretColor=fieldCaretColor) else null
 }
 internal val LocalAWCMultiSelectParts=staticCompositionLocalOf { AWCMultiSelectPartAppearance() }
-/** `md-multi-select::part(...)` styling for descendant multi-selects (nearer values win). */
+/** `awc-multi-select::part(...)` styling for descendant multi-selects (nearer values win). */
 @Composable fun AWCMultiSelectPartAppearanceScope(appearance:AWCMultiSelectPartAppearance,content:@Composable ()->Unit)=
     CompositionLocalProvider(LocalAWCMultiSelectParts provides LocalAWCMultiSelectParts.current.merge(appearance),content=content)
 

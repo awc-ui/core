@@ -1,6 +1,6 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// The twenty md-transfer-list source hooks (--md-transfer-list-*), in md-transfer-list.css order. Field order follows the
+// The twenty awc-transfer-list source hooks (--md-transfer-list-*), in awc-transfer-list.css order. Field order follows the
 // native initializers (Swift requires labelled arguments in order). Lengths are px (points on SwiftUI, dp on Android); colours
 // #RRGGBB[AA]; the item padding is the CSS padding shorthand (one to four px values: top, right, bottom, left — physical).
 const field = (name, label, suffix, kind) => appearanceField('transfer-list', name, label, suffix, kind);

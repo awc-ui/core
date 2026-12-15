@@ -8,7 +8,7 @@ import dev.awc.nativeui.stepper.stepperColor
 import kotlin.math.min
 
 /**
- * md-stepper's exported shadow parts (see `AWCStepperPart` in StepperParts.swift): list / nav / mobile-nav background
+ * awc-stepper's exported shadow parts (see `AWCStepperPart` in StepperParts.swift): list / nav / mobile-nav background
  * colour, nav / mobile-nav padding, content background colour and padding (a top padding keeps the slotted child's top
  * margin inside the content box); mobile-progress carries nothing visible (the caption and the dots set their own colours).
  */
@@ -18,7 +18,7 @@ enum class AWCStepperPart(val source: String) {
 }
 
 /**
- * md-step's exported shadow parts: bubble (background, text colour, uniform corner radius) / dot (background, radius) win
+ * awc-step's exported shadow parts: bubble (background, text colour, uniform corner radius) / dot (background, radius) win
  * over the state colours; label / optional / description (colour, font size / weight / line height, letter spacing — the
  * text boxes are measured with them); connector and connector-trailing (track colour; the fill is the ::after);
  * content (background colour, padding: the panel box grows by it even while collapsed); actions (gap); state-layer
@@ -34,14 +34,14 @@ enum class AWCStepPart(val source: String) {
 internal val LocalAWCStepperParts = staticCompositionLocalOf { emptyMap<AWCStepperPart, AWCAccordionPartAppearance>() }
 internal val LocalAWCStepParts = staticCompositionLocalOf { emptyMap<AWCStepPart, AWCAccordionPartAppearance>() }
 
-/** `md-stepper::part(<part>)` styling for descendant steppers (nearer values win). */
+/** `awc-stepper::part(<part>)` styling for descendant steppers (nearer values win). */
 @Composable fun AWCStepperPartAppearanceScope(part: AWCStepperPart, appearance: AWCAccordionPartAppearance, content: @Composable () -> Unit) {
     val inherited = LocalAWCStepperParts.current
     val resolved = remember(inherited, part, appearance) { inherited + (part to (inherited[part] ?: AWCAccordionPartAppearance()).merged(appearance)) }
     CompositionLocalProvider(LocalAWCStepperParts provides resolved, content = content)
 }
 
-/** `md-step::part(<part>)` styling for the steps of descendant steppers and standalone steps (nearer values win). */
+/** `awc-step::part(<part>)` styling for the steps of descendant steppers and standalone steps (nearer values win). */
 @Composable fun AWCStepPartAppearanceScope(part: AWCStepPart, appearance: AWCAccordionPartAppearance, content: @Composable () -> Unit) {
     val inherited = LocalAWCStepParts.current
     val resolved = remember(inherited, part, appearance) { inherited + (part to (inherited[part] ?: AWCAccordionPartAppearance()).merged(appearance)) }

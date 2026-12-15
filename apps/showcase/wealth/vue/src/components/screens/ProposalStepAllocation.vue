@@ -50,7 +50,7 @@ const transferListeners = {
 </script>
 
 <template>
-  <md-step
+  <awc-step
     :label="c('wealth.proposal.step.allocation')"
     :description="c('wealth.proposal.step.allocationHint')"
     editable
@@ -58,7 +58,7 @@ const transferListeners = {
     :error-text="inError ? c(STEP_MESSAGE[STEP_ALLOCATION]) : ''"
   >
     <div class="stack form-stack">
-      <md-card variant="outlined" full-width class="surface-card step-card">
+      <awc-card variant="outlined" full-width class="surface-card step-card">
         <div class="stack">
           <p class="field-label">{{ c('wealth.proposal.alloc.title') }}</p>
           <p class="muted">{{ c('wealth.proposal.alloc.hint') }}</p>
@@ -76,12 +76,12 @@ const transferListeners = {
             />
           </div>
         </div>
-      </md-card>
+      </awc-card>
 
-      <md-card variant="outlined" full-width class="surface-card step-card">
+      <awc-card variant="outlined" full-width class="surface-card step-card">
         <div class="stack">
-          <!-- A read-only value inside a known range — `md-meter`, not
-               `md-progress-indicator`: nothing here is loading (§5.5). The
+          <!-- A read-only value inside a known range — `awc-meter`, not
+               `awc-progress-indicator`: nothing here is loading (§5.5). The
                colour comes from the kit's `driftColor`: the distance from a
                balanced book IS a drift, and it uses the same 2% / 5% bands the
                fixture classifies an allocation on. -->
@@ -104,19 +104,19 @@ const transferListeners = {
             </Fact>
           </dl>
         </div>
-      </md-card>
+      </awc-card>
 
       <div class="stack">
         <p class="field-label">{{ c('wealth.proposal.instruments.title') }}</p>
         <!--
           Assigning a subset out of a bounded pool with both sides visible —
-          §5.3's row for `md-transfer-list`. `items` and `value` are JS
+          §5.3's row for `awc-transfer-list`. `items` and `value` are JS
           properties (`value` has no attribute at all), so they go through
           `v-awc`. The four mover glyphs are left at their defaults because the
           stylesheet mirrors them under `dir="rtl"` and passing pre-mirrored
           names would flip them twice.
         -->
-        <md-transfer-list
+        <awc-transfer-list
           v-awc="{ props: { items: transferItems, value: proposed }, on: transferListeners }"
           :source-title="c('wealth.proposal.transfer.source')"
           :target-title="c('wealth.proposal.transfer.target')"
@@ -132,11 +132,11 @@ const transferListeners = {
           density="-1"
           full-width
           style="--md-transfer-list-height: 360px"
-        ></md-transfer-list>
+        ></awc-transfer-list>
         <ProposalFieldNote :error="err('instruments')">
           {{ c('wealth.proposal.instruments.hint') }}
         </ProposalFieldNote>
       </div>
     </div>
-  </md-step>
+  </awc-step>
 </template>

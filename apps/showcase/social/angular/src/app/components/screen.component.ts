@@ -58,7 +58,7 @@ const SKELETON_FLAG = (() => {
  *
  * THE LAYOUT IS ALWAYS THE REAL CONTENT'S; THE PLACEHOLDER IS PAINTED OVER IT.
  * The projected children are in the tree from the first frame — their lazy
- * `md-*` chunks load during the placeholder's window — and while the screen is
+ * `awc-*` chunks load during the placeholder's window — and while the screen is
  * not ready `data-placeholder` makes the kit's CSS hide them with
  * `visibility: hidden` (box kept, no reflow on reveal, out of the
  * accessibility tree while the skeleton announces). The skeleton is absolutely
@@ -74,7 +74,7 @@ const SKELETON_FLAG = (() => {
  * content the way JSX reads a prop:
  *
  *   - `hasActions`: set it when projecting `[actions]` content, so the
- *     `.screen-toolbar` band (ONE `md-toolbar variant="floating"
+ *     `.screen-toolbar` band (ONE `awc-toolbar variant="floating"
  *     color="vibrant"` — a toolbar is one tab stop with arrow-key movement)
  *     only exists on screens that have actions, exactly as in React.
  *   - `customSkeleton`: set it when projecting a `[skeleton]` placeholder
@@ -90,7 +90,7 @@ const SKELETON_FLAG = (() => {
   template: `
     <div class="shell__trail">
       @if (crumbs.length > 0) {
-        <awc-breadcrumbs [crumbs]="crumbs" />
+        <awc-showcase-breadcrumbs [crumbs]="crumbs" />
       }
     </div>
 
@@ -109,10 +109,10 @@ const SKELETON_FLAG = (() => {
         <!-- floating, not docked: a docked toolbar is sticky against the
              BOTTOM edge, where the navigation bar and the dock already are.
              vibrant puts the pill on primary-container; this is the app's
-             ONLY md-toolbar, so one attribute is every toolbar. -->
-        <md-toolbar variant="floating" color="vibrant" [attr.aria-label]="t('social.nav.toolbar')">
+             ONLY awc-toolbar, so one attribute is every toolbar. -->
+        <awc-toolbar variant="floating" color="vibrant" [attr.aria-label]="t('social.nav.toolbar')">
           <ng-content select="[actions]" />
-        </md-toolbar>
+        </awc-toolbar>
       </div>
     }
 

@@ -2,24 +2,24 @@ const string = value => typeof value === 'string';
 const boolean = value => typeof value === 'boolean';
 const strings = value => Array.isArray(value) && value.every(string);
 const fields = {
-  'md-checkbox': { checked: boolean, indeterminate: boolean },
-  'md-radio': { checked: boolean },
-  'md-switch': { selected: boolean },
-  'md-chip': { selected: boolean },
-  'md-select-option': { selected: boolean },
-  'md-select': { value: string, open: boolean },
-  'md-multi-select': { value: strings, open: boolean },
-  'md-autocomplete': { value: value => string(value) || strings(value), inputValue: string, open: boolean },
-  'md-transfer-list': { value: strings },
-  'md-text-field': { value: string },
-  'md-number-field': { value: value => value === null || Number.isFinite(value) },
-  'md-otp-field': { value: string },
-  'md-search': { value: string, open: boolean },
-  'md-color-picker': { value: string, open: boolean },
-  'md-date-picker': { value: string, open: boolean },
-  'md-time-picker': { value: string, open: boolean },
-  'md-rating': { value: Number.isFinite },
-  'md-slider': { value: Number.isFinite, valueStart: Number.isFinite, valueEnd: Number.isFinite },
+  'awc-checkbox': { checked: boolean, indeterminate: boolean },
+  'awc-radio': { checked: boolean },
+  'awc-switch': { selected: boolean },
+  'awc-chip': { selected: boolean },
+  'awc-select-option': { selected: boolean },
+  'awc-select': { value: string, open: boolean },
+  'awc-multi-select': { value: strings, open: boolean },
+  'awc-autocomplete': { value: value => string(value) || strings(value), inputValue: string, open: boolean },
+  'awc-transfer-list': { value: strings },
+  'awc-text-field': { value: string },
+  'awc-number-field': { value: value => value === null || Number.isFinite(value) },
+  'awc-otp-field': { value: string },
+  'awc-search': { value: string, open: boolean },
+  'awc-color-picker': { value: string, open: boolean },
+  'awc-date-picker': { value: string, open: boolean },
+  'awc-time-picker': { value: string, open: boolean },
+  'awc-rating': { value: Number.isFinite },
+  'awc-slider': { value: Number.isFinite, valueStart: Number.isFinite, valueEnd: Number.isFinite },
 };
 export const supportsInputState = tag => Object.hasOwn(fields, tag);
 const equal = (a, b) => Array.isArray(a) && Array.isArray(b)
@@ -58,18 +58,18 @@ export function updateInputState(state, events) {
     if (fields[tag].open) {
       if (name === 'mdOpen') values.open = true;
       if (name === 'mdClose') values.open = false;
-      if (tag === 'md-color-picker' && name === 'mdOpenChange') values.open = detail?.open;
+      if (tag === 'awc-color-picker' && name === 'mdOpenChange') values.open = detail?.open;
     }
-    if (tag === 'md-checkbox' && name === 'mdChange') Object.assign(values, { checked: detail?.checked, indeterminate: detail?.indeterminate });
-    if (tag === 'md-radio' && name === 'mdChange') values.checked = detail?.checked;
-    if (tag === 'md-switch' && name === 'mdChange') values.selected = detail?.selected;
-    if (tag === 'md-chip' && name === 'mdSelect') values.selected = detail?.selected;
-    if (['md-select', 'md-multi-select', 'md-transfer-list', 'md-autocomplete', 'md-rating'].includes(tag) && name === 'mdChange') values.value = detail;
-    if (tag === 'md-autocomplete' && name === 'mdInput') values.inputValue = detail;
-    if (['md-text-field', 'md-otp-field'].includes(tag) && ['mdInput', 'mdChange'].includes(name)) values.value = detail;
-    if (['md-number-field', 'md-search', 'md-color-picker'].includes(tag) && ['mdInput', 'mdChange'].includes(name)) values.value = detail?.value;
-    if (['md-date-picker', 'md-time-picker'].includes(tag) && name === 'mdChange') values.value = detail?.value;
-    if (tag === 'md-slider' && !state.props?.controlled && ['mdInput', 'mdChange'].includes(name)) {
+    if (tag === 'awc-checkbox' && name === 'mdChange') Object.assign(values, { checked: detail?.checked, indeterminate: detail?.indeterminate });
+    if (tag === 'awc-radio' && name === 'mdChange') values.checked = detail?.checked;
+    if (tag === 'awc-switch' && name === 'mdChange') values.selected = detail?.selected;
+    if (tag === 'awc-chip' && name === 'mdSelect') values.selected = detail?.selected;
+    if (['awc-select', 'awc-multi-select', 'awc-transfer-list', 'awc-autocomplete', 'awc-rating'].includes(tag) && name === 'mdChange') values.value = detail;
+    if (tag === 'awc-autocomplete' && name === 'mdInput') values.inputValue = detail;
+    if (['awc-text-field', 'awc-otp-field'].includes(tag) && ['mdInput', 'mdChange'].includes(name)) values.value = detail;
+    if (['awc-number-field', 'awc-search', 'awc-color-picker'].includes(tag) && ['mdInput', 'mdChange'].includes(name)) values.value = detail?.value;
+    if (['awc-date-picker', 'awc-time-picker'].includes(tag) && name === 'mdChange') values.value = detail?.value;
+    if (tag === 'awc-slider' && !state.props?.controlled && ['mdInput', 'mdChange'].includes(name)) {
       Object.assign(values, { value: detail?.value, valueStart: detail?.valueStart, valueEnd: detail?.valueEnd });
     }
   }

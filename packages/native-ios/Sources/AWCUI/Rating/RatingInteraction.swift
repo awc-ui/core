@@ -1,11 +1,11 @@
 import Foundation
 
-// md-rating's value model and interaction, platform-neutral (md-rating.tsx): hover preview with half steps, click to
+// awc-rating's value model and interaction, platform-neutral (awc-rating.tsx): hover preview with half steps, click to
 // set / click the current value to reset to `default-value`, the keyboard (reading-direction arrows, Home / End,
 // digits), the readonly / disabled / soft-disabled gates, value labels and the item fill. Lockstep port of
 // RatingInteraction.kt (replayed against the Web oracle in CI).
 
-/// md-rating's host properties as the component reads them (one render's worth).
+/// awc-rating's host properties as the component reads them (one render's worth).
 struct AWCRatingProps: Equatable {
     var value = 0.0, defaultValue = 0.0, max = 5, precision = 1.0
     var readonly = false, disabled = false, softDisabled = false, hover = "preview", rtl = false

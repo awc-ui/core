@@ -16,8 +16,8 @@ import androidx.compose.ui.layout.layout
 
 // CSS stacking across containers (gate-7 r3-19).
 //
-// The source's floating md-accordion (`position: fixed; z-index: 1000`, raised by bring-to-front) and its dragged
-// md-card (`transform` + `z-index: 1000`) stack against the whole document. `Modifier.zIndex` orders a layout node
+// The source's floating awc-accordion (`position: fixed; z-index: 1000`, raised by bring-to-front) and its dragged
+// awc-card (`transform` + `z-index: 1000`) stack against the whole document. `Modifier.zIndex` orders a layout node
 // among the children of one parent only, so the later siblings of any ancestor painted over them.
 //
 // Lift chain: a lifted component sets its z-index on its stacking node; every AWC host places itself with the
@@ -48,7 +48,7 @@ internal fun Modifier.awcStackingLift(node: AWCStackingNode): Modifier =
 
 /**
  * Joins the document stacking of AWC components: wrap an application container that sits between AWC components and
- * the siblings they should rise above. While a floating `md-accordion` or a dragged `md-card` inside it is lifted,
+ * the siblings they should rise above. While a floating `awc-accordion` or a dragged `awc-card` inside it is lifted,
  * the container draws above its later siblings. AWC components link themselves.
  */
 @Composable fun AWCStackingLift(modifier: Modifier = Modifier, content: @Composable () -> Unit) {

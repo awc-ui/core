@@ -11,12 +11,12 @@ type NfEl = HTMLElement & {
   stepUp: (times?: number) => Promise<void>;
   stepDown: (times?: number) => Promise<void>;
 };
-const getNf = async (canvasElement: HTMLElement, selector = 'md-number-field'): Promise<NfEl> => {
+const getNf = async (canvasElement: HTMLElement, selector = 'awc-number-field'): Promise<NfEl> => {
   const nf = canvasElement.querySelector(selector) as NfEl;
   await waitFor(() => expect(nf.classList.contains('hydrated')).toBe(true));
   return nf;
 };
-const fieldOf = (nf: NfEl) => nf.shadowRoot!.querySelector('md-text-field') as HTMLElement;
+const fieldOf = (nf: NfEl) => nf.shadowRoot!.querySelector('awc-text-field') as HTMLElement;
 const inputOf = (nf: NfEl) =>
   fieldOf(nf).shadowRoot!.querySelector('input') as HTMLInputElement;
 const typeIn = (nf: NfEl, text: string) => {
@@ -30,7 +30,7 @@ const key = (target: Element, k: string, init: KeyboardEventInit = {}) =>
     new KeyboardEvent('keydown', { key: k, bubbles: true, composed: true, ...init }),
   );
 const stepperOf = (nf: NfEl, part: 'increment' | 'decrement') =>
-  nf.shadowRoot!.querySelector(`md-icon-button[part="${part}"]`) as HTMLElement;
+  nf.shadowRoot!.querySelector(`awc-icon-button[part="${part}"]`) as HTMLElement;
 /** Steppers tick on pointerdown; release on the window ends the hold. */
 const pressStepper = (nf: NfEl, part: 'increment' | 'decrement') => {
   stepperOf(nf, part).dispatchEvent(
@@ -41,7 +41,7 @@ const pressStepper = (nf: NfEl, part: 'increment' | 'decrement') => {
 
 const meta: Meta = {
   title: 'Text Inputs/Number Field',
-  component: 'md-number-field',
+  component: 'awc-number-field',
   tags: ['autodocs'],
   parameters: { docs: { source: { language: 'html' } } },
   argTypes: {
@@ -89,7 +89,7 @@ type Story = StoryObj;
 export const Playground: Story = {
   render: (args) => html`
     <div style="max-inline-size: 320px;">
-      <md-number-field
+      <awc-number-field
         variant=${args.variant}
         steppers=${args.steppers}
         density=${args.density}
@@ -108,11 +108,11 @@ export const Playground: Story = {
         ?readonly=${args.readOnly}
         ?required=${args.required}
         ?error=${args.error}
-      ></md-number-field>
+      ></awc-number-field>
     </div>
   `,
   parameters: {
-    docs: { source: { code: '<md-number-field label="Quantity" variant="outlined"></md-number-field>' } },
+    docs: { source: { code: '<awc-number-field label="Quantity" variant="outlined"></awc-number-field>' } },
   },
   /** The core typing → blur → stepping contract, scripted (see Interactions). */
   play: async ({ canvasElement, step }) => {
@@ -123,7 +123,7 @@ export const Playground: Story = {
       await waitFor(() => expect(nf.value).toBe(1234.5));
       let commit: CustomEvent | undefined;
       nf.addEventListener('mdChange', (e) => (commit = e as CustomEvent), { once: true });
-      // Real blur retargets to the md-text-field host (composed, AT_TARGET) —
+      // Real blur retargets to the awc-text-field host (composed, AT_TARGET) —
       // exactly the path the component listens on.
       inputOf(nf).blur();
       await waitFor(() => expect(inputOf(nf).value).toBe((1234.5).toLocaleString()));
@@ -166,8 +166,8 @@ export const Playground: Story = {
 export const Variants: Story = {
   render: (_args, { globals }) => html`
     <div style="display:flex; flex-direction:column; gap:24px; max-inline-size: 320px;">
-      <md-number-field variant="filled" label="${t(globals.locale, 'numberField.quantity')}" .value=${12}></md-number-field>
-      <md-number-field variant="outlined" label="${t(globals.locale, 'numberField.quantity')}" .value=${12}></md-number-field>
+      <awc-number-field variant="filled" label="${t(globals.locale, 'numberField.quantity')}" .value=${12}></awc-number-field>
+      <awc-number-field variant="outlined" label="${t(globals.locale, 'numberField.quantity')}" .value=${12}></awc-number-field>
     </div>
   `,
 };
@@ -178,14 +178,14 @@ export const Steppers: Story = {
   name: 'Steppers (inline / split / none)',
   render: () => html`
     <div style="display:flex; flex-direction:column; gap:24px; max-inline-size: 360px;">
-      <md-number-field steppers="inline" variant="outlined" label="Inline (default)" .value=${3}></md-number-field>
-      <md-number-field steppers="split" variant="outlined" label="Split" .value=${3}></md-number-field>
-      <md-number-field steppers="none" variant="outlined" label="None (keyboard only)" .value=${3}></md-number-field>
+      <awc-number-field steppers="inline" variant="outlined" label="Inline (default)" .value=${3}></awc-number-field>
+      <awc-number-field steppers="split" variant="outlined" label="Split" .value=${3}></awc-number-field>
+      <awc-number-field steppers="none" variant="outlined" label="None (keyboard only)" .value=${3}></awc-number-field>
     </div>
   `,
   /** Split steppers step on pointerdown and auto-disable at the bounds. */
   play: async ({ canvasElement, step }) => {
-    const all = canvasElement.querySelectorAll('md-number-field');
+    const all = canvasElement.querySelectorAll('awc-number-field');
     const split = all[1] as NfEl;
     await waitFor(() => expect(split.classList.contains('hydrated')).toBe(true));
 
@@ -197,7 +197,7 @@ export const Steppers: Story = {
     await step('`steppers="none"` renders no buttons', async () => {
       const none = all[2] as NfEl;
       await waitFor(() => expect(none.classList.contains('hydrated')).toBe(true));
-      expect(none.shadowRoot!.querySelectorAll('md-icon-button').length).toBe(0);
+      expect(none.shadowRoot!.querySelectorAll('awc-icon-button').length).toBe(0);
     });
 
     await step('Reset to the seeded resting value', async () => {
@@ -215,15 +215,15 @@ export const FormattingAndLocale: Story = {
   name: 'Formatting & locale',
   render: () => html`
     <div style="display:flex; flex-direction:column; gap:24px; max-inline-size: 320px;">
-      <md-number-field
+      <awc-number-field
         variant="outlined"
         label="Preis (EUR, de-DE)"
         locale="de-DE"
         .formatOptions=${{ style: 'currency', currency: 'EUR' } as Intl.NumberFormatOptions}
         .value=${1234.5}
         .step=${0.5}
-      ></md-number-field>
-      <md-number-field
+      ></awc-number-field>
+      <awc-number-field
         variant="outlined"
         label="Discount (percent)"
         .formatOptions=${{ style: 'percent' } as Intl.NumberFormatOptions}
@@ -231,18 +231,18 @@ export const FormattingAndLocale: Story = {
         .step=${0.01}
         .min=${0}
         .max=${1}
-      ></md-number-field>
-      <md-number-field
+      ></awc-number-field>
+      <awc-number-field
         variant="outlined"
         label="Speed (km/h)"
         .formatOptions=${{ style: 'unit', unit: 'kilometer-per-hour' } as Intl.NumberFormatOptions}
         .value=${88}
-      ></md-number-field>
+      ></awc-number-field>
     </div>
   `,
   /** The percent instance proves Intl semantics: display 50% ⇔ value 0.5. */
   play: async ({ canvasElement, step }) => {
-    const percent = canvasElement.querySelectorAll('md-number-field')[1] as NfEl;
+    const percent = canvasElement.querySelectorAll('awc-number-field')[1] as NfEl;
     await waitFor(() => expect(percent.classList.contains('hydrated')).toBe(true));
 
     await step('Displayed 50% is the raw value 0.5', async () => {
@@ -271,9 +271,9 @@ export const MinMaxStep: Story = {
   name: 'Min / max / step',
   render: () => html`
     <div style="display:flex; flex-direction:column; gap:24px; max-inline-size: 320px;">
-      <md-number-field variant="outlined" label="0–10, step 1" .min=${0} .max=${10} .value=${10} supporting-text="Increment disables at max"></md-number-field>
-      <md-number-field variant="outlined" label="Snap to 25s" .step=${25} snap-on-step .value=${30} supporting-text="ArrowUp from 30 lands on 50"></md-number-field>
-      <md-number-field variant="outlined" label="Typed text may exceed 100" .max=${100} allow-out-of-range .value=${250} supporting-text="Stepping still clamps"></md-number-field>
+      <awc-number-field variant="outlined" label="0–10, step 1" .min=${0} .max=${10} .value=${10} supporting-text="Increment disables at max"></awc-number-field>
+      <awc-number-field variant="outlined" label="Snap to 25s" .step=${25} snap-on-step .value=${30} supporting-text="ArrowUp from 30 lands on 50"></awc-number-field>
+      <awc-number-field variant="outlined" label="Typed text may exceed 100" .max=${100} allow-out-of-range .value=${250} supporting-text="Stepping still clamps"></awc-number-field>
     </div>
   `,
   play: async ({ canvasElement, step }) => {
@@ -287,7 +287,7 @@ export const MinMaxStep: Story = {
     });
 
     await step('Snapped stepping lands on step multiples', async () => {
-      const snap = canvasElement.querySelectorAll('md-number-field')[1] as NfEl;
+      const snap = canvasElement.querySelectorAll('awc-number-field')[1] as NfEl;
       await waitFor(() => expect(snap.classList.contains('hydrated')).toBe(true));
       pressStepper(snap, 'increment'); // 30 + 25 = 55 → snaps to 50
       await waitFor(() => expect(snap.value).toBe(50));
@@ -301,24 +301,24 @@ export const MinMaxStep: Story = {
 export const States: Story = {
   render: (_args, { globals }) => html`
     <div style="display:flex; flex-direction:column; gap:24px; max-inline-size: 320px;">
-      <md-number-field variant="outlined" label="Enabled" .value=${5}></md-number-field>
-      <md-number-field variant="outlined" label="Disabled" disabled .value=${5}></md-number-field>
-      <md-number-field variant="outlined" label="Read-only" readonly .value=${5}></md-number-field>
-      <md-number-field
+      <awc-number-field variant="outlined" label="Enabled" .value=${5}></awc-number-field>
+      <awc-number-field variant="outlined" label="Disabled" disabled .value=${5}></awc-number-field>
+      <awc-number-field variant="outlined" label="Read-only" readonly .value=${5}></awc-number-field>
+      <awc-number-field
         variant="outlined"
         label="${t(globals.locale, 'numberField.quantity')}"
         required
         error
         error-text="${t(globals.locale, 'numberField.enterQuantityError')}"
-      ></md-number-field>
-      <md-number-field
+      ></awc-number-field>
+      <awc-number-field
         variant="outlined"
         label="${t(globals.locale, 'numberField.quantity')}"
         supporting-text="${t(globals.locale, 'numberField.between0and10')}"
         reserve-supporting-space
         .min=${0}
         .max=${10}
-      ></md-number-field>
+      ></awc-number-field>
     </div>
   `,
 };
@@ -328,12 +328,12 @@ export const Density: Story = {
     <div style="display:flex; flex-direction:column; gap:24px; max-inline-size: 320px;">
       ${[0, -1, -2, -3, -4].map(
         (d) => html`
-          <md-number-field
+          <awc-number-field
             variant="outlined"
             density=${d}
             label="Density ${d}"
             .value=${42}
-          ></md-number-field>
+          ></awc-number-field>
         `,
       )}
     </div>
@@ -345,8 +345,8 @@ export const Density: Story = {
 export const RTL: Story = {
   render: () => html`
     <div dir="rtl" lang="ar" style="display:flex; flex-direction:column; gap:24px; max-inline-size: 320px;">
-      <md-number-field variant="outlined" label="الكمية" locale="ar-SA" .value=${1234}></md-number-field>
-      <md-number-field variant="outlined" steppers="split" label="الكمية" locale="ar-SA" .value=${7}></md-number-field>
+      <awc-number-field variant="outlined" label="الكمية" locale="ar-SA" .value=${1234}></awc-number-field>
+      <awc-number-field variant="outlined" steppers="split" label="الكمية" locale="ar-SA" .value=${7}></awc-number-field>
     </div>
   `,
 };
@@ -356,7 +356,7 @@ export const RTL: Story = {
 export const Localization: Story = {
   render: (_args, { globals }) => html`
     <div style="display:flex; flex-direction:column; gap:24px; max-inline-size: 320px;">
-      <md-number-field
+      <awc-number-field
         variant="outlined"
         label="${t(globals.locale, 'numberField.quantity')}"
         supporting-text="${t(globals.locale, 'numberField.between0and10')}"
@@ -366,23 +366,23 @@ export const Localization: Story = {
         .min=${0}
         .max=${10}
         .value=${5}
-      ></md-number-field>
-      <md-number-field
+      ></awc-number-field>
+      <awc-number-field
         variant="outlined"
         label="Menge"
         locale="de-DE"
         increment-label="Erhöhen"
         decrement-label="Verringern"
         .value=${1234.5}
-      ></md-number-field>
-      <md-number-field
+      ></awc-number-field>
+      <awc-number-field
         variant="outlined"
         label="数量"
         locale="ja-JP"
         increment-label="増やす"
         decrement-label="減らす"
         .value=${10000}
-      ></md-number-field>
+      ></awc-number-field>
     </div>
   `,
 };
@@ -404,7 +404,7 @@ export const Accessibility: Story = {
     },
   },
   render: (_args, { globals }) => html`
-    <md-number-field
+    <awc-number-field
       variant="outlined"
       label="${t(globals.locale, 'numberField.quantity')}"
       required
@@ -414,7 +414,7 @@ export const Accessibility: Story = {
       .max=${99}
       .value=${1}
       style="max-inline-size: 320px;"
-    ></md-number-field>
+    ></awc-number-field>
     <details style="font: 13px/1.6 system-ui; opacity: 0.85; margin-top: 20px; max-inline-size: 560px;">
       <summary>Keyboard &amp; AT contract</summary>
       <ul style="line-height: 1.9;">
@@ -463,9 +463,9 @@ export const CustomCSS: Story = {
       .nf-tinted { --md-text-field-container-color: var(--md-sys-color-surface-container-high); }
     </style>
     <div style="display:flex; flex-direction:column; gap:24px;">
-      <md-number-field class="nf-narrow" variant="outlined" label="Narrow (220px)" .value=${7}></md-number-field>
-      <md-number-field class="nf-big-steppers" variant="outlined" label="Primary 24px steppers" .value=${7} style="max-inline-size: 320px;"></md-number-field>
-      <md-number-field class="nf-tinted" variant="filled" label="Tinted via md-text-field hook" .value=${7} style="max-inline-size: 320px;"></md-number-field>
+      <awc-number-field class="nf-narrow" variant="outlined" label="Narrow (220px)" .value=${7}></awc-number-field>
+      <awc-number-field class="nf-big-steppers" variant="outlined" label="Primary 24px steppers" .value=${7} style="max-inline-size: 320px;"></awc-number-field>
+      <awc-number-field class="nf-tinted" variant="filled" label="Tinted via awc-text-field hook" .value=${7} style="max-inline-size: 320px;"></awc-number-field>
     </div>
   `,
 };
@@ -481,13 +481,13 @@ export const CSSParts: Story = {
         --md-icon-button-icon-color: var(--md-sys-color-error);
       }
     </style>
-    <md-number-field
+    <awc-number-field
       class="nf-parts"
       variant="outlined"
       label="Tinted steppers via ::part()"
       .value=${5}
       style="max-inline-size: 320px;"
-    ></md-number-field>
+    ></awc-number-field>
   `,
 };
 
@@ -501,8 +501,8 @@ export const DarkTheme: Story = {
   ],
   render: () => html`
     <div style="display:flex; flex-direction:column; gap:24px; max-inline-size: 320px;">
-      <md-number-field variant="outlined" label="Outlined" .value=${42}></md-number-field>
-      <md-number-field variant="filled" label="Filled" steppers="split" .value=${42}></md-number-field>
+      <awc-number-field variant="outlined" label="Outlined" .value=${42}></awc-number-field>
+      <awc-number-field variant="filled" label="Filled" steppers="split" .value=${42}></awc-number-field>
     </div>
   `,
 };
@@ -518,7 +518,7 @@ export const FormAssociation: Story = {
       }}
       style="display:flex; flex-direction:column; gap:16px; max-inline-size: 320px;"
     >
-      <md-number-field
+      <awc-number-field
         name="qty"
         variant="outlined"
         label="${t(globals.locale, 'numberField.quantity')}"
@@ -526,8 +526,8 @@ export const FormAssociation: Story = {
         value-missing-label="${t(globals.locale, 'numberField.enterQuantityError')}"
         .min=${0}
         .max=${99}
-      ></md-number-field>
-      <md-button type="submit" variant="filled">${t(globals.locale, 'submit')}</md-button>
+      ></awc-number-field>
+      <awc-button type="submit" variant="filled">${t(globals.locale, 'submit')}</awc-button>
     </form>
   `,
   /** ElementInternals round-trip: required blocks, filling submits the raw value. */

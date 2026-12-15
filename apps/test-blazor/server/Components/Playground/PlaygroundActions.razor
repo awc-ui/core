@@ -1,63 +1,63 @@
 @switch (Tag)
 {
-    case "md-button":
+    case "awc-button":
         <section class="example-content">
             <MdButton Text="Save project" OnClick="Record" />
             <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
         </section>
         break;
-    case "md-icon-button":
+    case "awc-icon-button":
         <section class="example-content">
             <MdIconButton Icon="favorite" aria-label="Favorite project" OnMdClick="Record" />
             <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
         </section>
         break;
-    case "md-fab":
+    case "awc-fab":
         <section class="example-content">
             <MdFab Label="Create project" Icon="add" OnMdClick="Record" />
             <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
         </section>
         break;
-    case "md-split-button":
+    case "awc-split-button":
         <section class="example-content">
             <MdSplitButton Label="Save project" OnMdLeadingClick="Record" OnMdTrailingClick="Record" />
             <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
         </section>
         break;
-    case "md-chip":
+    case "awc-chip":
         <section class="example-content">
             <MdChip Label="Design" Icon="palette" OnMdClick="Record" />
             <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
         </section>
         break;
-    case "md-card":
+    case "awc-card":
         <section class="example-content">
             <MdCard Content="Open the Aurora collection" Interactive="true" OnMdClick="Record" />
             <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
         </section>
         break;
-    case "md-app-bar":
+    case "awc-app-bar":
         <section class="example-content">
             <MdAppBar Headline="Aurora" LeadingIcon="menu" LeadingIconLabel="Open navigation" OnMdLeadingClick="Record" />
             <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
         </section>
         break;
-    case "md-button-group":
+    case "awc-button-group":
         <section class="example-content">
             <MdButtonGroup Items="_actionsList" OnMdSelectionChange="Record" />
             <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
         </section>
         break;
-    case "md-toolbar":
+    case "awc-toolbar":
         <section class="example-content">
             <MdToolbar Items="_tools" AriaLabel="Editing tools" OnAction="Record" />
             <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
         </section>
         break;
-    case "md-menu":
-    case "md-menu-item":
-    case "md-menu-item-group":
-    case "md-sub-menu-item":
+    case "awc-menu":
+    case "awc-menu-item":
+    case "awc-menu-item-group":
+    case "awc-sub-menu-item":
         <section class="example-content">
             <MdButton id="preview-menu-anchor" Text="Project actions" />
             <MdMenu Anchor="preview-menu-anchor">
@@ -71,8 +71,8 @@
             <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
         </section>
         break;
-    case "md-fab-menu":
-    case "md-fab-menu-item":
+    case "awc-fab-menu":
+    case "awc-fab-menu-item":
         <section class="example-content">
             <div class="example-fab-menu">
                 <MdFab id="preview-fab-anchor" Label="Quick actions" Icon="add" />

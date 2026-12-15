@@ -1,5 +1,5 @@
 {
-  "tag": "md-split-button",
+  "tag": "awc-split-button",
   "title": "Split Button",
   "slug": "split-button",
   "category": "Actions",
@@ -193,7 +193,7 @@
     }
   ],
   "dependencies": [
-    "md-ripple"
+    "awc-ripple"
   ],
   "dataTypes": [],
   "callableProps": [],

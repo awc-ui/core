@@ -13,7 +13,7 @@ type SnackEl = HTMLElement & {
   hide: (reason?: 'auto' | 'action' | 'close') => Promise<void>;
 };
 const getSnackbar = async (canvasElement: HTMLElement): Promise<SnackEl> => {
-  const el = canvasElement.querySelector('md-snackbar') as SnackEl;
+  const el = canvasElement.querySelector('awc-snackbar') as SnackEl;
   await waitFor(() => expect(el.classList.contains('hydrated')).toBe(true));
   return el;
 };
@@ -21,11 +21,11 @@ const getSnackbar = async (canvasElement: HTMLElement): Promise<SnackEl> => {
 const actionBtn = (el: SnackEl) =>
   el.shadowRoot!.querySelector('.md-snackbar__action-btn') as HTMLElement | null;
 const closeBtn = (el: SnackEl) =>
-  el.shadowRoot!.querySelector('.md-snackbar__close md-icon-button') as HTMLElement | null;
+  el.shadowRoot!.querySelector('.md-snackbar__close awc-icon-button') as HTMLElement | null;
 
 const meta: Meta = {
   title: 'Communication/Snackbar',
-  component: 'md-snackbar',
+  component: 'awc-snackbar',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -99,10 +99,10 @@ function showSnackbar(selector: string) {
 
 export const Playground: Story = {
   render: (args, { globals }) => html`
-    <md-button variant="filled" @click=${showSnackbar('#playground-snack')}>
+    <awc-button variant="filled" @click=${showSnackbar('#playground-snack')}>
       ${t(globals.locale, 'snackbar.show')}
-    </md-button>
-    <md-snackbar
+    </awc-button>
+    <awc-snackbar
       id="playground-snack"
       message=${args.message}
       action=${args.action || ''}
@@ -111,7 +111,7 @@ export const Playground: Story = {
       auto-hide-duration=${args.autoHideDuration}
       position=${args.position}
       ?stacked=${args.stacked}
-    ></md-snackbar>
+    ></awc-snackbar>
   `,
 };
 
@@ -119,10 +119,10 @@ export const Playground: Story = {
 
 export const SingleLine: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${showSnackbar('#single')}>
+    <awc-button variant="filled" @click=${showSnackbar('#single')}>
       ${t(globals.locale, 'snackbar.show')}
-    </md-button>
-    <md-snackbar id="single" message=${t(globals.locale, 'snackbar.file-saved')}></md-snackbar>
+    </awc-button>
+    <awc-snackbar id="single" message=${t(globals.locale, 'snackbar.file-saved')}></awc-snackbar>
   `,
 };
 
@@ -130,10 +130,10 @@ export const SingleLine: Story = {
 
 export const SingleLineWithAction: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${showSnackbar('#single-action')}>
+    <awc-button variant="filled" @click=${showSnackbar('#single-action')}>
       ${t(globals.locale, 'snackbar.show')}
-    </md-button>
-    <md-snackbar id="single-action" message=${t(globals.locale, 'snackbar.item-deleted')} action=${t(globals.locale, 'snackbar.undo')}></md-snackbar>
+    </awc-button>
+    <awc-snackbar id="single-action" message=${t(globals.locale, 'snackbar.item-deleted')} action=${t(globals.locale, 'snackbar.undo')}></awc-snackbar>
   `,
   /** The action button emits mdAction and restarts auto-hide — it does NOT
    *  dismiss the snackbar (contrary to a naive expectation; see spec). */
@@ -164,13 +164,13 @@ export const SingleLineWithAction: Story = {
       expect(el.open).toBe(true);
     });
 
-    await step('Enter and Space on the action button activate it (md-button keyboard → click → mdAction)', async () => {
+    await step('Enter and Space on the action button activate it (awc-button keyboard → click → mdAction)', async () => {
       const btn = actionBtn(el)!;
       btn.focus();
       let count = 0;
       const bump = () => (count += 1);
       el.addEventListener('mdAction', bump);
-      // The action is an md-button: its own keydown handler translates Enter/Space
+      // The action is an awc-button: its own keydown handler translates Enter/Space
       // into a native click (el.click()), which the snackbar's onClick turns into
       // mdAction — so a synthetic keydown on the button still drives the action.
       btn.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
@@ -187,13 +187,13 @@ export const SingleLineWithAction: Story = {
 
 export const TwoLines: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${showSnackbar('#two-lines')}>
+    <awc-button variant="filled" @click=${showSnackbar('#two-lines')}>
       ${t(globals.locale, 'snackbar.show')}
-    </md-button>
-    <md-snackbar
+    </awc-button>
+    <awc-snackbar
       id="two-lines"
       message=${t(globals.locale, 'snackbar.wrap-long')}
-    ></md-snackbar>
+    ></awc-snackbar>
   `,
 };
 
@@ -201,14 +201,14 @@ export const TwoLines: Story = {
 
 export const TwoLinesWithAction: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${showSnackbar('#two-lines-action')}>
+    <awc-button variant="filled" @click=${showSnackbar('#two-lines-action')}>
       ${t(globals.locale, 'snackbar.show')}
-    </md-button>
-    <md-snackbar
+    </awc-button>
+    <awc-snackbar
       id="two-lines-action"
       message=${t(globals.locale, 'snackbar.wrap-long-action')}
       action=${t(globals.locale, 'snackbar.undo')}
-    ></md-snackbar>
+    ></awc-snackbar>
   `,
 };
 
@@ -216,16 +216,16 @@ export const TwoLinesWithAction: Story = {
 
 export const Stacked: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${showSnackbar('#stacked')}>
+    <awc-button variant="filled" @click=${showSnackbar('#stacked')}>
       ${t(globals.locale, 'snackbar.show')}
-    </md-button>
-    <md-snackbar
+    </awc-button>
+    <awc-snackbar
       id="stacked"
       message=${t(globals.locale, 'snackbar.moved-to-trash')}
       action=${t(globals.locale, 'snackbar.undo-action')}
       closeable
       stacked
-    ></md-snackbar>
+    ></awc-snackbar>
   `,
 };
 
@@ -233,14 +233,14 @@ export const Stacked: Story = {
 
 export const WithCloseIcon: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${showSnackbar('#closeable')}>
+    <awc-button variant="filled" @click=${showSnackbar('#closeable')}>
       ${t(globals.locale, 'snackbar.show')}
-    </md-button>
-    <md-snackbar
+    </awc-button>
+    <awc-snackbar
       id="closeable"
       message=${t(globals.locale, 'snackbar.connection-restored')}
       closeable
-    ></md-snackbar>
+    ></awc-snackbar>
   `,
   /** The close (X) icon dismisses the snackbar and emits mdClose{reason:'close'}. */
   play: async ({ canvasElement, step }) => {
@@ -274,15 +274,15 @@ export const WithCloseIcon: Story = {
 
 export const WithActionAndClose: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${showSnackbar('#action-close')}>
+    <awc-button variant="filled" @click=${showSnackbar('#action-close')}>
       ${t(globals.locale, 'snackbar.show')}
-    </md-button>
-    <md-snackbar
+    </awc-button>
+    <awc-snackbar
       id="action-close"
       message=${t(globals.locale, 'snackbar.message-archived')}
       action=${t(globals.locale, 'snackbar.view')}
       closeable
-    ></md-snackbar>
+    ></awc-snackbar>
   `,
 };
 
@@ -290,15 +290,15 @@ export const WithActionAndClose: Story = {
 
 export const NonDismissive: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${showSnackbar('#non-dismissive')}>
+    <awc-button variant="filled" @click=${showSnackbar('#non-dismissive')}>
       ${t(globals.locale, 'snackbar.show')}
-    </md-button>
-    <md-snackbar
+    </awc-button>
+    <awc-snackbar
       id="non-dismissive"
       message=${t(globals.locale, 'snackbar.no-connection')}
       action=${t(globals.locale, 'snackbar.retry')}
       .autoHide=${false}
-    ></md-snackbar>
+    ></awc-snackbar>
   `,
   /** Non-dismissive = auto-hide disabled and no close icon: the only exits are
    *  the app's own logic or the action. It never self-dismisses on a timer. */
@@ -332,25 +332,25 @@ export const NonDismissive: Story = {
 export const Positions: Story = {
   render: () => html`
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 480px;">
-      <md-button variant="outlined" @click=${showSnackbar('#pos-tl')}>Top-start</md-button>
-      <md-button variant="outlined" @click=${showSnackbar('#pos-tc')}>Top</md-button>
-      <md-button variant="outlined" @click=${showSnackbar('#pos-tr')}>Top-end</md-button>
-      <md-button variant="outlined" @click=${showSnackbar('#pos-ml')}>Start</md-button>
-      <md-button variant="outlined" @click=${showSnackbar('#pos-mc')}>Center</md-button>
-      <md-button variant="outlined" @click=${showSnackbar('#pos-mr')}>End</md-button>
-      <md-button variant="outlined" @click=${showSnackbar('#pos-bl')}>Bottom-start</md-button>
-      <md-button variant="filled" @click=${showSnackbar('#pos-bc')}>Bottom</md-button>
-      <md-button variant="outlined" @click=${showSnackbar('#pos-br')}>Bottom-end</md-button>
+      <awc-button variant="outlined" @click=${showSnackbar('#pos-tl')}>Top-start</awc-button>
+      <awc-button variant="outlined" @click=${showSnackbar('#pos-tc')}>Top</awc-button>
+      <awc-button variant="outlined" @click=${showSnackbar('#pos-tr')}>Top-end</awc-button>
+      <awc-button variant="outlined" @click=${showSnackbar('#pos-ml')}>Start</awc-button>
+      <awc-button variant="outlined" @click=${showSnackbar('#pos-mc')}>Center</awc-button>
+      <awc-button variant="outlined" @click=${showSnackbar('#pos-mr')}>End</awc-button>
+      <awc-button variant="outlined" @click=${showSnackbar('#pos-bl')}>Bottom-start</awc-button>
+      <awc-button variant="filled" @click=${showSnackbar('#pos-bc')}>Bottom</awc-button>
+      <awc-button variant="outlined" @click=${showSnackbar('#pos-br')}>Bottom-end</awc-button>
     </div>
-    <md-snackbar id="pos-tl" position="top-start" message="Top-start snackbar" closeable></md-snackbar>
-    <md-snackbar id="pos-tc" position="top" message="Top snackbar" closeable></md-snackbar>
-    <md-snackbar id="pos-tr" position="top-end" message="Top-end snackbar" closeable></md-snackbar>
-    <md-snackbar id="pos-ml" position="start" message="Start snackbar" closeable></md-snackbar>
-    <md-snackbar id="pos-mc" position="center" message="Center snackbar" closeable></md-snackbar>
-    <md-snackbar id="pos-mr" position="end" message="End snackbar" closeable></md-snackbar>
-    <md-snackbar id="pos-bl" position="bottom-start" message="Bottom-start snackbar" closeable></md-snackbar>
-    <md-snackbar id="pos-bc" position="bottom" message="Bottom snackbar" closeable></md-snackbar>
-    <md-snackbar id="pos-br" position="bottom-end" message="Bottom-end snackbar" closeable></md-snackbar>
+    <awc-snackbar id="pos-tl" position="top-start" message="Top-start snackbar" closeable></awc-snackbar>
+    <awc-snackbar id="pos-tc" position="top" message="Top snackbar" closeable></awc-snackbar>
+    <awc-snackbar id="pos-tr" position="top-end" message="Top-end snackbar" closeable></awc-snackbar>
+    <awc-snackbar id="pos-ml" position="start" message="Start snackbar" closeable></awc-snackbar>
+    <awc-snackbar id="pos-mc" position="center" message="Center snackbar" closeable></awc-snackbar>
+    <awc-snackbar id="pos-mr" position="end" message="End snackbar" closeable></awc-snackbar>
+    <awc-snackbar id="pos-bl" position="bottom-start" message="Bottom-start snackbar" closeable></awc-snackbar>
+    <awc-snackbar id="pos-bc" position="bottom" message="Bottom snackbar" closeable></awc-snackbar>
+    <awc-snackbar id="pos-br" position="bottom-end" message="Bottom-end snackbar" closeable></awc-snackbar>
   `,
 };
 
@@ -359,15 +359,15 @@ export const Positions: Story = {
 export const RTL: Story = {
   render: () => html`
     <div dir="rtl">
-      <md-button variant="filled" @click=${showSnackbar('#rtl-snack')}>
+      <awc-button variant="filled" @click=${showSnackbar('#rtl-snack')}>
         عرض الإشعار
-      </md-button>
-      <md-snackbar
+      </awc-button>
+      <awc-snackbar
         id="rtl-snack"
         message="تم حفظ الملف بنجاح"
         action="تراجع"
         closeable
-      ></md-snackbar>
+      ></awc-snackbar>
     </div>
   `,
 };
@@ -377,15 +377,15 @@ export const RTL: Story = {
 export const DarkTheme: Story = {
   render: (_args, { globals }) => html`
     <div data-theme="dark" style="background: var(--md-sys-color-surface); padding: 24px; border-radius: 16px;">
-      <md-button variant="filled" @click=${showSnackbar('#dark-snack')}>
+      <awc-button variant="filled" @click=${showSnackbar('#dark-snack')}>
         ${t(globals.locale, 'snackbar.show')}
-      </md-button>
-      <md-snackbar
+      </awc-button>
+      <awc-snackbar
         id="dark-snack"
         message=${t(globals.locale, 'snackbar.changes-saved')}
         action=${t(globals.locale, 'snackbar.undo')}
         closeable
-      ></md-snackbar>
+      ></awc-snackbar>
     </div>
   `,
 };
@@ -409,15 +409,15 @@ export const CustomCSS: Story = {
       }
     </style>
     <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-      <md-button variant="filled" @click=${showSnackbar('#custom-error')}>
+      <awc-button variant="filled" @click=${showSnackbar('#custom-error')}>
         ${t(globals.locale, 'snackbar.error-style')}
-      </md-button>
-      <md-button variant="outlined" @click=${showSnackbar('#custom-brand')}>
+      </awc-button>
+      <awc-button variant="outlined" @click=${showSnackbar('#custom-brand')}>
         ${t(globals.locale, 'snackbar.brand-style')}
-      </md-button>
+      </awc-button>
     </div>
-    <md-snackbar id="custom-error" message=${t(globals.locale, 'snackbar.upload-failed')} action=${t(globals.locale, 'snackbar.retry')} closeable></md-snackbar>
-    <md-snackbar id="custom-brand" message=${t(globals.locale, 'snackbar.welcome')} action=${t(globals.locale, 'snackbar.explore')}></md-snackbar>
+    <awc-snackbar id="custom-error" message=${t(globals.locale, 'snackbar.upload-failed')} action=${t(globals.locale, 'snackbar.retry')} closeable></awc-snackbar>
+    <awc-snackbar id="custom-brand" message=${t(globals.locale, 'snackbar.welcome')} action=${t(globals.locale, 'snackbar.explore')}></awc-snackbar>
   `,
 };
 
@@ -437,10 +437,10 @@ export const CSSParts: Story = {
         gap: 16px;
       }
     </style>
-    <md-button variant="filled" @click=${showSnackbar('#parts-snack')}>
+    <awc-button variant="filled" @click=${showSnackbar('#parts-snack')}>
       ${t(globals.locale, 'snackbar.show')}
-    </md-button>
-    <md-snackbar id="parts-snack" message=${t(globals.locale, 'snackbar.styled-parts')} action=${t(globals.locale, 'snackbar.nice')} closeable></md-snackbar>
+    </awc-button>
+    <awc-snackbar id="parts-snack" message=${t(globals.locale, 'snackbar.styled-parts')} action=${t(globals.locale, 'snackbar.nice')} closeable></awc-snackbar>
   `,
 };
 
@@ -448,12 +448,12 @@ export const CSSParts: Story = {
 
 export const SlottedContent: Story = {
   render: (_args, { globals }) => html`
-    <md-button variant="filled" @click=${showSnackbar('#slotted-snack')}>
+    <awc-button variant="filled" @click=${showSnackbar('#slotted-snack')}>
       ${t(globals.locale, 'snackbar.show')}
-    </md-button>
-    <md-snackbar id="slotted-snack" closeable>
+    </awc-button>
+    <awc-snackbar id="slotted-snack" closeable>
       File <strong style="color: var(--md-sys-color-inverse-primary, #D0BCFF)">report.pdf</strong> uploaded
-    </md-snackbar>
+    </awc-snackbar>
   `,
 };
 
@@ -479,7 +479,7 @@ export const Localization: Story = {
   render: (_args, { viewMode }) => html`
     ${L10N.map(
       (l) => html`
-        <md-snackbar
+        <awc-snackbar
           ?open=${viewMode !== 'docs'}
           auto-hide="false"
           closeable
@@ -489,7 +489,7 @@ export const Localization: Story = {
           message=${l.msg}
           action=${l.action}
           dismiss-label=${l.dismiss}
-        ></md-snackbar>
+        ></awc-snackbar>
       `,
     )}
   `,

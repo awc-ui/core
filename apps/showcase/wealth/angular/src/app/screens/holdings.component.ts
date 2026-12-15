@@ -66,7 +66,7 @@ import {
  * the resulting rows down. The filter bar reports intent, the tables page and
  * render — neither of them decides which rows exist.
  *
- * TWO VIEWS OF ONE BOOK, so `md-tabs` is legitimate here and only here:
+ * TWO VIEWS OF ONE BOOK, so `awc-tabs` is legitimate here and only here:
  * holdings and the instrument universe are sibling views of the same data, not
  * destinations. The rail and the bar own destinations, and the shell owns
  * those.
@@ -147,7 +147,7 @@ const SUGGESTION_COUNT = 6;
         <!--
           THE FILTER BAR, AS FIVE FIELDS AND A CHIP ROW — not two solid slabs.
           The .stack is the real bar's own two rows: the field row reserves 56
-          because md-search is 56 (a .row is as tall as its tallest child), and
+          because awc-search is 56 (a .row is as tall as its tallest child), and
           each bar keeps the flex basis and the measured corner of the control
           it stands for — search a 9999px pill, the two outlined fields 4px,
           the split button 20px, the overflow button a circle. The bars are
@@ -203,7 +203,7 @@ const SUGGESTION_COUNT = 6;
           </ng-container>
           <ng-container ngProjectAs="[hint]">{{ t('wealth.kpi.positions') }}</ng-container>
           <ng-container ngProjectAs="[trailing]">
-            <md-chip awcCount [value]="totals.positionCount"></md-chip>
+            <awc-chip awcCount [value]="totals.positionCount"></awc-chip>
           </ng-container>
         </awc-kpi-tile>
         <!--
@@ -231,7 +231,7 @@ const SUGGESTION_COUNT = 6;
           </ng-container>
           <ng-container ngProjectAs="[trailing]">
             @if (top) {
-              <md-chip awcCount [value]="top.portfolioCount"></md-chip>
+              <awc-chip awcCount [value]="top.portfolioCount"></awc-chip>
             }
           </ng-container>
         </awc-kpi-tile>
@@ -244,7 +244,7 @@ const SUGGESTION_COUNT = 6;
       </section>
 
       <!--
-        The filter bar is NOT wrapped in a card. md-search's docked panel and
+        The filter bar is NOT wrapped in a card. awc-search's docked panel and
         both md-menus are popups, and a card is the surface most likely to
         clip one — the same overflow: hidden that slices a badge in half.
       -->
@@ -265,25 +265,25 @@ const SUGGESTION_COUNT = 6;
       />
 
       <!--
-        Two views of one book. md-tabs renders no content of its own;
-        md-tab-panels finds the strip, follows mdTabChange and wires the
+        Two views of one book. awc-tabs renders no content of its own;
+        awc-tab-panels finds the strip, follows mdTabChange and wires the
         tab↔panel ARIA both ways, so the listener here is for the side effect
         only. sizing="active" because the two tables differ in height by
         hundreds of pixels and a region sized to the taller one would leave
         the shorter view sitting in a hole.
       -->
-      <md-tabs
+      <awc-tabs
         [attr.aria-label]="t('wealth.screen.holdings.title')"
         [attr.active-tab-index]="tab"
         tab-width="auto"
         (mdTabChange)="onTabChange($event)"
       >
-        <md-tab [attr.label]="t('wealth.panel.holdings')"></md-tab>
-        <md-tab [attr.label]="t('wealth.panel.universe')"></md-tab>
-      </md-tabs>
+        <awc-tab [attr.label]="t('wealth.panel.holdings')"></awc-tab>
+        <awc-tab [attr.label]="t('wealth.panel.universe')"></awc-tab>
+      </awc-tabs>
 
-      <md-tab-panels sizing="active">
-        <md-tab-panel>
+      <awc-tab-panels sizing="active">
+        <awc-tab-panel>
           <!-- The query itself, so the rows can mark what it matched. The
                screen owns the search; the tables only show where it landed. -->
           <awc-positions-table
@@ -293,13 +293,13 @@ const SUGGESTION_COUNT = 6;
             [defaultSort]="positionDefaultSort"
             (sortChange)="onPositionSort($event)"
           />
-        </md-tab-panel>
-        <md-tab-panel>
+        </awc-tab-panel>
+        <awc-tab-panel>
           <!--
             A SKELETON, NOT NOTHING, WHILE THE TABLE IS STILL UNMOUNTED.
 
-            md-tab-panels sizing="active" takes its height from whichever
-            panel is active, and md-tabs flips that on click, from its own
+            awc-tab-panels sizing="active" takes its height from whichever
+            panel is active, and awc-tabs flips that on click, from its own
             state, in the same frame. The second table is deliberately built
             on first activation only — forty sparklines have no business
             rendering on a first paint of a screen you may never open — so
@@ -318,8 +318,8 @@ const SUGGESTION_COUNT = 6;
           } @else {
             <awc-table-skeleton [rows]="19" />
           }
-        </md-tab-panel>
-      </md-tab-panels>
+        </awc-tab-panel>
+      </awc-tab-panels>
 
       <!-- Everything below reads the FILTERED rows, so the breakdowns answer
            questions about what is on screen rather than about the whole book. -->
@@ -386,12 +386,12 @@ const SUGGESTION_COUNT = 6;
       <awc-panel [title]="t('wealth.panel.concentration')" [subtitle]="t('wealth.table.bookWeight')">
         <div class="grid-2">
           @for (holding of concentrated; track holding.instrumentId) {
-            <md-card variant="outlined" full-width class="alloc-row">
+            <awc-card variant="outlined" full-width class="alloc-row">
               <div class="alloc-row__head">
                 <p class="alloc-row__name">
                   {{ holding.ticker }} · {{ holding.instrumentName }}
                 </p>
-                <md-chip awcChip kind="assetClass" [value]="holding.assetClass"></md-chip>
+                <awc-chip awcChip kind="assetClass" [value]="holding.assetClass"></awc-chip>
               </div>
               <!-- No percentage here: the meter below carries the weight, and
                    a second copy rounded to two digits beside its one would
@@ -418,7 +418,7 @@ const SUGGESTION_COUNT = 6;
                 [max]="concentrated[0].weight || 1"
                 [thickness]="6"
               />
-            </md-card>
+            </awc-card>
           }
         </div>
       </awc-panel>
@@ -459,7 +459,7 @@ export class HoldingsScreen extends ShowcaseComponent {
   protected positionSort: SortState<PositionSortKey> = POSITION_SORT;
   protected instrumentSort: SortState<InstrumentSortKey> = INSTRUMENT_SORT;
   protected tab = 0;
-  // md-tab-panels does not lazily render, so the second table would mount with
+  // awc-tab-panels does not lazily render, so the second table would mount with
   // the screen. It is built on first activation instead, which is what the
   // manual asks for and what keeps forty sparklines off the first paint.
   protected universeSeen = false;

@@ -3,7 +3,7 @@ import QuartzCore
 
 // MARK: Source model
 
-/// md-card's class/attribute logic (md-card.tsx render) as a pure model.
+/// awc-card's class/attribute logic (awc-card.tsx render) as a pure model.
 struct AWCCardModel: Equatable {
     var variant = "elevated", interactive = false, dragEnabled = false, disabled = false, softDisabled = false
     var ripple = true, fullWidth = false, fullHeight = false, hidden = false
@@ -16,7 +16,7 @@ struct AWCCardModel: Equatable {
         hidden = p["hidden"]?.bool ?? false; density = p["density"]?.number
     }
     var effectivelyDisabled: Bool { disabled || softDisabled }
-    /// md-card.css cursor cascade: `:host(.md-card--interactive)` pointer, `--draggable` grab, `--interactive.--draggable`
+    /// awc-card.css cursor cascade: `:host(.md-card--interactive)` pointer, `--draggable` grab, `--interactive.--draggable`
     /// grab (higher specificity), `--dragged` grabbing, `--disabled` default, `--interactive[soft-disabled]` default.
     func cursor(dragged: Bool) -> AWCCursorStyle? {
         // `:host(.md-card--disabled) { pointer-events: none }`: a hard-disabled interactive card has no own cursor.
@@ -98,8 +98,8 @@ struct AWCCardStyle {
 
 /// Composed-content interactivity (`INTERACTIVE_CONTENT_SELECTOR`), from the authored node tree.
 enum AWCCardContent {
-    static let tags: Set<String> = ["md-button", "md-icon-button", "md-fab", "md-checkbox", "md-switch", "md-radio", "md-chip", "md-select", "md-multi-select",
-                                    "md-text-field", "md-slider", "md-segmented-button", "md-menu-button", "md-link", "md-autocomplete", "summary", "iframe"]
+    static let tags: Set<String> = ["awc-button", "awc-icon-button", "awc-fab", "awc-checkbox", "awc-switch", "awc-radio", "awc-chip", "awc-select", "awc-multi-select",
+                                    "awc-text-field", "awc-slider", "awc-segmented-button", "md-menu-button", "md-link", "awc-autocomplete", "summary", "iframe"]
     static let roles: Set<String> = ["button", "link", "checkbox", "radio", "switch", "tab", "menuitem", "menuitemcheckbox", "menuitemradio", "option", "slider",
                                      "spinbutton", "textbox", "combobox", "searchbox"]
     static func isInteractive(_ n: AWCNode) -> Bool {
@@ -379,7 +379,7 @@ struct AWCNativeCard<Content: View>: View {
         .accessibilityHidden(actsAsButton)
         .awcContainerAccessibility(identifier: node.id, model.dragEnabled && !actsAsButton ? .init(grabbed: dragging) : nil)
         .awcCursor(model.cursor(dragged: dragging))
-        .awcInspect(nodeID: node.id, name: "md-card") { _ in
+        .awcInspect(nodeID: node.id, name: "awc-card") { _ in
             func rgba(_ c: Color) -> AWCValue { let r = c.resolve(in: EnvironmentValues()); return .array([.number(Double(r.red)), .number(Double(r.green)), .number(Double(r.blue)), .number(Double(r.opacity))]) }
             return ["renderTime": .number(t), "layerOpacity": .number(style.layerVisible ? opacity : -1),
                     "shadow": .array(shadow.flatMap { s -> [AWCValue] in let c = Color(awcHex: s.color).resolve(in: EnvironmentValues())
@@ -469,7 +469,7 @@ struct AWCNativeCard<Content: View>: View {
 }
 
 extension AWCNativeView {
-    /// md-card: the dedicated renderer over the default slot (the only source slot).
+    /// awc-card: the dedicated renderer over the default slot (the only source slot).
     var nativeCard: some View {
         let children = node.children(inSlot: nil)
         return AWCNativeCard(node: node, theme: theme, interactiveContent: AWCCardContent.contains(children), label: node.authoredTextContent.trimmingCharacters(in: .whitespacesAndNewlines),

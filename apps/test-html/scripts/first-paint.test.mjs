@@ -146,7 +146,7 @@ async function snapshot(page) {
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const title = document.querySelector('.app > h1');
     const titleStyle = getComputedStyle(title);
-    const components = [...document.querySelectorAll('*')].filter((host) => host.localName.startsWith('md-'));
+    const components = [...document.querySelectorAll('*')].filter((host) => host.localName.startsWith('awc-'));
     const pending = components.filter((host) => !host.classList.contains('hydrated'));
     const visibleUnhydrated = pending.filter((host) => {
       const { width, height, left, right, top, bottom } = host.getBoundingClientRect();
@@ -177,7 +177,7 @@ function waitForHydratedControls(page, entirePage = false) {
     const scopes = entirePage ? [document] : headings.map((heading) => heading.parentElement);
     function hydrated(scope) {
       return [...scope.querySelectorAll('*')].every((node) => {
-        if (node.localName.startsWith('md-') && !node.classList.contains('hydrated')) return false;
+        if (node.localName.startsWith('awc-') && !node.classList.contains('hydrated')) return false;
         return !node.shadowRoot || hydrated(node.shadowRoot);
       });
     }
@@ -299,7 +299,7 @@ for (const { viewport, fontTiming } of [
       assert.ok(beforeApp.styledTitle, 'the catalog title must paint with its local styles before app JS');
       releaseApp.resolve();
       await deadline(lazyRequest.promise, 'a lazy component entry request');
-      await page.waitForFunction(() => Boolean(customElements.get('md-button')));
+      await page.waitForFunction(() => Boolean(customElements.get('awc-button')));
       const duringLazy = await snapshot(page);
       releaseLazy.resolve();
       await waitForHydratedControls(page);

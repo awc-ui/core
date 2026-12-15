@@ -3,7 +3,7 @@ import { scenario } from './scenario.mjs';
 import { observeControlChannel } from './transport-latency.mjs';
 
 const engines = ['chromium', 'firefox', 'webkit'];
-const field = page => page.locator('[data-testid="text-draft"] md-text-field input');
+const field = page => page.locator('[data-testid="text-draft"] awc-text-field input');
 const model = page => page.getByTestId('text-model');
 const lab = page => page.locator('#md-text-field-binding-lab');
 
@@ -87,7 +87,7 @@ for (const mode of ['server', 'wasm', 'auto-cold', 'auto-warm']) {
         await expect(lab(page)).toHaveAttribute('data-renderer', runtime);
         await expect(lab(page).locator('awc-shell')).toHaveAttribute('data-awc-ready', /\battached\b/, { timeout: 15_000 });
         await expect(field(page)).toHaveValue('Initial display name', { timeout: 15_000 });
-        await expect(lab(page).locator('awc-shell > md-text-field')).toHaveCount(1);
+        await expect(lab(page).locator('awc-shell > awc-text-field')).toHaveCount(1);
         await expect(page.locator('awc-blazor-host')).toHaveCount(0);
         const scripts = await page.evaluate(() => performance.getEntriesByType('resource')
           .map(entry => new URL(entry.name))
@@ -130,8 +130,8 @@ for (const mode of ['server', 'wasm', 'auto-cold', 'auto-warm']) {
         await expect(field(page)).toHaveValue('ABCD');
         await expect(model(page)).toHaveText('ABCD');
         await expect(page.getByTestId('input-event-value')).toHaveText('ABCD');
-        const icon = lab(page).locator('md-text-field > [slot="leading-icon"]');
-        const trailing = lab(page).locator('md-text-field > [slot="trailing-icon"]');
+        const icon = lab(page).locator('awc-text-field > [slot="leading-icon"]');
+        const trailing = lab(page).locator('awc-text-field > [slot="trailing-icon"]');
         await page.getByTestId('icon-toggle').click();
         await expect(icon).toHaveText('search');
         await expect(trailing).toHaveText('info');
@@ -260,7 +260,7 @@ for (const [mode, runtime] of [
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(`/md-text-field-binding/${route}/prerender-on?ReviverMetadata=true`);
-      const host = page.locator('[data-testid="text-draft"] md-text-field');
+      const host = page.locator('[data-testid="text-draft"] awc-text-field');
       await expect(lab(page)).toHaveAttribute('data-renderer', runtime, { timeout: 30_000 });
       await expect(host.locator('..')).toHaveAttribute('data-awc-ready', /\battached\b/, { timeout: 30_000 });
       await expect(host).toHaveAttribute('hasownproperty', 'ordinary attribute');

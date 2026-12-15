@@ -1,5 +1,5 @@
 {
-  "tag": "md-dialog",
+  "tag": "awc-dialog",
   "title": "Dialog",
   "slug": "dialog",
   "category": "Containment",
@@ -242,7 +242,7 @@
     }
   ],
   "dependencies": [
-    "md-button"
+    "awc-button"
   ],
   "dataTypes": [],
   "callableProps": [],

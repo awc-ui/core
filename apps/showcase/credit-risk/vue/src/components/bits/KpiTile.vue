@@ -22,7 +22,7 @@ defineProps<{
 </script>
 
 <template>
-  <md-card variant="filled" full-width>
+  <awc-card variant="filled" full-width>
     <div class="kpi">
       <p class="kpi__label">{{ label }}</p>
       <p class="kpi__value">{{ value }}</p>
@@ -43,5 +43,5 @@ defineProps<{
         <slot name="badge" />
       </div>
     </div>
-  </md-card>
+  </awc-card>
 </template>

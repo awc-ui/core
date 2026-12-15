@@ -1,19 +1,19 @@
 import SwiftUI
 
-/// md-menu's CSS parts (CEM order).
+/// awc-menu's CSS parts (CEM order).
 public enum AWCMenuPart: String, CaseIterable, Sendable, Hashable {
     case emptyText = "empty-text", surface, menuViewport = "menu-viewport"
 }
-/// md-menu-item's CSS parts (CEM order).
+/// awc-menu-item's CSS parts (CEM order).
 public enum AWCMenuItemPart: String, CaseIterable, Sendable, Hashable {
     case stateLayer = "state-layer", leadingIcon = "leading-icon", content, headline, supportingText = "supporting-text", badge, trailing
 }
-/// md-sub-menu-item's CSS parts (CEM order).
+/// awc-sub-menu-item's CSS parts (CEM order).
 public enum AWCSubMenuItemPart: String, CaseIterable, Sendable, Hashable {
     case stateLayer = "state-layer", leadingIcon = "leading-icon", content, headline, supportingText = "supporting-text", badge
 }
 
-/// The `::part()` declarations with native meaning on the md-menu family's parts. Part rules come from the outer tree,
+/// The `::part()` declarations with native meaning on the awc-menu family's parts. Part rules come from the outer tree,
 /// so a declared field wins over the hooks and every internal state rule (a state-layer `opacity` holds in every
 /// interaction state; disabled rows still multiply their own 0.38).
 /// - `background`: the part's fill. Surface, state layer and badge: replaces the role colour; other parts paint it behind their box.
@@ -48,7 +48,7 @@ public struct AWCMenuPartAppearance: Equatable, Sendable {
     }
 }
 
-/// Declared part appearances: per part for every element of the tag (`md-menu-item::part(x)`), and per element ID
+/// Declared part appearances: per part for every element of the tag (`awc-menu-item::part(x)`), and per element ID
 /// (`#id::part(x)`, which outranks the tag rule field by field).
 struct AWCMenuPartStyles: Equatable {
     var menu: [String: AWCMenuPartAppearance] = [:], item: [String: AWCMenuPartAppearance] = [:], sub: [String: AWCMenuPartAppearance] = [:]
@@ -77,15 +77,15 @@ private struct AWCMenuPartsModifier: ViewModifier {
     }
 }
 public extension View {
-    /// `md-menu::part(<part>)` styling for descendant menus (flyouts included), or `#menuID::part(<part>)` for one menu.
+    /// `awc-menu::part(<part>)` styling for descendant menus (flyouts included), or `#menuID::part(<part>)` for one menu.
     func awcMenuPartAppearance(_ value: AWCMenuPartAppearance, part: AWCMenuPart, for menuID: String? = nil) -> some View {
         modifier(AWCMenuPartsModifier(table: \.menu, key: AWCMenuPartStyles.key(part.rawValue, menuID), value: value))
     }
-    /// `md-menu-item::part(<part>)` styling for descendant rows, or `#itemID::part(<part>)` for one row.
+    /// `awc-menu-item::part(<part>)` styling for descendant rows, or `#itemID::part(<part>)` for one row.
     func awcMenuItemPartAppearance(_ value: AWCMenuPartAppearance, part: AWCMenuItemPart, for itemID: String? = nil) -> some View {
         modifier(AWCMenuPartsModifier(table: \.item, key: AWCMenuPartStyles.key(part.rawValue, itemID), value: value))
     }
-    /// `md-sub-menu-item::part(<part>)` styling for descendant submenu rows, or `#itemID::part(<part>)` for one row.
+    /// `awc-sub-menu-item::part(<part>)` styling for descendant submenu rows, or `#itemID::part(<part>)` for one row.
     func awcSubMenuItemPartAppearance(_ value: AWCMenuPartAppearance, part: AWCSubMenuItemPart, for itemID: String? = nil) -> some View {
         modifier(AWCMenuPartsModifier(table: \.sub, key: AWCMenuPartStyles.key(part.rawValue, itemID), value: value))
     }
@@ -120,7 +120,7 @@ extension EnvironmentValues {
     var awcMenuInlineFill: Bool { get { self[AWCMenuInlineFillKey.self] } set { self[AWCMenuInlineFillKey.self] = newValue } }
 }
 public extension View {
-    /// The inline-fill embedding (the source's `md-menu--inline-fill` host class, md-date-picker's docked panel): descendant
+    /// The inline-fill embedding (the source's `md-menu--inline-fill` host class, awc-date-picker's docked panel): descendant
     /// anchorless menus fill this view without shadow, padding or corner radius except the end corners
     /// (`--md-menu-inline-fill-radius-end`, AWCMenuAppearance.inlineFillRadiusEnd), on `--md-menu-inline-surface-color`
     /// (inlineSurfaceColor, transparent by default), bounded by this view instead of the height cap.

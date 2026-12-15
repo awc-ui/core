@@ -11,16 +11,16 @@
  * quantity would be a second formula, and five ports would eventually disagree
  * about what a ticket is worth.
  *
- * WHY THE FORM IS A REAL `<form>`. `md-autocomplete`, `md-select` and
- * `md-number-field` are all form-associated through `ElementInternals`, so
+ * WHY THE FORM IS A REAL `<form>`. `awc-autocomplete`, `awc-select` and
+ * `awc-number-field` are all form-associated through `ElementInternals`, so
  * `required` on them genuinely blocks `requestSubmit()` and reports the missing
- * field. `md-split-button` is not form-associated and has no `type`, so its
+ * field. `awc-split-button` is not form-associated and has no `type`, so its
  * `mdLeadingClick` calls `requestSubmit()` on the form rather than pretending to
  * be a submit button. The flow therefore has two independent gates that agree:
  * the soft-disabled state PREDICTS the block (and a tooltip says why), and
  * constraint validation ENFORCES it.
  *
- * WHY THE NUMBER FIELDS ARE NOT REACT-CONTROLLED. `md-number-field` treats a
+ * WHY THE NUMBER FIELDS ARE NOT REACT-CONTROLLED. `awc-number-field` treats a
  * programmatic `value` write as a commit: it reformats the display. Re-rendering
  * `value={quantity}` on every keystroke would therefore regroup the digits under
  * the caret while the user types `1234` into `1,234`. The two number fields are
@@ -30,10 +30,10 @@
  * segmented set have no such hazard and are plainly controlled.
  *
  * THREE COMPOSITION RULES THIS FILE IS BUILT AROUND (§7 of `main-llm.md`):
- *   - `md-split-button` renders no menu. The trailing half emits
- *     `mdTrailingClick`; this file owns the `md-menu`, anchors it by id, and
+ *   - `awc-split-button` renders no menu. The trailing half emits
+ *     `mdTrailingClick`; this file owns the `awc-menu`, anchors it by id, and
  *     puts `trailing-checked` back to false from the menu's own `mdClose`.
- *   - A soft-disabled action is paired with an `md-tooltip` that says WHY
+ *   - A soft-disabled action is paired with an `awc-tooltip` that says WHY
  *     (§7.2). `disabled` on the tooltip switches the explanation off once the
  *     block clears, so a usable button never carries a description of its own
  *     unavailability.
@@ -80,7 +80,7 @@ export interface Ticket {
   side: OrderSide;
   instrumentId: string;
   portfolioId: string;
-  /** `null` is an empty field — the value `md-number-field` reports. */
+  /** `null` is an empty field — the value `awc-number-field` reports. */
   quantity: number | null;
   orderType: OrderType;
   limitPrice: number | null;
@@ -220,7 +220,7 @@ export function TradeTicket({
 
   /*
    * `options`, `value` and `inputValue` are all JS properties here. An array has
-   * no attribute form, and `md-autocomplete` deliberately IGNORES the `selected`
+   * no attribute form, and `awc-autocomplete` deliberately IGNORES the `selected`
    * hint on its option rows — setting `value` (the commitment) and `inputValue`
    * (the visible text) is the whole of its preselection contract. They are
    * assigned only when the committed instrument changes, never on every render,
@@ -401,14 +401,14 @@ export function TradeTicket({
   });
 
   /*
-   * `md-menu`'s own open/close events do NOT bubble and are NOT composed: they
+   * `awc-menu`'s own open/close events do NOT bubble and are NOT composed: they
    * fire on the menu element itself, which is what this ref listens on. Without
    * it the split button's chevron stays rotated after an outside click or an
    * Escape, because the component cannot see a close it did not cause.
    */
   useCustomEvent<CustomEvent<void>>(menuRef, 'mdClose', () => setMenuOpen(false));
 
-  // `md-menu-item`'s `mdClick` bubbles and is composed, so one listener on the
+  // `awc-menu-item`'s `mdClick` bubbles and is composed, so one listener on the
   // menu covers every row. The menu closes itself.
   useCustomEvent<CustomEvent<void>>(menuRef, 'mdClick', () => requestSubmit('keep'));
 
@@ -426,7 +426,7 @@ export function TradeTicket({
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     // The soft-disabled split button stops the pointer path; this stops the
-    // keyboard one. `md-number-field` calls `requestSubmit()` on Enter, and
+    // keyboard one. `awc-number-field` calls `requestSubmit()` on Enter, and
     // `exceedsCash` is not a constraint the platform knows anything about.
     if (blocked) {
       pendingMode.current = 'clear';
@@ -481,7 +481,7 @@ export function TradeTicket({
   /*
    * The ticket's two ancillary actions.
    *
-   * `md-button-group`'s `syncChildren` writes `toggle = true` onto every child
+   * `awc-button-group`'s `syncChildren` writes `toggle = true` onto every child
    * unconditionally, because its usual job is a set of STATES. These are
    * actions, so each child's `mdClick` — cancelable, and reaching the group by
    * bubbling — is vetoed with `preventDefault()`. That suppresses the toggle
@@ -491,12 +491,12 @@ export function TradeTicket({
    * `mdSelectionChange` here would report an empty diff every time, which is why
    * the identity comes off `mdClick`'s own detail instead.
    *
-   * ONE WART REMAINS, and it is worth naming rather than hiding: `md-button`
+   * ONE WART REMAINS, and it is worth naming rather than hiding: `awc-button`
    * renders `aria-pressed` whenever `toggle` is on, so both of these announce as
    * unpressed toggle buttons. The visual state never lies — the veto sees to
    * that — but the accessible one calls an action a state. There is no way to
    * opt out from here (`toggle` is re-written on every sync), so this is
-   * reported upward as a gap in `md-button-group` rather than worked around with
+   * reported upward as a gap in `awc-button-group` rather than worked around with
    * a fight against the component.
    */
   useCustomEvent<CustomEvent<{ value: string }>>(groupRef, 'mdClick', (event) => {
@@ -540,9 +540,9 @@ export function TradeTicket({
               `aria-label` names the set, which carries no naming prop of its
               own. Two labelled segments is squarely inside the 2–5 M3 allows.
             */}
-            <md-segmented-button-set ref={sideRef} aria-label={t('wealth.table.side')}>
+            <awc-segmented-button-set ref={sideRef} aria-label={t('wealth.table.side')}>
               {SIDES.map((side) => (
-                <md-segmented-button
+                <awc-segmented-button
                   key={side}
                   value={side}
                   label={t(`wealth.orderSide.${side}`)}
@@ -550,10 +550,10 @@ export function TradeTicket({
                   selected={ticket.side === side}
                 />
               ))}
-            </md-segmented-button-set>
+            </awc-segmented-button-set>
 
             <div className="ticket__fields">
-              <md-autocomplete
+              <awc-autocomplete
                 ref={instrumentRef}
                 name="instrument"
                 variant="outlined"
@@ -577,7 +577,7 @@ export function TradeTicket({
                 reserve-supporting-space
               />
 
-              <md-select
+              <awc-select
                 ref={portfolioRef}
                 name="portfolio"
                 variant="outlined"
@@ -595,19 +595,19 @@ export function TradeTicket({
                 reserve-supporting-space
               >
                 {portfolios.map((p) => (
-                  <md-select-option
+                  <awc-select-option
                     key={p.id}
                     value={p.id}
                     label={p.reference}
                     supporting-text={t(p.strategyKey)}
                   >
                     {p.reference}
-                  </md-select-option>
+                  </awc-select-option>
                 ))}
-              </md-select>
+              </awc-select>
 
               {/*
-                `md-number-field`, never `md-text-field type="number"` (§5.2).
+                `awc-number-field`, never `awc-text-field type="number"` (§5.2).
                 The steppers step by the instrument's LOT and `snap-on-step`
                 keeps them on that grid, so the buttons cannot produce a size the
                 security does not trade in. `error` here is display-only — the
@@ -615,7 +615,7 @@ export function TradeTicket({
                 — but this is where the reader is looking when the size is what
                 went wrong.
               */}
-              <md-number-field
+              <awc-number-field
                 ref={quantityRef}
                 name="quantity"
                 variant="outlined"
@@ -639,7 +639,7 @@ export function TradeTicket({
                 reserve-supporting-space
               />
 
-              <md-select
+              <awc-select
                 ref={orderTypeRef}
                 name="orderType"
                 variant="outlined"
@@ -649,11 +649,11 @@ export function TradeTicket({
                 reserve-supporting-space
               >
                 {ORDER_TYPES.map((type) => (
-                  <md-select-option key={type} value={type} label={t(`wealth.orderType.${type}`)}>
+                  <awc-select-option key={type} value={type} label={t(`wealth.orderType.${type}`)}>
                     {t(`wealth.orderType.${type}`)}
-                  </md-select-option>
+                  </awc-select-option>
                 ))}
-              </md-select>
+              </awc-select>
 
               {/*
                 Revealed, not permanently disabled. A market order has no limit
@@ -679,7 +679,7 @@ export function TradeTicket({
                 />
               ) : null}
 
-              <md-select
+              <awc-select
                 ref={tifRef}
                 name="tif"
                 variant="outlined"
@@ -689,30 +689,30 @@ export function TradeTicket({
                 reserve-supporting-space
               >
                 {TIME_IN_FORCE.map((tif) => (
-                  <md-select-option key={tif} value={tif} label={t(`wealth.timeInForce.${tif}`)}>
+                  <awc-select-option key={tif} value={tif} label={t(`wealth.timeInForce.${tif}`)}>
                     {t(`wealth.timeInForce.${tif}`)}
-                  </md-select-option>
+                  </awc-select-option>
                 ))}
-              </md-select>
+              </awc-select>
             </div>
 
-            <md-divider />
+            <awc-divider />
 
             <div className="ticket__actions">
-              <md-button-group
+              <awc-button-group
                 ref={groupRef}
                 variant="standard"
                 size="sm"
                 selection-mode="multi-select"
                 aria-label={tx('wealth.trade.actions')}
               >
-                <md-button value="clear" variant="text" icon="restart_alt">
+                <awc-button value="clear" variant="text" icon="restart_alt">
                   {tx('wealth.trade.clear')}
-                </md-button>
-                <md-button value="book" variant="text" icon="receipt_long">
+                </awc-button>
+                <awc-button value="book" variant="text" icon="receipt_long">
                   {tx('wealth.trade.book')}
-                </md-button>
-              </md-button-group>
+                </awc-button>
+              </awc-button-group>
 
               {/*
                 §7.2's pairing, and the reason it is in the manual: a
@@ -722,12 +722,12 @@ export function TradeTicket({
                 what switches the explanation off once there is nothing to
                 explain.
               */}
-              <md-tooltip
+              <awc-tooltip
                 text={blockKey ? tx(blockKey) : ''}
                 disabled={!blocked || undefined}
                 position="top-end"
               >
-                <md-split-button
+                <awc-split-button
                   ref={splitRef}
                   id="trade-submit"
                   variant="filled"
@@ -739,7 +739,7 @@ export function TradeTicket({
                   soft-disabled={blocked || undefined}
                   trailing-checked={menuOpen}
                 />
-              </md-tooltip>
+              </awc-tooltip>
             </div>
           </form>
         </Panel>
@@ -761,7 +761,7 @@ export function TradeTicket({
       */}
       {/*
         `bottom-end`, not `top-end`. A menu belongs BELOW the control that opens
-        it unless there is no room, and md-menu already flips itself when the
+        it unless there is no room, and awc-menu already flips itself when the
         space is short — so pinning it upward only forced it to open over the
         form with 448px free underneath. The tooltip above uses `top-end`
         legitimately, which is where this almost certainly came from.
@@ -769,21 +769,21 @@ export function TradeTicket({
       {/* `vibrant` to match every other menu surface in this app: the default
           `baseline` is square-cornered on a surface container, and one menu in
           a different shape from the rest reads as a different control. */}
-      <md-menu
+      <awc-menu
         ref={menuRef}
         id="trade-submit-menu"
         anchor="trade-submit"
         placement="bottom-end"
         variant="vibrant"
       >
-        <md-menu-item
+        <awc-menu-item
           headline={tx('wealth.trade.submitDuplicate')}
           supporting-text={t('wealth.panel.ticket')}
         />
-      </md-menu>
+      </awc-menu>
 
       {/* --------------------------------------------------------- confirm */}
-      <md-dialog
+      <awc-dialog
         ref={dialogRef}
         open={confirmOpen}
         headline={tx('wealth.trade.confirm')}
@@ -832,7 +832,7 @@ export function TradeTicket({
           "Progress".
         */}
         {sending ? (
-          <md-progress-indicator
+          <awc-progress-indicator
             variant="linear"
             indeterminate
             label={tx('wealth.trade.submitting')}
@@ -847,16 +847,16 @@ export function TradeTicket({
 
           Cancel stays LIVE while the ticket is in flight, because it is the
           abort, and it is the same abort Escape and the scrim perform. Confirm
-          goes `loading`, which is not merely cosmetic — `md-button` counts it as
+          goes `loading`, which is not merely cosmetic — `awc-button` counts it as
           disabled — and the events are read through `mdClick` rather than a
           React `onClick` because the disabled path calls `preventDefault()`
           without stopping propagation: the native click would still reach a
           React handler and start a second submission over the first.
         */}
-        <md-button ref={cancelRef} slot="actions" variant="text">
+        <awc-button ref={cancelRef} slot="actions" variant="text">
           {t('wealth.action.cancel')}
-        </md-button>
-        <md-button
+        </awc-button>
+        <awc-button
           ref={sendRef}
           slot="actions"
           variant="filled"
@@ -864,11 +864,11 @@ export function TradeTicket({
           loading={sending || undefined}
         >
           {t('wealth.action.submit')}
-        </md-button>
-      </md-dialog>
+        </awc-button>
+      </awc-dialog>
 
       {/* ------------------------------------------------------------ book */}
-      <md-bottom-sheet
+      <awc-bottom-sheet
         ref={sheetRef}
         open={sheetOpen}
         variant="detached"
@@ -900,9 +900,9 @@ export function TradeTicket({
         {bookOrders.length === 0 ? (
           <p className="muted">{tx('wealth.trade.bookEmpty')}</p>
         ) : (
-          <md-list label={t('wealth.panel.blotter')}>
+          <awc-list label={t('wealth.panel.blotter')}>
             {bookOrders.map((order) => (
-              <md-list-item
+              <awc-list-item
                 key={order.id}
                 lines="3"
                 overline={order.id}
@@ -921,22 +921,22 @@ export function TradeTicket({
                 <span slot="trailing">
                   <OrderStatusChip status={order.status} />
                 </span>
-              </md-list-item>
+              </awc-list-item>
             ))}
-          </md-list>
+          </awc-list>
         )}
 
         {/*
           A slotted `close` element is NOT wired by the sheet — only the built-in
           `closeable` icon-button is — so this one closes it itself.
         */}
-        <md-button ref={closeSheetRef} slot="actions" variant="text">
+        <awc-button ref={closeSheetRef} slot="actions" variant="text">
           {t('wealth.action.close')}
-        </md-button>
-      </md-bottom-sheet>
+        </awc-button>
+      </awc-bottom-sheet>
 
       {/* ---------------------------------------------------------- report */}
-      <md-snackbar
+      <awc-snackbar
         ref={snackRef}
         class="wealth-snackbar"
         open={snack.open}
@@ -958,7 +958,7 @@ export function TradeTicket({
  * in effects that do not re-run when the element behind the ref is replaced, and
  * a component that unmounts as a unit is what makes them re-run. `value` is
  * seeded rather than controlled — see the note at the top of this file about
- * `md-number-field` treating a programmatic write as a commit.
+ * `awc-number-field` treating a programmatic write as a commit.
  */
 function LimitField({
   seed,
@@ -988,7 +988,7 @@ function LimitField({
   );
 
   return (
-    <md-number-field
+    <awc-number-field
       ref={ref}
       name="limit"
       variant="outlined"
@@ -1083,7 +1083,7 @@ function EstimatePanel({
         {/*
           Twelve month-end closes, straight off the instrument. The wrapper is
           what makes `data`, `labels` and `valueFormatter` land as JS properties;
-          an `md-sparkline` written out here would stringify all three.
+          an `awc-sparkline` written out here would stringify all three.
         */}
         <div className="estimate__spark">
           <Sparkline

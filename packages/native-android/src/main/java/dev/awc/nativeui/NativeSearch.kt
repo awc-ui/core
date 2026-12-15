@@ -73,7 +73,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-// md-search (Compose): the resting bar (or the icon trigger), the docked panel under the bar and the full-screen view in
+// awc-search (Compose): the resting bar (or the icon trigger), the docked panel under the bar and the full-screen view in
 // the application's modal viewport (AWCModalScope), with the source's value pipeline (mdInput per keystroke, mdSearch
 // debounced / maxWait-throttled, trimmed and distinct, flushed on Enter and clear; mdChange on blur), open / close with
 // mdOpen / mdClose and the two-stage close motion, result-row keyboard navigation, the full-screen focus trap, the polite
@@ -81,7 +81,7 @@ import kotlin.math.roundToInt
 
 // ── Hooks ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-/** The md-search hooks (`--md-search-*`), one field each; lengths and durations are dp / ms (CSS px / ms), colours
+/** The awc-search hooks (`--md-search-*`), one field each; lengths and durations are dp / ms (CSS px / ms), colours
  *  `#RRGGBB[AA]`, easings cubic-bezier control points, the elevation a box-shadow layer list. Nested scopes merge field by field. */
 @Immutable data class AWCSearchAppearance(
     /** `--md-search-container-color` */ val containerColor:String?=null,
@@ -167,14 +167,14 @@ internal data class AWCSearchAppearanceContext(val all:AWCSearchAppearance=AWCSe
     fun resolve(id:String)=targets[id]?.let { all.merged(it) } ?: all
 }
 internal val LocalAWCSearchAppearance=staticCompositionLocalOf { AWCSearchAppearanceContext() }
-/** md-search hook values for descendant searches, or (with [id]) for the search whose `id` property matches. */
+/** awc-search hook values for descendant searches, or (with [id]) for the search whose `id` property matches. */
 @Composable fun AWCSearchAppearanceScope(appearance:AWCSearchAppearance,id:String?=null,content:@Composable ()->Unit) {
     val cur=LocalAWCSearchAppearance.current;val a=appearance.normalized()
     val next=if(id==null) cur.copy(all=cur.all.merged(a)) else cur.copy(targets=cur.targets+(id to (cur.targets[id] ?: AWCSearchAppearance()).merged(a)))
     CompositionLocalProvider(LocalAWCSearchAppearance provides next,content=content)
 }
 /**
- * Typed counterparts of md-search's `::part()` rules — the declarations that paint in Chrome. Part values come from the outer
+ * Typed counterparts of awc-search's `::part()` rules — the declarations that paint in Chrome. Part values come from the outer
  * tree, so they win over the hooks and every internal state rule (a state-layer opacity shows at rest), as `::part()` rules do.
  * Colours are #RRGGBB or #RRGGBBAA, opacities 0…1. Not typed: status (a visually hidden live region), trigger, panel-body and
  * results-host (layout wrappers whose boxes are the trigger button's, the panel's and the viewport's), loading / loading-shape
@@ -210,7 +210,7 @@ internal data class AWCSearchPartContext(val all:AWCSearchPartAppearance=AWCSear
     fun resolve(id:String)=targets[id]?.let { all.merged(it) } ?: all
 }
 internal val LocalAWCSearchParts=staticCompositionLocalOf { AWCSearchPartContext() }
-/** md-search `::part()` values for descendant searches, or (with [id]) for the search whose `id` property matches. */
+/** awc-search `::part()` values for descendant searches, or (with [id]) for the search whose `id` property matches. */
 @Composable fun AWCSearchPartAppearanceScope(parts:AWCSearchPartAppearance,id:String?=null,content:@Composable ()->Unit) {
     val cur=LocalAWCSearchParts.current;val v=parts.normalized()
     val next=if(id==null) cur.copy(all=cur.all.merged(v)) else cur.copy(targets=cur.targets+(id to (cur.targets[id] ?: AWCSearchPartAppearance()).merged(v)))
@@ -222,7 +222,7 @@ internal val LocalAWCSearchReducedMotion=staticCompositionLocalOf<Boolean?> { nu
 
 // ── Methods ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-/** md-search's methods: show, close, whenClosed, toggle, focusInput, startVoice, stopVoice. */
+/** awc-search's methods: show, close, whenClosed, toggle, focusInput, startVoice, stopVoice. */
 class AWCSearchController {
     internal var runtime:SearchRuntime?=null
     val isConnected get()=runtime!=null
@@ -253,9 +253,9 @@ internal val LocalAWCSearchInspector=staticCompositionLocalOf<((Map<String,Map<S
 
 // ── Results (the `results` slot's rows, as the source counts them for the announcement) ────────────────────────────
 
-/** Rows of the results slot: md-list-item, role option / menuitem, data-search-result, li; containers count when there are none. */
+/** Rows of the results slot: awc-list-item, role option / menuitem, data-search-result, li; containers count when there are none. */
 internal class AWCSearchResults { val roots=mutableStateListOf<Any>();val items=mutableStateListOf<Any>()
-    /** The result row that has focus (md-list's roving focus moves it; ArrowUp on the first row returns to the input). */
+    /** The result row that has focus (awc-list's roving focus moves it; ArrowUp on the first row returns to the input). */
     var focusedItem:Any?=null
     val count get()=if(items.isNotEmpty()) items.size else roots.size }
 internal data class AWCSearchResultsContext(val registry:AWCSearchResults,val root:Boolean,val self:Any?=null)
@@ -268,7 +268,7 @@ internal val LocalAWCSearchResults=staticCompositionLocalOf<AWCSearchResultsCont
 @Composable internal fun awcSearchResultMembership(tag:String,p:Props):AWCSearchResultsContext? {
     val ctx=LocalAWCSearchResults.current ?: return null
     val id=remember { Any() }
-    val item=tag=="md-list-item" || p.str("role") in setOf("option","menuitem") || p.containsKey("dataSearchResult") || p.containsKey("data-search-result") || tag=="li"
+    val item=tag=="awc-list-item" || p.str("role") in setOf("option","menuitem") || p.containsKey("dataSearchResult") || p.containsKey("data-search-result") || tag=="li"
     DisposableEffect(ctx.registry,id,item,ctx.root) {
         if(ctx.root) ctx.registry.roots.add(id);if(item) ctx.registry.items.add(id)
         onDispose { ctx.registry.roots.remove(id);ctx.registry.items.remove(id) }
@@ -401,7 +401,7 @@ internal data class SearchShape(val top:Double,val bottom:Double) {
         AWCCornerRadius(AWCCornerLength(bottom),AWCCornerLength(bottom)),AWCCornerRadius(AWCCornerLength(bottom),AWCCornerLength(bottom)))
 }
 
-/** md-search's icon buttons: a circle with the hover layer, keyboard focus (Enter / Space activate), the inset focus ring. */
+/** awc-search's icon buttons: a circle with the hover layer, keyboard focus (Enter / Space activate), the inset focus ring. */
 @Composable private fun SearchIconButton(label:String,glyph:String?,box:Double,glyphSize:Double,color:Color,layer:Color,layerOpacity:Double,ring:Color,ringWidth:Double,
     disabled:Boolean,pressed:Boolean?,focus:SearchButtonFocus,onHover:(Boolean)->Unit,onKey:(String,Boolean)->Boolean,action:()->Unit,
     modifier:Modifier=Modifier,pulse:Color?=null,passive:Boolean=false,content:(@Composable ()->Unit)?=null) {
@@ -532,7 +532,7 @@ internal fun NativeSearch(p:Props,onEvent:EventSink,slot:Slot?) {
     val disabled=m.disabled
     val results=remember { AWCSearchResults() }
 
-    // Tokens (md-search.css :host).
+    // Tokens (awc-search.css :host).
     fun tok(name:String,f:String)=switchColorHex(tokens["--md-sys-color-$name"]) ?: f
     fun col(hex:String)=awcColor(hex,Color.Transparent)
     fun alphaHex(hex:String,al:Double):String { val c=col(hex);return searchShadowHex(c.copy(alpha=(c.alpha*al).toFloat().coerceIn(0f,1f))) }
@@ -836,7 +836,7 @@ internal fun NativeSearch(p:Props,onEvent:EventSink,slot:Slot?) {
         // A part that leaves the composition (the cleared clear button, the closed view's back button) leaves the report.
         val token=remember { Any() };partOwners[name]=token
         DisposableEffect(name) { onDispose { if(partOwners[name]===token) { partOwners.remove(name);values.remove(name) } } }
-        return Modifier.inspectAWCNode(inspection,name,if(name.isEmpty()) "md-search" else name,allowZeroSize=allowZero) }
+        return Modifier.inspectAWCNode(inspection,name,if(name.isEmpty()) "awc-search" else name,allowZeroSize=allowZero) }
     fun elevationLayers():List<NativeShadowLayer> = a.containerElevation?.map { it.resolved() }
         ?: if(m.elevation>0) awcElevationTokenLayers(tokens)[m.elevation] else emptyList()
     fun barShape(overlay:Boolean):SearchShape = when {
@@ -900,7 +900,7 @@ internal fun NativeSearch(p:Props,onEvent:EventSink,slot:Slot?) {
                     if(e.key==Key.Spacebar && !rt.open && !disabled && rt.field.composition==null) { requestOpen(true);true }
                     else searchKeyName(e)?.let { inputKey(it,e.isShiftPressed) } ?: false }
                 .semantics { contentDescription=m.effectiveLabel;stateDescription=if(rt.open) "expanded" else "collapsed"
-                    // ax2: the combobox's popup state as actions (md-text-field's combobox role does the same).
+                    // ax2: the combobox's popup state as actions (awc-text-field's combobox role does the same).
                     if(!disabled) { if(rt.open) collapse { requestOpen(false);true } else expand { requestOpen(true);true } } },
             decorationBox={ inner-> Box(contentAlignment=Alignment.CenterStart) {
                 if(rt.field.text.isEmpty() && m.placeholder.isNotEmpty()) androidx.compose.material3.Text(m.placeholder,style=style.copy(color=col(placeholderColor)),maxLines=1,overflow=TextOverflow.Clip)
@@ -919,7 +919,7 @@ internal fun NativeSearch(p:Props,onEvent:EventSink,slot:Slot?) {
                     SearchSlot(slot,"loader",{ authored=it })
                     if(!authored) AWCLoadingIndicatorAppearanceScope(AWCLoadingIndicatorAppearance(color=loadingColor,size=iconButton,shapeSize=iconSize,containerColor=pa.loadingBackgroundColor)) {
                         AWCLoadingIndicatorShapeAppearanceScope(AWCLoadingIndicatorShapeAppearance(color=pa.loadingShapeBackgroundColor)) {
-                            AWCComponent("md-loading-indicator",mapOf("label" to m.loadingLabel)) } }
+                            AWCComponent("awc-loading-indicator",mapOf("label" to m.loadingLabel)) } }
                 }
                 if(showClear) SearchIconButton("Clear search","close",iconButton,iconSize,col(trailingIconColor),col(trailingIconColor),if(disabled) 0.0 else clearLayerT.value(t),
                     col(focusColor),focusThickness,disabled,null,rt.clear,{ rt.hoverClear=it },{ k,s-> windowKey(k,s) },{ clearClick() },passive=rt.loadingIn,
@@ -1057,10 +1057,10 @@ internal fun NativeSearch(p:Props,onEvent:EventSink,slot:Slot?) {
     val hostModifier=Modifier.onFocusChanged { rt.hostHasFocus=it.hasFocus }
         .onPreviewKeyEvent { e-> if(e.type!=KeyEventType.KeyDown || !rt.open) false else when(e.key) {
             Key.Escape -> windowKey("Escape",false)
-            // The source's key capture: ArrowUp on the first result returns to the input (md-list would wrap).
+            // The source's key capture: ArrowUp on the first result returns to the input (awc-list would wrap).
             Key.DirectionUp -> if(rt.resultsHasFocus && results.items.isNotEmpty() && results.focusedItem===results.items.first()) { rt.keyboardModality=true;focusInputNow(rt);true } else false
             else -> false } }
-        // In the results md-list moves between its items (roving focus); an ArrowUp it leaves (first item) returns to the input.
+        // In the results awc-list moves between its items (roving focus); an ArrowUp it leaves (first item) returns to the input.
         .onKeyEvent { e-> if(e.type!=KeyEventType.KeyDown || !rt.open || !rt.resultsHasFocus) false else when(e.key) {
             Key.DirectionUp -> { rt.keyboardModality=true;focusInputNow(rt);true }
             Key.DirectionDown -> true
@@ -1068,7 +1068,7 @@ internal fun NativeSearch(p:Props,onEvent:EventSink,slot:Slot?) {
         .semantics { if(statusText.isNotEmpty()) { liveRegion=LiveRegionMode.Polite } }
     AWCModalImplicitScope(fullScreenOpen) {
         val entrySession=LocalAWCModalSession.current
-        // The entry composes in the scope's layer: it keeps this call site's locals (theme, appearance scopes, slots), as md-dialog does.
+        // The entry composes in the scope's layer: it keeps this call site's locals (theme, appearance scopes, slots), as awc-dialog does.
         val callerLocals=currentCompositionLocalContext
         // Registered for as long as the search is full-screen; the view renders while expanded (the entry content reads the
         // runtime state itself, so opening paints it in the same frame as the open).

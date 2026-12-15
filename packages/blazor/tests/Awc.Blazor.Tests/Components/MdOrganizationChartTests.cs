@@ -23,8 +23,8 @@ public sealed class MdOrganizationChartTests : BunitContext
         var chart = Render<MdOrganizationChart>(p => p.Add(x => x.Nodes, new[] { new MdOrganizationChartNode("root", "Director") }));
         chart.WaitForAssertion(() => Assert.Equal(new AwcUiStrings().Slow, chart.Find("[data-awc-catalog-status][role=status]").TextContent));
         Assert.Null(typeof(MdOrganizationChart).GetCustomAttribute<ExperimentalAttribute>());
-        Assert.NotNull(chart.Find("awc-shell > md-organization-chart[data-awc-catalog-pending]"));
-        Assert.Equal("md-organization-chart", chart.Find("awc-shell").GetAttribute("data-awc-kind"));
+        Assert.NotNull(chart.Find("awc-shell > awc-organization-chart[data-awc-catalog-pending]"));
+        Assert.Equal("awc-organization-chart", chart.Find("awc-shell").GetAttribute("data-awc-kind"));
         Assert.DoesNotContain("Director", chart.Markup);
     }
 

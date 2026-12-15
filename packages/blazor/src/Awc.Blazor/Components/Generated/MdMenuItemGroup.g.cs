@@ -3,7 +3,7 @@
 namespace Awc.Blazor.Components;
 
 /// <summary>
-/// **A labelled section within a <c>md-menu</c>.** Groups related rows under a heading
+/// **A labelled section within a <c>awc-menu</c>.** Groups related rows under a heading
 /// so a long menu stays scannable, and scopes radio exclusivity to the section.
 /// </summary>
 /// <remarks>

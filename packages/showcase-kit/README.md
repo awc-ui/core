@@ -12,8 +12,8 @@ Every number, date and string comes from here; the apps only decide how to lay t
   `./data`, `./i18n` and `./preboot` are self-contained: they need nothing but
   the platform, on a server or in a browser, with no component library present.
   **`./dock` is the exception.** `<awc-showcase-dock>` builds its controls out of
-  `md-select`, `md-segmented-button-set`, `md-switch`, `md-button` and
-  `md-icon-button`, so the page it renders on must have the `@awc-ui/core`
+  `awc-select`, `awc-segmented-button-set`, `awc-switch`, `awc-button` and
+  `awc-icon-button`, so the page it renders on must have the `@awc-ui/core`
   runtime registered (and Material Symbols loaded, for the icons). It reaches
   them by tag name rather than by import — which is why the package still ships
   no dependency — but the requirement is real, not a technicality: with no
@@ -210,10 +210,10 @@ formatDate(isoOrDate, locale, 'short' | 'medium' | 'long' | 'iso' | 'monthYear')
 ## `./dock` — `<awc-showcase-dock>`
 
 One vanilla custom element, whose controls are `@awc-ui/core` components. It
-dogfoods the library it is a remote control for: the pickers are `md-select`,
-theme and density are `md-segmented-button-set`, the accent swatches and the
-collapse chevron are `md-icon-button`, direction is `md-switch`, reset is
-`md-button`. Everything around them is styled from `--md-sys-*` tokens, so the
+dogfoods the library it is a remote control for: the pickers are `awc-select`,
+theme and density are `awc-segmented-button-set`, the accent swatches and the
+collapse chevron are `awc-icon-button`, direction is `awc-switch`, reset is
+`awc-button`. Everything around them is styled from `--md-sys-*` tokens, so the
 bar themes and mirrors with the page.
 
 ### What the dock needs from the page
@@ -376,8 +376,8 @@ A state change rebuilds the bar, so the dock remembers which control the
 keyboard was on and hands focus back afterwards — without it, arrowing along a
 segmented group would drop focus to `<body>` on the first press.
 
-`md-select` menus open away from the edge the dock is docked to (`placement` is
-`top-start` at the bottom, `bottom-start` at the top), and `md-menu` flips and
+`awc-select` menus open away from the edge the dock is docked to (`placement` is
+`top-start` at the bottom, `bottom-start` at the top), and `awc-menu` flips and
 clamps from there.
 
 It publishes its own height as a CSS custom property on `<html>` — a *style*, not

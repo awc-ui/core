@@ -1,5 +1,5 @@
 import { newSpecPage } from '@stencil/core/testing';
-import { MdButton } from '../components/md-button/md-button';
+import { MdButton } from '../components/awc-button/awc-button';
 import { submitFormOnEnter } from './form';
 
 const enter = (init: KeyboardEventInit = {}) =>
@@ -107,7 +107,7 @@ describe('submitFormOnEnter', () => {
   });
 
   async function awcButton(attributes = '') {
-    const page = await newSpecPage({ components: [MdButton], html: `<md-button type="submit" ${attributes}>Verify</md-button>` });
+    const page = await newSpecPage({ components: [MdButton], html: `<awc-button type="submit" ${attributes}>Verify</awc-button>` });
     const form = page.doc.createElement('form');
     page.body.appendChild(form);
     form.appendChild(page.root!);
@@ -121,7 +121,7 @@ describe('submitFormOnEnter', () => {
     return { page, form, requestSubmit };
   }
 
-  it('activates the real md-button HOST, including mdClick and its form action', async () => {
+  it('activates the real awc-button HOST, including mdClick and its form action', async () => {
     const { page, form, requestSubmit } = await awcButton();
     const click = jest.fn();
     page.root!.addEventListener('mdClick', click);
@@ -131,7 +131,7 @@ describe('submitFormOnEnter', () => {
     expect(requestSubmit).toHaveBeenCalledTimes(1);
   });
 
-  it('respects cancellation by the real md-button mdClick listener', async () => {
+  it('respects cancellation by the real awc-button mdClick listener', async () => {
     const { page, form, requestSubmit } = await awcButton();
     page.root!.addEventListener('mdClick', (event) => event.preventDefault());
     submitFormOnEnter(internalsOf(form), enter());
@@ -139,7 +139,7 @@ describe('submitFormOnEnter', () => {
     expect(requestSubmit).not.toHaveBeenCalled();
   });
 
-  it.each(['disabled', 'soft-disabled', 'loading'])('does not bypass a real md-button marked %s', async (attribute) => {
+  it.each(['disabled', 'soft-disabled', 'loading'])('does not bypass a real awc-button marked %s', async (attribute) => {
     const { page, form, requestSubmit } = await awcButton(attribute);
     const click = jest.fn();
     page.root!.addEventListener('mdClick', click);
@@ -200,7 +200,7 @@ describe('submitFormOnEnter', () => {
       }
       case 'different form owner': button.setAttribute('form', 'other'); break;
       case 'new default': {
-        const earlier = page.doc.createElement('md-button');
+        const earlier = page.doc.createElement('awc-button');
         earlier.setAttribute('type', 'submit');
         form.insertBefore(earlier, button);
         break;

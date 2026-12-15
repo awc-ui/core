@@ -3,9 +3,9 @@ import { engines, scenario } from './scenario.mjs';
 import { gateBlazor } from './startup-gates.mjs';
 
 const path = '/md-navigation-rail-experimental/';
-const shellFor = page => page.locator('awc-shell[data-awc-kind="md-navigation-rail"]');
-const railFor = page => shellFor(page).locator(':scope > md-navigation-rail');
-const keyed = (rail, key) => rail.locator(`md-navigation-rail-tab[data-awc-child-key="${key}"]`);
+const shellFor = page => page.locator('awc-shell[data-awc-kind="awc-navigation-rail"]');
+const railFor = page => shellFor(page).locator(':scope > awc-navigation-rail');
+const keyed = (rail, key) => rail.locator(`awc-navigation-rail-tab[data-awc-child-key="${key}"]`);
 const changes = (page, values) => expect(page.getByTestId('changes')).toHaveText(JSON.stringify(values));
 
 async function open(page, route = 'overview') {
@@ -37,7 +37,7 @@ scenario('Experimental MdNavigationRail retains keyed Core tabs and routes ordin
       await expect(overview).toHaveAttribute('aria-current', 'page');
       await expect(keyed(rail, 'disabled')).toBeDisabled();
       await expect.poll(() => rail.evaluate(host => Array.from(host.shadowRoot.querySelector('slot:not([name])').assignedElements(),
-        node => node.localName === 'md-navigation-rail-tab' && node.parentElement === host))).toEqual(Array(6).fill(true));
+        node => node.localName === 'awc-navigation-rail-tab' && node.parentElement === host))).toEqual(Array(6).fill(true));
 
       await page.getByRole('textbox', { name: 'Before rail' }).focus();
       await page.keyboard.press('Tab');
@@ -52,7 +52,7 @@ scenario('Experimental MdNavigationRail retains keyed Core tabs and routes ordin
 
       const originalReports = await reports.elementHandle();
       await page.getByRole('button', { name: 'Reverse tabs' }).dispatchEvent('click');
-      await expect.poll(() => rail.locator('md-navigation-rail-tab').evaluateAll(nodes => nodes.map(node => node.value)))
+      await expect.poll(() => rail.locator('awc-navigation-rail-tab').evaluateAll(nodes => nodes.map(node => node.value)))
         .toEqual(['new-window', 'external', 'native', 'reports', 'disabled', 'overview']);
       expect(await reports.evaluate((node, old) => node === old, originalReports)).toBe(true);
       await expect(overview).toBeFocused();
@@ -128,7 +128,7 @@ scenario('Experimental MdNavigationRail keeps native selection for button destin
     await expect(beta).toHaveAttribute('aria-selected', 'true');
     await changes(page, ['beta']);
     await page.getByRole('button', { name: 'Reverse tabs' }).dispatchEvent('click');
-    await expect.poll(() => rail.locator('md-navigation-rail-tab').evaluateAll(nodes => nodes.map(node => node.value)))
+    await expect.poll(() => rail.locator('awc-navigation-rail-tab').evaluateAll(nodes => nodes.map(node => node.value)))
       .toEqual(['gamma', 'beta', 'alpha']);
     await expect(beta).toHaveAttribute('aria-selected', 'true');
     await expect(beta).toBeFocused();
@@ -136,7 +136,7 @@ scenario('Experimental MdNavigationRail keeps native selection for button destin
   } finally { await page.close(); }
 });
 
-for (const missing of ['md-navigation-rail', 'md-navigation-rail-tab']) {
+for (const missing of ['awc-navigation-rail', 'awc-navigation-rail-tab']) {
   scenario(`Experimental MdNavigationRail recovers after a failed ${missing} module`, engines,
     async ({ browser }, testInfo) => {
       testInfo.setTimeout(60_000);

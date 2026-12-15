@@ -166,7 +166,7 @@ function Attachment({ item, nested = false }: { item: FeedItem; nested?: boolean
        inside the post's own link target without nesting one anchor in
        another. */
     return (
-      <md-tooltip text={t('community.hint.linkNotReal')}>
+      <awc-tooltip text={t('community.hint.linkNotReal')}>
         <div className="link-card">
           <Media media={post.link.image} className="link-card__image" />
           <div className="link-card__text">
@@ -175,7 +175,7 @@ function Attachment({ item, nested = false }: { item: FeedItem; nested?: boolean
             <p className="link-card__about">{t(post.link.descriptionKey)}</p>
           </div>
         </div>
-      </md-tooltip>
+      </awc-tooltip>
     );
   }
 
@@ -268,17 +268,17 @@ export function PostCard({
               });
             }}
           />
-          <md-button
+          <awc-button
             variant="text"
             icon="mode_comment"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
           >
             {t('community.action.comment')}
-          </md-button>
-          <md-button variant="text" icon="share" onClick={() => onMessage('community.msg.linkCopied')}>
+          </awc-button>
+          <awc-button variant="text" icon="share" onClick={() => onMessage('community.msg.linkCopied')}>
             {t('community.action.share')}
-          </md-button>
+          </awc-button>
         </div>
 
         {open ? (

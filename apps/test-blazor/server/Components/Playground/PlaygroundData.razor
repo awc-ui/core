@@ -1,34 +1,34 @@
 @switch (Tag)
 {
-    case "md-sparkline":
+    case "awc-sparkline":
         <section class="example-content">
             <MdSparkline Data="_spark" NoAnimation="true" OnMdSparkClick="Record" />
             <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
         </section>
         break;
-    case "md-area-chart":
+    case "awc-area-chart":
         <section class="example-content">
             <MdAreaChart Label="Weekly activity" Series="_series" NoAnimation="true" Height="220px" />
         </section>
         break;
-    case "md-bar-chart":
+    case "awc-bar-chart":
         <section class="example-content">
             <MdBarChart Label="Weekly activity" Series="_series" NoAnimation="true" Height="220px" Clickable="true" OnMdBarClick="Record" />
             <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
         </section>
         break;
-    case "md-line-chart":
+    case "awc-line-chart":
         <section class="example-content">
             <MdLineChart Label="Weekly activity" Series="_line" NoAnimation="true" Height="220px" />
         </section>
         break;
-    case "md-pie-chart":
+    case "awc-pie-chart":
         <section class="example-content">
             <MdPieChart Label="Project allocation" Data="_pie" NoAnimation="true" Height="220px" OnMdSliceClick="Record" />
             <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
         </section>
         break;
-    case "md-organization-chart":
+    case "awc-organization-chart":
         <section class="example-content">
             <MdOrganizationChart Label="Project team" Nodes="_team" SelectionMode="MdOrganizationChartSelectionMode.Single" OnMdSelectionChange="args => _person = args.Id" />
             <output data-testid="managed-value" aria-live="polite">C# model: @(_person)</output>

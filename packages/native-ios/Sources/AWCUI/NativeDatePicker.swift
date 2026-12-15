@@ -7,11 +7,11 @@ import AppKit
 import UIKit
 #endif
 
-// md-date-picker (packages/core/src/components/md-date-picker): the three Web variants with the Web anatomy (decision 1).
-// modal-input: an md-text-field trigger (typed entry, clear and calendar buttons) and a modal dialog; modal: the dialog
+// awc-date-picker (packages/core/src/components/awc-date-picker): the three Web variants with the Web anatomy (decision 1).
+// modal-input: an awc-text-field trigger (typed entry, clear and calendar buttons) and a modal dialog; modal: the dialog
 // alone (`open` / show()); docked: the trigger and a panel anchored under it with month / year menus. The dialog is
-// presented by the nearest AWCModalScope (viewport, scrim, Escape / Tab routing), as md-dialog is; the panel's parts are
-// md-button / md-icon-button / md-text-field children, as on the Web.
+// presented by the nearest AWCModalScope (viewport, scrim, Escape / Tab routing), as awc-dialog is; the panel's parts are
+// awc-button / awc-icon-button / awc-text-field children, as on the Web.
 
 enum AWCDatePickerViewMode { case calendar, year }
 
@@ -150,7 +150,7 @@ enum AWCDatePickerViewMode { case calendar, year }
     nonisolated(unsafe) static var mounted: [String: AWCDatePickerRuntime] = [:]
 }
 
-/// Native counterpart of md-date-picker's methods.
+/// Native counterpart of awc-date-picker's methods.
 public final class AWCDatePickerController {
     weak var runtime: AWCDatePickerRuntime?
     /// `isDateDisabled`: days it returns true for are disabled (not just greyed), as the source's per-cell predicate.
@@ -179,7 +179,7 @@ public final class AWCDatePickerController {
     /// A non-empty message makes the picker invalid (`customError`) until it is cleared with "".
     @MainActor public func setCustomValidity(_ message: String) { runtime?.customValidity = message; runtime?.revalidate() }
 }
-/// md-date-picker's constraint validity, as the source's `getValidity()` record.
+/// awc-date-picker's constraint validity, as the source's `getValidity()` record.
 public struct AWCDatePickerValidity: Equatable, Sendable {
     public let valid: Bool, validationMessage: String, valueMissing: Bool, customError: Bool
     public static let validState = AWCDatePickerValidity(valid: true, validationMessage: "", valueMissing: false, customError: false)
@@ -196,7 +196,7 @@ extension EnvironmentValues {
     var awcDatePickerControllers: [String: AWCDatePickerController] { get { self[AWCDatePickerControllersKey.self] } set { self[AWCDatePickerControllersKey.self] = newValue } }
 }
 public extension View {
-    /// Attach a controller to the md-date-picker with node id `id` rendered inside this view.
+    /// Attach a controller to the awc-date-picker with node id `id` rendered inside this view.
     func awcDatePickerController(_ controller: AWCDatePickerController, for id: String? = nil) -> some View {
         transformEnvironment(\.awcDatePickerControllers) { $0[id ?? ""] = controller }
     }
@@ -340,7 +340,7 @@ struct AWCDatePickerGridAX: ViewModifier {
     }
 }
 
-/// A docked menu entry (md-menu-item): the selected container, the state layer while pressed or focus-visible, the focus ring.
+/// A docked menu entry (awc-menu-item): the selected container, the state layer while pressed or focus-visible, the focus ring.
 struct AWCDatePickerMenuRowStyle: ButtonStyle {
     let focused: Bool, nativePressed: Bool, background: Color, layer: Color, ring: Color
     let pointerPressed: () -> Void
@@ -360,7 +360,7 @@ final class AWCDatePickerCellActions {
     var selectYear: (Int, Bool) -> Void = { _, _ in }
     var pick: (Bool, Int, Bool) -> Void = { _, _, _ in }
 }
-/// A docked menu entry (md-menu-item, radio) as an equatable view.
+/// A docked menu entry (awc-menu-item, radio) as an equatable view.
 struct AWCDatePickerMenuRow: View, Equatable {
     let id: String, n: Int, text: String, year: Bool, selected: Bool, rtl: Bool, background: String, ink: String, ring: String
     let font: Double, inset: Double, gap: Double
@@ -401,7 +401,7 @@ struct AWCDatePickerMenuRow: View, Equatable {
         }
     }
 }
-/// A year cell (md-button) as an equatable view: a key move re-renders the two cells whose tab stop moved, not the whole list.
+/// A year cell (awc-button) as an equatable view: a key move re-renders the two cells whose tab stop moved, not the whole list.
 struct AWCDatePickerYearCell: View, Equatable {
     let nodeID: String, year: Int, selected: Bool, disabled: Bool, tabStop: Bool, container: String, label: String
     let radius: Double?, font: Double, width: Double, height: Double
@@ -423,7 +423,7 @@ struct AWCDatePickerYearCell: View, Equatable {
     }
     @ViewBuilder var liveCell: some View {
         let y = year, actions = actions
-        let btn = AWCNode(id: nodeID + "-year-\(y)", tag: "md-button",
+        let btn = AWCNode(id: nodeID + "-year-\(y)", tag: "awc-button",
                           properties: ["variant": .string(selected ? "filled" : "text"), "size": "sm", "shape": "square", "selected": .bool(selected), "disabled": .bool(disabled),
                                        "roleOverride": "gridcell", "groupTabindex": .number(tabStop ? 0 : -1), "ariaLabel": .string(String(y))],
                           children: [.text(String(y))])
@@ -712,13 +712,13 @@ struct AWCNativeDatePicker: View {
             let id = menuRowID(year: rt.yearMenuOpen, rt.yearMenuOpen ? rt.viewYear : rt.viewMonth)
             focusSoon { [rt] in rt.menuFocusGroup.focus(id) }
         }
-        .awcInspect(nodeID: node.id, name: "md-date-picker") { _ in ["open": .bool(rt.isOpen), "variant": .string(variant), "inputMode": .bool(rt.inputMode),
+        .awcInspect(nodeID: node.id, name: "awc-date-picker") { _ in ["open": .bool(rt.isOpen), "variant": .string(variant), "inputMode": .bool(rt.inputMode),
                                                                   "scale": .number(scale), "rung": .number(rung), "inheritedDensity": .number(inheritedDensity),
                                                                   "closes": .number(Double(rt.closeSerial))] }
     }
 
     // MARK: Trigger
-    /// The md-text-field trigger node: label, the formatted value, the hint / error, leading slot, clear and calendar buttons.
+    /// The awc-text-field trigger node: label, the formatted value, the hint / error, leading slot, clear and calendar buttons.
     func triggerNode() -> AWCNode {
         let selected = AWCDay.iso(value)
         // A reported invalid value shows its message until it is valid again (InlineValidationPresenter.refresh).
@@ -731,16 +731,16 @@ struct AWCNativeDatePicker: View {
         let calendarSlot = node.children(inSlot: "calendar-icon")
         var trailing: [AWCNode] = []
         if b("clearable") && !value.isEmpty && !disabled {
-            trailing.append(AWCNode(id: node.id + "-clear", tag: "md-icon-button", properties: ["variant": "standard", "icon": "close", "ariaLabel": .string(label("clearLabel", "Clear date"))], slot: "trailing-icon"))
+            trailing.append(AWCNode(id: node.id + "-clear", tag: "awc-icon-button", properties: ["variant": "standard", "icon": "close", "ariaLabel": .string(label("clearLabel", "Clear date"))], slot: "trailing-icon"))
         }
-        let calendar = AWCNode(id: node.id + "-calendar", tag: "md-icon-button",
+        let calendar = AWCNode(id: node.id + "-calendar", tag: "awc-icon-button",
                                properties: ["variant": .string(rt.isOpen ? "tonal" : "standard"), "icon": .string(calendarSlot.isEmpty ? s("calendarIcon", "calendar_today") : ""),
                                             "ariaLabel": .string(rt.isOpen ? label("closeCalendarLabel", "Close calendar") : label("openCalendarLabel", "Open calendar")),
                                             "ariaHaspopup": "dialog", "ariaExpanded": .string(rt.isOpen ? "true" : "false"), "disabled": .bool(disabled)],
                                children: calendarSlot.map { var n = $0; n.slot = nil; return n }, slot: "trailing-icon")
         trailing.append(calendar)
         let leading = node.children(inSlot: "leading-icon")
-        let field = AWCNode(id: node.id + "-field", tag: "md-text-field",
+        let field = AWCNode(id: node.id + "-field", tag: "awc-text-field",
                             properties: ["variant": .string(s("fieldVariant") == "filled" ? "filled" : "outlined"), "label": .string(label("label", "Date")), "value": .string(display),
                                          "supportingText": .string(supporting), "error": .bool(showError), "errorText": .string(errorText),
                                          "reserveSupportingSpace": .bool(b("reserveSupportingSpace")), "disabled": .bool(disabled), "required": .bool(b("required")),
@@ -868,11 +868,11 @@ struct AWCNativeDatePicker: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .awcInspect(nodeID: node.id, part: "headline", name: "headline")
                     if !docked {
-                        let toggle = AWCNode(id: node.id + "-mode-toggle", tag: "md-icon-button",
+                        let toggle = AWCNode(id: node.id + "-mode-toggle", tag: "awc-icon-button",
                                              properties: ["icon": .string(rt.inputMode ? "calendar_today" : "edit"),
                                                           "ariaLabel": .string(rt.inputMode ? label("toggleCalendarLabel", "Switch to calendar input") : label("toggleTextLabel", "Switch to text input"))])
                         child(toggle) { e in if e.name == "mdClick" { toggleInputMode() } }
-                            // story 1-5 a11y: md-tooltip text = the button's description (Web aria-description)
+                            // story 1-5 a11y: awc-tooltip text = the button's description (Web aria-description)
                             .environment(\.awcTooltipDescription, rt.inputMode ? label("toggleCalendarLabel", "Switch to calendar input") : label("toggleTextLabel", "Switch to text input"))
                             .awcIconButtonAppearance(AWCIconButtonAppearance(width: 48, height: 48))
                             .awcInspect(nodeID: node.id, part: "mode-toggle", name: "mode-toggle")
@@ -998,7 +998,7 @@ struct AWCNativeDatePicker: View {
         // `.md-date-picker__menu-caret`: a fixed 20px trailing slot whose glyph follows density (max(16px, 20px + d)).
         let caret = AWCNode(id: node.id + id + "-caret", tag: "#symbol", properties: ["name": .string(expanded ? "arrow_drop_up" : "arrow_drop_down"), "size": .number(m.caret)],
                             slot: "trailing-icon")
-        let btn = AWCNode(id: node.id + id, tag: "md-button",
+        let btn = AWCNode(id: node.id + id, tag: "awc-button",
                           properties: ["variant": "text", "size": "sm", "toggle": true, "selected": .bool(expanded),
                                        "suppressExpandIconFlip": true, "mirrorIcon": .bool(expanded), "ariaLabel": .string(ariaLabel), "ariaExpanded": .string(expanded ? "true" : "false")],
                           children: [.text(text), caret])
@@ -1013,7 +1013,7 @@ struct AWCNativeDatePicker: View {
             .awcInspect(nodeID: node.id, part: part, name: part) { _ in ["label": .string(text), "expanded": .bool(expanded)] }
     }
     @ViewBuilder func chevron(_ side: String, _ id: String, _ aria: String, part: String, shortcut: String, enabled: Bool = true, action: @escaping () -> Void) -> some View {
-        let btn = AWCNode(id: node.id + id, tag: "md-icon-button",
+        let btn = AWCNode(id: node.id + id, tag: "awc-icon-button",
                           properties: ["size": "sm", "icon": .string(side == "prev" ? "chevron_left" : "chevron_right"), "ariaLabel": .string(aria), "disabled": .bool(!enabled)])
         child(btn) { e in if e.name == "mdClick" { action() } }
             .environment(\.awcTooltipDescription, "\(aria) (\(shortcut))")
@@ -1137,7 +1137,7 @@ struct AWCNativeDatePicker: View {
             : isToday ? hook("today-outline-color", "primary", "#6750A4")
             : cell.outOfMonth ? hook("day-outside-color", "on-surface-variant", "#49454F") : base
         let radius: Double? = isToday && !selected ? (a.length("day-today-shape") ?? m.daySize / 2) : selected ? a.length("day-selected-shape") : nil
-        let btn = AWCNode(id: node.id + "-day-" + d.iso, tag: "md-button",
+        let btn = AWCNode(id: node.id + "-day-" + d.iso, tag: "awc-button",
                           properties: ["variant": .string(selected ? "filled" : "text"), "size": "sm", "shape": "square", "selected": .bool(selected), "disabled": .bool(disabled),
                                        "roleOverride": "gridcell", "groupTabindex": .number(d == rt.focused ? 0 : -1), "ariaLabel": .string(locale.format(d, skeleton: "yMMMMEEEEd")),
                                        "ariaSelected": .string(selected ? "true" : "false")],
@@ -1263,11 +1263,11 @@ struct AWCNativeDatePicker: View {
     // MARK: Entry (modal input mode)
     @ViewBuilder func entry(_ m: AWCDatePickerMetrics) -> some View {
         let showError = b("error") || !rt.validationMessage.isEmpty
-        let field = AWCNode(id: node.id + "-entry", tag: "md-text-field",
+        let field = AWCNode(id: node.id + "-entry", tag: "awc-text-field",
                             properties: ["variant": "outlined", "label": .string(label("label", "Date")), "placeholder": .string(s("placeholder").isEmpty ? locale.pattern(separator: s("dateSeparator")) : s("placeholder")),
                                          "value": .string(rt.entryDraft), "error": .bool(showError), "errorText": .string(s("errorText").isEmpty ? rt.validationMessage : s("errorText")),
                                          "reserveSupportingSpace": .bool(b("reserveSupportingSpace"))])
-        // An embedded md-text-field (as md-number-field's): its Enter reaches the picker first (tryCommitDialogInputOnEnter).
+        // An embedded awc-text-field (as awc-number-field's): its Enter reaches the picker first (tryCommitDialogInputOnEnter).
         AWCNativeTextField(node: field, theme: theme, value: rt.entryDraft, setValue: { raw in rt.entryDraft = raw },
                            emit: { name, detail in if name == "mdInput" { emit("mdInput", ["value": detail]) } },
                            leading: [], trailing: [], chips: [], clearIcon: [], passwordIcon: [], speechIcon: [], errorIcon: [],
@@ -1299,7 +1299,7 @@ struct AWCNativeDatePicker: View {
         .awcInspect(nodeID: node.id, part: "actions", name: "actions")
     }
     @ViewBuilder func actionButton(_ id: String, _ text: String, part: String, action: @escaping () -> Void) -> some View {
-        let btn = AWCNode(id: node.id + id, tag: "md-button", properties: ["variant": "text", "size": "sm"], children: [.text(text)])
+        let btn = AWCNode(id: node.id + id, tag: "awc-button", properties: ["variant": "text", "size": "sm"], children: [.text(text)])
         child(btn) { e in if e.name == "mdClick" { action() } }
             .awcButtonAppearance(AWCButtonAppearance(labelColor: hook("action-color", "primary", "#6750A4")))
             .fixedSize()
@@ -1329,7 +1329,7 @@ struct AWCNativeDatePicker: View {
     }
 
     // MARK: Docked month / year lists
-    /// The inline baseline md-menu of the docked panel (radio items, check at the start). Decision 3: the list scrolls inside
+    /// The inline baseline awc-menu of the docked panel (radio items, check at the start). Decision 3: the list scrolls inside
     /// the panel (the source lets it overflow the panel and scroll the page, D4), with the selected entry in view.
     @ViewBuilder func selectionMenu(_ m: AWCDatePickerMetrics, year: Bool) -> some View {
         let bounds = yearBounds
@@ -1349,7 +1349,7 @@ struct AWCNativeDatePicker: View {
                     ForEach(Array(entries.enumerated()), id: \.element.id) { i, e in
                         let selected = e.id == current, rowID = menuRowID(year: year, e.id)
                         let live = !year || liveRange.contains(i) || selected || i == 0 || i == entries.count - 1 || focusedN.map { abs($0 - e.id) <= 3 } == true
-                        // md-menu-item (radio, check at the start): a focusable entry roving on ArrowUp / ArrowDown / Home / End;
+                        // awc-menu-item (radio, check at the start): a focusable entry roving on ArrowUp / ArrowDown / Home / End;
                         // :focus-visible paints the 12% on-surface layer and the 3px secondary outline inset by 3px. Equatable: a
                         // pick re-renders the two entries whose selection moved.
                         AWCDatePickerMenuRow(id: rowID, n: e.id, text: e.text, year: year, selected: selected, rtl: rtl,
@@ -1422,7 +1422,7 @@ struct AWCNativeDatePicker: View {
         }
     }
     /// pickMonth / pickYear: the view changes (the roving day does not); focus returns to the day grid's roving day (decision 6).
-    /// pickDockedSelection: the picked entry's ripple settles first (waitForHostRipple: md-ripple's whenSettled is bounded at 200ms
+    /// pickDockedSelection: the picked entry's ripple settles first (waitForHostRipple: awc-ripple's whenSettled is bounded at 200ms
     /// after the click; a 150ms release beat under reduced motion).
     func afterRipple(_ body: @escaping () -> Void) {
         let runtime = rt, due = CACurrentMediaTime() + (reduceMotion ? 0.15 : 0.2)
@@ -1626,7 +1626,7 @@ struct AWCNativeDatePicker: View {
         #endif
         return CGSize(width: 100_000, height: 100_000)
     }
-    /// md-date-picker.tsx positionDockedPanel (16px viewport margin, 4px gap).
+    /// awc-date-picker.tsx positionDockedPanel (16px viewport margin, 4px gap).
     func positionDocked(_ m: AWCDatePickerMetrics) {
         guard docked && rt.isOpen, rt.dockedPanelHeight > 0 else { return }
         let a = rt.anchorFrame, vw = Double(windowSize.width), vh = Double(windowSize.height), margin = 16.0, gap = 4.0

@@ -15,14 +15,14 @@
  * proposal screen was the last place in this vertical still shipping English
  * into a page rendered in Romanian or Arabic.
  *
- * What is left is the two bundles below. `md-date-picker` and
- * `md-time-picker` each ship English defaults for twenty-odd props, and
+ * What is left is the two bundles below. `awc-date-picker` and
+ * `awc-time-picker` each ship English defaults for twenty-odd props, and
  * leaving any of them unset ships English into a translated page (§9.2).
  * Bundling them keeps the call site readable and means the set cannot rot out
  * of sync between two pickers.
  *
- * TOKENS. `md-transfer-list`'s `count-template` reads `{checked}` and
- * `{total}`, and `md-table-pagination` reads `%from%` / `%to%` / `%count%`.
+ * TOKENS. `awc-transfer-list`'s `count-template` reads `{checked}` and
+ * `{total}`, and `awc-table-pagination` reads `%from%` / `%to%` / `%count%`.
  * Those templates are passed to the component with NO params, so the
  * translator's own `{name}` interpolation leaves them alone for the component
  * to substitute itself.
@@ -39,7 +39,7 @@ import { useT, type T } from '@/lib/showcase';
 export const useCopy: () => T = useT;
 
 /**
- * Every localizable prop of `md-date-picker`, resolved.
+ * Every localizable prop of `awc-date-picker`, resolved.
  *
  * The picker ships an English default for twenty-odd props; leaving any of them
  * unset ships English into a translated page (§9.2). Bundling them here keeps
@@ -72,7 +72,7 @@ export function datePickerLabels(c: T): Record<string, string> {
   };
 }
 
-/** The same for `md-time-picker`. `{min}` / `{max}` stay in the range messages. */
+/** The same for `awc-time-picker`. `{min}` / `{max}` stay in the range messages. */
 export function timePickerLabels(c: T): Record<string, string> {
   return {
     'headline-input-label': c('wealth.proposal.time.headlineInput'),

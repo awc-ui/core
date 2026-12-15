@@ -41,7 +41,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.*
 
-/** Source md-button.css metrics; independent of Compose measurement for regression checks. */
+/** Source awc-button.css metrics; independent of Compose measurement for regression checks. */
 internal data class NativeButtonMetrics(val size: String, val density: Float, val variant: String) {
     private val index = listOf("xs", "sm", "md", "lg", "xl").indexOf(size).takeIf { it >= 0 } ?: 1
     private val rung = density.takeIf { it in listOf(-1f, -2f, -3f, -4f) } ?: 0f
@@ -296,7 +296,7 @@ private data class NativeWave(val press: PressInteraction.Press, val start: Long
         // text-style colour (a card's ink, 38 % when disabled) must not override the label.
         CompositionLocalProvider(androidx.compose.material3.LocalTextStyle provides androidx.compose.material3.LocalTextStyle.current.merge(textStyle).copy(color=Color.Unspecified)) {
             Box(Modifier.then(widthModifier).then(heightModifier)
-                .inspectAWCNode(inspection, "", "md-button", rootInspection)
+                .inspectAWCNode(inspection, "", "awc-button", rootInspection)
                 .zIndex(if(focused) 1f else 0f)
                 .accordionShadow(shadowShape, { awcElevationLayers(elevationLevels, elevation) }, false)
                 .drawBehind {
@@ -313,17 +313,17 @@ private data class NativeWave(val press: PressInteraction.Press, val start: Long
                 }
                 .clip(shape).background(container)
                 .drawWithContent {
-                    // <md-ripple> precedes the state-layer span in the source shadow DOM: the state layer paints over the wave.
+                    // <awc-ripple> precedes the state-layer span in the source shadow DOM: the state layer paints over the wave.
                     if(p.bool("ripple",true)) waves.forEach { wave ->
                         val start = wave.start ?: frameTime
                         val elapsed = max(0f,(frameTime-start)/1_000_000f)
                         val origin = wave.press.pressPosition.takeIf { it.x.isFinite() && it.y.isFinite() } ?: center
                         val radiusPx = hypot(max(origin.x,size.width-origin.x), max(origin.y,size.height-origin.y))
-                        // md-ripple's wave ignores reduced motion (Chrome: 450 ms grow, 150 ms fade with reduce set).
+                        // awc-ripple's wave ignores reduced motion (Chrome: 450 ms grow, 150 ms fade with reduce set).
                         val growth = Standard.transform((elapsed/450f).coerceIn(0f,1f))
                         val fadeStart = wave.release?.let { max(450f,(it-start)/1_000_000f) } ?: Float.POSITIVE_INFINITY
                         val alpha = .12f*(1f-Standard.transform(((elapsed-fadeStart)/150f).coerceIn(0f,1f)))
-                        // md-ripple paints its wave in currentColor: the host's label color, not the state-layer color.
+                        // awc-ripple paints its wave in currentColor: the host's label color, not the state-layer color.
                         drawCircle(label.copy(alpha=label.alpha*alpha), radiusPx*growth, origin)
                     }
                     drawRect(stateColor.copy(alpha=stateColor.alpha*opacity))
@@ -345,7 +345,7 @@ private data class NativeWave(val press: PressInteraction.Press, val start: Long
                 .onPreviewKeyEvent { event ->
                     if(event.key !in listOf(Key.Enter, Key.NumPadEnter, Key.Spacebar)) false
                     else {
-                        // Source md-button activates on keydown, with a 150ms
+                        // Source awc-button activates on keydown, with a 150ms
                         // visual pulse even when keyup arrives in the same frame.
                         // Share pointer press/ripple rendering without letting
                         // clickable dispatch a second activation on keyup.
@@ -380,7 +380,7 @@ private data class NativeWave(val press: PressInteraction.Press, val start: Long
                     if(!enabled) disabled()
                     p.str("aria-label").takeIf { it.isNotEmpty() }?.let { contentDescription=it }   // Web aria-label replaces the content name
                     if(p.bool("toggle") || group != null || role == "gridcell") this.selected=selected
-                    // story 1-5 a11y: a disclosure md-button that asks for it (md-date-picker's month / year toggles, Web aria-expanded) states it as TalkBack's expand / collapse action.
+                    // story 1-5 a11y: a disclosure awc-button that asks for it (awc-date-picker's month / year toggles, Web aria-expanded) states it as TalkBack's expand / collapse action.
                     if(p.bool("exposeExpanded")) { if(p.str("aria-expanded") == "true") collapse { click(); true } else expand { click(); true } }
                     if(role == "gridcell") {
                         val cell = gridCell ?: AWCGridCell(0, 0)
@@ -476,6 +476,6 @@ private fun Modifier.sourcePadding(inline: Dp, block: Dp) = layout { measurable,
 }
 
 internal val LocalAWCButtonReducedMotion = staticCompositionLocalOf<Boolean?> { null }
-/** Overrides the system animator setting for md-button family motion (tests and previews); null follows the system. */
+/** Overrides the system animator setting for awc-button family motion (tests and previews); null follows the system. */
 @Composable fun AWCButtonReducedMotionScope(reduced: Boolean?, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCButtonReducedMotion provides reduced, content = content)

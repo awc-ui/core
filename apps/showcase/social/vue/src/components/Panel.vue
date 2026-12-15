@@ -8,7 +8,7 @@ defineProps<{
 </script>
 
 <template>
-  <md-card :variant="variant ?? 'outlined'" class="panel" full-width>
+  <awc-card :variant="variant ?? 'outlined'" class="panel" full-width>
     <div class="panel__inner">
       <div v-if="title" class="panel__head">
         <!--
@@ -27,5 +27,5 @@ defineProps<{
       </div>
       <slot />
     </div>
-  </md-card>
+  </awc-card>
 </template>

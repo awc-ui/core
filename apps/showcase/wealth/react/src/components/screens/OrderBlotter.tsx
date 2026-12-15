@@ -6,7 +6,7 @@
  * `partially-filled`) and what a search matches (ticker, security name,
  * household, id). Re-deciding either in this file is how two ports end up
  * disagreeing about which rows a filter keeps. Paging is the one thing this
- * component does own — `md-table-pagination` renders the readout and the
+ * component does own — `awc-table-pagination` renders the readout and the
  * controls and emits a REQUEST, exactly like a sort header, and taking the slice
  * is ours.
  *
@@ -16,7 +16,7 @@
  * ordering the kit knows nothing about, so the headers stay plain and the
  * missing filter fields are reported upward instead.
  *
- * §7.1's table rule: `md-table-container` WRAPS `md-table`, with the toolbar in
+ * §7.1's table rule: `awc-table-container` WRAPS `awc-table`, with the toolbar in
  * its `top` slot and the pagination in its `bottom` slot. Neither goes inside
  * the table, where they would become children of a grid whose columns belong to
  * the rows.
@@ -134,9 +134,9 @@ export function OrderBlotter() {
    */
   useCustomEvent<CustomEvent<{ selected: boolean }>>(facetsRef, 'mdSelect', (event) => {
     // One listener for the whole set: `mdSelect` bubbles and is composed, so it
-    // retargets to the `md-chip` host and its `data-facet` reads straight off
+    // retargets to the `awc-chip` host and its `data-facet` reads straight off
     // `event.target`.
-    const chip = (event.target as HTMLElement | null)?.closest?.('md-chip') as HTMLElement | null;
+    const chip = (event.target as HTMLElement | null)?.closest?.('awc-chip') as HTMLElement | null;
     const id = chip?.dataset.facet as FacetId | undefined;
     if (!id) return;
     setFacets((current) => ({ ...current, [id]: Boolean(event.detail?.selected) }));
@@ -185,7 +185,7 @@ export function OrderBlotter() {
   /*
    * `mdClick`, not React's `onClick`.
    *
-   * `md-icon-button`'s soft-disabled path calls `preventDefault()` and returns —
+   * `awc-icon-button`'s soft-disabled path calls `preventDefault()` and returns —
    * it does NOT stop propagation — so the native click still reaches a React
    * handler and would "clear" filters that are already clear. `mdClick` is
    * emitted only when the control is genuinely live, which leaves the guard with
@@ -198,11 +198,11 @@ export function OrderBlotter() {
       <div className="stack">
         <div className="row trade-filters">
           {/*
-            `md-text-field type="search"`, not `md-search`: `md-search` owns a
+            `awc-text-field type="search"`, not `awc-search`: `awc-search` owns a
             results surface of its own, and this box filters a table that is
             already on screen (§5.2).
           */}
-          <md-text-field
+          <awc-text-field
             ref={searchRef}
             variant="outlined"
             type="search"
@@ -210,7 +210,7 @@ export function OrderBlotter() {
             clearable="internal"
           />
 
-          <md-select
+          <awc-select
             ref={sideRef}
             variant="outlined"
             label={t('wealth.table.side')}
@@ -220,13 +220,13 @@ export function OrderBlotter() {
             clear-label={t('wealth.action.clearFilters')}
           >
             {SIDES.map((value) => (
-              <md-select-option key={value} value={value} label={t(`wealth.orderSide.${value}`)}>
+              <awc-select-option key={value} value={value} label={t(`wealth.orderSide.${value}`)}>
                 {t(`wealth.orderSide.${value}`)}
-              </md-select-option>
+              </awc-select-option>
             ))}
-          </md-select>
+          </awc-select>
 
-          <md-select
+          <awc-select
             ref={statusRef}
             variant="outlined"
             label={t('wealth.table.status')}
@@ -236,11 +236,11 @@ export function OrderBlotter() {
             clear-label={t('wealth.action.clearFilters')}
           >
             {STATUSES.map((value) => (
-              <md-select-option key={value} value={value} label={t(`wealth.orderStatus.${value}`)}>
+              <awc-select-option key={value} value={value} label={t(`wealth.orderStatus.${value}`)}>
                 {t(`wealth.orderStatus.${value}`)}
-              </md-select-option>
+              </awc-select-option>
             ))}
-          </md-select>
+          </awc-select>
 
           {/*
             §7.2: an icon-only control and the tooltip that supplies the meaning
@@ -249,14 +249,14 @@ export function OrderBlotter() {
             the table's toolbar so it survives the empty state, which is exactly
             when a reader wants it.
           */}
-          <md-tooltip text={t('wealth.action.clearFilters')}>
-            <md-icon-button
+          <awc-tooltip text={t('wealth.action.clearFilters')}>
+            <awc-icon-button
               ref={clearRef}
               icon="filter_alt_off"
               aria-label={t('wealth.action.clearFilters')}
               soft-disabled={!filtered || undefined}
             />
-          </md-tooltip>
+          </awc-tooltip>
         </div>
 
         {rows.length === 0 ? (
@@ -266,7 +266,7 @@ export function OrderBlotter() {
             /*
              * The facet row travels as a NODE rather than as state.
              *
-             * It has to render inside `md-table-container`'s `top` band, under
+             * It has to render inside `awc-table-container`'s `top` band, under
              * the toolbar and outside the scroll port — but the state it drives
              * belongs up here with every other filter. Passing the finished row
              * keeps both where they belong instead of threading three booleans
@@ -281,7 +281,7 @@ export function OrderBlotter() {
                 aria-label={tx('wealth.trade.filter.group')}
               >
                 {FACETS.map((facet) => (
-                  <md-chip
+                  <awc-chip
                     key={facet.id}
                     data-facet={facet.id}
                     variant="filter"
@@ -351,7 +351,7 @@ function BlotterTable({
     paginationRef,
     'mdRowsPerPageChange',
     (event) => {
-      // No `onPage(0)` here: `md-table-pagination` has already reset the page and
+      // No `onPage(0)` here: `awc-table-pagination` has already reset the page and
       // emitted `mdPageChange`, which the handler above consumes. Resetting
       // again is that component's documented anti-pattern.
       onRowsPerPage(event.detail.rowsPerPage);
@@ -376,12 +376,12 @@ function BlotterTable({
 
   return (
     <div className="table-host">
-      <md-table-container variant="outlined">
+      <awc-table-container variant="outlined">
         {/*
           The toolbar goes in the CONTAINER's `top` slot, outside the table's
           scroll port, so it stays put while thirteen columns scroll under it.
         */}
-        <md-table-toolbar
+        <awc-table-toolbar
           slot="top"
           headline={t('wealth.panel.blotter')}
           supporting-text={t('wealth.common.showing', { shown: total, total: bookTotal })}
@@ -394,11 +394,11 @@ function BlotterTable({
         */}
         {facets}
 
-        <md-table
+        <awc-table
           label={t('wealth.panel.blotter')}
           column-template={TABLES.orders.columns}
           min-width={TABLES.orders.minWidth}
-          // `md-table` ratchets its height by default so paging cannot make the
+          // `awc-table` ratchets its height by default so paging cannot make the
           // page jump, but that baseline is measured once and never recomputed —
           // a density change then strands the taller height as dead space.
           // Pagination already holds the row count steady here, so live density
@@ -411,56 +411,56 @@ function BlotterTable({
           row-offset={page * rowsPerPage}
           row-count={total}
         >
-          <md-table-head>
-            <md-table-row rowgroup="head">
+          <awc-table-head>
+            <awc-table-row rowgroup="head">
               {headers.map((header) => (
-                <md-table-cell
+                <awc-table-cell
                   key={header.key}
                   head
                   scope="col"
                   numeric={header.numeric || undefined}
                 >
                   {header.label}
-                </md-table-cell>
+                </awc-table-cell>
               ))}
-            </md-table-row>
-          </md-table-head>
+            </awc-table-row>
+          </awc-table-head>
 
-          <md-table-body>
+          <awc-table-body>
             {rows.map((order) => (
-              <md-table-row key={order.id} value={order.id}>
-                <md-table-cell>
+              <awc-table-row key={order.id} value={order.id}>
+                <awc-table-cell>
                   <Highlight text={order.id} query={query} />
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <OrderSideChip side={order.side} />
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <Highlight text={order.ticker} query={query} />
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <Highlight text={order.instrumentName} query={query} />
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <Drill href={route.household(order.householdId)}>
                     <Highlight text={order.householdName} query={query} />
                   </Drill>
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <Num value={order.quantity} />
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <Num value={order.filledQuantity} />
-                </md-table-cell>
-                <md-table-cell>{t(order.orderTypeKey)}</md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell>{t(order.orderTypeKey)}</awc-table-cell>
+                <awc-table-cell numeric>
                   {order.limitPrice === null ? (
                     <span className="muted">{t('wealth.common.na')}</span>
                   ) : (
                     <Money value={order.limitPrice} currency={order.currency} digits={2} />
                   )}
-                </md-table-cell>
-                <md-table-cell>{t(order.timeInForceKey)}</md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>{t(order.timeInForceKey)}</awc-table-cell>
                 {/*
                   THE CURRENCY TRAP. `estimatedValue` is in the security's own
                   currency and `estimatedValueEur` is the converted twin. This
@@ -468,7 +468,7 @@ function BlotterTable({
                   and the local one sits under it — the other way round would
                   quietly report a CHF ticket as if it were euros.
                 */}
-                <md-table-cell numeric>
+                <awc-table-cell numeric>
                   <Money value={order.estimatedValueEur} compact />
                   {order.currency === 'EUR' ? null : (
                     <>
@@ -484,19 +484,19 @@ function BlotterTable({
                       </span>
                     </>
                   )}
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <OrderStatusChip status={order.status} />
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <DateText value={order.createdDate} style="short" />
-                </md-table-cell>
-              </md-table-row>
+                </awc-table-cell>
+              </awc-table-row>
             ))}
-          </md-table-body>
-        </md-table>
+          </awc-table-body>
+        </awc-table>
 
-        <md-table-pagination
+        <awc-table-pagination
           ref={paginationRef}
           slot="bottom"
           count={total}
@@ -512,7 +512,7 @@ function BlotterTable({
           label-last-page={t('wealth.table.lastPage')}
           label-all={t('wealth.table.all')}
         />
-      </md-table-container>
+      </awc-table-container>
     </div>
   );
 }

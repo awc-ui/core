@@ -65,7 +65,7 @@ private val AvatarRoboto=FontFamily(Font(R.font.awc_roboto_regular,FontWeight.No
 private val AvatarSymbols=FontFamily(Font(R.font.awc_material_symbols))
 
 /**
- * The public md-avatar hooks (`--md-avatar-*`): one field per source hook, the eleven hooks and the
+ * The public awc-avatar hooks (`--md-avatar-*`): one field per source hook, the eleven hooks and the
  * fourteen tonal palette hooks `--md-avatar-palette-{1…7}-container/label`. As in the source, a
  * resolved name palette wins over [containerColor]/[labelColor], which apply to neutral avatars.
  */
@@ -116,7 +116,7 @@ internal val LocalAWCAvatarInspector=staticCompositionLocalOf<((Map<String,Any?>
 @Composable fun AWCAvatarViewportScope(size:DpSize?,content:@Composable ()->Unit)=CompositionLocalProvider(LocalAWCAvatarViewport provides size,content=content)
 @Composable fun AWCAvatarInspectionScope(onAvatar:(Map<String,Any?>)->Unit,content:@Composable ()->Unit)=CompositionLocalProvider(LocalAWCAvatarInspector provides onAvatar,content=content)
 
-/** Source identity logic (md-avatar.tsx): initials, palette bucket and accessible label. */
+/** Source identity logic (awc-avatar.tsx): initials, palette bucket and accessible label. */
 object AWCAvatarIdentity {
     private fun graphemes(text:String):List<String> { val it=java.text.BreakIterator.getCharacterInstance();it.setText(text);val out=mutableListOf<String>();var s=it.first();var e=it.next()
         while(e!=java.text.BreakIterator.DONE) { out+=text.substring(s,e);s=e;e=it.next() };return out }
@@ -203,7 +203,7 @@ private fun avatarRtlRun(text:String):Boolean { var i=0
 private fun avatarLength(l:AWCSkeletonLength,em:Double)=l.points+l.em*em+l.rem*16+l.fraction*em+l.ch*em*.5
 
 /**
- * md-avatar: image → initials → slot → person icon, with the source tonal palette, sizes
+ * awc-avatar: image → initials → slot → person icon, with the source tonal palette, sizes
  * (presets, density, custom CSS lengths), hooks, parts, outline, physical corner shapes,
  * mdLoad/mdError and role="img" with the derived label (hidden from accessibility otherwise).
  */
@@ -302,9 +302,9 @@ internal fun NativeAvatar(p:Props,emit:EventSink,content:Slot?) {
                         fontFeatureSettings="tnum",platformStyle=PlatformTextStyle(includeFontPadding=false)),tracking,labelFont*dens,labelMetrics,rtl) { initialsBounds=it }
                 } }
             else->{
-                // Default slot: each authored child is centred in the icon box (`::slotted(*:not(md-badge))`,
+                // Default slot: each authored child is centred in the icon box (`::slotted(*:not(awc-badge))`,
                 // font-size = icon size, line-height 1, so slotted text sits on that line box's baseline);
-                // a slotted md-badge sizes itself and is anchored on the host's physical top-right corner by
+                // a slotted awc-badge sizes itself and is anchored on the host's physical top-right corner by
                 // its own placement, inside the host's overflow clip. The person icon is the slot's fallback
                 // content: it shows only while nothing is slotted (a content lambda that emits nothing counts
                 // as an empty slot).

@@ -75,7 +75,7 @@ import kotlin.math.roundToInt
     }
 }
 
-/** The sixteen public md-bottom-sheet hooks (`--md-bottom-sheet-*`); size fractions resolve against the viewport. */
+/** The sixteen public awc-bottom-sheet hooks (`--md-bottom-sheet-*`); size fractions resolve against the viewport. */
 @Immutable data class AWCBottomSheetAppearance(
     val containerColor: String? = null, val containerShape: AWCBottomSheetShape? = null, val contentColor: String? = null, val headlineColor: String? = null,
     val scrimColor: String? = null, val dragHandleColor: String? = null, val dividerColor: String? = null, val iconColor: String? = null,
@@ -103,7 +103,7 @@ import kotlin.math.roundToInt
         o.detachedMargin ?: detachedMargin, o.contentPaddingInline ?: contentPaddingInline)
 }
 
-/** The eleven md-bottom-sheet parts (`::part(...)`). */
+/** The eleven awc-bottom-sheet parts (`::part(...)`). */
 enum class AWCBottomSheetPart(val source: String) {
     Scrim("scrim"), Container("container"), DragHandle("drag-handle"), DragHandleIndicator("drag-handle-indicator"), Header("header"), Headline("headline"),
     Close("close"), DividerTop("divider-top"), DividerBottom("divider-bottom"), Content("content"), Actions("actions")
@@ -111,14 +111,14 @@ enum class AWCBottomSheetPart(val source: String) {
 internal val LocalAWCBottomSheetAppearance = staticCompositionLocalOf { AWCBottomSheetAppearance() }
 internal val LocalAWCBottomSheetTargets = staticCompositionLocalOf<Map<String, AWCBottomSheetAppearance>> { emptyMap() }
 internal val LocalAWCBottomSheetParts = staticCompositionLocalOf<Map<String, AWCModalPartAppearance>> { emptyMap() }
-/** md-bottom-sheet hooks for every sheet below, or only the sheet whose `id` property is [id]. */
+/** awc-bottom-sheet hooks for every sheet below, or only the sheet whose `id` property is [id]. */
 @Composable fun AWCBottomSheetAppearanceScope(appearance: AWCBottomSheetAppearance, id: String? = null, content: @Composable () -> Unit) {
     val value = appearance.normalized()
     if (id == null) CompositionLocalProvider(LocalAWCBottomSheetAppearance provides LocalAWCBottomSheetAppearance.current.merge(value), content = content)
     else { val t = LocalAWCBottomSheetTargets.current
         CompositionLocalProvider(LocalAWCBottomSheetTargets provides t + (id to (t[id] ?: AWCBottomSheetAppearance()).merge(value)), content = content) }
 }
-/** Style one md-bottom-sheet part (`::part(name)`) for every sheet below, or only [id]. */
+/** Style one awc-bottom-sheet part (`::part(name)`) for every sheet below, or only [id]. */
 @Composable fun AWCBottomSheetPartAppearanceScope(part: AWCBottomSheetPart, appearance: AWCModalPartAppearance, id: String? = null, content: @Composable () -> Unit) {
     val key = if (id == null) part.source else "$id|${part.source}"
     val parts = LocalAWCBottomSheetParts.current
@@ -134,7 +134,7 @@ internal val LocalAWCBottomSheetParts = staticCompositionLocalOf<Map<String, AWC
     fun close() = closeAction()
 }
 internal val LocalAWCBottomSheetController = staticCompositionLocalOf<AWCBottomSheetController?> { null }
-/** Binds [controller] to the md-bottom-sheet rendered directly below. */
+/** Binds [controller] to the awc-bottom-sheet rendered directly below. */
 @Composable fun AWCBottomSheetControllerScope(controller: AWCBottomSheetController, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCBottomSheetController provides controller, content = content)
 
@@ -177,7 +177,7 @@ internal class NativeBottomSheetState(id: String) {
 }
 
 /**
- * md-bottom-sheet: standard (anchored, top corners rounded) and detached (16 dp margins, all corners, elevation 3),
+ * awc-bottom-sheet: standard (anchored, top corners rounded) and detached (16 dp margins, all corners, elevation 3),
  * both modal in the nearest [AWCModalScope]. Events: mdOpen/mdClose on every open change; Escape/back (always), an
  * enabled scrim, the fallback close and a handle drag released beyond 100 dp emit mdCancel then mdClose; `close()`
  * emits mdClose only. Payloads are null.
@@ -311,7 +311,7 @@ private fun SheetShell(m: AWCBottomSheetModel, s: NativeBottomSheetState, sessio
             "focus" to if (s.closeFocused) "close-button" else if (s.containerFocused) "container" else "", "containerRing" to (s.containerFocused && s.containerRing)) }
         SideEffect { inspector(m.p.str("id"), values) }
     }
-    Box(Modifier.fillMaxSize().then(if (layer == 1) Modifier.inspectAWCNode(inspection, "", "md-bottom-sheet") else Modifier)) {
+    Box(Modifier.fillMaxSize().then(if (layer == 1) Modifier.inspectAWCNode(inspection, "", "awc-bottom-sheet") else Modifier)) {
         val scrimColor = part(AWCBottomSheetPart.Scrim).background?.let { awcColor(it, Color.Transparent) } ?: a.scrimColor?.let { awcColor(it, Color.Transparent) } ?: Color(0f, 0f, 0f, .32f)
         if (layer == 0) Box(Modifier.fillMaxSize().drawBehind { drawRect(scrimColor.copy(alpha = scrimColor.alpha * opacity.toFloat())) }
             .then(if (open) Modifier.pointerInput(m.scrimDismissible) {
@@ -492,7 +492,7 @@ private fun SheetHeader(m: AWCBottomSheetModel, s: NativeBottomSheetState, a: AW
                 .onFocusChanged { s.closeFocused = it.hasFocus }) {
                 if (slots.registered("close")) slots.Render("close")
                 else AWCIconButtonAppearanceScope(AWCIconButtonAppearance(iconColor = a.iconColor ?: tokens["--md-sys-color-on-surface-variant"], iconSize = iconSize, width = iconBox, height = iconBox)) {
-                    AWCComponent("md-icon-button", mapOf("icon" to "close", "variant" to "standard", "aria-label" to "Close bottom sheet"), onEvent = { n, _ -> if (n == "mdClick") dismiss() })
+                    AWCComponent("awc-icon-button", mapOf("icon" to "close", "variant" to "standard", "aria-label" to "Close bottom sheet"), onEvent = { n, _ -> if (n == "mdClick") dismiss() })
                 }
             }
         }.map { it.measure(loose) }
@@ -580,10 +580,10 @@ private fun SheetActions(slots: ModalSlots, p: AWCModalPartAppearance, local: Do
 
 /**
  * The parity renderer presents in the nearest [AWCModalScope] (viewport, owner stack, focus trap, key routing). Outside
- * one, `md-bottom-sheet` keeps the previous presentation (platform dialog window, preview capture), so hosts that have not
+ * one, `awc-bottom-sheet` keeps the previous presentation (platform dialog window, preview capture), so hosts that have not
  * installed a modal scope are unchanged.
  */
 @Composable
 internal fun NativeBottomSheet(p: Props, onEvent: EventSink, slot: Slot?) {
-    if (LocalAWCModalSession.current != null) NativeBottomSheetRenderer(p, onEvent, slot) else OverlayComponent("md-bottom-sheet", p, onEvent, slot)
+    if (LocalAWCModalSession.current != null) NativeBottomSheetRenderer(p, onEvent, slot) else OverlayComponent("awc-bottom-sheet", p, onEvent, slot)
 }

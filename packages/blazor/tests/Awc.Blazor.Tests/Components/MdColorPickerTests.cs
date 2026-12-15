@@ -31,8 +31,8 @@ public sealed class MdColorPickerTests : BunitContext
         var picker = Render<MdColorPicker>(p => p.Add(x => x.Value, "#12AB3480"));
         picker.WaitForAssertion(() => Assert.Equal(new AwcUiStrings().Slow, picker.Find("[data-awc-catalog-status][role=status]").TextContent));
         Assert.Null(typeof(MdColorPicker).GetCustomAttribute<ExperimentalAttribute>());
-        Assert.Equal("md-color-picker", Assert.IsType<AwcCatalogPrerenderRequest>(Assert.Single(port.Requests)).Tag);
-        Assert.NotNull(picker.Find("awc-shell > md-color-picker[data-awc-catalog-pending]"));
+        Assert.Equal("awc-color-picker", Assert.IsType<AwcCatalogPrerenderRequest>(Assert.Single(port.Requests)).Tag);
+        Assert.NotNull(picker.Find("awc-shell > awc-color-picker[data-awc-catalog-pending]"));
         Assert.False(picker.Find("awc-shell").HasAttribute("data-awc-attach"));
         Assert.DoesNotContain("#12AB3480", picker.Markup);
     }
@@ -68,7 +68,7 @@ public sealed class MdColorPickerTests : BunitContext
         Assert.Empty(presentation.GetProperty("attributes").EnumerateObject());
         Assert.Equal(new[] { "#126A7080", "#ABCDEF" }, presentation.GetProperty("properties")
             .GetProperty("presets").EnumerateArray().Select(preset => preset.GetString()));
-        Assert.Equal("md-color-picker", picker.Find("awc-shell").GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-color-picker", picker.Find("awc-shell").GetAttribute("data-awc-kind"));
         Assert.Empty(values);
 
         await Receive(peer, new NotificationMessage("mdInput", Json("""{"detail":{"value":"#010203"}}""")));

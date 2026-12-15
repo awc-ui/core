@@ -16,11 +16,11 @@ const t = useT();
 </script>
 
 <template>
-  <md-chip
+  <awc-chip
     variant="assist"
     :appearance="appearance"
     :color="color"
     :icon="icon"
     :label="t(labelKey)"
-  ></md-chip>
+  ></awc-chip>
 </template>

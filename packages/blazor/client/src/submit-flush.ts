@@ -7,7 +7,7 @@ import { createSubmitReplay } from "./submit-replay";
 import type { SubmitPreparation } from "./text-field-events";
 
 const featureKey = Symbol.for("awc.blazor.submit-flush.v1");
-const candidates = 'awc-shell[data-awc-mode="shell"]:is([data-awc-kind="md-text-field"],[data-awc-kind="md-checkbox"],[data-awc-kind="md-radio"],[data-awc-kind="md-time-picker"],[data-awc-kind="md-color-picker"],[data-awc-kind="md-transfer-list"],[data-awc-kind="md-date-picker"],[data-awc-kind="md-select"],[data-awc-kind="md-autocomplete"],[data-awc-kind="md-search"],[data-awc-kind="md-otp-field"],[data-awc-kind="md-rating"],[data-awc-kind="md-number-field"],[data-awc-kind="md-slider"],[data-awc-kind="md-switch"],[data-awc-kind="md-segmented-button-set"],[data-awc-kind="md-multi-select"])';
+const candidates = 'awc-shell[data-awc-mode="shell"]:is([data-awc-kind="awc-text-field"],[data-awc-kind="awc-checkbox"],[data-awc-kind="awc-radio"],[data-awc-kind="awc-time-picker"],[data-awc-kind="awc-color-picker"],[data-awc-kind="awc-transfer-list"],[data-awc-kind="awc-date-picker"],[data-awc-kind="awc-select"],[data-awc-kind="awc-autocomplete"],[data-awc-kind="awc-search"],[data-awc-kind="awc-otp-field"],[data-awc-kind="awc-rating"],[data-awc-kind="awc-number-field"],[data-awc-kind="awc-slider"],[data-awc-kind="awc-switch"],[data-awc-kind="awc-segmented-button-set"],[data-awc-kind="awc-multi-select"])';
 const pollMs = 32;
 
 export interface SubmitParticipant {

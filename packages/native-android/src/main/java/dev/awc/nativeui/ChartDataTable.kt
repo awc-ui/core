@@ -29,7 +29,7 @@ import dev.awc.nativeui.charts.chartNormalizeSeriesX
  * The chart's data for TalkBack — the Web's visually hidden screen-reader table (a11y.ts `buildDataTableHtml`, named by the
  * chart label): a header row (the x column — the x axis label, else `tableLabels.x`, or `tableLabels.index` without x data
  * (X / #); one column per series, an unlabelled one `tableLabels.series` (Series)) and one row per category with its row
- * header; md-pie-chart: Category / Value / Share (`tableLabels.category` / `value` / `share`). md-bar-chart declares no
+ * header; awc-pie-chart: Category / Value / Share (`tableLabels.category` / `value` / `share`). awc-bar-chart declares no
  * `tableLabels` and keeps the defaults. Values print as the Web's: the consumer's value formatter, else the locale default
  * (`toLocaleString`), `—` for no value; shares with up to one decimal and `%`.
  */
@@ -65,7 +65,7 @@ fun chartDataTable(kind: ChartKind, pr: ChartProps, formatters: ChartFormatters)
     fun label(k: String) = if (kind == ChartKind.BAR) null else chartTableLabel(pr, k)
     val series = awcList(pr.obj("series")); val xAxis = awcMap(pr.obj("xAxis"))
     val axisData = (xAxis["data"] as? List<*>)?.mapNotNull { chartAxisValue(it) } ?: awcList(xAxis["data"]).mapNotNull { chartAxisValue(it) }
-    // md-line-chart reads the merged axis (point data adds its x values); the others their x axis data.
+    // awc-line-chart reads the merged axis (point data adds its x values); the others their x axis data.
     val merged = if (kind == ChartKind.LINE) chartNormalizeSeriesX(series.map { awcList(awcMap(it)["data"]) }, axisData.takeIf { it.isNotEmpty() },
         ChartScaleType.of(xAxis["scale"] as? String) ?: ChartScaleType.CATEGORY) else null
     val xs: List<ChartAxisValue> = merged?.xValues ?: axisData

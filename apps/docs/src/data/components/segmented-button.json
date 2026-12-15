@@ -1,9 +1,9 @@
 {
-  "tag": "md-segmented-button",
+  "tag": "awc-segmented-button",
   "title": "Segmented Button",
   "slug": "segmented-button",
   "category": "Actions",
-  "subComponentOf": "md-segmented-button-set",
+  "subComponentOf": "awc-segmented-button-set",
   "storyId": "actions-segmented-button--playground",
   "props": [
     {
@@ -177,7 +177,7 @@
     }
   ],
   "dependencies": [
-    "md-ripple"
+    "awc-ripple"
   ],
   "dataTypes": [],
   "callableProps": [],

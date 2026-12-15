@@ -25,7 +25,7 @@ const draft = ref('');
 /*
  * `mdInput` THROUGH THE `v-awc` DIRECTIVE, NOT `@input`.
  *
- * Vue's `@input` binds the NATIVE input event, and `md-text-field` reports
+ * Vue's `@input` binds the NATIVE input event, and `awc-text-field` reports
  * through a custom `mdInput` whose detail IS the bare string. The two never
  * meet: the draft stays empty, the Post button stays soft-disabled, and nothing
  * throws. The directive is this build's own answer to the same problem the
@@ -73,7 +73,7 @@ function post() {
            textarea for its label to float into and 8px below, which on a
            one-row box puts the label near the bottom of a 60px control under a
            strip of nothing. -->
-      <md-text-field
+      <awc-text-field
         v-awc="{ on: draftListeners }"
         variant="outlined"
         :label="t('community.action.comment')"
@@ -82,14 +82,14 @@ function post() {
         rows="1"
         full-width
       />
-      <md-button
+      <awc-button
         variant="filled"
         icon="send"
         :soft-disabled="draft.trim() === '' || undefined"
         @click="post"
       >
         {{ t('community.action.post') }}
-      </md-button>
+      </awc-button>
     </div>
   </div>
 </template>

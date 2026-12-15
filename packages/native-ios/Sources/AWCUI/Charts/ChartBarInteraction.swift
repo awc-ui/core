@@ -1,6 +1,6 @@
 import Foundation
 
-// The interaction half of md-bar-chart: bar-chart.ts (BarChartEngine hover / polar spotlight / dwell tooltip /
+// The interaction half of awc-bar-chart: bar-chart.ts (BarChartEngine hover / polar spotlight / dwell tooltip /
 // bar click / legend self-toggle / hover re-resolve on render) plus the host (keyboard cursor and bar activation,
 // live region, zoom window, drag band, pan, event payloads). Lockstep port of ChartBarInteraction.kt.
 
@@ -86,7 +86,7 @@ final class AWCChartBarInteraction: AWCChartPlotInteraction {
     private var lastPointer = (0.0, 0.0)
     private var grab: AWCBarGrab? = nil
     private var lastClick: (Double, Double, Double)? = nil
-    /// A zoom / pan re-render snaps to the new window rather than following (md-bar-chart applyEngine(snap)).
+    /// A zoom / pan re-render snaps to the new window rather than following (awc-bar-chart applyEngine(snap)).
     var zoomRenderPending = false
 
     var zoomInside: Bool { !polar && (zoom == "inside" || zoom == "both") }

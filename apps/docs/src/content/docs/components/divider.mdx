@@ -18,7 +18,7 @@ for this library, **no `density` prop**.
 <ComponentDemo
   html={`<div style="inline-size: 340px; background: var(--md-sys-color-surface); border-radius: 12px; overflow: hidden;">
   <div style="padding: 16px;">Item above the divider</div>
-  <md-divider></md-divider>
+  <awc-divider></awc-divider>
   <div style="padding: 16px;">Item below the divider</div>
 </div>`}
   label="Live preview"
@@ -27,7 +27,7 @@ for this library, **no `density` prop**.
 
 ## Install
 
-<ComponentSetup tag="md-divider" example="" />
+<ComponentSetup tag="awc-divider" example="" />
 
 ## When to use
 
@@ -45,7 +45,7 @@ for this library, **no `density` prop**.
 | A decorative flourish | Nothing |
 | A container edge | The container's own border or elevation |
 | Every row of a list | Nothing — M3 warns against the clutter |
-| A progress track | [`md-progress-indicator`](/components/progress-indicator/) |
+| A progress track | [`awc-progress-indicator`](/components/progress-indicator/) |
 
 ## Insets
 
@@ -63,15 +63,15 @@ isn't 16px wide is a one-property override, not a new variant.
 <ComponentDemo
   html={`<div style="inline-size: 320px; background: var(--md-sys-color-surface); border-radius: 12px; overflow: hidden;">
   <div style="padding: 12px 16px;">Full-bleed (no attributes)</div>
-  <md-divider></md-divider>
+  <awc-divider></awc-divider>
   <div style="padding: 12px 16px;">Inset start</div>
-  <md-divider inset-start></md-divider>
+  <awc-divider inset-start></awc-divider>
   <div style="padding: 12px 16px;">Inset (both ends)</div>
-  <md-divider inset></md-divider>
+  <awc-divider inset></awc-divider>
   <div style="padding: 12px 16px;">Inset end</div>
-  <md-divider inset-end></md-divider>
+  <awc-divider inset-end></awc-divider>
   <div style="padding: 12px 16px;">Custom 72px start inset</div>
-  <md-divider inset-start style="--md-divider-inset-start: 72px;"></md-divider>
+  <awc-divider inset-start style="--md-divider-inset-start: 72px;"></awc-divider>
   <div style="padding: 12px 16px;">Last row</div>
 </div>`}
   label="Full-bleed, inset-start, inset, inset-end and a custom inset"
@@ -89,9 +89,9 @@ It has no intrinsic block size. In a flex row with the default
 <ComponentDemo
   html={`<div style="display: flex; align-items: stretch; block-size: 40px; gap: 16px; padding: 0 16px; background: var(--md-sys-color-surface); border-radius: 12px;">
   <span style="display: flex; align-items: center;">Draft</span>
-  <md-divider vertical></md-divider>
+  <awc-divider vertical></awc-divider>
   <span style="display: flex; align-items: center;">Edited 2m ago</span>
-  <md-divider vertical inset></md-divider>
+  <awc-divider vertical inset></awc-divider>
   <span style="display: flex; align-items: center;">3 comments</span>
 </div>`}
   label="Vertical separators — the parent supplies the height"
@@ -106,13 +106,13 @@ that the inset is pushed out to 56px so it lines up with the text, not with the
 icon.
 
 <ComponentDemo
-  html={`<md-list label="Mail" style="inline-size: 320px;">
-  <md-list-item type="button" headline="Inbox" leading-icon="inbox" trailing-supporting-text="24"></md-list-item>
-  <md-divider inset-start style="--md-divider-inset-start: 56px;"></md-divider>
-  <md-list-item type="button" headline="Sent" leading-icon="send"></md-list-item>
-  <md-divider></md-divider>
-  <md-list-item type="button" headline="Settings" leading-icon="settings"></md-list-item>
-</md-list>`}
+  html={`<awc-list label="Mail" style="inline-size: 320px;">
+  <awc-list-item type="button" headline="Inbox" leading-icon="inbox" trailing-supporting-text="24"></awc-list-item>
+  <awc-divider inset-start style="--md-divider-inset-start: 56px;"></awc-divider>
+  <awc-list-item type="button" headline="Sent" leading-icon="send"></awc-list-item>
+  <awc-divider></awc-divider>
+  <awc-list-item type="button" headline="Settings" leading-icon="settings"></awc-list-item>
+</awc-list>`}
   label="Inset for grouping, full-bleed for sections"
   storyId="containment-divider--in-a-list"
 />
@@ -122,7 +122,7 @@ icon.
 <ApiTable {...apiData} />
 
 :::note[No `density` prop]
-`md-divider` is one of the few components in the library without one. Size it
+`awc-divider` is one of the few components in the library without one. Size it
 with `--md-divider-thickness` and the two inset properties instead.
 :::
 
@@ -148,7 +148,7 @@ direction automatically. See [RTL](/behaviour/rtl/).
     <p style="margin: 0 0 6px; font: 500 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);">LTR — inset-start</p>
     <div style="background: var(--md-sys-color-surface-container-low); border-radius: 12px; overflow: hidden;">
       <div style="padding: 10px 16px;">Above</div>
-      <md-divider inset-start></md-divider>
+      <awc-divider inset-start></awc-divider>
       <div style="padding: 10px 16px;">Below</div>
     </div>
   </div>
@@ -156,7 +156,7 @@ direction automatically. See [RTL](/behaviour/rtl/).
     <p style="margin: 0 0 6px; font: 500 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);">RTL — the same inset-start, mirrored</p>
     <div style="background: var(--md-sys-color-surface-container-low); border-radius: 12px; overflow: hidden;">
       <div style="padding: 10px 16px;">فوق</div>
-      <md-divider inset-start></md-divider>
+      <awc-divider inset-start></awc-divider>
       <div style="padding: 10px 16px;">تحت</div>
     </div>
   </div>
@@ -185,9 +185,9 @@ covers narrow containers, where a 16px inset eats a larger share of the row.
 <ComponentDemo
   html={`<div style="inline-size: 320px; background: var(--md-sys-color-surface); border-radius: 12px; overflow: hidden;">
   <div style="padding: 12px 16px;">Default rule</div>
-  <md-divider></md-divider>
+  <awc-divider></awc-divider>
   <div style="padding: 12px 16px;">Thicker, primary-tinted</div>
-  <md-divider style="--md-divider-thickness: 3px; --md-divider-color: var(--md-sys-color-primary);"></md-divider>
+  <awc-divider style="--md-divider-thickness: 3px; --md-divider-color: var(--md-sys-color-primary);"></awc-divider>
   <div style="padding: 12px 16px;">Last row</div>
 </div>`}
   label="Themed instances"
@@ -203,7 +203,7 @@ but vanish. See the
 **CSS part** — `divider`.
 
 ```css
-md-divider::part(divider) {
+awc-divider::part(divider) {
   opacity: 0.6;
 }
 ```
@@ -211,13 +211,13 @@ md-divider::part(divider) {
 
 ## Related
 
-[`md-list`](/components/list/) ·
-[`md-list-item`](/components/list/#the-row--md-list-item) ·
-[`md-card`](/components/card/) ·
-[`md-menu`](/components/menu/) ·
-[`md-menu-item-group`](/components/menu/#md-menu-item-group) ·
-[`md-toolbar`](/components/toolbar/)
+[`awc-list`](/components/list/) ·
+[`awc-list-item`](/components/list/#the-row--md-list-item) ·
+[`awc-card`](/components/card/) ·
+[`awc-menu`](/components/menu/) ·
+[`awc-menu-item-group`](/components/menu/#awc-menu-item-group) ·
+[`awc-toolbar`](/components/toolbar/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-divider" />
+<LLMContext tag="awc-divider" />

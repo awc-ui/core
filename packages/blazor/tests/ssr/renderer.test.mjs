@@ -17,14 +17,14 @@ test('all three controls include real server-rendered shadow content and initial
   }
 });
 
-// F04: md-checkbox has no label property; the visible label names the
+// F04: awc-checkbox has no label property; the visible label names the
 // role="checkbox" host through aria-labelledby, serialized as an attribute.
 test('checkbox host references its visible label through aria-labelledby', async () => {
   const { html } = await renderControl({
     kind: 'checkbox', props: { id: 'notify', ariaLabelledby: 'notify-label', checked: false },
   });
-  const host = parseFragment(html).childNodes.find(node => node.tagName === 'md-checkbox');
-  assert.ok(host, 'md-checkbox host missing');
+  const host = parseFragment(html).childNodes.find(node => node.tagName === 'awc-checkbox');
+  assert.ok(host, 'awc-checkbox host missing');
   assert.deepEqual(host.attrs.find(attribute => attribute.name === 'aria-labelledby'),
     { name: 'aria-labelledby', value: 'notify-label' });
   assert.throws(() => validateRequest({ kind: 'checkbox', props: { ariaLabelledby: 'x" onfocus="bad' } }), TypeError);

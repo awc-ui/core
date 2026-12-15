@@ -25,12 +25,12 @@
 </script>
 
 {#if action}
-  <md-button
+  <awc-button
     on:mdClick={() => dispatch('toggle', !following)}
     variant={action.variant}
     {size}
     icon={action.icon ?? undefined}
   >
     {$t(action.labelKey)}
-  </md-button>
+  </awc-button>
 {/if}

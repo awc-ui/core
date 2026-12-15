@@ -4,9 +4,9 @@
  * Two jobs, deliberately in one file, because the second is only meaningful
  * next to the first.
  *
- * 1. DECLARATIVE SHADOW DOM. Nuxt renders the Vue tree to a string of `md-*`
+ * 1. DECLARATIVE SHADOW DOM. Nuxt renders the Vue tree to a string of `awc-*`
  *    tags. A custom element is only ever upgraded by a BROWSER, so what leaves
- *    a stock Nuxt server is `<md-card class="panel">…</md-card>` — an inert tag
+ *    a stock Nuxt server is `<awc-card class="panel">…</awc-card>` — an inert tag
  *    with no shadow root, and a first paint of unstyled text until Stencil's
  *    runtime arrives and builds every shadow root client-side.
  *    `@awc-ui/core/hydrate` takes that HTML string and gives it back with a
@@ -55,7 +55,7 @@
  *   them and client hydration walks a tree it does not recognise.
  * - `maxHydrateCount: 10_000` — the default is 300 and these screens go well
  *   past it (the counterparty and facility tables alone are hundreds of
- *   `md-table-cell`s). The limit is silent: components past it are left as
+ *   `awc-table-cell`s). The limit is silent: components past it are left as
  *   inert tags, so the page looks half server-rendered and nothing says why.
  * - `clientHydrateAnnotations: true` — Stencil writes `s-id`/`c-id` attributes
  *   and `<!--r.N-->` marker comments so its own runtime can ADOPT the shadow
@@ -111,8 +111,8 @@ const STENCIL_MARKER = /<!--[rt]\.[\d.]+-->/g;
  *    runtime does not recognise the declarative shadow root the parser already
  *    built, takes its cold path, and renders a SECOND copy of the component into
  *    the same shadow root. It does not replace the first. Measured on the
- *    overview screen: every `md-button` ended up with two `<a>` anchors and
- *    every `md-chip` with two labels, so the nav read "Overview" twice, 154px
+ *    overview screen: every `awc-button` ended up with two `<a>` anchors and
+ *    every `awc-chip` with two labels, so the nav read "Overview" twice, 154px
  *    wide where every other build in the vertical draws 118px, with two
  *    focusable anchors per button for a keyboard and two announcements for a
  *    screen reader. Nothing in this app's own harness looked, because none of
@@ -196,7 +196,7 @@ export default defineNitroPlugin((nitro) => {
 
     const body = html.body.join('');
     // Nothing to hydrate — a 404 page. Skip the parse rather than pay for it.
-    if (!body.includes('<md-')) return;
+    if (!body.includes('<awc-')) return;
 
     try {
       const { html: hydrated, diagnostics } = await renderToString(body, HYDRATE_OPTIONS);

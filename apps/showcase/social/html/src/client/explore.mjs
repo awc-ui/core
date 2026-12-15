@@ -29,7 +29,7 @@ export function enhanceExplore(root = document) {
 
   const tiles = [...grid.querySelectorAll('.explore-tile')];
   const facets = root.querySelector('.facet-row');
-  const search = root.querySelector('md-search');
+  const search = root.querySelector('awc-search');
   const counter = root.querySelector('.facet-foot [data-count-template]');
   const foot = root.querySelector('.facet-foot');
   const resetTemplate = root.querySelector('template.explore-reset-template');
@@ -95,7 +95,7 @@ export function enhanceExplore(root = document) {
   function clear() {
     topic = null;
     query = '';
-    for (const chip of facets?.querySelectorAll('md-chip[data-topic]') ?? []) {
+    for (const chip of facets?.querySelectorAll('awc-chip[data-topic]') ?? []) {
       chip.removeAttribute('selected');
     }
     if (search) search.value = '';
@@ -112,7 +112,7 @@ export function enhanceExplore(root = document) {
       /* A filter chip row is not a radio group, so the component will happily
          leave two selected. One topic at a time is the rule the four SPA builds
          hold in state; here it has to be enforced on the elements. */
-      for (const chip of facets.querySelectorAll('md-chip[data-topic]')) {
+      for (const chip of facets.querySelectorAll('awc-chip[data-topic]')) {
         if (chip !== event.target) chip.removeAttribute('selected');
       }
       topic = value;
@@ -122,8 +122,8 @@ export function enhanceExplore(root = document) {
     apply();
   });
 
-  /* `md-search` carries `{ value }` on every one of its events — unlike
-     `md-text-field`, whose `mdInput` detail IS the bare string. Two different
+  /* `awc-search` carries `{ value }` on every one of its events — unlike
+     `awc-text-field`, whose `mdInput` detail IS the bare string. Two different
      components, two different shapes; assuming one from the other has cost this
      repo two silent bugs. `mdSearch` rather than `mdInput` because it is
      debounced and distinct-until-changed. */

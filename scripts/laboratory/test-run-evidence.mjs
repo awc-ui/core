@@ -13,7 +13,7 @@ const within = (root, file) => file.startsWith(root + path.sep);
 
 export function evidenceDirectory(directory) {
   if (!relativePath(directory)) return null;
-  const match = /^(packages\/core\/coverage-(spec|e2e)|apps\/storybook\/coverage-stories|apps\/test-(react|vue|svelte|angular)\/coverage-native)(?:\/scopes\/(all|md-[a-z0-9]+(?:-[a-z0-9]+)*))?$/.exec(directory);
+  const match = /^(packages\/core\/coverage-(spec|e2e)|apps\/storybook\/coverage-stories|apps\/test-(react|vue|svelte|angular)\/coverage-native)(?:\/scopes\/(all|awc-[a-z0-9]+(?:-[a-z0-9]+)*))?$/.exec(directory);
   if (!match) return null;
   return { category: match[2] === 'spec' ? 'unit' : match[2] === 'e2e' || match[3] === 'angular' ? 'e2e' : 'component',
     framework: match[2] ? 'jest' : match[3] ? 'playwright' : 'vitest' };
@@ -102,7 +102,7 @@ export async function readTestRunEvidence(root, directory) {
       || !/^[a-f0-9-]{36}$/.test(value.runId || '') || !['running', 'completed'].includes(value.status)
       || !Number.isFinite(Date.parse(value.startedAt)) || value.status === 'completed' && (!Number.isFinite(Date.parse(value.completedAt)) || Date.parse(value.completedAt) < Date.parse(value.startedAt))
       || !Array.isArray(value.testFiles) || value.testFiles.some(file => !relativePath(file)) || !Array.isArray(value.tags)
-      || value.tags.some(tag => typeof tag !== 'string' || !/^md-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tag))
+      || value.tags.some(tag => typeof tag !== 'string' || !/^awc-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tag))
       || typeof value.label !== 'string' || typeof value.command !== 'string' || !Array.isArray(value.errors) || value.errors.some(error => typeof error !== 'string')
       || value.status === 'completed' && (!Number.isSafeInteger(value.exitCode) || value.exitCode < 0 || value.exitCode > 255 || typeof value.source?.stableDuringRun !== 'boolean')
       || !value.source?.files || Array.isArray(value.source.files) || Object.keys(value.source.files).length > 30000

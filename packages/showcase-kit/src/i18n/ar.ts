@@ -893,7 +893,7 @@ export const ar: Dictionary = {
   'wealth.proposal.trail.value': 'ينقل {value}، رسوم ربع سنوية {fee}',
   'wealth.proposal.currentStep': 'عند {name}',
 
-  /* ------------------------------------------------------ md-date-picker i18n */
+  /* ------------------------------------------------------ awc-date-picker i18n */
 
   'wealth.proposal.date.headline': 'اختر تاريخ الاجتماع',
   'wealth.proposal.date.selectDate': 'اختر تاريخًا',
@@ -914,7 +914,7 @@ export const ar: Dictionary = {
   'wealth.proposal.date.toggleText': 'التبديل إلى الكتابة',
   'wealth.proposal.date.yearGrid': 'السنة',
 
-  /* ------------------------------------------------------ md-time-picker i18n */
+  /* ------------------------------------------------------ awc-time-picker i18n */
 
   'wealth.proposal.time.headlineInput': 'اكتب وقت الاجتماع',
   'wealth.proposal.time.headlineDial': 'اختر وقت الاجتماع',

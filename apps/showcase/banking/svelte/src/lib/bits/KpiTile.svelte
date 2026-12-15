@@ -4,7 +4,7 @@
   The primary figure goes in the `value` SLOT (it is usually a `<Money>` or
   `<Percent>`, not a string); a plain string may use the `value` prop instead.
   `trailing` is a small node at the end of the foot row — a `<Count>` chip, a
-  dot. NOT a bare `md-badge`: a badge anchors absolutely against the nearest
+  dot. NOT a bare `awc-badge`: a badge anchors absolutely against the nearest
   positioned ancestor and translates itself past that ancestor's corner, so
   dropped in here it lands on the card's top-right corner and is sliced in half
   by the card's own `overflow: hidden`.
@@ -30,7 +30,7 @@
   export let color = 'primary';
 </script>
 
-<md-card variant="filled" full-width>
+<awc-card variant="filled" full-width>
   <div class="kpi">
     <p class="kpi__label">{label}</p>
     <p class="kpi__value"><slot name="value">{value ?? ''}</slot></p>
@@ -55,4 +55,4 @@
       </div>
     {/if}
   </div>
-</md-card>
+</awc-card>

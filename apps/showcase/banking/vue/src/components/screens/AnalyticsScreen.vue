@@ -89,7 +89,7 @@ const uncapped = uncappedCategories();
           figure is listed below anyway. The total goes in the hole.
         -->
         <Chart
-          tag="md-pie-chart"
+          tag="awc-pie-chart"
           class="chart-md"
           :data-prop="ring.map((slice) => ({ id: slice.id, label: t(slice.labelKey), value: slice.value }))"
           :value-formatter="(v) => t.formatCurrency(v ?? 0, { notation: 'compact' })"
@@ -110,7 +110,7 @@ const uncapped = uncappedCategories();
              different quantities, and a net bar hides a month where both
              doubled. -->
         <Chart
-          tag="md-bar-chart"
+          tag="awc-bar-chart"
           class="chart-md"
           :series="[
             { id: 'in', label: t('banking.kpi.income'), data: flow.map((p) => p.inEur) },
@@ -127,17 +127,17 @@ const uncapped = uncappedCategories();
 
     <Panel :title="t('banking.panel.budgets')" :subtitle="t('banking.common.thisMonth')">
       <template v-if="totals.budgetOverCount > 0" #actions>
-        <md-chip
+        <awc-chip
           variant="assist"
           appearance="outlined"
           color="error"
           :label="String(totals.budgetOverCount)"
           icon="warning"
-        ></md-chip>
+        ></awc-chip>
       </template>
 
       <div class="grid-2">
-        <md-card v-for="budget in budgets" :key="budget.category" variant="outlined" full-width class="surface-card">
+        <awc-card v-for="budget in budgets" :key="budget.category" variant="outlined" full-width class="surface-card">
           <div class="budget-row">
             <div class="budget-row__head">
               <StateChip
@@ -164,7 +164,7 @@ const uncapped = uncappedCategories();
               height="34px"
             />
           </div>
-        </md-card>
+        </awc-card>
       </div>
 
       <div v-if="uncapped.length > 0" class="row">
@@ -182,8 +182,8 @@ const uncapped = uncappedCategories();
     <Panel :title="t('banking.panel.byMerchant')">
       <template #actions><Count :value="merchants.length" /></template>
       <EmptyState v-if="merchants.length === 0" :message="t('banking.empty.transactions')" />
-      <md-list v-else :label="t('banking.panel.byMerchant')" interaction-mode="multi-action" list-style="segmented">
-        <md-list-item
+      <awc-list v-else :label="t('banking.panel.byMerchant')" interaction-mode="multi-action" list-style="segmented">
+        <awc-list-item
           v-for="merchant in merchants"
           :key="merchant.merchantId"
           :headline="merchant.name"
@@ -191,10 +191,10 @@ const uncapped = uncappedCategories();
           :supporting-text="t('banking.common.visits', { count: merchant.transactionCount })"
           lines="3"
         >
-          <span slot="leading"><md-avatar :initials="merchant.initials" size="small"></md-avatar></span>
+          <span slot="leading"><awc-avatar :initials="merchant.initials" size="small"></awc-avatar></span>
           <span slot="trailing"><Money :value="merchant.amountEur" /></span>
-        </md-list-item>
-      </md-list>
+        </awc-list-item>
+      </awc-list>
     </Panel>
   </Screen>
 </template>

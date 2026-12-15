@@ -2,14 +2,14 @@
 #nullable enable
 namespace Awc.Blazor.Prerendering;
 
-/// <summary>The prerender request of <c>MdButtonGroup</c> (<c>md-button-group</c>): its values when its prerender pass calls the port.</summary>
+/// <summary>The prerender request of <c>MdButtonGroup</c> (<c>awc-button-group</c>): its values when its prerender pass calls the port.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
 public sealed record MdButtonGroupPrerenderRequest : global::Awc.Blazor.Prerendering.AwcPrerenderRequest
 {
-    /// <summary>The Core tag, <c>md-button-group</c>.</summary>
-    public override string Tag => "md-button-group";
+    /// <summary>The Core tag, <c>awc-button-group</c>.</summary>
+    public override string Tag => "awc-button-group";
 
     /// <summary>The <see cref="global::Awc.Blazor.Components.MdButtonGroup.Density"/> parameter.</summary>
     public int Density { get; init; }

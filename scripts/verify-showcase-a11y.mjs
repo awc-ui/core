@@ -104,7 +104,7 @@ const EXPECTATIONS = {
     badgeScreen: '/',
     paginatedScreen: '/',
     /** The chart whose generated summary the locale check reads. */
-    summaryChart: 'md-area-chart',
+    summaryChart: 'awc-area-chart',
     /** This vertical's tables sort, so their labels take state from the table. */
     sortLabels: true,
     /** Column that repeats the row marker as a word. `null` = this vertical
@@ -141,12 +141,12 @@ const EXPECTATIONS = {
     sortLabels: true,
     /*
      * No badge-in-button anywhere in this vertical: the one badge sits on an
-     * `md-avatar` in the household header, and an avatar does not clip its
-     * corners the way `md-button` does. See the note on that block.
+     * `awc-avatar` in the household header, and an avatar does not clip its
+     * corners the way `awc-button` does. See the note on that block.
      */
     badgeScreen: null,
     /** The overview's performance curve is a line chart, not an area chart. */
-    summaryChart: 'md-line-chart',
+    summaryChart: 'awc-line-chart',
     /*
      * No second carrier to check. Credit-risk names the severity twice per row
      * — a dot leading the row and a chip in the severity column — so it
@@ -162,7 +162,7 @@ const EXPECTATIONS = {
      * NO SEVERITY MARKER IN THIS VERTICAL, and that is a decision rather than
      * an omission.
      *
-     * `md-status-dot` is positioned absolutely against its nearest positioned
+     * `awc-status-dot` is positioned absolutely against its nearest positioned
      * ancestor's bottom-end corner. In a statement row it landed across the
      * last two digits of the amount, and on a card row it had nothing to anchor
      * to at all. A transaction's state is carried by a word — the status chip
@@ -189,7 +189,7 @@ const EXPECTATIONS = {
     bookRows: null,
     pageRows: null,
     /** The home screen's balance curve. */
-    summaryChart: 'md-area-chart',
+    summaryChart: 'awc-area-chart',
     /** And no sortable table, so no sort label takes state from one. */
     sortLabels: false,
     /*
@@ -255,9 +255,9 @@ const EXPECTATIONS = {
     /*
      * NO BADGE-ON-A-BUTTON, so null — and this was `'/'` first, on the
      * assumption that the friend-request count was one. It is not: it rides on
-     * the Friends destination as `badge-value`, which `md-navigation-bar` and
-     * `md-navigation-rail-tab` place inside their own shadow roots. There is no
-     * `md-badge` slotted into an `md-button` anywhere in this vertical, which
+     * the Friends destination as `badge-value`, which `awc-navigation-bar` and
+     * `awc-navigation-rail-tab` place inside their own shadow roots. There is no
+     * `awc-badge` slotted into an `awc-button` anywhere in this vertical, which
      * is the single interaction this check exists to catch, and pointing it at
      * a screen without one reported a missing element as a defect — the exact
      * mistake the note above `social` warns about.
@@ -285,7 +285,7 @@ const EXPECTATIONS = {
     /** An album is the drill, and it renders the back affordance. */
     detailScreen: '/album/drift-season/',
     summaryChart: null,
-    /* No `md-badge` in an `md-button` anywhere: this app deliberately has no
+    /* No `awc-badge` in an `awc-button` anywhere: this app deliberately has no
        badge at all, because nothing in it is a count somebody else is blocked
        on. See the note in the React build's `Shell.tsx`. */
     badgeScreen: null,
@@ -458,8 +458,8 @@ for (const vertical of verticals) {
             frameworks: (dock?.getAttribute('frameworks') ?? '').split(',').sort(),
             dockLabel: dock?.getAttribute('label') ?? '',
             missingImages: [...document.querySelectorAll('.screen-body img')].filter(image => image.loading !== 'lazy' && (!image.complete || image.naturalWidth === 0)).length,
-            unnamedIcons: [...document.querySelectorAll('.shell md-icon-button')].filter(button => !(button.getAttribute('aria-label') || button.label || button.shadowRoot?.querySelector('button')?.getAttribute('aria-label'))).length,
-            hiddenDialogs: [...document.querySelectorAll('md-dialog')].filter(dialog => !dialog.open).length,
+            unnamedIcons: [...document.querySelectorAll('.shell awc-icon-button')].filter(button => !(button.getAttribute('aria-label') || button.label || button.shadowRoot?.querySelector('button')?.getAttribute('aria-label'))).length,
+            hiddenDialogs: [...document.querySelectorAll('awc-dialog')].filter(dialog => !dialog.open).length,
           };
         }, selector);
         ok(`${path} renders its intended screen`, probe.rendered && !!probe.heading && !/not found|isn't here/i.test(probe.heading), probe.heading);
@@ -483,10 +483,10 @@ for (const vertical of verticals) {
           await p.waitForFunction(id => document.querySelector(`[data-layer-tree] [data-layer="${id}"]`)?.getAttribute('aria-selected') === 'true', {}, id);
           ok('Enter selects a tree layer and exposes its geometry', await p.$('[data-inspector] [data-geometry="x"]') !== null);
           await p.click('[data-export]');
-          await p.waitForSelector('md-dialog[open] [data-export-dialog]');
-          ok('Export opens a named dialog with an actual download control', await p.evaluate(() => {const dialog=document.querySelector('md-dialog[open]');return !!dialog?.headline && !!dialog?.querySelector('[data-download]');}));
+          await p.waitForSelector('awc-dialog[open] [data-export-dialog]');
+          ok('Export opens a named dialog with an actual download control', await p.evaluate(() => {const dialog=document.querySelector('awc-dialog[open]');return !!dialog?.headline && !!dialog?.querySelector('[data-download]');}));
           await p.keyboard.press('Escape');
-          await p.waitForFunction(() => !document.querySelector('md-dialog[open]'));
+          await p.waitForFunction(() => !document.querySelector('awc-dialog[open]'));
           ok('Escape dismisses the export dialog', true);
           await p.click('[data-present]');
           await p.waitForSelector('[data-presentation] [data-artboard]');
@@ -515,12 +515,12 @@ for (const vertical of verticals) {
       const p = await load(`${L}/${expect.arabicLocale}/`);
       const probe = await p.evaluate((summaryChart) => {
         const area = summaryChart ? document.querySelector(summaryChart) : null;
-        const charts = [...document.querySelectorAll('md-bar-chart,md-line-chart,md-area-chart')];
+        const charts = [...document.querySelectorAll('awc-bar-chart,awc-line-chart,awc-area-chart')];
         const plotRegions = charts.map((c) => {
           const region = c.shadowRoot?.querySelector('[role="application"]');
           return region?.getAttribute('aria-label') ?? '(none)';
         });
-        const crumbs = document.querySelector('md-breadcrumbs');
+        const crumbs = document.querySelector('awc-breadcrumbs');
         return {
           areaLabel: area?.getAttribute('aria-label') ?? '(none)',
           plotRegions,
@@ -561,7 +561,7 @@ for (const vertical of verticals) {
     {
       const p = await load(`${L}/${expect.arabicLocale}${expect.detailScreen}`);
       const probe = await p.evaluate(() => {
-        const c = document.querySelector('md-breadcrumbs');
+        const c = document.querySelector('awc-breadcrumbs');
         return { label: c?.getAttribute('aria-label') ?? c?.getAttribute('label') ?? '(none)' };
       });
       console.log('\n[Arabic counterparty] breadcrumb landmark');
@@ -573,16 +573,16 @@ for (const vertical of verticals) {
   /* ---- badge no longer clipped by the button ---- */
   /*
    * Skipped entirely where `badgeScreen` is null, and that is not a hole: this
-   * tests one component INTERACTION — `md-badge` anchoring past the corner of an
-   * `md-button` that sets `overflow: hidden` — so a vertical that never puts a
+   * tests one component INTERACTION — `awc-badge` anchoring past the corner of an
+   * `awc-button` that sets `overflow: hidden` — so a vertical that never puts a
    * badge on a button has nothing here to get wrong. Wealth anchors its badge to
-   * an `md-avatar`, which does not clip, so it says null rather than pointing
+   * an `awc-avatar`, which does not clip, so it says null rather than pointing
    * this at a screen where the selector would simply find nothing and report a
    * missing element as a defect.
    */
   /*
-   * Run against EVERY build. `md-badge` anchors absolutely and translates itself
-   * past its host's corner, and `md-button` sets `overflow: hidden` with no
+   * Run against EVERY build. `awc-badge` anchors absolutely and translates itself
+   * past its host's corner, and `awc-button` sets `overflow: hidden` with no
    * accommodation — so a slotted badge is sliced in half. Each build had to solve
    * it the same way (badge outside the button, count moved into the button's
    * accessible name) and each could have missed it independently.
@@ -590,8 +590,8 @@ for (const vertical of verticals) {
   for (const framework of expect.badgeScreen ? builds : []) {
     const p = await load(`${url(framework)}${expect.badgeScreen}`);
     const probe = await p.evaluate(() => {
-      const badge = document.querySelector('md-badge');
-      const button = document.querySelector('.badge-anchor md-button');
+      const badge = document.querySelector('awc-badge');
+      const button = document.querySelector('.badge-anchor awc-button');
       if (!badge || !button) return { missing: true };
       const bo = badge.getBoundingClientRect();
       const bu = button.getBoundingClientRect();
@@ -622,7 +622,7 @@ for (const vertical of verticals) {
    * The dot used to sit inside the severity cell, immediately beside a chip
    * carrying the same word, and was deliberately UNLABELLED: naming both made a
    * screen reader announce the severity twice on every row, and an unlabelled
-   * `md-status-dot` correctly falls back to `role="presentation"` + `aria-hidden`.
+   * `awc-status-dot` correctly falls back to `role="presentation"` + `aria-hidden`.
    *
    * It now leads the row beside the obligor's name, at the other end of a
    * nine-column table. Nothing next to it says "high" any more, so the same
@@ -634,9 +634,9 @@ for (const vertical of verticals) {
   for (const framework of expect.listScreen ? builds : []) {
     const p = await load(`${url(framework)}${expect.listScreen}`);
     const probe = await p.evaluate((markerChipCell) => {
-      const row = document.querySelector('md-table-body md-table-row');
+      const row = document.querySelector('awc-table-body awc-table-row');
       const cells = [...(row?.children ?? [])];
-      const dot = cells[0]?.querySelector('md-status-dot');
+      const dot = cells[0]?.querySelector('awc-status-dot');
       const link = cells[0]?.querySelector('a.drill');
       // The severity cell is the fifth column; it should hold a chip and no dot.
       const severityCell = markerChipCell == null ? null : cells[markerChipCell];
@@ -648,7 +648,7 @@ for (const vertical of verticals) {
          * `label` is a prop declared without `reflect`, so whether an attribute
          * exists says only how the framework delivered it — Svelte binds it as a
          * property and writes none, and this read used to fail that build alone
-         * while its dot carried a perfectly good name. `md-status-dot` puts
+         * while its dot carried a perfectly good name. `awc-status-dot` puts
          * `role` and `aria-label` on its HOST from `this.label`, so the host's
          * `aria-label` is what a screen reader actually announces and is the
          * same in every build. The input is kept as a fallback for a dot that
@@ -658,10 +658,10 @@ for (const vertical of verticals) {
         dotHidden: dot?.getAttribute('aria-hidden'),
         dotBeforeLink:
           !!dot && !!link && !!(dot.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING),
-        severityCellHasChip: !!severityCell?.querySelector('md-chip'),
-        severityCellHasDot: !!severityCell?.querySelector('md-status-dot'),
+        severityCellHasChip: !!severityCell?.querySelector('awc-chip'),
+        severityCellHasDot: !!severityCell?.querySelector('awc-status-dot'),
         chipLabel: (() => {
-          const chip = severityCell?.querySelector('md-chip');
+          const chip = severityCell?.querySelector('awc-chip');
           return chip?.getAttribute('aria-label') ?? chip?.getAttribute('label') ?? chip?.label ?? null;
         })(),
       };
@@ -686,7 +686,7 @@ for (const vertical of verticals) {
   for (const framework of builds) {
     const p = await load(`${url(framework)}${expect.footerScreen}`);
     const probe = await p.evaluate(() => {
-      const foot = document.querySelector('md-table-foot md-table-row');
+      const foot = document.querySelector('awc-table-foot awc-table-row');
       if (!foot) return { noFooter: true };
       const first = foot.children[0];
       return { role: first?.getAttribute('role'), scope: first?.getAttribute('scope'), text: first?.textContent?.trim() };
@@ -711,11 +711,11 @@ for (const vertical of verticals) {
   for (const framework of expect.paginatedScreen ? hydrating : []) {
     const p = await load(`${url(framework)}${expect.paginatedScreen}`);
     const probe = await p.evaluate(() => {
-      const table = document.querySelector('md-table');
+      const table = document.querySelector('awc-table');
       return {
         rowCount: table?.getAttribute('row-count'),
         rowOffset: table?.getAttribute('row-offset'),
-        rendered: table?.querySelectorAll('md-table-body md-table-row').length ?? 0,
+        rendered: table?.querySelectorAll('awc-table-body awc-table-row').length ?? 0,
       };
     });
     console.log(`\n[${framework} overview] paginated table row positions`);
@@ -735,8 +735,8 @@ for (const vertical of verticals) {
   if (L) {
     const p = await load(`${L}/`);
     const probe = await p.evaluate(() => ({
-      sparklineLocale: document.querySelector('md-sparkline')?.hasAttribute('locale'),
-      sortLabelActive: [...document.querySelectorAll('md-table-sort-label')].filter((l) => l.hasAttribute('active')).length,
+      sparklineLocale: document.querySelector('awc-sparkline')?.hasAttribute('locale'),
+      sortLabelActive: [...document.querySelectorAll('awc-table-sort-label')].filter((l) => l.hasAttribute('active')).length,
     }));
     console.log('\n[overview] dead markup');
     /*
@@ -746,7 +746,7 @@ for (const vertical of verticals) {
      * literal `false` turned "this app has no sparklines" into a failure.
      */
     ok(
-      'md-sparkline no longer ships a locale attribute',
+      'awc-sparkline no longer ships a locale attribute',
       probe.sparklineLocale !== true,
       probe.sparklineLocale === undefined ? '(no sparkline on this screen)' : '',
     );
@@ -754,7 +754,7 @@ for (const vertical of verticals) {
     // Skipped where a vertical sorts nothing: an assertion that a screen with no
     // sortable table has no active sort label passes having tested nothing.
     if (expect.sortLabels) {
-      ok('sort labels get their state FROM the table', probe.sortLabelActive >= 1, `${probe.sortLabelActive} label(s) marked active by md-table`);
+      ok('sort labels get their state FROM the table', probe.sortLabelActive >= 1, `${probe.sortLabelActive} label(s) marked active by awc-table`);
     }
     await p.close();
   }

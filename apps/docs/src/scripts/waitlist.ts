@@ -98,7 +98,7 @@ function mountWaitlist(form: HTMLFormElement): () => void {
   )!;
   const submit = form.querySelector<FormButton>("[data-waitlist-submit]")!;
   const retry = form.querySelector<FormButton>("[data-waitlist-retry]")!;
-  const retryEvent = retry.localName === "md-button" ? "mdClick" : "click";
+  const retryEvent = retry.localName === "awc-button" ? "mdClick" : "click";
   const challenge = form.querySelector<HTMLElement>(
     "[data-waitlist-challenge]",
   )!;

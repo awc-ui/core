@@ -23,8 +23,8 @@ test('measure warm native and managed structural table costs', async ({ page }) 
   await page.goto('/md-table-data-experimental?bench=true');
   await expect(page.getByTestId('runtime')).toHaveText('Server');
   await page.locator('#mount-full').click();
-  await expect(page.locator('#bench-table md-table-body > md-table-row')).toHaveCount(25);
-  await expect(page.locator('awc-shell[data-awc-kind="md-table"][data-awc-ready~="attached"]')).toHaveCount(1);
+  await expect(page.locator('#bench-table awc-table-body > awc-table-row')).toHaveCount(25);
+  await expect(page.locator('awc-shell[data-awc-kind="awc-table"][data-awc-ready~="attached"]')).toHaveCount(1);
   await page.locator('#unmount-table').click();
   await expect(page.locator('#bench-table')).toHaveCount(0);
 
@@ -32,24 +32,24 @@ test('measure warm native and managed structural table costs', async ({ page }) 
     const startBytes = inboundBytes;
     const metric = await page.evaluate(async ({ mode, operation, count }) => {
       const mounted = () => document.querySelector(mode === 'native' ? '#raw-table' : '#bench-table');
-      const body = table => table?.querySelector(':scope > md-table-body');
+      const body = table => table?.querySelector(':scope > awc-table-body');
       const middleCell = table => body(table)?.children[Math.floor(count / 2)]?.children[1]?.textContent;
       const firstKey = table => body(table)?.firstElementChild?.getAttribute('data-awc-child-key');
       const before = operation === 'replace' ? middleCell(mounted()) : firstKey(mounted());
       function nativeTable() {
-        const node = document.createElement('md-table');
+        const node = document.createElement('awc-table');
         node.id = 'raw-table';
         node.setAttribute('columns', '3');
         node.setAttribute('striped', '');
         node.setAttribute('label', 'Native benchmark table');
         for (const [section, length] of [['head', 1], ['body', count], ['foot', 1]]) {
-          const group = document.createElement('md-table-' + section);
+          const group = document.createElement('awc-table-' + section);
           for (let index = 0; index < length; index++) {
-            const row = document.createElement('md-table-row');
+            const row = document.createElement('awc-table-row');
             row.setAttribute('data-awc-child-key', 'r-' + index);
             const content = section === 'head' ? ['Item', 'Status', 'Units'] : ['Record ' + index, 'Available', '42'];
             for (const [column, text] of content.entries()) {
-              const cell = document.createElement('md-table-cell');
+              const cell = document.createElement('awc-table-cell');
               cell.setAttribute('data-awc-child-key', 'c-' + column);
               if (section === 'head') {
                 cell.setAttribute('head', '');
@@ -91,7 +91,7 @@ test('measure warm native and managed structural table costs', async ({ page }) 
         requestAnimationFrame(frame);
       });
       return { elapsedMs: Math.round(performance.now() - start),
-        rows: body(mounted()).childElementCount, cells: body(mounted()).querySelectorAll('md-table-cell').length };
+        rows: body(mounted()).childElementCount, cells: body(mounted()).querySelectorAll('awc-table-cell').length };
     }, { mode, operation, count });
     const wire = inboundBytes - startBytes;
     const dom = operation === 'replace' ? undefined : await cdp.send('Memory.getDOMCounters');

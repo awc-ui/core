@@ -46,5 +46,5 @@ internal val LocalAWCSegmentedButtonSetState=staticCompositionLocalOf<AWCSegment
 
 /** Exact ordered source array for a scoped segmented-set change, including duplicate/empty values. */
 val AWCActionEvent.segmentedSelectionValues:List<String>?
-    get() = if(tag=="md-segmented-button-set" && name=="mdChange" && rawDetail is List<*> && rawDetail.all { it is String })
+    get() = if(tag=="awc-segmented-button-set" && name=="mdChange" && rawDetail is List<*> && rawDetail.all { it is String })
         rawDetail.map { it as String } else null

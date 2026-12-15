@@ -10,7 +10,7 @@ const hydrate = async (el: HTMLElement): Promise<HTMLElement> => {
 
 const meta: Meta = {
   title: 'Communication/Skeleton',
-  component: 'md-skeleton',
+  component: 'awc-skeleton',
   tags: ['autodocs'],
   parameters: {
     docs: { source: { language: 'html' } },
@@ -52,7 +52,7 @@ const labelStyle =
 export const Playground: Story = {
   render: (args) => html`
     <div style="width: 320px; height: 200px;">
-      <md-skeleton
+      <awc-skeleton
         variant=${args.variant}
         animation=${args.animation}
         lines=${args.lines}
@@ -60,7 +60,7 @@ export const Playground: Story = {
         height=${args.height || ''}
         ?full-width=${args.fullWidth}
         ?full-height=${args.fullHeight}
-      ></md-skeleton>
+      ></awc-skeleton>
     </div>
   `,
 };
@@ -71,23 +71,23 @@ export const AllVariants: Story = {
     <div style="display: grid; gap: 24px; width: 480px;">
       <div>
         <div style="${labelStyle}">Text (1 line)</div>
-        <md-skeleton></md-skeleton>
+        <awc-skeleton></awc-skeleton>
       </div>
       <div>
         <div style="${labelStyle}">Text (3 lines, last line tapered)</div>
-        <md-skeleton lines="3"></md-skeleton>
+        <awc-skeleton lines="3"></awc-skeleton>
       </div>
       <div>
         <div style="${labelStyle}">Rectangular (sharp corners)</div>
-        <md-skeleton variant="rectangular" height="100px"></md-skeleton>
+        <awc-skeleton variant="rectangular" height="100px"></awc-skeleton>
       </div>
       <div>
         <div style="${labelStyle}">Rounded (MD3 medium radius)</div>
-        <md-skeleton variant="rounded" height="100px"></md-skeleton>
+        <awc-skeleton variant="rounded" height="100px"></awc-skeleton>
       </div>
       <div>
         <div style="${labelStyle}">Circular</div>
-        <md-skeleton variant="circular" width="56px" height="56px"></md-skeleton>
+        <awc-skeleton variant="circular" width="56px" height="56px"></awc-skeleton>
       </div>
     </div>
   `,
@@ -98,7 +98,7 @@ export const AllVariants: Story = {
     // exposed as a polite status region. Match by position rather than
     // `:not([variant]):not([lines])` — reflected default props stamp
     // `variant="text"`/`lines="1"` onto the host once it hydrates.
-    const single = await q('md-skeleton');
+    const single = await q('awc-skeleton');
     await waitFor(() =>
       expect(single.shadowRoot!.querySelectorAll('.md-skeleton__line').length).toBe(1),
     );
@@ -109,7 +109,7 @@ export const AllVariants: Story = {
     expect(single.getAttribute('aria-label')).toBe('Loading');
 
     // Multi-line text: the last line is tapered and published as the "line-last" shadow part.
-    const para = await q('md-skeleton[lines="3"]');
+    const para = await q('awc-skeleton[lines="3"]');
     await waitFor(() =>
       expect(para.shadowRoot!.querySelectorAll('.md-skeleton__line').length).toBe(3),
     );
@@ -120,7 +120,7 @@ export const AllVariants: Story = {
     expect(lineEls[2].classList.contains('md-skeleton__line--tapered')).toBe(true);
 
     // Shape variants render a single shape span instead of text lines.
-    const rect = await q('md-skeleton[variant="rectangular"]');
+    const rect = await q('awc-skeleton[variant="rectangular"]');
     await waitFor(() =>
       expect(rect.shadowRoot!.querySelector('.md-skeleton__shape')).not.toBeNull(),
     );
@@ -130,7 +130,7 @@ export const AllVariants: Story = {
     expect(rect.shadowRoot!.querySelector('.md-skeleton__line')).toBeNull();
 
     // Circular: width/height flow into the private --_w / --_h host custom properties.
-    const circle = await q('md-skeleton[variant="circular"]');
+    const circle = await q('awc-skeleton[variant="circular"]');
     await waitFor(() => expect(circle.style.getPropertyValue('--_w')).toBe('56px'));
     expect(circle.style.getPropertyValue('--_h')).toBe('56px');
     expect(circle.shadowRoot!.querySelector('.md-skeleton__shape')).not.toBeNull();
@@ -216,15 +216,15 @@ export const Animations: Story = {
     <div style="display: grid; gap: 24px; width: 360px;">
       <div>
         <div style="${labelStyle}">Pulse (default)</div>
-        <md-skeleton variant="rounded" height="80px" animation="pulse"></md-skeleton>
+        <awc-skeleton variant="rounded" height="80px" animation="pulse"></awc-skeleton>
       </div>
       <div>
         <div style="${labelStyle}">Wave</div>
-        <md-skeleton variant="rounded" height="80px" animation="wave"></md-skeleton>
+        <awc-skeleton variant="rounded" height="80px" animation="wave"></awc-skeleton>
       </div>
       <div>
         <div style="${labelStyle}">None</div>
-        <md-skeleton variant="rounded" height="80px" animation="none"></md-skeleton>
+        <awc-skeleton variant="rounded" height="80px" animation="none"></awc-skeleton>
       </div>
     </div>
   `,
@@ -239,10 +239,10 @@ export const LoadingListItem: Story = {
           <div
             style="display: flex; gap: 12px; align-items: flex-start; padding: 16px; background: var(--md-sys-color-surface-container-low, #F7F2FA); border-radius: 16px;"
           >
-            <md-skeleton variant="circular" width="40px" height="40px"></md-skeleton>
+            <awc-skeleton variant="circular" width="40px" height="40px"></awc-skeleton>
             <div style="flex: 1;">
-              <md-skeleton width="50%" style="margin-bottom: 8px;"></md-skeleton>
-              <md-skeleton lines="2"></md-skeleton>
+              <awc-skeleton width="50%" style="margin-bottom: 8px;"></awc-skeleton>
+              <awc-skeleton lines="2"></awc-skeleton>
             </div>
           </div>
         `,
@@ -257,13 +257,13 @@ export const LoadingCard: Story = {
     <div
       style="width: 320px; padding: 16px; background: var(--md-sys-color-surface, #FFFBFE); border-radius: 16px; box-shadow: var(--md-sys-elevation-1, 0 1px 2px rgba(0,0,0,0.3));"
     >
-      <md-skeleton variant="rounded" height="160px"></md-skeleton>
+      <awc-skeleton variant="rounded" height="160px"></awc-skeleton>
       <div style="margin-top: 16px;">
-        <md-skeleton width="70%" style="margin-bottom: 8px;"></md-skeleton>
-        <md-skeleton lines="3"></md-skeleton>
+        <awc-skeleton width="70%" style="margin-bottom: 8px;"></awc-skeleton>
+        <awc-skeleton lines="3"></awc-skeleton>
         <div style="display: flex; gap: 8px; margin-top: 16px;">
-          <md-skeleton variant="rounded" width="80px" height="32px"></md-skeleton>
-          <md-skeleton variant="rounded" width="80px" height="32px"></md-skeleton>
+          <awc-skeleton variant="rounded" width="80px" height="32px"></awc-skeleton>
+          <awc-skeleton variant="rounded" width="80px" height="32px"></awc-skeleton>
         </div>
       </div>
     </div>
@@ -299,7 +299,7 @@ export const ResponsiveFullWidthHeight: Story = {
             border-radius: 12px;
           "
         >
-          <md-skeleton variant="rounded" animation="wave" full-width full-height></md-skeleton>
+          <awc-skeleton variant="rounded" animation="wave" full-width full-height></awc-skeleton>
         </div>
       </div>
 
@@ -321,9 +321,9 @@ export const ResponsiveFullWidthHeight: Story = {
           "
         >
           <div style="display: flex; gap: 12px; height: 100%;">
-            <md-skeleton variant="circular" full-height></md-skeleton>
-            <md-skeleton variant="rounded" full-width full-height style="flex: 1;"></md-skeleton>
-            <md-skeleton variant="rounded" full-height width="80px"></md-skeleton>
+            <awc-skeleton variant="circular" full-height></awc-skeleton>
+            <awc-skeleton variant="rounded" full-width full-height style="flex: 1;"></awc-skeleton>
+            <awc-skeleton variant="rounded" full-height width="80px"></awc-skeleton>
           </div>
         </div>
       </div>
@@ -349,8 +349,8 @@ export const ResponsiveFullWidthHeight: Story = {
               { length: 4 },
               () => html`
                 <div>
-                  <md-skeleton variant="rounded" full-width height="100px"></md-skeleton>
-                  <md-skeleton full-width lines="2" style="margin-top: 8px;"></md-skeleton>
+                  <awc-skeleton variant="rounded" full-width height="100px"></awc-skeleton>
+                  <awc-skeleton full-width lines="2" style="margin-top: 8px;"></awc-skeleton>
                 </div>
               `,
             )}
@@ -365,8 +365,8 @@ export const ResponsiveFullWidthHeight: Story = {
 export const RTL: Story = {
   render: () => html`
     <div dir="rtl" style="display: grid; gap: 16px; width: 360px;">
-      <md-skeleton lines="3"></md-skeleton>
-      <md-skeleton variant="rounded" height="80px"></md-skeleton>
+      <awc-skeleton lines="3"></awc-skeleton>
+      <awc-skeleton variant="rounded" height="80px"></awc-skeleton>
     </div>
   `,
 };
@@ -375,9 +375,9 @@ export const RTL: Story = {
 export const DarkTheme: Story = {
   render: () => html`
     <div style="display: grid; gap: 16px; width: 360px;">
-      <md-skeleton lines="3"></md-skeleton>
-      <md-skeleton variant="rounded" height="80px" animation="wave"></md-skeleton>
-      <md-skeleton variant="circular" width="48px" height="48px"></md-skeleton>
+      <awc-skeleton lines="3"></awc-skeleton>
+      <awc-skeleton variant="rounded" height="80px" animation="wave"></awc-skeleton>
+      <awc-skeleton variant="circular" width="48px" height="48px"></awc-skeleton>
     </div>
   `,
   decorators: [
@@ -408,11 +408,11 @@ export const CustomCSS: Story = {
     <div style="display: grid; gap: 16px; width: 360px;">
       <div>
         <div style="${labelStyle}">Branded (primary tint)</div>
-        <md-skeleton class="brand" lines="2"></md-skeleton>
+        <awc-skeleton class="brand" lines="2"></awc-skeleton>
       </div>
       <div>
         <div style="${labelStyle}">Danger tint</div>
-        <md-skeleton class="danger" variant="rounded" height="60px" animation="wave"></md-skeleton>
+        <awc-skeleton class="danger" variant="rounded" height="60px" animation="wave"></awc-skeleton>
       </div>
     </div>
   `,
@@ -423,12 +423,12 @@ export const Decorative: Story = {
   name: 'Decorative (announce=false)',
   render: () => html`
     <div style="display: grid; gap: 16px; width: 360px;">
-      <md-skeleton lines="2"></md-skeleton>
+      <awc-skeleton lines="2"></awc-skeleton>
     </div>
   `,
   play: async ({ canvasElement }) => {
     const el = (await hydrate(
-      canvasElement.querySelector('md-skeleton') as HTMLElement,
+      canvasElement.querySelector('awc-skeleton') as HTMLElement,
     )) as HTMLElement & { announce: boolean };
 
     // Announcing (the default): the skeleton is a live, polite status region.
@@ -457,7 +457,7 @@ export const ReducedMotion: Story = {
   name: 'Reduced Motion (forces animation → none)',
   render: () => html`
     <div style="display: grid; gap: 16px; width: 360px;">
-      <md-skeleton variant="rounded" height="80px" animation="pulse"></md-skeleton>
+      <awc-skeleton variant="rounded" height="80px" animation="pulse"></awc-skeleton>
     </div>
   `,
   play: async ({ canvasElement }) => {
@@ -481,7 +481,7 @@ export const ReducedMotion: Story = {
       const event = new MediaQueryListEvent('change', { matches, media: stub.media });
       listeners.forEach((cb) => cb(event));
     };
-    const probe = document.createElement('md-skeleton');
+    const probe = document.createElement('awc-skeleton');
 
     try {
       window.matchMedia = ((query: string) =>
@@ -495,7 +495,7 @@ export const ReducedMotion: Story = {
       probe.setAttribute('height', '80px');
       canvasElement.appendChild(probe);
 
-      await customElements.whenDefined('md-skeleton');
+      await customElements.whenDefined('awc-skeleton');
       const el = await hydrate(probe);
 
       // Motion allowed initially: the requested "pulse" class is applied, and the

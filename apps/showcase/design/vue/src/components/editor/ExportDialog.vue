@@ -152,10 +152,10 @@ const { document } = globalThis;
       </div>
     </div>
     <template #actions
-      ><md-button variant="text" @click="onClose">{{
+      ><awc-button variant="text" @click="onClose">{{
         t("Back to canvas")
-      }}</md-button
-      ><md-button
+      }}</awc-button
+      ><awc-button
         variant="filled"
         icon="download"
         @click="download"
@@ -164,7 +164,7 @@ const { document } = globalThis;
         ><template v-if="busy">{{ t("Preparing…") }}</template
         ><template v-else>{{
           t("Download {format}", { format: format.toUpperCase() })
-        }}</template></md-button
+        }}</template></awc-button
       ></template
     ></StudioDialog
   >

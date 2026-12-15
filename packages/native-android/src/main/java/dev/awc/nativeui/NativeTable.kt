@@ -47,7 +47,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-// md-table family (md-table.tsx and its ten sub-components) on Compose. The host composes rows and cells itself
+// awc-table family (awc-table.tsx and its ten sub-components) on Compose. The host composes rows and cells itself
 // (content(slot) lambdas), so the table owns a shared model: rows register, cells report their intrinsic widths,
 // the table solves the shared column tracks (AWCTableColumnSolver) and every row lays its cells on them.
 
@@ -96,7 +96,7 @@ internal val LocalAWCTableScrollController = staticCompositionLocalOf<AWCTableSc
 @Composable fun AWCTableScrollControllerScope(controller: AWCTableScrollController, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCTableScrollController provides controller, content = content)
 
-/** Native counterpart of md-table's methods (attach by node id with [AWCTableControllerScope]). */
+/** Native counterpart of awc-table's methods (attach by node id with [AWCTableControllerScope]). */
 class AWCTableController {
     internal var owner: NativeTableOwner? = null
     val isConnected get() = owner != null
@@ -110,10 +110,10 @@ class AWCTableController {
     fun pinColumn(column: Int, side: String): String? = owner?.pinColumn(column, side)
     fun setColumnVisibility(column: Int, visible: Boolean): Boolean = owner?.setColumnVisibility(column, visible) ?: true
     fun animateNextChange() { owner?.let { it.armedUntil = android.os.SystemClock.uptimeMillis() + 600 } }
-    /** md-table-row `toggle()` for the row with node id [row]. */
+    /** awc-table-row `toggle()` for the row with node id [row]. */
     fun toggleRow(row: String) { owner?.let { o -> o.rows.firstOrNull { it.id == row }?.let { o.toggle(it) } } }
 }
-/** Native counterpart of md-table-pagination's methods. */
+/** Native counterpart of awc-table-pagination's methods. */
 class AWCTablePaginationController {
     internal var go: (Int) -> Unit = {}; internal var rows: (Int) -> Unit = {}; internal var connected = false
     val isConnected get() = connected
@@ -189,10 +189,10 @@ internal fun LayoutCoordinates.tableBox(density: Density): AWCInspectionBounds {
     val o = positionInRoot(); val d = density.density
     return AWCInspectionBounds((o.x / d).toDouble(), (o.y / d).toDouble(), (size.width / d).toDouble(), (size.height / d).toDouble())
 }
-/** Parent data of an md-table-cell (attached by AWCComponent so its row's layout can read span / pin / checkbox). */
+/** Parent data of an awc-table-cell (attached by AWCComponent so its row's layout can read span / pin / checkbox). */
 @Stable internal class NativeTableCellData {
     var span by mutableIntStateOf(1); var sticky by mutableStateOf<String?>(null); var checkbox by mutableStateOf(false); var head by mutableStateOf(false)
-    /** Set by a slotted md-table-sort-label (frozen header floors measure its border box: +8 px). */
+    /** Set by a slotted awc-table-sort-label (frozen header floors measure its border box: +8 px). */
     var sortLabel by mutableStateOf(false)
     /** ORIGINAL column index (position in its row), set by the row layout: pinColumn / setColumnVisibility address it. */
     var column by mutableIntStateOf(-1)
@@ -204,7 +204,7 @@ internal val LocalNativeTableCellData = staticCompositionLocalOf<NativeTableCell
 @Stable internal class NativeTableRow(val key: Any) {
     var props by mutableStateOf<Props>(emptyMap())
     var group by mutableStateOf(NativeTableGroup.BODY)
-    /** The row's own `--md-table-*` declarations (they shadow md-table-row's :host rules, e.g. --md-table-cell-sticky-bg). */
+    /** The row's own `--md-table-*` declarations (they shadow awc-table-row's :host rules, e.g. --md-table-cell-sticky-bg). */
     var own = AWCTableVars()
     /** The row's box clipped by its scrollports, in root px (hover is re-hit-tested against it after a scroll). */
     var visible: androidx.compose.ui.geometry.Rect? = null
@@ -304,7 +304,7 @@ internal val LocalNativeTableCellData = staticCompositionLocalOf<NativeTableCell
     val effectiveSortOrder get() = sortOrder ?: props.str("sortOrder").takeIf { it == "asc" || it == "desc" } ?: "asc"
     fun state(): AWCTableSelectionState = AWCTableSelectionState.compute(rows.filter { it.group == NativeTableGroup.BODY }.map {
         AWCTableSelectableRow(it.key.toString(), it.value, isSelected(it), it.props.bool("disabled"), it.props.bool("selectable", true)) })
-    /** A row's `selected` changed (checkbox, keyboard, host property): md-table handles the row's event during its dispatch —
+    /** A row's `selected` changed (checkbox, keyboard, host property): awc-table handles the row's event during its dispatch —
      *  single mode first deselects the others (their events reach the page first), then mdSelectionChange — so the row's own
      *  mdRowSelectionChange arrives last. */
     fun setSelected(r: NativeTableRow, v: Boolean, alreadyApplied: Boolean = false) {
@@ -413,13 +413,13 @@ internal fun NativeTableOwner.axRowIndex(row: NativeTableRow): Int {
     val i = rows.indexOf(row); val heads = rows.count { it.group == NativeTableGroup.HEAD }; val rc = props.int("rowCount")
     return if (rc <= 0) i else when (row.group) { NativeTableGroup.HEAD -> row.groupIndex; NativeTableGroup.BODY -> heads + props.int("rowOffset") + row.groupIndex; NativeTableGroup.FOOT -> heads + rc + row.groupIndex }
 }
-/** Auto-wired selection checkbox: props overlay + mdChange handler for the md-checkbox inside a checkbox cell. */
+/** Auto-wired selection checkbox: props overlay + mdChange handler for the awc-checkbox inside a checkbox cell. */
 internal class NativeTableCheckboxControl(val props: Props, val onChange: (Boolean) -> Unit)
 internal val LocalNativeTableCheckbox = staticCompositionLocalOf<NativeTableCheckboxControl?> { null }
 /** Container context: surface for pinned cells, vibrant overrides, bottom bar, frozen body max height, toolbar link. */
 internal class NativeTableContainerContext(val surface: String, val vibrant: Boolean, val hasBottomBar: Boolean, val bodyMaxHeight: Double?,
                                            val selectionCount: MutableState<Int?>, val frozenChild: MutableState<Boolean>,
-                                           /** md-table-container arms its table's FLIP when pagination events pass (mdMotionArm). */
+                                           /** awc-table-container arms its table's FLIP when pagination events pass (mdMotionArm). */
                                            val armTable: Array<(() -> Unit)?> = arrayOfNulls(1))
 internal val LocalNativeTableContainer = staticCompositionLocalOf<NativeTableContainerContext?> { null }
 
@@ -432,14 +432,14 @@ internal fun tableTextStyle(size: Double, line: Double, weight: Int, tracking: D
 
 @Composable internal fun NativeTableFamily(tag: String, p: Props, onEvent: EventSink, content: Slot?, cell: NativeTableCellData?) {
     when (tag) {
-        "md-table" -> NativeTable(p, onEvent, content)
-        "md-table-container" -> NativeTableContainer(p, onEvent, content)
-        "md-table-head", "md-table-body", "md-table-foot" -> if (LocalNativeTableOwner.current == null) StandaloneTable(tag, p, onEvent, content) else NativeTableRowGroup(tag, content)
-        "md-table-row" -> NativeTableRowView(p, onEvent, content)
-        "md-table-cell" -> CompositionLocalProvider(LocalNativeTableCellData provides cell) { NativeTableCellView(p, onEvent, content) }
-        "md-table-sort-label" -> NativeTableSortLabel(p, onEvent, content)
-        "md-table-expand-toggle" -> NativeTableExpandToggle(p, onEvent)
-        "md-table-pagination" -> NativeTablePagination(p, onEvent, content)
+        "awc-table" -> NativeTable(p, onEvent, content)
+        "awc-table-container" -> NativeTableContainer(p, onEvent, content)
+        "awc-table-head", "awc-table-body", "awc-table-foot" -> if (LocalNativeTableOwner.current == null) StandaloneTable(tag, p, onEvent, content) else NativeTableRowGroup(tag, content)
+        "awc-table-row" -> NativeTableRowView(p, onEvent, content)
+        "awc-table-cell" -> CompositionLocalProvider(LocalNativeTableCellData provides cell) { NativeTableCellView(p, onEvent, content) }
+        "awc-table-sort-label" -> NativeTableSortLabel(p, onEvent, content)
+        "awc-table-expand-toggle" -> NativeTableExpandToggle(p, onEvent)
+        "awc-table-pagination" -> NativeTablePagination(p, onEvent, content)
         else -> NativeTableToolbar(p, onEvent, content)
     }
 }
@@ -448,7 +448,7 @@ internal fun tableTextStyle(size: Double, line: Double, weight: Int, tracking: D
     Box(modifier.onSizeChanged { onPresence(it.width > 0 && it.height > 0) }) { content() }
 }
 
-// MARK: md-table
+// MARK: awc-table
 
 @Composable internal fun NativeTable(p: Props, onEvent: EventSink, content: Slot?) {
     val owner = remember { NativeTableOwner() }
@@ -557,7 +557,7 @@ internal fun tableTextStyle(size: Double, line: Double, weight: Int, tracking: D
         }
     }
     val label = p.str("label").ifEmpty { p.str("caption") }.ifEmpty { "Data table" }
-    // keep-height (md-table.tsx componentDidLoad): two animation frames after the first layout the table is floored at that height.
+    // keep-height (awc-table.tsx componentDidLoad): two animation frames after the first layout the table is floored at that height.
     val keepHeight = p.bool("keepHeight", true)
     LaunchedEffect(owner) { withFrameNanos { }; withFrameNanos { }; if (owner.heightFloor == null && owner.lastHeight > 1) owner.heightFloor = owner.lastHeight }
     // Hover follows content scrolled under a resting pointer (Chrome re-hit-tests after the scroll's layout).
@@ -584,7 +584,7 @@ internal fun tableTextStyle(size: Double, line: Double, weight: Int, tracking: D
                     BasicText(p.str("caption"), Modifier.fillMaxWidth().tablePartSurface(cap).padding(cap.paddingOr(PaddingValues(horizontal = m.padInline.dp, vertical = 12.dp), rtl))
                         .then(if (cap.fontSize != null) Modifier.tableLineBox(20.0) else Modifier).clearAndSetSemantics { },
                         style = tableTextStyle(cap.sizeOver(14.0), 20.0, cap.weightOver(500), cap.trackingOver(0.1), cap.colorOver(owner.palette.color("on-surface-variant")))) }
-                // The source moves a frozen table's md-table-head into its internal "head" slot (and back): a head group
+                // The source moves a frozen table's awc-table-head into its internal "head" slot (and back): a head group
                 // authored in that slot is the table's head in either mode.
                 if (frozen) NativeTableFrozen(owner, p, fh, fv, container?.bodyMaxHeight) {
                     NativeTableGridArea(owner, p, skeleton) { content?.invoke("head"); content?.invoke("") }
@@ -602,7 +602,7 @@ internal fun tableTextStyle(size: Double, line: Double, weight: Int, tracking: D
                 if (!loader && !legacy) Box(Modifier.padding(top = m.headHeight.dp).fillMaxWidth().tablePartBox(tablePart(AWCTablePart.Progress, p.str("id")), rtl)) {
                     // The table's reduced-motion / forced-colours environment reaches the nested indicator.
                     AWCAccessibilityAppearanceScope(reducedMotion = LocalAWCTableReducedMotion.current, forcedColors = if (forced) true else null) {
-                        AWCComponent("md-progress-indicator", mapOf("variant" to "linear", "indeterminate" to true, "ariaLabel" to "Loading")) } }
+                        AWCComponent("awc-progress-indicator", mapOf("variant" to "linear", "indeterminate" to true, "ariaLabel" to "Loading")) } }
                 // The scrim follows the progress line in the source's DOM order, so it dims the line too.
                 if (!loader && !legacy) Box(Modifier.padding(top = m.headHeight.dp).fillMaxSize().background(tableMix(owner.palette.hex("surface"), 0.55, null)))
             }
@@ -714,7 +714,7 @@ internal fun tableTextStyle(size: Double, line: Double, weight: Int, tracking: D
                 fun smooth(target: Float) { scope.launch { v.animateScrollTo(target.roundToInt().coerceIn(0, v.maxValue), tween(150, easing = CubicBezierEasing(0.42f, 0f, 0.58f, 1f))) } }
                 val mod = e.isCtrlPressed || e.isMetaPressed
                 when (e.key) {
-                    // md-table.tsx onBodyKeyDown: ArrowRight is dx = isRtl ? -48 : 48 on scrollLeft — 48 toward the inline end either way.
+                    // awc-table.tsx onBodyKeyDown: ArrowRight is dx = isRtl ? -48 : 48 on scrollLeft — 48 toward the inline end either way.
                     Key.DirectionRight -> { if (h.maxValue <= 0) return@onKeyEvent false; h.dispatchRawDelta(step); true }
                     Key.DirectionLeft -> { if (h.maxValue <= 0) return@onKeyEvent false; h.dispatchRawDelta(-step); true }
                     Key.MoveHome -> { if (mod) h.dispatchRawDelta(-h.value.toFloat()) else if (!e.isShiftPressed) smooth(0f); true }
@@ -751,16 +751,16 @@ internal fun tableTextStyle(size: Double, line: Double, weight: Int, tracking: D
 }
 
 @Composable internal fun NativeTableRowGroup(tag: String, content: Slot?) {
-    val group = when (tag) { "md-table-head" -> NativeTableGroup.HEAD; "md-table-foot" -> NativeTableGroup.FOOT; else -> NativeTableGroup.BODY }
+    val group = when (tag) { "awc-table-head" -> NativeTableGroup.HEAD; "awc-table-foot" -> NativeTableGroup.FOOT; else -> NativeTableGroup.BODY }
     CompositionLocalProvider(LocalNativeTableGroup provides group) {
         Column(Modifier.fillMaxWidth().zIndex(when (group) { NativeTableGroup.HEAD -> 2f; NativeTableGroup.FOOT -> 1f; else -> 0f })
             .then(if (group == NativeTableGroup.HEAD) NativeTableNoFocusScroll else Modifier)) { content?.invoke("") } }
 }
 
-// MARK: md-table-row
+// MARK: awc-table-row
 
 @Composable internal fun NativeTableRowView(p: Props, onEvent: EventSink, content: Slot?) {
-    val owner = LocalNativeTableOwner.current ?: run { StandaloneTable("md-table-row", p, onEvent, content); return }
+    val owner = LocalNativeTableOwner.current ?: run { StandaloneTable("awc-table-row", p, onEvent, content); return }
     val group = LocalNativeTableGroup.current
     val row = remember { NativeTableRow(Any()) }
     AWCTableTrace.hit("row.compose"); if (AWCTableTrace.on && row.props != p) AWCTableTrace.hit("row.write.props")
@@ -817,7 +817,7 @@ internal fun tableTextStyle(size: Double, line: Double, weight: Int, tracking: D
     val inspection = LocalAWCTableInspection.current
     val headFirst = group == NativeTableGroup.HEAD && rows.firstOrNull { it.group == NativeTableGroup.HEAD } === row
     val floorsOn = owner.props.bool("frozenHeader") && headFirst
-    // FLIP (md-table.tsx armMotion → captureFlip): a body row that moved (or appeared) right after a sort / page event jumps back
+    // FLIP (awc-table.tsx armMotion → captureFlip): a body row that moved (or appeared) right after a sort / page event jumps back
     // to its old box (or -8 dp, transparent) at once; the table plays the staggered glide next frame.
     val flip = row.flip
     val lastY = remember { floatArrayOf(Float.NaN) }
@@ -841,7 +841,7 @@ internal fun tableTextStyle(size: Double, line: Double, weight: Int, tracking: D
                 owner.requestFlip()
             } else if (armed && kotlin.math.abs(y - lastY[0]) > 2f) {
                 // (A placement that moves the row by 2 px or less is not a move (tb-contract: the rows below the first shift by 1 px about 130-260 ms in, when its height settles): re-arming would restart the running glide from its
-                // current offset, with the spring's slow start, and bend the curve — md-table-container tb-contract [0] at about 170 ms.)
+                // current offset, with the spring's slow start, and bend the curve — awc-table-container tb-contract [0] at about 170 ms.)
                 val from = lastY[0] - y + flip.value
                 row.pendingDy = from
                 scope.launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) { flip.snapTo(from) }
@@ -876,7 +876,7 @@ internal fun tableTextStyle(size: Double, line: Double, weight: Int, tracking: D
             .focusProperties { canFocus = true }
             .focusRequester(rowFocus)
             .onFocusChanged { focused = it.isFocused; inspection?.metrics?.set("focus:" + row.id, it.isFocused) }
-            // Only the row's own keys (md-table-row handleKeyDown ignores events from the controls inside it).
+            // Only the row's own keys (awc-table-row handleKeyDown ignores events from the controls inside it).
             .onPreviewKeyEvent { e -> if (focused && e.type == KeyEventType.KeyDown && (e.key == Key.Enter || e.key == Key.NumPadEnter || e.key == Key.Spacebar)) {
                 onEvent("mdRowClick", mapOf("value" to row.identity, "row" to row.id)); true } else false }
             .clickable(interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null) {
@@ -1018,18 +1018,18 @@ internal val NativeTablePresentational: Props = mapOf("awcTablePresentational" t
     // The wrappers are presentational: no table semantics around a lone part, as on the Web.
     NativeTable(NativeTablePresentational, onEvent) { slot -> if (slot.isEmpty()) {
         when (tag) {
-            "md-table-row" -> CompositionLocalProvider(LocalNativeTableGroup provides NativeTableGroup.BODY) { NativeTableRowView(p, onEvent, content) }
+            "awc-table-row" -> CompositionLocalProvider(LocalNativeTableGroup provides NativeTableGroup.BODY) { NativeTableRowView(p, onEvent, content) }
             // A lone row group is the table's row group (its rows, not one cell holding them).
-            "md-table-head", "md-table-body", "md-table-foot" -> NativeTableRowGroup(tag, content)
+            "awc-table-head", "awc-table-body", "awc-table-foot" -> NativeTableRowGroup(tag, content)
             else -> NativeTableRowView(NativeTablePresentational, onEvent) { s -> if (s.isEmpty()) Box(Modifier.layoutId(NativeTableCellData.of(p))) { NativeTableCellView(p, onEvent, content) } }
         }
     } }
 }
 
-// MARK: md-table-cell
+// MARK: awc-table-cell
 
 @Composable internal fun NativeTableCellView(p: Props, onEvent: EventSink, content: Slot?) {
-    val owner = LocalNativeTableOwner.current ?: run { StandaloneTable("md-table-cell", p, onEvent, content); return }
+    val owner = LocalNativeTableOwner.current ?: run { StandaloneTable("awc-table-cell", p, onEvent, content); return }
     AWCTableTrace.hit("cell.compose")
     val row = LocalNativeTableRow.current
     val group = row?.group ?: NativeTableGroup.BODY
@@ -1072,9 +1072,9 @@ internal val NativeTablePresentational: Props = mapOf("awcTablePresentational" t
         NativeTableGroup.FOOT -> owner.footBg
         NativeTableGroup.BODY -> if (selected) owner.selectedBg else if (owner.props.bool("striped") && (row?.groupIndex ?: 0) % 2 == 1) tableMix(pal.hex("on-surface"), 0.04, owner.surface).hex() else owner.surface
     }
-    // md-table-row stamps --md-table-cell-sticky-bg per state on its host; the row's or the cell's own declaration wins.
+    // awc-table-row stamps --md-table-cell-sticky-bg per state on its host; the row's or the cell's own declaration wins.
     val stickyOwn = if (owner.forced) null else (row?.own ?: AWCTableVars()).merging(own).color("--md-table-cell-sticky-bg")
-    // The sticky hover mix reads the row's --md-table-row-hover-color (md-table-row.css).
+    // The sticky hover mix reads the row's --md-table-row-hover-color (awc-table-row.css).
     val rowHover = if (owner.forced) owner.hoverColor else (owner.vars.merging(row?.own ?: AWCTableVars()).color("--md-table-row-hover-color") ?: owner.hoverColor)
     val stickyTarget = stickyOwn?.let { tableColor(it) } ?: if (hovered) tableMix(rowHover, 0.08, stickyBase) else tableColor(stickyBase)
     // --md-table-cell-sticky-transition (head / foot rows set 0s; default 150 ms on the effects curve).
@@ -1139,7 +1139,7 @@ internal val NativeTablePresentational: Props = mapOf("awcTablePresentational" t
     }
 }
 
-// MARK: md-table-sort-label
+// MARK: awc-table-sort-label
 
 @Composable internal fun NativeTableSortLabel(p: Props, onEvent: EventSink, content: Slot?) {
     val owner = LocalNativeTableOwner.current
@@ -1189,7 +1189,7 @@ internal val NativeTablePresentational: Props = mapOf("awcTablePresentational" t
         if (disabled || column.isEmpty()) return
         if (AWCTableTrace.activations) android.util.Log.w("AWCTable", "DIAG sort-label activate $column", Throwable())
         val def = if (p.str("defaultOrder") == "desc") "desc" else "asc"
-        // md-table stops mdSortRequest at its boundary and answers with mdSortChange; a label alone lets it bubble.
+        // awc-table stops mdSortRequest at its boundary and answers with mdSortChange; a label alone lets it bubble.
         if (owner != null) owner.requestSort(column, def) else onEvent("mdSortRequest", mapOf("column" to column, "defaultOrder" to def))
     }
     val arrow: @Composable () -> Unit = {
@@ -1235,7 +1235,7 @@ internal val NativeTablePresentational: Props = mapOf("awcTablePresentational" t
     }
 }
 
-// MARK: md-table-expand-toggle
+// MARK: awc-table-expand-toggle
 
 @Composable internal fun NativeTableExpandToggle(p: Props, onEvent: EventSink) {
     val owner = LocalNativeTableOwner.current; val row = LocalNativeTableRow.current
@@ -1251,7 +1251,7 @@ internal val NativeTablePresentational: Props = mapOf("awcTablePresentational" t
     Box(Modifier.pointerInput(Unit) { awaitPointerEventScope { while (true) { val e = awaitPointerEvent(PointerEventPass.Initial)
             if (e.type == PointerEventType.Press || e.type == PointerEventType.Release) lastPointer[0] = android.os.SystemClock.uptimeMillis() } } }
         .graphicsLayer { owner?.motion?.record("caret:" + p.str("id"), (if (rtl) (180f - rotation) / 90f else rotation / 90f).toDouble()); scaleX = if (rtl) -1f else 1f; rotationZ = if (rtl) -rotation else rotation }) {
-        AWCComponent("md-icon-button", mapOf("size" to "xs", "icon" to p.str("icon").ifEmpty { "chevron_right" }, "aria-label" to p.str("buttonLabel", "Expand row"), "id" to p.str("id") + "-button",
+        AWCComponent("awc-icon-button", mapOf("size" to "xs", "icon" to p.str("icon").ifEmpty { "chevron_right" }, "aria-label" to p.str("buttonLabel", "Expand row"), "id" to p.str("id") + "-button",
                 "aria-expanded" to expanded.toString()),
             // Pointer: the toggle's click handler opens the row before the inner button's mdClick reaches the page;
             // keyboard: the button's key handler emits mdClick first.
@@ -1261,7 +1261,7 @@ internal val NativeTablePresentational: Props = mapOf("awcTablePresentational" t
     }
 }
 
-// MARK: md-table-container, toolbar, pagination
+// MARK: awc-table-container, toolbar, pagination
 
 @Composable internal fun NativeTableContainer(p: Props, onEvent: EventSink, content: Slot?) {
     var hasBottom by remember { mutableStateOf(false) }
@@ -1445,7 +1445,7 @@ internal fun Modifier.awcTableShadow(css: String?, shape: androidx.compose.ui.gr
             val rppInspection = LocalAWCTableInspection.current; val rppDensity = LocalDensity.current
             Box(Modifier.onGloballyPositioned { c -> rppInspection?.metrics?.set("pagination.rpp", c.tableBox(rppDensity).let { listOf(it.x, it.y, it.width, it.height) }) }
                 .tablePartBox(rppSelectPart, rtl).size((vars.length("--md-table-pagination-select-width") ?: max(56.0, 80 + selectDensity * 4)).dp, (56 + selectDensity * 4).dp)) {
-                AWCComponent("md-select", mapOf("options" to options.map { mapOf("value" to it.first.toString(), "label" to it.second) }, "value" to model.rowsPerPage.toString(),
+                AWCComponent("awc-select", mapOf("options" to options.map { mapOf("value" to it.first.toString(), "label" to it.second) }, "value" to model.rowsPerPage.toString(),
                     "density" to selectDensity, "disabled" to disabled, "placement" to "top-start", "ariaLabel" to p.str("labelRowsPerPage", "Rows per page:")),
                     // Internal select / buttons' events stop at the pagination (onInternalChrome).
                     onEvent = { name, detail -> if (name !in setOf("mdChange", "mdClick", "mdOpen", "mdClose")) onEvent(name, detail)
@@ -1461,7 +1461,7 @@ internal fun Modifier.awcTableShadow(css: String?, shape: androidx.compose.ui.gr
                 @Composable fun nav(icon: String, label: String, off: Boolean, action: () -> Unit) =
                     Box(Modifier.tablePartBox((buttonParts[icon] ?: AWCTablePartStyle()).let { if (it.cornerRadius == null) it.copy(cornerRadius = 999.0) else it }, rtl)) {
                     Box(Modifier.graphicsLayer { scaleX = if (rtl) -1f else 1f }) {
-                    AWCComponent("md-icon-button", mapOf("size" to "sm", "icon" to icon, "aria-label" to label, "disabled" to off), onEvent = { n, d -> if (n !in setOf("mdChange", "mdClick", "mdOpen", "mdClose")) onEvent(n, d); if (n == "mdClick") action() }) } }
+                    AWCComponent("awc-icon-button", mapOf("size" to "sm", "icon" to icon, "aria-label" to label, "disabled" to off), onEvent = { n, d -> if (n !in setOf("mdChange", "mdClick", "mdOpen", "mdClose")) onEvent(n, d); if (n == "mdClick") action() }) } }
                 if (p.bool("showFirstLast")) nav("first_page", p.str("labelFirstPage", "First page"), disabled || model.clampedPage == 0) { go(0) }
                 nav("chevron_left", p.str("labelPreviousPage", "Previous page"), disabled || model.clampedPage == 0) { go(model.clampedPage - 1) }
                 nav("chevron_right", p.str("labelNextPage", "Next page"), disabled || model.clampedPage >= model.lastPage) { go(model.clampedPage + 1) }

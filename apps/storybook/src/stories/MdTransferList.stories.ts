@@ -7,7 +7,7 @@ import { t } from '../i18n';
  *  shadow roots, so interactions address the real internals directly. */
 type TlEl = HTMLElement & { value: string[] };
 const getTl = async (canvasElement: HTMLElement): Promise<TlEl> => {
-  const tl = canvasElement.querySelector('md-transfer-list') as TlEl;
+  const tl = canvasElement.querySelector('awc-transfer-list') as TlEl;
   await waitFor(() => expect(tl.classList.contains('hydrated')).toBe(true));
   return tl;
 };
@@ -22,7 +22,7 @@ const rowByLabel = (tl: TlEl, side: 'source' | 'target', label: string) =>
 const countOf = (tl: TlEl, side: 'source' | 'target') =>
   columnOf(tl, side).querySelector('.md-transfer-list__count')!.textContent?.trim();
 const moverOf = (tl: TlEl, label: string) =>
-  tl.shadowRoot!.querySelector(`md-icon-button[aria-label="${label}"]`) as HTMLElement;
+  tl.shadowRoot!.querySelector(`awc-icon-button[aria-label="${label}"]`) as HTMLElement;
 const key = (target: Element, k: string) =>
   target.dispatchEvent(
     new KeyboardEvent('keydown', { key: k, bubbles: true, composed: true, cancelable: true }),
@@ -55,7 +55,7 @@ const skills = Array.from({ length: 14 }, (_, i) => ({
 
 const meta: Meta = {
   title: 'Selection/Transfer List',
-  component: 'md-transfer-list',
+  component: 'awc-transfer-list',
   tags: ['autodocs'],
   parameters: { docs: { source: { language: 'html' } } },
   argTypes: {
@@ -80,7 +80,7 @@ type Story = StoryObj;
 
 export const Playground: Story = {
   render: (args) => html`
-    <md-transfer-list
+    <awc-transfer-list
       ?searchable=${args.searchable}
       ?show-select-all=${args.showSelectAll}
       ?single-step-only=${args.singleStepOnly}
@@ -89,13 +89,13 @@ export const Playground: Story = {
       target-title=${args.targetTitle}
       .items=${roles}
       .value=${['editor', 'guest']}
-    ></md-transfer-list>
+    ></awc-transfer-list>
   `,
 };
 
 export const Basic: Story = {
   render: (_args, { globals }) => html`
-    <md-transfer-list source-title=${t(globals.locale, 'transfer.available')} target-title=${t(globals.locale, 'transfer.assigned')} .items=${roles}></md-transfer-list>
+    <awc-transfer-list source-title=${t(globals.locale, 'transfer.available')} target-title=${t(globals.locale, 'transfer.assigned')} .items=${roles}></awc-transfer-list>
   `,
   /** The core check → move → move-back flow, scripted (see the Interactions panel). */
   play: async ({ canvasElement, step }) => {
@@ -173,7 +173,7 @@ export const Basic: Story = {
 
 export const SingleStepOnly: Story = {
   render: (_args, { globals }) => html`
-    <md-transfer-list single-step-only source-title=${t(globals.locale, 'transfer.skills')} target-title=${t(globals.locale, 'transfer.selected')} .items=${skills}></md-transfer-list>
+    <awc-transfer-list single-step-only source-title=${t(globals.locale, 'transfer.skills')} target-title=${t(globals.locale, 'transfer.selected')} .items=${skills}></awc-transfer-list>
   `,
   /** With only single-step movers, one item crosses per action — value, counts
    *  and the mdMove payload all track the single transfer. */
@@ -228,7 +228,7 @@ export const SingleStepOnly: Story = {
 
 export const Disabled: Story = {
   render: () => html`
-    <md-transfer-list disabled .items=${roles} .value=${['editor']}></md-transfer-list>
+    <awc-transfer-list disabled .items=${roles} .value=${['editor']}></awc-transfer-list>
   `,
   /** Guard: a disabled control neither checks rows nor transfers — the movers
    *  are disabled and clicking them mutates nothing and emits no events. */
@@ -296,12 +296,12 @@ export const Accessibility: Story = {
     },
   },
   render: (_args, { globals }) => html`
-    <md-transfer-list
+    <awc-transfer-list
       source-title=${t(globals.locale, 'transfer.available-roles')}
       target-title=${t(globals.locale, 'transfer.assigned-roles')}
       .items=${roles}
       .value=${['editor']}
-    ></md-transfer-list>
+    ></awc-transfer-list>
     <details style="font: 13px/1.6 system-ui; opacity: 0.85; margin-top: 20px; max-inline-size: 620px;">
       <summary>Keyboard &amp; AT contract</summary>
       <ul style="line-height: 1.9;">
@@ -309,7 +309,7 @@ export const Accessibility: Story = {
         <li><b>Space / Enter</b> on a row — toggles its check; state is exposed as <code>aria-selected</code>.</li>
         <li>Each list is <code>role="listbox"</code> + <code>aria-multiselectable</code>, named by its column title.</li>
         <li>The row checkbox is decorative (<code>inert</code>) — the row itself is the option, so no nested interactive control.</li>
-        <li>Select-all is a tri-state <code>md-checkbox</code> (checked / indeterminate) scoped to the <em>visible</em> (filtered) rows.</li>
+        <li>Select-all is a tri-state <code>awc-checkbox</code> (checked / indeterminate) scoped to the <em>visible</em> (filtered) rows.</li>
         <li>Movers act on rows that are checked <em>and</em> visible; their names come from <code>move-right-label</code> etc. (localisable).</li>
         <li>Disabled rows: <code>aria-disabled</code>, unfocusable, never moved — even by "move all".</li>
         <li>Disabled control: lists stay keyboard-scrollable (<code>tabindex="0"</code> on the scroll region).</li>
@@ -323,7 +323,7 @@ export const Accessibility: Story = {
 export const RTL: Story = {
   render: () => html`
     <div dir="rtl">
-      <md-transfer-list
+      <awc-transfer-list
         source-title="متاح"
         target-title="مُعيَّن"
         source-search-placeholder="ابحث في المتاح"
@@ -342,7 +342,7 @@ export const RTL: Story = {
           { value: 'guest', label: 'زائر', description: 'قراءة فقط' },
         ]}
         .value=${['editor']}
-      ></md-transfer-list>
+      ></awc-transfer-list>
     </div>
   `,
 };
@@ -355,7 +355,7 @@ export const RTL: Story = {
 export const Responsive: Story = {
   parameters: { viewport: { defaultViewport: 'mobile1' } },
   render: (_args, { globals }) => html`
-    <md-transfer-list source-title=${t(globals.locale, 'transfer.available')} target-title=${t(globals.locale, 'transfer.assigned')} .items=${roles} .value=${['guest']}></md-transfer-list>
+    <awc-transfer-list source-title=${t(globals.locale, 'transfer.available')} target-title=${t(globals.locale, 'transfer.assigned')} .items=${roles} .value=${['guest']}></awc-transfer-list>
   `,
 };
 
@@ -363,7 +363,7 @@ export const Responsive: Story = {
  *  the Icon-customization story; Arabic (RTL) in the RTL story. */
 export const Localization: Story = {
   render: () => html`
-    <md-transfer-list
+    <awc-transfer-list
       source-title="利用可能"
       target-title="割り当て済み"
       source-search-placeholder="利用可能を検索"
@@ -382,7 +382,7 @@ export const Localization: Story = {
         { value: 'guest', label: 'ゲスト', description: '閲覧のみ' },
       ]}
       .value=${['author']}
-    ></md-transfer-list>
+    ></awc-transfer-list>
   `,
 };
 
@@ -395,7 +395,7 @@ export const DarkTheme: Story = {
     `,
   ],
   render: (_args, { globals }) => html`
-    <md-transfer-list source-title=${t(globals.locale, 'transfer.available')} target-title=${t(globals.locale, 'transfer.assigned')} .items=${roles}></md-transfer-list>
+    <awc-transfer-list source-title=${t(globals.locale, 'transfer.available')} target-title=${t(globals.locale, 'transfer.assigned')} .items=${roles}></awc-transfer-list>
   `,
 };
 
@@ -413,7 +413,7 @@ export const IconCustomization: Story = {
         <p style="font:600 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin:0 0 8px;">
           Custom mover + search + empty icons, count template
         </p>
-        <md-transfer-list
+        <awc-transfer-list
           move-right-icon="arrow_forward"
           move-left-icon="arrow_back"
           move-all-right-icon="fast_forward"
@@ -425,13 +425,13 @@ export const IconCustomization: Story = {
           source-title=${t(globals.locale, 'transfer.backlog')}
           target-title=${t(globals.locale, 'transfer.sprint')}
           .items=${roles}
-        ></md-transfer-list>
+        ></awc-transfer-list>
       </div>
       <div>
         <p style="font:600 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin:0 0 8px;">
           No search icon (<code>search-icon=""</code>), localised German labels
         </p>
-        <md-transfer-list
+        <awc-transfer-list
           search-icon=""
           empty-icon="folder_open"
           empty-text="Keine Einträge"
@@ -446,7 +446,7 @@ export const IconCustomization: Story = {
           move-all-left-label="Alle entfernen"
           .items=${roles}
           .value=${['editor']}
-        ></md-transfer-list>
+        ></awc-transfer-list>
       </div>
     </div>
   `,
@@ -464,18 +464,18 @@ export const Sizing: Story = {
         <p style="font:600 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin:0 0 8px;">
           Fixed via vars — <code>--md-transfer-list-width: 720px; --md-transfer-list-height: 460px</code>
         </p>
-        <md-transfer-list
+        <awc-transfer-list
           style="--md-transfer-list-width: 720px; --md-transfer-list-height: 460px;"
           .items=${skills}
           .value=${['s1']}
-        ></md-transfer-list>
+        ></awc-transfer-list>
       </div>
       <div>
         <p style="font:600 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin:0 0 8px;">
           100% × 100% — <code>full-width full-height</code> inside a bounded 420px container
         </p>
         <div style="block-size: 420px; inline-size: 100%; max-inline-size: 900px; border: 1px dashed var(--md-sys-color-outline-variant); border-radius: 12px; padding: 12px; box-sizing: border-box;">
-          <md-transfer-list full-width full-height .items=${skills} .value=${['s2', 's4']}></md-transfer-list>
+          <awc-transfer-list full-width full-height .items=${skills} .value=${['s2', 's4']}></awc-transfer-list>
         </div>
       </div>
     </div>
@@ -490,8 +490,8 @@ export const CustomCSS: Story = {
                  --md-transfer-list-header-color: color-mix(in srgb, var(--md-sys-color-primary) 12%, var(--md-sys-color-surface-container)); }
     </style>
     <div style="display:flex; flex-direction:column; gap:24px;">
-      <md-transfer-list class="compact" .items=${roles}></md-transfer-list>
-      <md-transfer-list class="branded" .items=${roles} .value=${['editor']}></md-transfer-list>
+      <awc-transfer-list class="compact" .items=${roles}></awc-transfer-list>
+      <awc-transfer-list class="branded" .items=${roles} .value=${['editor']}></awc-transfer-list>
     </div>
   `,
 };
@@ -503,7 +503,7 @@ export const CustomCSS: Story = {
  */
 export const Filtering: Story = {
   render: () => html`
-    <md-transfer-list source-title="Available" target-title="Assigned" .items=${roles}></md-transfer-list>
+    <awc-transfer-list source-title="Available" target-title="Assigned" .items=${roles}></awc-transfer-list>
   `,
   play: async ({ canvasElement, step }) => {
     const tl = await getTl(canvasElement);
@@ -569,7 +569,7 @@ export const Filtering: Story = {
  */
 export const BulkMove: Story = {
   render: () => html`
-    <md-transfer-list source-title="Available" target-title="Assigned" .items=${roles}></md-transfer-list>
+    <awc-transfer-list source-title="Available" target-title="Assigned" .items=${roles}></awc-transfer-list>
   `,
   play: async ({ canvasElement, step }) => {
     const tl = await getTl(canvasElement);
@@ -625,12 +625,12 @@ export const BulkMove: Story = {
  */
 export const NonSearchable: Story = {
   render: () => html`
-    <md-transfer-list
+    <awc-transfer-list
       .searchable=${false}
       source-title="Available"
       target-title="Assigned"
       .items=${roles}
-    ></md-transfer-list>
+    ></awc-transfer-list>
   `,
   play: async ({ canvasElement, step }) => {
     const tl = await getTl(canvasElement);
@@ -661,13 +661,13 @@ export const NonSearchable: Story = {
  */
 export const EmptyState: Story = {
   render: () => html`
-    <md-transfer-list
+    <awc-transfer-list
       source-title="Available"
       target-title="Assigned"
       empty-icon="inbox"
       empty-text="Nothing here"
       .items=${[]}
-    ></md-transfer-list>
+    ></awc-transfer-list>
   `,
   play: async ({ canvasElement, step }) => {
     const tl = await getTl(canvasElement);

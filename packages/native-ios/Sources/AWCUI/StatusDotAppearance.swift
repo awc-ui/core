@@ -12,7 +12,7 @@ public struct AWCStatusDotInset: Equatable, Sendable {
     func resolved(_ parentDimension: Double) -> Double { points + fraction * parentDimension }
 }
 
-/// The eight md-status-dot hooks. Durations use seconds; colors use RGB/RGBA hex.
+/// The eight awc-status-dot hooks. Durations use seconds; colors use RGB/RGBA hex.
 public struct AWCStatusDotAppearance: Equatable, Sendable {
     public let size: Double?
     public let color: String?

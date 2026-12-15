@@ -1,7 +1,7 @@
 @switch (Tag)
 {
-    case "md-segmented-button-set":
-    case "md-segmented-button":
+    case "awc-segmented-button-set":
+    case "awc-segmented-button":
         <section class="example-content">
             <MdSegmentedButtonSet aria-label="Project view" @bind-Value="_views">
                 <MdSegmentedButton Value="list" Label="List" Icon="list" />
@@ -10,10 +10,10 @@
             <output data-testid="managed-value" aria-live="polite">C# model: @(string.Join(", ", _views))</output>
         </section>
         break;
-    case "md-tabs":
-    case "md-tab":
-    case "md-tab-panels":
-    case "md-tab-panel":
+    case "awc-tabs":
+    case "awc-tab":
+    case "awc-tab-panels":
+    case "awc-tab-panel":
         <section class="example-content">
             <MdTabs AriaLabel="Project sections" @bind-ActiveTabIndex="_tab">
                 <ChildContent>
@@ -30,8 +30,8 @@
             <output data-testid="managed-value" aria-live="polite">C# model: @(_tab)</output>
         </section>
         break;
-    case "md-navigation-bar":
-    case "md-navigation-tab":
+    case "awc-navigation-bar":
+    case "awc-navigation-tab":
         <section class="example-content">
             <MdNavigationBar aria-label="Destinations" ActiveIndex="_destination">
                 <MdNavigationTab Key="home" Label="Home" Icon="home" OnMdTabClick="() => _destination = 0" />
@@ -40,8 +40,8 @@
             <output data-testid="managed-value" aria-live="polite">C# model: @(_destination)</output>
         </section>
         break;
-    case "md-navigation-rail":
-    case "md-navigation-rail-tab":
+    case "awc-navigation-rail":
+    case "awc-navigation-rail-tab":
         <section class="example-content">
             <MdNavigationRail Label="Workspace" OnMdTabChange="args => _rail = args.Value">
                 <MdNavigationRailTab Value="home" Label="Home" Icon="home" />
@@ -50,8 +50,8 @@
             <output data-testid="managed-value" aria-live="polite">C# model: @(_rail)</output>
         </section>
         break;
-    case "md-breadcrumbs":
-    case "md-breadcrumb-item":
+    case "awc-breadcrumbs":
+    case "awc-breadcrumb-item":
         <section class="example-content">
             <MdBreadcrumbs OnItemSelect="Record">
                 <MdBreadcrumbItem Key="home" Label="Home" />
@@ -61,8 +61,8 @@
             <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
         </section>
         break;
-    case "md-stepper":
-    case "md-step":
+    case "awc-stepper":
+    case "awc-step":
         <section class="example-content">
             <MdStepper Label="Project setup" @bind-Value="_step">
                 <MdStep Key="details" Label="Details" ContentText="Describe your project." />

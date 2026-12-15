@@ -17,11 +17,11 @@ extension AWCNativeView {
                 return AWCOption(id: item["value"].string.isEmpty ? String(index) : item["value"].string, label: item["label"].string, disabled: item["disabled"].bool ?? false, icon: item["icon"].string, supportingText: item["supportingText"].string)
             }
         }
-        return node.children.filter { $0.tag == "md-select-option" }.map { item in
+        return node.children.filter { $0.tag == "awc-select-option" }.map { item in
             AWCOption(id: item.properties["value"]?.string ?? item.id, label: item.properties["label"]?.string ?? item.children.first?.properties["text"]?.string ?? "", disabled: item.properties["disabled"]?.bool ?? false, icon: item.properties["icon"]?.string ?? "", supportingText: item.properties["supportingText"]?.string ?? "")
         }
     }
-    var multiple: Bool { node.tag == "md-multi-select" || b("multiple") }
+    var multiple: Bool { node.tag == "awc-multi-select" || b("multiple") }
     var optionSelection: [String] { multiple ? a("value").map(\.string) : (s("value").isEmpty ? [] : [s("value")]) }
     var filteredOptions: [AWCOption] {
         let filtered = options.filter { query.isEmpty || $0.label.localizedCaseInsensitiveContains(query) }
@@ -48,7 +48,7 @@ extension AWCNativeView {
                     }
                 }
             }
-            if b("clearable") && !optionSelection.isEmpty { Button(s("clearLabel", "Clear")) { set("value", multiple ? [] : ""); emit("mdChange", p("value")); if node.tag != "md-select" { emit("mdClear") } } }
+            if b("clearable") && !optionSelection.isEmpty { Button(s("clearLabel", "Clear")) { set("value", multiple ? [] : ""); emit("mdChange", p("value")); if node.tag != "awc-select" { emit("mdClear") } } }
             support
         }.awcPreviewSheet(isPresented: $local[awcBool: "open"], onChange: { emit($0 ? "mdOpen" : "mdClose") }) {
             VStack(spacing: 0) {
@@ -61,10 +61,10 @@ extension AWCNativeView {
                 }
                 NavigationStack {
                     VStack(spacing: 0) {
-                        if b("filterable") || node.tag == "md-autocomplete" || node.tag == "md-multi-select" {
+                        if b("filterable") || node.tag == "awc-autocomplete" || node.tag == "awc-multi-select" {
                             TextField(s("searchPlaceholder", "Search options"), text: $query).textFieldStyle(.roundedBorder).padding()
-                                .onChange(of: query) { _, value in if node.tag == "md-autocomplete" { set("inputValue", .string(value)); emit("mdInput", .string(value)) } }
-                                .onSubmit { if node.tag == "md-autocomplete" && b("freeSolo") && !query.isEmpty { chooseOption(AWCOption(id: query, label: query, disabled: false, icon: "", supportingText: "")) } }
+                                .onChange(of: query) { _, value in if node.tag == "awc-autocomplete" { set("inputValue", .string(value)); emit("mdInput", .string(value)) } }
+                                .onSubmit { if node.tag == "awc-autocomplete" && b("freeSolo") && !query.isEmpty { chooseOption(AWCOption(id: query, label: query, disabled: false, icon: "", supportingText: "")) } }
                         }
                         if b("loading") { ProgressView(s("loadingText", "Loading…")).padding() }
                         else if filteredOptions.isEmpty { Text(s(options.isEmpty ? "noOptionsText" : "noResultsText", "No options")).foregroundStyle(.secondary).padding() }
@@ -101,7 +101,7 @@ extension AWCNativeView {
     }
     func removeOption(_ value: String) {
         set("value", .array(optionSelection.filter { $0 != value }.map(AWCValue.string)))
-        emit("mdChange", p("value")); if node.tag == "md-multi-select" { emit("mdRemove", .string(value)) }
+        emit("mdChange", p("value")); if node.tag == "awc-multi-select" { emit("mdRemove", .string(value)) }
     }
     var selectOption: some View {
         Button { set("selected", .bool(!b("selected"))); emit("mdSelectOptionChange") } label: {

@@ -17,7 +17,7 @@ Set the `dir="rtl"` attribute on the `<html>` element or any ancestor:
 <!-- Global RTL -->
 <html dir="rtl" lang="ar">
   <body>
-    <md-button variant="filled" icon="add">إضافة عنصر</md-button>
+    <awc-button variant="filled" icon="add">إضافة عنصر</awc-button>
   </body>
 </html>
 ```
@@ -25,8 +25,8 @@ Set the `dir="rtl"` attribute on the `<html>` element or any ancestor:
 ```html
 <!-- Scoped RTL section -->
 <div dir="rtl">
-  <md-text-field variant="outlined" label="الاسم"></md-text-field>
-  <md-button variant="filled">إرسال</md-button>
+  <awc-text-field variant="outlined" label="الاسم"></awc-text-field>
+  <awc-button variant="filled">إرسال</awc-button>
 </div>
 ```
 
@@ -76,11 +76,11 @@ somewhere. Components that render directional icons expose `mirror-icon`:
 ```html
 <div dir="rtl">
   <!-- flipped: the arrow follows the reading direction -->
-  <md-button trailing-icon="arrow_forward" mirror-icon>التالي</md-button>
+  <awc-button trailing-icon="arrow_forward" mirror-icon>التالي</awc-button>
 
   <!-- NOT flipped: these glyphs mean the same in both directions -->
-  <md-button icon="add">إضافة</md-button>
-  <md-icon-button icon="search" aria-label="بحث"></md-icon-button>
+  <awc-button icon="add">إضافة</awc-button>
+  <awc-icon-button icon="search" aria-label="بحث"></awc-icon-button>
 </div>
 ```
 
@@ -93,27 +93,27 @@ somewhere. Components that render directional icons expose `mirror-icon`:
 ### 2. Icons you pass in yourself
 
 Where *you* supply the glyph name, you own the swap. The clearest case is
-`md-transfer-list`, whose mover buttons take explicit icons:
+`awc-transfer-list`, whose mover buttons take explicit icons:
 
 ```html
-<md-transfer-list
+<awc-transfer-list
   move-right-icon="chevron_left"
   move-left-icon="chevron_right"
   move-all-right-icon="keyboard_double_arrow_left"
   move-all-left-icon="keyboard_double_arrow_right"
-></md-transfer-list>
+></awc-transfer-list>
 ```
 
-The same applies to a directional `trailing-icon` on `md-list-item`, a custom
-back glyph slotted into `md-side-sheet`, or a chevron separator in
-`md-breadcrumbs`.
+The same applies to a directional `trailing-icon` on `awc-list-item`, a custom
+back glyph slotted into `awc-side-sheet`, or a chevron separator in
+`awc-breadcrumbs`.
 
 :::note[Physical vs logical props]
 Most positional props are **logical** and flip for free —
-`side="start\|end"` on `md-side-sheet`, `placement="bottom-start"` on
-`md-menu`, `align="start\|end"` on `md-table-cell`. A few are deliberately
+`side="start\|end"` on `awc-side-sheet`, `placement="bottom-start"` on
+`awc-menu`, `align="start\|end"` on `awc-table-cell`. A few are deliberately
 **physical** and do not flip: `chip-position="left\|right"` on
-`md-multi-select` and `md-autocomplete`. Re-check those per direction.
+`awc-multi-select` and `awc-autocomplete`. Re-check those per direction.
 :::
 
 ## RTL Testing
@@ -124,7 +124,7 @@ Every component includes RTL tests:
 it('renders correctly in RTL context', async () => {
   const page = await newSpecPage({
     components: [MdButton],
-    html: `<div dir="rtl"><md-button icon="arrow_forward">التالي</md-button></div>`,
+    html: `<div dir="rtl"><awc-button icon="arrow_forward">التالي</awc-button></div>`,
   });
   expect(page.root).toBeTruthy();
 });
@@ -151,9 +151,9 @@ function RTLApp() {
 ```vue
 <template>
   <div dir="rtl">
-    <md-button variant="filled" icon="add">
+    <awc-button variant="filled" icon="add">
       إضافة عنصر
-    </md-button>
+    </awc-button>
   </div>
 </template>
 ```
@@ -179,14 +179,14 @@ When overriding component styles, always use logical properties:
 
 ```css
 /* Correct — works in both LTR and RTL */
-md-card {
+awc-card {
   padding-inline: 24px;
   margin-inline-start: 16px;
   border-inline-end: 1px solid var(--md-sys-color-outline);
 }
 
 /* Incorrect — breaks in RTL */
-md-card {
+awc-card {
   padding-left: 24px;
   padding-right: 24px;
   margin-left: 16px;

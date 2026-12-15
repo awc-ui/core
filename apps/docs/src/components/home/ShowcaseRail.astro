@@ -28,20 +28,20 @@ const showcases = [
         <div aria-hidden={duplicate ? 'true' : undefined} class:list={['showcase-rail__group', { 'showcase-rail__group--copy': duplicate }]}>
           {showcases.map(({id, name, type, build}) => (
             <a href={`/showcase/${id}/${build}/`} class="app-link" tabindex={duplicate ? -1 : undefined} aria-label={`${name}, ${type}`}>
-              <md-card class="app-tile" variant="outlined" full-width full-height>
+              <awc-card class="app-tile" variant="outlined" full-width full-height>
                 <div class="app-screen"><img src={`/home/showcase-${id}.jpg`} width="1152" height="720" loading="lazy" decoding="async" alt=""/></div>
                 <div class="app-descr"><div><h3>{name}</h3><span>{type}</span></div><Icon name="north_east" size={20}/></div>
-              </md-card>
+              </awc-card>
             </a>
           ))}
         </div>
       ))}
     </div>
-    <md-icon-button variant="filled" size="sm" class="showcase-rail__arrow showcase-rail__arrow--previous" data-rail-previous aria-label="Previous showcases" title="Previous showcases" icon="chevron_left"></md-icon-button>
-    <md-icon-button variant="filled" size="sm" class="showcase-rail__arrow showcase-rail__arrow--next" data-rail-next aria-label="Next showcases" title="Next showcases" icon="chevron_right"></md-icon-button>
+    <awc-icon-button variant="filled" size="sm" class="showcase-rail__arrow showcase-rail__arrow--previous" data-rail-previous aria-label="Previous showcases" title="Previous showcases" icon="chevron_left"></awc-icon-button>
+    <awc-icon-button variant="filled" size="sm" class="showcase-rail__arrow showcase-rail__arrow--next" data-rail-next aria-label="Next showcases" title="Next showcases" icon="chevron_right"></awc-icon-button>
   </div>
   <div class="showcase-rail__controls">
-    <md-icon-button variant="outlined" size="sm" class="showcase-rail__toggle" data-rail-toggle aria-label="Pause showcase movement" aria-pressed="false" title="Pause showcase movement" icon="pause"></md-icon-button>
+    <awc-icon-button variant="outlined" size="sm" class="showcase-rail__toggle" data-rail-toggle aria-label="Pause showcase movement" aria-pressed="false" title="Pause showcase movement" icon="pause"></awc-icon-button>
   </div>
 </section>
 

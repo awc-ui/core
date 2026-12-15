@@ -17,28 +17,28 @@ const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const data = [4, 9, 7, 10, 8, 12, 6, 13, 9, 11, 7, 14];
 const series = [{ label: 'Visits', data }];
 const fixtures = [
-  { name: 'area', tag: 'md-area-chart', props: { label: 'Monthly traffic', series, xAxis: { data: months }, legend: 'none' } },
-  { name: 'line', tag: 'md-line-chart', props: { label: 'Monthly traffic', series, xAxis: { data: months }, showMarks: true, legend: 'none' } },
-  { name: 'bar', tag: 'md-bar-chart', props: { label: 'Monthly traffic', series, xAxis: { data: months }, showLabels: true, legend: 'none' } },
-  { name: 'pie', tag: 'md-pie-chart', props: { label: 'Traffic sources', data: [{ label: 'Desktop', value: 55 }, { label: 'Mobile', value: 35 }, { label: 'Tablet', value: 10 }], showLabels: true, legend: 'none' } },
-  { name: 'sparkline', tag: 'md-sparkline', props: { data, variant: 'line', showTooltip: true } },
+  { name: 'area', tag: 'awc-area-chart', props: { label: 'Monthly traffic', series, xAxis: { data: months }, legend: 'none' } },
+  { name: 'line', tag: 'awc-line-chart', props: { label: 'Monthly traffic', series, xAxis: { data: months }, showMarks: true, legend: 'none' } },
+  { name: 'bar', tag: 'awc-bar-chart', props: { label: 'Monthly traffic', series, xAxis: { data: months }, showLabels: true, legend: 'none' } },
+  { name: 'pie', tag: 'awc-pie-chart', props: { label: 'Traffic sources', data: [{ label: 'Desktop', value: 55 }, { label: 'Mobile', value: 35 }, { label: 'Tablet', value: 10 }], showLabels: true, legend: 'none' } },
+  { name: 'sparkline', tag: 'awc-sparkline', props: { data, variant: 'line', showTooltip: true } },
 ];
-for (const legend of ['top-end', 'bottom-end', 'left', 'right']) fixtures.push({ name: `legend-${legend}`, tag: 'md-area-chart', props: {
+for (const legend of ['top-end', 'bottom-end', 'left', 'right']) fixtures.push({ name: `legend-${legend}`, tag: 'awc-area-chart', props: {
   label: 'Traffic sources', series: ['North America desktop', 'North America mobile', 'European subscriptions', 'Asia Pacific subscriptions'].map((label, i) => ({ label, data: data.map(n => n + i * 2) })), xAxis: { data: months }, legend,
 } });
 // Review regressions are additional cases; the original 46 gates stay intact.
 const reviewFixtures = [];
 const reviewSeries = [{ label: 'One', data: [1, 3, 2] }];
-for (const [width, height] of [[320,220],[800,220],[240,392]]) reviewFixtures.push({ name:`review-polar-${width}-${height}`, check:'polar', tag:'md-bar-chart', width, height, props:{ series:reviewSeries, polar:true, legend:'none' } });
-for (const horizontal of [false,true]) for (const [width,height] of [[320,220],[800,392]]) reviewFixtures.push({ name:`review-width-${horizontal}-${width}`, check:'width', tag:'md-bar-chart', width, height, horizontal, props:{ series:reviewSeries, barWidth:10, layout:horizontal?'horizontal':'vertical', legend:'none' } });
-for (const dir of ['ltr','rtl']) for (const legend of ['left','right']) for (const [width,height] of [[320,220],[800,220],[320,352]]) reviewFixtures.push({ name:`review-legend-${legend}-${dir}-${width}-${height}`, check:'legend', tag:'md-area-chart', width, height, dir, props:{ series:[...reviewSeries,{label:'Second series',data:[2,4,3]}], legend } });
-for (const density of [-8,2]) reviewFixtures.push({ name:`review-type-${density}`, check:'type', tag:'md-line-chart', width:800, height:292, density, props:{label:'Title',series:reviewSeries,legend:'none'} });
+for (const [width, height] of [[320,220],[800,220],[240,392]]) reviewFixtures.push({ name:`review-polar-${width}-${height}`, check:'polar', tag:'awc-bar-chart', width, height, props:{ series:reviewSeries, polar:true, legend:'none' } });
+for (const horizontal of [false,true]) for (const [width,height] of [[320,220],[800,392]]) reviewFixtures.push({ name:`review-width-${horizontal}-${width}`, check:'width', tag:'awc-bar-chart', width, height, horizontal, props:{ series:reviewSeries, barWidth:10, layout:horizontal?'horizontal':'vertical', legend:'none' } });
+for (const dir of ['ltr','rtl']) for (const legend of ['left','right']) for (const [width,height] of [[320,220],[800,220],[320,352]]) reviewFixtures.push({ name:`review-legend-${legend}-${dir}-${width}-${height}`, check:'legend', tag:'awc-area-chart', width, height, dir, props:{ series:[...reviewSeries,{label:'Second series',data:[2,4,3]}], legend } });
+for (const density of [-8,2]) reviewFixtures.push({ name:`review-type-${density}`, check:'type', tag:'awc-line-chart', width:800, height:292, density, props:{label:'Title',series:reviewSeries,legend:'none'} });
 // P2 cases exercise actual component props and painted shapes, not only scene metadata.
 const paintedSeries = [{ label:'One', data:[1,3,2], color:'#6750a4' }];
-for(const [width,height]of [[252,182],[272,392]])reviewFixtures.push({name:`p2-polar-paint-${width}-${height}`,check:'polar-paint',tag:'md-bar-chart',width,height,props:{series:paintedSeries,xAxis:{data:['A','B','C']},polar:true,legend:'none'}});
+for(const [width,height]of [[252,182],[272,392]])reviewFixtures.push({name:`p2-polar-paint-${width}-${height}`,check:'polar-paint',tag:'awc-bar-chart',width,height,props:{series:paintedSeries,xAxis:{data:['A','B','C']},polar:true,legend:'none'}});
 for(const horizontal of [false,true])for(const stack of ['none','normal'])for(const [width,height]of [[152,160],[832,392]]){
   const values=[1,3,2,1,2,3,2,1,3];
-  reviewFixtures.push({name:`p2-chevron-${horizontal}-${stack}-${width}`,check:'chevron',tag:'md-bar-chart',width,height,horizontal,props:{series:[{label:'A',data:values,color:'#6750a4'},{label:'B',data:values.map(v=>v+1),color:'#e04080'}],xAxis:{data:values.map((_,i)=>String(i))},layout:horizontal?'horizontal':'vertical',stack,chevron:true,barWidth:10,showLabels:false,legend:'none'}});
+  reviewFixtures.push({name:`p2-chevron-${horizontal}-${stack}-${width}`,check:'chevron',tag:'awc-bar-chart',width,height,horizontal,props:{series:[{label:'A',data:values,color:'#6750a4'},{label:'B',data:values.map(v=>v+1),color:'#e04080'}],xAxis:{data:values.map((_,i)=>String(i))},layout:horizontal?'horizontal':'vertical',stack,chevron:true,barWidth:10,showLabels:false,legend:'none'}});
 }
 for(const layer of ['free','range','total','end'])for(const density of [-8,2]){
   const props={series:paintedSeries,xAxis:{data:['A','B','C']},legend:'none'};
@@ -46,9 +46,9 @@ for(const layer of ['free','range','total','end'])for(const density of [-8,2]){
   else if(layer==='range')Object.assign(props,{showLabels:true,series:[{label:'A',color:'#6750a4',data:[],range:[[1,3],[2,5],[1,4]]}]});
   else if(layer==='total')Object.assign(props,{showLabels:false,showTotals:true,stack:'normal',series:[...paintedSeries,{label:'Two',data:[2,1,3],color:'#e04080'}]});
   else props.showLabels=true;
-  reviewFixtures.push({name:`p2-label-${layer}-${density}`,check:'layer',tag:layer==='end'?'md-line-chart':'md-bar-chart',width:832,height:392,layer,density,props});
+  reviewFixtures.push({name:`p2-label-${layer}-${density}`,check:'layer',tag:layer==='end'?'awc-line-chart':'awc-bar-chart',width:832,height:392,layer,density,props});
 }
-for(const [label,title,expected]of [['13px','18px',[14,19]],['1rem','1.25rem',[21,26]],['calc(1rem + 3px)','calc(1.25rem + 2px)',[24,28]]])reviewFixtures.push({name:`p2-units-${expected[0]}`,check:'units',tag:'md-line-chart',width:832,height:392,labelSize:label,titleSize:title,expected,props:{label:'Title',series:paintedSeries,xAxis:{data:['A','B','C']},legend:'none'}});
+for(const [label,title,expected]of [['13px','18px',[14,19]],['1rem','1.25rem',[21,26]],['calc(1rem + 3px)','calc(1.25rem + 2px)',[24,28]]])reviewFixtures.push({name:`p2-units-${expected[0]}`,check:'units',tag:'awc-line-chart',width:832,height:392,labelSize:label,titleSize:title,expected,props:{label:'Title',series:paintedSeries,xAxis:{data:['A','B','C']},legend:'none'}});
 for (const f of reviewFixtures) f.props.height = `${f.height}px`;
 let browser, server, origin, artifactHash;
 const pages = new Map(), references = new Map();
@@ -125,7 +125,7 @@ for (const f of fixtures) for (const width of [320, 988]) for (const dark of [fa
       const initial = await page.evaluate(inspect, f.tag);
       assert(initial.contrast.every(label => label.ratio >= 4.5), JSON.stringify({ background: initial.background, contrast: initial.contrast }));
       assert.deepEqual(initial.overlaps, []); assert(initial.viewport.width > 0 && initial.viewport.height > 0);
-      if (f.tag === 'md-pie-chart') assert.equal(initial.radialScale[0], initial.radialScale[1], 'pie must stay circular');
+      if (f.tag === 'awc-pie-chart') assert.equal(initial.radialScale[0], initial.radialScale[1], 'pie must stay circular');
       for (const scale of initial.markerScales) assert.deepEqual(scale, [1, 1], 'marker must retain CSS-pixel size');
       const before = await page.screenshot({ clip: { x: 0, y: 0, width, height: 220 }, encoding: 'base64' });
       if (out) await writeFile(`${out}/${f.name}-${width}-${dark ? 'dark' : 'light'}-before.png`, Buffer.from(before, 'base64'));
@@ -163,7 +163,7 @@ for (const f of fixtures) for (const width of [320, 988]) for (const dark of [fa
       const tickChanges = { initial: initialTicks.map(e => e.text), final: finalTicks.map(e => e.text),
         added: finalTicks.filter(e => !initialTicks.some(b => b.text === e.text)).map(e => e.text),
         removed: initialTicks.filter(e => !finalTicks.some(b => b.text === e.text)).map(e => e.text) };
-      if (f.tag !== 'md-pie-chart' && f.tag !== 'md-sparkline') {
+      if (f.tag !== 'awc-pie-chart' && f.tag !== 'awc-sparkline') {
         const side = f.name === 'legend-left' || f.name === 'legend-right';
         assert.deepEqual(tickChanges.initial, months.filter((_, i) => i % (side ? 4 : 3) === 0));
         assert.deepEqual(tickChanges.final, months.filter((_, i) => i % (width === 988 ? (side ? 2 : 1) : (side ? 6 : 3)) === 0));
@@ -171,7 +171,7 @@ for (const f of fixtures) for (const width of [320, 988]) for (const dark of [fa
           if (other) assert(Math.hypot((tick.x + tick.width / 2) - (other.x + other.width / 2), tick.y - other.y) < 1, 'retained tick moved'); }
       }
       const ref = references.get(f.name), p = ref.plot, v = initial.viewport; let maxDataDisplacement = 0;
-      if (f.tag !== 'md-pie-chart') for (const s of ref.hoverPoints ?? []) for (const [i, point] of Object.entries(s.byIndex ?? {})) {
+      if (f.tag !== 'awc-pie-chart') for (const s of ref.hoverPoints ?? []) for (const [i, point] of Object.entries(s.byIndex ?? {})) {
         const actual = adoption.scene.hoverPoints.find(other => other.seriesIndex === s.seriesIndex)?.byIndex[i]; assert(actual, 'data point lost on adoption');
         maxDataDisplacement = Math.max(maxDataDisplacement, Math.hypot(v.x + (point.x - p.x) / p.width * v.width - actual.x, v.y + (point.y - p.y) / p.height * v.height - actual.y));
       }
@@ -212,7 +212,7 @@ for (const f of fixtures.slice(0, 5)) for (const width of [320, 988]) {
         host.style.display = 'none'; Object.assign(host, props);
         const ready = new Promise(resolve => host.addEventListener('mdReady', resolve, { once: true }));
         await import(`/dist/components/${tag}.js`); await ready;
-        if (tag === 'md-pie-chart' || tag === 'md-sparkline') host.data = []; else host.series = [];
+        if (tag === 'awc-pie-chart' || tag === 'awc-sparkline') host.data = []; else host.series = [];
         await new Promise(resolve => requestAnimationFrame(resolve));
         return { ...emptyAdoption, retained: snapshot.isConnected, width: plot.getBoundingClientRect().width };
       }, f);
@@ -225,7 +225,7 @@ for (const f of fixtures.slice(0, 5)) for (const width of [320, 988]) {
           intro: engine.introRaf, emptyMessage: host.shadowRoot.querySelector('[part="empty"]')?.textContent };
       }, f.tag);
       assert(completed.validPaintAtRemoval); assert.equal(completed.removed, 1); assert.equal(completed.content, 0); assert(!completed.intro);
-      if (f.tag !== 'md-sparkline') assert.match(completed.emptyMessage, /No data to display/);
+      if (f.tag !== 'awc-sparkline') assert.match(completed.emptyMessage, /No data to display/);
       const final = await page.evaluate(inspect, f.tag); assert.deepEqual(final.host, initial.host); assert.deepEqual(final.plot, initial.plot);
     } finally { await page.close(); }
   });

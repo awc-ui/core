@@ -45,7 +45,7 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * The seven public md-radio hooks (`--md-radio-*`). Sizes are dp (the state-layer hook is the density base: each
+ * The seven public awc-radio hooks (`--md-radio-*`). Sizes are dp (the state-layer hook is the density base: each
  * rung trims 4 dp, floor 24); colours are `#RRGGBB`/`#RRGGBBAA`.
  */
 @Immutable data class AWCRadioAppearance(
@@ -85,7 +85,7 @@ internal val LocalAWCRadioInspector=staticCompositionLocalOf<((AWCRadioInspectio
     CompositionLocalProvider(LocalAWCRadioInspector provides onRadio,content=content)
 
 /**
- * Name-scoped radio groups of one window (the source's `md-radio[name]` in one root), or of an [AWCRadioGroupScope].
+ * Name-scoped radio groups of one window (the source's `awc-radio[name]` in one root), or of an [AWCRadioGroupScope].
  * Members are read in document order — the reading order of the rendered radios (rows top to bottom, leading to
  * trailing; right to left only when every member is right-to-left), registration order until all are placed. The
  * checked member, the single roving tab stop and the group's `required` state derive from it.
@@ -159,7 +159,7 @@ internal val LocalAWCRadioInspector=staticCompositionLocalOf<((AWCRadioInspectio
 }
 internal val LocalAWCRadioGroups=staticCompositionLocalOf<AWCRadioGroups?> { null }
 private val radioGroupsByRoot=java.util.WeakHashMap<android.view.View,AWCRadioGroups>()
-/** Scopes md-radio name groups to [content] (by default one registry per window). */
+/** Scopes awc-radio name groups to [content] (by default one registry per window). */
 @Composable fun AWCRadioGroupScope(content:@Composable ()->Unit) { val groups=remember { AWCRadioGroups() };CompositionLocalProvider(LocalAWCRadioGroups provides groups,content=content) }
 @Composable internal fun currentAWCRadioGroups():AWCRadioGroups {
     LocalAWCRadioGroups.current?.let { return it }
@@ -167,7 +167,7 @@ private val radioGroupsByRoot=java.util.WeakHashMap<android.view.View,AWCRadioGr
     return remember(root) { radioGroupsByRoot.getOrPut(root) { AWCRadioGroups() } }
 }
 
-/** md-radio render/class logic (md-radio.tsx). */
+/** awc-radio render/class logic (awc-radio.tsx). */
 internal data class RadioModel(val checked:Boolean,val disabled:Boolean,val softDisabled:Boolean,val required:Boolean,val hidden:Boolean,
                                val name:String,val value:String,val validationMessage:String) {
     /** `.md-radio--disabled` covers hard and soft disabled. */
@@ -176,7 +176,7 @@ internal data class RadioModel(val checked:Boolean,val disabled:Boolean,val soft
         p.str("name"),p.str("value"),if(p.bool("error")) p.str("errorText") else "") }
 }
 internal data class RadioStates(val hover:Boolean=false,val focusVisible:Boolean=false,val active:Boolean=false,val pressed:Boolean=false)
-/** Every value md-radio.css derives, rule by rule in specificity and source order. */
+/** Every value awc-radio.css derives, rule by rule in specificity and source order. */
 internal class RadioStyle(val m:RadioModel,val a:AWCRadioAppearance,val parts:AWCRadioPartAppearance,val tokens:Map<String,String>,val d:Double) {
     fun token(name:String,fallback:String)=awcColor(tokens["--md-sys-color-$name"] ?: fallback,awcColor(fallback,Color.Black))
     private fun hex(s:String)=statusDotColor(s)
@@ -221,7 +221,7 @@ internal class NativeRadioState {
     val scale=AWCCSSValueTrack(1.0,accordionLerp);val layer=AWCCSSValueTrack(0.0,accordionLerp);val inner=AWCCSSValueTrack(0.0,accordionLerp)
     val outer=AWCCSSValueTrack(Color.Transparent,accordionColorLerp)
     var primed=false;var armed=false;var focusPending=false
-    /** md-ripple in the state-layer-sized ripple layer: one wave at a time. */
+    /** awc-ripple in the state-layer-sized ripple layer: one wave at a time. */
     val waves=mutableStateListOf<AccordionRippleWave>()
     private fun t(key:String,fallback:Double)=if(reduced) 0.0 else cardDuration(tokens,"--md-sys-motion-duration-$key",fallback)
     private fun e(key:String,fallback:List<Double>)=accordionCubicBezierCurve(tokens["--md-sys-motion-easing-$key"]) ?: fallback
@@ -247,7 +247,7 @@ class AWCRadioInspection internal constructor(private val s:NativeRadioState,val
     val values get()=read(s.frameMillis)
 }
 
-/** md-radio: target, state layer, outer/inner circles and the validation line, with native pointer, focus, Space, arrows and the name group. */
+/** awc-radio: target, state layer, outer/inner circles and the validation line, with native pointer, focus, Space, arrows and the name group. */
 @Composable
 internal fun NativeRadio(p:Props,onEvent:EventSink,controlEvent:EventSink,slot:Slot?) {
     var checked by awcState(listOf(p["checked"],p["_awcFormReset"])) { p.bool("checked") }
@@ -288,7 +288,7 @@ internal fun NativeRadio(p:Props,onEvent:EventSink,controlEvent:EventSink,slot:S
     }
     val scope=rememberCoroutineScope();var pulse by remember { mutableIntStateOf(0) }
     fun emit(name:String,detail:Map<String,AWCValue>) {
-        dispatchNativeAction(AWCActionEvent(name,"md-radio",detail,cancelable=false,targetID=target?.id ?: targetID),actions,target?.listeners?.invoke().orEmpty())
+        dispatchNativeAction(AWCActionEvent(name,"awc-radio",detail,cancelable=false,targetID=target?.id ?: targetID),actions,target?.listeners?.invoke().orEmpty())
         // Void events (mdFocus / mdBlur: the source's CustomEvent<void>) carry a null detail, as on SwiftUI (R4-22).
         emitControl(name,if(detail.isEmpty()) null else detail)
     }

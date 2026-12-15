@@ -55,15 +55,15 @@
 
 <Shell title={$t('screen.stress.title')} subtitle={$t('screen.stress.subtitle')}>
   <svelte:fragment slot="aside">
-    <md-segmented-button-set aria-label={$t('table.scenario')} on:mdChange={onScenarioChange}>
+    <awc-segmented-button-set aria-label={$t('table.scenario')} on:mdChange={onScenarioChange}>
       {#each scenarios as s (s.id)}
-        <md-segmented-button
+        <awc-segmented-button
           value={s.id}
           label={$t(s.nameKey)}
           selected={s.id === 'adverse' || undefined}
-        ></md-segmented-button>
+        ></awc-segmented-button>
       {/each}
-    </md-segmented-button-set>
+    </awc-segmented-button-set>
   </svelte:fragment>
 
   <Panel title={$t(scenario.nameKey)} subtitle={describe(scenario.id)}>
@@ -118,7 +118,7 @@
   <section class="grid-2">
     <Panel>
       <Chart
-        tag="md-bar-chart"
+        tag="awc-bar-chart"
         series={scenarios.map((s) => ({
           id: s.id,
           label: $t(s.nameKey),
@@ -137,7 +137,7 @@
 
     <Panel>
       <Chart
-        tag="md-bar-chart"
+        tag="awc-bar-chart"
         series={scenarios.map((s) => ({
           id: s.id,
           label: $t(s.nameKey),
@@ -159,60 +159,60 @@
     title={$t('table.sector')}
     subtitle="{$t(scenario.nameKey)} · {$t('scenario.vsBaseline')}"
   >
-    <md-table-container variant="outlined">
-      <md-table
+    <awc-table-container variant="outlined">
+      <awc-table
         label={$t('screen.stress.title')}
         column-template={TABLES.stress.columns}
         min-width={TABLES.stress.minWidth}
         striped
       >
-        <md-table-head>
-          <md-table-row rowgroup="head">
-            <md-table-cell head scope="col">{$t('table.sector')}</md-table-cell>
-            <md-table-cell head scope="col" numeric>{$t('table.ead')}</md-table-cell>
-            <md-table-cell head scope="col" numeric>{$t('table.pd')}</md-table-cell>
-            <md-table-cell head scope="col" numeric>{$t('table.lgd')}</md-table-cell>
-            <md-table-cell head scope="col" numeric>{$t('table.expectedLoss')}</md-table-cell>
-            <md-table-cell head scope="col" numeric>{$t('table.elDelta')}</md-table-cell>
-            <md-table-cell head scope="col" numeric>{$t('table.rwa')}</md-table-cell>
-            <md-table-cell head scope="col" numeric>{$t('table.rwaDelta')}</md-table-cell>
-          </md-table-row>
-        </md-table-head>
-        <md-table-body>
+        <awc-table-head>
+          <awc-table-row rowgroup="head">
+            <awc-table-cell head scope="col">{$t('table.sector')}</awc-table-cell>
+            <awc-table-cell head scope="col" numeric>{$t('table.ead')}</awc-table-cell>
+            <awc-table-cell head scope="col" numeric>{$t('table.pd')}</awc-table-cell>
+            <awc-table-cell head scope="col" numeric>{$t('table.lgd')}</awc-table-cell>
+            <awc-table-cell head scope="col" numeric>{$t('table.expectedLoss')}</awc-table-cell>
+            <awc-table-cell head scope="col" numeric>{$t('table.elDelta')}</awc-table-cell>
+            <awc-table-cell head scope="col" numeric>{$t('table.rwa')}</awc-table-cell>
+            <awc-table-cell head scope="col" numeric>{$t('table.rwaDelta')}</awc-table-cell>
+          </awc-table-row>
+        </awc-table-head>
+        <awc-table-body>
           {#each scenario.bySector as row (row.sectorId)}
-            <md-table-row value={row.sectorId}>
-              <md-table-cell>
+            <awc-table-row value={row.sectorId}>
+              <awc-table-cell>
                 <Drill href={route.sector(row.sectorId)}>{$t(`sector.${row.sectorId}`)}</Drill>
-              </md-table-cell>
-              <md-table-cell numeric>{$t.formatCurrency(row.ead, { notation: 'compact' })}</md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell numeric>{$t.formatCurrency(row.ead, { notation: 'compact' })}</awc-table-cell>
+              <awc-table-cell numeric>
                 {$t.formatPercent(row.weightedAvgPd, { maximumFractionDigits: 2 })}
-              </md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell numeric>
                 {$t.formatPercent(row.weightedAvgLgd, { maximumFractionDigits: 1 })}
-              </md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell numeric>
                 {$t.formatCurrency(row.expectedLoss, { notation: 'compact' })}
-              </md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell numeric>
                 <span style={row.expectedLossDelta > 0 ? 'color: var(--md-sys-color-error)' : undefined}>
                   {row.expectedLossDelta === 0
                     ? $t('common.na')
                     : $t.formatCurrency(row.expectedLossDelta, { notation: 'compact' })}
                 </span>
-              </md-table-cell>
-              <md-table-cell numeric>{$t.formatCurrency(row.rwa, { notation: 'compact' })}</md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell numeric>{$t.formatCurrency(row.rwa, { notation: 'compact' })}</awc-table-cell>
+              <awc-table-cell numeric>
                 <span style={row.rwaDelta > 0 ? 'color: var(--md-sys-color-warning)' : undefined}>
                   {row.rwaDelta === 0
                     ? $t('common.na')
                     : $t.formatCurrency(row.rwaDelta, { notation: 'compact' })}
                 </span>
-              </md-table-cell>
-            </md-table-row>
+              </awc-table-cell>
+            </awc-table-row>
           {/each}
-        </md-table-body>
-      </md-table>
-    </md-table-container>
+        </awc-table-body>
+      </awc-table>
+    </awc-table-container>
   </Panel>
 </Shell>

@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
-const selector = '[data-testid="text-draft"] awc-shell > md-text-field';
+const selector = '[data-testid="text-draft"] awc-shell > awc-text-field';
 
 function intercept(page, pattern) {
   let open;
@@ -129,7 +129,7 @@ scenario('MdTextField buffers the first snapshot while its Core entry is delayed
   const context = await browser.newContext();
   const page = await context.newPage();
   const host = page.locator(selector);
-  const core = intercept(page, /\/core\/components\/md-text-field(?:\.[^/.]+)?\.js$/);
+  const core = intercept(page, /\/core\/components\/awc-text-field(?:\.[^/.]+)?\.js$/);
   try {
     await core.ready;
     await page.goto('/md-text-field-binding/server/prerender-off', { waitUntil: 'commit' });
@@ -163,7 +163,7 @@ scenario('MdTextField keeps the fresh readout visible until the real Core motion
       const write = Element.prototype.setAttribute;
       let blocked;
       Element.prototype.setAttribute = function (name, value) {
-        if (name === 'data-awc-motion-ready' && this.localName === 'md-text-field' && this.closest('#md-text-field-binding-lab')) {
+        if (name === 'data-awc-motion-ready' && this.localName === 'awc-text-field' && this.closest('#md-text-field-binding-lab')) {
           blocked = this;
           return;
         }

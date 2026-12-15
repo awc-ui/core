@@ -1,6 +1,6 @@
 /**
- * `VirtualSelectController` — the shared virtualization engine for `md-select`
- * and `md-multi-select`, so neither component duplicates the window math,
+ * `VirtualSelectController` — the shared virtualization engine for `awc-select`
+ * and `awc-multi-select`, so neither component duplicates the window math,
  * scroll wiring, or the `VirtualMenuProvider` glue.
  *
  * It owns a `WasmOptionStore` (the dataset, packed in WASM memory) and the
@@ -36,7 +36,7 @@ const DEFAULT_VIEWPORT_HEIGHT = 320;
 const EDGE_SCRIM_PAD = 0;
 
 export interface VirtualSelectHost {
-  /** The rendered `md-menu-item` for a filtered index, from the host's shadow DOM. */
+  /** The rendered `awc-menu-item` for a filtered index, from the host's shadow DOM. */
   queryItem(filteredIndex: number): HTMLElement | null;
   /** Re-render the host (it reads the controller's window fields). */
   requestRender(): void;
@@ -256,7 +256,7 @@ export class VirtualSelectController {
     });
   }
 
-  // ── VirtualMenuProvider (md-menu drives nav through this) ────
+  // ── VirtualMenuProvider (awc-menu drives nav through this) ────
 
   readonly provider: VirtualMenuProvider = {
     count: () => this.filteredLength,

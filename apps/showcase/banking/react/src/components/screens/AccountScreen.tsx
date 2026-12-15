@@ -155,13 +155,13 @@ export function AccountScreen({ accountId }: { accountId: string }) {
           {cards.length === 0 ? (
             <EmptyState message={t('banking.empty.cards')} />
           ) : (
-            <md-list
+            <awc-list
               label={t('banking.panel.cards')}
               interaction-mode="navigation"
               list-style="segmented"
             >
               {cards.map((card) => (
-                <md-list-item
+                <awc-list-item
                   key={card.id}
                   type="link"
                   href={withBase(route.cards())}
@@ -173,9 +173,9 @@ export function AccountScreen({ accountId }: { accountId: string }) {
                   <span slot="trailing">
                     <CardStateChip state={card.state} />
                   </span>
-                </md-list-item>
+                </awc-list-item>
               ))}
-            </md-list>
+            </awc-list>
           )}
         </Panel>
       </div>
@@ -190,7 +190,7 @@ export function AccountScreen({ accountId }: { accountId: string }) {
           days.map((day) => (
             <div key={day.date} className="stack">
               <StatementDayHeading date={day.date} netEur={day.netEur} />
-              <md-list
+              <awc-list
                 label={t.formatDate(day.date, 'long')}
                 interaction-mode="multi-action"
                 list-style="segmented"
@@ -198,7 +198,7 @@ export function AccountScreen({ accountId }: { accountId: string }) {
                 {day.rows.map((txn) => (
                   <TransactionRow key={txn.id} txn={txn} showDate={false} />
                 ))}
-              </md-list>
+              </awc-list>
             </div>
           ))
         )}

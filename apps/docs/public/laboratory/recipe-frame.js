@@ -10,7 +10,7 @@ try {
   if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error('Invalid recipe name');
   const recipe = await import(`./recipes/${slug}.js`);
   root.innerHTML = recipe.html;
-  const components = [...root.querySelectorAll('*')].filter(el => el.localName.startsWith('md-'));
+  const components = [...root.querySelectorAll('*')].filter(el => el.localName.startsWith('awc-'));
   await Promise.all(components.map(el => customElements.whenDefined(el.localName)));
   await Promise.all(components.map(el => el.componentOnReady?.()));
   recipe.setup(root);

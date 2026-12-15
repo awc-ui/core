@@ -24,7 +24,7 @@ public sealed partial class MdTabPanels : global::Microsoft.AspNetCore.Component
     };
 }
 
-/// <summary>The values Core accepts for the property <c>sizing</c> of <c>md-tab-panels</c>.</summary>
+/// <summary>The values Core accepts for the property <c>sizing</c> of <c>awc-tab-panels</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

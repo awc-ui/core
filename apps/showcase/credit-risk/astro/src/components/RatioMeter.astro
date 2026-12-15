@@ -15,7 +15,7 @@ const { locale, label, fraction, color, max = 1 } = Astro.props;
 const t = useT(locale);
 ---
 
-<md-meter
+<awc-meter
   value={Math.max(0, Math.min(max, fraction)) * 100}
   min="0"
   max={max * 100}
@@ -24,4 +24,4 @@ const t = useT(locale);
   label={label}
   show-label
   show-value
-  value-text={t.formatPercent(fraction, { maximumFractionDigits: 1 })}></md-meter>
+  value-text={t.formatPercent(fraction, { maximumFractionDigits: 1 })}></awc-meter>

@@ -12,7 +12,7 @@ const sections = ["head", "body", "foot"] as const;
 type Section = typeof sections[number];
 type Pagination = HTMLElement & { page: number; rowsPerPage: number; disabled: boolean };
 type Toolbar = HTMLElement & { numSelected: number };
-const sectionTag = (section: Section) => "md-table-" + section;
+const sectionTag = (section: Section) => "awc-table-" + section;
 const rowAttributes = [childKeyAttribute, "highlight", "value", tableManaged, "expandable", "expanded"];
 const cellAttributes = [childKeyAttribute, "head", "scope", "align", "numeric", "ellipsis"];
 const settings = [
@@ -128,28 +128,28 @@ function directChild(parent: HTMLElement, tag: string): HTMLElement | undefined 
 }
 
 export function createTableLibrary(options: LibraryOptions, kind: ReconcileKind) {
-  const wrapped = kind.tag === "md-table-container";
+  const wrapped = kind.tag === "awc-table-container";
   const writers = new WeakMap<HTMLElement, Map<string, ReturnType<typeof createKeyedChildren>>>();
   const writeControl = createTableControlWriter();
-  const tableFor = (host: HTMLElement) => wrapped ? directChild(host, "md-table") : host;
+  const tableFor = (host: HTMLElement) => wrapped ? directChild(host, "awc-table") : host;
   const { CustomEvent } = options.scope;
   const commandContexts = new WeakMap<HTMLElement, JsonObject>();
 
   function updateToolbar(host: HTMLElement, table: HTMLElement) {
-    const toolbar = directChild(host, "md-table-toolbar") as Toolbar | undefined;
+    const toolbar = directChild(host, "awc-table-toolbar") as Toolbar | undefined;
     if (toolbar) toolbar.numSelected = table.matches('[selection="none"]') ? 0 : selectedKeys(table).length;
   }
 
   function writeRow(row: HTMLElement, data: Row) {
-    write(row, "md-table-cell", cellAttributes, data.cells.map(cell => cell.node));
-    const cells = Array.from(row.children).filter(child => child.localName === "md-table-cell") as HTMLElement[];
+    write(row, "awc-table-cell", cellAttributes, data.cells.map(cell => cell.node));
+    const cells = Array.from(row.children).filter(child => child.localName === "awc-table-cell") as HTMLElement[];
     cells.forEach((cell, index) => {
       const { control, text } = data.cells[index];
       const previous = cell.firstElementChild as HTMLElement | null;
       if (control && !previous) cell.textContent = "";
       writeControl(cell, control, previous ?? undefined);
       if (!control && cell.textContent !== text) cell.textContent = text;
-      if (control?.tag !== "md-table-sort-label" && previous?.localName === "md-table-sort-label") {
+      if (control?.tag !== "awc-table-sort-label" && previous?.localName === "awc-table-sort-label") {
         cell.removeAttribute("aria-sort");
       }
     });
@@ -188,7 +188,7 @@ export function createTableLibrary(options: LibraryOptions, kind: ReconcileKind)
           typeof detail?.column === "string" && ["asc", "desc", "none"].includes(detail.order)) {
         command("sort", "mdSortChange", { column: detail.column, order: detail.order });
       } else if (event.type === "awc-table-expand-request" && typeof detail?.expanded === "boolean") {
-        const body = directChild(table, "md-table-body");
+        const body = directChild(table, "awc-table-body");
         const row = body && Array.from(body.children).find(child => child === origin);
         const key = row?.getAttribute(childKeyAttribute);
         if (key) command("expand", "mdExpandRequest", { expanded: detail.expanded }, key);
@@ -196,7 +196,7 @@ export function createTableLibrary(options: LibraryOptions, kind: ReconcileKind)
         updateToolbar(host, table);
         command("selection", "mdSelectionChange", { keys: selectedKeys(table) });
       } else {
-        const page = directChild(host, "md-table-pagination") as Pagination | undefined;
+        const page = directChild(host, "awc-table-pagination") as Pagination | undefined;
         if (!page || origin !== page || page.disabled) return;
         if (event.type === "mdPageChange" && Number.isSafeInteger(detail?.page) && detail.page >= 0) {
           command("page", "mdPageChange", { page: detail.page, rowsPerPage: page.rowsPerPage });
@@ -261,7 +261,7 @@ export function createTableLibrary(options: LibraryOptions, kind: ReconcileKind)
       const rowFocus = captureTableRowFocus(host, active);
       let focused = active as HTMLElement | null;
       while (focused?.shadowRoot?.activeElement) focused = focused.shadowRoot.activeElement as HTMLElement;
-      if (tableNode) write(host, "md-table", tableAttributes, [tableNode]);
+      if (tableNode) write(host, "awc-table", tableAttributes, [tableNode]);
       const table = tableFor(host)!;
       if (!table.hasAttribute(tableManaged)) table.setAttribute(tableManaged, "");
       for (const [attribute, value] of [
@@ -281,12 +281,12 @@ export function createTableLibrary(options: LibraryOptions, kind: ReconcileKind)
           table.insertBefore(group, nextGroup);
         }
 
-        write(group, "md-table-row", rowAttributes, rows.map(row => row.node));
+        write(group, "awc-table-row", rowAttributes, rows.map(row => row.node));
         Array.from(group.children).forEach((row, index) => writeRow(row as HTMLElement, rows[index]));
       }
       if (wrapped) {
-        writeControl(host, top, directChild(host, "md-table-toolbar"));
-        writeControl(host, bottom, directChild(host, "md-table-pagination"));
+        writeControl(host, top, directChild(host, "awc-table-toolbar"));
+        writeControl(host, bottom, directChild(host, "awc-table-pagination"));
         updateToolbar(host, table);
       }
       if (table.getAttribute("row-count") !== rowCount) table.setAttribute("row-count", rowCount);

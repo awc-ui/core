@@ -9,15 +9,15 @@ const props = defineProps<{
 const change = (event: CustomEvent) => props.onValue(String(event.detail));
 </script>
 <template>
-  <md-select
+  <awc-select
     v-awc="{ props: { value }, on: { mdChange: change } }"
     :label="label"
     variant="outlined"
     :density="-2"
-    ><md-select-option
+    ><awc-select-option
       v-for="option in options"
       :key="option.value"
       :value="option.value"
       :label="option.label"
-  /></md-select>
+  /></awc-select>
 </template>

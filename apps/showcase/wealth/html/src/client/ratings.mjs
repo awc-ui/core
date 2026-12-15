@@ -1,5 +1,5 @@
 /**
- * `md-rating`'s value label, which the document cannot carry.
+ * `awc-rating`'s value label, which the document cannot carry.
  *
  * WHY THIS EXISTS. `getLabel` is a FUNCTION prop: it has no attribute form, and
  * it drives both the visible value label and the control's `aria-valuetext`.
@@ -25,7 +25,7 @@ import { createTranslator } from '@awc-ui/showcase-kit/i18n';
 const LOCALES = ['en', 'ro', 'ar'];
 
 export function enhanceRatings(root = document) {
-  const ratings = [...root.querySelectorAll('md-rating[data-rating]')].filter(
+  const ratings = [...root.querySelectorAll('awc-rating[data-rating]')].filter(
     (el) => !el.hasAttribute('data-bound'),
   );
   if (ratings.length === 0) return;

@@ -43,8 +43,8 @@ public sealed class MdListTests : BunitContext
         list.WaitForAssertion(() => Assert.Equal(["note"], Snapshots(peer).Last().Children!.Select(child => child.Key)));
         Assert.Null(typeof(MdList).GetCustomAttribute<ExperimentalAttribute>());
         Assert.Null(typeof(MdListItem).GetCustomAttribute<ExperimentalAttribute>());
-        Assert.Equal("md-list", list.Find("awc-shell").GetAttribute("data-awc-kind"));
-        Assert.Empty(list.FindAll("md-list-item"));
+        Assert.Equal("awc-list", list.Find("awc-shell").GetAttribute("data-awc-kind"));
+        Assert.Empty(list.FindAll("awc-list-item"));
 
         list.Render(p => p.Add(x => x.ChildContent, Register(true)));
         list.WaitForAssertion(() => Assert.Equal(["position:0", "note"], Snapshots(peer).Last().Children!.Select(child => child.Key)));

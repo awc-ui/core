@@ -1,8 +1,8 @@
 import Foundation
 
-// md-bar-chart `buildSpec`, md-sparkline's compact specs, and the engines' render passes.
+// awc-bar-chart `buildSpec`, awc-sparkline's compact specs, and the engines' render passes.
 
-/// md-bar-chart `parseRatio`.
+/// awc-bar-chart `parseRatio`.
 func awcChartParseRatio(_ v: AWCValue?, _ fallback: Double) -> Double {
     if case .number(let d)? = v { return d.isFinite ? (d > 1 ? d / 100 : d) : fallback }
     let s = v?.string ?? ""
@@ -56,7 +56,7 @@ func awcChartBuildBarSpec(_ input: AWCChartCartesianInput, theme t: AWCChartThem
     func axisStr(_ a: AWCValue?, _ k: String) -> String? { guard let a, a[k] != .null else { return nil }; return a[k].string }
     var spec = AWCChartBarSpec(series: series, title: label.isEmpty ? nil : label, titleAlign: pr.str("titleAlign", "start"),
                                categories: cut(xAxis.map { $0["data"].array.compactMap(awcChartAxisValue) } ?? []),
-                               // md-bar-chart passes defaultValueFormatter without the component locale.
+                               // awc-bar-chart passes defaultValueFormatter without the component locale.
                                categoryFormatter: { v in xf != nil ? xf!(v) : awcChartDefaultValueFormatter(v, "") },
                                valueFormatter: percentage ? { v in "\(Int(awcJSRound(v)))%" } : vFmt,
                                stack: stack, horizontal: layout == "horizontal",
@@ -97,9 +97,9 @@ func awcChartRenderBarScene(_ spec: inout AWCChartBarSpec, _ theme: AWCChartEngi
     return scene
 }
 
-// MARK: md-sparkline
+// MARK: awc-sparkline
 
-/// md-sparkline `bandFill`.
+/// awc-sparkline `bandFill`.
 func awcChartSparkBandFill(_ color: String, _ alpha: Double, explicit: Bool) -> String {
     let c = awcChartParseColor(color)
     func ch(_ v: Double) -> Int { Int(awcJSRound(v * 255)) }
@@ -107,7 +107,7 @@ func awcChartSparkBandFill(_ color: String, _ alpha: Double, explicit: Bool) -> 
     return "rgba(\(ch(c.0)), \(ch(c.1)), \(ch(c.2)), \(awcJSNumberString(awcJSRound(out * 1000) / 1000)))"
 }
 
-/// md-sparkline `markIndices`.
+/// awc-sparkline `markIndices`.
 func awcChartSparkMarkIndices(_ data: [AWCChartCell], _ showMarks: String) -> [Int] {
     let nums: [(Int, Double)] = data.enumerated().compactMap { i, d in if case .num(let v) = d { return (i, v) }; return nil }
     if nums.isEmpty || showMarks == "none" { return [] }

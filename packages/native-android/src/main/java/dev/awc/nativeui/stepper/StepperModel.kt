@@ -1,10 +1,10 @@
 package dev.awc.nativeui.stepper
 
-/** md-step's host properties (one composition's worth). */
+/** awc-step's host properties (one composition's worth). */
 data class StepProps(
     val label: String = "", val description: String = "", val errorText: String = "", val icon: String = "",
     val completedIcon: String = "check", val errorIcon: String = "priority_high", val accessibleName: String? = null,
-    /** A standalone md-step's own `active` (inside a stepper the stepper's index decides). */
+    /** A standalone awc-step's own `active` (inside a stepper the stepper's index decides). */
     val active: Boolean? = null,
     /** The step's own inline `style` (its `--md-step-*` hooks win over the stepper's). */
     val style: String = "",
@@ -14,7 +14,7 @@ data class StepProps(
     val hasContent: Boolean = false,
 )
 
-/** md-stepper's host properties. */
+/** awc-stepper's host properties. */
 data class StepperProps(
     val orientation: String = "horizontal", val indicator: String = "numbered", val variant: String = "default", val mode: String = "linear",
     val active: Double = 0.0, val autoComplete: Boolean = true, val nav: Boolean = true, val readonly: Boolean = false,
@@ -25,7 +25,7 @@ data class StepperProps(
 )
 
 /**
- * md-stepper + md-step behaviour (md-stepper.tsx / md-step.tsx), lockstep with Swift's AWCStepperModel: the active index
+ * awc-stepper + awc-step behaviour (awc-stepper.tsx / awc-step.tsx), lockstep with Swift's AWCStepperModel: the active index
  * and its watcher (clamp, auto-complete, mdStepChange, the polite announcement), linear reachability (fix J), navigation
  * (next / prev / goTo / reset, header activation, the built-in nav), the cancelable mdBeforeChange and the error
  * announcement driven by app writes to `error` (fix K). Host properties arrive through [sync] with Stencil's watcher
@@ -44,7 +44,7 @@ class StepperModel {
     var focusVisible: Int? = null
     sealed class Focus { data class Header(val i: Int) : Focus(); data class Nav(val i: Int) : Focus(); data class Action(val step: Int, val i: Int) : Focus() }
     var focus: Focus? = null
-    /** A standalone md-step: its composed name counts `data-total`, then absent (0). */
+    /** A standalone awc-step: its composed name counts `data-total`, then absent (0). */
     var labelTotal: Int? = null
     /** (name, detail, cancelable) → false when prevented. */
     var emit: (String, Map<String, Any>?, Boolean) -> Boolean = { _, _, _ -> true }
@@ -82,7 +82,7 @@ class StepperModel {
 
     val count get() = steps.size
     fun clamp(i: Int) = if (steps.isEmpty()) 0 else i.coerceIn(0, steps.size - 1)
-    /** A standalone md-step (no stepper): its own `active` property, index 0, a total of 0. */
+    /** A standalone awc-step (no stepper): its own `active` property, index 0, a total of 0. */
     var standalone = false
     fun isActive(i: Int) = if (standalone) i < steps.size && steps[i].active == true else i == active
     val panelMode get() = if (p.orientation == "horizontal" && steps.any { it.hasContent }) "step" else "shared"
@@ -168,7 +168,7 @@ class StepperModel {
     }
     fun goTo(i: Int) { val c = clamp(i); if (canNavigate(c)) commit(c) }
     fun reset() { for (i in steps.indices) write(i, false, false); setActive(0) }
-    /** md-step click / Enter / Space: mdStepClick when the header is a live control, then the stepper's onStepClick. */
+    /** awc-step click / Enter / Space: mdStepClick when the header is a live control, then the stepper's onStepClick. */
     fun activateHeader(i: Int): Boolean {
         if (i < 0 || i >= steps.size || p.readonly || effectivelyDisabled(i)) return false
         emit("mdStepClick", mapOf("index" to i), false)

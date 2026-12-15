@@ -1,5 +1,5 @@
 {
-  "tag": "md-pie-chart",
+  "tag": "awc-pie-chart",
   "title": "Pie Chart",
   "slug": "pie-chart",
   "category": "Charts",
@@ -418,7 +418,7 @@
     }
   ],
   "dependencies": [
-    "md-progress-indicator"
+    "awc-progress-indicator"
   ],
   "dataTypes": [
     {

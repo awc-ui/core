@@ -75,11 +75,11 @@ selector (`getHouseholds`) and the shell is copied into each one.
   heading, optional toolbar, and the once-per-pathname 550ms skeleton beat with
   the `?skeleton=hold` / `?skeleton=<ms>` inspection override. The real content
   is mounted from the first frame and hidden via `data-placeholder`; the
-  skeleton (plain divs, never `md-skeleton`) is absolutely overlaid.
+  skeleton (plain divs, never `awc-skeleton`) is absolutely overlaid.
 - **Binding house rules** are in `src/app/components/element.md`: `(mdX)`
   events bind directly, scalars are `[attr.x]` bindings, object props are
   property bindings built with `ShowcaseComponent.memo()`, booleans are
-  `cond ? '' : null`, and `md-navigation-bar`'s veto needs the hand-attached
+  `cond ? '' : null`, and `awc-navigation-bar`'s veto needs the hand-attached
   capture-phase listener in `bar.component.ts`.
 - **`bits.component.ts`** is the formatting/status vocabulary (Money, Percent,
   Signed, dates, chips, dots, meters, Highlight, KpiTile) — attribute-selector

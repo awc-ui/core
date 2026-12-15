@@ -17,12 +17,12 @@ const sessions = new WeakMap<HTMLElement, ReturnType<typeof bindShellOverlay>>()
 
 document.querySelector<HTMLMetaElement>('meta[name="awc-compat"]')!.content =
   JSON.stringify({ library: "1.0.0", core: coreVersion, protocol: PROTOCOL_VERSION });
-installOwnership(window, "initializer")!.registerShellKind("md-dialog");
+installOwnership(window, "initializer")!.registerShellKind("awc-dialog");
 
-const product = createProductModule(new Map([["md-dialog", {
-  dependencies: ["md-ripple", "md-button"],
+const product = createProductModule(new Map([["awc-dialog", {
+  dependencies: ["awc-ripple", "awc-button"],
   create: options => createActionLibrary(options, {
-    tag: "md-dialog", properties: { headline: "consumer" }, falsy: {},
+    tag: "awc-dialog", properties: { headline: "consumer" }, falsy: {},
     reserved: { classes: [], attributes: ["open"], declarations: [] },
   }, ({ host, sink, presentation }) => {
     const session = bindShellOverlay(host as unknown as ShellOverlayHost, {
@@ -53,7 +53,7 @@ const product = createProductModule(new Map([["md-dialog", {
 
 function mount() {
   const shell = document.createElement("awc-shell");
-  shell.setAttribute("data-awc-kind", "md-dialog");
+  shell.setAttribute("data-awc-kind", "awc-dialog");
   shell.setAttribute("data-awc-mode", "shell");
   shell.setAttribute("data-awc-id", control);
   shell.setAttribute("data-awc-attach", attachId);

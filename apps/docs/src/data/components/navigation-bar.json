@@ -1,5 +1,5 @@
 {
-  "tag": "md-navigation-bar",
+  "tag": "awc-navigation-bar",
   "title": "Navigation Bar",
   "slug": "navigation-bar",
   "category": "Navigation",
@@ -102,7 +102,7 @@
     }
   ],
   "dependencies": [
-    "md-navigation-tab"
+    "awc-navigation-tab"
   ],
   "dataTypes": [],
   "callableProps": [],

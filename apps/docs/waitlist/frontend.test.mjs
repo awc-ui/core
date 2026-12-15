@@ -710,13 +710,13 @@ test(
       response: { ok: true, development: true },
     });
     await page.waitForFunction(
-      () => Boolean(customElements.get("md-text-field") && customElements.get("md-button")),
+      () => Boolean(customElements.get("awc-text-field") && customElements.get("awc-button")),
     );
 
     const email = page.getByLabel("Email address", { exact: true });
-    const field = page.locator("md-text-field#waitlist-email");
+    const field = page.locator("awc-text-field#waitlist-email");
     const join = page.getByRole("button", { name: "Join the waitlist", exact: true });
-    assert.equal(await field.evaluate((element) => element.localName), "md-text-field");
+    assert.equal(await field.evaluate((element) => element.localName), "awc-text-field");
     assert.equal(await join.isVisible(), true);
     assert.equal(await page.locator("form").getAttribute("action"), "/api/waitlist");
     assert.equal(await page.locator("form").getAttribute("method"), "post");
@@ -725,7 +725,7 @@ test(
     await email.fill("not-an-email");
     await join.click();
     await page.waitForFunction(() => {
-      const input = document.querySelector("md-text-field#waitlist-email");
+      const input = document.querySelector("awc-text-field#waitlist-email");
       return input?.hasAttribute("error") && Boolean(input.getAttribute("error-text"));
     });
     assert.equal(calls.length, 0);
@@ -733,7 +733,7 @@ test(
 
     await email.fill("preview@example.test");
     await page.waitForFunction(() => {
-      const input = document.querySelector("md-text-field#waitlist-email");
+      const input = document.querySelector("awc-text-field#waitlist-email");
       return !input?.hasAttribute("error") && !input?.getAttribute("error-text");
     });
     await join.click();
@@ -763,12 +763,12 @@ test(
       awcRuntime: true,
     });
     await page.waitForFunction(
-      () => Boolean(customElements.get("md-text-field") && customElements.get("md-button")),
+      () => Boolean(customElements.get("awc-text-field") && customElements.get("awc-button")),
     );
     await page.waitForFunction(() => window.__turnstile?.renders === 1);
     const email = page.getByLabel("Email address", { exact: true });
-    const field = page.locator("md-text-field#waitlist-email");
-    const submit = page.locator("md-button[data-waitlist-submit]");
+    const field = page.locator("awc-text-field#waitlist-email");
+    const submit = page.locator("awc-button[data-waitlist-submit]");
     assert.equal(await submit.getAttribute("type"), "submit");
     assert.equal(await submit.textContent(), "Join the waitlist");
     assert.equal(await page.locator("form").evaluate((form) => form.noValidate), true);
@@ -777,14 +777,14 @@ test(
     await email.fill("not-an-email");
     await submit.click();
     await page.waitForFunction(() => {
-      const input = document.querySelector("md-text-field#waitlist-email");
+      const input = document.querySelector("awc-text-field#waitlist-email");
       return input?.hasAttribute("error") && Boolean(input.getAttribute("error-text"));
     });
     assert.equal(calls.length, 0, "invalid email never reaches the mocked signup endpoint");
 
     await email.fill("person@example.test");
     await page.waitForFunction(() => {
-      const input = document.querySelector("md-text-field#waitlist-email");
+      const input = document.querySelector("awc-text-field#waitlist-email");
       return !input?.hasAttribute("error") && !input?.getAttribute("error-text");
     });
     assert.equal(calls.length, 0, "correcting an error does not submit the form");

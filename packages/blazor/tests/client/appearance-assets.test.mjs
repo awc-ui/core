@@ -17,11 +17,11 @@ function fixture(t) {
     <link rel="stylesheet" href="awc-fonts.css" data-awc-head-asset="icon-font-rules"
       data-awc-font-src="fonts/material-symbols-outlined.woff2">
     <link rel="stylesheet" href="consumer.css">
-    <awc-shell data-awc-id="one" data-awc-kind="md-text-field"><md-text-field>Initial</md-text-field></awc-shell>
-    <awc-shell data-awc-id="two" data-awc-kind="md-text-field" data-awc-ready="attached">
-      <md-text-field>Bound</md-text-field>
+    <awc-shell data-awc-id="one" data-awc-kind="awc-text-field"><awc-text-field>Initial</awc-text-field></awc-shell>
+    <awc-shell data-awc-id="two" data-awc-kind="awc-text-field" data-awc-ready="attached">
+      <awc-text-field>Bound</awc-text-field>
     </awc-shell>
-    <awc-shell data-awc-id="empty" data-awc-kind="md-text-field"></awc-shell>`, {
+    <awc-shell data-awc-id="empty" data-awc-kind="awc-text-field"></awc-shell>`, {
     url: "https://example.test/_content/Awc.Blazor/v/1.1.0/",
   });
   const { document } = window;
@@ -174,7 +174,7 @@ test("appearance guard release preserves consumer inertness declared during fall
   assert.equal(host.inert, true);
 
   const reconciler = createReconciler({
-    scope: page.window, host, kind: { tag: "md-text-field", ...metadata["md-text-field"] },
+    scope: page.window, host, kind: { tag: "awc-text-field", ...metadata["awc-text-field"] },
     onEvent() {}, onDiagnostic() {},
   });
   t.after(() => reconciler.release());

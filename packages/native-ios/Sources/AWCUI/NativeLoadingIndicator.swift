@@ -61,7 +61,7 @@ struct AWCNativeLoadingIndicator:View {
             if reduceMotion{Ellipse().fill(foreground)}else{AWCNativeLoadingPolygon(points:sample.points).fill(foreground)}
         }.frame(width:m.shapeWidth,height:m.shapeHeight)
             .opacity(sample.opacity).rotationEffect(.degrees(sample.rotation))
-            .awcInspect(nodeID:nodeID,part:"shape",name:"md-loading-indicator ::part(shape)")
+            .awcInspect(nodeID:nodeID,part:"shape",name:"awc-loading-indicator ::part(shape)")
             .accessibilityHidden(true)
     }
     private func indicator(_ m:AWCNativeLoadingMetrics)->some View{
@@ -77,7 +77,7 @@ struct AWCNativeLoadingIndicator:View {
         .accessibilityHidden(true)
         .background{AWCNativeProgressBridge(id:nodeID,label:m.label,focusChanged:{focused=$0}).accessibilityHidden(false)}
         .accessibilityElement(children:.contain)
-        .awcInspect(nodeID:nodeID,name:"md-loading-indicator"){_ in ["padding":[0,0,0,0],"margin":[0,0,0,0],"border":[0,0,0,0],"display":"SwiftUI morphing progress indicator","direction":.string(direction == .rightToLeft ? "rtl":"ltr")]}
+        .awcInspect(nodeID:nodeID,name:"awc-loading-indicator"){_ in ["padding":[0,0,0,0],"margin":[0,0,0,0],"border":[0,0,0,0],"display":"SwiftUI morphing progress indicator","direction":.string(direction == .rightToLeft ? "rtl":"ltr")]}
         .onChange(of:reduceMotion){_,_ in start=Date()}
         .onChange(of:m.label){_,label in if !label.isEmpty{var message=AttributedString(label);message.accessibilitySpeechAnnouncementPriority = .low;AccessibilityNotification.Announcement(message).post()}}
     }

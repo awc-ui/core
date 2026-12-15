@@ -56,7 +56,7 @@ export class ViewBase {
   standalone: true,
   imports: [RouterLink],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  template: `<md-card class="pictor-file-card" variant="outlined"
+  template: `<awc-card class="pictor-file-card" variant="outlined"
     ><a
       [routerLink]="route.file(file.id)"
       class="pictor-file-preview"
@@ -86,11 +86,11 @@ export class ViewBase {
       ><ng-content />
     </div>
     <div class="pictor-file-footer">
-      <md-chip [label]="t(file.stateKey)" /><span
+      <awc-chip [label]="t(file.stateKey)" /><span
         ><span class="material-symbols-outlined" aria-hidden="true">group</span
         >{{ file.editorHandles.length }}</span
       >
-    </div></md-card
+    </div></awc-card
   >`,
 })
 export class FileCardComponent extends ViewBase {
@@ -261,12 +261,12 @@ export class LibraryComponent extends ViewBase {
       <pictor-screen
         [title]="project.name"
         [subtitle]="studio.t('A shared space for your most interesting ideas.')"
-        ><md-button
+        ><awc-button
           aside
           variant="tonal"
           icon="arrow_outward"
           (click)="studio.go(route.editor())"
-          >{{ studio.t("Enter the studio") }}</md-button
+          >{{ studio.t("Enter the studio") }}</awc-button
         >
         <div class="pictor-project-banner">
           <div>
@@ -313,9 +313,9 @@ export class LibraryComponent extends ViewBase {
       <pictor-screen
         [title]="studio.t('Project not found')"
         [subtitle]="studio.t('Choose another creative space.')"
-        ><md-button variant="filled" (click)="studio.go('/')">{{
+        ><awc-button variant="filled" (click)="studio.go('/')">{{
           studio.t("Back to projects")
-        }}</md-button></pictor-screen
+        }}</awc-button></pictor-screen
       >
     }`,
 })
@@ -437,9 +437,9 @@ export class ProfileComponent extends ViewBase {
         >search_off</span
       >
       <h3>{{ studio.t("A different direction?") }}</h3>
-      <md-button variant="filled" icon="home" (click)="studio.go('/')">{{
+      <awc-button variant="filled" icon="home" (click)="studio.go('/')">{{
         studio.t("Back to projects")
-      }}</md-button>
+      }}</awc-button>
     </div></pictor-screen
   >`,
 })

@@ -1,7 +1,7 @@
 /**
  * Domain value → component vocabulary.
  *
- * `md-chip`, `md-meter` and `md-status-dot` each take a fixed enumeration
+ * `awc-chip`, `awc-meter` and `awc-status-dot` each take a fixed enumeration
  * (`color`, `state`). Mapping credit states onto them in ONE place keeps a
  * breach the same red everywhere, and keeps the mapping auditable — the
  * alternative is a `status === 'breach' ? 'error' : …` ternary in nine files
@@ -18,10 +18,10 @@ import type {
   SignalSeverity,
 } from '../data/index';
 
-/** The `color` enumeration shared by md-chip, md-meter and md-badge. */
+/** The `color` enumeration shared by awc-chip, awc-meter and awc-badge. */
 export type MdColor = 'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning' | 'info';
 
-/** The `state` enumeration of md-status-dot. */
+/** The `state` enumeration of awc-status-dot. */
 export type MdDotState = 'online' | 'away' | 'busy' | 'offline' | 'invisible' | 'neutral';
 
 export const covenantColor: Record<CovenantStatus, MdColor> = {

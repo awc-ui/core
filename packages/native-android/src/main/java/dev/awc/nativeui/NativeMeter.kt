@@ -81,7 +81,7 @@ private fun meterVisualText(value:String)=value.replace(Regex("[\\t\\n\\r\\u000C
         this[AWCMeterRangeKey]=AWCMeterRange(m.minimum,m.maximum,m.value)
         progressBarRangeInfo=ProgressBarRangeInfo(nativeFloat(m.value),nativeFloat(m.minimum)..nativeFloat(m.maximum))
     }
-    val root=semantics.inspectAWCNode(inspection,"","md-meter",AWCInspectionMetrics(
+    val root=semantics.inspectAWCNode(inspection,"","awc-meter",AWCInspectionMetrics(
         padding=AWCInspectionInsets(),margin=AWCInspectionInsets(),border=AWCInspectionInsets(),
         display=if(circular) "Compose Column" else "Compose Layout",direction=if(rtl) "rtl" else "ltr"),allowZeroSize=true)
     CompositionLocalProvider(LocalLayoutDirection provides if(rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {

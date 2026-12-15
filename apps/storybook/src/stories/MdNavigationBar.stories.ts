@@ -31,7 +31,7 @@ const caption = (text: string) => html`
 `;
 
 /**
- * Mobile-shaped frame to remind authors that md-navigation-bar is bottom-
+ * Mobile-shaped frame to remind authors that awc-navigation-bar is bottom-
  * anchored on compact screens. Stories render the bar inside a 360×640
  * "phone" so layout/badges/indicators are seen in their natural context.
  */
@@ -64,7 +64,7 @@ const phone = (children: unknown) => html`
 /* ════════════════════════════════════════════════════════════════════
    play() helpers — testing-library can't cross shadow roots. The bar itself
    is a shadow component, but its destinations are slotted light-DOM
-   <md-navigation-tab> children, so plays address them directly. getBar first
+   <awc-navigation-tab> children, so plays address them directly. getBar first
    awaits hydration before anything is driven.
    ════════════════════════════════════════════════════════════════════ */
 type NavBarEl = HTMLElement & {
@@ -76,12 +76,12 @@ type NavBarEl = HTMLElement & {
 type ChangeDetail = { index: number; previousIndex: number };
 
 const getBar = async (canvasElement: HTMLElement): Promise<NavBarEl> => {
-  const bar = canvasElement.querySelector('md-navigation-bar') as NavBarEl;
+  const bar = canvasElement.querySelector('awc-navigation-bar') as NavBarEl;
   await waitFor(() => expect(bar.classList.contains('hydrated')).toBe(true));
   return bar;
 };
 const tabsOf = (bar: NavBarEl) =>
-  Array.from(bar.querySelectorAll('md-navigation-tab')) as HTMLElement[];
+  Array.from(bar.querySelectorAll('awc-navigation-tab')) as HTMLElement[];
 const focusedTab = (bar: NavBarEl) =>
   bar.ownerDocument.activeElement as HTMLElement;
 /** Roving tabindex → exactly one destination should be a tab stop at a time. */
@@ -95,7 +95,7 @@ const key = (target: Element, k: string) =>
    ════════════════════════════════════════════════════════════════════ */
 const meta: Meta = {
   title: 'Navigation/Navigation Bar',
-  component: 'md-navigation-bar',
+  component: 'awc-navigation-bar',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -104,7 +104,7 @@ const meta: Meta = {
         component: [
           'Material Design 3 **Navigation Bar** — a bottom-anchored row of',
           '3 – 5 top-level destinations, optimized for compact-width layouts',
-          '(mobile). Each destination is an `<md-navigation-tab>` with an icon,',
+          '(mobile). Each destination is an `<awc-navigation-tab>` with an icon,',
           'optional label, and optional badge.',
           '',
           'The bar implements:',
@@ -126,7 +126,7 @@ const meta: Meta = {
     },
   },
   argTypes: {
-    /* ── Props (md-navigation-bar) ── */
+    /* ── Props (awc-navigation-bar) ── */
     activeIndex: {
       control: { type: 'number', min: 0, max: 3, step: 1 },
       description: 'Index of the selected destination. Two-way — reflects to `active-index` and writes back on selection.',
@@ -189,27 +189,27 @@ type Story = StoryObj;
 export const Playground: Story = {
   render: (args, { globals }) => html`
     ${phone(html`
-      <md-navigation-bar
+      <awc-navigation-bar
         .activeIndex=${args.activeIndex}
         aria-label=${args.ariaLabel}
         label-behavior=${args.labelBehavior}
         ?manual-activation=${args.manualActivation}
       >
-        <md-navigation-tab label=${t(globals.locale, 'home')} icon="home"></md-navigation-tab>
-        <md-navigation-tab
+        <awc-navigation-tab label=${t(globals.locale, 'home')} icon="home"></awc-navigation-tab>
+        <awc-navigation-tab
           label=${t(globals.locale, 'search')}
           icon="search"
           ?badge=${args.badgeOnSearch === 'dot'}
           badge-value=${args.badgeOnSearch === 'count' ? '3' : ''}
-        ></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></md-navigation-tab>
-        <md-navigation-tab
+        ></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></awc-navigation-tab>
+        <awc-navigation-tab
           label=${t(globals.locale, 'navbar.profile')}
           icon="person"
           ?disabled=${args.profileState === 'disabled'}
           ?soft-disabled=${args.profileState === 'soft-disabled'}
-        ></md-navigation-tab>
-      </md-navigation-bar>
+        ></awc-navigation-tab>
+      </awc-navigation-bar>
     `)}
   `,
 };
@@ -221,11 +221,11 @@ export const ThreeDestinations: Story = {
   render: (_args, { globals }) => html`
     ${caption('Minimum: three destinations. Each destination claims 1/3 of the bar.')}
     ${phone(html`
-      <md-navigation-bar>
-        <md-navigation-tab label=${t(globals.locale, 'home')} icon="home"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'search')} icon="search"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></md-navigation-tab>
-      </md-navigation-bar>
+      <awc-navigation-bar>
+        <awc-navigation-tab label=${t(globals.locale, 'home')} icon="home"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'search')} icon="search"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></awc-navigation-tab>
+      </awc-navigation-bar>
     `)}
   `,
 };
@@ -233,12 +233,12 @@ export const ThreeDestinations: Story = {
 export const FourDestinations: Story = {
   render: (_args, { globals }) => html`
     ${phone(html`
-      <md-navigation-bar>
-        <md-navigation-tab label=${t(globals.locale, 'home')} icon="home"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'search')} icon="search"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></md-navigation-tab>
-      </md-navigation-bar>
+      <awc-navigation-bar>
+        <awc-navigation-tab label=${t(globals.locale, 'home')} icon="home"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'search')} icon="search"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></awc-navigation-tab>
+      </awc-navigation-bar>
     `)}
   `,
 };
@@ -247,13 +247,13 @@ export const FiveDestinations: Story = {
   render: (_args, { globals }) => html`
     ${caption('Maximum: five destinations. Per M3 guidelines, beyond five use a navigation drawer or rail.')}
     ${phone(html`
-      <md-navigation-bar>
-        <md-navigation-tab label=${t(globals.locale, 'home')} icon="home"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'search')} icon="search"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.inbox')} icon="inbox"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></md-navigation-tab>
-      </md-navigation-bar>
+      <awc-navigation-bar>
+        <awc-navigation-tab label=${t(globals.locale, 'home')} icon="home"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'search')} icon="search"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.inbox')} icon="inbox"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></awc-navigation-tab>
+      </awc-navigation-bar>
     `)}
   `,
 };
@@ -266,12 +266,12 @@ export const LabelBehaviorAlways: Story = {
   render: (_args, { globals }) => html`
     ${caption('Default M3 behavior — every destination shows its label.')}
     ${phone(html`
-      <md-navigation-bar label-behavior="always">
-        <md-navigation-tab label=${t(globals.locale, 'home')} icon="home"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'search')} icon="search"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></md-navigation-tab>
-      </md-navigation-bar>
+      <awc-navigation-bar label-behavior="always">
+        <awc-navigation-tab label=${t(globals.locale, 'home')} icon="home"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'search')} icon="search"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></awc-navigation-tab>
+      </awc-navigation-bar>
     `)}
   `,
   /** The bar propagates its label-behavior to child tabs that lack an explicit
@@ -301,12 +301,12 @@ export const LabelBehaviorSelected: Story = {
   render: (_args, { globals }) => html`
     ${caption('Only the active destination shows its label — inactive labels stay reserved in the layout but visually hidden so heights stay constant.')}
     ${phone(html`
-      <md-navigation-bar label-behavior="selected">
-        <md-navigation-tab label=${t(globals.locale, 'home')} icon="home"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'search')} icon="search"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></md-navigation-tab>
-      </md-navigation-bar>
+      <awc-navigation-bar label-behavior="selected">
+        <awc-navigation-tab label=${t(globals.locale, 'home')} icon="home"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'search')} icon="search"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></awc-navigation-tab>
+      </awc-navigation-bar>
     `)}
   `,
 };
@@ -316,12 +316,12 @@ export const LabelBehaviorNone: Story = {
   render: (_args, { globals }) => html`
     ${caption('Icon-only mode. The label is still exposed to assistive technology via `aria-label`.')}
     ${phone(html`
-      <md-navigation-bar label-behavior="none">
-        <md-navigation-tab label=${t(globals.locale, 'home')} icon="home"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'search')} icon="search"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></md-navigation-tab>
-      </md-navigation-bar>
+      <awc-navigation-bar label-behavior="none">
+        <awc-navigation-tab label=${t(globals.locale, 'home')} icon="home"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'search')} icon="search"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></awc-navigation-tab>
+      </awc-navigation-bar>
     `)}
   `,
 };
@@ -333,12 +333,12 @@ export const WithBadges: Story = {
   render: (_args, { globals }) => html`
     ${caption('Two badge flavors per M3: small dot (presence) and large pill (count or text). Badges are exposed via `role="status"` with a localized accessible label.')}
     ${phone(html`
-      <md-navigation-bar>
-        <md-navigation-tab label=${t(globals.locale, 'home')} icon="home" active-icon="home"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.messages')} icon="chat" badge-value="3"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.notifications')} icon="notifications" badge></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></md-navigation-tab>
-      </md-navigation-bar>
+      <awc-navigation-bar>
+        <awc-navigation-tab label=${t(globals.locale, 'home')} icon="home" active-icon="home"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.messages')} icon="chat" badge-value="3"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.notifications')} icon="notifications" badge></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></awc-navigation-tab>
+      </awc-navigation-bar>
     `)}
   `,
 };
@@ -347,12 +347,12 @@ export const BadgeOverflow: Story = {
   render: (_args, { globals }) => html`
     ${caption('Numeric badges are capped at `badge-max` (default 999). Values above the cap render as "max+".')}
     ${phone(html`
-      <md-navigation-bar>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.inbox')} icon="inbox" badge-value="1500"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.comments')} icon="forum" badge-value="42"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.drafts')} icon="drafts" badge-value="9"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.spam')} icon="report" badge-value=${t(globals.locale, 'navbar.new')}></md-navigation-tab>
-      </md-navigation-bar>
+      <awc-navigation-bar>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.inbox')} icon="inbox" badge-value="1500"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.comments')} icon="forum" badge-value="42"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.drafts')} icon="drafts" badge-value="9"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.spam')} icon="report" badge-value=${t(globals.locale, 'navbar.new')}></awc-navigation-tab>
+      </awc-navigation-bar>
     `)}
   `,
 };
@@ -365,11 +365,11 @@ export const ActiveIconFilled: Story = {
   render: (_args, { globals }) => html`
     ${caption('Per M3 spec, inactive destinations use the outlined icon and active destinations switch to the filled variant. Pass both names — the component swaps automatically. With Material Symbols variable font the FILL axis is also toggled.')}
     ${phone(html`
-      <md-navigation-bar>
-        <md-navigation-tab label=${t(globals.locale, 'home')} icon="home" active-icon="home"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.favorites')} icon="favorite" active-icon="favorite"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'settings')} icon="settings" active-icon="settings"></md-navigation-tab>
-      </md-navigation-bar>
+      <awc-navigation-bar>
+        <awc-navigation-tab label=${t(globals.locale, 'home')} icon="home" active-icon="home"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.favorites')} icon="favorite" active-icon="favorite"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'settings')} icon="settings" active-icon="settings"></awc-navigation-tab>
+      </awc-navigation-bar>
     `)}
   `,
 };
@@ -381,12 +381,12 @@ export const DisabledDestination: Story = {
   render: (_args, { globals }) => html`
     ${caption('Disabled destinations are skipped by arrow-key navigation and ignored by click. The bar exposes `aria-disabled="true"` so assistive tech surfaces the state.')}
     ${phone(html`
-      <md-navigation-bar>
-        <md-navigation-tab label=${t(globals.locale, 'home')} icon="home"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'search')} icon="search" disabled></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></md-navigation-tab>
-      </md-navigation-bar>
+      <awc-navigation-bar>
+        <awc-navigation-tab label=${t(globals.locale, 'home')} icon="home"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'search')} icon="search" disabled></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></awc-navigation-tab>
+      </awc-navigation-bar>
     `)}
   `,
   /** select() targeting the disabled tab clamps FORWARD to the next enabled one;
@@ -450,12 +450,12 @@ export const SoftDisabled: Story = {
   render: (_args, { globals }) => html`
     ${caption('Tab into the bar, then press → / ← . Focus stops on **Profile** (soft-disabled, reachable but not activatable) but skips **Library** (hard-disabled).')}
     ${phone(html`
-      <md-navigation-bar aria-label="Soft vs hard disabled">
-        <md-navigation-tab label=${t(globals.locale, 'home')} icon="home"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'search')} icon="search"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music" disabled></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person" soft-disabled></md-navigation-tab>
-      </md-navigation-bar>
+      <awc-navigation-bar aria-label="Soft vs hard disabled">
+        <awc-navigation-tab label=${t(globals.locale, 'home')} icon="home"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'search')} icon="search"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music" disabled></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person" soft-disabled></awc-navigation-tab>
+      </awc-navigation-bar>
     `)}
   `,
   /** With a run of unselectable tail tabs, select() clamps BACKWARD to the nearest
@@ -504,7 +504,7 @@ export const Controlled: Story = {
         Selected: <strong>0</strong> (${t(globals.locale, 'home')})
       </div>
       ${phone(html`
-        <md-navigation-bar
+        <awc-navigation-bar
           id=${id}
           @mdChange=${(e: CustomEvent<{ index: number; previousIndex: number }>) => {
             const status = document.getElementById(`${id}-status`);
@@ -515,11 +515,11 @@ export const Controlled: Story = {
             }
           }}
         >
-          <md-navigation-tab label=${t(globals.locale, 'home')} icon="home"></md-navigation-tab>
-          <md-navigation-tab label=${t(globals.locale, 'search')} icon="search"></md-navigation-tab>
-          <md-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></md-navigation-tab>
-          <md-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></md-navigation-tab>
-        </md-navigation-bar>
+          <awc-navigation-tab label=${t(globals.locale, 'home')} icon="home"></awc-navigation-tab>
+          <awc-navigation-tab label=${t(globals.locale, 'search')} icon="search"></awc-navigation-tab>
+          <awc-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></awc-navigation-tab>
+          <awc-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></awc-navigation-tab>
+        </awc-navigation-bar>
       `)}
     `;
   },
@@ -625,12 +625,12 @@ export const Keyboard: Story = {
       </tbody>
     </table>
     ${phone(html`
-      <md-navigation-bar>
-        <md-navigation-tab label=${t(globals.locale, 'home')} icon="home"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'search')} icon="search"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></md-navigation-tab>
-      </md-navigation-bar>
+      <awc-navigation-bar>
+        <awc-navigation-tab label=${t(globals.locale, 'home')} icon="home"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'search')} icon="search"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></awc-navigation-tab>
+      </awc-navigation-bar>
     `)}
   `,
   /** Automatic activation: arrow keys move focus AND commit selection (event +
@@ -712,12 +712,12 @@ export const ManualActivation: Story = {
   render: (_args, { globals }) => html`
     ${caption('With `manual-activation`, arrow keys move focus without activating. Press Enter or Space to commit. Useful when activation has cost (a destructive operation, expensive route load, etc).')}
     ${phone(html`
-      <md-navigation-bar manual-activation>
-        <md-navigation-tab label=${t(globals.locale, 'home')} icon="home"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'search')} icon="search"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></md-navigation-tab>
-      </md-navigation-bar>
+      <awc-navigation-bar manual-activation>
+        <awc-navigation-tab label=${t(globals.locale, 'home')} icon="home"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'search')} icon="search"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></awc-navigation-tab>
+      </awc-navigation-bar>
     `)}
   `,
   /** Manual activation: arrow keys move focus but must NOT commit until the
@@ -769,12 +769,12 @@ export const RTL: Story = {
     ${caption('RTL — arrow direction is mirrored: ArrowLeft moves to the next destination, ArrowRight to the previous.')}
     <div dir="rtl">
       ${phone(html`
-        <md-navigation-bar aria-label="التنقل الرئيسي">
-          <md-navigation-tab label="الرئيسية" icon="home"></md-navigation-tab>
-          <md-navigation-tab label="بحث" icon="search"></md-navigation-tab>
-          <md-navigation-tab label="المكتبة" icon="library_music"></md-navigation-tab>
-          <md-navigation-tab label="ملفي" icon="person"></md-navigation-tab>
-        </md-navigation-bar>
+        <awc-navigation-bar aria-label="التنقل الرئيسي">
+          <awc-navigation-tab label="الرئيسية" icon="home"></awc-navigation-tab>
+          <awc-navigation-tab label="بحث" icon="search"></awc-navigation-tab>
+          <awc-navigation-tab label="المكتبة" icon="library_music"></awc-navigation-tab>
+          <awc-navigation-tab label="ملفي" icon="person"></awc-navigation-tab>
+        </awc-navigation-bar>
       `)}
     </div>
   `,
@@ -825,12 +825,12 @@ export const DarkTheme: Story = {
     <div data-theme="dark"
          style="background: var(--md-sys-color-surface, #141218); padding: 24px; border-radius: 16px;">
       ${phone(html`
-        <md-navigation-bar>
-          <md-navigation-tab label=${t(globals.locale, 'home')} icon="home" active-icon="home"></md-navigation-tab>
-          <md-navigation-tab label=${t(globals.locale, 'search')} icon="search"></md-navigation-tab>
-          <md-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music" badge-value="2"></md-navigation-tab>
-          <md-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person" badge></md-navigation-tab>
-        </md-navigation-bar>
+        <awc-navigation-bar>
+          <awc-navigation-tab label=${t(globals.locale, 'home')} icon="home" active-icon="home"></awc-navigation-tab>
+          <awc-navigation-tab label=${t(globals.locale, 'search')} icon="search"></awc-navigation-tab>
+          <awc-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music" badge-value="2"></awc-navigation-tab>
+          <awc-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person" badge></awc-navigation-tab>
+        </awc-navigation-bar>
       `)}
     </div>
   `,
@@ -862,21 +862,21 @@ export const CustomTokens: Story = {
     </style>
     ${sectionLabel('Per-instance branding via CSS custom properties')}
     ${phone(html`
-      <md-navigation-bar class="branded" aria-label="Branded navigation">
-        <md-navigation-tab label=${t(globals.locale, 'home')} icon="home" active-icon="home"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'search')} icon="search"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></md-navigation-tab>
-      </md-navigation-bar>
+      <awc-navigation-bar class="branded" aria-label="Branded navigation">
+        <awc-navigation-tab label=${t(globals.locale, 'home')} icon="home" active-icon="home"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'search')} icon="search"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></awc-navigation-tab>
+      </awc-navigation-bar>
     `)}
     ${sectionLabel('Restyling via CSS Shadow Parts')}
     ${phone(html`
-      <md-navigation-bar>
-        <md-navigation-tab class="pill-indicator center-label" label=${t(globals.locale, 'home')} icon="home" active></md-navigation-tab>
-        <md-navigation-tab class="pill-indicator center-label" label=${t(globals.locale, 'search')} icon="search"></md-navigation-tab>
-        <md-navigation-tab class="pill-indicator center-label" label=${t(globals.locale, 'navbar.library')} icon="library_music"></md-navigation-tab>
-        <md-navigation-tab class="pill-indicator center-label" label=${t(globals.locale, 'navbar.profile')} icon="person"></md-navigation-tab>
-      </md-navigation-bar>
+      <awc-navigation-bar>
+        <awc-navigation-tab class="pill-indicator center-label" label=${t(globals.locale, 'home')} icon="home" active></awc-navigation-tab>
+        <awc-navigation-tab class="pill-indicator center-label" label=${t(globals.locale, 'search')} icon="search"></awc-navigation-tab>
+        <awc-navigation-tab class="pill-indicator center-label" label=${t(globals.locale, 'navbar.library')} icon="library_music"></awc-navigation-tab>
+        <awc-navigation-tab class="pill-indicator center-label" label=${t(globals.locale, 'navbar.profile')} icon="person"></awc-navigation-tab>
+      </awc-navigation-bar>
     `)}
   `,
 };
@@ -888,24 +888,24 @@ export const CustomIconSlots: Story = {
   render: (_args, { globals }) => html`
     ${caption('Slot named `icon` / `active-icon` to render any element (SVG, emoji, custom font) in place of Material Symbols.')}
     ${phone(html`
-      <md-navigation-bar>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.star')} active>
+      <awc-navigation-bar>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.star')} active>
           <span slot="icon">★</span>
           <span slot="active-icon">★</span>
-        </md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.heart')}>
+        </awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.heart')}>
           <svg slot="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
           </svg>
           <svg slot="active-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
           </svg>
-        </md-navigation-tab>
-        <md-navigation-tab label=${t(globals.locale, 'navbar.smile')}>
+        </awc-navigation-tab>
+        <awc-navigation-tab label=${t(globals.locale, 'navbar.smile')}>
           <span slot="icon">🙂</span>
           <span slot="active-icon">😄</span>
-        </md-navigation-tab>
-      </md-navigation-bar>
+        </awc-navigation-tab>
+      </awc-navigation-bar>
     `)}
   `,
 };
@@ -963,12 +963,12 @@ export const Localization: Story = {
             </div>
             <div class="demo">
               <div class="bar-wrap">
-                <md-navigation-bar aria-label=${r.bar}>
-                  <md-navigation-tab label=${r.home} icon="home"></md-navigation-tab>
-                  <md-navigation-tab label=${r.search} icon="search"></md-navigation-tab>
-                  <md-navigation-tab label=${r.library} icon="library_music"></md-navigation-tab>
-                  <md-navigation-tab label=${r.profile} icon="person"></md-navigation-tab>
-                </md-navigation-bar>
+                <awc-navigation-bar aria-label=${r.bar}>
+                  <awc-navigation-tab label=${r.home} icon="home"></awc-navigation-tab>
+                  <awc-navigation-tab label=${r.search} icon="search"></awc-navigation-tab>
+                  <awc-navigation-tab label=${r.library} icon="library_music"></awc-navigation-tab>
+                  <awc-navigation-tab label=${r.profile} icon="person"></awc-navigation-tab>
+                </awc-navigation-bar>
               </div>
             </div>
           </div>
@@ -1037,12 +1037,12 @@ export const Responsiveness: Story = {
             <div class="meta">${label}</div>
             <div class="frame" style="width:${w}px">
               <div class="content">Content area</div>
-              <md-navigation-bar aria-label=${label}>
-                <md-navigation-tab label=${t(globals.locale, 'home')} icon="home"></md-navigation-tab>
-                <md-navigation-tab label=${t(globals.locale, 'search')} icon="search"></md-navigation-tab>
-                <md-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></md-navigation-tab>
-                <md-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></md-navigation-tab>
-              </md-navigation-bar>
+              <awc-navigation-bar aria-label=${label}>
+                <awc-navigation-tab label=${t(globals.locale, 'home')} icon="home"></awc-navigation-tab>
+                <awc-navigation-tab label=${t(globals.locale, 'search')} icon="search"></awc-navigation-tab>
+                <awc-navigation-tab label=${t(globals.locale, 'navbar.library')} icon="library_music"></awc-navigation-tab>
+                <awc-navigation-tab label=${t(globals.locale, 'navbar.profile')} icon="person"></awc-navigation-tab>
+              </awc-navigation-bar>
             </div>
           </div>
         `)}

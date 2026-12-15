@@ -9,7 +9,7 @@ import UIKit
 import Speech
 #endif
 
-// md-search: the resting bar (or icon trigger), the docked panel anchored under the bar and the full-screen view in the
+// awc-search: the resting bar (or icon trigger), the docked panel anchored under the bar and the full-screen view in the
 // application's modal viewport (AWCModalScope), with the source's value pipeline (mdInput per keystroke, mdSearch
 // debounced / maxWait-throttled / trimmed and distinct, flushed on Enter and clear, mdChange on blur), open / close with
 // mdOpen / mdClose and the two-stage close motion, result-row keyboard navigation, the full-screen focus trap, the polite
@@ -212,7 +212,7 @@ public struct AWCSearchAppearance: Equatable, Sendable {
         .init(containerColor: o.containerColor ?? containerColor, containerElevation: o.containerElevation ?? containerElevation, leadingIconColor: o.leadingIconColor ?? leadingIconColor, trailingIconColor: o.trailingIconColor ?? trailingIconColor, iconColor: o.iconColor ?? iconColor, loadingColor: o.loadingColor ?? loadingColor, containerShape: o.containerShape ?? containerShape, containerHeight: o.containerHeight ?? containerHeight, iconButtonSize: o.iconButtonSize ?? iconButtonSize, leadingIconLabelGap: o.leadingIconLabelGap ?? leadingIconLabelGap, trailingIconLabelGap: o.trailingIconLabelGap ?? trailingIconLabelGap, containerPaddingInline: o.containerPaddingInline ?? containerPaddingInline, containerPaddingInlineFocused: o.containerPaddingInlineFocused ?? containerPaddingInlineFocused, leadingPaddingInline: o.leadingPaddingInline ?? leadingPaddingInline, trailingPaddingInline: o.trailingPaddingInline ?? trailingPaddingInline, inputColor: o.inputColor ?? inputColor, inputFontFamily: o.inputFontFamily ?? inputFontFamily, inputFontSize: o.inputFontSize ?? inputFontSize, inputLineHeight: o.inputLineHeight ?? inputLineHeight, inputFontWeight: o.inputFontWeight ?? inputFontWeight, inputLetterSpacing: o.inputLetterSpacing ?? inputLetterSpacing, placeholderColor: o.placeholderColor ?? placeholderColor, stateLayerColor: o.stateLayerColor ?? stateLayerColor, focusIndicatorColor: o.focusIndicatorColor ?? focusIndicatorColor, focusIndicatorOffset: o.focusIndicatorOffset ?? focusIndicatorOffset, avatarSize: o.avatarSize ?? avatarSize, panelMinBlockSize: o.panelMinBlockSize ?? panelMinBlockSize, panelMaxBlockSize: o.panelMaxBlockSize ?? panelMaxBlockSize, maxBlockSize: o.maxBlockSize ?? maxBlockSize, dockedPanelShape: o.dockedPanelShape ?? dockedPanelShape, panelOffset: o.panelOffset ?? panelOffset, barFullscreenColor: o.barFullscreenColor ?? barFullscreenColor, fullscreenResultsColor: o.fullscreenResultsColor ?? fullscreenResultsColor, dividerColor: o.dividerColor ?? dividerColor, dividerThickness: o.dividerThickness ?? dividerThickness, fullscreenBarPanelGap: o.fullscreenBarPanelGap ?? fullscreenBarPanelGap, emptyColor: o.emptyColor ?? emptyColor, emptyPaddingBlock: o.emptyPaddingBlock ?? emptyPaddingBlock, emptyPaddingInline: o.emptyPaddingInline ?? emptyPaddingInline, expandInset: o.expandInset ?? expandInset, expandFocusedInset: o.expandFocusedInset ?? expandFocusedInset, expandDuration: o.expandDuration ?? expandDuration, expandEasing: o.expandEasing ?? expandEasing, panelMotionDuration: o.panelMotionDuration ?? panelMotionDuration, fullscreenExpandDuration: o.fullscreenExpandDuration ?? fullscreenExpandDuration, fullscreenExpandEasing: o.fullscreenExpandEasing ?? fullscreenExpandEasing, fullscreenCollapseEasing: o.fullscreenCollapseEasing ?? fullscreenCollapseEasing, dividedFullscreenBarHeight: o.dividedFullscreenBarHeight ?? dividedFullscreenBarHeight, containerMinInlineSize: o.containerMinInlineSize ?? containerMinInlineSize, containerMaxInlineSize: o.containerMaxInlineSize ?? containerMaxInlineSize, iconSize: o.iconSize ?? iconSize, focusIndicatorThickness: o.focusIndicatorThickness ?? focusIndicatorThickness, panelPaddingBlockStart: o.panelPaddingBlockStart ?? panelPaddingBlockStart, containedBackgroundColor: o.containedBackgroundColor ?? containedBackgroundColor, containedDockedPanelOffset: o.containedDockedPanelOffset ?? containedDockedPanelOffset, fullscreenBarOffsetBlockStart: o.fullscreenBarOffsetBlockStart ?? fullscreenBarOffsetBlockStart, fullscreenBarOffsetInline: o.fullscreenBarOffsetInline ?? fullscreenBarOffsetInline, fullscreenCollapseDuration: o.fullscreenCollapseDuration ?? fullscreenCollapseDuration, hoverStateLayerOpacity: o.hoverStateLayerOpacity ?? hoverStateLayerOpacity, pressedStateLayerOpacity: o.pressedStateLayerOpacity ?? pressedStateLayerOpacity)
     }
 }
-/// Typed counterparts of md-search's `::part()` rules — the declarations that paint in Chrome. Part values come from the outer
+/// Typed counterparts of awc-search's `::part()` rules — the declarations that paint in Chrome. Part values come from the outer
 /// tree, so they win over the hooks and every internal state rule (a state-layer opacity shows at rest), as `::part()` rules do.
 /// Colours are #RRGGBB or #RRGGBBAA, opacities 0…1. Not typed: status (a visually hidden live region), trigger, panel-body and
 /// results-host (layout wrappers whose boxes are the trigger button's, the panel's and the viewport's), loading / loading-shape
@@ -299,7 +299,7 @@ private struct AWCSearchPartAppearanceModifier: ViewModifier {
     }
 }
 public extension View {
-    /// md-search `::part()` values for descendant searches, or for the one with node id `id`.
+    /// awc-search `::part()` values for descendant searches, or for the one with node id `id`.
     func awcSearchPartAppearance(_ value: AWCSearchPartAppearance, for id: String? = nil) -> some View { modifier(AWCSearchPartAppearanceModifier(value: value, id: id)) }
 }
 private struct AWCSearchAppearanceKey: EnvironmentKey { static let defaultValue = AWCSearchAppearance() }
@@ -312,7 +312,7 @@ extension EnvironmentValues {
     var awcSearchAppearanceTargets: [String: AWCSearchAppearance] { get { self[AWCSearchAppearanceTargetsKey.self] } set { self[AWCSearchAppearanceTargetsKey.self] = newValue } }
     var awcSearchControllers: [String: AWCSearchController] { get { self[AWCSearchControllersKey.self] } set { self[AWCSearchControllersKey.self] = newValue } }
     var awcSearchReducedMotion: Bool? { get { self[AWCSearchReducedMotionKey.self] } set { self[AWCSearchReducedMotionKey.self] = newValue } }
-    /// Keys a composite takes before the focused AWC control inside it (md-search over its result rows: the source's window
+    /// Keys a composite takes before the focused AWC control inside it (awc-search over its result rows: the source's window
     /// key listener moves focus after the row's own handler). Returns true when handled.
     public var awcNativeKeyInterceptor: ((String, Bool) -> Bool)? { get { self[AWCNativeKeyInterceptorKey.self] } set { self[AWCNativeKeyInterceptorKey.self] = newValue } }
 }
@@ -331,7 +331,7 @@ private struct AWCSearchControllerModifier: ViewModifier {
     func body(content: Content) -> some View { var c = controllers; c[id ?? ""] = controller; return content.environment(\.awcSearchControllers, c) }
 }
 public extension View {
-    /// md-search hook values for descendant searches, or for the one with node id `id`.
+    /// awc-search hook values for descendant searches, or for the one with node id `id`.
     func awcSearchAppearance(_ value: AWCSearchAppearance, for id: String? = nil) -> some View { modifier(AWCSearchAppearanceModifier(value: value, id: id)) }
     /// Attaches `controller` to the search with node id `id` (every descendant search without an id).
     func awcSearchController(_ controller: AWCSearchController, for id: String? = nil) -> some View { modifier(AWCSearchControllerModifier(controller: controller, id: id)) }
@@ -341,7 +341,7 @@ public extension View {
 
 // MARK: Methods
 
-/// Native counterparts of md-search's methods: show, close, whenClosed, toggle, focusInput, startVoice, stopVoice.
+/// Native counterparts of awc-search's methods: show, close, whenClosed, toggle, focusInput, startVoice, stopVoice.
 @MainActor public final class AWCSearchController {
     weak var runtime: AWCSearchRuntime?
     public init() {}
@@ -367,7 +367,7 @@ public extension View {
 
 // MARK: Model
 
-/// md-search's properties with the source defaults.
+/// awc-search's properties with the source defaults.
 struct AWCSearchModel: Equatable {
     var variant = "contained", layout = "full-screen", trigger: String? = nil, triggerIcon = "search", triggerFor = ""
     var fullWidth = false, placeholder = "Search", disabled = false, elevation = 0
@@ -404,11 +404,11 @@ struct AWCSearchModel: Equatable {
     var effectiveLabel: String { !inputAriaLabel.isEmpty ? inputAriaLabel : !placeholder.isEmpty ? placeholder : "Search" }
 }
 
-/// The result rows of the `results` slot (md-list-item, role option / menuitem, data-search-result, li), as the source
+/// The result rows of the `results` slot (awc-list-item, role option / menuitem, data-search-result, li), as the source
 /// counts them for the announcement; containers count when they hold no items.
 enum AWCSearchResults {
     static func isItem(_ n: AWCNode) -> Bool {
-        n.tag == "md-list-item" || ["option", "menuitem"].contains(n.properties["role"]?.string ?? "") || n.properties["dataSearchResult"] != nil
+        n.tag == "awc-list-item" || ["option", "menuitem"].contains(n.properties["role"]?.string ?? "") || n.properties["dataSearchResult"] != nil
             || n.properties["data-search-result"] != nil || n.tag == "li"
     }
     static func items(_ roots: [AWCNode]) -> [AWCNode] {
@@ -591,7 +591,7 @@ struct AWCNativeSearch: View {
     private var reduced: Bool { reducedOverride ?? systemReduced }
     private var rtl: Bool { direction == .rightToLeft }
 
-    // MARK: Tokens (md-search.css :host)
+    // MARK: Tokens (awc-search.css :host)
     private var scale: Double { AWCNativeDensity.resolve(model.density, inherited: inheritedDensity) }
     private func token(_ name: String, _ fallback: String) -> String { awcFieldColor(theme.tokens["--md-sys-color-" + name]) ?? fallback }
     private func alpha(_ hex: String, _ a: Double) -> String {
@@ -737,12 +737,12 @@ struct AWCNativeSearch: View {
         let fsOpen = fullScreenOpen
         if model.usesIconTrigger && !rt.barExpanded {
             triggerView.frame(width: iconButton, height: iconButton)
-                .awcInspect(nodeID: node.id, name: "md-search") { _ in rootMetrics }
+                .awcInspect(nodeID: node.id, name: "awc-search") { _ in rootMetrics }
         } else if fsOpen {
             // position: fixed — the open full-screen view leaves the flow; it draws in the modal viewport.
             Color.clear.frame(width: 0, height: 0)
                 .overlay(alignment: .topLeading) { if session == nil { fallbackOverlay(now) } }
-                .awcInspect(nodeID: node.id, name: "md-search") { _ in rootMetrics }
+                .awcInspect(nodeID: node.id, name: "awc-search") { _ in rootMetrics }
         } else {
             let inset = expandInset + (expandFocusedInset - expandInset) * insetTrack.presented(now)
             ZStack(alignment: .top) {
@@ -755,7 +755,7 @@ struct AWCNativeSearch: View {
             .background { GeometryReader { g in Color.clear.onChange(of: g.size.width, initial: true) { _, w in hostWidth = w } } }
             .background { AWCSearchRegion(box: rt.hostRegion) }
             .overlay(alignment: .topLeading) { if model.layout == "docked" { dockedPanel(now) } }
-            .awcInspect(nodeID: node.id, name: "md-search") { _ in rootMetrics }
+            .awcInspect(nodeID: node.id, name: "awc-search") { _ in rootMetrics }
             .frame(maxWidth: .infinity)
         }
     }
@@ -960,7 +960,7 @@ struct AWCNativeSearch: View {
         .background { if let tb = parts.trailingBackgroundColor { Color(awcHex: tb) } }
         .awcInspect(nodeID: node.id, part: "trailing", name: "trailing") { _ in ["background": .string(parts.trailingBackgroundColor ?? "")] }
     }
-    private func isAvatar(_ n: AWCNode) -> Bool { n.tag == "md-avatar" || n.tag == "img" || n.properties["role"]?.string == "img" }
+    private func isAvatar(_ n: AWCNode) -> Bool { n.tag == "awc-avatar" || n.tag == "img" || n.properties["role"]?.string == "img" }
 
     // MARK: Panel
     private var panelBodyHeight: Double {
@@ -1530,7 +1530,7 @@ struct AWCSearchPressStyle: ButtonStyle {
     }
 }
 
-/// md-search's icon buttons (leading back, clear, voice, icon trigger): a `--md-search-icon-button-size` circle with an 8 %
+/// awc-search's icon buttons (leading back, clear, voice, icon trigger): a `--md-search-icon-button-size` circle with an 8 %
 /// hover layer, a native focus view (keys, Tab order, accessibility) and the inset focus-visible outline.
 struct AWCSearchIconButton<Content: View>: View {
     let id: String, label: String, glyph: String?, box: Double, glyphSize: Double

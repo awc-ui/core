@@ -40,13 +40,13 @@ const crumbs: Crumb[] = [
     crumbs={crumbs}
   >
     <Fragment slot="aside">
-      <md-chip {...facilityStatusChip(t, facility.status)} />
-      <md-chip
+      <awc-chip {...facilityStatusChip(t, facility.status)} />
+      <awc-chip
         variant="assist"
         appearance="outlined"
         icon={facility.secured ? 'lock' : 'lock_open'}
         label={facility.secured ? t('common.secured') : t('common.unsecured')}
-      ></md-chip>
+      ></awc-chip>
     </Fragment>
 
     <FacilityScreen locale={locale} facility={facility} />

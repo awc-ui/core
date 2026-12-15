@@ -18,7 +18,7 @@ export function enhanceActivity(root = document) {
   button.setAttribute('data-bound', '');
 
   button.addEventListener('mdClick', () => {
-    for (const row of root.querySelectorAll('md-list-item[data-unread]')) {
+    for (const row of root.querySelectorAll('awc-list-item[data-unread]')) {
       row.removeAttribute('data-unread');
     }
     /* The badge sits on the Activity destination in both navigation surfaces,

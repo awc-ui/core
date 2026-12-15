@@ -119,7 +119,7 @@ export interface Failure {
   key: string;
 }
 
-/** One row of `md-transfer-list`'s `items` property. */
+/** One row of `awc-transfer-list`'s `items` property. */
 export interface TransferItem {
   value: string;
   label: string;

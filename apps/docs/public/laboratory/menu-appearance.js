@@ -1,10 +1,10 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// md-menu's public hooks: the six md-menu.css hooks, two md-menu-item-group.css hooks and five md-menu-item.css hooks, which md-menu passes down to
+// awc-menu's public hooks: the six awc-menu.css hooks, two awc-menu-item-group.css hooks and five awc-menu-item.css hooks, which awc-menu passes down to
 // every row (custom properties inherit), all CSS lengths edited in px. The native types take the CSS text
 // (`AWCMenuAppearance(itemHeight: "56px")`), so a length such as `50vh` written in code keeps the source unit; the
 // Laboratory edits px values. `--md-menu-inline-surface-color` / `--md-menu-inline-fill-radius-end` belong to the
-// internal inline-fill embedding (md-date-picker): they are not menu hooks here. Field order follows the native initializers.
+// internal inline-fill embedding (awc-date-picker): they are not menu hooks here. Field order follows the native initializers.
 const mn = (name, label, suffix) => appearanceField('menu', name, label, suffix, 'length');
 export const MENU_APPEARANCE_FIELDS = Object.freeze([
   mn('minWidth', 'Minimum width', 'min-width'), mn('maxWidth', 'Maximum width', 'max-width'),

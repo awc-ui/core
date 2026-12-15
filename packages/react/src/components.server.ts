@@ -10,107 +10,107 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent, type HydrateModule, type SerializeShadowRootOptions } from './ssr-runtime.js';
 
-import { type MdAccordionCustomEvent, type MdAccordionDragDetail, type MdAccordionItemCustomEvent, type MdAppBarCustomEvent, type MdAreaChartCustomEvent, type MdAutocompleteCustomEvent, type MdAvatarCustomEvent, type MdBarChartCustomEvent, type MdBottomSheetCustomEvent, type MdBreadcrumbItemCustomEvent, type MdBreadcrumbSelectDetail, type MdBreadcrumbsCustomEvent, type MdBreadcrumbsExpandDetail, type MdButtonChangeDetail, type MdButtonClickDetail, type MdButtonCustomEvent, type MdButtonGroupChangeDetail, type MdButtonGroupCustomEvent, type MdCardCustomEvent, type MdCardDragDetail, type MdChartAxisClickDetail, type MdChartClickDetail, type MdChartHoverDetail, type MdChartSeriesData, type MdChartXYSeries, type MdCheckboxCustomEvent, type MdChipCustomEvent, type MdColorPickerCustomEvent, type MdDatePickerChangeDetail, type MdDatePickerCustomEvent, type MdDatePickerMenuOpenDetail, type MdDatePickerMenuSelectDetail, type MdDatePickerModeChangeDetail, type MdDatePickerSelectedDetail, type MdDatePickerViewChangeDetail, type MdDialogCustomEvent, type MdFabCustomEvent, type MdFabMenuCustomEvent, type MdFabMenuItemCustomEvent, type MdIconButtonCustomEvent, type MdLineChartCustomEvent, type MdListCustomEvent, type MdListItemCustomEvent, type MdListItemExpandDetail, type MdListSelectDetail, type MdMenuCustomEvent, type MdMenuItemCustomEvent, type MdMultiSelectCustomEvent, type MdNavigationBarCustomEvent, type MdNavigationRailCustomEvent, type MdNavigationRailTabCustomEvent, type MdNavigationTabCustomEvent, type MdNumberFieldChangeDetail, type MdNumberFieldCustomEvent, type MdOrganizationChartCustomEvent, type MdOtpFieldCompleteDetail, type MdOtpFieldCustomEvent, type MdOtpFieldInvalidDetail, type MdOtpFieldValidityDetail, type MdPieChartCustomEvent, type MdPieDatum, type MdProgressIndicatorCustomEvent, type MdRadioCustomEvent, type MdRatingCustomEvent, type MdSearchCustomEvent, type MdSearchLeadingIconClickDetail, type MdSearchTrailingIconClickDetail, type MdSegmentedButtonCustomEvent, type MdSegmentedButtonSetCustomEvent, type MdSelectCustomEvent, type MdSelectOptionCustomEvent, type MdSideSheetCustomEvent, type MdSliderCustomEvent, type MdSliderDragDetail, type MdSliderThumbDetail, type MdSliderValueDetail, type MdSnackbarCustomEvent, type MdSparklineCustomEvent, type MdSplitButtonCustomEvent, type MdStepCustomEvent, type MdStepperCustomEvent, type MdSubMenuItemCustomEvent, type MdSwitchCustomEvent, type MdTabCustomEvent, type MdTableCustomEvent, type MdTablePaginationCustomEvent, type MdTableRowCustomEvent, type MdTableSelectionState, type MdTableSortLabelCustomEvent, type MdTableSortState, type MdTabsCustomEvent, type MdTextFieldCustomEvent, type MdTimePickerChangeDetail, type MdTimePickerCustomEvent, type MdTimePickerModeChangeDetail, type MdTooltipCustomEvent, type MdTransferListCustomEvent, type OrgChartSelectionChangeDetail, type OrgChartToggleDetail } from "@awc-ui/core";
+import { type AwcAccordionCustomEvent, type AwcAccordionItemCustomEvent, type AwcAppBarCustomEvent, type AwcAreaChartCustomEvent, type AwcAutocompleteCustomEvent, type AwcAvatarCustomEvent, type AwcBarChartCustomEvent, type AwcBottomSheetCustomEvent, type AwcBreadcrumbItemCustomEvent, type AwcBreadcrumbsCustomEvent, type AwcButtonCustomEvent, type AwcButtonGroupCustomEvent, type AwcCardCustomEvent, type AwcCheckboxCustomEvent, type AwcChipCustomEvent, type AwcColorPickerCustomEvent, type AwcDatePickerCustomEvent, type AwcDialogCustomEvent, type AwcFabCustomEvent, type AwcFabMenuCustomEvent, type AwcFabMenuItemCustomEvent, type AwcIconButtonCustomEvent, type AwcLineChartCustomEvent, type AwcListCustomEvent, type AwcListItemCustomEvent, type AwcMenuCustomEvent, type AwcMenuItemCustomEvent, type AwcMultiSelectCustomEvent, type AwcNavigationBarCustomEvent, type AwcNavigationRailCustomEvent, type AwcNavigationRailTabCustomEvent, type AwcNavigationTabCustomEvent, type AwcNumberFieldCustomEvent, type AwcOrganizationChartCustomEvent, type AwcOtpFieldCustomEvent, type AwcPieChartCustomEvent, type AwcProgressIndicatorCustomEvent, type AwcRadioCustomEvent, type AwcRatingCustomEvent, type AwcSearchCustomEvent, type AwcSegmentedButtonCustomEvent, type AwcSegmentedButtonSetCustomEvent, type AwcSelectCustomEvent, type AwcSelectOptionCustomEvent, type AwcSideSheetCustomEvent, type AwcSliderCustomEvent, type AwcSnackbarCustomEvent, type AwcSparklineCustomEvent, type AwcSplitButtonCustomEvent, type AwcStepCustomEvent, type AwcStepperCustomEvent, type AwcSubMenuItemCustomEvent, type AwcSwitchCustomEvent, type AwcTabCustomEvent, type AwcTableCustomEvent, type AwcTablePaginationCustomEvent, type AwcTableRowCustomEvent, type AwcTableSortLabelCustomEvent, type AwcTabsCustomEvent, type AwcTextFieldCustomEvent, type AwcTimePickerCustomEvent, type AwcTooltipCustomEvent, type AwcTransferListCustomEvent, type MdAccordionDragDetail, type MdBreadcrumbSelectDetail, type MdBreadcrumbsExpandDetail, type MdButtonChangeDetail, type MdButtonClickDetail, type MdButtonGroupChangeDetail, type MdCardDragDetail, type MdChartAxisClickDetail, type MdChartClickDetail, type MdChartHoverDetail, type MdChartSeriesData, type MdChartXYSeries, type MdDatePickerChangeDetail, type MdDatePickerMenuOpenDetail, type MdDatePickerMenuSelectDetail, type MdDatePickerModeChangeDetail, type MdDatePickerSelectedDetail, type MdDatePickerViewChangeDetail, type MdListItemExpandDetail, type MdListSelectDetail, type MdNumberFieldChangeDetail, type MdOtpFieldCompleteDetail, type MdOtpFieldInvalidDetail, type MdOtpFieldValidityDetail, type MdPieDatum, type MdSearchLeadingIconClickDetail, type MdSearchTrailingIconClickDetail, type MdSliderDragDetail, type MdSliderThumbDetail, type MdSliderValueDetail, type MdTableSelectionState, type MdTableSortState, type MdTimePickerChangeDetail, type MdTimePickerModeChangeDetail, type OrgChartSelectionChangeDetail, type OrgChartToggleDetail } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdAccordionItem as MdAccordionItemElement } from "@awc-ui/core/dist/components/md-accordion-item.js";
-import { MdAccordion as MdAccordionElement } from "@awc-ui/core/dist/components/md-accordion.js";
-import { MdAppBar as MdAppBarElement } from "@awc-ui/core/dist/components/md-app-bar.js";
-import { MdAreaChart as MdAreaChartElement } from "@awc-ui/core/dist/components/md-area-chart.js";
-import { MdAutocomplete as MdAutocompleteElement } from "@awc-ui/core/dist/components/md-autocomplete.js";
-import { MdAvatar as MdAvatarElement } from "@awc-ui/core/dist/components/md-avatar.js";
-import { MdBadge as MdBadgeElement } from "@awc-ui/core/dist/components/md-badge.js";
-import { MdBarChart as MdBarChartElement } from "@awc-ui/core/dist/components/md-bar-chart.js";
-import { MdBottomSheet as MdBottomSheetElement } from "@awc-ui/core/dist/components/md-bottom-sheet.js";
-import { MdBreadcrumbItem as MdBreadcrumbItemElement } from "@awc-ui/core/dist/components/md-breadcrumb-item.js";
-import { MdBreadcrumbs as MdBreadcrumbsElement } from "@awc-ui/core/dist/components/md-breadcrumbs.js";
-import { MdButtonGroup as MdButtonGroupElement } from "@awc-ui/core/dist/components/md-button-group.js";
-import { MdButton as MdButtonElement } from "@awc-ui/core/dist/components/md-button.js";
-import { MdCard as MdCardElement } from "@awc-ui/core/dist/components/md-card.js";
-import { MdChartSeries as MdChartSeriesElement } from "@awc-ui/core/dist/components/md-chart-series.js";
-import { MdCheckbox as MdCheckboxElement } from "@awc-ui/core/dist/components/md-checkbox.js";
-import { MdChip as MdChipElement } from "@awc-ui/core/dist/components/md-chip.js";
-import { MdColorPicker as MdColorPickerElement } from "@awc-ui/core/dist/components/md-color-picker.js";
-import { MdDatePicker as MdDatePickerElement } from "@awc-ui/core/dist/components/md-date-picker.js";
-import { MdDialog as MdDialogElement } from "@awc-ui/core/dist/components/md-dialog.js";
-import { MdDivider as MdDividerElement } from "@awc-ui/core/dist/components/md-divider.js";
-import { MdFabMenuItem as MdFabMenuItemElement } from "@awc-ui/core/dist/components/md-fab-menu-item.js";
-import { MdFabMenu as MdFabMenuElement } from "@awc-ui/core/dist/components/md-fab-menu.js";
-import { MdFab as MdFabElement } from "@awc-ui/core/dist/components/md-fab.js";
-import { MdIconButton as MdIconButtonElement } from "@awc-ui/core/dist/components/md-icon-button.js";
-import { MdLineChart as MdLineChartElement } from "@awc-ui/core/dist/components/md-line-chart.js";
-import { MdListItem as MdListItemElement } from "@awc-ui/core/dist/components/md-list-item.js";
-import { MdList as MdListElement } from "@awc-ui/core/dist/components/md-list.js";
-import { MdLoadingIndicator as MdLoadingIndicatorElement } from "@awc-ui/core/dist/components/md-loading-indicator.js";
-import { MdMenuItemGroup as MdMenuItemGroupElement } from "@awc-ui/core/dist/components/md-menu-item-group.js";
-import { MdMenuItem as MdMenuItemElement } from "@awc-ui/core/dist/components/md-menu-item.js";
-import { MdMenu as MdMenuElement } from "@awc-ui/core/dist/components/md-menu.js";
-import { MdMeter as MdMeterElement } from "@awc-ui/core/dist/components/md-meter.js";
-import { MdMultiSelect as MdMultiSelectElement } from "@awc-ui/core/dist/components/md-multi-select.js";
-import { MdNavigationBar as MdNavigationBarElement } from "@awc-ui/core/dist/components/md-navigation-bar.js";
-import { MdNavigationRailTab as MdNavigationRailTabElement } from "@awc-ui/core/dist/components/md-navigation-rail-tab.js";
-import { MdNavigationRail as MdNavigationRailElement } from "@awc-ui/core/dist/components/md-navigation-rail.js";
-import { MdNavigationTab as MdNavigationTabElement } from "@awc-ui/core/dist/components/md-navigation-tab.js";
-import { MdNumberField as MdNumberFieldElement } from "@awc-ui/core/dist/components/md-number-field.js";
-import { MdOrganizationChart as MdOrganizationChartElement } from "@awc-ui/core/dist/components/md-organization-chart.js";
-import { MdOtpField as MdOtpFieldElement } from "@awc-ui/core/dist/components/md-otp-field.js";
-import { MdPieChart as MdPieChartElement } from "@awc-ui/core/dist/components/md-pie-chart.js";
-import { MdPieSlice as MdPieSliceElement } from "@awc-ui/core/dist/components/md-pie-slice.js";
-import { MdProgressIndicator as MdProgressIndicatorElement } from "@awc-ui/core/dist/components/md-progress-indicator.js";
-import { MdRadio as MdRadioElement } from "@awc-ui/core/dist/components/md-radio.js";
-import { MdRating as MdRatingElement } from "@awc-ui/core/dist/components/md-rating.js";
-import { MdRipple as MdRippleElement } from "@awc-ui/core/dist/components/md-ripple.js";
-import { MdSearch as MdSearchElement } from "@awc-ui/core/dist/components/md-search.js";
-import { MdSegmentedButtonSet as MdSegmentedButtonSetElement } from "@awc-ui/core/dist/components/md-segmented-button-set.js";
-import { MdSegmentedButton as MdSegmentedButtonElement } from "@awc-ui/core/dist/components/md-segmented-button.js";
-import { MdSelectOption as MdSelectOptionElement } from "@awc-ui/core/dist/components/md-select-option.js";
-import { MdSelect as MdSelectElement } from "@awc-ui/core/dist/components/md-select.js";
-import { MdSideSheet as MdSideSheetElement } from "@awc-ui/core/dist/components/md-side-sheet.js";
-import { MdSkeleton as MdSkeletonElement } from "@awc-ui/core/dist/components/md-skeleton.js";
-import { MdSlider as MdSliderElement } from "@awc-ui/core/dist/components/md-slider.js";
-import { MdSnackbar as MdSnackbarElement } from "@awc-ui/core/dist/components/md-snackbar.js";
-import { MdSparklinePoint as MdSparklinePointElement } from "@awc-ui/core/dist/components/md-sparkline-point.js";
-import { MdSparkline as MdSparklineElement } from "@awc-ui/core/dist/components/md-sparkline.js";
-import { MdSplitButton as MdSplitButtonElement } from "@awc-ui/core/dist/components/md-split-button.js";
-import { MdStatusDot as MdStatusDotElement } from "@awc-ui/core/dist/components/md-status-dot.js";
-import { MdStep as MdStepElement } from "@awc-ui/core/dist/components/md-step.js";
-import { MdStepper as MdStepperElement } from "@awc-ui/core/dist/components/md-stepper.js";
-import { MdSubMenuItem as MdSubMenuItemElement } from "@awc-ui/core/dist/components/md-sub-menu-item.js";
-import { MdSwitch as MdSwitchElement } from "@awc-ui/core/dist/components/md-switch.js";
-import { MdTabPanel as MdTabPanelElement } from "@awc-ui/core/dist/components/md-tab-panel.js";
-import { MdTabPanels as MdTabPanelsElement } from "@awc-ui/core/dist/components/md-tab-panels.js";
-import { MdTab as MdTabElement } from "@awc-ui/core/dist/components/md-tab.js";
-import { MdTableBody as MdTableBodyElement } from "@awc-ui/core/dist/components/md-table-body.js";
-import { MdTableCell as MdTableCellElement } from "@awc-ui/core/dist/components/md-table-cell.js";
-import { MdTableContainer as MdTableContainerElement } from "@awc-ui/core/dist/components/md-table-container.js";
-import { MdTableExpandToggle as MdTableExpandToggleElement } from "@awc-ui/core/dist/components/md-table-expand-toggle.js";
-import { MdTableFoot as MdTableFootElement } from "@awc-ui/core/dist/components/md-table-foot.js";
-import { MdTableHead as MdTableHeadElement } from "@awc-ui/core/dist/components/md-table-head.js";
-import { MdTablePagination as MdTablePaginationElement } from "@awc-ui/core/dist/components/md-table-pagination.js";
-import { MdTableRow as MdTableRowElement } from "@awc-ui/core/dist/components/md-table-row.js";
-import { MdTableSortLabel as MdTableSortLabelElement } from "@awc-ui/core/dist/components/md-table-sort-label.js";
-import { MdTableToolbar as MdTableToolbarElement } from "@awc-ui/core/dist/components/md-table-toolbar.js";
-import { MdTable as MdTableElement } from "@awc-ui/core/dist/components/md-table.js";
-import { MdTabs as MdTabsElement } from "@awc-ui/core/dist/components/md-tabs.js";
-import { MdTextField as MdTextFieldElement } from "@awc-ui/core/dist/components/md-text-field.js";
-import { MdTimePicker as MdTimePickerElement } from "@awc-ui/core/dist/components/md-time-picker.js";
-import { MdToolbar as MdToolbarElement } from "@awc-ui/core/dist/components/md-toolbar.js";
-import { MdTooltip as MdTooltipElement } from "@awc-ui/core/dist/components/md-tooltip.js";
-import { MdTransferList as MdTransferListElement } from "@awc-ui/core/dist/components/md-transfer-list.js";
+import { AwcAccordionItem as AwcAccordionItemElement } from "@awc-ui/core/dist/components/awc-accordion-item.js";
+import { AwcAccordion as AwcAccordionElement } from "@awc-ui/core/dist/components/awc-accordion.js";
+import { AwcAppBar as AwcAppBarElement } from "@awc-ui/core/dist/components/awc-app-bar.js";
+import { AwcAreaChart as AwcAreaChartElement } from "@awc-ui/core/dist/components/awc-area-chart.js";
+import { AwcAutocomplete as AwcAutocompleteElement } from "@awc-ui/core/dist/components/awc-autocomplete.js";
+import { AwcAvatar as AwcAvatarElement } from "@awc-ui/core/dist/components/awc-avatar.js";
+import { AwcBadge as AwcBadgeElement } from "@awc-ui/core/dist/components/awc-badge.js";
+import { AwcBarChart as AwcBarChartElement } from "@awc-ui/core/dist/components/awc-bar-chart.js";
+import { AwcBottomSheet as AwcBottomSheetElement } from "@awc-ui/core/dist/components/awc-bottom-sheet.js";
+import { AwcBreadcrumbItem as AwcBreadcrumbItemElement } from "@awc-ui/core/dist/components/awc-breadcrumb-item.js";
+import { AwcBreadcrumbs as AwcBreadcrumbsElement } from "@awc-ui/core/dist/components/awc-breadcrumbs.js";
+import { AwcButtonGroup as AwcButtonGroupElement } from "@awc-ui/core/dist/components/awc-button-group.js";
+import { AwcButton as AwcButtonElement } from "@awc-ui/core/dist/components/awc-button.js";
+import { AwcCard as AwcCardElement } from "@awc-ui/core/dist/components/awc-card.js";
+import { AwcChartSeries as AwcChartSeriesElement } from "@awc-ui/core/dist/components/awc-chart-series.js";
+import { AwcCheckbox as AwcCheckboxElement } from "@awc-ui/core/dist/components/awc-checkbox.js";
+import { AwcChip as AwcChipElement } from "@awc-ui/core/dist/components/awc-chip.js";
+import { AwcColorPicker as AwcColorPickerElement } from "@awc-ui/core/dist/components/awc-color-picker.js";
+import { AwcDatePicker as AwcDatePickerElement } from "@awc-ui/core/dist/components/awc-date-picker.js";
+import { AwcDialog as AwcDialogElement } from "@awc-ui/core/dist/components/awc-dialog.js";
+import { AwcDivider as AwcDividerElement } from "@awc-ui/core/dist/components/awc-divider.js";
+import { AwcFabMenuItem as AwcFabMenuItemElement } from "@awc-ui/core/dist/components/awc-fab-menu-item.js";
+import { AwcFabMenu as AwcFabMenuElement } from "@awc-ui/core/dist/components/awc-fab-menu.js";
+import { AwcFab as AwcFabElement } from "@awc-ui/core/dist/components/awc-fab.js";
+import { AwcIconButton as AwcIconButtonElement } from "@awc-ui/core/dist/components/awc-icon-button.js";
+import { AwcLineChart as AwcLineChartElement } from "@awc-ui/core/dist/components/awc-line-chart.js";
+import { AwcListItem as AwcListItemElement } from "@awc-ui/core/dist/components/awc-list-item.js";
+import { AwcList as AwcListElement } from "@awc-ui/core/dist/components/awc-list.js";
+import { AwcLoadingIndicator as AwcLoadingIndicatorElement } from "@awc-ui/core/dist/components/awc-loading-indicator.js";
+import { AwcMenuItemGroup as AwcMenuItemGroupElement } from "@awc-ui/core/dist/components/awc-menu-item-group.js";
+import { AwcMenuItem as AwcMenuItemElement } from "@awc-ui/core/dist/components/awc-menu-item.js";
+import { AwcMenu as AwcMenuElement } from "@awc-ui/core/dist/components/awc-menu.js";
+import { AwcMeter as AwcMeterElement } from "@awc-ui/core/dist/components/awc-meter.js";
+import { AwcMultiSelect as AwcMultiSelectElement } from "@awc-ui/core/dist/components/awc-multi-select.js";
+import { AwcNavigationBar as AwcNavigationBarElement } from "@awc-ui/core/dist/components/awc-navigation-bar.js";
+import { AwcNavigationRailTab as AwcNavigationRailTabElement } from "@awc-ui/core/dist/components/awc-navigation-rail-tab.js";
+import { AwcNavigationRail as AwcNavigationRailElement } from "@awc-ui/core/dist/components/awc-navigation-rail.js";
+import { AwcNavigationTab as AwcNavigationTabElement } from "@awc-ui/core/dist/components/awc-navigation-tab.js";
+import { AwcNumberField as AwcNumberFieldElement } from "@awc-ui/core/dist/components/awc-number-field.js";
+import { AwcOrganizationChart as AwcOrganizationChartElement } from "@awc-ui/core/dist/components/awc-organization-chart.js";
+import { AwcOtpField as AwcOtpFieldElement } from "@awc-ui/core/dist/components/awc-otp-field.js";
+import { AwcPieChart as AwcPieChartElement } from "@awc-ui/core/dist/components/awc-pie-chart.js";
+import { AwcPieSlice as AwcPieSliceElement } from "@awc-ui/core/dist/components/awc-pie-slice.js";
+import { AwcProgressIndicator as AwcProgressIndicatorElement } from "@awc-ui/core/dist/components/awc-progress-indicator.js";
+import { AwcRadio as AwcRadioElement } from "@awc-ui/core/dist/components/awc-radio.js";
+import { AwcRating as AwcRatingElement } from "@awc-ui/core/dist/components/awc-rating.js";
+import { AwcRipple as AwcRippleElement } from "@awc-ui/core/dist/components/awc-ripple.js";
+import { AwcSearch as AwcSearchElement } from "@awc-ui/core/dist/components/awc-search.js";
+import { AwcSegmentedButtonSet as AwcSegmentedButtonSetElement } from "@awc-ui/core/dist/components/awc-segmented-button-set.js";
+import { AwcSegmentedButton as AwcSegmentedButtonElement } from "@awc-ui/core/dist/components/awc-segmented-button.js";
+import { AwcSelectOption as AwcSelectOptionElement } from "@awc-ui/core/dist/components/awc-select-option.js";
+import { AwcSelect as AwcSelectElement } from "@awc-ui/core/dist/components/awc-select.js";
+import { AwcSideSheet as AwcSideSheetElement } from "@awc-ui/core/dist/components/awc-side-sheet.js";
+import { AwcSkeleton as AwcSkeletonElement } from "@awc-ui/core/dist/components/awc-skeleton.js";
+import { AwcSlider as AwcSliderElement } from "@awc-ui/core/dist/components/awc-slider.js";
+import { AwcSnackbar as AwcSnackbarElement } from "@awc-ui/core/dist/components/awc-snackbar.js";
+import { AwcSparklinePoint as AwcSparklinePointElement } from "@awc-ui/core/dist/components/awc-sparkline-point.js";
+import { AwcSparkline as AwcSparklineElement } from "@awc-ui/core/dist/components/awc-sparkline.js";
+import { AwcSplitButton as AwcSplitButtonElement } from "@awc-ui/core/dist/components/awc-split-button.js";
+import { AwcStatusDot as AwcStatusDotElement } from "@awc-ui/core/dist/components/awc-status-dot.js";
+import { AwcStep as AwcStepElement } from "@awc-ui/core/dist/components/awc-step.js";
+import { AwcStepper as AwcStepperElement } from "@awc-ui/core/dist/components/awc-stepper.js";
+import { AwcSubMenuItem as AwcSubMenuItemElement } from "@awc-ui/core/dist/components/awc-sub-menu-item.js";
+import { AwcSwitch as AwcSwitchElement } from "@awc-ui/core/dist/components/awc-switch.js";
+import { AwcTabPanel as AwcTabPanelElement } from "@awc-ui/core/dist/components/awc-tab-panel.js";
+import { AwcTabPanels as AwcTabPanelsElement } from "@awc-ui/core/dist/components/awc-tab-panels.js";
+import { AwcTab as AwcTabElement } from "@awc-ui/core/dist/components/awc-tab.js";
+import { AwcTableBody as AwcTableBodyElement } from "@awc-ui/core/dist/components/awc-table-body.js";
+import { AwcTableCell as AwcTableCellElement } from "@awc-ui/core/dist/components/awc-table-cell.js";
+import { AwcTableContainer as AwcTableContainerElement } from "@awc-ui/core/dist/components/awc-table-container.js";
+import { AwcTableExpandToggle as AwcTableExpandToggleElement } from "@awc-ui/core/dist/components/awc-table-expand-toggle.js";
+import { AwcTableFoot as AwcTableFootElement } from "@awc-ui/core/dist/components/awc-table-foot.js";
+import { AwcTableHead as AwcTableHeadElement } from "@awc-ui/core/dist/components/awc-table-head.js";
+import { AwcTablePagination as AwcTablePaginationElement } from "@awc-ui/core/dist/components/awc-table-pagination.js";
+import { AwcTableRow as AwcTableRowElement } from "@awc-ui/core/dist/components/awc-table-row.js";
+import { AwcTableSortLabel as AwcTableSortLabelElement } from "@awc-ui/core/dist/components/awc-table-sort-label.js";
+import { AwcTableToolbar as AwcTableToolbarElement } from "@awc-ui/core/dist/components/awc-table-toolbar.js";
+import { AwcTable as AwcTableElement } from "@awc-ui/core/dist/components/awc-table.js";
+import { AwcTabs as AwcTabsElement } from "@awc-ui/core/dist/components/awc-tabs.js";
+import { AwcTextField as AwcTextFieldElement } from "@awc-ui/core/dist/components/awc-text-field.js";
+import { AwcTimePicker as AwcTimePickerElement } from "@awc-ui/core/dist/components/awc-time-picker.js";
+import { AwcToolbar as AwcToolbarElement } from "@awc-ui/core/dist/components/awc-toolbar.js";
+import { AwcTooltip as AwcTooltipElement } from "@awc-ui/core/dist/components/awc-tooltip.js";
+import { AwcTransferList as AwcTransferListElement } from "@awc-ui/core/dist/components/awc-transfer-list.js";
 // @ts-ignore - ignore potential type issues as the project is importing itself
 import * as clientComponents from "@awc-ui/react";
 
 export const serializeShadowRoot: SerializeShadowRootOptions = { default: "declarative-shadow-dom" };
 
 export type MdAccordionEvents = {
-    onMdToggle: EventName<MdAccordionCustomEvent<{ index: number; expanded: boolean; expandedIndices: number[]; }>>,
-    onMdReorder: EventName<MdAccordionCustomEvent<{ from: number; to: number; order: number[]; }>>,
-    onMdDragStart: EventName<MdAccordionCustomEvent<MdAccordionDragDetail>>,
-    onMdDragMove: EventName<MdAccordionCustomEvent<MdAccordionDragDetail>>,
-    onMdDragEnd: EventName<MdAccordionCustomEvent<MdAccordionDragDetail>>
+    onMdToggle: EventName<AwcAccordionCustomEvent<{ index: number; expanded: boolean; expandedIndices: number[]; }>>,
+    onMdReorder: EventName<AwcAccordionCustomEvent<{ from: number; to: number; order: number[]; }>>,
+    onMdDragStart: EventName<AwcAccordionCustomEvent<MdAccordionDragDetail>>,
+    onMdDragMove: EventName<AwcAccordionCustomEvent<MdAccordionDragDetail>>,
+    onMdDragEnd: EventName<AwcAccordionCustomEvent<MdAccordionDragDetail>>
 };
 
-export const MdAccordion: StencilReactComponent<MdAccordionElement, MdAccordionEvents, Components.MdAccordion> = /*@__PURE__*/ createComponent<MdAccordionElement, MdAccordionEvents, Components.MdAccordion>({
-    tagName: 'md-accordion',
+export const MdAccordion: StencilReactComponent<AwcAccordionElement, MdAccordionEvents, Components.AwcAccordion> = /*@__PURE__*/ createComponent<AwcAccordionElement, MdAccordionEvents, Components.AwcAccordion>({
+    tagName: 'awc-accordion',
     properties: {
         variant: 'variant',
         density: 'density',
@@ -129,18 +129,18 @@ export const MdAccordion: StencilReactComponent<MdAccordionElement, MdAccordionE
         defaultExpanded: 'default-expanded'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdAccordion as StencilReactComponent<MdAccordionElement, MdAccordionEvents, Components.MdAccordion>,
+    clientModule: clientComponents.MdAccordion as StencilReactComponent<AwcAccordionElement, MdAccordionEvents, Components.AwcAccordion>,
     serializeShadowRoot
 });
 
 export type MdAccordionItemEvents = {
-    onMdItemToggle: EventName<MdAccordionItemCustomEvent<{ expanded: boolean; index: number }>>,
-    onMdItemRequestFocus: EventName<MdAccordionItemCustomEvent<{ direction: 'next' | 'prev' | 'first' | 'last'; from: number; }>>,
-    onMdItemRequestReorder: EventName<MdAccordionItemCustomEvent<{ direction: 'up' | 'down'; from: number; }>>
+    onMdItemToggle: EventName<AwcAccordionItemCustomEvent<{ expanded: boolean; index: number }>>,
+    onMdItemRequestFocus: EventName<AwcAccordionItemCustomEvent<{ direction: 'next' | 'prev' | 'first' | 'last'; from: number; }>>,
+    onMdItemRequestReorder: EventName<AwcAccordionItemCustomEvent<{ direction: 'up' | 'down'; from: number; }>>
 };
 
-export const MdAccordionItem: StencilReactComponent<MdAccordionItemElement, MdAccordionItemEvents, Components.MdAccordionItem> = /*@__PURE__*/ createComponent<MdAccordionItemElement, MdAccordionItemEvents, Components.MdAccordionItem>({
-    tagName: 'md-accordion-item',
+export const MdAccordionItem: StencilReactComponent<AwcAccordionItemElement, MdAccordionItemEvents, Components.AwcAccordionItem> = /*@__PURE__*/ createComponent<AwcAccordionItemElement, MdAccordionItemEvents, Components.AwcAccordionItem>({
+    tagName: 'awc-accordion-item',
     properties: {
         value: 'value',
         headline: 'headline',
@@ -155,18 +155,18 @@ export const MdAccordionItem: StencilReactComponent<MdAccordionItemElement, MdAc
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdAccordionItem as StencilReactComponent<MdAccordionItemElement, MdAccordionItemEvents, Components.MdAccordionItem>,
+    clientModule: clientComponents.MdAccordionItem as StencilReactComponent<AwcAccordionItemElement, MdAccordionItemEvents, Components.AwcAccordionItem>,
     serializeShadowRoot
 });
 
 export type MdAppBarEvents = {
-    onMdLeadingClick: EventName<MdAppBarCustomEvent<MouseEvent>>,
-    onMdSearchActivate: EventName<MdAppBarCustomEvent<{ value: string }>>,
-    onMdSearchInput: EventName<MdAppBarCustomEvent<{ value: string }>>
+    onMdLeadingClick: EventName<AwcAppBarCustomEvent<MouseEvent>>,
+    onMdSearchActivate: EventName<AwcAppBarCustomEvent<{ value: string }>>,
+    onMdSearchInput: EventName<AwcAppBarCustomEvent<{ value: string }>>
 };
 
-export const MdAppBar: StencilReactComponent<MdAppBarElement, MdAppBarEvents, Components.MdAppBar> = /*@__PURE__*/ createComponent<MdAppBarElement, MdAppBarEvents, Components.MdAppBar>({
-    tagName: 'md-app-bar',
+export const MdAppBar: StencilReactComponent<AwcAppBarElement, MdAppBarEvents, Components.AwcAppBar> = /*@__PURE__*/ createComponent<AwcAppBarElement, MdAppBarEvents, Components.AwcAppBar>({
+    tagName: 'awc-app-bar',
     properties: {
         variant: 'variant',
         titleAlignment: 'title-alignment',
@@ -182,23 +182,23 @@ export const MdAppBar: StencilReactComponent<MdAppBarElement, MdAppBarEvents, Co
         leadingIconLabel: 'leading-icon-label'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdAppBar as StencilReactComponent<MdAppBarElement, MdAppBarEvents, Components.MdAppBar>,
+    clientModule: clientComponents.MdAppBar as StencilReactComponent<AwcAppBarElement, MdAppBarEvents, Components.AwcAppBar>,
     serializeShadowRoot
 });
 
 export type MdAreaChartEvents = {
-    onMdMarkerClick: EventName<MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>>,
-    onMdLineClick: EventName<MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>>,
-    onMdAreaClick: EventName<MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>>,
-    onMdAxisClick: EventName<MdAreaChartCustomEvent<MdChartAxisClickDetail>>,
-    onMdLegendClick: EventName<MdAreaChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>>,
-    onMdHover: EventName<MdAreaChartCustomEvent<MdChartHoverDetail>>,
-    onMdReady: EventName<MdAreaChartCustomEvent<void>>,
-    onMdZoom: EventName<MdAreaChartCustomEvent<{ startIndex: number; endIndex: number; reset: boolean }>>
+    onMdMarkerClick: EventName<AwcAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>>,
+    onMdLineClick: EventName<AwcAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>>,
+    onMdAreaClick: EventName<AwcAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>>,
+    onMdAxisClick: EventName<AwcAreaChartCustomEvent<MdChartAxisClickDetail>>,
+    onMdLegendClick: EventName<AwcAreaChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>>,
+    onMdHover: EventName<AwcAreaChartCustomEvent<MdChartHoverDetail>>,
+    onMdReady: EventName<AwcAreaChartCustomEvent<void>>,
+    onMdZoom: EventName<AwcAreaChartCustomEvent<{ startIndex: number; endIndex: number; reset: boolean }>>
 };
 
-export const MdAreaChart: StencilReactComponent<MdAreaChartElement, MdAreaChartEvents, Components.MdAreaChart> = /*@__PURE__*/ createComponent<MdAreaChartElement, MdAreaChartEvents, Components.MdAreaChart>({
-    tagName: 'md-area-chart',
+export const MdAreaChart: StencilReactComponent<AwcAreaChartElement, MdAreaChartEvents, Components.AwcAreaChart> = /*@__PURE__*/ createComponent<AwcAreaChartElement, MdAreaChartEvents, Components.AwcAreaChart>({
+    tagName: 'awc-area-chart',
     properties: {
         label: 'label',
         subtitle: 'subtitle',
@@ -235,21 +235,21 @@ export const MdAreaChart: StencilReactComponent<MdAreaChartElement, MdAreaChartE
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdAreaChart as StencilReactComponent<MdAreaChartElement, MdAreaChartEvents, Components.MdAreaChart>,
+    clientModule: clientComponents.MdAreaChart as StencilReactComponent<AwcAreaChartElement, MdAreaChartEvents, Components.AwcAreaChart>,
     serializeShadowRoot
 });
 
 export type MdAutocompleteEvents = {
-    onMdChange: EventName<MdAutocompleteCustomEvent<string | string[]>>,
-    onMdInput: EventName<MdAutocompleteCustomEvent<string>>,
-    onMdOpen: EventName<MdAutocompleteCustomEvent<void>>,
-    onMdClose: EventName<MdAutocompleteCustomEvent<void>>,
-    onMdClear: EventName<MdAutocompleteCustomEvent<void>>,
-    onMdValidityChange: EventName<MdAutocompleteCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
+    onMdChange: EventName<AwcAutocompleteCustomEvent<string | string[]>>,
+    onMdInput: EventName<AwcAutocompleteCustomEvent<string>>,
+    onMdOpen: EventName<AwcAutocompleteCustomEvent<void>>,
+    onMdClose: EventName<AwcAutocompleteCustomEvent<void>>,
+    onMdClear: EventName<AwcAutocompleteCustomEvent<void>>,
+    onMdValidityChange: EventName<AwcAutocompleteCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
 };
 
-export const MdAutocomplete: StencilReactComponent<MdAutocompleteElement, MdAutocompleteEvents, Components.MdAutocomplete> = /*@__PURE__*/ createComponent<MdAutocompleteElement, MdAutocompleteEvents, Components.MdAutocomplete>({
-    tagName: 'md-autocomplete',
+export const MdAutocomplete: StencilReactComponent<AwcAutocompleteElement, MdAutocompleteEvents, Components.AwcAutocomplete> = /*@__PURE__*/ createComponent<AwcAutocompleteElement, MdAutocompleteEvents, Components.AwcAutocomplete>({
+    tagName: 'awc-autocomplete',
     properties: {
         valueMissingLabel: 'value-missing-label',
         reserveSupportingSpace: 'reserve-supporting-space',
@@ -291,17 +291,17 @@ export const MdAutocomplete: StencilReactComponent<MdAutocompleteElement, MdAuto
         name: 'name'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdAutocomplete as StencilReactComponent<MdAutocompleteElement, MdAutocompleteEvents, Components.MdAutocomplete>,
+    clientModule: clientComponents.MdAutocomplete as StencilReactComponent<AwcAutocompleteElement, MdAutocompleteEvents, Components.AwcAutocomplete>,
     serializeShadowRoot
 });
 
 export type MdAvatarEvents = {
-    onMdLoad: EventName<MdAvatarCustomEvent<{ src: string }>>,
-    onMdError: EventName<MdAvatarCustomEvent<{ src: string }>>
+    onMdLoad: EventName<AwcAvatarCustomEvent<{ src: string }>>,
+    onMdError: EventName<AwcAvatarCustomEvent<{ src: string }>>
 };
 
-export const MdAvatar: StencilReactComponent<MdAvatarElement, MdAvatarEvents, Components.MdAvatar> = /*@__PURE__*/ createComponent<MdAvatarElement, MdAvatarEvents, Components.MdAvatar>({
-    tagName: 'md-avatar',
+export const MdAvatar: StencilReactComponent<AwcAvatarElement, MdAvatarEvents, Components.AwcAvatar> = /*@__PURE__*/ createComponent<AwcAvatarElement, MdAvatarEvents, Components.AwcAvatar>({
+    tagName: 'awc-avatar',
     properties: {
         src: 'src',
         alt: 'alt',
@@ -316,14 +316,14 @@ export const MdAvatar: StencilReactComponent<MdAvatarElement, MdAvatarEvents, Co
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdAvatar as StencilReactComponent<MdAvatarElement, MdAvatarEvents, Components.MdAvatar>,
+    clientModule: clientComponents.MdAvatar as StencilReactComponent<AwcAvatarElement, MdAvatarEvents, Components.AwcAvatar>,
     serializeShadowRoot
 });
 
 export type MdBadgeEvents = NonNullable<unknown>;
 
-export const MdBadge: StencilReactComponent<MdBadgeElement, MdBadgeEvents, Components.MdBadge> = /*@__PURE__*/ createComponent<MdBadgeElement, MdBadgeEvents, Components.MdBadge>({
-    tagName: 'md-badge',
+export const MdBadge: StencilReactComponent<AwcBadgeElement, MdBadgeEvents, Components.AwcBadge> = /*@__PURE__*/ createComponent<AwcBadgeElement, MdBadgeEvents, Components.AwcBadge>({
+    tagName: 'awc-badge',
     properties: {
         variant: 'variant',
         value: 'value',
@@ -333,20 +333,20 @@ export const MdBadge: StencilReactComponent<MdBadgeElement, MdBadgeEvents, Compo
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdBadge as StencilReactComponent<MdBadgeElement, MdBadgeEvents, Components.MdBadge>,
+    clientModule: clientComponents.MdBadge as StencilReactComponent<AwcBadgeElement, MdBadgeEvents, Components.AwcBadge>,
     serializeShadowRoot
 });
 
 export type MdBarChartEvents = {
-    onMdBarClick: EventName<MdBarChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>>,
-    onMdLegendClick: EventName<MdBarChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>>,
-    onMdHover: EventName<MdBarChartCustomEvent<MdChartHoverDetail>>,
-    onMdReady: EventName<MdBarChartCustomEvent<void>>,
-    onMdZoom: EventName<MdBarChartCustomEvent<{ startIndex: number; endIndex: number; reset: boolean }>>
+    onMdBarClick: EventName<AwcBarChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>>,
+    onMdLegendClick: EventName<AwcBarChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>>,
+    onMdHover: EventName<AwcBarChartCustomEvent<MdChartHoverDetail>>,
+    onMdReady: EventName<AwcBarChartCustomEvent<void>>,
+    onMdZoom: EventName<AwcBarChartCustomEvent<{ startIndex: number; endIndex: number; reset: boolean }>>
 };
 
-export const MdBarChart: StencilReactComponent<MdBarChartElement, MdBarChartEvents, Components.MdBarChart> = /*@__PURE__*/ createComponent<MdBarChartElement, MdBarChartEvents, Components.MdBarChart>({
-    tagName: 'md-bar-chart',
+export const MdBarChart: StencilReactComponent<AwcBarChartElement, MdBarChartEvents, Components.AwcBarChart> = /*@__PURE__*/ createComponent<AwcBarChartElement, MdBarChartEvents, Components.AwcBarChart>({
+    tagName: 'awc-bar-chart',
     properties: {
         label: 'label',
         subtitle: 'subtitle',
@@ -382,18 +382,18 @@ export const MdBarChart: StencilReactComponent<MdBarChartElement, MdBarChartEven
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdBarChart as StencilReactComponent<MdBarChartElement, MdBarChartEvents, Components.MdBarChart>,
+    clientModule: clientComponents.MdBarChart as StencilReactComponent<AwcBarChartElement, MdBarChartEvents, Components.AwcBarChart>,
     serializeShadowRoot
 });
 
 export type MdBottomSheetEvents = {
-    onMdOpen: EventName<MdBottomSheetCustomEvent<void>>,
-    onMdClose: EventName<MdBottomSheetCustomEvent<void>>,
-    onMdCancel: EventName<MdBottomSheetCustomEvent<void>>
+    onMdOpen: EventName<AwcBottomSheetCustomEvent<void>>,
+    onMdClose: EventName<AwcBottomSheetCustomEvent<void>>,
+    onMdCancel: EventName<AwcBottomSheetCustomEvent<void>>
 };
 
-export const MdBottomSheet: StencilReactComponent<MdBottomSheetElement, MdBottomSheetEvents, Components.MdBottomSheet> = /*@__PURE__*/ createComponent<MdBottomSheetElement, MdBottomSheetEvents, Components.MdBottomSheet>({
-    tagName: 'md-bottom-sheet',
+export const MdBottomSheet: StencilReactComponent<AwcBottomSheetElement, MdBottomSheetEvents, Components.AwcBottomSheet> = /*@__PURE__*/ createComponent<AwcBottomSheetElement, MdBottomSheetEvents, Components.AwcBottomSheet>({
+    tagName: 'awc-bottom-sheet',
     properties: {
         open: 'open',
         variant: 'variant',
@@ -410,14 +410,14 @@ export const MdBottomSheet: StencilReactComponent<MdBottomSheetElement, MdBottom
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdBottomSheet as StencilReactComponent<MdBottomSheetElement, MdBottomSheetEvents, Components.MdBottomSheet>,
+    clientModule: clientComponents.MdBottomSheet as StencilReactComponent<AwcBottomSheetElement, MdBottomSheetEvents, Components.AwcBottomSheet>,
     serializeShadowRoot
 });
 
-export type MdBreadcrumbItemEvents = { onMdSelect: EventName<MdBreadcrumbItemCustomEvent<MdBreadcrumbSelectDetail>> };
+export type MdBreadcrumbItemEvents = { onMdSelect: EventName<AwcBreadcrumbItemCustomEvent<MdBreadcrumbSelectDetail>> };
 
-export const MdBreadcrumbItem: StencilReactComponent<MdBreadcrumbItemElement, MdBreadcrumbItemEvents, Components.MdBreadcrumbItem> = /*@__PURE__*/ createComponent<MdBreadcrumbItemElement, MdBreadcrumbItemEvents, Components.MdBreadcrumbItem>({
-    tagName: 'md-breadcrumb-item',
+export const MdBreadcrumbItem: StencilReactComponent<AwcBreadcrumbItemElement, MdBreadcrumbItemEvents, Components.AwcBreadcrumbItem> = /*@__PURE__*/ createComponent<AwcBreadcrumbItemElement, MdBreadcrumbItemEvents, Components.AwcBreadcrumbItem>({
+    tagName: 'awc-breadcrumb-item',
     properties: {
         href: 'href',
         target: 'target',
@@ -431,14 +431,14 @@ export const MdBreadcrumbItem: StencilReactComponent<MdBreadcrumbItemElement, Md
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdBreadcrumbItem as StencilReactComponent<MdBreadcrumbItemElement, MdBreadcrumbItemEvents, Components.MdBreadcrumbItem>,
+    clientModule: clientComponents.MdBreadcrumbItem as StencilReactComponent<AwcBreadcrumbItemElement, MdBreadcrumbItemEvents, Components.AwcBreadcrumbItem>,
     serializeShadowRoot
 });
 
-export type MdBreadcrumbsEvents = { onMdExpand: EventName<MdBreadcrumbsCustomEvent<MdBreadcrumbsExpandDetail>> };
+export type MdBreadcrumbsEvents = { onMdExpand: EventName<AwcBreadcrumbsCustomEvent<MdBreadcrumbsExpandDetail>> };
 
-export const MdBreadcrumbs: StencilReactComponent<MdBreadcrumbsElement, MdBreadcrumbsEvents, Components.MdBreadcrumbs> = /*@__PURE__*/ createComponent<MdBreadcrumbsElement, MdBreadcrumbsEvents, Components.MdBreadcrumbs>({
-    tagName: 'md-breadcrumbs',
+export const MdBreadcrumbs: StencilReactComponent<AwcBreadcrumbsElement, MdBreadcrumbsEvents, Components.AwcBreadcrumbs> = /*@__PURE__*/ createComponent<AwcBreadcrumbsElement, MdBreadcrumbsEvents, Components.AwcBreadcrumbs>({
+    tagName: 'awc-breadcrumbs',
     properties: {
         label: 'label',
         expandLabel: 'expand-label',
@@ -449,17 +449,17 @@ export const MdBreadcrumbs: StencilReactComponent<MdBreadcrumbsElement, MdBreadc
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdBreadcrumbs as StencilReactComponent<MdBreadcrumbsElement, MdBreadcrumbsEvents, Components.MdBreadcrumbs>,
+    clientModule: clientComponents.MdBreadcrumbs as StencilReactComponent<AwcBreadcrumbsElement, MdBreadcrumbsEvents, Components.AwcBreadcrumbs>,
     serializeShadowRoot
 });
 
 export type MdButtonEvents = {
-    onMdClick: EventName<MdButtonCustomEvent<MdButtonClickDetail>>,
-    onMdChange: EventName<MdButtonCustomEvent<MdButtonChangeDetail>>
+    onMdClick: EventName<AwcButtonCustomEvent<MdButtonClickDetail>>,
+    onMdChange: EventName<AwcButtonCustomEvent<MdButtonChangeDetail>>
 };
 
-export const MdButton: StencilReactComponent<MdButtonElement, MdButtonEvents, Components.MdButton> = /*@__PURE__*/ createComponent<MdButtonElement, MdButtonEvents, Components.MdButton>({
-    tagName: 'md-button',
+export const MdButton: StencilReactComponent<AwcButtonElement, MdButtonEvents, Components.AwcButton> = /*@__PURE__*/ createComponent<AwcButtonElement, MdButtonEvents, Components.AwcButton>({
+    tagName: 'awc-button',
     properties: {
         type: 'type',
         variant: 'variant',
@@ -487,14 +487,14 @@ export const MdButton: StencilReactComponent<MdButtonElement, MdButtonEvents, Co
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdButton as StencilReactComponent<MdButtonElement, MdButtonEvents, Components.MdButton>,
+    clientModule: clientComponents.MdButton as StencilReactComponent<AwcButtonElement, MdButtonEvents, Components.AwcButton>,
     serializeShadowRoot
 });
 
-export type MdButtonGroupEvents = { onMdSelectionChange: EventName<MdButtonGroupCustomEvent<MdButtonGroupChangeDetail>> };
+export type MdButtonGroupEvents = { onMdSelectionChange: EventName<AwcButtonGroupCustomEvent<MdButtonGroupChangeDetail>> };
 
-export const MdButtonGroup: StencilReactComponent<MdButtonGroupElement, MdButtonGroupEvents, Components.MdButtonGroup> = /*@__PURE__*/ createComponent<MdButtonGroupElement, MdButtonGroupEvents, Components.MdButtonGroup>({
-    tagName: 'md-button-group',
+export const MdButtonGroup: StencilReactComponent<AwcButtonGroupElement, MdButtonGroupEvents, Components.AwcButtonGroup> = /*@__PURE__*/ createComponent<AwcButtonGroupElement, MdButtonGroupEvents, Components.AwcButtonGroup>({
+    tagName: 'awc-button-group',
     properties: {
         variant: 'variant',
         size: 'size',
@@ -505,19 +505,19 @@ export const MdButtonGroup: StencilReactComponent<MdButtonGroupElement, MdButton
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdButtonGroup as StencilReactComponent<MdButtonGroupElement, MdButtonGroupEvents, Components.MdButtonGroup>,
+    clientModule: clientComponents.MdButtonGroup as StencilReactComponent<AwcButtonGroupElement, MdButtonGroupEvents, Components.AwcButtonGroup>,
     serializeShadowRoot
 });
 
 export type MdCardEvents = {
-    onMdClick: EventName<MdCardCustomEvent<MouseEvent>>,
-    onMdDragStart: EventName<MdCardCustomEvent<MdCardDragDetail>>,
-    onMdDragMove: EventName<MdCardCustomEvent<MdCardDragDetail>>,
-    onMdDragEnd: EventName<MdCardCustomEvent<MdCardDragDetail>>
+    onMdClick: EventName<AwcCardCustomEvent<MouseEvent>>,
+    onMdDragStart: EventName<AwcCardCustomEvent<MdCardDragDetail>>,
+    onMdDragMove: EventName<AwcCardCustomEvent<MdCardDragDetail>>,
+    onMdDragEnd: EventName<AwcCardCustomEvent<MdCardDragDetail>>
 };
 
-export const MdCard: StencilReactComponent<MdCardElement, MdCardEvents, Components.MdCard> = /*@__PURE__*/ createComponent<MdCardElement, MdCardEvents, Components.MdCard>({
-    tagName: 'md-card',
+export const MdCard: StencilReactComponent<AwcCardElement, MdCardEvents, Components.AwcCard> = /*@__PURE__*/ createComponent<AwcCardElement, MdCardEvents, Components.AwcCard>({
+    tagName: 'awc-card',
     properties: {
         variant: 'variant',
         interactive: 'interactive',
@@ -530,14 +530,14 @@ export const MdCard: StencilReactComponent<MdCardElement, MdCardEvents, Componen
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdCard as StencilReactComponent<MdCardElement, MdCardEvents, Components.MdCard>,
+    clientModule: clientComponents.MdCard as StencilReactComponent<AwcCardElement, MdCardEvents, Components.AwcCard>,
     serializeShadowRoot
 });
 
 export type MdChartSeriesEvents = NonNullable<unknown>;
 
-export const MdChartSeries: StencilReactComponent<MdChartSeriesElement, MdChartSeriesEvents, Components.MdChartSeries> = /*@__PURE__*/ createComponent<MdChartSeriesElement, MdChartSeriesEvents, Components.MdChartSeries>({
-    tagName: 'md-chart-series',
+export const MdChartSeries: StencilReactComponent<AwcChartSeriesElement, MdChartSeriesEvents, Components.AwcChartSeries> = /*@__PURE__*/ createComponent<AwcChartSeriesElement, MdChartSeriesEvents, Components.AwcChartSeries>({
+    tagName: 'awc-chart-series',
     properties: {
         label: 'label',
         data: 'data',
@@ -565,17 +565,17 @@ export const MdChartSeries: StencilReactComponent<MdChartSeriesElement, MdChartS
         markSize: 'mark-size'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdChartSeries as StencilReactComponent<MdChartSeriesElement, MdChartSeriesEvents, Components.MdChartSeries>,
+    clientModule: clientComponents.MdChartSeries as StencilReactComponent<AwcChartSeriesElement, MdChartSeriesEvents, Components.AwcChartSeries>,
     serializeShadowRoot
 });
 
 export type MdCheckboxEvents = {
-    onMdChange: EventName<MdCheckboxCustomEvent<{ checked: boolean; indeterminate: boolean }>>,
-    onMdValidityChange: EventName<MdCheckboxCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
+    onMdChange: EventName<AwcCheckboxCustomEvent<{ checked: boolean; indeterminate: boolean }>>,
+    onMdValidityChange: EventName<AwcCheckboxCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
 };
 
-export const MdCheckbox: StencilReactComponent<MdCheckboxElement, MdCheckboxEvents, Components.MdCheckbox> = /*@__PURE__*/ createComponent<MdCheckboxElement, MdCheckboxEvents, Components.MdCheckbox>({
-    tagName: 'md-checkbox',
+export const MdCheckbox: StencilReactComponent<AwcCheckboxElement, MdCheckboxEvents, Components.AwcCheckbox> = /*@__PURE__*/ createComponent<AwcCheckboxElement, MdCheckboxEvents, Components.AwcCheckbox>({
+    tagName: 'awc-checkbox',
     properties: {
         valueMissingLabel: 'value-missing-label',
         error: 'error',
@@ -591,18 +591,18 @@ export const MdCheckbox: StencilReactComponent<MdCheckboxElement, MdCheckboxEven
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdCheckbox as StencilReactComponent<MdCheckboxElement, MdCheckboxEvents, Components.MdCheckbox>,
+    clientModule: clientComponents.MdCheckbox as StencilReactComponent<AwcCheckboxElement, MdCheckboxEvents, Components.AwcCheckbox>,
     serializeShadowRoot
 });
 
 export type MdChipEvents = {
-    onMdClick: EventName<MdChipCustomEvent<void>>,
-    onMdSelect: EventName<MdChipCustomEvent<{ selected: boolean }>>,
-    onMdRemove: EventName<MdChipCustomEvent<void>>
+    onMdClick: EventName<AwcChipCustomEvent<void>>,
+    onMdSelect: EventName<AwcChipCustomEvent<{ selected: boolean }>>,
+    onMdRemove: EventName<AwcChipCustomEvent<void>>
 };
 
-export const MdChip: StencilReactComponent<MdChipElement, MdChipEvents, Components.MdChip> = /*@__PURE__*/ createComponent<MdChipElement, MdChipEvents, Components.MdChip>({
-    tagName: 'md-chip',
+export const MdChip: StencilReactComponent<AwcChipElement, MdChipEvents, Components.AwcChip> = /*@__PURE__*/ createComponent<AwcChipElement, MdChipEvents, Components.AwcChip>({
+    tagName: 'awc-chip',
     properties: {
         variant: 'variant',
         icon: 'icon',
@@ -620,18 +620,18 @@ export const MdChip: StencilReactComponent<MdChipElement, MdChipEvents, Componen
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdChip as StencilReactComponent<MdChipElement, MdChipEvents, Components.MdChip>,
+    clientModule: clientComponents.MdChip as StencilReactComponent<AwcChipElement, MdChipEvents, Components.AwcChip>,
     serializeShadowRoot
 });
 
 export type MdColorPickerEvents = {
-    onMdInput: EventName<MdColorPickerCustomEvent<{ value: string }>>,
-    onMdChange: EventName<MdColorPickerCustomEvent<{ value: string }>>,
-    onMdOpenChange: EventName<MdColorPickerCustomEvent<{ open: boolean }>>
+    onMdInput: EventName<AwcColorPickerCustomEvent<{ value: string }>>,
+    onMdChange: EventName<AwcColorPickerCustomEvent<{ value: string }>>,
+    onMdOpenChange: EventName<AwcColorPickerCustomEvent<{ open: boolean }>>
 };
 
-export const MdColorPicker: StencilReactComponent<MdColorPickerElement, MdColorPickerEvents, Components.MdColorPicker> = /*@__PURE__*/ createComponent<MdColorPickerElement, MdColorPickerEvents, Components.MdColorPicker>({
-    tagName: 'md-color-picker',
+export const MdColorPicker: StencilReactComponent<AwcColorPickerElement, MdColorPickerEvents, Components.AwcColorPicker> = /*@__PURE__*/ createComponent<AwcColorPickerElement, MdColorPickerEvents, Components.AwcColorPicker>({
+    tagName: 'awc-color-picker',
     properties: {
         locale: 'locale',
         variant: 'variant',
@@ -648,26 +648,26 @@ export const MdColorPicker: StencilReactComponent<MdColorPickerElement, MdColorP
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdColorPicker as StencilReactComponent<MdColorPickerElement, MdColorPickerEvents, Components.MdColorPicker>,
+    clientModule: clientComponents.MdColorPicker as StencilReactComponent<AwcColorPickerElement, MdColorPickerEvents, Components.AwcColorPicker>,
     serializeShadowRoot
 });
 
 export type MdDatePickerEvents = {
-    onMdChange: EventName<MdDatePickerCustomEvent<MdDatePickerChangeDetail>>,
-    onMdSelected: EventName<MdDatePickerCustomEvent<MdDatePickerSelectedDetail>>,
-    onMdInput: EventName<MdDatePickerCustomEvent<{ value: string }>>,
-    onMdOpen: EventName<MdDatePickerCustomEvent<void>>,
-    onMdClose: EventName<MdDatePickerCustomEvent<void>>,
-    onMdCancel: EventName<MdDatePickerCustomEvent<void>>,
-    onMdViewChange: EventName<MdDatePickerCustomEvent<MdDatePickerViewChangeDetail>>,
-    onMdMenuOpen: EventName<MdDatePickerCustomEvent<MdDatePickerMenuOpenDetail>>,
-    onMdMenuSelect: EventName<MdDatePickerCustomEvent<MdDatePickerMenuSelectDetail>>,
-    onMdModeChange: EventName<MdDatePickerCustomEvent<MdDatePickerModeChangeDetail>>,
-    onMdValidityChange: EventName<MdDatePickerCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
+    onMdChange: EventName<AwcDatePickerCustomEvent<MdDatePickerChangeDetail>>,
+    onMdSelected: EventName<AwcDatePickerCustomEvent<MdDatePickerSelectedDetail>>,
+    onMdInput: EventName<AwcDatePickerCustomEvent<{ value: string }>>,
+    onMdOpen: EventName<AwcDatePickerCustomEvent<void>>,
+    onMdClose: EventName<AwcDatePickerCustomEvent<void>>,
+    onMdCancel: EventName<AwcDatePickerCustomEvent<void>>,
+    onMdViewChange: EventName<AwcDatePickerCustomEvent<MdDatePickerViewChangeDetail>>,
+    onMdMenuOpen: EventName<AwcDatePickerCustomEvent<MdDatePickerMenuOpenDetail>>,
+    onMdMenuSelect: EventName<AwcDatePickerCustomEvent<MdDatePickerMenuSelectDetail>>,
+    onMdModeChange: EventName<AwcDatePickerCustomEvent<MdDatePickerModeChangeDetail>>,
+    onMdValidityChange: EventName<AwcDatePickerCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
 };
 
-export const MdDatePicker: StencilReactComponent<MdDatePickerElement, MdDatePickerEvents, Components.MdDatePicker> = /*@__PURE__*/ createComponent<MdDatePickerElement, MdDatePickerEvents, Components.MdDatePicker>({
-    tagName: 'md-date-picker',
+export const MdDatePicker: StencilReactComponent<AwcDatePickerElement, MdDatePickerEvents, Components.AwcDatePicker> = /*@__PURE__*/ createComponent<AwcDatePickerElement, MdDatePickerEvents, Components.AwcDatePicker>({
+    tagName: 'awc-date-picker',
     properties: {
         valueMissingLabel: 'value-missing-label',
         reserveSupportingSpace: 'reserve-supporting-space',
@@ -716,18 +716,18 @@ export const MdDatePicker: StencilReactComponent<MdDatePickerElement, MdDatePick
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdDatePicker as StencilReactComponent<MdDatePickerElement, MdDatePickerEvents, Components.MdDatePicker>,
+    clientModule: clientComponents.MdDatePicker as StencilReactComponent<AwcDatePickerElement, MdDatePickerEvents, Components.AwcDatePicker>,
     serializeShadowRoot
 });
 
 export type MdDialogEvents = {
-    onMdOpen: EventName<MdDialogCustomEvent<void>>,
-    onMdClose: EventName<MdDialogCustomEvent<void>>,
-    onMdCancel: EventName<MdDialogCustomEvent<void>>
+    onMdOpen: EventName<AwcDialogCustomEvent<void>>,
+    onMdClose: EventName<AwcDialogCustomEvent<void>>,
+    onMdCancel: EventName<AwcDialogCustomEvent<void>>
 };
 
-export const MdDialog: StencilReactComponent<MdDialogElement, MdDialogEvents, Components.MdDialog> = /*@__PURE__*/ createComponent<MdDialogElement, MdDialogEvents, Components.MdDialog>({
-    tagName: 'md-dialog',
+export const MdDialog: StencilReactComponent<AwcDialogElement, MdDialogEvents, Components.AwcDialog> = /*@__PURE__*/ createComponent<AwcDialogElement, MdDialogEvents, Components.AwcDialog>({
+    tagName: 'awc-dialog',
     properties: {
         open: 'open',
         headline: 'headline',
@@ -743,14 +743,14 @@ export const MdDialog: StencilReactComponent<MdDialogElement, MdDialogEvents, Co
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdDialog as StencilReactComponent<MdDialogElement, MdDialogEvents, Components.MdDialog>,
+    clientModule: clientComponents.MdDialog as StencilReactComponent<AwcDialogElement, MdDialogEvents, Components.AwcDialog>,
     serializeShadowRoot
 });
 
 export type MdDividerEvents = NonNullable<unknown>;
 
-export const MdDivider: StencilReactComponent<MdDividerElement, MdDividerEvents, Components.MdDivider> = /*@__PURE__*/ createComponent<MdDividerElement, MdDividerEvents, Components.MdDivider>({
-    tagName: 'md-divider',
+export const MdDivider: StencilReactComponent<AwcDividerElement, MdDividerEvents, Components.AwcDivider> = /*@__PURE__*/ createComponent<AwcDividerElement, MdDividerEvents, Components.AwcDivider>({
+    tagName: 'awc-divider',
     properties: {
         inset: 'inset',
         insetStart: 'inset-start',
@@ -758,14 +758,14 @@ export const MdDivider: StencilReactComponent<MdDividerElement, MdDividerEvents,
         vertical: 'vertical'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdDivider as StencilReactComponent<MdDividerElement, MdDividerEvents, Components.MdDivider>,
+    clientModule: clientComponents.MdDivider as StencilReactComponent<AwcDividerElement, MdDividerEvents, Components.AwcDivider>,
     serializeShadowRoot
 });
 
-export type MdFabEvents = { onMdClick: EventName<MdFabCustomEvent<MouseEvent>> };
+export type MdFabEvents = { onMdClick: EventName<AwcFabCustomEvent<MouseEvent>> };
 
-export const MdFab: StencilReactComponent<MdFabElement, MdFabEvents, Components.MdFab> = /*@__PURE__*/ createComponent<MdFabElement, MdFabEvents, Components.MdFab>({
-    tagName: 'md-fab',
+export const MdFab: StencilReactComponent<AwcFabElement, MdFabEvents, Components.AwcFab> = /*@__PURE__*/ createComponent<AwcFabElement, MdFabEvents, Components.AwcFab>({
+    tagName: 'awc-fab',
     properties: {
         variant: 'variant',
         size: 'size',
@@ -779,17 +779,17 @@ export const MdFab: StencilReactComponent<MdFabElement, MdFabEvents, Components.
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdFab as StencilReactComponent<MdFabElement, MdFabEvents, Components.MdFab>,
+    clientModule: clientComponents.MdFab as StencilReactComponent<AwcFabElement, MdFabEvents, Components.AwcFab>,
     serializeShadowRoot
 });
 
 export type MdFabMenuEvents = {
-    onMdOpen: EventName<MdFabMenuCustomEvent<void>>,
-    onMdClose: EventName<MdFabMenuCustomEvent<void>>
+    onMdOpen: EventName<AwcFabMenuCustomEvent<void>>,
+    onMdClose: EventName<AwcFabMenuCustomEvent<void>>
 };
 
-export const MdFabMenu: StencilReactComponent<MdFabMenuElement, MdFabMenuEvents, Components.MdFabMenu> = /*@__PURE__*/ createComponent<MdFabMenuElement, MdFabMenuEvents, Components.MdFabMenu>({
-    tagName: 'md-fab-menu',
+export const MdFabMenu: StencilReactComponent<AwcFabMenuElement, MdFabMenuEvents, Components.AwcFabMenu> = /*@__PURE__*/ createComponent<AwcFabMenuElement, MdFabMenuEvents, Components.AwcFabMenu>({
+    tagName: 'awc-fab-menu',
     properties: {
         open: 'open',
         anchor: 'anchor',
@@ -800,14 +800,14 @@ export const MdFabMenu: StencilReactComponent<MdFabMenuElement, MdFabMenuEvents,
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdFabMenu as StencilReactComponent<MdFabMenuElement, MdFabMenuEvents, Components.MdFabMenu>,
+    clientModule: clientComponents.MdFabMenu as StencilReactComponent<AwcFabMenuElement, MdFabMenuEvents, Components.AwcFabMenu>,
     serializeShadowRoot
 });
 
-export type MdFabMenuItemEvents = { onMdClick: EventName<MdFabMenuItemCustomEvent<void>> };
+export type MdFabMenuItemEvents = { onMdClick: EventName<AwcFabMenuItemCustomEvent<void>> };
 
-export const MdFabMenuItem: StencilReactComponent<MdFabMenuItemElement, MdFabMenuItemEvents, Components.MdFabMenuItem> = /*@__PURE__*/ createComponent<MdFabMenuItemElement, MdFabMenuItemEvents, Components.MdFabMenuItem>({
-    tagName: 'md-fab-menu-item',
+export const MdFabMenuItem: StencilReactComponent<AwcFabMenuItemElement, MdFabMenuItemEvents, Components.AwcFabMenuItem> = /*@__PURE__*/ createComponent<AwcFabMenuItemElement, MdFabMenuItemEvents, Components.AwcFabMenuItem>({
+    tagName: 'awc-fab-menu-item',
     properties: {
         icon: 'icon',
         label: 'label',
@@ -817,14 +817,14 @@ export const MdFabMenuItem: StencilReactComponent<MdFabMenuItemElement, MdFabMen
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdFabMenuItem as StencilReactComponent<MdFabMenuItemElement, MdFabMenuItemEvents, Components.MdFabMenuItem>,
+    clientModule: clientComponents.MdFabMenuItem as StencilReactComponent<AwcFabMenuItemElement, MdFabMenuItemEvents, Components.AwcFabMenuItem>,
     serializeShadowRoot
 });
 
-export type MdIconButtonEvents = { onMdClick: EventName<MdIconButtonCustomEvent<{ selected: boolean }>> };
+export type MdIconButtonEvents = { onMdClick: EventName<AwcIconButtonCustomEvent<{ selected: boolean }>> };
 
-export const MdIconButton: StencilReactComponent<MdIconButtonElement, MdIconButtonEvents, Components.MdIconButton> = /*@__PURE__*/ createComponent<MdIconButtonElement, MdIconButtonEvents, Components.MdIconButton>({
-    tagName: 'md-icon-button',
+export const MdIconButton: StencilReactComponent<AwcIconButtonElement, MdIconButtonEvents, Components.AwcIconButton> = /*@__PURE__*/ createComponent<AwcIconButtonElement, MdIconButtonEvents, Components.AwcIconButton>({
+    tagName: 'awc-icon-button',
     properties: {
         variant: 'variant',
         size: 'size',
@@ -847,23 +847,23 @@ export const MdIconButton: StencilReactComponent<MdIconButtonElement, MdIconButt
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdIconButton as StencilReactComponent<MdIconButtonElement, MdIconButtonEvents, Components.MdIconButton>,
+    clientModule: clientComponents.MdIconButton as StencilReactComponent<AwcIconButtonElement, MdIconButtonEvents, Components.AwcIconButton>,
     serializeShadowRoot
 });
 
 export type MdLineChartEvents = {
-    onMdMarkerClick: EventName<MdLineChartCustomEvent<MdChartClickDetail<MdChartXYSeries>>>,
-    onMdLineClick: EventName<MdLineChartCustomEvent<MdChartClickDetail<MdChartXYSeries>>>,
-    onMdAreaClick: EventName<MdLineChartCustomEvent<MdChartClickDetail<MdChartXYSeries>>>,
-    onMdAxisClick: EventName<MdLineChartCustomEvent<MdChartAxisClickDetail>>,
-    onMdLegendClick: EventName<MdLineChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>>,
-    onMdHover: EventName<MdLineChartCustomEvent<MdChartHoverDetail>>,
-    onMdReady: EventName<MdLineChartCustomEvent<void>>,
-    onMdZoom: EventName<MdLineChartCustomEvent<{ startIndex: number; endIndex: number; reset: boolean }>>
+    onMdMarkerClick: EventName<AwcLineChartCustomEvent<MdChartClickDetail<MdChartXYSeries>>>,
+    onMdLineClick: EventName<AwcLineChartCustomEvent<MdChartClickDetail<MdChartXYSeries>>>,
+    onMdAreaClick: EventName<AwcLineChartCustomEvent<MdChartClickDetail<MdChartXYSeries>>>,
+    onMdAxisClick: EventName<AwcLineChartCustomEvent<MdChartAxisClickDetail>>,
+    onMdLegendClick: EventName<AwcLineChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>>,
+    onMdHover: EventName<AwcLineChartCustomEvent<MdChartHoverDetail>>,
+    onMdReady: EventName<AwcLineChartCustomEvent<void>>,
+    onMdZoom: EventName<AwcLineChartCustomEvent<{ startIndex: number; endIndex: number; reset: boolean }>>
 };
 
-export const MdLineChart: StencilReactComponent<MdLineChartElement, MdLineChartEvents, Components.MdLineChart> = /*@__PURE__*/ createComponent<MdLineChartElement, MdLineChartEvents, Components.MdLineChart>({
-    tagName: 'md-line-chart',
+export const MdLineChart: StencilReactComponent<AwcLineChartElement, MdLineChartEvents, Components.AwcLineChart> = /*@__PURE__*/ createComponent<AwcLineChartElement, MdLineChartEvents, Components.AwcLineChart>({
+    tagName: 'awc-line-chart',
     properties: {
         label: 'label',
         subtitle: 'subtitle',
@@ -900,18 +900,18 @@ export const MdLineChart: StencilReactComponent<MdLineChartElement, MdLineChartE
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdLineChart as StencilReactComponent<MdLineChartElement, MdLineChartEvents, Components.MdLineChart>,
+    clientModule: clientComponents.MdLineChart as StencilReactComponent<AwcLineChartElement, MdLineChartEvents, Components.AwcLineChart>,
     serializeShadowRoot
 });
 
 export type MdListEvents = {
-    onMdSelect: EventName<MdListCustomEvent<MdListSelectDetail>>,
-    onMdActivate: EventName<MdListCustomEvent<{ index: number; item: HTMLMdListItemElement }>>,
-    onMdReorder: EventName<MdListCustomEvent<{ from: number; to: number; order: number[] }>>
+    onMdSelect: EventName<AwcListCustomEvent<MdListSelectDetail>>,
+    onMdActivate: EventName<AwcListCustomEvent<{ index: number; item: HTMLAwcListItemElement }>>,
+    onMdReorder: EventName<AwcListCustomEvent<{ from: number; to: number; order: number[] }>>
 };
 
-export const MdList: StencilReactComponent<MdListElement, MdListEvents, Components.MdList> = /*@__PURE__*/ createComponent<MdListElement, MdListEvents, Components.MdList>({
-    tagName: 'md-list',
+export const MdList: StencilReactComponent<AwcListElement, MdListEvents, Components.AwcList> = /*@__PURE__*/ createComponent<AwcListElement, MdListEvents, Components.AwcList>({
+    tagName: 'awc-list',
     properties: {
         listStyle: 'list-style',
         selectionMode: 'selection-mode',
@@ -923,21 +923,21 @@ export const MdList: StencilReactComponent<MdListElement, MdListEvents, Componen
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdList as StencilReactComponent<MdListElement, MdListEvents, Components.MdList>,
+    clientModule: clientComponents.MdList as StencilReactComponent<AwcListElement, MdListEvents, Components.AwcList>,
     serializeShadowRoot
 });
 
 export type MdListItemEvents = {
-    onMdClick: EventName<MdListItemCustomEvent<{ item: HTMLElement }>>,
-    onMdItemClick: EventName<MdListItemCustomEvent<{ index: number; selected: boolean }>>,
-    onMdItemSelect: EventName<MdListItemCustomEvent<{ index: number; value: string; selected: boolean; item: HTMLMdListItemElement; }>>,
-    onMdRequestActivation: EventName<MdListItemCustomEvent<void>>,
-    onMdItemRequestReorder: EventName<MdListItemCustomEvent<{ direction: 'up' | 'down'; from: number; }>>,
-    onMdExpand: EventName<MdListItemCustomEvent<MdListItemExpandDetail>>
+    onMdClick: EventName<AwcListItemCustomEvent<{ item: HTMLElement }>>,
+    onMdItemClick: EventName<AwcListItemCustomEvent<{ index: number; selected: boolean }>>,
+    onMdItemSelect: EventName<AwcListItemCustomEvent<{ index: number; value: string; selected: boolean; item: HTMLAwcListItemElement; }>>,
+    onMdRequestActivation: EventName<AwcListItemCustomEvent<void>>,
+    onMdItemRequestReorder: EventName<AwcListItemCustomEvent<{ direction: 'up' | 'down'; from: number; }>>,
+    onMdExpand: EventName<AwcListItemCustomEvent<MdListItemExpandDetail>>
 };
 
-export const MdListItem: StencilReactComponent<MdListItemElement, MdListItemEvents, Components.MdListItem> = /*@__PURE__*/ createComponent<MdListItemElement, MdListItemEvents, Components.MdListItem>({
-    tagName: 'md-list-item',
+export const MdListItem: StencilReactComponent<AwcListItemElement, MdListItemEvents, Components.AwcListItem> = /*@__PURE__*/ createComponent<AwcListItemElement, MdListItemEvents, Components.AwcListItem>({
+    tagName: 'awc-list-item',
     properties: {
         type: 'type',
         headline: 'headline',
@@ -969,31 +969,31 @@ export const MdListItem: StencilReactComponent<MdListItemElement, MdListItemEven
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdListItem as StencilReactComponent<MdListItemElement, MdListItemEvents, Components.MdListItem>,
+    clientModule: clientComponents.MdListItem as StencilReactComponent<AwcListItemElement, MdListItemEvents, Components.AwcListItem>,
     serializeShadowRoot
 });
 
 export type MdLoadingIndicatorEvents = NonNullable<unknown>;
 
-export const MdLoadingIndicator: StencilReactComponent<MdLoadingIndicatorElement, MdLoadingIndicatorEvents, Components.MdLoadingIndicator> = /*@__PURE__*/ createComponent<MdLoadingIndicatorElement, MdLoadingIndicatorEvents, Components.MdLoadingIndicator>({
-    tagName: 'md-loading-indicator',
+export const MdLoadingIndicator: StencilReactComponent<AwcLoadingIndicatorElement, MdLoadingIndicatorEvents, Components.AwcLoadingIndicator> = /*@__PURE__*/ createComponent<AwcLoadingIndicatorElement, MdLoadingIndicatorEvents, Components.AwcLoadingIndicator>({
+    tagName: 'awc-loading-indicator',
     properties: {
         variant: 'variant',
         label: 'label',
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdLoadingIndicator as StencilReactComponent<MdLoadingIndicatorElement, MdLoadingIndicatorEvents, Components.MdLoadingIndicator>,
+    clientModule: clientComponents.MdLoadingIndicator as StencilReactComponent<AwcLoadingIndicatorElement, MdLoadingIndicatorEvents, Components.AwcLoadingIndicator>,
     serializeShadowRoot
 });
 
 export type MdMenuEvents = {
-    onMdOpen: EventName<MdMenuCustomEvent<void>>,
-    onMdClose: EventName<MdMenuCustomEvent<void>>
+    onMdOpen: EventName<AwcMenuCustomEvent<void>>,
+    onMdClose: EventName<AwcMenuCustomEvent<void>>
 };
 
-export const MdMenu: StencilReactComponent<MdMenuElement, MdMenuEvents, Components.MdMenu> = /*@__PURE__*/ createComponent<MdMenuElement, MdMenuEvents, Components.MdMenu>({
-    tagName: 'md-menu',
+export const MdMenu: StencilReactComponent<AwcMenuElement, MdMenuEvents, Components.AwcMenu> = /*@__PURE__*/ createComponent<AwcMenuElement, MdMenuEvents, Components.AwcMenu>({
+    tagName: 'awc-menu',
     properties: {
         open: 'open',
         anchor: 'anchor',
@@ -1013,14 +1013,14 @@ export const MdMenu: StencilReactComponent<MdMenuElement, MdMenuEvents, Componen
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdMenu as StencilReactComponent<MdMenuElement, MdMenuEvents, Components.MdMenu>,
+    clientModule: clientComponents.MdMenu as StencilReactComponent<AwcMenuElement, MdMenuEvents, Components.AwcMenu>,
     serializeShadowRoot
 });
 
-export type MdMenuItemEvents = { onMdClick: EventName<MdMenuItemCustomEvent<void>> };
+export type MdMenuItemEvents = { onMdClick: EventName<AwcMenuItemCustomEvent<void>> };
 
-export const MdMenuItem: StencilReactComponent<MdMenuItemElement, MdMenuItemEvents, Components.MdMenuItem> = /*@__PURE__*/ createComponent<MdMenuItemElement, MdMenuItemEvents, Components.MdMenuItem>({
-    tagName: 'md-menu-item',
+export const MdMenuItem: StencilReactComponent<AwcMenuItemElement, MdMenuItemEvents, Components.AwcMenuItem> = /*@__PURE__*/ createComponent<AwcMenuItemElement, MdMenuItemEvents, Components.AwcMenuItem>({
+    tagName: 'awc-menu-item',
     properties: {
         headline: 'headline',
         supportingText: 'supporting-text',
@@ -1039,27 +1039,27 @@ export const MdMenuItem: StencilReactComponent<MdMenuItemElement, MdMenuItemEven
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdMenuItem as StencilReactComponent<MdMenuItemElement, MdMenuItemEvents, Components.MdMenuItem>,
+    clientModule: clientComponents.MdMenuItem as StencilReactComponent<AwcMenuItemElement, MdMenuItemEvents, Components.AwcMenuItem>,
     serializeShadowRoot
 });
 
 export type MdMenuItemGroupEvents = NonNullable<unknown>;
 
-export const MdMenuItemGroup: StencilReactComponent<MdMenuItemGroupElement, MdMenuItemGroupEvents, Components.MdMenuItemGroup> = /*@__PURE__*/ createComponent<MdMenuItemGroupElement, MdMenuItemGroupEvents, Components.MdMenuItemGroup>({
-    tagName: 'md-menu-item-group',
+export const MdMenuItemGroup: StencilReactComponent<AwcMenuItemGroupElement, MdMenuItemGroupEvents, Components.AwcMenuItemGroup> = /*@__PURE__*/ createComponent<AwcMenuItemGroupElement, MdMenuItemGroupEvents, Components.AwcMenuItemGroup>({
+    tagName: 'awc-menu-item-group',
     properties: {
         label: 'label',
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdMenuItemGroup as StencilReactComponent<MdMenuItemGroupElement, MdMenuItemGroupEvents, Components.MdMenuItemGroup>,
+    clientModule: clientComponents.MdMenuItemGroup as StencilReactComponent<AwcMenuItemGroupElement, MdMenuItemGroupEvents, Components.AwcMenuItemGroup>,
     serializeShadowRoot
 });
 
 export type MdMeterEvents = NonNullable<unknown>;
 
-export const MdMeter: StencilReactComponent<MdMeterElement, MdMeterEvents, Components.MdMeter> = /*@__PURE__*/ createComponent<MdMeterElement, MdMeterEvents, Components.MdMeter>({
-    tagName: 'md-meter',
+export const MdMeter: StencilReactComponent<AwcMeterElement, MdMeterEvents, Components.AwcMeter> = /*@__PURE__*/ createComponent<AwcMeterElement, MdMeterEvents, Components.AwcMeter>({
+    tagName: 'awc-meter',
     properties: {
         value: 'value',
         min: 'min',
@@ -1076,21 +1076,21 @@ export const MdMeter: StencilReactComponent<MdMeterElement, MdMeterEvents, Compo
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdMeter as StencilReactComponent<MdMeterElement, MdMeterEvents, Components.MdMeter>,
+    clientModule: clientComponents.MdMeter as StencilReactComponent<AwcMeterElement, MdMeterEvents, Components.AwcMeter>,
     serializeShadowRoot
 });
 
 export type MdMultiSelectEvents = {
-    onMdChange: EventName<MdMultiSelectCustomEvent<string[]>>,
-    onMdOpen: EventName<MdMultiSelectCustomEvent<void>>,
-    onMdClose: EventName<MdMultiSelectCustomEvent<void>>,
-    onMdRemove: EventName<MdMultiSelectCustomEvent<string>>,
-    onMdClear: EventName<MdMultiSelectCustomEvent<void>>,
-    onMdValidityChange: EventName<MdMultiSelectCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
+    onMdChange: EventName<AwcMultiSelectCustomEvent<string[]>>,
+    onMdOpen: EventName<AwcMultiSelectCustomEvent<void>>,
+    onMdClose: EventName<AwcMultiSelectCustomEvent<void>>,
+    onMdRemove: EventName<AwcMultiSelectCustomEvent<string>>,
+    onMdClear: EventName<AwcMultiSelectCustomEvent<void>>,
+    onMdValidityChange: EventName<AwcMultiSelectCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
 };
 
-export const MdMultiSelect: StencilReactComponent<MdMultiSelectElement, MdMultiSelectEvents, Components.MdMultiSelect> = /*@__PURE__*/ createComponent<MdMultiSelectElement, MdMultiSelectEvents, Components.MdMultiSelect>({
-    tagName: 'md-multi-select',
+export const MdMultiSelect: StencilReactComponent<AwcMultiSelectElement, MdMultiSelectEvents, Components.AwcMultiSelect> = /*@__PURE__*/ createComponent<AwcMultiSelectElement, MdMultiSelectEvents, Components.AwcMultiSelect>({
+    tagName: 'awc-multi-select',
     properties: {
         valueMissingLabel: 'value-missing-label',
         reserveSupportingSpace: 'reserve-supporting-space',
@@ -1136,14 +1136,14 @@ export const MdMultiSelect: StencilReactComponent<MdMultiSelectElement, MdMultiS
         open: 'open'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdMultiSelect as StencilReactComponent<MdMultiSelectElement, MdMultiSelectEvents, Components.MdMultiSelect>,
+    clientModule: clientComponents.MdMultiSelect as StencilReactComponent<AwcMultiSelectElement, MdMultiSelectEvents, Components.AwcMultiSelect>,
     serializeShadowRoot
 });
 
-export type MdNavigationBarEvents = { onMdChange: EventName<MdNavigationBarCustomEvent<{ index: number; previousIndex: number }>> };
+export type MdNavigationBarEvents = { onMdChange: EventName<AwcNavigationBarCustomEvent<{ index: number; previousIndex: number }>> };
 
-export const MdNavigationBar: StencilReactComponent<MdNavigationBarElement, MdNavigationBarEvents, Components.MdNavigationBar> = /*@__PURE__*/ createComponent<MdNavigationBarElement, MdNavigationBarEvents, Components.MdNavigationBar>({
-    tagName: 'md-navigation-bar',
+export const MdNavigationBar: StencilReactComponent<AwcNavigationBarElement, MdNavigationBarEvents, Components.AwcNavigationBar> = /*@__PURE__*/ createComponent<AwcNavigationBarElement, MdNavigationBarEvents, Components.AwcNavigationBar>({
+    tagName: 'awc-navigation-bar',
     properties: {
         activeIndex: 'active-index',
         labelBehavior: 'label-behavior',
@@ -1151,18 +1151,18 @@ export const MdNavigationBar: StencilReactComponent<MdNavigationBarElement, MdNa
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdNavigationBar as StencilReactComponent<MdNavigationBarElement, MdNavigationBarEvents, Components.MdNavigationBar>,
+    clientModule: clientComponents.MdNavigationBar as StencilReactComponent<AwcNavigationBarElement, MdNavigationBarEvents, Components.AwcNavigationBar>,
     serializeShadowRoot
 });
 
 export type MdNavigationRailEvents = {
-    onMdTabChange: EventName<MdNavigationRailCustomEvent<{ index: number; value: string }>>,
-    onMdExpand: EventName<MdNavigationRailCustomEvent<void>>,
-    onMdCollapse: EventName<MdNavigationRailCustomEvent<void>>
+    onMdTabChange: EventName<AwcNavigationRailCustomEvent<{ index: number; value: string }>>,
+    onMdExpand: EventName<AwcNavigationRailCustomEvent<void>>,
+    onMdCollapse: EventName<AwcNavigationRailCustomEvent<void>>
 };
 
-export const MdNavigationRail: StencilReactComponent<MdNavigationRailElement, MdNavigationRailEvents, Components.MdNavigationRail> = /*@__PURE__*/ createComponent<MdNavigationRailElement, MdNavigationRailEvents, Components.MdNavigationRail>({
-    tagName: 'md-navigation-rail',
+export const MdNavigationRail: StencilReactComponent<AwcNavigationRailElement, MdNavigationRailEvents, Components.AwcNavigationRail> = /*@__PURE__*/ createComponent<AwcNavigationRailElement, MdNavigationRailEvents, Components.AwcNavigationRail>({
+    tagName: 'awc-navigation-rail',
     properties: {
         variant: 'variant',
         modal: 'modal',
@@ -1181,17 +1181,17 @@ export const MdNavigationRail: StencilReactComponent<MdNavigationRailElement, Md
         overflowIcon: 'overflow-icon'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdNavigationRail as StencilReactComponent<MdNavigationRailElement, MdNavigationRailEvents, Components.MdNavigationRail>,
+    clientModule: clientComponents.MdNavigationRail as StencilReactComponent<AwcNavigationRailElement, MdNavigationRailEvents, Components.AwcNavigationRail>,
     serializeShadowRoot
 });
 
 export type MdNavigationRailTabEvents = {
-    onMdTabClick: EventName<MdNavigationRailTabCustomEvent<{ value: string }>>,
-    onMdSubmenuToggle: EventName<MdNavigationRailTabCustomEvent<{ open: boolean }>>
+    onMdTabClick: EventName<AwcNavigationRailTabCustomEvent<{ value: string }>>,
+    onMdSubmenuToggle: EventName<AwcNavigationRailTabCustomEvent<{ open: boolean }>>
 };
 
-export const MdNavigationRailTab: StencilReactComponent<MdNavigationRailTabElement, MdNavigationRailTabEvents, Components.MdNavigationRailTab> = /*@__PURE__*/ createComponent<MdNavigationRailTabElement, MdNavigationRailTabEvents, Components.MdNavigationRailTab>({
-    tagName: 'md-navigation-rail-tab',
+export const MdNavigationRailTab: StencilReactComponent<AwcNavigationRailTabElement, MdNavigationRailTabEvents, Components.AwcNavigationRailTab> = /*@__PURE__*/ createComponent<AwcNavigationRailTabElement, MdNavigationRailTabEvents, Components.AwcNavigationRailTab>({
+    tagName: 'awc-navigation-rail-tab',
     properties: {
         icon: 'icon',
         label: 'label',
@@ -1207,14 +1207,14 @@ export const MdNavigationRailTab: StencilReactComponent<MdNavigationRailTabEleme
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdNavigationRailTab as StencilReactComponent<MdNavigationRailTabElement, MdNavigationRailTabEvents, Components.MdNavigationRailTab>,
+    clientModule: clientComponents.MdNavigationRailTab as StencilReactComponent<AwcNavigationRailTabElement, MdNavigationRailTabEvents, Components.AwcNavigationRailTab>,
     serializeShadowRoot
 });
 
-export type MdNavigationTabEvents = { onMdTabClick: EventName<MdNavigationTabCustomEvent<{ index: number }>> };
+export type MdNavigationTabEvents = { onMdTabClick: EventName<AwcNavigationTabCustomEvent<{ index: number }>> };
 
-export const MdNavigationTab: StencilReactComponent<MdNavigationTabElement, MdNavigationTabEvents, Components.MdNavigationTab> = /*@__PURE__*/ createComponent<MdNavigationTabElement, MdNavigationTabEvents, Components.MdNavigationTab>({
-    tagName: 'md-navigation-tab',
+export const MdNavigationTab: StencilReactComponent<AwcNavigationTabElement, MdNavigationTabEvents, Components.AwcNavigationTab> = /*@__PURE__*/ createComponent<AwcNavigationTabElement, MdNavigationTabEvents, Components.AwcNavigationTab>({
+    tagName: 'awc-navigation-tab',
     properties: {
         active: 'active',
         disabled: 'disabled',
@@ -1231,18 +1231,18 @@ export const MdNavigationTab: StencilReactComponent<MdNavigationTabElement, MdNa
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdNavigationTab as StencilReactComponent<MdNavigationTabElement, MdNavigationTabEvents, Components.MdNavigationTab>,
+    clientModule: clientComponents.MdNavigationTab as StencilReactComponent<AwcNavigationTabElement, MdNavigationTabEvents, Components.AwcNavigationTab>,
     serializeShadowRoot
 });
 
 export type MdNumberFieldEvents = {
-    onMdInput: EventName<MdNumberFieldCustomEvent<MdNumberFieldChangeDetail>>,
-    onMdChange: EventName<MdNumberFieldCustomEvent<MdNumberFieldChangeDetail>>,
-    onMdValidityChange: EventName<MdNumberFieldCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
+    onMdInput: EventName<AwcNumberFieldCustomEvent<MdNumberFieldChangeDetail>>,
+    onMdChange: EventName<AwcNumberFieldCustomEvent<MdNumberFieldChangeDetail>>,
+    onMdValidityChange: EventName<AwcNumberFieldCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
 };
 
-export const MdNumberField: StencilReactComponent<MdNumberFieldElement, MdNumberFieldEvents, Components.MdNumberField> = /*@__PURE__*/ createComponent<MdNumberFieldElement, MdNumberFieldEvents, Components.MdNumberField>({
-    tagName: 'md-number-field',
+export const MdNumberField: StencilReactComponent<AwcNumberFieldElement, MdNumberFieldEvents, Components.AwcNumberField> = /*@__PURE__*/ createComponent<AwcNumberFieldElement, MdNumberFieldEvents, Components.AwcNumberField>({
+    tagName: 'awc-number-field',
     properties: {
         variant: 'variant',
         label: 'label',
@@ -1273,17 +1273,17 @@ export const MdNumberField: StencilReactComponent<MdNumberFieldElement, MdNumber
         reserveSupportingSpace: 'reserve-supporting-space'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdNumberField as StencilReactComponent<MdNumberFieldElement, MdNumberFieldEvents, Components.MdNumberField>,
+    clientModule: clientComponents.MdNumberField as StencilReactComponent<AwcNumberFieldElement, MdNumberFieldEvents, Components.AwcNumberField>,
     serializeShadowRoot
 });
 
 export type MdOrganizationChartEvents = {
-    onMdSelectionChange: EventName<MdOrganizationChartCustomEvent<OrgChartSelectionChangeDetail>>,
-    onMdNodeToggle: EventName<MdOrganizationChartCustomEvent<OrgChartToggleDetail>>
+    onMdSelectionChange: EventName<AwcOrganizationChartCustomEvent<OrgChartSelectionChangeDetail>>,
+    onMdNodeToggle: EventName<AwcOrganizationChartCustomEvent<OrgChartToggleDetail>>
 };
 
-export const MdOrganizationChart: StencilReactComponent<MdOrganizationChartElement, MdOrganizationChartEvents, Components.MdOrganizationChart> = /*@__PURE__*/ createComponent<MdOrganizationChartElement, MdOrganizationChartEvents, Components.MdOrganizationChart>({
-    tagName: 'md-organization-chart',
+export const MdOrganizationChart: StencilReactComponent<AwcOrganizationChartElement, MdOrganizationChartEvents, Components.AwcOrganizationChart> = /*@__PURE__*/ createComponent<AwcOrganizationChartElement, MdOrganizationChartEvents, Components.AwcOrganizationChart>({
+    tagName: 'awc-organization-chart',
     properties: {
         nodes: 'nodes',
         selectionMode: 'selection-mode',
@@ -1295,20 +1295,20 @@ export const MdOrganizationChart: StencilReactComponent<MdOrganizationChartEleme
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdOrganizationChart as StencilReactComponent<MdOrganizationChartElement, MdOrganizationChartEvents, Components.MdOrganizationChart>,
+    clientModule: clientComponents.MdOrganizationChart as StencilReactComponent<AwcOrganizationChartElement, MdOrganizationChartEvents, Components.AwcOrganizationChart>,
     serializeShadowRoot
 });
 
 export type MdOtpFieldEvents = {
-    onMdInput: EventName<MdOtpFieldCustomEvent<string>>,
-    onMdChange: EventName<MdOtpFieldCustomEvent<string>>,
-    onMdComplete: EventName<MdOtpFieldCustomEvent<MdOtpFieldCompleteDetail>>,
-    onMdInvalidInput: EventName<MdOtpFieldCustomEvent<MdOtpFieldInvalidDetail>>,
-    onMdValidityChange: EventName<MdOtpFieldCustomEvent<MdOtpFieldValidityDetail>>
+    onMdInput: EventName<AwcOtpFieldCustomEvent<string>>,
+    onMdChange: EventName<AwcOtpFieldCustomEvent<string>>,
+    onMdComplete: EventName<AwcOtpFieldCustomEvent<MdOtpFieldCompleteDetail>>,
+    onMdInvalidInput: EventName<AwcOtpFieldCustomEvent<MdOtpFieldInvalidDetail>>,
+    onMdValidityChange: EventName<AwcOtpFieldCustomEvent<MdOtpFieldValidityDetail>>
 };
 
-export const MdOtpField: StencilReactComponent<MdOtpFieldElement, MdOtpFieldEvents, Components.MdOtpField> = /*@__PURE__*/ createComponent<MdOtpFieldElement, MdOtpFieldEvents, Components.MdOtpField>({
-    tagName: 'md-otp-field',
+export const MdOtpField: StencilReactComponent<AwcOtpFieldElement, MdOtpFieldEvents, Components.AwcOtpField> = /*@__PURE__*/ createComponent<AwcOtpFieldElement, MdOtpFieldEvents, Components.AwcOtpField>({
+    tagName: 'awc-otp-field',
     properties: {
         length: 'length',
         value: 'value',
@@ -1333,18 +1333,18 @@ export const MdOtpField: StencilReactComponent<MdOtpFieldElement, MdOtpFieldEven
         reserveSupportingSpace: 'reserve-supporting-space'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdOtpField as StencilReactComponent<MdOtpFieldElement, MdOtpFieldEvents, Components.MdOtpField>,
+    clientModule: clientComponents.MdOtpField as StencilReactComponent<AwcOtpFieldElement, MdOtpFieldEvents, Components.AwcOtpField>,
     serializeShadowRoot
 });
 
 export type MdPieChartEvents = {
-    onMdSliceClick: EventName<MdPieChartCustomEvent<MdChartClickDetail<MdPieDatum>>>,
-    onMdLegendClick: EventName<MdPieChartCustomEvent<{ dataIndex: number; selected: boolean }>>,
-    onMdReady: EventName<MdPieChartCustomEvent<void>>
+    onMdSliceClick: EventName<AwcPieChartCustomEvent<MdChartClickDetail<MdPieDatum>>>,
+    onMdLegendClick: EventName<AwcPieChartCustomEvent<{ dataIndex: number; selected: boolean }>>,
+    onMdReady: EventName<AwcPieChartCustomEvent<void>>
 };
 
-export const MdPieChart: StencilReactComponent<MdPieChartElement, MdPieChartEvents, Components.MdPieChart> = /*@__PURE__*/ createComponent<MdPieChartElement, MdPieChartEvents, Components.MdPieChart>({
-    tagName: 'md-pie-chart',
+export const MdPieChart: StencilReactComponent<AwcPieChartElement, MdPieChartEvents, Components.AwcPieChart> = /*@__PURE__*/ createComponent<AwcPieChartElement, MdPieChartEvents, Components.AwcPieChart>({
+    tagName: 'awc-pie-chart',
     properties: {
         label: 'label',
         titleAlign: 'title-align',
@@ -1376,14 +1376,14 @@ export const MdPieChart: StencilReactComponent<MdPieChartElement, MdPieChartEven
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdPieChart as StencilReactComponent<MdPieChartElement, MdPieChartEvents, Components.MdPieChart>,
+    clientModule: clientComponents.MdPieChart as StencilReactComponent<AwcPieChartElement, MdPieChartEvents, Components.AwcPieChart>,
     serializeShadowRoot
 });
 
 export type MdPieSliceEvents = NonNullable<unknown>;
 
-export const MdPieSlice: StencilReactComponent<MdPieSliceElement, MdPieSliceEvents, Components.MdPieSlice> = /*@__PURE__*/ createComponent<MdPieSliceElement, MdPieSliceEvents, Components.MdPieSlice>({
-    tagName: 'md-pie-slice',
+export const MdPieSlice: StencilReactComponent<AwcPieSliceElement, MdPieSliceEvents, Components.AwcPieSlice> = /*@__PURE__*/ createComponent<AwcPieSliceElement, MdPieSliceEvents, Components.AwcPieSlice>({
+    tagName: 'awc-pie-slice',
     properties: {
         label: 'label',
         value: 'value',
@@ -1395,14 +1395,14 @@ export const MdPieSlice: StencilReactComponent<MdPieSliceElement, MdPieSliceEven
         childSlices: 'child-slices'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdPieSlice as StencilReactComponent<MdPieSliceElement, MdPieSliceEvents, Components.MdPieSlice>,
+    clientModule: clientComponents.MdPieSlice as StencilReactComponent<AwcPieSliceElement, MdPieSliceEvents, Components.AwcPieSlice>,
     serializeShadowRoot
 });
 
-export type MdProgressIndicatorEvents = { onMdComplete: EventName<MdProgressIndicatorCustomEvent<void>> };
+export type MdProgressIndicatorEvents = { onMdComplete: EventName<AwcProgressIndicatorCustomEvent<void>> };
 
-export const MdProgressIndicator: StencilReactComponent<MdProgressIndicatorElement, MdProgressIndicatorEvents, Components.MdProgressIndicator> = /*@__PURE__*/ createComponent<MdProgressIndicatorElement, MdProgressIndicatorEvents, Components.MdProgressIndicator>({
-    tagName: 'md-progress-indicator',
+export const MdProgressIndicator: StencilReactComponent<AwcProgressIndicatorElement, MdProgressIndicatorEvents, Components.AwcProgressIndicator> = /*@__PURE__*/ createComponent<AwcProgressIndicatorElement, MdProgressIndicatorEvents, Components.AwcProgressIndicator>({
+    tagName: 'awc-progress-indicator',
     properties: {
         variant: 'variant',
         value: 'value',
@@ -1420,19 +1420,19 @@ export const MdProgressIndicator: StencilReactComponent<MdProgressIndicatorEleme
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdProgressIndicator as StencilReactComponent<MdProgressIndicatorElement, MdProgressIndicatorEvents, Components.MdProgressIndicator>,
+    clientModule: clientComponents.MdProgressIndicator as StencilReactComponent<AwcProgressIndicatorElement, MdProgressIndicatorEvents, Components.AwcProgressIndicator>,
     serializeShadowRoot
 });
 
 export type MdRadioEvents = {
-    onMdChange: EventName<MdRadioCustomEvent<{ checked: boolean; value: string }>>,
-    onMdFocus: EventName<MdRadioCustomEvent<void>>,
-    onMdBlur: EventName<MdRadioCustomEvent<void>>,
-    onMdValidityChange: EventName<MdRadioCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
+    onMdChange: EventName<AwcRadioCustomEvent<{ checked: boolean; value: string }>>,
+    onMdFocus: EventName<AwcRadioCustomEvent<void>>,
+    onMdBlur: EventName<AwcRadioCustomEvent<void>>,
+    onMdValidityChange: EventName<AwcRadioCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
 };
 
-export const MdRadio: StencilReactComponent<MdRadioElement, MdRadioEvents, Components.MdRadio> = /*@__PURE__*/ createComponent<MdRadioElement, MdRadioEvents, Components.MdRadio>({
-    tagName: 'md-radio',
+export const MdRadio: StencilReactComponent<AwcRadioElement, MdRadioEvents, Components.AwcRadio> = /*@__PURE__*/ createComponent<AwcRadioElement, MdRadioEvents, Components.AwcRadio>({
+    tagName: 'awc-radio',
     properties: {
         valueMissingLabel: 'value-missing-label',
         checked: 'checked',
@@ -1444,17 +1444,17 @@ export const MdRadio: StencilReactComponent<MdRadioElement, MdRadioEvents, Compo
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdRadio as StencilReactComponent<MdRadioElement, MdRadioEvents, Components.MdRadio>,
+    clientModule: clientComponents.MdRadio as StencilReactComponent<AwcRadioElement, MdRadioEvents, Components.AwcRadio>,
     serializeShadowRoot
 });
 
 export type MdRatingEvents = {
-    onMdHover: EventName<MdRatingCustomEvent<number | null>>,
-    onMdChange: EventName<MdRatingCustomEvent<number>>
+    onMdHover: EventName<AwcRatingCustomEvent<number | null>>,
+    onMdChange: EventName<AwcRatingCustomEvent<number>>
 };
 
-export const MdRating: StencilReactComponent<MdRatingElement, MdRatingEvents, Components.MdRating> = /*@__PURE__*/ createComponent<MdRatingElement, MdRatingEvents, Components.MdRating>({
-    tagName: 'md-rating',
+export const MdRating: StencilReactComponent<AwcRatingElement, MdRatingEvents, Components.AwcRating> = /*@__PURE__*/ createComponent<AwcRatingElement, MdRatingEvents, Components.AwcRating>({
+    tagName: 'awc-rating',
     properties: {
         value: 'value',
         defaultValue: 'default-value',
@@ -1474,35 +1474,35 @@ export const MdRating: StencilReactComponent<MdRatingElement, MdRatingEvents, Co
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdRating as StencilReactComponent<MdRatingElement, MdRatingEvents, Components.MdRating>,
+    clientModule: clientComponents.MdRating as StencilReactComponent<AwcRatingElement, MdRatingEvents, Components.AwcRating>,
     serializeShadowRoot
 });
 
 export type MdRippleEvents = NonNullable<unknown>;
 
-export const MdRipple: StencilReactComponent<MdRippleElement, MdRippleEvents, Components.MdRipple> = /*@__PURE__*/ createComponent<MdRippleElement, MdRippleEvents, Components.MdRipple>({
-    tagName: 'md-ripple',
+export const MdRipple: StencilReactComponent<AwcRippleElement, MdRippleEvents, Components.AwcRipple> = /*@__PURE__*/ createComponent<AwcRippleElement, MdRippleEvents, Components.AwcRipple>({
+    tagName: 'awc-ripple',
     properties: { disabled: 'disabled' },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdRipple as StencilReactComponent<MdRippleElement, MdRippleEvents, Components.MdRipple>,
+    clientModule: clientComponents.MdRipple as StencilReactComponent<AwcRippleElement, MdRippleEvents, Components.AwcRipple>,
     serializeShadowRoot
 });
 
 export type MdSearchEvents = {
-    onMdInput: EventName<MdSearchCustomEvent<{ value: string }>>,
-    onMdSearch: EventName<MdSearchCustomEvent<{ value: string }>>,
-    onMdSubmit: EventName<MdSearchCustomEvent<{ value: string }>>,
-    onMdChange: EventName<MdSearchCustomEvent<{ value: string }>>,
-    onMdOpen: EventName<MdSearchCustomEvent<void>>,
-    onMdClose: EventName<MdSearchCustomEvent<void>>,
-    onMdClear: EventName<MdSearchCustomEvent<void>>,
-    onMdVoice: EventName<MdSearchCustomEvent<{ value: string; final: boolean }>>,
-    onMdLeadingIconClick: EventName<MdSearchCustomEvent<MdSearchLeadingIconClickDetail>>,
-    onMdTrailingIconClick: EventName<MdSearchCustomEvent<MdSearchTrailingIconClickDetail>>
+    onMdInput: EventName<AwcSearchCustomEvent<{ value: string }>>,
+    onMdSearch: EventName<AwcSearchCustomEvent<{ value: string }>>,
+    onMdSubmit: EventName<AwcSearchCustomEvent<{ value: string }>>,
+    onMdChange: EventName<AwcSearchCustomEvent<{ value: string }>>,
+    onMdOpen: EventName<AwcSearchCustomEvent<void>>,
+    onMdClose: EventName<AwcSearchCustomEvent<void>>,
+    onMdClear: EventName<AwcSearchCustomEvent<void>>,
+    onMdVoice: EventName<AwcSearchCustomEvent<{ value: string; final: boolean }>>,
+    onMdLeadingIconClick: EventName<AwcSearchCustomEvent<MdSearchLeadingIconClickDetail>>,
+    onMdTrailingIconClick: EventName<AwcSearchCustomEvent<MdSearchTrailingIconClickDetail>>
 };
 
-export const MdSearch: StencilReactComponent<MdSearchElement, MdSearchEvents, Components.MdSearch> = /*@__PURE__*/ createComponent<MdSearchElement, MdSearchEvents, Components.MdSearch>({
-    tagName: 'md-search',
+export const MdSearch: StencilReactComponent<AwcSearchElement, MdSearchEvents, Components.AwcSearch> = /*@__PURE__*/ createComponent<AwcSearchElement, MdSearchEvents, Components.AwcSearch>({
+    tagName: 'awc-search',
     properties: {
         variant: 'variant',
         layout: 'layout',
@@ -1535,14 +1535,14 @@ export const MdSearch: StencilReactComponent<MdSearchElement, MdSearchEvents, Co
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdSearch as StencilReactComponent<MdSearchElement, MdSearchEvents, Components.MdSearch>,
+    clientModule: clientComponents.MdSearch as StencilReactComponent<AwcSearchElement, MdSearchEvents, Components.AwcSearch>,
     serializeShadowRoot
 });
 
-export type MdSegmentedButtonEvents = { onMdSegmentClick: EventName<MdSegmentedButtonCustomEvent<{ value: string; selected: boolean }>> };
+export type MdSegmentedButtonEvents = { onMdSegmentClick: EventName<AwcSegmentedButtonCustomEvent<{ value: string; selected: boolean }>> };
 
-export const MdSegmentedButton: StencilReactComponent<MdSegmentedButtonElement, MdSegmentedButtonEvents, Components.MdSegmentedButton> = /*@__PURE__*/ createComponent<MdSegmentedButtonElement, MdSegmentedButtonEvents, Components.MdSegmentedButton>({
-    tagName: 'md-segmented-button',
+export const MdSegmentedButton: StencilReactComponent<AwcSegmentedButtonElement, MdSegmentedButtonEvents, Components.AwcSegmentedButton> = /*@__PURE__*/ createComponent<AwcSegmentedButtonElement, MdSegmentedButtonEvents, Components.AwcSegmentedButton>({
+    tagName: 'awc-segmented-button',
     properties: {
         value: 'value',
         selected: 'selected',
@@ -1560,33 +1560,33 @@ export const MdSegmentedButton: StencilReactComponent<MdSegmentedButtonElement, 
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdSegmentedButton as StencilReactComponent<MdSegmentedButtonElement, MdSegmentedButtonEvents, Components.MdSegmentedButton>,
+    clientModule: clientComponents.MdSegmentedButton as StencilReactComponent<AwcSegmentedButtonElement, MdSegmentedButtonEvents, Components.AwcSegmentedButton>,
     serializeShadowRoot
 });
 
-export type MdSegmentedButtonSetEvents = { onMdChange: EventName<MdSegmentedButtonSetCustomEvent<string[]>> };
+export type MdSegmentedButtonSetEvents = { onMdChange: EventName<AwcSegmentedButtonSetCustomEvent<string[]>> };
 
-export const MdSegmentedButtonSet: StencilReactComponent<MdSegmentedButtonSetElement, MdSegmentedButtonSetEvents, Components.MdSegmentedButtonSet> = /*@__PURE__*/ createComponent<MdSegmentedButtonSetElement, MdSegmentedButtonSetEvents, Components.MdSegmentedButtonSet>({
-    tagName: 'md-segmented-button-set',
+export const MdSegmentedButtonSet: StencilReactComponent<AwcSegmentedButtonSetElement, MdSegmentedButtonSetEvents, Components.AwcSegmentedButtonSet> = /*@__PURE__*/ createComponent<AwcSegmentedButtonSetElement, MdSegmentedButtonSetEvents, Components.AwcSegmentedButtonSet>({
+    tagName: 'awc-segmented-button-set',
     properties: {
         multiselect: 'multiselect',
         density: 'density',
         value: 'value'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdSegmentedButtonSet as StencilReactComponent<MdSegmentedButtonSetElement, MdSegmentedButtonSetEvents, Components.MdSegmentedButtonSet>,
+    clientModule: clientComponents.MdSegmentedButtonSet as StencilReactComponent<AwcSegmentedButtonSetElement, MdSegmentedButtonSetEvents, Components.AwcSegmentedButtonSet>,
     serializeShadowRoot
 });
 
 export type MdSelectEvents = {
-    onMdChange: EventName<MdSelectCustomEvent<string>>,
-    onMdOpen: EventName<MdSelectCustomEvent<void>>,
-    onMdClose: EventName<MdSelectCustomEvent<void>>,
-    onMdValidityChange: EventName<MdSelectCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
+    onMdChange: EventName<AwcSelectCustomEvent<string>>,
+    onMdOpen: EventName<AwcSelectCustomEvent<void>>,
+    onMdClose: EventName<AwcSelectCustomEvent<void>>,
+    onMdValidityChange: EventName<AwcSelectCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
 };
 
-export const MdSelect: StencilReactComponent<MdSelectElement, MdSelectEvents, Components.MdSelect> = /*@__PURE__*/ createComponent<MdSelectElement, MdSelectEvents, Components.MdSelect>({
-    tagName: 'md-select',
+export const MdSelect: StencilReactComponent<AwcSelectElement, MdSelectEvents, Components.AwcSelect> = /*@__PURE__*/ createComponent<AwcSelectElement, MdSelectEvents, Components.AwcSelect>({
+    tagName: 'awc-select',
     properties: {
         valueMissingLabel: 'value-missing-label',
         reserveSupportingSpace: 'reserve-supporting-space',
@@ -1624,14 +1624,14 @@ export const MdSelect: StencilReactComponent<MdSelectElement, MdSelectEvents, Co
         open: 'open'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdSelect as StencilReactComponent<MdSelectElement, MdSelectEvents, Components.MdSelect>,
+    clientModule: clientComponents.MdSelect as StencilReactComponent<AwcSelectElement, MdSelectEvents, Components.AwcSelect>,
     serializeShadowRoot
 });
 
-export type MdSelectOptionEvents = { onMdSelectOptionChange: EventName<MdSelectOptionCustomEvent<void>> };
+export type MdSelectOptionEvents = { onMdSelectOptionChange: EventName<AwcSelectOptionCustomEvent<void>> };
 
-export const MdSelectOption: StencilReactComponent<MdSelectOptionElement, MdSelectOptionEvents, Components.MdSelectOption> = /*@__PURE__*/ createComponent<MdSelectOptionElement, MdSelectOptionEvents, Components.MdSelectOption>({
-    tagName: 'md-select-option',
+export const MdSelectOption: StencilReactComponent<AwcSelectOptionElement, MdSelectOptionEvents, Components.AwcSelectOption> = /*@__PURE__*/ createComponent<AwcSelectOptionElement, MdSelectOptionEvents, Components.AwcSelectOption>({
+    tagName: 'awc-select-option',
     properties: {
         value: 'value',
         label: 'label',
@@ -1642,19 +1642,19 @@ export const MdSelectOption: StencilReactComponent<MdSelectOptionElement, MdSele
         supportingText: 'supporting-text'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdSelectOption as StencilReactComponent<MdSelectOptionElement, MdSelectOptionEvents, Components.MdSelectOption>,
+    clientModule: clientComponents.MdSelectOption as StencilReactComponent<AwcSelectOptionElement, MdSelectOptionEvents, Components.AwcSelectOption>,
     serializeShadowRoot
 });
 
 export type MdSideSheetEvents = {
-    onMdOpen: EventName<MdSideSheetCustomEvent<void>>,
-    onMdClose: EventName<MdSideSheetCustomEvent<void>>,
-    onMdCancel: EventName<MdSideSheetCustomEvent<void>>,
-    onMdBack: EventName<MdSideSheetCustomEvent<void>>
+    onMdOpen: EventName<AwcSideSheetCustomEvent<void>>,
+    onMdClose: EventName<AwcSideSheetCustomEvent<void>>,
+    onMdCancel: EventName<AwcSideSheetCustomEvent<void>>,
+    onMdBack: EventName<AwcSideSheetCustomEvent<void>>
 };
 
-export const MdSideSheet: StencilReactComponent<MdSideSheetElement, MdSideSheetEvents, Components.MdSideSheet> = /*@__PURE__*/ createComponent<MdSideSheetElement, MdSideSheetEvents, Components.MdSideSheet>({
-    tagName: 'md-side-sheet',
+export const MdSideSheet: StencilReactComponent<AwcSideSheetElement, MdSideSheetEvents, Components.AwcSideSheet> = /*@__PURE__*/ createComponent<AwcSideSheetElement, MdSideSheetEvents, Components.AwcSideSheet>({
+    tagName: 'awc-side-sheet',
     properties: {
         open: 'open',
         variant: 'variant',
@@ -1670,14 +1670,14 @@ export const MdSideSheet: StencilReactComponent<MdSideSheetElement, MdSideSheetE
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdSideSheet as StencilReactComponent<MdSideSheetElement, MdSideSheetEvents, Components.MdSideSheet>,
+    clientModule: clientComponents.MdSideSheet as StencilReactComponent<AwcSideSheetElement, MdSideSheetEvents, Components.AwcSideSheet>,
     serializeShadowRoot
 });
 
 export type MdSkeletonEvents = NonNullable<unknown>;
 
-export const MdSkeleton: StencilReactComponent<MdSkeletonElement, MdSkeletonEvents, Components.MdSkeleton> = /*@__PURE__*/ createComponent<MdSkeletonElement, MdSkeletonEvents, Components.MdSkeleton>({
-    tagName: 'md-skeleton',
+export const MdSkeleton: StencilReactComponent<AwcSkeletonElement, MdSkeletonEvents, Components.AwcSkeleton> = /*@__PURE__*/ createComponent<AwcSkeletonElement, MdSkeletonEvents, Components.AwcSkeleton>({
+    tagName: 'awc-skeleton',
     properties: {
         variant: 'variant',
         animation: 'animation',
@@ -1691,21 +1691,21 @@ export const MdSkeleton: StencilReactComponent<MdSkeletonElement, MdSkeletonEven
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdSkeleton as StencilReactComponent<MdSkeletonElement, MdSkeletonEvents, Components.MdSkeleton>,
+    clientModule: clientComponents.MdSkeleton as StencilReactComponent<AwcSkeletonElement, MdSkeletonEvents, Components.AwcSkeleton>,
     serializeShadowRoot
 });
 
 export type MdSliderEvents = {
-    onMdInput: EventName<MdSliderCustomEvent<MdSliderValueDetail>>,
-    onMdChange: EventName<MdSliderCustomEvent<MdSliderValueDetail>>,
-    onMdFocus: EventName<MdSliderCustomEvent<MdSliderThumbDetail>>,
-    onMdBlur: EventName<MdSliderCustomEvent<MdSliderThumbDetail>>,
-    onMdDragStart: EventName<MdSliderCustomEvent<MdSliderDragDetail>>,
-    onMdDragEnd: EventName<MdSliderCustomEvent<MdSliderDragDetail>>
+    onMdInput: EventName<AwcSliderCustomEvent<MdSliderValueDetail>>,
+    onMdChange: EventName<AwcSliderCustomEvent<MdSliderValueDetail>>,
+    onMdFocus: EventName<AwcSliderCustomEvent<MdSliderThumbDetail>>,
+    onMdBlur: EventName<AwcSliderCustomEvent<MdSliderThumbDetail>>,
+    onMdDragStart: EventName<AwcSliderCustomEvent<MdSliderDragDetail>>,
+    onMdDragEnd: EventName<AwcSliderCustomEvent<MdSliderDragDetail>>
 };
 
-export const MdSlider: StencilReactComponent<MdSliderElement, MdSliderEvents, Components.MdSlider> = /*@__PURE__*/ createComponent<MdSliderElement, MdSliderEvents, Components.MdSlider>({
-    tagName: 'md-slider',
+export const MdSlider: StencilReactComponent<AwcSliderElement, MdSliderEvents, Components.AwcSlider> = /*@__PURE__*/ createComponent<AwcSliderElement, MdSliderEvents, Components.AwcSlider>({
+    tagName: 'awc-slider',
     properties: {
         min: 'min',
         max: 'max',
@@ -1737,18 +1737,18 @@ export const MdSlider: StencilReactComponent<MdSliderElement, MdSliderEvents, Co
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdSlider as StencilReactComponent<MdSliderElement, MdSliderEvents, Components.MdSlider>,
+    clientModule: clientComponents.MdSlider as StencilReactComponent<AwcSliderElement, MdSliderEvents, Components.AwcSlider>,
     serializeShadowRoot
 });
 
 export type MdSnackbarEvents = {
-    onMdOpen: EventName<MdSnackbarCustomEvent<void>>,
-    onMdClose: EventName<MdSnackbarCustomEvent<{ reason: 'auto' | 'action' | 'close' }>>,
-    onMdAction: EventName<MdSnackbarCustomEvent<void>>
+    onMdOpen: EventName<AwcSnackbarCustomEvent<void>>,
+    onMdClose: EventName<AwcSnackbarCustomEvent<{ reason: 'auto' | 'action' | 'close' }>>,
+    onMdAction: EventName<AwcSnackbarCustomEvent<void>>
 };
 
-export const MdSnackbar: StencilReactComponent<MdSnackbarElement, MdSnackbarEvents, Components.MdSnackbar> = /*@__PURE__*/ createComponent<MdSnackbarElement, MdSnackbarEvents, Components.MdSnackbar>({
-    tagName: 'md-snackbar',
+export const MdSnackbar: StencilReactComponent<AwcSnackbarElement, MdSnackbarEvents, Components.AwcSnackbar> = /*@__PURE__*/ createComponent<AwcSnackbarElement, MdSnackbarEvents, Components.AwcSnackbar>({
+    tagName: 'awc-snackbar',
     properties: {
         open: 'open',
         message: 'message',
@@ -1763,17 +1763,17 @@ export const MdSnackbar: StencilReactComponent<MdSnackbarElement, MdSnackbarEven
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdSnackbar as StencilReactComponent<MdSnackbarElement, MdSnackbarEvents, Components.MdSnackbar>,
+    clientModule: clientComponents.MdSnackbar as StencilReactComponent<AwcSnackbarElement, MdSnackbarEvents, Components.AwcSnackbar>,
     serializeShadowRoot
 });
 
 export type MdSparklineEvents = {
-    onMdSparkClick: EventName<MdSparklineCustomEvent<{ dataIndex: number; value: number | null }>>,
-    onMdReady: EventName<MdSparklineCustomEvent<void>>
+    onMdSparkClick: EventName<AwcSparklineCustomEvent<{ dataIndex: number; value: number | null }>>,
+    onMdReady: EventName<AwcSparklineCustomEvent<void>>
 };
 
-export const MdSparkline: StencilReactComponent<MdSparklineElement, MdSparklineEvents, Components.MdSparkline> = /*@__PURE__*/ createComponent<MdSparklineElement, MdSparklineEvents, Components.MdSparkline>({
-    tagName: 'md-sparkline',
+export const MdSparkline: StencilReactComponent<AwcSparklineElement, MdSparklineEvents, Components.AwcSparkline> = /*@__PURE__*/ createComponent<AwcSparklineElement, MdSparklineEvents, Components.AwcSparkline>({
+    tagName: 'awc-sparkline',
     properties: {
         variant: 'variant',
         color: 'color',
@@ -1790,30 +1790,30 @@ export const MdSparkline: StencilReactComponent<MdSparklineElement, MdSparklineE
         barWidth: 'bar-width'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdSparkline as StencilReactComponent<MdSparklineElement, MdSparklineEvents, Components.MdSparkline>,
+    clientModule: clientComponents.MdSparkline as StencilReactComponent<AwcSparklineElement, MdSparklineEvents, Components.AwcSparkline>,
     serializeShadowRoot
 });
 
 export type MdSparklinePointEvents = NonNullable<unknown>;
 
-export const MdSparklinePoint: StencilReactComponent<MdSparklinePointElement, MdSparklinePointEvents, Components.MdSparklinePoint> = /*@__PURE__*/ createComponent<MdSparklinePointElement, MdSparklinePointEvents, Components.MdSparklinePoint>({
-    tagName: 'md-sparkline-point',
+export const MdSparklinePoint: StencilReactComponent<AwcSparklinePointElement, MdSparklinePointEvents, Components.AwcSparklinePoint> = /*@__PURE__*/ createComponent<AwcSparklinePointElement, MdSparklinePointEvents, Components.AwcSparklinePoint>({
+    tagName: 'awc-sparkline-point',
     properties: {
         value: 'value',
         label: 'label'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdSparklinePoint as StencilReactComponent<MdSparklinePointElement, MdSparklinePointEvents, Components.MdSparklinePoint>,
+    clientModule: clientComponents.MdSparklinePoint as StencilReactComponent<AwcSparklinePointElement, MdSparklinePointEvents, Components.AwcSparklinePoint>,
     serializeShadowRoot
 });
 
 export type MdSplitButtonEvents = {
-    onMdLeadingClick: EventName<MdSplitButtonCustomEvent<void>>,
-    onMdTrailingClick: EventName<MdSplitButtonCustomEvent<{ checked: boolean }>>
+    onMdLeadingClick: EventName<AwcSplitButtonCustomEvent<void>>,
+    onMdTrailingClick: EventName<AwcSplitButtonCustomEvent<{ checked: boolean }>>
 };
 
-export const MdSplitButton: StencilReactComponent<MdSplitButtonElement, MdSplitButtonEvents, Components.MdSplitButton> = /*@__PURE__*/ createComponent<MdSplitButtonElement, MdSplitButtonEvents, Components.MdSplitButton>({
-    tagName: 'md-split-button',
+export const MdSplitButton: StencilReactComponent<AwcSplitButtonElement, MdSplitButtonEvents, Components.AwcSplitButton> = /*@__PURE__*/ createComponent<AwcSplitButtonElement, MdSplitButtonEvents, Components.AwcSplitButton>({
+    tagName: 'awc-split-button',
     properties: {
         variant: 'variant',
         size: 'size',
@@ -1831,14 +1831,14 @@ export const MdSplitButton: StencilReactComponent<MdSplitButtonElement, MdSplitB
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdSplitButton as StencilReactComponent<MdSplitButtonElement, MdSplitButtonEvents, Components.MdSplitButton>,
+    clientModule: clientComponents.MdSplitButton as StencilReactComponent<AwcSplitButtonElement, MdSplitButtonEvents, Components.AwcSplitButton>,
     serializeShadowRoot
 });
 
 export type MdStatusDotEvents = NonNullable<unknown>;
 
-export const MdStatusDot: StencilReactComponent<MdStatusDotElement, MdStatusDotEvents, Components.MdStatusDot> = /*@__PURE__*/ createComponent<MdStatusDotElement, MdStatusDotEvents, Components.MdStatusDot>({
-    tagName: 'md-status-dot',
+export const MdStatusDot: StencilReactComponent<AwcStatusDotElement, MdStatusDotEvents, Components.AwcStatusDot> = /*@__PURE__*/ createComponent<AwcStatusDotElement, MdStatusDotEvents, Components.AwcStatusDot>({
+    tagName: 'awc-status-dot',
     properties: {
         state: 'state',
         size: 'size',
@@ -1849,18 +1849,18 @@ export const MdStatusDot: StencilReactComponent<MdStatusDotElement, MdStatusDotE
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdStatusDot as StencilReactComponent<MdStatusDotElement, MdStatusDotEvents, Components.MdStatusDot>,
+    clientModule: clientComponents.MdStatusDot as StencilReactComponent<AwcStatusDotElement, MdStatusDotEvents, Components.AwcStatusDot>,
     serializeShadowRoot
 });
 
 export type MdStepEvents = {
-    onMdStepClick: EventName<MdStepCustomEvent<{ index: number }>>,
-    onMdStepNext: EventName<MdStepCustomEvent<{ index: number }>>,
-    onMdStepBack: EventName<MdStepCustomEvent<{ index: number }>>
+    onMdStepClick: EventName<AwcStepCustomEvent<{ index: number }>>,
+    onMdStepNext: EventName<AwcStepCustomEvent<{ index: number }>>,
+    onMdStepBack: EventName<AwcStepCustomEvent<{ index: number }>>
 };
 
-export const MdStep: StencilReactComponent<MdStepElement, MdStepEvents, Components.MdStep> = /*@__PURE__*/ createComponent<MdStepElement, MdStepEvents, Components.MdStep>({
-    tagName: 'md-step',
+export const MdStep: StencilReactComponent<AwcStepElement, MdStepEvents, Components.AwcStep> = /*@__PURE__*/ createComponent<AwcStepElement, MdStepEvents, Components.AwcStep>({
+    tagName: 'awc-step',
     properties: {
         value: 'value',
         label: 'label',
@@ -1880,18 +1880,18 @@ export const MdStep: StencilReactComponent<MdStepElement, MdStepEvents, Componen
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdStep as StencilReactComponent<MdStepElement, MdStepEvents, Components.MdStep>,
+    clientModule: clientComponents.MdStep as StencilReactComponent<AwcStepElement, MdStepEvents, Components.AwcStep>,
     serializeShadowRoot
 });
 
 export type MdStepperEvents = {
-    onMdBeforeChange: EventName<MdStepperCustomEvent<{ index: number; previous: number }>>,
-    onMdStepChange: EventName<MdStepperCustomEvent<{ index: number; previous: number }>>,
-    onMdComplete: EventName<MdStepperCustomEvent<void>>
+    onMdBeforeChange: EventName<AwcStepperCustomEvent<{ index: number; previous: number }>>,
+    onMdStepChange: EventName<AwcStepperCustomEvent<{ index: number; previous: number }>>,
+    onMdComplete: EventName<AwcStepperCustomEvent<void>>
 };
 
-export const MdStepper: StencilReactComponent<MdStepperElement, MdStepperEvents, Components.MdStepper> = /*@__PURE__*/ createComponent<MdStepperElement, MdStepperEvents, Components.MdStepper>({
-    tagName: 'md-stepper',
+export const MdStepper: StencilReactComponent<AwcStepperElement, MdStepperEvents, Components.AwcStepper> = /*@__PURE__*/ createComponent<AwcStepperElement, MdStepperEvents, Components.AwcStepper>({
+    tagName: 'awc-stepper',
     properties: {
         orientation: 'orientation',
         indicator: 'indicator',
@@ -1918,14 +1918,14 @@ export const MdStepper: StencilReactComponent<MdStepperElement, MdStepperEvents,
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdStepper as StencilReactComponent<MdStepperElement, MdStepperEvents, Components.MdStepper>,
+    clientModule: clientComponents.MdStepper as StencilReactComponent<AwcStepperElement, MdStepperEvents, Components.AwcStepper>,
     serializeShadowRoot
 });
 
-export type MdSubMenuItemEvents = { onMdClick: EventName<MdSubMenuItemCustomEvent<void>> };
+export type MdSubMenuItemEvents = { onMdClick: EventName<AwcSubMenuItemCustomEvent<void>> };
 
-export const MdSubMenuItem: StencilReactComponent<MdSubMenuItemElement, MdSubMenuItemEvents, Components.MdSubMenuItem> = /*@__PURE__*/ createComponent<MdSubMenuItemElement, MdSubMenuItemEvents, Components.MdSubMenuItem>({
-    tagName: 'md-sub-menu-item',
+export const MdSubMenuItem: StencilReactComponent<AwcSubMenuItemElement, MdSubMenuItemEvents, Components.AwcSubMenuItem> = /*@__PURE__*/ createComponent<AwcSubMenuItemElement, MdSubMenuItemEvents, Components.AwcSubMenuItem>({
+    tagName: 'awc-sub-menu-item',
     properties: {
         headline: 'headline',
         supportingText: 'supporting-text',
@@ -1938,18 +1938,18 @@ export const MdSubMenuItem: StencilReactComponent<MdSubMenuItemElement, MdSubMen
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdSubMenuItem as StencilReactComponent<MdSubMenuItemElement, MdSubMenuItemEvents, Components.MdSubMenuItem>,
+    clientModule: clientComponents.MdSubMenuItem as StencilReactComponent<AwcSubMenuItemElement, MdSubMenuItemEvents, Components.AwcSubMenuItem>,
     serializeShadowRoot
 });
 
 export type MdSwitchEvents = {
-    onMdInput: EventName<MdSwitchCustomEvent<{ selected: boolean }>>,
-    onMdChange: EventName<MdSwitchCustomEvent<{ selected: boolean }>>,
-    onMdValidityChange: EventName<MdSwitchCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
+    onMdInput: EventName<AwcSwitchCustomEvent<{ selected: boolean }>>,
+    onMdChange: EventName<AwcSwitchCustomEvent<{ selected: boolean }>>,
+    onMdValidityChange: EventName<AwcSwitchCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
 };
 
-export const MdSwitch: StencilReactComponent<MdSwitchElement, MdSwitchEvents, Components.MdSwitch> = /*@__PURE__*/ createComponent<MdSwitchElement, MdSwitchEvents, Components.MdSwitch>({
-    tagName: 'md-switch',
+export const MdSwitch: StencilReactComponent<AwcSwitchElement, MdSwitchEvents, Components.AwcSwitch> = /*@__PURE__*/ createComponent<AwcSwitchElement, MdSwitchEvents, Components.AwcSwitch>({
+    tagName: 'awc-switch',
     properties: {
         valueMissingLabel: 'value-missing-label',
         selected: 'selected',
@@ -1965,14 +1965,14 @@ export const MdSwitch: StencilReactComponent<MdSwitchElement, MdSwitchEvents, Co
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdSwitch as StencilReactComponent<MdSwitchElement, MdSwitchEvents, Components.MdSwitch>,
+    clientModule: clientComponents.MdSwitch as StencilReactComponent<AwcSwitchElement, MdSwitchEvents, Components.AwcSwitch>,
     serializeShadowRoot
 });
 
-export type MdTabEvents = { onMdTabClick: EventName<MdTabCustomEvent<void>> };
+export type MdTabEvents = { onMdTabClick: EventName<AwcTabCustomEvent<void>> };
 
-export const MdTab: StencilReactComponent<MdTabElement, MdTabEvents, Components.MdTab> = /*@__PURE__*/ createComponent<MdTabElement, MdTabEvents, Components.MdTab>({
-    tagName: 'md-tab',
+export const MdTab: StencilReactComponent<AwcTabElement, MdTabEvents, Components.AwcTab> = /*@__PURE__*/ createComponent<AwcTabElement, MdTabEvents, Components.AwcTab>({
+    tagName: 'awc-tab',
     properties: {
         label: 'label',
         icon: 'icon',
@@ -1985,43 +1985,43 @@ export const MdTab: StencilReactComponent<MdTabElement, MdTabEvents, Components.
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdTab as StencilReactComponent<MdTabElement, MdTabEvents, Components.MdTab>,
+    clientModule: clientComponents.MdTab as StencilReactComponent<AwcTabElement, MdTabEvents, Components.AwcTab>,
     serializeShadowRoot
 });
 
 export type MdTabPanelEvents = NonNullable<unknown>;
 
-export const MdTabPanel: StencilReactComponent<MdTabPanelElement, MdTabPanelEvents, Components.MdTabPanel> = /*@__PURE__*/ createComponent<MdTabPanelElement, MdTabPanelEvents, Components.MdTabPanel>({
-    tagName: 'md-tab-panel',
+export const MdTabPanel: StencilReactComponent<AwcTabPanelElement, MdTabPanelEvents, Components.AwcTabPanel> = /*@__PURE__*/ createComponent<AwcTabPanelElement, MdTabPanelEvents, Components.AwcTabPanel>({
+    tagName: 'awc-tab-panel',
     properties: { active: 'active' },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdTabPanel as StencilReactComponent<MdTabPanelElement, MdTabPanelEvents, Components.MdTabPanel>,
+    clientModule: clientComponents.MdTabPanel as StencilReactComponent<AwcTabPanelElement, MdTabPanelEvents, Components.AwcTabPanel>,
     serializeShadowRoot
 });
 
 export type MdTabPanelsEvents = NonNullable<unknown>;
 
-export const MdTabPanels: StencilReactComponent<MdTabPanelsElement, MdTabPanelsEvents, Components.MdTabPanels> = /*@__PURE__*/ createComponent<MdTabPanelsElement, MdTabPanelsEvents, Components.MdTabPanels>({
-    tagName: 'md-tab-panels',
+export const MdTabPanels: StencilReactComponent<AwcTabPanelsElement, MdTabPanelsEvents, Components.AwcTabPanels> = /*@__PURE__*/ createComponent<AwcTabPanelsElement, MdTabPanelsEvents, Components.AwcTabPanels>({
+    tagName: 'awc-tab-panels',
     properties: {
         for: 'for',
         sizing: 'sizing'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdTabPanels as StencilReactComponent<MdTabPanelsElement, MdTabPanelsEvents, Components.MdTabPanels>,
+    clientModule: clientComponents.MdTabPanels as StencilReactComponent<AwcTabPanelsElement, MdTabPanelsEvents, Components.AwcTabPanels>,
     serializeShadowRoot
 });
 
 export type MdTableEvents = {
-    onMdSortChange: EventName<MdTableCustomEvent<MdTableSortState>>,
-    onMdSelectionChange: EventName<MdTableCustomEvent<MdTableSelectionState>>,
-    onMdPinChange: EventName<MdTableCustomEvent<{ column: number; side: 'start' | 'end' | null }>>,
-    onMdColumnVisibilityChange: EventName<MdTableCustomEvent<{ column: number; visible: boolean; hidden: number[] }>>,
-    onMdScroll: EventName<MdTableCustomEvent<{ scrollLeft: number; scrollTop: number }>>
+    onMdSortChange: EventName<AwcTableCustomEvent<MdTableSortState>>,
+    onMdSelectionChange: EventName<AwcTableCustomEvent<MdTableSelectionState>>,
+    onMdPinChange: EventName<AwcTableCustomEvent<{ column: number; side: 'start' | 'end' | null }>>,
+    onMdColumnVisibilityChange: EventName<AwcTableCustomEvent<{ column: number; visible: boolean; hidden: number[] }>>,
+    onMdScroll: EventName<AwcTableCustomEvent<{ scrollLeft: number; scrollTop: number }>>
 };
 
-export const MdTable: StencilReactComponent<MdTableElement, MdTableEvents, Components.MdTable> = /*@__PURE__*/ createComponent<MdTableElement, MdTableEvents, Components.MdTable>({
-    tagName: 'md-table',
+export const MdTable: StencilReactComponent<AwcTableElement, MdTableEvents, Components.AwcTable> = /*@__PURE__*/ createComponent<AwcTableElement, MdTableEvents, Components.AwcTable>({
+    tagName: 'awc-table',
     properties: {
         density: 'density',
         columnTemplate: 'column-template',
@@ -2052,24 +2052,24 @@ export const MdTable: StencilReactComponent<MdTableElement, MdTableEvents, Compo
         rowCount: 'row-count'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdTable as StencilReactComponent<MdTableElement, MdTableEvents, Components.MdTable>,
+    clientModule: clientComponents.MdTable as StencilReactComponent<AwcTableElement, MdTableEvents, Components.AwcTable>,
     serializeShadowRoot
 });
 
 export type MdTableBodyEvents = NonNullable<unknown>;
 
-export const MdTableBody: StencilReactComponent<MdTableBodyElement, MdTableBodyEvents, Components.MdTableBody> = /*@__PURE__*/ createComponent<MdTableBodyElement, MdTableBodyEvents, Components.MdTableBody>({
-    tagName: 'md-table-body',
+export const MdTableBody: StencilReactComponent<AwcTableBodyElement, MdTableBodyEvents, Components.AwcTableBody> = /*@__PURE__*/ createComponent<AwcTableBodyElement, MdTableBodyEvents, Components.AwcTableBody>({
+    tagName: 'awc-table-body',
     properties: { presentational: 'presentational' },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdTableBody as StencilReactComponent<MdTableBodyElement, MdTableBodyEvents, Components.MdTableBody>,
+    clientModule: clientComponents.MdTableBody as StencilReactComponent<AwcTableBodyElement, MdTableBodyEvents, Components.AwcTableBody>,
     serializeShadowRoot
 });
 
 export type MdTableCellEvents = NonNullable<unknown>;
 
-export const MdTableCell: StencilReactComponent<MdTableCellElement, MdTableCellEvents, Components.MdTableCell> = /*@__PURE__*/ createComponent<MdTableCellElement, MdTableCellEvents, Components.MdTableCell>({
-    tagName: 'md-table-cell',
+export const MdTableCell: StencilReactComponent<AwcTableCellElement, MdTableCellEvents, Components.AwcTableCell> = /*@__PURE__*/ createComponent<AwcTableCellElement, MdTableCellEvents, Components.AwcTableCell>({
+    tagName: 'awc-table-cell',
     properties: {
         align: 'align',
         numeric: 'numeric',
@@ -2086,14 +2086,14 @@ export const MdTableCell: StencilReactComponent<MdTableCellElement, MdTableCellE
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdTableCell as StencilReactComponent<MdTableCellElement, MdTableCellEvents, Components.MdTableCell>,
+    clientModule: clientComponents.MdTableCell as StencilReactComponent<AwcTableCellElement, MdTableCellEvents, Components.AwcTableCell>,
     serializeShadowRoot
 });
 
 export type MdTableContainerEvents = NonNullable<unknown>;
 
-export const MdTableContainer: StencilReactComponent<MdTableContainerElement, MdTableContainerEvents, Components.MdTableContainer> = /*@__PURE__*/ createComponent<MdTableContainerElement, MdTableContainerEvents, Components.MdTableContainer>({
-    tagName: 'md-table-container',
+export const MdTableContainer: StencilReactComponent<AwcTableContainerElement, MdTableContainerEvents, Components.AwcTableContainer> = /*@__PURE__*/ createComponent<AwcTableContainerElement, MdTableContainerEvents, Components.AwcTableContainer>({
+    tagName: 'awc-table-container',
     properties: {
         variant: 'variant',
         shape: 'shape',
@@ -2103,50 +2103,50 @@ export const MdTableContainer: StencilReactComponent<MdTableContainerElement, Md
         elevation: 'elevation'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdTableContainer as StencilReactComponent<MdTableContainerElement, MdTableContainerEvents, Components.MdTableContainer>,
+    clientModule: clientComponents.MdTableContainer as StencilReactComponent<AwcTableContainerElement, MdTableContainerEvents, Components.AwcTableContainer>,
     serializeShadowRoot
 });
 
 export type MdTableExpandToggleEvents = NonNullable<unknown>;
 
-export const MdTableExpandToggle: StencilReactComponent<MdTableExpandToggleElement, MdTableExpandToggleEvents, Components.MdTableExpandToggle> = /*@__PURE__*/ createComponent<MdTableExpandToggleElement, MdTableExpandToggleEvents, Components.MdTableExpandToggle>({
-    tagName: 'md-table-expand-toggle',
+export const MdTableExpandToggle: StencilReactComponent<AwcTableExpandToggleElement, MdTableExpandToggleEvents, Components.AwcTableExpandToggle> = /*@__PURE__*/ createComponent<AwcTableExpandToggleElement, MdTableExpandToggleEvents, Components.AwcTableExpandToggle>({
+    tagName: 'awc-table-expand-toggle',
     properties: {
         buttonLabel: 'button-label',
         icon: 'icon'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdTableExpandToggle as StencilReactComponent<MdTableExpandToggleElement, MdTableExpandToggleEvents, Components.MdTableExpandToggle>,
+    clientModule: clientComponents.MdTableExpandToggle as StencilReactComponent<AwcTableExpandToggleElement, MdTableExpandToggleEvents, Components.AwcTableExpandToggle>,
     serializeShadowRoot
 });
 
 export type MdTableFootEvents = NonNullable<unknown>;
 
-export const MdTableFoot: StencilReactComponent<MdTableFootElement, MdTableFootEvents, Components.MdTableFoot> = /*@__PURE__*/ createComponent<MdTableFootElement, MdTableFootEvents, Components.MdTableFoot>({
-    tagName: 'md-table-foot',
+export const MdTableFoot: StencilReactComponent<AwcTableFootElement, MdTableFootEvents, Components.AwcTableFoot> = /*@__PURE__*/ createComponent<AwcTableFootElement, MdTableFootEvents, Components.AwcTableFoot>({
+    tagName: 'awc-table-foot',
     properties: { presentational: 'presentational' },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdTableFoot as StencilReactComponent<MdTableFootElement, MdTableFootEvents, Components.MdTableFoot>,
+    clientModule: clientComponents.MdTableFoot as StencilReactComponent<AwcTableFootElement, MdTableFootEvents, Components.AwcTableFoot>,
     serializeShadowRoot
 });
 
 export type MdTableHeadEvents = NonNullable<unknown>;
 
-export const MdTableHead: StencilReactComponent<MdTableHeadElement, MdTableHeadEvents, Components.MdTableHead> = /*@__PURE__*/ createComponent<MdTableHeadElement, MdTableHeadEvents, Components.MdTableHead>({
-    tagName: 'md-table-head',
+export const MdTableHead: StencilReactComponent<AwcTableHeadElement, MdTableHeadEvents, Components.AwcTableHead> = /*@__PURE__*/ createComponent<AwcTableHeadElement, MdTableHeadEvents, Components.AwcTableHead>({
+    tagName: 'awc-table-head',
     properties: {},
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdTableHead as StencilReactComponent<MdTableHeadElement, MdTableHeadEvents, Components.MdTableHead>,
+    clientModule: clientComponents.MdTableHead as StencilReactComponent<AwcTableHeadElement, MdTableHeadEvents, Components.AwcTableHead>,
     serializeShadowRoot
 });
 
 export type MdTablePaginationEvents = {
-    onMdPageChange: EventName<MdTablePaginationCustomEvent<{ page: number }>>,
-    onMdRowsPerPageChange: EventName<MdTablePaginationCustomEvent<{ rowsPerPage: number }>>
+    onMdPageChange: EventName<AwcTablePaginationCustomEvent<{ page: number }>>,
+    onMdRowsPerPageChange: EventName<AwcTablePaginationCustomEvent<{ rowsPerPage: number }>>
 };
 
-export const MdTablePagination: StencilReactComponent<MdTablePaginationElement, MdTablePaginationEvents, Components.MdTablePagination> = /*@__PURE__*/ createComponent<MdTablePaginationElement, MdTablePaginationEvents, Components.MdTablePagination>({
-    tagName: 'md-table-pagination',
+export const MdTablePagination: StencilReactComponent<AwcTablePaginationElement, MdTablePaginationEvents, Components.AwcTablePagination> = /*@__PURE__*/ createComponent<AwcTablePaginationElement, MdTablePaginationEvents, Components.AwcTablePagination>({
+    tagName: 'awc-table-pagination',
     properties: {
         count: 'count',
         page: 'page',
@@ -2165,18 +2165,18 @@ export const MdTablePagination: StencilReactComponent<MdTablePaginationElement, 
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdTablePagination as StencilReactComponent<MdTablePaginationElement, MdTablePaginationEvents, Components.MdTablePagination>,
+    clientModule: clientComponents.MdTablePagination as StencilReactComponent<AwcTablePaginationElement, MdTablePaginationEvents, Components.AwcTablePagination>,
     serializeShadowRoot
 });
 
 export type MdTableRowEvents = {
-    onMdRowClick: EventName<MdTableRowCustomEvent<{ value: string; row: HTMLElement }>>,
-    onMdRowSelectionChange: EventName<MdTableRowCustomEvent<{ selected: boolean; value: string }>>,
-    onMdRowExpandedChange: EventName<MdTableRowCustomEvent<{ expanded: boolean }>>
+    onMdRowClick: EventName<AwcTableRowCustomEvent<{ value: string; row: HTMLElement }>>,
+    onMdRowSelectionChange: EventName<AwcTableRowCustomEvent<{ selected: boolean; value: string }>>,
+    onMdRowExpandedChange: EventName<AwcTableRowCustomEvent<{ expanded: boolean }>>
 };
 
-export const MdTableRow: StencilReactComponent<MdTableRowElement, MdTableRowEvents, Components.MdTableRow> = /*@__PURE__*/ createComponent<MdTableRowElement, MdTableRowEvents, Components.MdTableRow>({
-    tagName: 'md-table-row',
+export const MdTableRow: StencilReactComponent<AwcTableRowElement, MdTableRowEvents, Components.AwcTableRow> = /*@__PURE__*/ createComponent<AwcTableRowElement, MdTableRowEvents, Components.AwcTableRow>({
+    tagName: 'awc-table-row',
     properties: {
         rowgroup: 'rowgroup',
         selected: 'selected',
@@ -2189,14 +2189,14 @@ export const MdTableRow: StencilReactComponent<MdTableRowElement, MdTableRowEven
         highlight: 'highlight'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdTableRow as StencilReactComponent<MdTableRowElement, MdTableRowEvents, Components.MdTableRow>,
+    clientModule: clientComponents.MdTableRow as StencilReactComponent<AwcTableRowElement, MdTableRowEvents, Components.AwcTableRow>,
     serializeShadowRoot
 });
 
-export type MdTableSortLabelEvents = { onMdSortRequest: EventName<MdTableSortLabelCustomEvent<{ column: string; defaultOrder: 'asc' | 'desc' }>> };
+export type MdTableSortLabelEvents = { onMdSortRequest: EventName<AwcTableSortLabelCustomEvent<{ column: string; defaultOrder: 'asc' | 'desc' }>> };
 
-export const MdTableSortLabel: StencilReactComponent<MdTableSortLabelElement, MdTableSortLabelEvents, Components.MdTableSortLabel> = /*@__PURE__*/ createComponent<MdTableSortLabelElement, MdTableSortLabelEvents, Components.MdTableSortLabel>({
-    tagName: 'md-table-sort-label',
+export const MdTableSortLabel: StencilReactComponent<AwcTableSortLabelElement, MdTableSortLabelEvents, Components.AwcTableSortLabel> = /*@__PURE__*/ createComponent<AwcTableSortLabelElement, MdTableSortLabelEvents, Components.AwcTableSortLabel>({
+    tagName: 'awc-table-sort-label',
     properties: {
         column: 'column',
         disabled: 'disabled',
@@ -2211,14 +2211,14 @@ export const MdTableSortLabel: StencilReactComponent<MdTableSortLabelElement, Md
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdTableSortLabel as StencilReactComponent<MdTableSortLabelElement, MdTableSortLabelEvents, Components.MdTableSortLabel>,
+    clientModule: clientComponents.MdTableSortLabel as StencilReactComponent<AwcTableSortLabelElement, MdTableSortLabelEvents, Components.AwcTableSortLabel>,
     serializeShadowRoot
 });
 
 export type MdTableToolbarEvents = NonNullable<unknown>;
 
-export const MdTableToolbar: StencilReactComponent<MdTableToolbarElement, MdTableToolbarEvents, Components.MdTableToolbar> = /*@__PURE__*/ createComponent<MdTableToolbarElement, MdTableToolbarEvents, Components.MdTableToolbar>({
-    tagName: 'md-table-toolbar',
+export const MdTableToolbar: StencilReactComponent<AwcTableToolbarElement, MdTableToolbarEvents, Components.AwcTableToolbar> = /*@__PURE__*/ createComponent<AwcTableToolbarElement, MdTableToolbarEvents, Components.AwcTableToolbar>({
+    tagName: 'awc-table-toolbar',
     properties: {
         headline: 'headline',
         supportingText: 'supporting-text',
@@ -2229,14 +2229,14 @@ export const MdTableToolbar: StencilReactComponent<MdTableToolbarElement, MdTabl
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdTableToolbar as StencilReactComponent<MdTableToolbarElement, MdTableToolbarEvents, Components.MdTableToolbar>,
+    clientModule: clientComponents.MdTableToolbar as StencilReactComponent<AwcTableToolbarElement, MdTableToolbarEvents, Components.AwcTableToolbar>,
     serializeShadowRoot
 });
 
-export type MdTabsEvents = { onMdTabChange: EventName<MdTabsCustomEvent<{ index: number; previousIndex: number }>> };
+export type MdTabsEvents = { onMdTabChange: EventName<AwcTabsCustomEvent<{ index: number; previousIndex: number }>> };
 
-export const MdTabs: StencilReactComponent<MdTabsElement, MdTabsEvents, Components.MdTabs> = /*@__PURE__*/ createComponent<MdTabsElement, MdTabsEvents, Components.MdTabs>({
-    tagName: 'md-tabs',
+export const MdTabs: StencilReactComponent<AwcTabsElement, MdTabsEvents, Components.AwcTabs> = /*@__PURE__*/ createComponent<AwcTabsElement, MdTabsEvents, Components.AwcTabs>({
+    tagName: 'awc-tabs',
     properties: {
         activeTabIndex: 'active-tab-index',
         variant: 'variant',
@@ -2246,22 +2246,22 @@ export const MdTabs: StencilReactComponent<MdTabsElement, MdTabsEvents, Componen
         width: 'width'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdTabs as StencilReactComponent<MdTabsElement, MdTabsEvents, Components.MdTabs>,
+    clientModule: clientComponents.MdTabs as StencilReactComponent<AwcTabsElement, MdTabsEvents, Components.AwcTabs>,
     serializeShadowRoot
 });
 
 export type MdTextFieldEvents = {
-    onMdInput: EventName<MdTextFieldCustomEvent<string>>,
-    onMdChange: EventName<MdTextFieldCustomEvent<string>>,
-    onMdSearch: EventName<MdTextFieldCustomEvent<string>>,
-    onMdClear: EventName<MdTextFieldCustomEvent<void>>,
-    onMdPasswordToggle: EventName<MdTextFieldCustomEvent<{ visible: boolean }>>,
-    onMdSpeechResult: EventName<MdTextFieldCustomEvent<{ transcript: string; listening: boolean }>>,
-    onMdValidityChange: EventName<MdTextFieldCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
+    onMdInput: EventName<AwcTextFieldCustomEvent<string>>,
+    onMdChange: EventName<AwcTextFieldCustomEvent<string>>,
+    onMdSearch: EventName<AwcTextFieldCustomEvent<string>>,
+    onMdClear: EventName<AwcTextFieldCustomEvent<void>>,
+    onMdPasswordToggle: EventName<AwcTextFieldCustomEvent<{ visible: boolean }>>,
+    onMdSpeechResult: EventName<AwcTextFieldCustomEvent<{ transcript: string; listening: boolean }>>,
+    onMdValidityChange: EventName<AwcTextFieldCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
 };
 
-export const MdTextField: StencilReactComponent<MdTextFieldElement, MdTextFieldEvents, Components.MdTextField> = /*@__PURE__*/ createComponent<MdTextFieldElement, MdTextFieldEvents, Components.MdTextField>({
-    tagName: 'md-text-field',
+export const MdTextField: StencilReactComponent<AwcTextFieldElement, MdTextFieldEvents, Components.AwcTextField> = /*@__PURE__*/ createComponent<AwcTextFieldElement, MdTextFieldEvents, Components.AwcTextField>({
+    tagName: 'awc-text-field',
     properties: {
         reserveSupportingSpace: 'reserve-supporting-space',
         variant: 'variant',
@@ -2310,22 +2310,22 @@ export const MdTextField: StencilReactComponent<MdTextFieldElement, MdTextFieldE
         inputAriaAutocomplete: 'input-aria-autocomplete'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdTextField as StencilReactComponent<MdTextFieldElement, MdTextFieldEvents, Components.MdTextField>,
+    clientModule: clientComponents.MdTextField as StencilReactComponent<AwcTextFieldElement, MdTextFieldEvents, Components.AwcTextField>,
     serializeShadowRoot
 });
 
 export type MdTimePickerEvents = {
-    onMdChange: EventName<MdTimePickerCustomEvent<MdTimePickerChangeDetail>>,
-    onMdInput: EventName<MdTimePickerCustomEvent<MdTimePickerChangeDetail>>,
-    onMdOpen: EventName<MdTimePickerCustomEvent<void>>,
-    onMdClose: EventName<MdTimePickerCustomEvent<void>>,
-    onMdCancel: EventName<MdTimePickerCustomEvent<void>>,
-    onMdModeChange: EventName<MdTimePickerCustomEvent<MdTimePickerModeChangeDetail>>,
-    onMdValidityChange: EventName<MdTimePickerCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
+    onMdChange: EventName<AwcTimePickerCustomEvent<MdTimePickerChangeDetail>>,
+    onMdInput: EventName<AwcTimePickerCustomEvent<MdTimePickerChangeDetail>>,
+    onMdOpen: EventName<AwcTimePickerCustomEvent<void>>,
+    onMdClose: EventName<AwcTimePickerCustomEvent<void>>,
+    onMdCancel: EventName<AwcTimePickerCustomEvent<void>>,
+    onMdModeChange: EventName<AwcTimePickerCustomEvent<MdTimePickerModeChangeDetail>>,
+    onMdValidityChange: EventName<AwcTimePickerCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
 };
 
-export const MdTimePicker: StencilReactComponent<MdTimePickerElement, MdTimePickerEvents, Components.MdTimePicker> = /*@__PURE__*/ createComponent<MdTimePickerElement, MdTimePickerEvents, Components.MdTimePicker>({
-    tagName: 'md-time-picker',
+export const MdTimePicker: StencilReactComponent<AwcTimePickerElement, MdTimePickerEvents, Components.AwcTimePicker> = /*@__PURE__*/ createComponent<AwcTimePickerElement, MdTimePickerEvents, Components.AwcTimePicker>({
+    tagName: 'awc-time-picker',
     properties: {
         variant: 'variant',
         format: 'format',
@@ -2365,14 +2365,14 @@ export const MdTimePicker: StencilReactComponent<MdTimePickerElement, MdTimePick
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdTimePicker as StencilReactComponent<MdTimePickerElement, MdTimePickerEvents, Components.MdTimePicker>,
+    clientModule: clientComponents.MdTimePicker as StencilReactComponent<AwcTimePickerElement, MdTimePickerEvents, Components.AwcTimePicker>,
     serializeShadowRoot
 });
 
 export type MdToolbarEvents = NonNullable<unknown>;
 
-export const MdToolbar: StencilReactComponent<MdToolbarElement, MdToolbarEvents, Components.MdToolbar> = /*@__PURE__*/ createComponent<MdToolbarElement, MdToolbarEvents, Components.MdToolbar>({
-    tagName: 'md-toolbar',
+export const MdToolbar: StencilReactComponent<AwcToolbarElement, MdToolbarEvents, Components.AwcToolbar> = /*@__PURE__*/ createComponent<AwcToolbarElement, MdToolbarEvents, Components.AwcToolbar>({
+    tagName: 'awc-toolbar',
     properties: {
         variant: 'variant',
         color: 'color',
@@ -2384,17 +2384,17 @@ export const MdToolbar: StencilReactComponent<MdToolbarElement, MdToolbarEvents,
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdToolbar as StencilReactComponent<MdToolbarElement, MdToolbarEvents, Components.MdToolbar>,
+    clientModule: clientComponents.MdToolbar as StencilReactComponent<AwcToolbarElement, MdToolbarEvents, Components.AwcToolbar>,
     serializeShadowRoot
 });
 
 export type MdTooltipEvents = {
-    onMdOpen: EventName<MdTooltipCustomEvent<void>>,
-    onMdClose: EventName<MdTooltipCustomEvent<void>>
+    onMdOpen: EventName<AwcTooltipCustomEvent<void>>,
+    onMdClose: EventName<AwcTooltipCustomEvent<void>>
 };
 
-export const MdTooltip: StencilReactComponent<MdTooltipElement, MdTooltipEvents, Components.MdTooltip> = /*@__PURE__*/ createComponent<MdTooltipElement, MdTooltipEvents, Components.MdTooltip>({
-    tagName: 'md-tooltip',
+export const MdTooltip: StencilReactComponent<AwcTooltipElement, MdTooltipEvents, Components.AwcTooltip> = /*@__PURE__*/ createComponent<AwcTooltipElement, MdTooltipEvents, Components.AwcTooltip>({
+    tagName: 'awc-tooltip',
     properties: {
         anchor: 'anchor',
         text: 'text',
@@ -2411,17 +2411,17 @@ export const MdTooltip: StencilReactComponent<MdTooltipElement, MdTooltipEvents,
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdTooltip as StencilReactComponent<MdTooltipElement, MdTooltipEvents, Components.MdTooltip>,
+    clientModule: clientComponents.MdTooltip as StencilReactComponent<AwcTooltipElement, MdTooltipEvents, Components.AwcTooltip>,
     serializeShadowRoot
 });
 
 export type MdTransferListEvents = {
-    onMdChange: EventName<MdTransferListCustomEvent<string[]>>,
-    onMdMove: EventName<MdTransferListCustomEvent<{ direction: 'left' | 'right'; moved: string[]; target: string[]; }>>
+    onMdChange: EventName<AwcTransferListCustomEvent<string[]>>,
+    onMdMove: EventName<AwcTransferListCustomEvent<{ direction: 'left' | 'right'; moved: string[]; target: string[]; }>>
 };
 
-export const MdTransferList: StencilReactComponent<MdTransferListElement, MdTransferListEvents, Components.MdTransferList> = /*@__PURE__*/ createComponent<MdTransferListElement, MdTransferListEvents, Components.MdTransferList>({
-    tagName: 'md-transfer-list',
+export const MdTransferList: StencilReactComponent<AwcTransferListElement, MdTransferListEvents, Components.AwcTransferList> = /*@__PURE__*/ createComponent<AwcTransferListElement, MdTransferListEvents, Components.AwcTransferList>({
+    tagName: 'awc-transfer-list',
     properties: {
         items: 'items',
         sourceTitle: 'source-title',
@@ -2447,6 +2447,6 @@ export const MdTransferList: StencilReactComponent<MdTransferListElement, MdTran
         moveAllLeftLabel: 'move-all-left-label'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.MdTransferList as StencilReactComponent<MdTransferListElement, MdTransferListEvents, Components.MdTransferList>,
+    clientModule: clientComponents.MdTransferList as StencilReactComponent<AwcTransferListElement, MdTransferListEvents, Components.AwcTransferList>,
     serializeShadowRoot
 });

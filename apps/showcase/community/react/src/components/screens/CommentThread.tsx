@@ -163,7 +163,7 @@ export function CommentThread({
   /*
    * `mdInput` THROUGH A REF, NOT `onInput` AS A JSX PROP.
    *
-   * React's `onInput` binds the NATIVE input event, and `md-text-field` reports
+   * React's `onInput` binds the NATIVE input event, and `awc-text-field` reports
    * through a custom `mdInput` whose detail IS the bare string. The two never
    * meet: the draft stays empty, the Post button stays soft-disabled, and
    * nothing throws — the field simply does not work. The same mistake cost Lyra
@@ -206,7 +206,7 @@ export function CommentThread({
           An outlined field carries its label in the border notch and pads
           symmetrically.
         */}
-        <md-text-field
+        <awc-text-field
           ref={draftRef}
           variant="outlined"
           label={t('community.action.comment')}
@@ -215,7 +215,7 @@ export function CommentThread({
           rows={1}
           full-width
         />
-        <md-button
+        <awc-button
           variant="filled"
           icon="send"
           soft-disabled={draft.trim() === '' || undefined}
@@ -227,7 +227,7 @@ export function CommentThread({
           }}
         >
           {t('community.action.post')}
-        </md-button>
+        </awc-button>
       </div>
     </div>
   );

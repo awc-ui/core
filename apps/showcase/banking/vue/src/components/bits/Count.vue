@@ -1,7 +1,7 @@
 <!--
   A count, as a small chip.
 
-  NOT `md-badge`: a badge anchors against the nearest positioned ancestor and
+  NOT `awc-badge`: a badge anchors against the nearest positioned ancestor and
   is clipped by a card's own overflow. A chip takes its own space, which is
   what a count beside a panel title is.
 -->
@@ -15,5 +15,5 @@ const label = computed(() => t.value.formatNumber(props.value, { maximumFraction
 </script>
 
 <template>
-  <md-chip variant="assist" appearance="outlined" :color="color" :label="label"></md-chip>
+  <awc-chip variant="assist" appearance="outlined" :color="color" :label="label"></awc-chip>
 </template>

@@ -87,49 +87,49 @@ import { SnackbarComponent, type SnackbarMessage } from './snackbar.component';
       <div class="feed-layout">
         <div class="feed">
           <div class="discovery-tools">
-            <md-text-field [label]="copy.search" [value]="search" (mdInput)="onSearch($event)"
+            <awc-text-field [label]="copy.search" [value]="search" (mdInput)="onSearch($event)"
               ><span slot="leading-icon" class="material-symbols-outlined" aria-hidden="true"
                 >search</span
-              ></md-text-field
+              ></awc-text-field
             >
             <div class="discovery-tools__filters" role="group" [attr.aria-label]="copy.eyebrow">
-              <md-button
+              <awc-button
                 [variant]="filter === 'all' ? 'tonal' : 'text'"
                 size="sm"
                 icon="auto_awesome"
                 [attr.aria-pressed]="filter === 'all'"
                 (mdClick)="setFilter('all')"
-                >{{ copy.all }}</md-button
+                >{{ copy.all }}</awc-button
               >
-              <md-button
+              <awc-button
                 [variant]="filter === 'saved' ? 'tonal' : 'text'"
                 size="sm"
                 icon="bookmark"
                 [attr.aria-pressed]="filter === 'saved'"
                 (mdClick)="setFilter('saved')"
-                >{{ copy.second }}</md-button
+                >{{ copy.second }}</awc-button
               >
-              <md-button
+              <awc-button
                 [variant]="filter === 'carousel' ? 'tonal' : 'text'"
                 size="sm"
                 icon="view_carousel"
                 [attr.aria-pressed]="filter === 'carousel'"
                 (mdClick)="setFilter('carousel')"
-                >{{ copy.third }}</md-button
+                >{{ copy.third }}</awc-button
               >
             </div>
             <div class="discovery-tools__row">
               <p class="discovery-tools__count" role="status">
                 {{ discoveryCount(items.length, t.locale) }}
               </p>
-              <md-button
+              <awc-button
                 class="discovery-tools__reset"
                 size="sm"
                 variant="text"
                 icon="restart_alt"
                 [disabled]="!search && filter === 'all'"
                 (mdClick)="search = ''; setFilter('all')"
-                >{{ copy.clear }}</md-button
+                >{{ copy.clear }}</awc-button
               >
             </div>
           </div>
@@ -145,9 +145,9 @@ import { SnackbarComponent, type SnackbarMessage } from './snackbar.component';
 
           @if (shown < items.length) {
             <div class="feed__more">
-              <md-button variant="tonal" icon="expand_more" (mdClick)="showAll()">
+              <awc-button variant="tonal" icon="expand_more" (mdClick)="showAll()">
                 {{ t('social.action.viewAll') }}
-              </md-button>
+              </awc-button>
             </div>
           } @else {
             <div class="feed__end" [hidden]="items.length === 0">
@@ -164,12 +164,12 @@ import { SnackbarComponent, type SnackbarMessage } from './snackbar.component';
         <aside class="feed-aside">
           <awc-panel [title]="t('social.panel.suggested')">
             <awc-count actions [value]="suggestions.length" />
-            <!-- PLAIN ROWS, NOT md-list-item. Four text slots and a trailing
+            <!-- PLAIN ROWS, NOT awc-list-item. Four text slots and a trailing
                  action do not fit in a 340px aside. -->
             <div class="stack">
               @for (person of suggestions; track person.id) {
                 <div class="suggest-row">
-                  <awc-avatar [person]="person" size="small" />
+                  <awc-showcase-avatar [person]="person" size="small" />
                   <span class="suggest-row__text">
                     <a
                       class="suggest-row__name"
@@ -190,7 +190,7 @@ import { SnackbarComponent, type SnackbarMessage } from './snackbar.component';
         </aside>
       </div>
 
-      <awc-snackbar [message]="message" [onClose]="close" />
+      <awc-showcase-snackbar [message]="message" [onClose]="close" />
     </awc-screen>
   `,
 })

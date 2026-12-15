@@ -10,19 +10,19 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdChipCustomEvent } from "@awc-ui/core";
+import type { AwcChipCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdChip as MdChipElement, defineCustomElement as defineMdChip } from "@awc-ui/core/dist/components/md-chip.js";
+import { AwcChip as AwcChipElement, defineCustomElement as defineAwcChip } from "@awc-ui/core/dist/components/awc-chip.js";
 
 export type MdChipEvents = {
-    onMdClick: EventName<MdChipCustomEvent<void>>,
-    onMdSelect: EventName<MdChipCustomEvent<{ selected: boolean }>>,
-    onMdRemove: EventName<MdChipCustomEvent<void>>
+    onMdClick: EventName<AwcChipCustomEvent<void>>,
+    onMdSelect: EventName<AwcChipCustomEvent<{ selected: boolean }>>,
+    onMdRemove: EventName<AwcChipCustomEvent<void>>
 };
 
-export const MdChip: StencilReactComponent<MdChipElement, MdChipEvents, Components.MdChip> = /*@__PURE__*/ createComponent<MdChipElement, MdChipEvents, Components.MdChip>({
-    tagName: 'md-chip',
-    elementClass: MdChipElement,
+export const MdChip: StencilReactComponent<AwcChipElement, MdChipEvents, Components.AwcChip> = /*@__PURE__*/ createComponent<AwcChipElement, MdChipEvents, Components.AwcChip>({
+    tagName: 'awc-chip',
+    elementClass: AwcChipElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -30,5 +30,5 @@ export const MdChip: StencilReactComponent<MdChipElement, MdChipEvents, Componen
         onMdSelect: 'mdSelect',
         onMdRemove: 'mdRemove'
     } as MdChipEvents,
-    defineCustomElement: defineMdChip
+    defineCustomElement: defineAwcChip
 });

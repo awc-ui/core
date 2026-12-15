@@ -147,12 +147,13 @@ internal static partial class NamingCheck
         var directory = Path.Combine(PackageRoot(), "generator", "overrides", "components");
         var deferred = new Dictionary<string, IReadOnlySet<string>>(StringComparer.Ordinal);
         var callbackNames = new Dictionary<string, IReadOnlyDictionary<string, string>>(StringComparer.Ordinal);
-        foreach (var file in Directory.EnumerateFiles(directory, "md-*.json"))
+        foreach (var file in Directory.EnumerateFiles(directory, "awc-*.json"))
         {
             using var document = JsonDocument.Parse(File.ReadAllText(file));
             if (!document.RootElement.TryGetProperty("events", out var events)) continue;
 
-            var component = string.Concat(Path.GetFileNameWithoutExtension(file).Split('-').Select(Pascal));
+            // Override files are named by tag (awc-x); the Razor component keeps the Md name.
+            var component = string.Concat(("md-" + Path.GetFileNameWithoutExtension(file)[4..]).Split('-').Select(Pascal));
             deferred[component] = events.EnumerateObject()
                 .Where(entry => entry.Value.TryGetProperty("deferred", out _) ||
                     (entry.Value.TryGetProperty("parameter", out var parameter) && parameter.ValueKind == JsonValueKind.False &&

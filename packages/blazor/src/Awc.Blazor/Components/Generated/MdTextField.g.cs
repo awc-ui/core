@@ -14,11 +14,11 @@ public sealed partial class MdTextField : global::Awc.Blazor.Components.MdInputB
     /// <para>Force the field to render in its focused visual state regardless of the
     /// underlying input's actual focus. Use when the field acts as an *anchor*
     /// for a popover, dialog, or menu, and the OS focus has moved into that
-    /// surface — for example the <c>md-time-picker</c> keeps its trigger field in
+    /// surface — for example the <c>awc-time-picker</c> keeps its trigger field in
     /// the focused look while the picker modal is open, so the trigger and
     /// the modal read as one connected control.</para>
     /// <para>Visual-only: affects the notched-outline width / colour, the floating
-    /// label position, and the leading-icon colour through md-text-field's
+    /// label position, and the leading-icon colour through awc-text-field's
     /// existing <c>.md-text-field--focused</c> rules. Does NOT alter formatter /
     /// blur-format behaviour (those keep tracking real focus events), so
     /// <c>formatOn="blur"</c> still flips between formatted and raw on real
@@ -26,7 +26,7 @@ public sealed partial class MdTextField : global::Awc.Blazor.Components.MdInputB
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool AppearFocused { get; set; }
 
-    /// <summary>Maps the Core property <c>autoCapitalize</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Maps the Core property <c>autoCapitalize</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string AutoCapitalize { get; set; } = "";
 
     /// <summary>Input behavior passthrough (password managers / mobile keyboards).</summary>
@@ -35,7 +35,7 @@ public sealed partial class MdTextField : global::Awc.Blazor.Components.MdInputB
     /// <summary>
     /// When leading <c>chips</c> are slotted, allow them to WRAP onto multiple rows so
     /// the field grows to fit them. Default <c>false</c>: chips stay on a single line and
-    /// the field keeps its normal height (the consumer, e.g. md-multi-select, is
+    /// the field keeps its normal height (the consumer, e.g. awc-multi-select, is
     /// responsible for handling overflow — clipping or a "+N" counter).
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool ChipsWrap { get; set; }
@@ -55,16 +55,16 @@ public sealed partial class MdTextField : global::Awc.Blazor.Components.MdInputB
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public int Density { get; set; }
 
-    /// <summary>Maps the Core property <c>disabled</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Maps the Core property <c>disabled</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool Disabled { get; set; }
 
-    /// <summary>Maps the Core property <c>enterKeyHint</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Maps the Core property <c>enterKeyHint</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string EnterKeyHint { get; set; } = "";
 
-    /// <summary>Maps the Core property <c>error</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Maps the Core property <c>error</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool Error { get; set; }
 
-    /// <summary>Maps the Core property <c>errorText</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Maps the Core property <c>errorText</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string ErrorText { get; set; } = "";
 
     /// <summary>Border width when focused: 1, 2, or 3 pixels.</summary>
@@ -94,12 +94,12 @@ public sealed partial class MdTextField : global::Awc.Blazor.Components.MdInputB
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool InputExpanded { get; set; }
 
-    /// <summary>Maps the Core property <c>inputMode</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Maps the Core property <c>inputMode</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string InputMode { get; set; } = "";
 
     /// <summary>
     /// <para>Promote the inner input to a WAI-ARIA **combobox**, for a composite that
-    /// owns the popup (md-autocomplete). The role has to live on the real textbox
+    /// owns the popup (awc-autocomplete). The role has to live on the real textbox
     /// — the one AT reads when it has focus — and this field renders it, so the
     /// owner cannot put it there itself.</para>
     /// <para>Whitelisted to <c>combobox</c>: it is the only role an owner has a legitimate
@@ -109,19 +109,19 @@ public sealed partial class MdTextField : global::Awc.Blazor.Components.MdInputB
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdTextFieldInputRole? InputRole { get; set; }
 
-    /// <summary>Maps the Core property <c>label</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Maps the Core property <c>label</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string Label { get; set; } = "";
 
-    /// <summary>Maps the Core property <c>max</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Maps the Core property <c>max</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string? Max { get; set; }
 
-    /// <summary>Maps the Core property <c>maxLength</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Maps the Core property <c>maxLength</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public int? MaxLength { get; set; }
 
-    /// <summary>Maps the Core property <c>min</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Maps the Core property <c>min</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string? Min { get; set; }
 
-    /// <summary>Maps the Core property <c>minLength</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Maps the Core property <c>minLength</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public int? MinLength { get; set; }
 
     /// <summary>
@@ -144,16 +144,16 @@ public sealed partial class MdTextField : global::Awc.Blazor.Components.MdInputB
     /// <summary>Constraint validation (forwarded to the inner input; surfaced via ElementInternals).</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string Pattern { get; set; } = "";
 
-    /// <summary>Maps the Core property <c>placeholder</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Maps the Core property <c>placeholder</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string Placeholder { get; set; } = "";
 
-    /// <summary>Maps the Core property <c>prefixText</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Maps the Core property <c>prefixText</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string PrefixText { get; set; } = "";
 
-    /// <summary>Maps the Core property <c>readOnly</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Maps the Core property <c>readOnly</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool ReadOnly { get; set; }
 
-    /// <summary>Maps the Core property <c>required</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Maps the Core property <c>required</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool Required { get; set; }
 
     /// <summary>
@@ -197,66 +197,66 @@ public sealed partial class MdTextField : global::Awc.Blazor.Components.MdInputB
     /// <summary>Spell checking is enabled by default, matching the native DOM boolean property.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool Spellcheck { get; set; } = true;
 
-    /// <summary>Maps the Core property <c>step</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Maps the Core property <c>step</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string? Step { get; set; }
 
-    /// <summary>Maps the Core property <c>suffixText</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Maps the Core property <c>suffixText</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string SuffixText { get; set; } = "";
 
-    /// <summary>Maps the Core property <c>supportingText</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Maps the Core property <c>supportingText</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string SupportingText { get; set; } = "";
 
     /// <summary>Throttle interval (ms) for the mdSearch event. Emits at most once per interval while typing. 0 = disabled.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public int Throttle { get; set; }
 
-    /// <summary>Maps the Core property <c>type</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Maps the Core property <c>type</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string Type { get; set; } = "text";
 
-    /// <summary>Maps the Core property <c>variant</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Maps the Core property <c>variant</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdTextFieldVariant Variant { get; set; } = global::Awc.Blazor.Components.MdTextFieldVariant.Filled;
 
-    /// <summary>Text content for the <c>clear-icon</c> slot of <c>md-text-field</c>.</summary>
+    /// <summary>Text content for the <c>clear-icon</c> slot of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string? ClearIcon { get; set; }
 
-    /// <summary>Text content for the <c>error-icon</c> slot of <c>md-text-field</c>.</summary>
+    /// <summary>Text content for the <c>error-icon</c> slot of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string? ErrorIcon { get; set; }
 
-    /// <summary>Text content for the <c>leading-icon</c> slot of <c>md-text-field</c>.</summary>
+    /// <summary>Text content for the <c>leading-icon</c> slot of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string? LeadingIcon { get; set; }
 
-    /// <summary>Text content for the <c>password-toggle-icon</c> slot of <c>md-text-field</c>.</summary>
+    /// <summary>Text content for the <c>password-toggle-icon</c> slot of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string? PasswordToggleIcon { get; set; }
 
-    /// <summary>Text content for the <c>speech-icon</c> slot of <c>md-text-field</c>.</summary>
+    /// <summary>Text content for the <c>speech-icon</c> slot of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string? SpeechIcon { get; set; }
 
-    /// <summary>Text content for the <c>trailing-icon</c> slot of <c>md-text-field</c>.</summary>
+    /// <summary>Text content for the <c>trailing-icon</c> slot of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string? TrailingIcon { get; set; }
 
-    /// <summary>Raised for the Core event <c>mdChange</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Raised for the Core event <c>mdChange</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Microsoft.AspNetCore.Components.EventCallback<global::Awc.Blazor.Components.MdTextFieldChangeEventArgs> OnMdChange { get; set; }
 
-    /// <summary>Raised for the Core event <c>mdClear</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Raised for the Core event <c>mdClear</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Microsoft.AspNetCore.Components.EventCallback<global::Awc.Blazor.Components.MdTextFieldClearEventArgs> OnMdClear { get; set; }
 
-    /// <summary>Raised for the Core event <c>mdInput</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Raised for the Core event <c>mdInput</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Microsoft.AspNetCore.Components.EventCallback<global::Awc.Blazor.Components.MdTextFieldInputEventArgs> OnMdInput { get; set; }
 
-    /// <summary>Raised for the Core event <c>mdPasswordToggle</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Raised for the Core event <c>mdPasswordToggle</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Microsoft.AspNetCore.Components.EventCallback<global::Awc.Blazor.Components.MdTextFieldPasswordToggleEventArgs> OnMdPasswordToggle { get; set; }
 
     /// <summary>Emitted with debounce/throttle control. Useful for search-as-you-type, API calls, or filtering.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Microsoft.AspNetCore.Components.EventCallback<global::Awc.Blazor.Components.MdTextFieldSearchEventArgs> OnMdSearch { get; set; }
 
-    /// <summary>Raised for the Core event <c>mdSpeechResult</c> of <c>md-text-field</c>.</summary>
+    /// <summary>Raised for the Core event <c>mdSpeechResult</c> of <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Microsoft.AspNetCore.Components.EventCallback<global::Awc.Blazor.Components.MdTextFieldSpeechResultEventArgs> OnMdSpeechResult { get; set; }
 
     /// <summary>
     /// <para>Fires when this control's validity CHANGES — never on every keystroke, and
     /// never for a re-publish that lands on the same state.</para>
-    /// <para><c>composed: false</c> is deliberate. Composites like md-select embed an
-    /// md-text-field, and a composed event escapes that inner shadow root, so a
-    /// listener on md-select would receive the inner field's event as well as the
+    /// <para><c>composed: false</c> is deliberate. Composites like awc-select embed an
+    /// awc-text-field, and a composed event escapes that inner shadow root, so a
+    /// listener on awc-select would receive the inner field's event as well as the
     /// host's — two events, different payloads, for one logical control. Keeping
     /// it uncomposed means each component reports only for itself, while
     /// <c>bubbles: true</c> still lets a &lt;form&gt; or app root hear every control.</para>
@@ -508,7 +508,7 @@ public sealed partial class MdTextField : global::Awc.Blazor.Components.MdInputB
     };
 }
 
-/// <summary>The values Core accepts for the property <c>clearable</c> of <c>md-text-field</c>.</summary>
+/// <summary>The values Core accepts for the property <c>clearable</c> of <c>awc-text-field</c>.</summary>
 public enum MdTextFieldClearable
 {
     /// <summary>The Core literal <c>external</c>.</summary>
@@ -518,7 +518,7 @@ public enum MdTextFieldClearable
     Internal,
 }
 
-/// <summary>The values Core accepts for the property <c>formatOn</c> of <c>md-text-field</c>.</summary>
+/// <summary>The values Core accepts for the property <c>formatOn</c> of <c>awc-text-field</c>.</summary>
 public enum MdTextFieldFormatOn
 {
     /// <summary>The Core literal <c>blur</c>.</summary>
@@ -528,7 +528,7 @@ public enum MdTextFieldFormatOn
     Input,
 }
 
-/// <summary>The values Core accepts for the property <c>inputAriaAutocomplete</c> of <c>md-text-field</c>.</summary>
+/// <summary>The values Core accepts for the property <c>inputAriaAutocomplete</c> of <c>awc-text-field</c>.</summary>
 public enum MdTextFieldInputAriaAutocomplete
 {
     /// <summary>The Core literal <c>both</c>.</summary>
@@ -544,14 +544,14 @@ public enum MdTextFieldInputAriaAutocomplete
     None,
 }
 
-/// <summary>The values Core accepts for the property <c>inputRole</c> of <c>md-text-field</c>.</summary>
+/// <summary>The values Core accepts for the property <c>inputRole</c> of <c>awc-text-field</c>.</summary>
 public enum MdTextFieldInputRole
 {
     /// <summary>The Core literal <c>combobox</c>.</summary>
     Combobox,
 }
 
-/// <summary>The values Core accepts for the property <c>multiline</c> of <c>md-text-field</c>.</summary>
+/// <summary>The values Core accepts for the property <c>multiline</c> of <c>awc-text-field</c>.</summary>
 public enum MdTextFieldMultiline
 {
     /// <summary>The Core literal <c>auto-grow</c>.</summary>
@@ -561,7 +561,7 @@ public enum MdTextFieldMultiline
     Fixed,
 }
 
-/// <summary>The values Core accepts for the property <c>passwordToggle</c> of <c>md-text-field</c>.</summary>
+/// <summary>The values Core accepts for the property <c>passwordToggle</c> of <c>awc-text-field</c>.</summary>
 public enum MdTextFieldPasswordToggle
 {
     /// <summary>The Core literal <c>external</c>.</summary>
@@ -571,7 +571,7 @@ public enum MdTextFieldPasswordToggle
     Internal,
 }
 
-/// <summary>The values Core accepts for the property <c>speechToText</c> of <c>md-text-field</c>.</summary>
+/// <summary>The values Core accepts for the property <c>speechToText</c> of <c>awc-text-field</c>.</summary>
 public enum MdTextFieldSpeechToText
 {
     /// <summary>The Core literal <c>external</c>.</summary>
@@ -581,7 +581,7 @@ public enum MdTextFieldSpeechToText
     Internal,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-text-field</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-text-field</c>.</summary>
 public enum MdTextFieldVariant
 {
     /// <summary>The Core literal <c>filled</c>.</summary>
@@ -591,40 +591,40 @@ public enum MdTextFieldVariant
     Outlined,
 }
 
-/// <summary>The detail of the Core event <c>mdChange</c> of <c>md-text-field</c>.</summary>
+/// <summary>The detail of the Core event <c>mdChange</c> of <c>awc-text-field</c>.</summary>
 public sealed class MdTextFieldChangeEventArgs : global::System.EventArgs
 {
     /// <summary>The <c>mdChange</c> event detail.</summary>
     public required string Value { get; init; }
 }
 
-/// <summary>The detail of the Core event <c>mdClear</c> of <c>md-text-field</c>.</summary>
+/// <summary>The detail of the Core event <c>mdClear</c> of <c>awc-text-field</c>.</summary>
 public sealed class MdTextFieldClearEventArgs : global::System.EventArgs
 {
 }
 
-/// <summary>The detail of the Core event <c>mdInput</c> of <c>md-text-field</c>.</summary>
+/// <summary>The detail of the Core event <c>mdInput</c> of <c>awc-text-field</c>.</summary>
 public sealed class MdTextFieldInputEventArgs : global::System.EventArgs
 {
     /// <summary>The <c>mdInput</c> event detail.</summary>
     public required string Value { get; init; }
 }
 
-/// <summary>The detail of the Core event <c>mdPasswordToggle</c> of <c>md-text-field</c>.</summary>
+/// <summary>The detail of the Core event <c>mdPasswordToggle</c> of <c>awc-text-field</c>.</summary>
 public sealed class MdTextFieldPasswordToggleEventArgs : global::System.EventArgs
 {
     /// <summary>The <c>visible</c> member of the <c>mdPasswordToggle</c> event detail.</summary>
     public required bool Visible { get; init; }
 }
 
-/// <summary>The detail of the Core event <c>mdSearch</c> of <c>md-text-field</c>.</summary>
+/// <summary>The detail of the Core event <c>mdSearch</c> of <c>awc-text-field</c>.</summary>
 public sealed class MdTextFieldSearchEventArgs : global::System.EventArgs
 {
     /// <summary>The <c>mdSearch</c> event detail.</summary>
     public required string Value { get; init; }
 }
 
-/// <summary>The detail of the Core event <c>mdSpeechResult</c> of <c>md-text-field</c>.</summary>
+/// <summary>The detail of the Core event <c>mdSpeechResult</c> of <c>awc-text-field</c>.</summary>
 public sealed class MdTextFieldSpeechResultEventArgs : global::System.EventArgs
 {
     /// <summary>The <c>transcript</c> member of the <c>mdSpeechResult</c> event detail.</summary>
@@ -634,7 +634,7 @@ public sealed class MdTextFieldSpeechResultEventArgs : global::System.EventArgs
     public required bool Listening { get; init; }
 }
 
-/// <summary>The detail of the Core event <c>mdValidityChange</c> of <c>md-text-field</c>.</summary>
+/// <summary>The detail of the Core event <c>mdValidityChange</c> of <c>awc-text-field</c>.</summary>
 public sealed class MdTextFieldValidityChangeEventArgs : global::System.EventArgs
 {
     /// <summary>The <c>valid</c> member of the <c>mdValidityChange</c> event detail.</summary>

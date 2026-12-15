@@ -71,9 +71,9 @@ function press() {
             : ''
         }}
       </p>
-      <md-button v-if="action" :variant="action.variant" size="sm" :icon="action.icon" @click="press">
+      <awc-button v-if="action" :variant="action.variant" size="sm" :icon="action.icon" @click="press">
         {{ t(action.labelKey) }}
-      </md-button>
+      </awc-button>
     </div>
   </Panel>
 </template>

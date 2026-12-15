@@ -59,7 +59,7 @@
     <!-- OUTLINED and `auto-grow`: a filled field reserves 28px above the
          textarea for its label and 8px below, which on a one-row box puts the
          label near the bottom under a strip of nothing. -->
-    <md-text-field
+    <awc-text-field
       variant="outlined"
       label={$t('community.action.comment')}
       value={draft}
@@ -67,14 +67,14 @@
       rows="1"
       full-width
       on:mdInput={onInput}
-    ></md-text-field>
-    <md-button
+    ></awc-text-field>
+    <awc-button
       variant="filled"
       icon="send"
       soft-disabled={draft.trim() === '' || undefined}
       on:mdClick={post}
     >
       {$t('community.action.post')}
-    </md-button>
+    </awc-button>
   </div>
 </div>

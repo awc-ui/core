@@ -55,7 +55,7 @@ const ratingListeners = {
 };
 
 /*
- * `md-rating`'s `getLabel` is a FUNCTION prop — no attribute form, so it is
+ * `awc-rating`'s `getLabel` is a FUNCTION prop — no attribute form, so it is
  * assigned to the instance through `v-awc`. It drives both `aria-valuetext`
  * and the visible value label, which makes it the single most useful i18n
  * hook the component has. A `computed` gives the function a NEW identity per
@@ -97,7 +97,7 @@ const constraintsListeners = {
 </script>
 
 <template>
-  <md-step
+  <awc-step
     :label="c('wealth.proposal.step.risk')"
     :description="c('wealth.proposal.step.riskHint')"
     editable
@@ -105,7 +105,7 @@ const constraintsListeners = {
     :error-text="inError ? c(STEP_MESSAGE[STEP_RISK]) : ''"
   >
     <div class="grid-2">
-      <md-card variant="outlined" full-width class="surface-card step-card">
+      <awc-card variant="outlined" full-width class="surface-card step-card">
         <div class="stack form-stack">
           <div class="stack">
             <p class="field-label">{{ c('wealth.proposal.field.horizon') }}</p>
@@ -114,7 +114,7 @@ const constraintsListeners = {
                  not a conversion. A single-thumb slider is named by
                  `aria-label`, and `value-text` is what stops a screen reader
                  announcing a bare number. -->
-            <md-slider
+            <awc-slider
               v-awc="{ on: sliderListeners }"
               name="horizonMonths"
               :aria-label="c('wealth.proposal.field.horizon')"
@@ -125,7 +125,7 @@ const constraintsListeners = {
               size="md"
               value-indicator
               :value-text="c('wealth.unit.months', { value: horizon })"
-            ></md-slider>
+            ></awc-slider>
             <ProposalFieldNote :error="err('horizon')">
               {{ c('wealth.proposal.field.horizonHint')
               }}{{ goal ? ` · ${c('wealth.goal.monthsRemaining', { count: goal.monthsRemaining })}` : '' }}
@@ -133,7 +133,7 @@ const constraintsListeners = {
           </div>
 
           <!-- Several of a few, all visible — checkboxes, not a multi-select
-               (§5.3). `md-checkbox` has no slot either, so each is wrapped in
+               (§5.3). `awc-checkbox` has no slot either, so each is wrapped in
                a `<label>`. -->
           <div v-awc="{ on: constraintsListeners }" class="stack">
             <p class="field-label">{{ c('wealth.proposal.field.constraints') }}</p>
@@ -143,11 +143,11 @@ const constraintsListeners = {
               class="row"
               style="cursor: pointer"
             >
-              <md-checkbox
+              <awc-checkbox
                 name="excludedTypes"
                 :value="instrumentType"
                 :checked="excluded.includes(instrumentType)"
-              ></md-checkbox>
+              ></awc-checkbox>
               <span>{{ c(`wealth.instrumentType.${instrumentType}`) }}</span>
             </label>
             <ProposalFieldNote :error="err('constraints')">
@@ -155,15 +155,15 @@ const constraintsListeners = {
             </ProposalFieldNote>
           </div>
         </div>
-      </md-card>
+      </awc-card>
 
-      <md-card variant="outlined" full-width class="surface-card step-card">
+      <awc-card variant="outlined" full-width class="surface-card step-card">
         <div class="stack form-stack">
           <div class="stack">
             <p class="field-label">{{ c('wealth.proposal.field.conviction') }}</p>
             <!-- A subjective score on a small scale — §5.3 sends that to
-                 `md-rating` and away from a slider. -->
-            <md-rating
+                 `awc-rating` and away from a slider. -->
+            <awc-rating
               v-awc="{ props: ratingProps, on: ratingListeners }"
               name="conviction"
               :max="CONVICTION_MAX"
@@ -171,7 +171,7 @@ const constraintsListeners = {
               size="lg"
               show-value-label
               :rating-label="c('wealth.proposal.field.conviction')"
-            ></md-rating>
+            ></awc-rating>
             <ProposalFieldNote :error="err('conviction')">
               {{ c('wealth.proposal.field.convictionHint') }}
             </ProposalFieldNote>
@@ -183,7 +183,7 @@ const constraintsListeners = {
                  checkbox (§5.3). It re-screens the universe the moment it
                  flips, which is what "immediate" has to mean here. -->
             <label class="row" style="cursor: pointer">
-              <md-switch v-awc="{ on: switchListeners }" name="esgScreening" icons :selected="esg"></md-switch>
+              <awc-switch v-awc="{ on: switchListeners }" name="esgScreening" icons :selected="esg"></awc-switch>
               <span>{{ c('wealth.proposal.field.esgHint') }}</span>
             </label>
 
@@ -198,7 +198,7 @@ const constraintsListeners = {
             </dl>
           </div>
         </div>
-      </md-card>
+      </awc-card>
     </div>
-  </md-step>
+  </awc-step>
 </template>

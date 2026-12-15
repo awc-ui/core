@@ -19,17 +19,17 @@ const change = (event: CustomEvent) => {
 };
 </script>
 <template>
-  <md-tabs
+  <awc-tabs
     class="studio-panel-tabs"
     :aria-label="label"
     variant="secondary"
     tab-width="equal"
     v-awc="{ props: { activeTabIndex: active }, on: { mdTabChange: change } }"
-    ><md-tab
+    ><awc-tab
       v-for="option in options"
       :key="option.value"
       :label="option.label"
       :density="0"
       v-awc="{ props: { active: value === option.value } }"
-  /></md-tabs>
+  /></awc-tabs>
 </template>

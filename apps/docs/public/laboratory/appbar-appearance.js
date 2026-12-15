@@ -1,7 +1,7 @@
 import { PROPERTY_TYPE, validPropertyValue } from './chart-appearance.js';
 import { parseCornerShape, cornerShapeNativeValue } from './corner-shape.js';
 
-// md-app-bar in the Laboratory (n5): its thirty-eight typed hooks (--md-app-bar-*: the stylesheet's list; the CEM lists 32 —
+// awc-app-bar in the Laboratory (n5): its thirty-eight typed hooks (--md-app-bar-*: the stylesheet's list; the CEM lists 32 —
 // its generator drops the search colour / shape hooks), the retained updates of every source property and the typed part
 // appearances of every exported part. The native appearance (AWCAppBarAppearance) takes CSS text per hook, so lengths are
 // px numbers here and "Npx" natively, colours #RRGGBB[AA], shapes one px radius or a 1–4 value border-radius shorthand,
@@ -96,7 +96,7 @@ export const APP_BAR_PROPERTY_TYPES = Object.freeze({
 export const APP_BAR_UPDATE_PROPERTIES = Object.freeze(Object.keys(APP_BAR_PROPERTY_TYPES));
 export const validAppBarUpdate = (key, value) => validPropertyValue(APP_BAR_PROPERTY_TYPES[key], value);
 
-// ---- typed native part appearances (the shared md-list / md-accordion vocabulary) ----
+// ---- typed native part appearances (the shared awc-list / awc-accordion vocabulary) ----
 export const APP_BAR_PARTS = Object.freeze(['leading-icon', 'title', 'subtitle', 'expanded-headline', 'search-host', 'search', 'search-state-layer', 'search-field',
   'search-content', 'search-input', 'search-trailing', 'row', 'leading', 'trailing', 'expanded', 'icon', 'state-layer']);
 const BOX = ['backgroundColor', 'cornerShape', 'opacity'], TEXT = ['color', 'backgroundColor', 'cornerShape', 'fontSize', 'lineHeight', 'fontWeight', 'letterSpacing', 'opacity'];

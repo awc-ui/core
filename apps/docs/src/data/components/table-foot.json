@@ -1,9 +1,9 @@
 {
-  "tag": "md-table-foot",
+  "tag": "awc-table-foot",
   "title": "Table Foot",
   "slug": "table-foot",
   "category": "Data Display",
-  "subComponentOf": "md-table",
+  "subComponentOf": "awc-table",
   "storyId": null,
   "props": [
     {

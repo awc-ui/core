@@ -16,10 +16,10 @@ stat cards, a line chart, a small table, and a dark-mode switch.
   available document-wide. Server-rendered components remain visible; client-only
   components become visible when their styles are ready.
 - **Custom elements** — `vue.compilerOptions.isCustomElement` accepts every
-  `md-*` tag on both the server and client compilers.
+  `awc-*` tag on both the server and client compilers.
 - **SSR** — `server/plugins/awc-ssr-dsd.ts` is a Nitro plugin that
   post-processes the rendered body with `@awc-ui/core/hydrate`
-  (`renderToString`) to inject Declarative Shadow DOM for every `<md-*>`
+  (`renderToString`) to inject Declarative Shadow DOM for every `<awc-*>`
   element, so the first paint is styled. The hydrate module is kept external
   to the Nitro build (`nitro.externals`).
 - **Client registration** — `plugins/awc.client.ts` imports the

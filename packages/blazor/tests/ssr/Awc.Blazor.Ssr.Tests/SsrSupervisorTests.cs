@@ -32,7 +32,7 @@ public sealed class SsrSupervisorTests
                 return (AwcPrerenderRequest)typeof(AwcCatalogPrerenderRequest)
                     .GetConstructor(BindingFlags.Instance | BindingFlags.NonPublic, null,
                         [typeof(string), typeof(JsonElement)], null)!
-                    .Invoke(["md-card", document.RootElement]);
+                    .Invoke(["awc-card", document.RootElement]);
             }
             var request = Catalog("""
                 {"presentation":{"properties":{"variant":"outlined"},"slots":{"":"Catalog <content>"}},"value":null,"children":[]}
@@ -218,8 +218,8 @@ public sealed class SsrSupervisorTests
             Assert.Contains("<template shadowrootmode=\"open\"", result.Html);
             Assert.Contains("data-awc-browser-pending", result.Html);
             Assert.Matches("data-awc-placeholder-value(?:=\"\")?>Beta &lt;region&gt;", result.Html);
-            Assert.Contains("<md-select-option data-awc-child-key=\"key&#13;&amp;&lt;\" value=\"b\" label=\"Beta &lt;region&gt;\" disabled=\"\">", result.Html);
-            Assert.Contains("<md-select-option data-awc-child-key=\"second\" value=\"a\"", result.Html);
+            Assert.Contains("<awc-select-option data-awc-child-key=\"key&#13;&amp;&lt;\" value=\"b\" label=\"Beta &lt;region&gt;\" disabled=\"\">", result.Html);
+            Assert.Contains("<awc-select-option data-awc-child-key=\"second\" value=\"a\"", result.Html);
             Assert.DoesNotContain(" options=", result.Html);
 
             var tooMany = Enumerable.Range(0, 101).Select(index => new AwcPrerenderChild($"key-{index}", first)).ToArray();
@@ -286,7 +286,7 @@ public sealed class SsrSupervisorTests
                     }
                     process.kill(process.pid, 'SIGKILL');
                   }
-                  await send({ type: 'result', id, outcome: 'host', html: '<md-text-field></md-text-field>' });
+                  await send({ type: 'result', id, outcome: 'host', html: '<awc-text-field></awc-text-field>' });
                 }
                 """, cancellation);
             var node = Environment.GetEnvironmentVariable("AWC_SSR_TEST_NODE") ?? "node";

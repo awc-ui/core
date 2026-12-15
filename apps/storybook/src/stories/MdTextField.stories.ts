@@ -7,7 +7,7 @@ import { t } from '../i18n';
  *  shadow roots, so interactions address the real internals directly. */
 type TfEl = HTMLElement & { value: string };
 const getTf = async (canvasElement: HTMLElement): Promise<TfEl> => {
-  const tf = canvasElement.querySelector('md-text-field') as TfEl;
+  const tf = canvasElement.querySelector('awc-text-field') as TfEl;
   await waitFor(() => expect(tf.classList.contains('hydrated')).toBe(true));
   return tf;
 };
@@ -21,9 +21,9 @@ const typeChar = (tf: TfEl, ch: string) => {
 };
 const key = (target: Element, k: string) =>
   target.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, composed: true }));
-/** Nth md-text-field of a multi-field story, awaited to hydration. */
+/** Nth awc-text-field of a multi-field story, awaited to hydration. */
 const tfAt = async (canvasElement: HTMLElement, i: number): Promise<TfEl> => {
-  const tf = canvasElement.querySelectorAll('md-text-field')[i] as TfEl;
+  const tf = canvasElement.querySelectorAll('awc-text-field')[i] as TfEl;
   await waitFor(() => expect(tf.classList.contains('hydrated')).toBe(true));
   return tf;
 };
@@ -38,7 +38,7 @@ const speechBtn = (tf: TfEl) =>
 
 const meta: Meta = {
   title: 'Text Inputs/Text Field',
-  component: 'md-text-field',
+  component: 'awc-text-field',
   tags: ['autodocs'],
   argTypes: {
     variant: { control: 'select', options: ['filled', 'outlined'] },
@@ -114,7 +114,7 @@ export const Playground: Story = {
 
   render: (args) => html`
     <div style="width:300px; padding:16px;">
-      <md-text-field
+      <awc-text-field
         variant="${args.variant}"
         label="${args.label}"
         placeholder="${args.placeholder}"
@@ -140,7 +140,7 @@ export const Playground: Story = {
         .restrict=${args.restrict ?? ''}
         .debounce=${args.debounce ?? 0}
         .throttle=${args.throttle ?? 0}
-      ></md-text-field>
+      ></awc-text-field>
     </div>
   `,
 
@@ -238,15 +238,15 @@ export const AllVariants: Story = {
     <div style="display:flex; gap:32px; flex-wrap:wrap; padding:16px;">
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Filled</h3>
-        <md-text-field variant="filled" label="Empty"></md-text-field>
-        <md-text-field variant="filled" label="Populated" value="Hello World"></md-text-field>
-        <md-text-field variant="filled" label="With Placeholder" placeholder="Type here..."></md-text-field>
+        <awc-text-field variant="filled" label="Empty"></awc-text-field>
+        <awc-text-field variant="filled" label="Populated" value="Hello World"></awc-text-field>
+        <awc-text-field variant="filled" label="With Placeholder" placeholder="Type here..."></awc-text-field>
       </div>
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Outlined</h3>
-        <md-text-field variant="outlined" label="Empty"></md-text-field>
-        <md-text-field variant="outlined" label="Populated" value="Hello World"></md-text-field>
-        <md-text-field variant="outlined" label="With Placeholder" placeholder="Type here..."></md-text-field>
+        <awc-text-field variant="outlined" label="Empty"></awc-text-field>
+        <awc-text-field variant="outlined" label="Populated" value="Hello World"></awc-text-field>
+        <awc-text-field variant="outlined" label="With Placeholder" placeholder="Type here..."></awc-text-field>
       </div>
     </div>
   `,
@@ -257,32 +257,32 @@ export const WithIcons: Story = {
     <div style="display:flex; gap:32px; flex-wrap:wrap; padding:16px;">
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Leading Icon</h3>
-        <md-text-field variant="filled" label="${t(globals.locale, 'search')}">
+        <awc-text-field variant="filled" label="${t(globals.locale, 'search')}">
           <span slot="leading-icon" class="material-symbols-outlined">search</span>
-        </md-text-field>
-        <md-text-field variant="outlined" label="${t(globals.locale, 'search')}">
+        </awc-text-field>
+        <awc-text-field variant="outlined" label="${t(globals.locale, 'search')}">
           <span slot="leading-icon" class="material-symbols-outlined">search</span>
-        </md-text-field>
+        </awc-text-field>
       </div>
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Trailing Icon</h3>
-        <md-text-field variant="filled" label="${t(globals.locale, 'textfield.password')}">
+        <awc-text-field variant="filled" label="${t(globals.locale, 'textfield.password')}">
           <span slot="trailing-icon" class="material-symbols-outlined">visibility</span>
-        </md-text-field>
-        <md-text-field variant="outlined" label="${t(globals.locale, 'textfield.password')}">
+        </awc-text-field>
+        <awc-text-field variant="outlined" label="${t(globals.locale, 'textfield.password')}">
           <span slot="trailing-icon" class="material-symbols-outlined">visibility</span>
-        </md-text-field>
+        </awc-text-field>
       </div>
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Both Icons</h3>
-        <md-text-field variant="filled" label="${t(globals.locale, 'textfield.email')}">
+        <awc-text-field variant="filled" label="${t(globals.locale, 'textfield.email')}">
           <span slot="leading-icon" class="material-symbols-outlined">mail</span>
           <span slot="trailing-icon" class="material-symbols-outlined">cancel</span>
-        </md-text-field>
-        <md-text-field variant="outlined" label="${t(globals.locale, 'textfield.email')}">
+        </awc-text-field>
+        <awc-text-field variant="outlined" label="${t(globals.locale, 'textfield.email')}">
           <span slot="leading-icon" class="material-symbols-outlined">mail</span>
           <span slot="trailing-icon" class="material-symbols-outlined">cancel</span>
-        </md-text-field>
+        </awc-text-field>
       </div>
     </div>
   `,
@@ -293,42 +293,42 @@ export const SlottedIcons: Story = {
     <div style="display:flex; gap:32px; flex-wrap:wrap; padding:16px;">
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Material Symbols</h3>
-        <md-text-field variant="filled" label="${t(globals.locale, 'search')}">
+        <awc-text-field variant="filled" label="${t(globals.locale, 'search')}">
           <span slot="leading-icon" class="material-symbols-outlined">search</span>
-        </md-text-field>
-        <md-text-field variant="outlined" label="${t(globals.locale, 'textfield.location')}">
+        </awc-text-field>
+        <awc-text-field variant="outlined" label="${t(globals.locale, 'textfield.location')}">
           <span slot="leading-icon" class="material-symbols-outlined">location_on</span>
-        </md-text-field>
-        <md-text-field variant="filled" label="Both icons" value="Hello">
+        </awc-text-field>
+        <awc-text-field variant="filled" label="Both icons" value="Hello">
           <span slot="leading-icon" class="material-symbols-outlined">person</span>
           <span slot="trailing-icon" class="material-symbols-outlined">info</span>
-        </md-text-field>
+        </awc-text-field>
       </div>
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Custom SVG Icons</h3>
-        <md-text-field variant="filled" label="Custom leading">
+        <awc-text-field variant="filled" label="Custom leading">
           <svg slot="leading-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-        </md-text-field>
-        <md-text-field variant="outlined" label="Custom trailing" value="Some value">
+        </awc-text-field>
+        <awc-text-field variant="outlined" label="Custom trailing" value="Some value">
           <svg slot="trailing-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-        </md-text-field>
-        <md-text-field variant="filled" label="Custom clear icon" clearable="internal" value="Click clear">
+        </awc-text-field>
+        <awc-text-field variant="filled" label="Custom clear icon" clearable="internal" value="Click clear">
           <svg slot="clear-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </md-text-field>
+        </awc-text-field>
       </div>
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Custom Action Icons</h3>
-        <md-text-field variant="filled" label="${t(globals.locale, 'textfield.password')}" type="password" password-toggle="internal" value="s3cret!">
+        <awc-text-field variant="filled" label="${t(globals.locale, 'textfield.password')}" type="password" password-toggle="internal" value="s3cret!">
           <span slot="password-toggle-icon" class="material-symbols-outlined">lock</span>
-        </md-text-field>
-        <md-text-field variant="outlined" label="${t(globals.locale, 'textfield.voiceInput')}" speech-to-text="internal">
+        </awc-text-field>
+        <awc-text-field variant="outlined" label="${t(globals.locale, 'textfield.voiceInput')}" speech-to-text="internal">
           <span slot="speech-icon" class="material-symbols-outlined">graphic_eq</span>
-        </md-text-field>
-        <md-text-field variant="filled" label="All slots" clearable="internal" value="Everything slotted">
+        </awc-text-field>
+        <awc-text-field variant="filled" label="All slots" clearable="internal" value="Everything slotted">
           <span slot="leading-icon" class="material-symbols-outlined">star</span>
           <span slot="trailing-icon" class="material-symbols-outlined">info</span>
           <span slot="clear-icon" class="material-symbols-outlined">delete</span>
-        </md-text-field>
+        </awc-text-field>
       </div>
     </div>
   `,
@@ -339,13 +339,13 @@ export const PrefixAndSuffix: Story = {
     <div style="display:flex; gap:32px; flex-wrap:wrap; padding:16px;">
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Prefix</h3>
-        <md-text-field variant="filled" label="${t(globals.locale, 'textfield.amount')}" prefix-text="$" value="100"></md-text-field>
-        <md-text-field variant="outlined" label="${t(globals.locale, 'textfield.amount')}" prefix-text="$" value="250"></md-text-field>
+        <awc-text-field variant="filled" label="${t(globals.locale, 'textfield.amount')}" prefix-text="$" value="100"></awc-text-field>
+        <awc-text-field variant="outlined" label="${t(globals.locale, 'textfield.amount')}" prefix-text="$" value="250"></awc-text-field>
       </div>
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Suffix</h3>
-        <md-text-field variant="filled" label="${t(globals.locale, 'textfield.weight')}" suffix-text="kg" value="50"></md-text-field>
-        <md-text-field variant="outlined" label="${t(globals.locale, 'textfield.domain')}" suffix-text="@example.com" value="user"></md-text-field>
+        <awc-text-field variant="filled" label="${t(globals.locale, 'textfield.weight')}" suffix-text="kg" value="50"></awc-text-field>
+        <awc-text-field variant="outlined" label="${t(globals.locale, 'textfield.domain')}" suffix-text="@example.com" value="user"></awc-text-field>
       </div>
     </div>
   `,
@@ -356,30 +356,30 @@ export const ErrorStates: Story = {
     <div style="display:flex; gap:32px; flex-wrap:wrap; padding:16px;">
       <div style="display:flex; flex-direction:column; gap:24px; width:300px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Filled Error</h3>
-        <md-text-field variant="filled" label="${t(globals.locale, 'textfield.email')}" error error-text="${t(globals.locale, 'textfield.invalidEmail')}" value="notanemail"></md-text-field>
-        <md-text-field variant="filled" label="${t(globals.locale, 'textfield.requiredField')}" error error-text="${t(globals.locale, 'textfield.fieldRequired')}"></md-text-field>
-        <md-text-field variant="filled" label="${t(globals.locale, 'textfield.password')}" error error-text="${t(globals.locale, 'textfield.min8Chars')}" value="abc" type="password" password-toggle="internal"></md-text-field>
-        <md-text-field variant="filled" label="${t(globals.locale, 'textfield.username')}" error error-text="${t(globals.locale, 'textfield.usernameTaken')}" value="admin" clearable="internal">
+        <awc-text-field variant="filled" label="${t(globals.locale, 'textfield.email')}" error error-text="${t(globals.locale, 'textfield.invalidEmail')}" value="notanemail"></awc-text-field>
+        <awc-text-field variant="filled" label="${t(globals.locale, 'textfield.requiredField')}" error error-text="${t(globals.locale, 'textfield.fieldRequired')}"></awc-text-field>
+        <awc-text-field variant="filled" label="${t(globals.locale, 'textfield.password')}" error error-text="${t(globals.locale, 'textfield.min8Chars')}" value="abc" type="password" password-toggle="internal"></awc-text-field>
+        <awc-text-field variant="filled" label="${t(globals.locale, 'textfield.username')}" error error-text="${t(globals.locale, 'textfield.usernameTaken')}" value="admin" clearable="internal">
           <span slot="leading-icon" class="material-symbols-outlined">person</span>
-        </md-text-field>
+        </awc-text-field>
       </div>
       <div style="display:flex; flex-direction:column; gap:24px; width:300px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Outlined Error</h3>
-        <md-text-field variant="outlined" label="${t(globals.locale, 'textfield.email')}" error error-text="${t(globals.locale, 'textfield.invalidEmail')}" value="notanemail"></md-text-field>
-        <md-text-field variant="outlined" label="${t(globals.locale, 'textfield.requiredField')}" error error-text="${t(globals.locale, 'textfield.fieldRequired')}"></md-text-field>
-        <md-text-field variant="outlined" label="${t(globals.locale, 'textfield.phone')}" error error-text="${t(globals.locale, 'textfield.invalidPhone')}" value="123" restrict="numeric">
+        <awc-text-field variant="outlined" label="${t(globals.locale, 'textfield.email')}" error error-text="${t(globals.locale, 'textfield.invalidEmail')}" value="notanemail"></awc-text-field>
+        <awc-text-field variant="outlined" label="${t(globals.locale, 'textfield.requiredField')}" error error-text="${t(globals.locale, 'textfield.fieldRequired')}"></awc-text-field>
+        <awc-text-field variant="outlined" label="${t(globals.locale, 'textfield.phone')}" error error-text="${t(globals.locale, 'textfield.invalidPhone')}" value="123" restrict="numeric">
           <span slot="leading-icon" class="material-symbols-outlined">call</span>
-        </md-text-field>
-        <md-text-field variant="outlined" label="${t(globals.locale, 'textfield.website')}" error error-text="${t(globals.locale, 'textfield.urlHttps')}" value="example.com" clearable="internal"></md-text-field>
+        </awc-text-field>
+        <awc-text-field variant="outlined" label="${t(globals.locale, 'textfield.website')}" error error-text="${t(globals.locale, 'textfield.urlHttps')}" value="example.com" clearable="internal"></awc-text-field>
       </div>
       <div style="display:flex; flex-direction:column; gap:24px; width:300px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Custom Error Icon</h3>
-        <md-text-field variant="filled" label="${t(globals.locale, 'textfield.age')}" error error-text="${t(globals.locale, 'textfield.min18')}" value="15" restrict="numeric">
+        <awc-text-field variant="filled" label="${t(globals.locale, 'textfield.age')}" error error-text="${t(globals.locale, 'textfield.min18')}" value="15" restrict="numeric">
           <span slot="error-icon" class="material-symbols-outlined">warning</span>
-        </md-text-field>
-        <md-text-field variant="outlined" label="${t(globals.locale, 'textfield.code')}" error error-text="${t(globals.locale, 'textfield.invalidCode')}" value="XYZ">
+        </awc-text-field>
+        <awc-text-field variant="outlined" label="${t(globals.locale, 'textfield.code')}" error error-text="${t(globals.locale, 'textfield.invalidCode')}" value="XYZ">
           <span slot="error-icon" class="material-symbols-outlined">dangerous</span>
-        </md-text-field>
+        </awc-text-field>
       </div>
     </div>
   `,
@@ -390,13 +390,13 @@ export const Disabled: Story = {
     <div style="display:flex; gap:32px; flex-wrap:wrap; padding:16px;">
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Filled Disabled</h3>
-        <md-text-field variant="filled" label="Empty Disabled" disabled></md-text-field>
-        <md-text-field variant="filled" label="Populated Disabled" value="Can't edit" disabled></md-text-field>
+        <awc-text-field variant="filled" label="Empty Disabled" disabled></awc-text-field>
+        <awc-text-field variant="filled" label="Populated Disabled" value="Can't edit" disabled></awc-text-field>
       </div>
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Outlined Disabled</h3>
-        <md-text-field variant="outlined" label="Empty Disabled" disabled></md-text-field>
-        <md-text-field variant="outlined" label="Populated Disabled" value="Can't edit" disabled></md-text-field>
+        <awc-text-field variant="outlined" label="Empty Disabled" disabled></awc-text-field>
+        <awc-text-field variant="outlined" label="Populated Disabled" value="Can't edit" disabled></awc-text-field>
       </div>
     </div>
   `,
@@ -406,8 +406,8 @@ export const CharacterCounter: Story = {
   render: (_args, { globals }) => html`
     <div style="display:flex; gap:32px; flex-wrap:wrap; padding:16px;">
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
-        <md-text-field variant="filled" label="${t(globals.locale, 'textfield.bio')}" max-length="120" supporting-text="${t(globals.locale, 'textfield.briefDescription')}" value="Hello there"></md-text-field>
-        <md-text-field variant="outlined" label="${t(globals.locale, 'textfield.username')}" max-length="20" supporting-text="${t(globals.locale, 'textfield.chooseUsername')}"></md-text-field>
+        <awc-text-field variant="filled" label="${t(globals.locale, 'textfield.bio')}" max-length="120" supporting-text="${t(globals.locale, 'textfield.briefDescription')}" value="Hello there"></awc-text-field>
+        <awc-text-field variant="outlined" label="${t(globals.locale, 'textfield.username')}" max-length="20" supporting-text="${t(globals.locale, 'textfield.chooseUsername')}"></awc-text-field>
       </div>
     </div>
   `,
@@ -445,23 +445,23 @@ export const InputTypes: Story = {
   render: (_args, { globals }) => html`
     <div style="display:flex; gap:32px; flex-wrap:wrap; padding:16px;">
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
-        <md-text-field variant="filled" label="${t(globals.locale, 'textfield.email')}" type="email">
+        <awc-text-field variant="filled" label="${t(globals.locale, 'textfield.email')}" type="email">
           <span slot="leading-icon" class="material-symbols-outlined">mail</span>
-        </md-text-field>
-        <md-text-field variant="filled" label="${t(globals.locale, 'textfield.password')}" type="password" password-toggle="internal"></md-text-field>
-        <md-text-field variant="filled" label="${t(globals.locale, 'textfield.phone')}" type="tel">
+        </awc-text-field>
+        <awc-text-field variant="filled" label="${t(globals.locale, 'textfield.password')}" type="password" password-toggle="internal"></awc-text-field>
+        <awc-text-field variant="filled" label="${t(globals.locale, 'textfield.phone')}" type="tel">
           <span slot="leading-icon" class="material-symbols-outlined">phone</span>
-        </md-text-field>
+        </awc-text-field>
       </div>
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
-        <md-text-field variant="outlined" label="${t(globals.locale, 'textfield.website')}" type="url">
+        <awc-text-field variant="outlined" label="${t(globals.locale, 'textfield.website')}" type="url">
           <span slot="leading-icon" class="material-symbols-outlined">language</span>
-        </md-text-field>
-        <md-text-field variant="outlined" label="${t(globals.locale, 'textfield.amount')}" type="number" prefix-text="$"></md-text-field>
-        <md-text-field variant="outlined" label="${t(globals.locale, 'search')}" type="text">
+        </awc-text-field>
+        <awc-text-field variant="outlined" label="${t(globals.locale, 'textfield.amount')}" type="number" prefix-text="$"></awc-text-field>
+        <awc-text-field variant="outlined" label="${t(globals.locale, 'search')}" type="text">
           <span slot="leading-icon" class="material-symbols-outlined">search</span>
           <span slot="trailing-icon" class="material-symbols-outlined">mic</span>
-        </md-text-field>
+        </awc-text-field>
       </div>
     </div>
   `,
@@ -485,17 +485,17 @@ export const Clearable: Story = {
       <div style="display:flex; gap:32px; flex-wrap:wrap; padding:16px;">
         <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
           <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Internal (self-managed)</h3>
-          <md-text-field variant="filled" label="${t(globals.locale, 'search')}" clearable="internal" value="Some text">
+          <awc-text-field variant="filled" label="${t(globals.locale, 'search')}" clearable="internal" value="Some text">
             <span slot="leading-icon" class="material-symbols-outlined">search</span>
-          </md-text-field>
-          <md-text-field variant="outlined" label="${t(globals.locale, 'search')}" clearable="internal" value="Some text">
+          </awc-text-field>
+          <awc-text-field variant="outlined" label="${t(globals.locale, 'search')}" clearable="internal" value="Some text">
             <span slot="leading-icon" class="material-symbols-outlined">search</span>
-          </md-text-field>
-          <md-text-field variant="filled" label="Empty Field" clearable="internal"></md-text-field>
+          </awc-text-field>
+          <awc-text-field variant="filled" label="Empty Field" clearable="internal"></awc-text-field>
         </div>
         <div class="clearable-external-col">
           <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">External (controlled)</h3>
-          <md-text-field
+          <awc-text-field
             variant="filled"
             label="${t(globals.locale, 'textfield.email')}"
             clearable="external"
@@ -503,8 +503,8 @@ export const Clearable: Story = {
             @mdClear=${logClear}
           >
             <span slot="leading-icon" class="material-symbols-outlined">mail</span>
-          </md-text-field>
-          <md-text-field
+          </awc-text-field>
+          <awc-text-field
             variant="outlined"
             label="${t(globals.locale, 'textfield.email')}"
             clearable="external"
@@ -512,7 +512,7 @@ export const Clearable: Story = {
             @mdClear=${logClear}
           >
             <span slot="leading-icon" class="material-symbols-outlined">mail</span>
-          </md-text-field>
+          </awc-text-field>
           <div class="event-log">
             <div class="event-log__placeholder">Waiting for mdClear events…</div>
           </div>
@@ -619,28 +619,28 @@ export const PasswordToggle: Story = {
       <div style="display:flex; gap:32px; flex-wrap:wrap; padding:16px;">
         <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
           <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Internal (self-managed)</h3>
-          <md-text-field variant="filled" label="${t(globals.locale, 'textfield.password')}" type="password" password-toggle="internal" value="s3cret!"></md-text-field>
-          <md-text-field variant="outlined" label="${t(globals.locale, 'textfield.password')}" type="password" password-toggle="internal" value="s3cret!"></md-text-field>
-          <md-text-field variant="filled" label="Password + Clear" type="password" password-toggle="internal" clearable="internal" value="s3cret!"></md-text-field>
+          <awc-text-field variant="filled" label="${t(globals.locale, 'textfield.password')}" type="password" password-toggle="internal" value="s3cret!"></awc-text-field>
+          <awc-text-field variant="outlined" label="${t(globals.locale, 'textfield.password')}" type="password" password-toggle="internal" value="s3cret!"></awc-text-field>
+          <awc-text-field variant="filled" label="Password + Clear" type="password" password-toggle="internal" clearable="internal" value="s3cret!"></awc-text-field>
         </div>
         <div class="pw-external-col">
           <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">External (controlled)</h3>
-          <md-text-field
+          <awc-text-field
             variant="filled"
             label="${t(globals.locale, 'textfield.password')}"
             type="password"
             password-toggle="external"
             value="s3cret!"
             @mdPasswordToggle=${logToggle}
-          ></md-text-field>
-          <md-text-field
+          ></awc-text-field>
+          <awc-text-field
             variant="outlined"
             label="${t(globals.locale, 'textfield.password')}"
             type="password"
             password-toggle="external"
             value="s3cret!"
             @mdPasswordToggle=${logToggle}
-          ></md-text-field>
+          ></awc-text-field>
           <div class="event-log">
             <div class="event-log__placeholder">Waiting for mdPasswordToggle events…</div>
           </div>
@@ -732,54 +732,54 @@ export const MultiLine: Story = {
     <div style="display:flex; gap:32px; flex-wrap:wrap; padding:16px;">
       <div style="display:flex; flex-direction:column; gap:24px; width:320px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Filled – Auto-grow</h3>
-        <md-text-field
+        <awc-text-field
           variant="filled"
           label="${t(globals.locale, 'textfield.description')}"
           multiline="auto-grow"
           value="This is an auto-growing text field. As you type more content, the field will expand vertically to accommodate it."
           supporting-text="Expands as you type"
-        ></md-text-field>
-        <md-text-field
+        ></awc-text-field>
+        <awc-text-field
           variant="filled"
           label="${t(globals.locale, 'textfield.notes')}"
           multiline="auto-grow"
           placeholder="${t(globals.locale, 'textfield.startTyping')}"
         >
           <span slot="leading-icon" class="material-symbols-outlined">edit_note</span>
-        </md-text-field>
-        <md-text-field
+        </awc-text-field>
+        <awc-text-field
           variant="filled"
           label="${t(globals.locale, 'textfield.comment')}"
           multiline="auto-grow"
           clearable="internal"
           value="Clearable auto-grow field"
-        ></md-text-field>
+        ></awc-text-field>
       </div>
       <div style="display:flex; flex-direction:column; gap:24px; width:320px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Outlined – Auto-grow</h3>
-        <md-text-field
+        <awc-text-field
           variant="outlined"
           label="${t(globals.locale, 'textfield.description')}"
           multiline="auto-grow"
           value="This is an auto-growing text field. As you type more content, the field will expand vertically to accommodate it."
           supporting-text="Expands as you type"
-        ></md-text-field>
-        <md-text-field
+        ></awc-text-field>
+        <awc-text-field
           variant="outlined"
           label="${t(globals.locale, 'textfield.notes')}"
           multiline="auto-grow"
           placeholder="${t(globals.locale, 'textfield.startTyping')}"
         >
           <span slot="leading-icon" class="material-symbols-outlined">edit_note</span>
-        </md-text-field>
-        <md-text-field
+        </awc-text-field>
+        <awc-text-field
           variant="outlined"
           label="${t(globals.locale, 'textfield.bio')}"
           multiline="auto-grow"
           rows="3"
           max-length="200"
           value="Custom rows (3) with character counter"
-        ></md-text-field>
+        ></awc-text-field>
       </div>
     </div>
   `,
@@ -790,22 +790,22 @@ export const TextArea: Story = {
     <div style="display:flex; gap:32px; flex-wrap:wrap; padding:16px;">
       <div style="display:flex; flex-direction:column; gap:24px; width:320px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Filled – Fixed (Text Area)</h3>
-        <md-text-field
+        <awc-text-field
           variant="filled"
           label="${t(globals.locale, 'textfield.message')}"
           multiline="fixed"
           value="This is a fixed-height text area. It has a set number of visible rows and scrolls vertically when the content exceeds the visible area. This is the recommended approach for long-form text input on the web."
           supporting-text="Fixed height, scrolls vertically"
-        ></md-text-field>
-        <md-text-field
+        ></awc-text-field>
+        <awc-text-field
           variant="filled"
           label="${t(globals.locale, 'textfield.feedback')}"
           multiline="fixed"
           rows="6"
           placeholder="${t(globals.locale, 'textfield.tellUsThink')}"
           max-length="500"
-        ></md-text-field>
-        <md-text-field
+        ></awc-text-field>
+        <awc-text-field
           variant="filled"
           label="${t(globals.locale, 'textfield.address')}"
           multiline="fixed"
@@ -813,32 +813,32 @@ export const TextArea: Story = {
           value="123 Main Street&#10;Apt 4B&#10;New York, NY 10001"
         >
           <span slot="leading-icon" class="material-symbols-outlined">location_on</span>
-        </md-text-field>
+        </awc-text-field>
       </div>
       <div style="display:flex; flex-direction:column; gap:24px; width:320px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Outlined – Fixed (Text Area)</h3>
-        <md-text-field
+        <awc-text-field
           variant="outlined"
           label="${t(globals.locale, 'textfield.message')}"
           multiline="fixed"
           value="This is a fixed-height text area. It has a set number of visible rows and scrolls vertically when the content exceeds the visible area. This is the recommended approach for long-form text input on the web."
           supporting-text="Fixed height, scrolls vertically"
-        ></md-text-field>
-        <md-text-field
+        ></awc-text-field>
+        <awc-text-field
           variant="outlined"
           label="${t(globals.locale, 'textfield.review')}"
           multiline="fixed"
           rows="6"
           placeholder="${t(globals.locale, 'textfield.writeReview')}"
           max-length="1000"
-        ></md-text-field>
-        <md-text-field
+        ></awc-text-field>
+        <awc-text-field
           variant="outlined"
           label="Disabled"
           multiline="fixed"
           disabled
           value="This text area is disabled"
-        ></md-text-field>
+        ></awc-text-field>
       </div>
     </div>
   `,
@@ -849,17 +849,17 @@ export const InputRestrictions: Story = {
     <div style="display:flex; gap:32px; flex-wrap:wrap; padding:16px;">
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Preset Restrictions</h3>
-        <md-text-field variant="filled" label="Numeric only" restrict="numeric" supporting-text="Only digits 0-9"></md-text-field>
-        <md-text-field variant="filled" label="Integer" restrict="integer" supporting-text="Digits and minus sign"></md-text-field>
-        <md-text-field variant="filled" label="Decimal" restrict="decimal" supporting-text="Digits, dot, minus"></md-text-field>
-        <md-text-field variant="filled" label="Alpha only" restrict="alpha" supporting-text="Letters only"></md-text-field>
-        <md-text-field variant="filled" label="Alphanumeric" restrict="alphanumeric" supporting-text="Letters and digits"></md-text-field>
+        <awc-text-field variant="filled" label="Numeric only" restrict="numeric" supporting-text="Only digits 0-9"></awc-text-field>
+        <awc-text-field variant="filled" label="Integer" restrict="integer" supporting-text="Digits and minus sign"></awc-text-field>
+        <awc-text-field variant="filled" label="Decimal" restrict="decimal" supporting-text="Digits, dot, minus"></awc-text-field>
+        <awc-text-field variant="filled" label="Alpha only" restrict="alpha" supporting-text="Letters only"></awc-text-field>
+        <awc-text-field variant="filled" label="Alphanumeric" restrict="alphanumeric" supporting-text="Letters and digits"></awc-text-field>
       </div>
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Custom Restrictions</h3>
-        <md-text-field variant="outlined" label="Phone" restrict="[0-9+() -]" supporting-text="Digits, +, (), space, dash" prefix-text="+"></md-text-field>
-        <md-text-field variant="outlined" label="Hex color" restrict="[0-9a-fA-F]" supporting-text="0-9 and A-F" prefix-text="#" max-length="6"></md-text-field>
-        <md-text-field variant="outlined" label="Time (HH:MM)" restrict="[0-9:]" supporting-text="Digits and colon" placeholder="12:30"></md-text-field>
+        <awc-text-field variant="outlined" label="Phone" restrict="[0-9+() -]" supporting-text="Digits, +, (), space, dash" prefix-text="+"></awc-text-field>
+        <awc-text-field variant="outlined" label="Hex color" restrict="[0-9a-fA-F]" supporting-text="0-9 and A-F" prefix-text="#" max-length="6"></awc-text-field>
+        <awc-text-field variant="outlined" label="Time (HH:MM)" restrict="[0-9:]" supporting-text="Digits and colon" placeholder="12:30"></awc-text-field>
       </div>
     </div>
   `,
@@ -1078,63 +1078,63 @@ export const Formatters: Story = {
       <div style="display:flex; gap:32px; flex-wrap:wrap; padding:16px;">
         <div style="display:flex; flex-direction:column; gap:24px; width:300px;">
           <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Numbers (format on blur)</h3>
-          <md-text-field id="fmt-number" variant="filled" label="Amount" restrict="decimal" value="132000" supporting-text="132,000.00"></md-text-field>
-          <md-text-field id="fmt-currency" variant="filled" label="Price" restrict="decimal" value="9999.5" prefix-text="$" supporting-text="$9,999.50"></md-text-field>
-          <md-text-field id="fmt-euro" variant="outlined" label="Betrag" restrict="[0-9,\\-]" value="1234.56" suffix-text="€" supporting-text="1.234,56 €"></md-text-field>
-          <md-text-field id="fmt-percent" variant="filled" label="Percentage" restrict="decimal" value="85.5" suffix-text="%" supporting-text="85.5%"></md-text-field>
-          <md-text-field id="fmt-bytes" variant="outlined" label="File Size" restrict="numeric" value="1548576" supporting-text="1.48 MB"></md-text-field>
-          <md-text-field id="fmt-integer" variant="filled" label="Population" restrict="numeric" value="8425000" supporting-text="8,425,000"></md-text-field>
-          <md-text-field id="fmt-weight" variant="outlined" label="Weight" restrict="decimal" value="72.5" suffix-text="kg" supporting-text="72.5 kg"></md-text-field>
-          <md-text-field id="fmt-temp" variant="filled" label="Temperature" restrict="decimal" value="36.6" suffix-text="°C" supporting-text="36.6 °C"></md-text-field>
-          <md-text-field id="fmt-distance" variant="outlined" label="Distance" restrict="decimal" value="42195" suffix-text="km" supporting-text="42,195.000 km"></md-text-field>
-          <md-text-field id="fmt-compact" variant="filled" label="Compact Number" restrict="decimal" value="1500000" supporting-text="1.5M"></md-text-field>
-          <md-text-field id="fmt-gpa" variant="outlined" label="GPA" restrict="decimal" value="3.85" supporting-text="3.85 (max 4.00)"></md-text-field>
-          <md-text-field id="fmt-jpn" variant="filled" label="Yen Amount" restrict="numeric" value="150000" prefix-text="¥" supporting-text="¥150,000"></md-text-field>
+          <awc-text-field id="fmt-number" variant="filled" label="Amount" restrict="decimal" value="132000" supporting-text="132,000.00"></awc-text-field>
+          <awc-text-field id="fmt-currency" variant="filled" label="Price" restrict="decimal" value="9999.5" prefix-text="$" supporting-text="$9,999.50"></awc-text-field>
+          <awc-text-field id="fmt-euro" variant="outlined" label="Betrag" restrict="[0-9,\\-]" value="1234.56" suffix-text="€" supporting-text="1.234,56 €"></awc-text-field>
+          <awc-text-field id="fmt-percent" variant="filled" label="Percentage" restrict="decimal" value="85.5" suffix-text="%" supporting-text="85.5%"></awc-text-field>
+          <awc-text-field id="fmt-bytes" variant="outlined" label="File Size" restrict="numeric" value="1548576" supporting-text="1.48 MB"></awc-text-field>
+          <awc-text-field id="fmt-integer" variant="filled" label="Population" restrict="numeric" value="8425000" supporting-text="8,425,000"></awc-text-field>
+          <awc-text-field id="fmt-weight" variant="outlined" label="Weight" restrict="decimal" value="72.5" suffix-text="kg" supporting-text="72.5 kg"></awc-text-field>
+          <awc-text-field id="fmt-temp" variant="filled" label="Temperature" restrict="decimal" value="36.6" suffix-text="°C" supporting-text="36.6 °C"></awc-text-field>
+          <awc-text-field id="fmt-distance" variant="outlined" label="Distance" restrict="decimal" value="42195" suffix-text="km" supporting-text="42,195.000 km"></awc-text-field>
+          <awc-text-field id="fmt-compact" variant="filled" label="Compact Number" restrict="decimal" value="1500000" supporting-text="1.5M"></awc-text-field>
+          <awc-text-field id="fmt-gpa" variant="outlined" label="GPA" restrict="decimal" value="3.85" supporting-text="3.85 (max 4.00)"></awc-text-field>
+          <awc-text-field id="fmt-jpn" variant="filled" label="Yen Amount" restrict="numeric" value="150000" prefix-text="¥" supporting-text="¥150,000"></awc-text-field>
         </div>
         <div style="display:flex; flex-direction:column; gap:24px; width:300px;">
           <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Live formatting (format on input)</h3>
-          <md-text-field id="fmt-number-live" variant="filled" label="Amount (live)" restrict="decimal" value="132000" format-on="input" supporting-text="132,000 as you type"></md-text-field>
-          <md-text-field id="fmt-currency-live" variant="filled" label="Price (live)" restrict="decimal" value="9999.5" format-on="input" prefix-text="$" supporting-text="$9,999.50 as you type"></md-text-field>
-          <md-text-field id="fmt-euro-live" variant="outlined" label="Betrag (live)" restrict="[0-9,\\-]" value="1234.56" format-on="input" suffix-text="€" supporting-text="1.234,56 € as you type"></md-text-field>
-          <md-text-field id="fmt-phone" max-length="10" variant="filled" label="Phone" restrict="numeric" value="5551234567" format-on="input" supporting-text="(555) 123-4567"></md-text-field>
-          <md-text-field id="fmt-card" variant="outlined" label="Card Number" restrict="numeric" value="4111111111111111" format-on="input" max-length="16" supporting-text="4111 1111 1111 1111">
+          <awc-text-field id="fmt-number-live" variant="filled" label="Amount (live)" restrict="decimal" value="132000" format-on="input" supporting-text="132,000 as you type"></awc-text-field>
+          <awc-text-field id="fmt-currency-live" variant="filled" label="Price (live)" restrict="decimal" value="9999.5" format-on="input" prefix-text="$" supporting-text="$9,999.50 as you type"></awc-text-field>
+          <awc-text-field id="fmt-euro-live" variant="outlined" label="Betrag (live)" restrict="[0-9,\\-]" value="1234.56" format-on="input" suffix-text="€" supporting-text="1.234,56 € as you type"></awc-text-field>
+          <awc-text-field id="fmt-phone" max-length="10" variant="filled" label="Phone" restrict="numeric" value="5551234567" format-on="input" supporting-text="(555) 123-4567"></awc-text-field>
+          <awc-text-field id="fmt-card" variant="outlined" label="Card Number" restrict="numeric" value="4111111111111111" format-on="input" max-length="16" supporting-text="4111 1111 1111 1111">
             <span slot="leading-icon" class="material-symbols-outlined">credit_card</span>
-          </md-text-field>
-          <md-text-field id="fmt-card-exp" variant="filled" label="Expiry Date" restrict="numeric" format-on="input" placeholder="MM/YY" supporting-text="e.g. 03/28">
+          </awc-text-field>
+          <awc-text-field id="fmt-card-exp" variant="filled" label="Expiry Date" restrict="numeric" format-on="input" placeholder="MM/YY" supporting-text="e.g. 03/28">
             <span slot="leading-icon" class="material-symbols-outlined">event</span>
-          </md-text-field>
-          <md-text-field id="fmt-card-cvv" variant="filled" label="CVV" restrict="numeric" format-on="input" max-length="4" type="password" supporting-text="3 or 4 digits">
+          </awc-text-field>
+          <awc-text-field id="fmt-card-cvv" variant="filled" label="CVV" restrict="numeric" format-on="input" max-length="4" type="password" supporting-text="3 or 4 digits">
             <span slot="leading-icon" class="material-symbols-outlined">lock</span>
-          </md-text-field>
-          <md-text-field id="fmt-ssn" variant="filled" label="SSN" restrict="numeric" value="123456789" format-on="input" max-length="9" supporting-text="123-45-6789"></md-text-field>
-          <md-text-field id="fmt-date" variant="outlined" label="Date" restrict="numeric" value="12252025" format-on="input" max-length="8" placeholder="MM/DD/YYYY" supporting-text="12/25/2025"></md-text-field>
-          <md-text-field id="fmt-time" variant="filled" label="Time" restrict="numeric" value="1430" format-on="input" max-length="4" placeholder="HH:MM" supporting-text="14:30"></md-text-field>
-          <md-text-field id="fmt-iban" variant="outlined" label="IBAN" value="DE89370400440532013000" format-on="input" restrict="alphanumeric" supporting-text="DE89 3704 0044 0532 0130 00"></md-text-field>
-          <md-text-field id="fmt-zip" variant="filled" label="ZIP+4 Code" restrict="numeric" value="100011234" format-on="input" supporting-text="10001-1234"></md-text-field>
-          <md-text-field id="fmt-ip" variant="outlined" label="IP Address" restrict="numeric" value="192168001001" format-on="input" supporting-text="192.168.001.001">
+          </awc-text-field>
+          <awc-text-field id="fmt-ssn" variant="filled" label="SSN" restrict="numeric" value="123456789" format-on="input" max-length="9" supporting-text="123-45-6789"></awc-text-field>
+          <awc-text-field id="fmt-date" variant="outlined" label="Date" restrict="numeric" value="12252025" format-on="input" max-length="8" placeholder="MM/DD/YYYY" supporting-text="12/25/2025"></awc-text-field>
+          <awc-text-field id="fmt-time" variant="filled" label="Time" restrict="numeric" value="1430" format-on="input" max-length="4" placeholder="HH:MM" supporting-text="14:30"></awc-text-field>
+          <awc-text-field id="fmt-iban" variant="outlined" label="IBAN" value="DE89370400440532013000" format-on="input" restrict="alphanumeric" supporting-text="DE89 3704 0044 0532 0130 00"></awc-text-field>
+          <awc-text-field id="fmt-zip" variant="filled" label="ZIP+4 Code" restrict="numeric" value="100011234" format-on="input" supporting-text="10001-1234"></awc-text-field>
+          <awc-text-field id="fmt-ip" variant="outlined" label="IP Address" restrict="numeric" value="192168001001" format-on="input" supporting-text="192.168.001.001">
             <span slot="leading-icon" class="material-symbols-outlined">lan</span>
-          </md-text-field>
-          <md-text-field id="fmt-mac" variant="filled" label="MAC Address" restrict="[0-9a-fA-F]" value="AABBCCDDEEFF" format-on="input" supporting-text="AA:BB:CC:DD:EE:FF">
+          </awc-text-field>
+          <awc-text-field id="fmt-mac" variant="filled" label="MAC Address" restrict="[0-9a-fA-F]" value="AABBCCDDEEFF" format-on="input" supporting-text="AA:BB:CC:DD:EE:FF">
             <span slot="leading-icon" class="material-symbols-outlined">router</span>
-          </md-text-field>
-          <md-text-field id="fmt-uk-phone" variant="outlined" label="UK Phone" restrict="numeric" value="442079460958" format-on="input" supporting-text="+44 20 7946 0958">
+          </awc-text-field>
+          <awc-text-field id="fmt-uk-phone" variant="outlined" label="UK Phone" restrict="numeric" value="442079460958" format-on="input" supporting-text="+44 20 7946 0958">
             <span slot="leading-icon" class="material-symbols-outlined">call</span>
-          </md-text-field>
+          </awc-text-field>
         </div>
         <div style="display:flex; flex-direction:column; gap:24px; width:300px;">
           <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Text Transforms (format on blur)</h3>
-          <md-text-field id="fmt-uppercase" variant="filled" label="UPPERCASE" value="hello world" supporting-text="HELLO WORLD"></md-text-field>
-          <md-text-field id="fmt-lowercase" variant="outlined" label="lowercase" value="Hello World" supporting-text="hello world"></md-text-field>
-          <md-text-field id="fmt-capitalize" variant="filled" label="Title Case" value="john doe smith" supporting-text="John Doe Smith"></md-text-field>
-          <md-text-field id="fmt-sentence" variant="outlined" label="Sentence case" value="hello world. goodbye moon" supporting-text="Hello world. Goodbye moon"></md-text-field>
-          <md-text-field id="fmt-slug" variant="filled" label="slug-case" value="Hello World Example" supporting-text="hello-world-example"></md-text-field>
-          <md-text-field id="fmt-camel" variant="outlined" label="camelCase" value="get user name" supporting-text="getUserName"></md-text-field>
-          <md-text-field id="fmt-snake" variant="filled" label="snake_case" value="Get User Name" supporting-text="get_user_name"></md-text-field>
-          <md-text-field id="fmt-trim" variant="outlined" label="Trim Spaces" value="  too   many   spaces  " supporting-text="too many spaces"></md-text-field>
-          <md-text-field id="fmt-email" variant="filled" label="Email Normalize" value="  John.Doe@Example.COM  " supporting-text="john.doe@example.com">
+          <awc-text-field id="fmt-uppercase" variant="filled" label="UPPERCASE" value="hello world" supporting-text="HELLO WORLD"></awc-text-field>
+          <awc-text-field id="fmt-lowercase" variant="outlined" label="lowercase" value="Hello World" supporting-text="hello world"></awc-text-field>
+          <awc-text-field id="fmt-capitalize" variant="filled" label="Title Case" value="john doe smith" supporting-text="John Doe Smith"></awc-text-field>
+          <awc-text-field id="fmt-sentence" variant="outlined" label="Sentence case" value="hello world. goodbye moon" supporting-text="Hello world. Goodbye moon"></awc-text-field>
+          <awc-text-field id="fmt-slug" variant="filled" label="slug-case" value="Hello World Example" supporting-text="hello-world-example"></awc-text-field>
+          <awc-text-field id="fmt-camel" variant="outlined" label="camelCase" value="get user name" supporting-text="getUserName"></awc-text-field>
+          <awc-text-field id="fmt-snake" variant="filled" label="snake_case" value="Get User Name" supporting-text="get_user_name"></awc-text-field>
+          <awc-text-field id="fmt-trim" variant="outlined" label="Trim Spaces" value="  too   many   spaces  " supporting-text="too many spaces"></awc-text-field>
+          <awc-text-field id="fmt-email" variant="filled" label="Email Normalize" value="  John.Doe@Example.COM  " supporting-text="john.doe@example.com">
             <span slot="leading-icon" class="material-symbols-outlined">mail</span>
-          </md-text-field>
-          <md-text-field id="fmt-reverse" variant="outlined" label="Reverse Text" value="Hello World" supporting-text="dlroW olleH"></md-text-field>
+          </awc-text-field>
+          <awc-text-field id="fmt-reverse" variant="outlined" label="Reverse Text" value="Hello World" supporting-text="dlroW olleH"></awc-text-field>
         </div>
       </div>
     `;
@@ -1146,44 +1146,44 @@ export const SpeechToText: Story = {
     <div style="display:flex; gap:32px; flex-wrap:wrap; padding:16px;">
       <div style="display:flex; flex-direction:column; gap:24px; width:320px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Internal (component manages recognition)</h3>
-        <md-text-field
+        <awc-text-field
           variant="filled"
           label="${t(globals.locale, 'textfield.voiceSearch')}"
           speech-to-text="internal"
           supporting-text="${t(globals.locale, 'textfield.micSpeak')}"
         >
           <span slot="leading-icon" class="material-symbols-outlined">search</span>
-        </md-text-field>
-        <md-text-field
+        </awc-text-field>
+        <awc-text-field
           variant="outlined"
           label="${t(globals.locale, 'textfield.dictation')}"
           speech-to-text="internal"
           multiline="auto-grow"
           supporting-text="Works with multiline too"
-        ></md-text-field>
-        <md-text-field
+        ></awc-text-field>
+        <awc-text-field
           variant="filled"
           label="German input"
           speech-to-text="internal"
           speech-lang="de-DE"
           supporting-text="speech-lang='de-DE'"
-        ></md-text-field>
+        ></awc-text-field>
       </div>
       <div style="display:flex; flex-direction:column; gap:24px; width:320px;" class="stt-external-col">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">External (consumer controls recognition)</h3>
-        <md-text-field
+        <awc-text-field
           variant="filled"
           label="${t(globals.locale, 'textfield.voiceNote')}"
           speech-to-text="external"
           supporting-text="Consumer manages the Web Speech API"
-        ></md-text-field>
-        <md-text-field
+        ></awc-text-field>
+        <awc-text-field
           variant="outlined"
           label="With clear"
           speech-to-text="internal"
           clearable="internal"
           value="Try clearing or dictating"
-        ></md-text-field>
+        ></awc-text-field>
         <div class="event-log" style="font-family:monospace; font-size:12px; color:#666; background:#f5f5f5; padding:12px; border-radius:8px; max-height:120px; overflow-y:auto;">
           Waiting for mdSpeechResult events...
         </div>
@@ -1193,7 +1193,7 @@ export const SpeechToText: Story = {
       requestAnimationFrame(() => {
         const col = document.querySelector('.stt-external-col');
         if (!col) return;
-        const fields = col.querySelectorAll('md-text-field');
+        const fields = col.querySelectorAll('awc-text-field');
         const log = col.querySelector('.event-log');
         fields.forEach(field => {
           field.addEventListener('mdSpeechResult', (e) => {
@@ -1238,19 +1238,19 @@ export const Density: Story = {
     <div style="display:flex; gap:32px; flex-wrap:wrap; padding:16px;">
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Filled</h3>
-        <md-text-field variant="filled" label="Default (56px)" value="density 0"></md-text-field>
-        <md-text-field variant="filled" label="Density -1 (52px)" value="density -1" density="-1"></md-text-field>
-        <md-text-field variant="filled" label="Density -2 (48px)" value="density -2" density="-2"></md-text-field>
-        <md-text-field variant="filled" label="Density -3 (44px)" value="density -3" density="-3"></md-text-field>
-        <md-text-field variant="filled" label="Density -4 (40px)" value="density -4" density="-4"></md-text-field>
+        <awc-text-field variant="filled" label="Default (56px)" value="density 0"></awc-text-field>
+        <awc-text-field variant="filled" label="Density -1 (52px)" value="density -1" density="-1"></awc-text-field>
+        <awc-text-field variant="filled" label="Density -2 (48px)" value="density -2" density="-2"></awc-text-field>
+        <awc-text-field variant="filled" label="Density -3 (44px)" value="density -3" density="-3"></awc-text-field>
+        <awc-text-field variant="filled" label="Density -4 (40px)" value="density -4" density="-4"></awc-text-field>
       </div>
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Outlined</h3>
-        <md-text-field variant="outlined" label="Default (56px)" value="density 0"></md-text-field>
-        <md-text-field variant="outlined" label="Density -1 (52px)" value="density -1" density="-1"></md-text-field>
-        <md-text-field variant="outlined" label="Density -2 (48px)" value="density -2" density="-2"></md-text-field>
-        <md-text-field variant="outlined" label="Density -3 (44px)" value="density -3" density="-3"></md-text-field>
-        <md-text-field variant="outlined" label="Density -4 (40px)" value="density -4" density="-4"></md-text-field>
+        <awc-text-field variant="outlined" label="Default (56px)" value="density 0"></awc-text-field>
+        <awc-text-field variant="outlined" label="Density -1 (52px)" value="density -1" density="-1"></awc-text-field>
+        <awc-text-field variant="outlined" label="Density -2 (48px)" value="density -2" density="-2"></awc-text-field>
+        <awc-text-field variant="outlined" label="Density -3 (44px)" value="density -3" density="-3"></awc-text-field>
+        <awc-text-field variant="outlined" label="Density -4 (40px)" value="density -4" density="-4"></awc-text-field>
       </div>
     </div>
   `,
@@ -1261,31 +1261,31 @@ export const RTL: Story = {
     <div dir="rtl" style="display:flex; gap:32px; flex-wrap:wrap; padding:16px;">
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Filled RTL</h3>
-        <md-text-field variant="filled" label="بحث" value="مرحبا بالعالم">
+        <awc-text-field variant="filled" label="بحث" value="مرحبا بالعالم">
           <span slot="leading-icon" class="material-symbols-outlined">search</span>
-        </md-text-field>
-        <md-text-field variant="filled" label="البريد الإلكتروني" value="user@example.com">
+        </awc-text-field>
+        <awc-text-field variant="filled" label="البريد الإلكتروني" value="user@example.com">
           <span slot="leading-icon" class="material-symbols-outlined">mail</span>
           <span slot="trailing-icon" class="material-symbols-outlined">cancel</span>
-        </md-text-field>
-        <md-text-field variant="filled" label="كلمة المرور" type="password" password-toggle="internal" value="s3cret!"></md-text-field>
-        <md-text-field variant="filled" label="مسح" clearable="internal" value="نص للمسح">
+        </awc-text-field>
+        <awc-text-field variant="filled" label="كلمة المرور" type="password" password-toggle="internal" value="s3cret!"></awc-text-field>
+        <awc-text-field variant="filled" label="مسح" clearable="internal" value="نص للمسح">
           <span slot="leading-icon" class="material-symbols-outlined">search</span>
-        </md-text-field>
+        </awc-text-field>
       </div>
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
         <h3 style="margin:0; font-family:sans-serif; font-size:14px; color:#666;">Outlined RTL</h3>
-        <md-text-field variant="outlined" label="بحث" value="مرحبا بالعالم">
+        <awc-text-field variant="outlined" label="بحث" value="مرحبا بالعالم">
           <span slot="leading-icon" class="material-symbols-outlined">search</span>
-        </md-text-field>
-        <md-text-field variant="outlined" label="البريد الإلكتروني" value="user@example.com">
+        </awc-text-field>
+        <awc-text-field variant="outlined" label="البريد الإلكتروني" value="user@example.com">
           <span slot="leading-icon" class="material-symbols-outlined">mail</span>
           <span slot="trailing-icon" class="material-symbols-outlined">cancel</span>
-        </md-text-field>
-        <md-text-field variant="outlined" label="كلمة المرور" type="password" password-toggle="internal" value="s3cret!"></md-text-field>
-        <md-text-field variant="outlined" label="خطأ" error error-text="هذا الحقل مطلوب">
+        </awc-text-field>
+        <awc-text-field variant="outlined" label="كلمة المرور" type="password" password-toggle="internal" value="s3cret!"></awc-text-field>
+        <awc-text-field variant="outlined" label="خطأ" error error-text="هذا الحقل مطلوب">
           <span slot="trailing-icon" class="material-symbols-outlined">error</span>
-        </md-text-field>
+        </awc-text-field>
       </div>
     </div>
   `,
@@ -1328,14 +1328,14 @@ export const DarkTheme: Story = {
   render: () => html`
     <div style="display:flex; gap:32px; flex-wrap:wrap; padding:16px;">
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
-        <md-text-field variant="filled" label="Filled Dark"></md-text-field>
-        <md-text-field variant="filled" label="Filled Populated" value="Hello"></md-text-field>
-        <md-text-field variant="filled" label="Filled Error" error error-text="Error message"></md-text-field>
+        <awc-text-field variant="filled" label="Filled Dark"></awc-text-field>
+        <awc-text-field variant="filled" label="Filled Populated" value="Hello"></awc-text-field>
+        <awc-text-field variant="filled" label="Filled Error" error error-text="Error message"></awc-text-field>
       </div>
       <div style="display:flex; flex-direction:column; gap:24px; width:280px;">
-        <md-text-field variant="outlined" label="Outlined Dark"></md-text-field>
-        <md-text-field variant="outlined" label="Outlined Populated" value="Hello"></md-text-field>
-        <md-text-field variant="outlined" label="Outlined Error" error error-text="Error message"></md-text-field>
+        <awc-text-field variant="outlined" label="Outlined Dark"></awc-text-field>
+        <awc-text-field variant="outlined" label="Outlined Populated" value="Hello"></awc-text-field>
+        <awc-text-field variant="outlined" label="Outlined Error" error error-text="Error message"></awc-text-field>
       </div>
     </div>
   `,
@@ -1364,9 +1364,9 @@ export const NativeForm: Story = {
         document.getElementById('tf-form-out')!.textContent = out;
       }}
     >
-      <md-text-field name="user" label="${t(globals.locale, 'textfield.username')}" required supporting-text="Required — blocks submit when empty" value="ada"></md-text-field>
-      <md-text-field name="email" label="${t(globals.locale, 'textfield.email')}" type="email" autocomplete="email" inputmode="email" supporting-text="type=email validity surfaces on the host"></md-text-field>
-      <md-text-field name="pin" label="${t(globals.locale, 'textfield.pin')}" restrict="numeric" max-length="4" inputmode="numeric"></md-text-field>
+      <awc-text-field name="user" label="${t(globals.locale, 'textfield.username')}" required supporting-text="Required — blocks submit when empty" value="ada"></awc-text-field>
+      <awc-text-field name="email" label="${t(globals.locale, 'textfield.email')}" type="email" autocomplete="email" inputmode="email" supporting-text="type=email validity surfaces on the host"></awc-text-field>
+      <awc-text-field name="pin" label="${t(globals.locale, 'textfield.pin')}" restrict="numeric" max-length="4" inputmode="numeric"></awc-text-field>
       <fieldset style="border: 1px dashed color-mix(in srgb, currentColor 30%, transparent); border-radius: 8px; padding: 12px;">
         <legend style="font: 12px system-ui; padding-inline: 4px;">
           <label style="display: inline-flex; align-items: center; gap: 6px;">
@@ -1375,11 +1375,11 @@ export const NativeForm: Story = {
             }} /> disable fieldset
           </label>
         </legend>
-        <md-text-field name="note" label="${t(globals.locale, 'textfield.note')}" value="inside a fieldset"></md-text-field>
+        <awc-text-field name="note" label="${t(globals.locale, 'textfield.note')}" value="inside a fieldset"></awc-text-field>
       </fieldset>
       <div style="display: flex; gap: 10px;">
-        <md-button type="submit" variant="filled">${t(globals.locale, 'submit')}</md-button>
-        <md-button type="reset" variant="outlined">${t(globals.locale, 'textfield.reset')}</md-button>
+        <awc-button type="submit" variant="filled">${t(globals.locale, 'submit')}</awc-button>
+        <awc-button type="reset" variant="outlined">${t(globals.locale, 'textfield.reset')}</awc-button>
       </div>
       <pre id="tf-form-out" role="log" aria-label="FormData output" style="min-height: 70px; padding: 12px; border-radius: 8px; background: color-mix(in srgb, currentColor 6%, transparent); font: 12px/1.7 ui-monospace, monospace;"></pre>
     </form>
@@ -1429,9 +1429,9 @@ export const FormatterInteractions: Story = {
   parameters: { layout: 'padded' },
   render: () => html`
     <div style="display:flex; flex-direction:column; gap:24px; padding:16px; width:320px;">
-      <md-text-field id="fmt-blur-i" variant="outlined" label="Blur format"></md-text-field>
-      <md-text-field id="fmt-live-i" variant="outlined" label="Live format" format-on="input"></md-text-field>
-      <md-text-field id="fmt-fallback-i" variant="outlined" label="Live, no parser" format-on="input"></md-text-field>
+      <awc-text-field id="fmt-blur-i" variant="outlined" label="Blur format"></awc-text-field>
+      <awc-text-field id="fmt-live-i" variant="outlined" label="Live format" format-on="input"></awc-text-field>
+      <awc-text-field id="fmt-fallback-i" variant="outlined" label="Live, no parser" format-on="input"></awc-text-field>
     </div>
   `,
 
@@ -1480,8 +1480,8 @@ export const SearchBehavior: Story = {
   parameters: { layout: 'padded' },
   render: () => html`
     <div style="display:flex; flex-direction:column; gap:24px; padding:16px; width:320px;">
-      <md-text-field id="tf-debounced" variant="outlined" label="Debounced" debounce="80"></md-text-field>
-      <md-text-field id="tf-throttled" variant="outlined" label="Throttled" throttle="80"></md-text-field>
+      <awc-text-field id="tf-debounced" variant="outlined" label="Debounced" debounce="80"></awc-text-field>
+      <awc-text-field id="tf-throttled" variant="outlined" label="Throttled" throttle="80"></awc-text-field>
     </div>
   `,
 

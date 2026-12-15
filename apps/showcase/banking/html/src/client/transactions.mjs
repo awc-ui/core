@@ -3,7 +3,7 @@
  *
  * WHAT THIS FILE IS ALLOWED TO DO, AND WHAT IT IS NOT.
  *
- * md-chip selects nothing and md-search narrows nothing — each is display state
+ * awc-chip selects nothing and awc-search narrows nothing — each is display state
  * plus a REQUEST, and the host answers it. The React screen answers by calling
  * getTransactions() with the five chosen values and re-rendering; this build
  * answers by calling THE SAME getTransactions() and MOVING the rows the build
@@ -90,7 +90,7 @@ export function enhanceTransactions(root = document) {
   const readGroups = (container) => {
     const groups = [];
     for (const el of container.querySelectorAll('[data-day]')) {
-      const list = el.querySelector('md-list');
+      const list = el.querySelector('awc-list');
       groups.push({
         date: el.dataset.day,
         el,
@@ -196,7 +196,7 @@ export function enhanceTransactions(root = document) {
          while there is nothing to reset. */
       const foot = body.querySelector('.facet-foot');
       const template = body.querySelector('template[data-clear]');
-      const clear = foot?.querySelector('md-button');
+      const clear = foot?.querySelector('awc-button');
       if (dirty && !clear && template) {
         foot.appendChild(template.content.firstElementChild.cloneNode(true));
       } else if (!dirty && clear) {
@@ -204,7 +204,7 @@ export function enhanceTransactions(root = document) {
       }
 
       /* The collapsed header says the list is filtered without being opened. */
-      const item = body.closest('md-accordion-item');
+      const item = body.closest('awc-accordion-item');
       if (item) {
         const text = body.querySelector('[data-count]')?.textContent ?? '';
         if (dirty) item.setAttribute('supporting-text', text);
@@ -216,7 +216,7 @@ export function enhanceTransactions(root = document) {
        and the desktop body are the same element, but a chip that was pressed
        and a chip that has to turn OFF because a sibling turned on are the same
        update. */
-    for (const chip of root.querySelectorAll('[data-facet] md-chip')) {
+    for (const chip of root.querySelectorAll('[data-facet] awc-chip')) {
       const { month, account, category, status } = chip.dataset;
       const on =
         (month !== undefined && month === state.month) ||
@@ -236,7 +236,7 @@ export function enhanceTransactions(root = document) {
    * screen survives it.
    */
   root.addEventListener('mdSelect', (event) => {
-    const chip = event.target?.closest?.('md-chip');
+    const chip = event.target?.closest?.('awc-chip');
     const row = chip?.closest?.('[data-facet]');
     if (!chip || !row) return;
     const on = event.detail?.selected;
@@ -265,7 +265,7 @@ export function enhanceTransactions(root = document) {
   /* `mdSearch`, not `mdInput`: it is debounced and distinct-until-changed,
      which is what a filter over 652 rows wants, and clearing the field flushes
      it immediately so the list comes straight back. The detail is `{ value }` —
-     md-text-field's `mdInput` detail IS the bare string, and the two are
+     awc-text-field's `mdInput` detail IS the bare string, and the two are
      different components. */
   root.addEventListener('mdSearch', (event) => {
     if (!event.target?.hasAttribute?.('data-search')) return;
@@ -274,7 +274,7 @@ export function enhanceTransactions(root = document) {
   });
 
   root.addEventListener('mdClick', (event) => {
-    if (!event.target?.closest?.('.facet-foot md-button')) return;
+    if (!event.target?.closest?.('.facet-foot awc-button')) return;
     state.month = REPORTING_MONTH;
     state.accountId = null;
     state.category = null;
@@ -299,7 +299,7 @@ export function enhanceTransactions(root = document) {
   if (panel && sheetTemplate) {
     const body = panel.querySelector('[data-filter-body]');
     const sheet = sheetTemplate.content.firstElementChild?.cloneNode(true);
-    const item = sheet?.querySelector('md-accordion-item');
+    const item = sheet?.querySelector('awc-accordion-item');
     const phone = window.matchMedia(PHONE);
 
     const place = () => {

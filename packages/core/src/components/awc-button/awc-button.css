@@ -1,0 +1,751 @@
+/* ==========================================================
+   awc-button — Material Design 3 Common Button
+   Spec: https://m3.material.io/components/buttons/specs
+   API:  https://developer.android.com/reference/kotlin/
+         androidx/compose/material3/ButtonDefaults
+   Supports M3 + M3 Expressive (size, shape)
+
+   PUBLIC CSS CUSTOM PROPERTIES (override per-instance):
+     --md-button-container-color    Container background
+     --md-button-label-color        Label + icon text color
+     --md-button-icon-color         Icon-only color override
+     --md-button-icon-size          Icon dimensions
+     --md-button-container-shape    Border-radius override
+     --md-button-outline-color      Outlined border color
+     --md-button-outline-width      Outlined border width
+     --md-button-width              Fixed inline-size (default: auto)
+     --md-button-min-width          Minimum inline-size (default: per-size touch target)
+     --md-button-max-width          Maximum inline-size (default: none)
+     --md-button-height             Fixed block-size (default: auto)
+     --md-button-min-height         Minimum block-size (default: per-size touch target)
+
+   CSS PARTS:
+     state-layer   State-layer overlay
+     icon          Leading icon (fallback)
+     trailing-icon Trailing icon (fallback)
+     label         Label text wrapper
+     loading       Loading spinner
+
+   SLOTS:
+     leading-icon  Custom leading icon (replaces icon prop)
+     trailing-icon Custom trailing icon (replaces trailingIcon prop)
+     awc-browser-placeholder  Reserved static readout
+
+   RTL:
+     Layout uses CSS logical properties throughout, so leading/
+     trailing icons swap visual sides automatically in `dir="rtl"`.
+     Set the `mirror-icon` attribute on buttons that use directional
+     glyphs (arrows, chevrons) so the icon path itself flips.
+   ========================================================== */
+
+:host {
+  --_density: var(--md-sys-density-scale, 0);
+  --_container-color: var(--md-button-container-color, var(--_surface));
+  --_surface: transparent;
+  --_state-layer-color: var(--md-sys-color-primary);
+  --_label-color: var(--md-button-label-color, var(--_state-layer-color));
+  --_container-elevation: var(--md-sys-elevation-0, none);
+  --_icon-size: var(--md-button-icon-size, 18px);
+
+  /* Sizing — defaults come from each size class via --_size-* tokens.
+     Public --md-button-{width,min-width,max-width,height,min-height}
+     custom properties override per-instance for variable / full-width
+     buttons without sacrificing the spec touch-target on resize. */
+  --_width: var(--md-button-width, auto);
+  /* Min-width tightens with density too (floored at 40px) so short-label
+     buttons narrow, not just content-wide ones. Unchanged at density 0. */
+  --_min-width: var(
+    --md-button-min-width,
+    max(40px, calc(var(--_size-min-width, 48px) + var(--_density) * 4px))
+  );
+  --_max-width: var(--md-button-max-width, none);
+  --_height: var(--md-button-height, auto);
+  /* Global density: on top of the size scale, each `data-density` rung (0…-4)
+     trims 4px off the touch target, floored at 24px so small buttons stay
+     usable. density-scale is 0 by default so the per-size height is unchanged. */
+  --_min-height: var(
+    --md-button-min-height,
+    max(24px, calc(var(--_size-min-height, 32px) + var(--_density) * 4px))
+  );
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  border: none;
+  /* Transparent resting outline; focus-visible swaps outline-color in instantly.
+     Deliberately NOT transitioned — on hydration the host's pre-upgrade UA outline
+     (style:none, color:currentColor) animates to solid/transparent, which renders a
+     dark ring that fades out on every button. Most visible when many mount at once
+     (e.g. the 42 day cells in awc-date-picker). Instant focus ring matches M3. */
+  outline: 3px solid transparent;
+  outline-offset: 2px;
+  box-sizing: border-box;
+  inline-size: var(--_width);
+  block-size: var(--_height);
+  min-inline-size: var(--_min-width);
+  min-block-size: var(--_min-height);
+  max-inline-size: var(--_max-width);
+  background-color: var(--_container-color);
+  color: var(--_label-color);
+  box-shadow: var(--_container-elevation);
+  --_shape-round: 20px;
+  transition:
+    box-shadow var(--md-sys-motion-duration-short2, 100ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    background-color var(--md-sys-motion-duration-short2, 100ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    border-color var(--md-sys-motion-duration-short2, 100ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    border-radius var(--md-sys-motion-duration-medium4, 400ms) var(--md-sys-motion-easing-emphasized-decelerate, cubic-bezier(0.05, 0.7, 0.1, 1)),
+    color var(--md-sys-motion-duration-short2, 100ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+  -webkit-tap-highlight-color: transparent;
+  vertical-align: middle;
+}
+
+/* ==========================================================
+   1. SIZE
+   XS (32px) · SM (40px, default) · MD (48px) · LG (56px) · XL (96px)
+   ========================================================== */
+/* The icon and gap taper by one eighth of their base per density rung.
+   Padding tapers by one sixteenth. Each is floored at half its base. */
+:host(:is(.md-button--xs, .md-button--sm, .md-button--md, .md-button--lg, .md-button--xl)) {
+  --_half-taper: max(0.5, calc(1 + var(--_density) / 8));
+  --_icon-size: var(--md-button-icon-size, calc(var(--_base-icon) * var(--_half-taper)));
+  padding: 0 calc(var(--_inset) * max(0.5, calc(1 + var(--_density) / 16)));
+  gap: calc(var(--_gap) * var(--_half-taper));
+}
+:host(.md-button--xs) {
+  --_connected-corner: 4px;
+  --_shape-square: var(--md-sys-shape-corner-small, 8px);
+  --_shape-pressed: var(--md-sys-shape-corner-extra-small, 4px);
+  --_base-icon: 20px;
+  --_shape-round: 16px;
+  --_size-min-height: 32px;
+  --_size-min-width: 48px;
+  --_inset: 12px;
+  --_gap: 4px;
+  font-family: var(--md-sys-typescale-label-medium-font-family, Roboto, sans-serif);
+  font-size: max(10px, calc(12px + var(--_density) * 0.5px));
+  font-weight: var(--md-sys-typescale-label-medium-font-weight, 500);
+  letter-spacing: var(--md-sys-typescale-label-medium-letter-spacing, 0.5px);
+  line-height: max(14px, calc(16px + var(--_density) * 0.5px));
+}
+
+:host(.md-button--sm) {
+  --_connected-corner: 8px;
+  --_shape-square: var(--md-sys-shape-corner-medium, 12px);
+  --_shape-pressed: var(--md-sys-shape-corner-small, 8px);
+  --_base-icon: 20px;
+  --_size-min-height: 40px;
+  --_size-min-width: 58px;
+  --_inset: 16px;
+  --_gap: 8px;
+  font-family: var(--md-sys-typescale-label-large-font-family, Roboto, sans-serif);
+  font-size: max(12px, calc(14px + var(--_density) * 0.5px));
+  font-weight: var(--md-sys-typescale-label-large-font-weight, 500);
+  letter-spacing: var(--md-sys-typescale-label-large-letter-spacing, 0.1px);
+  line-height: max(16px, calc(20px + var(--_density) * 1px));
+}
+
+:host(.md-button--md) {
+  --_connected-corner: 8px;
+  --_shape-square: var(--md-sys-shape-corner-medium, 12px);
+  --_shape-pressed: var(--md-sys-shape-corner-small, 8px);
+  --_base-icon: 24px;
+  --_shape-round: 28px;
+  --_size-min-height: 56px;
+  --_size-min-width: 72px;
+  --_inset: 24px;
+  --_gap: 8px;
+  font-family: var(--md-sys-typescale-title-small-font-family, Roboto, sans-serif);
+  font-size: max(12px, calc(14px + var(--_density) * 0.5px));
+  font-weight: var(--md-sys-typescale-title-small-font-weight, 500);
+  letter-spacing: var(--md-sys-typescale-title-small-letter-spacing, 0.1px);
+  line-height: max(16px, calc(20px + var(--_density) * 1px));
+}
+
+:host(.md-button--lg) {
+  --_connected-corner: 16px;
+  --_shape-square: var(--md-sys-shape-corner-large, 16px);
+  --_shape-pressed: var(--md-sys-shape-corner-medium, 12px);
+  --_base-icon: 32px;
+  --_shape-round: 48px;
+  --_size-min-height: 96px;
+  --_size-min-width: 88px;
+  --_inset: 48px;
+  --_gap: 12px;
+  font-family: var(--md-sys-typescale-title-medium-font-family, Roboto, sans-serif);
+  font-size: max(13px, calc(16px + var(--_density) * 0.5px));
+  font-weight: var(--md-sys-typescale-title-medium-font-weight, 500);
+  letter-spacing: var(--md-sys-typescale-title-medium-letter-spacing, 0.15px);
+  line-height: max(18px, calc(24px + var(--_density) * 1px));
+}
+
+:host(.md-button--xl) {
+  --_connected-corner: 20px;
+  --_shape-square: var(--md-sys-shape-corner-extra-large, 28px);
+  --_shape-pressed: var(--md-sys-shape-corner-large, 16px);
+  --_base-icon: 40px;
+  --_shape-round: 68px;
+  --_size-min-height: 136px;
+  --_size-min-width: 120px;
+  --_inset: 64px;
+  --_gap: 16px;
+  font-family: var(--md-sys-typescale-headline-small-font-family, Roboto, sans-serif);
+  font-size: max(18px, calc(24px + var(--_density) * 1px));
+  font-weight: var(--md-sys-typescale-headline-small-font-weight, 400);
+  letter-spacing: var(--md-sys-typescale-headline-small-letter-spacing, 0px);
+  line-height: max(24px, calc(32px + var(--_density) * 2px));
+}
+
+/* ==========================================================
+   1b. FULL WIDTH — block-level, fills inline axis
+   `full-width` switches the host from inline-flex to flex and stretches
+   inline-size to 100% of the containing block. The size's
+   --_size-min-height (touch target) is still in force, so the button
+   keeps its spec block-size unless --md-button-height overrides it.
+   --md-button-width still wins if explicitly set.
+   ========================================================== */
+:host(.md-button--full-width) {
+  display: flex;
+  --_width: var(--md-button-width, 100%);
+}
+
+/* ==========================================================
+   2. SHAPE
+   Round (default) · Square (scaled corner radius)
+   Round uses --_shape-round (height/2 per size) instead of
+   corner-full (9999px) so the browser can smoothly interpolate
+   border-radius transitions between resting and morphed states.
+   --md-button-container-shape overrides both.
+   ========================================================== */
+/* The RESTING radius is named (--_shape-rest) so the morph states below can be
+   expressed as a blend back toward it. --_morph-to carries the morphed target
+   and defaults to the resting value, so a button with no active morph state
+   resolves to exactly its resting radius:
+
+     calc(REST + FLAG * (MORPH - REST))   FLAG 1 -> MORPH, FLAG 0 -> REST
+
+   That is what makes `data-shape-morph="off"` / `shape-morph="off"` freeze the
+   shape (§13 in tokens.css) without a re-render and without :host-context,
+   which Firefox does not implement. */
+:host(.md-button--round) {
+  --_shape-rest: var(--md-button-container-shape, var(--_shape-round));
+}
+
+:host(.md-button--square:is(.md-button--xs, .md-button--sm, .md-button--md, .md-button--lg, .md-button--xl)) {
+  --_shape-rest: var(--md-button-container-shape, var(--_shape-square));
+}
+
+:host(.md-button--round),
+:host(.md-button--square:is(.md-button--xs, .md-button--sm, .md-button--md, .md-button--lg, .md-button--xl)) {
+  border-radius: calc(var(--_shape-rest) + var(--md-sys-shape-morph-enabled, 1) * (var(--_morph-to, var(--_shape-rest)) - var(--_shape-rest)));
+}
+
+/* ==========================================================
+   2b. SHAPE MORPHING — M3 Expressive
+   Uses direct border-radius overrides for reliable transitions.
+
+   Order: selected rules FIRST, pressed rules LAST so pressed
+   always wins while the pointer is down.
+
+   Asymmetric timing (M3 motion tokens):
+     Release / selected : medium4 (400ms) + emphasized-decelerate
+     Press-in           : short4  (200ms) + standard
+   ========================================================== */
+
+/* ── Selected shape — round resting → square tokens when selected ── */
+:host(.md-button--shape-morph.md-button--round.md-button--selected:is(.md-button--xs, .md-button--sm, .md-button--md, .md-button--lg, .md-button--xl)) {
+  --_morph-to: var(--_shape-square);
+}
+
+/* ── Selected shape — square resting → round when selected ── */
+:host(.md-button--shape-morph.md-button--square.md-button--selected) {
+  --_morph-to: var(--md-button-container-shape, var(--_shape-round));
+}
+
+/* ── Pressed shape — both round & square morph to more square, overrides selected ── */
+:host(.md-button--pressed:is(.md-button--xs, .md-button--sm, .md-button--md, .md-button--lg, .md-button--xl)) {
+  --_morph-to: var(--_shape-pressed);
+  transition-duration: var(--md-sys-motion-duration-short4, 200ms);
+  transition-timing-function: var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+/* ==========================================================
+   2c. CONNECTED GROUP — per-corner border-radius
+   Set by awc-button-group when variant="connected".
+   shapeMorph is disabled for connected children so these rules
+   only need to beat the base shape rules (section 2, specificity 0-1-0).
+   ========================================================== */
+
+:host(:is(.md-button--connected-left, .md-button--connected-right):is(.md-button--xs, .md-button--sm, .md-button--md, .md-button--lg, .md-button--xl)) {
+  --_c-inner: var(--_connected-corner);
+}
+
+/* Middle button — all corners inner */
+:host(.md-button--connected-left.md-button--connected-right) {
+  border-radius: var(--_c-inner);
+}
+
+/* `connected-left` / `connected-right` reflect DOM-order siblings (set by
+   awc-button-group when a previous / next sibling exists), so the radii
+   here must use logical corner properties to flip correctly under
+   `dir="rtl"`. The outer pill always lives on the free inline-start
+   (first child) or inline-end (last child) edge. */
+
+/* First button (round) — pill on inline-start edge, inner on inline-end edge */
+:host(.md-button--round.md-button--connected-right:not(.md-button--connected-left)) {
+  border-start-start-radius: var(--_shape-round);
+  border-end-start-radius: var(--_shape-round);
+  border-start-end-radius: var(--_c-inner);
+  border-end-end-radius: var(--_c-inner);
+}
+
+/* Last button (round) — inner on inline-start edge, pill on inline-end edge */
+:host(.md-button--round.md-button--connected-left:not(.md-button--connected-right)) {
+  border-start-start-radius: var(--_c-inner);
+  border-end-start-radius: var(--_c-inner);
+  border-start-end-radius: var(--_shape-round);
+  border-end-end-radius: var(--_shape-round);
+}
+
+/* Square first / last — outer equals inner */
+:host(.md-button--square.md-button--connected-right:not(.md-button--connected-left)),
+:host(.md-button--square.md-button--connected-left:not(.md-button--connected-right)) {
+  border-radius: var(--_c-inner);
+}
+
+/* ==========================================================
+   3. ICON PADDING
+   An icon does NOT change the button's insets. The M3 Expressive size sheet
+   specifies the SAME padding on both sides whether or not a leading icon is
+   present (12/12, 16/16, 24/24, 48/48, 64/64) — the third number on those
+   drawings is the icon-to-label gap, not a reduced leading inset. The size's
+   base padding therefore applies symmetrically and there is nothing to override.
+   ========================================================== */
+
+/* ==========================================================
+   4. COLOR VARIANTS
+   --md-button-container-color and --md-button-label-color
+   override the variant defaults when set.
+   ========================================================== */
+
+/* Filled */
+:host(.md-button--filled) {
+  --_surface: var(--md-sys-color-primary);
+  --_state-layer-color: var(--md-sys-color-on-primary);
+}
+
+/* Outlined */
+:host(.md-button--outlined) {
+  border: var(--md-button-outline-width, 1px) solid var(--md-button-outline-color, var(--md-sys-color-outline));
+}
+/* Variant padding follows the SAME density rule as the base size rules above:
+   slope = base/16 (25% shrink across the four rungs) and a floor of base/2.
+   These overrides previously decayed at 52-133% per the old tuning — text sm
+   lost 133% of its inset and pinned to its floor by rung -2 — so outlined and
+   text shrank far faster than the button did. Past rung -2 that INVERTED the
+   variants: an outlined button, wider than filled at density 0, became
+   narrower than it, and a row of mixed-variant buttons went visibly ragged.
+   Density-0 values are unchanged; only the decay was corrected. */
+:host(.md-button--outlined.md-button--xs) { --_inset: 11px; }
+:host(.md-button--outlined.md-button--sm) { --_inset: 23px; }
+:host(.md-button--outlined.md-button--md) { --_inset: 27px; }
+:host(.md-button--outlined.md-button--lg) { --_inset: 31px; }
+:host(.md-button--outlined.md-button--xl) { --_inset: 47px; }
+:host(.md-button--outlined:hover:not(.md-button--disabled)) {
+  border-color: var(--md-button-outline-color, var(--md-sys-color-primary));
+}
+:host(.md-button--outlined:focus-visible) {
+  border-color: var(--md-button-outline-color, var(--md-sys-color-primary));
+}
+
+/* Text buttons intentionally carry the SAME horizontal padding as every other
+   variant (the base size rules above); there is deliberately no override here.
+   They used to sit far tighter — a text button's inset was a third of a
+   filled one's and pinned to its floor at tight densities (4px by rung -2).
+   The container is invisible at rest, but the hover/press state layer is not:
+   it paints the padding box, so a text button in a toggle strip beside a
+   tonal or filled one showed a cramped pill hugging its label while its
+   neighbour's was roomy, and the mismatch grew with density. Sharing the base
+   padding keeps every state layer in a strip the same shape, and keeps a
+   button's width stable if its variant changes to signal selection. */
+
+/* Elevated */
+:host(.md-button--elevated) {
+  --_surface: var(--md-sys-color-surface-container-low);
+  --_container-elevation: var(--md-sys-elevation-1);
+}
+:host(.md-button--elevated:hover)  { --_container-elevation: var(--md-sys-elevation-2); }
+:host(.md-button--elevated:is(:focus-visible, :active)) { --_container-elevation: var(--md-sys-elevation-1); }
+
+/* Tonal */
+:host(.md-button--tonal) {
+  --_surface: var(--md-sys-color-secondary-container);
+  --_state-layer-color: var(--md-sys-color-on-secondary-container);
+}
+
+:host(:is(.md-button--filled, .md-button--tonal):hover) {
+  --_container-elevation: var(--md-sys-elevation-1);
+}
+
+:host(:is(.md-button--filled, .md-button--tonal):is(:active, :focus-visible)) {
+  --_container-elevation: var(--md-sys-elevation-0, none);
+}
+
+/* ==========================================================
+   4b. TOGGLE SELECTED / UNSELECTED — MD3 spec
+   When toggle=true, the unselected state is muted; selected
+   shows the full variant color. Mirrors awc-icon-button pattern.
+   ========================================================== */
+
+/* The toggle-state rules below all carry `:not(.md-button--disabled)` so
+   they drop out when the host becomes disabled. Without it, their higher
+   specificity (4 classes vs the disabled rules' 2–3) would override the
+   muted disabled palette and the button would still look enabled. */
+
+/* Unselected toggles share their surface or state-layer colors by variant. */
+:host(.md-button--toggle:is(.md-button--filled, .md-button--tonal, .md-button--elevated):not(.md-button--selected):not(.md-button--disabled)) {
+  --_surface: var(--md-sys-color-surface-container-highest, #E6E0E9);
+}
+
+:host(.md-button--filled.md-button--toggle:not(.md-button--selected):not(.md-button--disabled)) {
+  --_state-layer-color: var(--md-sys-color-primary);
+}
+
+:host(.md-button--toggle:is(.md-button--tonal, .md-button--elevated, .md-button--text):not(.md-button--selected):not(.md-button--disabled)) {
+  --_state-layer-color: var(--md-sys-color-on-surface-variant, #49454F);
+}
+
+:host(.md-button--outlined.md-button--toggle.md-button--selected:not(.md-button--disabled)) {
+  --_surface: var(--md-sys-color-secondary-container, #E8DEF8);
+  --_state-layer-color: var(--md-sys-color-on-secondary-container, #1E192B);
+  border-color: transparent;
+}
+
+:host(.md-button--elevated.md-button--toggle:not(.md-button--selected):not(.md-button--disabled)) {
+  --_container-elevation: var(--md-sys-elevation-0, none);
+}
+
+/* ==========================================================
+   5. STATE LAYER
+   ========================================================== */
+.md-button__state-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--_state-layer-color);
+  opacity: 0;
+  transition: opacity var(--md-sys-motion-duration-short2, 100ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+  pointer-events: none;
+}
+:host(:hover) .md-button__state-layer {
+  opacity: var(--md-sys-state-hover-state-layer-opacity, 0.08);
+}
+:host(:active:not(.md-button--disabled)) .md-button__state-layer {
+  opacity: var(--md-sys-state-pressed-state-layer-opacity, 0.12);
+  transition-duration: var(--md-sys-motion-duration-short1, 50ms);
+  transition-timing-function: var(--md-sys-motion-easing-emphasized-decelerate, cubic-bezier(0.05, 0.7, 0.1, 1));
+}
+:host(:focus-visible) .md-button__state-layer {
+  opacity: var(--md-sys-state-focus-state-layer-opacity, 0.12);
+}
+
+/* ==========================================================
+   6. FOCUS RING
+   `z-index: 1` raises the focused button above its siblings so the
+   outline is never clipped by a neighbor — important inside
+   awc-button-group, where connected groups have only 2px between
+   buttons and standard groups animate neighbor padding on press.
+   ========================================================== */
+/* Connected children inside awc-button-group sit only 2px apart, so a
+   3px-outset focus ring naturally extends across the neighbor. The
+   `z-index: 1` raise lets it draw *on top* of the neighbor cleanly so
+   the ring keeps its full 2px breathing room — same visual treatment
+   as a stand-alone button. */
+:host(:focus-visible) {
+  outline-color: var(--md-sys-color-secondary);
+  z-index: 1;
+}
+
+/* ==========================================================
+   7. DISABLED
+   ========================================================== */
+:host(.md-button--disabled) {
+  cursor: default;
+  pointer-events: none;
+  --_container-elevation: var(--md-sys-elevation-0, none) !important;
+  transition: none;
+}
+
+:host([soft-disabled]:not([soft-disabled="false"])) {
+  cursor: default;
+  pointer-events: auto;
+}
+:host([soft-disabled]:not([soft-disabled="false"])) .md-button__state-layer { display: none; }
+
+:host(:is(.md-button--filled, .md-button--tonal, .md-button--elevated).md-button--disabled) {
+  --_container-color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-disabled-container-opacity, 0.12) * 100%), transparent);
+}
+
+:host(.md-button--disabled) {
+  --_label-color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-disabled-content-opacity, 0.38) * 100%), transparent);
+}
+
+:host(.md-button--outlined.md-button--disabled) {
+  --_container-color: transparent;
+  border-color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-disabled-container-opacity, 0.12) * 100%), transparent);
+}
+
+:host(.md-button--text.md-button--disabled) {
+  --_container-color: transparent;
+}
+
+:host(.md-button--disabled:is(:hover, :active, :focus-visible)) .md-button__state-layer {
+  opacity: 0;
+}
+
+/* ==========================================================
+   8. ICON (prop-based fallback inside slot)
+   ========================================================== */
+.md-button__icon,
+.md-button__trailing-icon {
+  color: var(--md-button-icon-color, inherit);
+  width: var(--_icon-size, 18px);
+  height: var(--_icon-size, 18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ==========================================================
+   9. NAMED ICON SLOTS
+   Slots use display:contents so they don't create a box;
+   slotted content participates directly in flex layout.
+   ========================================================== */
+slot[name="leading-icon"],
+slot[name="trailing-icon"] {
+  display: contents;
+}
+
+::slotted(:is([slot="leading-icon"], [slot="trailing-icon"])) {
+  color: var(--md-button-icon-color, inherit);
+  width: var(--_icon-size, 18px);
+  height: var(--_icon-size, 18px);
+  flex-shrink: 0;
+}
+
+/* ----------------------------------------------------------
+   Trailing-icon rotation when this button is a popover anchor.
+
+   awc-menu (and any other popup component using the same ARIA
+   contract) sets aria-expanded="true" on its anchor element
+   while the popup is open. Rotating the trailing dropdown
+   indicator 180° on that signal flips arrow_drop_down to
+   point up, matching MD3 select-trigger behavior, with no
+   wiring needed on the consumer side.
+
+   Honors prefers-reduced-motion via short2 motion duration.
+   ---------------------------------------------------------- */
+.md-button__trailing-icon,
+::slotted([slot="trailing-icon"]) {
+  transition: transform var(--md-sys-motion-duration-short2, 150ms)
+    var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+:host([aria-expanded="true"]:not([suppress-expand-icon-flip])) .md-button__trailing-icon,
+:host([aria-expanded="true"]:not([suppress-expand-icon-flip])) ::slotted([slot="trailing-icon"]) {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    transition: none;
+  }
+
+  .md-button__state-layer {
+    transition: none;
+  }
+
+  .md-button__trailing-icon,
+  ::slotted([slot="trailing-icon"]) {
+    transition: none;
+  }
+}
+
+/* ==========================================================
+   10. LABEL
+   ========================================================== */
+.md-button__label {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+:host(:not([data-awc-browser-pending])) slot[name='awc-browser-placeholder'] {
+  display: none;
+}
+
+/* The readout is the only visible content until capture is ready, even with a styled link part. */
+:host([data-awc-browser-pending]) > :not(slot[name='awc-browser-placeholder']) {
+  display: none !important;
+}
+
+/* ==========================================================
+   11. LOADING SPINNER (scales with icon size)
+   ========================================================== */
+.md-button__loading {
+  /* A FRACTION of the icon it stands in for. Two constraints pull against each
+     other: at full --_icon-size the ring reads heavier than the glyph (a bare
+     stroke has none of the internal padding a Material glyph carries), but at
+     1em it was pinned to the label and stopped scaling per tier -- sm and md
+     share a 14px label, so a 40px and a 56px button drew the same 14px ring
+     despite 20px vs 24px icons. 0.7 keeps it visibly lighter than a glyph while
+     tracking the tier, and inherits the icon's density taper. */
+  /* 10px floor: the icon token itself bottoms out at 10px on the small tiers,
+     and 0.7 of that is a 7px ring — too small to read as a spinner at all. */
+  --_loading-size: var(--md-button-loading-size, max(10px, calc(var(--_icon-size, 18px) * 0.7)));
+
+  /* Hand the size straight to awc-loading-indicator's PUBLIC hooks. These
+     replace the child's whole default expression, so the button's own taper
+     (and its 10px floor) survives instead of hitting the child's 32px floor.
+     Not --_size / --_shape-size: those are the child's private vars and
+     writing them from out here is the handoff trap. currentColor keeps the
+     indicator matching each variant's label, which a token would not. */
+  --md-loading-indicator-size: var(--_loading-size);
+  --md-loading-indicator-shape-size: var(--_loading-size);
+  --md-loading-indicator-color: currentColor;
+  flex-shrink: 0;
+  /* A wrapper now, so the hooks above reach a SLOTTED replacement too. It has
+     to lay out like the indicator it replaced — an inline span would add a text
+     baseline gap next to the label. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Whatever the consumer slots in gets the same box the default occupies. */
+.md-button__loading ::slotted(*) {
+  flex-shrink: 0;
+}
+
+/* ==========================================================
+   12. MATERIAL SYMBOLS (default icon font)
+   ========================================================== */
+.material-symbols-outlined {
+  font-family: var(--md-sys-icon-font-family, 'Material Symbols Outlined', 'Material Icons');
+  font-weight: normal;
+  font-style: normal;
+  font-size: var(--_icon-size, 18px);
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================
+   13. RTL — opt-in directional-icon mirroring
+
+   Buttons that show directional Material Symbols (arrow_forward,
+   chevron_right, send, reply…) should set `mirror-icon` so the
+   glyph itself flips alongside the leading/trailing slot swap that
+   the logical-property layout already performs. Non-directional
+   icons (add, search, favorite…) leave `mirror-icon` unset so the
+   glyph stays semantically correct.
+
+   Two rules cover both placements of `dir="rtl"`:
+     (a) on the host itself        — `:host([dir="rtl"])`
+     (b) on any ancestor element   — `:host-context([dir="rtl"])`
+   ========================================================== */
+:host([mirror-icon][dir="rtl"]) :is(.md-button__icon, .md-button__trailing-icon),
+:host([mirror-icon][dir="rtl"]) ::slotted(:is([slot="leading-icon"], [slot="trailing-icon"])) {
+  transform: scaleX(-1);
+}
+
+:host-context([dir="rtl"]):host([mirror-icon]) :is(.md-button__icon, .md-button__trailing-icon),
+:host-context([dir="rtl"]):host([mirror-icon]) ::slotted(:is([slot="leading-icon"], [slot="trailing-icon"])) {
+  transform: scaleX(-1);
+}
+
+/* ==========================================================
+   DENSITY (local override)
+   Maps the local `density` prop onto the same --md-sys-density-scale signal a
+   global `data-density` ancestor sets. Declared on :host, so a local rung wins
+   over the inherited global one. Every density-sensitive value in this file
+   derives from that single signal by calc — never add a fixed per-rung ladder.
+   ========================================================== */
+:host([density='-1']) { --md-sys-density-scale: -1; }
+:host([density='-2']) { --md-sys-density-scale: -2; }
+:host([density='-3']) { --md-sys-density-scale: -3; }
+:host([density='-4']) { --md-sys-density-scale: -4; }
+
+/* ==========================================================
+   LINK MODE — the anchor rendered when `href` is set
+
+   The anchor wraps the button's innards so the LABEL gives it its accessible
+   name, and it carries the tab stop (the host drops role/tabindex in this
+   mode). It reproduces the host's own flex row rather than sitting inside it,
+   so a link button lays out identically to a plain one.
+
+   `::after` stretches the hit area over the host's padding: the anchor itself
+   only fills the CONTENT box, so without it a click on the padding — a good
+   third of a large button — would miss the link and lose native activation.
+   The host is already `position: relative`, so the inset resolves to it.
+   ========================================================== */
+.md-button__anchor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Not inherited by default; picking up the host's computed value keeps the
+     icon/label spacing identical to a non-link button at every density. */
+  gap: inherit;
+  /* Same reason, one property over, and a sharper consequence: the ripple is
+     rendered INSIDE this anchor in link mode, and it clips its wave with
+     `border-radius: inherit`, which walks the PARENT chain. Left at the initial
+     0, a link button's wave is a square on a stadium-shaped button, while the
+     identical non-link button — whose ripple's parent is the host — is round. */
+  border-radius: inherit;
+  inline-size: 100%;
+  block-size: 100%;
+  min-inline-size: 0;
+  /* A button is not underlined blue text. */
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+.md-button__anchor::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Behind the state layer and ripple so neither is occluded. */
+  z-index: 0;
+}
+
+/* The focus ring belongs to the whole button, not the inner content box. */
+:host(:has(.md-button__anchor:focus-visible)) {
+  outline: var(--md-sys-state-focus-ring-width, 3px) solid
+    var(--md-button-focus-ring-color, var(--md-sys-color-secondary, #625B71));
+  outline-offset: var(--md-sys-state-focus-ring-offset, 2px);
+}
+
+/* ==========================================================
+   HIDDEN
+   `[hidden]` is a UA-stylesheet rule, and every `:host` display
+   declaration above is an AUTHOR rule — author origin beats UA, so without
+   this guard `el.hidden = true` left the component fully laid out.
+   `!important` because state rules in this file set `display` at equal or
+   higher specificity than `:host([hidden])`.
+   ========================================================== */
+:host([hidden]) {
+  display: none !important;
+}

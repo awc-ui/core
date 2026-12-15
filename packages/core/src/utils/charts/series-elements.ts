@@ -18,7 +18,7 @@ export type ChartSeriesElement = HTMLElement & {
   [K in keyof typeof CHART_SERIES_FIELDS]?: MdChartXYSeries[(typeof CHART_SERIES_FIELDS)[K]];
 };
 
-const isSeries = (element: Element): element is ChartSeriesElement => element.localName === 'md-chart-series';
+const isSeries = (element: Element): element is ChartSeriesElement => element.localName === 'awc-chart-series';
 
 // React SSR and hydrate HTML carry these typed values through escaped JSON.
 // Parse only structured fields: labels and other authored strings stay literal.

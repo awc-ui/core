@@ -69,7 +69,7 @@ jobs:
       - name: Set up .NET (SDK from global.json, plus the 11.0 runtime)
         # global.json pins the SDK for the build. The 11.0.1xx install adds the
         # .NET 11 SDK (which carries the .NET 11 runtime that test-on-runtime.mjs
-        # runs the tests on); the global.json pin keeps selecting SDK 10.0.404
+        # runs the tests on); the global.json pin keeps selecting SDK 10.0.405
         # for every build.
         uses: actions/setup-dotnet@v6
         with:

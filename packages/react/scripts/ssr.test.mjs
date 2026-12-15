@@ -52,7 +52,7 @@ test('explicit false reaches default-true Core properties before SSR rendering',
   assert.equal(avatar.host.getAttribute('color-from-name'), 'false');
   assert.doesNotMatch(avatar.host.className, /md-avatar--palette-/);
   const button = await render(MdButton, { ripple: false, shapeMorph: false, children: 'Press' });
-  assert.equal(button.shadow.querySelector('md-ripple'), null);
+  assert.equal(button.shadow.querySelector('awc-ripple'), null);
   assert.equal(button.host.classList.contains('md-button--shape-morph'), false);
   const sheet = await render(MdBottomSheet, { open: true, showDragHandle: false });
   assert.equal(sheet.host.classList.contains('md-bottom-sheet--no-drag-handle'), true);
@@ -88,7 +88,7 @@ test('only supported structured props reach the browser as escaped JSON', async 
   assert.deepEqual(JSON.parse(multi.host.getAttribute('data-awc-initial-values')), ['a']);
   assert.equal(multi.host.hasAttribute('value'), false);
   assert.equal(multi.host.hasAttribute('count-formatter'), false);
-  assert.equal(multi.shadow.querySelectorAll('md-chip').length, 1);
+  assert.equal(multi.shadow.querySelectorAll('awc-chip').length, 1);
   const autocomplete = await render(MdAutocomplete, { options, value: [], multiple: true });
   assert.deepEqual(JSON.parse(autocomplete.host.getAttribute('data-awc-initial-values')), []);
 });
@@ -167,9 +167,9 @@ test('nested async AWC wrappers and ordinary React children retain their content
     const stream = renderToPipeableStream(tree, { onAllReady() { stream.pipe(sink); }, onError: reject });
   });
   const document = new JSDOM(html).window.document;
-  const card = document.querySelector('md-card');
-  assert.equal(card.querySelector('md-button').getAttribute('title'), 'Nested "button"');
+  const card = document.querySelector('awc-card');
+  assert.equal(card.querySelector('awc-button').getAttribute('title'), 'Nested "button"');
   assert.equal(card.querySelector('span').textContent, 'React child "quoted" & complete');
   assert.equal(card.querySelector('em').textContent, 'Ordinary child');
-  assert.ok(card.querySelector('md-button > template'));
+  assert.ok(card.querySelector('awc-button > template'));
 });

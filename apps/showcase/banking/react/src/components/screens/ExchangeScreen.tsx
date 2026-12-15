@@ -39,9 +39,9 @@ export function ExchangeScreen() {
   const [from, setFrom] = useState<Currency>('EUR');
   const [to, setTo] = useState<Currency>('GBP');
   /*
-   * A NUMBER, because `md-number-field` deals in numbers.
+   * A NUMBER, because `awc-number-field` deals in numbers.
    *
-   * This was an `md-text-field type="number"` holding a string, which meant the
+   * This was an `awc-text-field type="number"` holding a string, which meant the
    * browser's own spinner arrows and a parse on every keystroke. The component
    * owns both: it emits `{ value: number | null }` already parsed, and renders
    * its own steppers. `null` is empty — distinct from 0, which is a real amount
@@ -194,20 +194,20 @@ export function ExchangeScreen() {
               height and the row cannot drift apart again.
             */}
             <div className="ticket">
-              <md-select
+              <awc-select
                 ref={fromRef}
                 label={t('banking.table.send')}
                 value={from}
                 supporting-text={balanceIn(from)}
               >
                 {sendOptions.map((code) => (
-                  <md-select-option key={code} value={code} label={code} />
+                  <awc-select-option key={code} value={code} label={code} />
                 ))}
-              </md-select>
+              </awc-select>
 
               {/* An icon button, not a text one: the control has no label to
                   translate and the arrows say what it does in every locale. */}
-              <md-tooltip
+              <awc-tooltip
                 text={t('banking.hint.cannotSwap')}
                 disabled={canSwap || undefined}
               >
@@ -218,25 +218,25 @@ export function ExchangeScreen() {
                     attribute and the `.ticket__swap` rule — the one that
                     centres the button when the ticket stacks on a phone — has
                     never matched. */}
-                <md-icon-button
+                <awc-icon-button
                   class="ticket__swap"
                   icon="swap_horiz"
                   aria-label={t('banking.action.swap')}
                   soft-disabled={!canSwap || undefined}
                   onClick={swap}
                 />
-              </md-tooltip>
+              </awc-tooltip>
 
-              <md-select
+              <awc-select
                 ref={toRef}
                 label={t('banking.table.receive')}
                 value={to}
                 supporting-text={balanceIn(to)}
               >
                 {receiveOptions.map((code) => (
-                  <md-select-option key={code} value={code} label={code} />
+                  <awc-select-option key={code} value={code} label={code} />
                 ))}
-              </md-select>
+              </awc-select>
             </div>
 
             {/* `format-options` renders the figure as currency in the page's
@@ -244,7 +244,7 @@ export function ExchangeScreen() {
                 number with the code bolted on. `locale` is passed explicitly:
                 the component would otherwise format in the browser's locale
                 while every other figure on the screen uses the dock's. */}
-            <md-number-field
+            <awc-number-field
               ref={amountRef}
               label={t('banking.table.amount')}
               value={amount}
@@ -308,16 +308,16 @@ export function ExchangeScreen() {
               {/* The tooltip exists only while the gate does: once the ticket
                   is priced the button is live, and an explanation of why it is
                   off would be a lie. */}
-              <md-tooltip text={reason ?? ''} disabled={reason === null || undefined}>
-                <md-button
+              <awc-tooltip text={reason ?? ''} disabled={reason === null || undefined}>
+                <awc-button
                   variant="filled"
                   icon="check"
                   soft-disabled={reason !== null || done || undefined}
                   onClick={() => setDone(true)}
                 >
                   {t('banking.action.confirm')}
-                </md-button>
-              </md-tooltip>
+                </awc-button>
+              </awc-tooltip>
               {done ? <span className="muted">{t('banking.msg.exchanged')}</span> : null}
             </div>
           </div>
@@ -358,7 +358,7 @@ export function ExchangeScreen() {
       <Panel title={t('banking.panel.details')} subtitle={t('banking.screen.exchange.subtitle')}>
         <div className="grid-3">
           {pairs.map((pair) => (
-            <md-card key={pair.id} variant="outlined" full-width class="surface-card">
+            <awc-card key={pair.id} variant="outlined" full-width class="surface-card">
               <div className="row row--between">
                 <span className="strong">
                   {pair.base}/{pair.quote}
@@ -385,7 +385,7 @@ export function ExchangeScreen() {
                   </dd>
                 </div>
               </dl>
-            </md-card>
+            </awc-card>
           ))}
         </div>
       </Panel>

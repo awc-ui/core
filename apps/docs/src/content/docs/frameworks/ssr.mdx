@@ -42,7 +42,7 @@ if (!result.html) throw new Error("AWC SSR returned no HTML");
 const hydrated = result.html;
 ```
 
-Skip the transform when the response contains no `md-*` tags. Preserve scripts
+Skip the transform when the response contains no `awc-*` tags. Preserve scripts
 and comments because the framework and component runtimes use them for hydration.
 Load `@awc-ui/core/css/tokens.css` globally. In bundler-based applications,
 SSR-capable `@awc-ui/core/components/*` entries register the used elements and

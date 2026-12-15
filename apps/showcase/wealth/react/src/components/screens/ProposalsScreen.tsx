@@ -3,15 +3,15 @@
  *
  * Three panels, in the order an advisor works in them:
  *
- *   1. THE BUILDER — `md-stepper` driving a four-step advice document. It lives
+ *   1. THE BUILDER — `awc-stepper` driving a four-step advice document. It lives
  *      in `ProposalBuilder.tsx`, which carries the reasoning for every control
  *      choice and for why the stepper is NOT inside a dialog.
  *   2. THE BOOK — every proposal the fixture holds, filtered through the kit's
- *      selector, sorted and paged here, in `md-table-container` wrapping
- *      `md-table` with the toolbar in `top` and the pagination in `bottom`
+ *      selector, sorted and paged here, in `awc-table-container` wrapping
+ *      `awc-table` with the toolbar in `top` and the pagination in `bottom`
  *      (§7.1). Clicking a row picks it up in panel 3.
  *   3. THE TRAIL — the five stages that proposal has moved through, as a
- *      read-only `md-stepper` whose step states come from the kit's `stepState`
+ *      read-only `awc-stepper` whose step states come from the kit's `stepState`
  *      map, never from a ternary here.
  *
  * WHERE THE SORTING LIVES, AND WHY IT IS HERE. Every other list selector takes
@@ -188,7 +188,7 @@ export function ProposalsScreen() {
   const tableRef = useRef<HTMLElement | null>(null);
 
   /*
-   * `md-table` sorts nothing by itself — `mdSortChange` is a REQUEST and the
+   * `awc-table` sorts nothing by itself — `mdSortChange` is a REQUEST and the
    * rows are ours to reorder. The table has already cycled its own three-state
    * `sort-by` / `sort-order` and pushed them into every sort label by the time
    * this fires, so all that is left is to mirror them into state.
@@ -246,7 +246,7 @@ export function ProposalsScreen() {
    * ONE listener for the whole set, not one per chip.
    *
    * `mdSelect` bubbles and is composed, and a composed event retargets to the
-   * shadow HOST — so `event.target` is the `md-chip` and its `data-facet` can
+   * shadow HOST — so `event.target` is the `awc-chip` and its `data-facet` can
    * be read straight off it. The chip has already flipped its own `selected` by
    * the time this runs; all that is left is to mirror it into state. Same
    * delegation `HouseholdHoldings` uses for its chip row.
@@ -255,7 +255,7 @@ export function ProposalsScreen() {
   // types its own facet row the same way.
   const facetsRef = useRef<HTMLDivElement | null>(null);
   useCustomEvent<CustomEvent<{ selected: boolean }>>(facetsRef, 'mdSelect', (event) => {
-    const chip = (event.target as HTMLElement | null)?.closest?.('md-chip') as HTMLElement | null;
+    const chip = (event.target as HTMLElement | null)?.closest?.('awc-chip') as HTMLElement | null;
     const id = chip?.dataset.facet as FacetId | undefined;
     if (!id) return;
     setFacets((current) => ({ ...current, [id]: event.detail.selected }));
@@ -292,7 +292,7 @@ export function ProposalsScreen() {
          * explanation with it. The tooltip wraps its trigger; it never points
          * at one by id (§7.1).
          */
-        <md-tooltip
+        <awc-tooltip
           text={
             filtersActive
               ? c('wealth.proposal.filter.clearHint')
@@ -300,7 +300,7 @@ export function ProposalsScreen() {
           }
           position="bottom"
         >
-          <md-button
+          <awc-button
             ref={clearRef}
             variant="text"
             size="sm"
@@ -308,8 +308,8 @@ export function ProposalsScreen() {
             soft-disabled={!filtersActive}
           >
             {c('wealth.action.clearFilters')}
-          </md-button>
-        </md-tooltip>
+          </awc-button>
+        </awc-tooltip>
       }
     >
       <section className="kpi-grid">
@@ -345,20 +345,20 @@ export function ProposalsScreen() {
       >
         <div className="table-host">
           {/*
-           * `md-table-container` WRAPS `md-table` — the toolbar goes in its
+           * `awc-table-container` WRAPS `awc-table` — the toolbar goes in its
            * `top` slot and the pagination in its `bottom` slot, both OUTSIDE
            * the scroll region, and neither ever goes inside the table (§7.1).
            * The container is also what arms the table's row motion for a page
            * change, which is why the pagination is slotted here rather than
            * placed beside the container.
            */}
-          <md-table-container variant="outlined" max-height="60vh">
-            <md-table-toolbar
+          <awc-table-container variant="outlined" max-height="60vh">
+            <awc-table-toolbar
               slot="top"
               headline={c('wealth.proposal.table.title')}
               supporting-text={c('wealth.proposal.table.hint')}
             >
-              <md-select
+              <awc-select
                 ref={statusRef}
                 slot="actions"
                 variant="outlined"
@@ -371,20 +371,20 @@ export function ProposalsScreen() {
                 no-options-text={c('wealth.empty.proposals')}
               >
                 {STATUS_FILTERS.map((option) => (
-                  <md-select-option
+                  <awc-select-option
                     key={option}
                     value={option}
                     label={c(`wealth.proposalStatus.${option}`)}
                   />
                 ))}
-              </md-select>
-            </md-table-toolbar>
+              </awc-select>
+            </awc-table-toolbar>
 
             {/*
              * THE FACET SET IS A SECOND `top` CHILD, not one more thing in the
              * toolbar's `actions` slot.
              *
-             * `md-table-toolbar` is a single non-wrapping flex row, and its own
+             * `awc-table-toolbar` is a single non-wrapping flex row, and its own
              * CSS now carries the note about what that did to the ONE chip that
              * used to live there: 95px of chip squeezed into 79, "Open only"
              * rendered as "Open ...". Four would be worse. The container's
@@ -393,7 +393,7 @@ export function ProposalsScreen() {
              * sticks below, so they never collide), and wraps on its own line
              * when the panel is narrow.
              *
-             * `role="group"` + `aria-label` is md-chip's own Filter-sets
+             * `role="group"` + `aria-label` is awc-chip's own Filter-sets
              * contract: four chips are a set, and a set needs a name. The chips
              * stay non-removable so each host keeps `role="button"` +
              * `aria-pressed` — a remove button would step the host down to its
@@ -412,7 +412,7 @@ export function ProposalsScreen() {
               aria-label={c('wealth.proposal.filter.group')}
             >
               {FACETS.map((facet) => (
-                <md-chip
+                <awc-chip
                   key={facet.id}
                   data-facet={facet.id}
                   variant="filter"
@@ -423,7 +423,7 @@ export function ProposalsScreen() {
               ))}
             </div>
 
-            <md-table
+            <awc-table
               ref={tableRef}
               column-template={layout.columns}
               min-width={layout.minWidth}
@@ -438,63 +438,63 @@ export function ProposalsScreen() {
               row-offset={offset}
               row-count={rows.length}
             >
-              <md-table-head>
-                <md-table-row rowgroup="head">
-                  <md-table-cell head scope="col">
+              <awc-table-head>
+                <awc-table-row rowgroup="head">
+                  <awc-table-cell head scope="col">
                     {c('wealth.table.id')}
-                  </md-table-cell>
-                  <md-table-cell head scope="col">
-                    <md-table-sort-label column="householdName">
+                  </awc-table-cell>
+                  <awc-table-cell head scope="col">
+                    <awc-table-sort-label column="householdName">
                       {c('wealth.table.household')}
-                    </md-table-sort-label>
-                  </md-table-cell>
-                  <md-table-cell head scope="col">
+                    </awc-table-sort-label>
+                  </awc-table-cell>
+                  <awc-table-cell head scope="col">
                     {c('wealth.table.type')}
-                  </md-table-cell>
-                  <md-table-cell head scope="col">
+                  </awc-table-cell>
+                  <awc-table-cell head scope="col">
                     {c('wealth.table.status')}
-                  </md-table-cell>
-                  <md-table-cell head scope="col">
+                  </awc-table-cell>
+                  <awc-table-cell head scope="col">
                     {c('wealth.table.progress')}
-                  </md-table-cell>
-                  <md-table-cell head scope="col" numeric>
-                    <md-table-sort-label column="estimatedValue" default-order="desc">
+                  </awc-table-cell>
+                  <awc-table-cell head scope="col" numeric>
+                    <awc-table-sort-label column="estimatedValue" default-order="desc">
                       {c('wealth.table.estimatedValue')}
-                    </md-table-sort-label>
-                  </md-table-cell>
-                  <md-table-cell head scope="col">
-                    <md-table-sort-label column="createdDate" default-order="desc">
+                    </awc-table-sort-label>
+                  </awc-table-cell>
+                  <awc-table-cell head scope="col">
+                    <awc-table-sort-label column="createdDate" default-order="desc">
                       {c('wealth.table.created')}
-                    </md-table-sort-label>
-                  </md-table-cell>
-                  <md-table-cell head scope="col" numeric>
-                    <md-table-sort-label column="daysOpen" default-order="desc">
+                    </awc-table-sort-label>
+                  </awc-table-cell>
+                  <awc-table-cell head scope="col" numeric>
+                    <awc-table-sort-label column="daysOpen" default-order="desc">
                       {c('wealth.table.daysOpen')}
-                    </md-table-sort-label>
-                  </md-table-cell>
-                  <md-table-cell head scope="col">
+                    </awc-table-sort-label>
+                  </awc-table-cell>
+                  <awc-table-cell head scope="col">
                     {c('wealth.table.advisor')}
-                  </md-table-cell>
-                </md-table-row>
-              </md-table-head>
+                  </awc-table-cell>
+                </awc-table-row>
+              </awc-table-head>
 
-              <md-table-body>
+              <awc-table-body>
                 {pageRows.map((proposal) => (
-                  <md-table-row
+                  <awc-table-row
                     key={proposal.id}
                     value={proposal.id}
                     clickable
                     highlight={proposal.id === selectedId}
                   >
-                    <md-table-cell>{proposal.id}</md-table-cell>
-                    <md-table-cell ellipsis>{proposal.householdName}</md-table-cell>
-                    <md-table-cell>
+                    <awc-table-cell>{proposal.id}</awc-table-cell>
+                    <awc-table-cell ellipsis>{proposal.householdName}</awc-table-cell>
+                    <awc-table-cell>
                       <ProposalTypeChip type={proposal.type} />
-                    </md-table-cell>
-                    <md-table-cell>
+                    </awc-table-cell>
+                    <awc-table-cell>
                       <ProposalStatusChip status={proposal.status} />
-                    </md-table-cell>
-                    <md-table-cell>
+                    </awc-table-cell>
+                    <awc-table-cell>
                       {/* Two facts, no arithmetic: how many stages are done,
                           and the name of the one it is sitting in. */}
                       <span className="with-dot">
@@ -510,27 +510,27 @@ export function ProposalsScreen() {
                           })}
                         </span>
                       </span>
-                    </md-table-cell>
-                    <md-table-cell numeric>
+                    </awc-table-cell>
+                    <awc-table-cell numeric>
                       <Money value={proposal.estimatedValue} />
-                    </md-table-cell>
-                    <md-table-cell>
+                    </awc-table-cell>
+                    <awc-table-cell>
                       <DateText value={proposal.createdDate} />
-                    </md-table-cell>
-                    <md-table-cell numeric>
+                    </awc-table-cell>
+                    <awc-table-cell numeric>
                       <Num value={proposal.daysOpen} />
-                    </md-table-cell>
-                    <md-table-cell ellipsis>{proposal.advisorName}</md-table-cell>
-                  </md-table-row>
+                    </awc-table-cell>
+                    <awc-table-cell ellipsis>{proposal.advisorName}</awc-table-cell>
+                  </awc-table-row>
                 ))}
-              </md-table-body>
+              </awc-table-body>
 
               <div slot="empty">
                 <EmptyState message={c('wealth.empty.proposals')} hint={filtersActive} />
               </div>
-            </md-table>
+            </awc-table>
 
-            <md-table-pagination
+            <awc-table-pagination
               ref={paginationRef}
               slot="bottom"
               count={rows.length}
@@ -546,7 +546,7 @@ export function ProposalsScreen() {
               label-last-page={c('wealth.table.lastPage')}
               label-all={c('wealth.table.all')}
             />
-          </md-table-container>
+          </awc-table-container>
         </div>
       </Panel>
 
@@ -560,7 +560,7 @@ export function ProposalsScreen() {
 /**
  * One proposal's five stages, read-only.
  *
- * The fixture's `StepState` and `md-step`'s own four states are not the same
+ * The fixture's `StepState` and `awc-step`'s own four states are not the same
  * four — a `current` stage is the component's `active` and a `blocked` one is
  * its `error` — so the mapping goes through the kit's `stepState` and never
  * through a ternary here.
@@ -596,7 +596,7 @@ function ReviewTrail({ proposal }: { proposal: Proposal | undefined }) {
             left every header a button, so the five stages invited a click that
             did nothing. `mode` is gone with it: a trail has no navigation, so
             there is no linear-vs-non-linear question left to answer. */}
-        <md-stepper
+        <awc-stepper
           key={proposal.id}
           active={proposal.currentStepIndex}
           nav={false}
@@ -613,7 +613,7 @@ function ReviewTrail({ proposal }: { proposal: Proposal | undefined }) {
           {proposal.steps.map((step) => {
             const state = stepState[step.state];
             return (
-              <md-step
+              <awc-step
                 key={step.id}
                 label={c(step.nameKey)}
                 description={c(step.stateKey)}
@@ -623,7 +623,7 @@ function ReviewTrail({ proposal }: { proposal: Proposal | undefined }) {
               />
             );
           })}
-        </md-stepper>
+        </awc-stepper>
 
         <dl className="dl">
           <Fact label={c('wealth.table.id')}>{proposal.id}</Fact>
@@ -676,7 +676,7 @@ function ReviewTrail({ proposal }: { proposal: Proposal | undefined }) {
  * each `height` here is the real block MINUS 90.
  *
  * ONE ANNOUNCEMENT: the first KPI tile carries the screen's name and every
- * other shape is silent, because `md-skeleton` is a polite live region and a
+ * other shape is silent, because `awc-skeleton` is a polite live region and a
  * screenful of them is a dozen announcements for one event.
  */
 function ProposalsSkeleton({ label }: { label: string }) {
@@ -691,7 +691,7 @@ function ProposalsSkeleton({ label }: { label: string }) {
         <KpiSkeleton spark={false} foot="16px" />
       </section>
 
-      {/* The builder. One block rather than four step outlines: `md-stepper`
+      {/* The builder. One block rather than four step outlines: `awc-stepper`
           shows one step at a time and the panel is a single 516px surface. */}
       <PanelSkeleton height="522px" />
 

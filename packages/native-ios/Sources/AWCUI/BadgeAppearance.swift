@@ -25,7 +25,7 @@ public struct AWCBadgePadding: Equatable, Sendable {
     var isValid: Bool { [top, right, bottom, left].allSatisfy { $0.isFinite && $0 >= 0 } }
 }
 
-/// The ten public md-badge appearance hooks, using resolved native lengths.
+/// The ten public awc-badge appearance hooks, using resolved native lengths.
 public struct AWCBadgeAppearance: Equatable, Sendable {
     public let containerColor: String?
     public let labelColor: String?

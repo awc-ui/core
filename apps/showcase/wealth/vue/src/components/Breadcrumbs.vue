@@ -9,7 +9,7 @@
   produced the selection, so one modifier check covers the Enter path too.
 
   `mdSelect` is a camelCase custom event, so it goes through `v-awc` —
-  `@mdSelect` would compile to a listener for `md-select`, which the library
+  `@mdSelect` would compile to a listener for `awc-select`, which the library
   never emits.
 -->
 <script setup lang="ts">
@@ -38,7 +38,7 @@ const trailListeners = {
 
 /**
  * The last crumb is the page you are already on, so it is never a link —
- * md-breadcrumbs promotes it to `current` and gives it `aria-current="page"`
+ * awc-breadcrumbs promotes it to `current` and gives it `aria-current="page"`
  * itself. `crumbsFor` already returns a null href for every deep trail's tail;
  * the overview's single crumb is the one case that would otherwise link to
  * itself.
@@ -48,14 +48,14 @@ const hrefFor = (crumb: CrumbSpec, index: number) =>
 </script>
 
 <template>
-  <md-breadcrumbs
+  <awc-breadcrumbs
     v-awc="{ on: trailListeners }"
     :label="t('wealth.nav.breadcrumb')"
     max-items="4"
     items-before-collapse="1"
     items-after-collapse="2"
   >
-    <md-breadcrumb-item
+    <awc-breadcrumb-item
       v-for="(crumb, index) in crumbs"
       :key="`${crumb.labelKey ?? crumb.label}-${index}`"
       :href="hrefFor(crumb, index)"
@@ -63,6 +63,6 @@ const hrefFor = (crumb: CrumbSpec, index: number) =>
       <!-- A crumb is either a translated label or a proper noun. The kit
            returns exactly one of the two and never a pre-translated string. -->
       {{ crumb.labelKey ? t(crumb.labelKey) : crumb.label }}
-    </md-breadcrumb-item>
-  </md-breadcrumbs>
+    </awc-breadcrumb-item>
+  </awc-breadcrumbs>
 </template>

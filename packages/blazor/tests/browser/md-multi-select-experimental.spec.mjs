@@ -13,8 +13,8 @@ scenario('Experimental MdMultiSelect projects keyed options and submits through 
     await gateBlazor(page);
     await page.goto('/md-multi-select-experimental');
     await page.waitForFunction(() => typeof window.awcStartBlazor === 'function');
-    const control = page.locator('awc-shell > md-multi-select');
-    const shell = page.locator('awc-shell[data-awc-kind="md-multi-select"]');
+    const control = page.locator('awc-shell > awc-multi-select');
+    const shell = page.locator('awc-shell[data-awc-kind="awc-multi-select"]');
     await expect(shell).toHaveCount(0);
     await page.evaluate(() => window.awcStartBlazor());
     await expect(page.getByTestId('runtime')).toHaveText('Server', { timeout: 30_000 });
@@ -33,11 +33,11 @@ scenario('Experimental MdMultiSelect projects keyed options and submits through 
     await button('Toggle late option').click();
     await expect(control).toHaveJSProperty('value', ['late', 'one']);
     await expect(page.getByTestId('validation')).toBeEmpty();
-    const retained = control.locator('md-select-option[value="two"]');
+    const retained = control.locator('awc-select-option[value="two"]');
     const original = await retained.elementHandle();
     await control.evaluate(host => { host.__initialValue = host.value; });
     await button('Reorder options').click();
-    await expect.poll(() => control.locator('md-select-option').evaluateAll(nodes => nodes.map(node => node.value)))
+    await expect.poll(() => control.locator('awc-select-option').evaluateAll(nodes => nodes.map(node => node.value)))
       .toEqual(['locked', 'two', 'one', 'late']);
     expect(await retained.evaluate((node, previous) => node === previous, original)).toBe(true);
     await button('Rerender parent').click();
@@ -53,7 +53,7 @@ scenario('Experimental MdMultiSelect projects keyed options and submits through 
     // Keep the missing key visible in EditContext until the next real edit.
     await button('Toggle late option').click();
     await expect(control).toHaveJSProperty('value', ['late', 'one']);
-    const trigger = control.locator('md-text-field[part~=field] input');
+    const trigger = control.locator('awc-text-field[part~=field] input');
     await trigger.press('ArrowDown');
     await expect(control.getByRole('option', { name: 'Locked' })).toHaveAttribute('aria-disabled', 'true');
     const two = control.getByRole('option', { name: /^Two/ });
@@ -93,11 +93,11 @@ scenario('Experimental MdMultiSelect projects keyed options and submits through 
 
 scenario('Experimental MdMultiSelect recovers after a failed Core module', engines, async ({ browser }) => {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
-  const entry = /\/core\/components\/md-multi-select(?:[.][^/.]+)?[.]js$/;
+  const entry = /\/core\/components\/awc-multi-select(?:[.][^/.]+)?[.]js$/;
   try {
     await page.route(entry, route => route.fulfill({ status: 404, contentType: 'text/javascript', body: '' }));
     await page.goto('/md-multi-select-experimental', { waitUntil: 'domcontentloaded' });
-    const shell = page.locator('awc-shell[data-awc-kind="md-multi-select"]');
+    const shell = page.locator('awc-shell[data-awc-kind="awc-multi-select"]');
     const failure = shell.locator('[data-awc-startup-failure]');
     await expect(failure).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId('selection')).toHaveText('["late","one"]');
@@ -105,6 +105,6 @@ scenario('Experimental MdMultiSelect recovers after a failed Core module', engin
     await failure.getByRole('button', { name: 'Retry' }).click();
     await expect(failure).toHaveCount(0);
     await expect(shell).toHaveAttribute('data-awc-ready', /\battached\b/);
-    await expect(shell.locator('md-multi-select')).toHaveJSProperty('value', ['one']);
+    await expect(shell.locator('awc-multi-select')).toHaveJSProperty('value', ['one']);
   } finally { await page.close(); }
 });

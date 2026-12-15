@@ -5,12 +5,12 @@ import { t } from '../i18n';
 
 /** Shadow-piercing helpers for play(): testing-library queries can't cross
  *  shadow roots, so interactions address the real internals directly. For
- *  md-checkbox the interactive surface IS the host (role="checkbox" with
+ *  awc-checkbox the interactive surface IS the host (role="checkbox" with
  *  reflected `checked`/`aria-checked`), so helpers target it and wait for
  *  hydration — pre-hydration clicks are silent no-ops. */
 type CbEl = HTMLElement & { checked: boolean; indeterminate: boolean };
 const getCb = async (canvasElement: HTMLElement): Promise<CbEl> => {
-  const cb = canvasElement.querySelector('md-checkbox') as CbEl;
+  const cb = canvasElement.querySelector('awc-checkbox') as CbEl;
   await waitFor(() => expect(cb.classList.contains('hydrated')).toBe(true));
   return cb;
 };
@@ -46,7 +46,7 @@ const viewportFrame = (label: string, width: string, content: unknown) => html`
   </div>
 `;
 
-// align-items: center, not flex-start. md-checkbox's host IS its 48px touch
+// align-items: center, not flex-start. awc-checkbox's host IS its 48px touch
 // target with the visible 24px box centred inside it, so flex-start aligned the
 // TARGET's top edge to the text and dropped the visible box ~12px below the
 // label. Centring aligns what you can actually see.
@@ -69,7 +69,7 @@ const pseudoSupporting = 'Ṕşęűďŏ-ľŏĉąľįżąţįŏń đēмŏ · ę�
 
 const meta: Meta = {
   title: 'Selection/Checkbox',
-  component: 'md-checkbox',
+  component: 'awc-checkbox',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -112,14 +112,14 @@ type Story = StoryObj;
 /* ─── Playground ──────────────────────────────────────────── */
 export const Playground: Story = {
   render: (args) => html`
-    <md-checkbox
+    <awc-checkbox
       aria-label="Checkbox"
       ?checked=${args.checked}
       ?indeterminate=${args.indeterminate}
       ?disabled=${args.disabled}
       ?soft-disabled=${args.softDisabled}
       ?required=${args.required}
-    ></md-checkbox>
+    ></awc-checkbox>
   `,
   /** Pointer + keyboard toggle flow, scripted (see the Interactions panel). */
   play: async ({ canvasElement, step }) => {
@@ -181,15 +181,15 @@ export const AllStates: Story = {
   render: () => html`
     <div style="display: flex; gap: 32px; align-items: center; flex-wrap: wrap;">
       <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
-        <md-checkbox aria-label="Unchecked"></md-checkbox>
+        <awc-checkbox aria-label="Unchecked"></awc-checkbox>
         <span style="font-size: 12px; color: var(--md-sys-color-on-surface-variant, #49454F);">Unchecked</span>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
-        <md-checkbox aria-label="Checked" checked></md-checkbox>
+        <awc-checkbox aria-label="Checked" checked></awc-checkbox>
         <span style="font-size: 12px; color: var(--md-sys-color-on-surface-variant, #49454F);">Checked</span>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
-        <md-checkbox aria-label="Indeterminate" indeterminate></md-checkbox>
+        <awc-checkbox aria-label="Indeterminate" indeterminate></awc-checkbox>
         <span style="font-size: 12px; color: var(--md-sys-color-on-surface-variant, #49454F);">Indeterminate</span>
       </div>
     </div>
@@ -201,15 +201,15 @@ export const WithLabels: Story = {
   render: (_args, { globals }) => html`
     <div style="display: flex; flex-direction: column; gap: 12px;">
       <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: var(--md-sys-typescale-body-large-weight, 400) var(--md-sys-typescale-body-large-size, 16px)/var(--md-sys-typescale-body-large-line-height, 24px) var(--md-sys-typescale-body-large-font, Roboto, sans-serif); color: var(--md-sys-color-on-surface, #1C1B1F);">
-        <md-checkbox aria-label=${t(globals.locale, 'checkbox.acceptTerms')}></md-checkbox>
+        <awc-checkbox aria-label=${t(globals.locale, 'checkbox.acceptTerms')}></awc-checkbox>
         ${t(globals.locale, 'checkbox.acceptTerms')}
       </label>
       <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: var(--md-sys-typescale-body-large-weight, 400) var(--md-sys-typescale-body-large-size, 16px)/var(--md-sys-typescale-body-large-line-height, 24px) var(--md-sys-typescale-body-large-font, Roboto, sans-serif); color: var(--md-sys-color-on-surface, #1C1B1F);">
-        <md-checkbox aria-label=${t(globals.locale, 'checkbox.subscribeNewsletter')} checked></md-checkbox>
+        <awc-checkbox aria-label=${t(globals.locale, 'checkbox.subscribeNewsletter')} checked></awc-checkbox>
         ${t(globals.locale, 'checkbox.subscribeNewsletter')}
       </label>
       <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: var(--md-sys-typescale-body-large-weight, 400) var(--md-sys-typescale-body-large-size, 16px)/var(--md-sys-typescale-body-large-line-height, 24px) var(--md-sys-typescale-body-large-font, Roboto, sans-serif); color: var(--md-sys-color-on-surface, #1C1B1F);">
-        <md-checkbox aria-label=${t(globals.locale, 'checkbox.unavailableOption')} disabled></md-checkbox>
+        <awc-checkbox aria-label=${t(globals.locale, 'checkbox.unavailableOption')} disabled></awc-checkbox>
         ${t(globals.locale, 'checkbox.unavailableOption')}
       </label>
     </div>
@@ -235,7 +235,7 @@ export const MultiSelectList: Story = {
           const label = t(globals.locale, `checkbox.${topping}`);
           return html`
             <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);">
-              <md-checkbox aria-label=${label} ?checked=${i < 2}></md-checkbox>
+              <awc-checkbox aria-label=${label} ?checked=${i < 2}></awc-checkbox>
               ${label}
             </label>
           `;
@@ -292,12 +292,12 @@ export const IndeterminateParentChild: Story = {
         <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px;">
           <!-- Tri-state parent: controls entire group -->
           <label style="${labelStyle} font: 500 14px/20px Roboto, sans-serif;">
-            <md-checkbox aria-label=${t(globals.locale, 'checkbox.selectAll')}
+            <awc-checkbox aria-label=${t(globals.locale, 'checkbox.selectAll')}
               indeterminate
               id="mixed-parent"
               aria-controls="opt-a opt-b opt-c"
               @mdChange=${handleParentChange}
-            ></md-checkbox>
+            ></awc-checkbox>
             ${t(globals.locale, 'checkbox.selectAll')}
           </label>
 
@@ -308,15 +308,15 @@ export const IndeterminateParentChild: Story = {
             style="display: flex; flex-direction: column; gap: 4px; padding-inline-start: 32px;"
           >
             <label style="${labelStyle} font: 400 14px/20px Roboto, sans-serif;">
-              <md-checkbox aria-label=${t(globals.locale, 'checkbox.documentation')} checked class="mixed-child" id="opt-a" @mdChange=${syncParent}></md-checkbox>
+              <awc-checkbox aria-label=${t(globals.locale, 'checkbox.documentation')} checked class="mixed-child" id="opt-a" @mdChange=${syncParent}></awc-checkbox>
               ${t(globals.locale, 'checkbox.documentation')}
             </label>
             <label style="${labelStyle} font: 400 14px/20px Roboto, sans-serif;">
-              <md-checkbox aria-label=${t(globals.locale, 'checkbox.codeSamples')} class="mixed-child" id="opt-b" @mdChange=${syncParent}></md-checkbox>
+              <awc-checkbox aria-label=${t(globals.locale, 'checkbox.codeSamples')} class="mixed-child" id="opt-b" @mdChange=${syncParent}></awc-checkbox>
               ${t(globals.locale, 'checkbox.codeSamples')}
             </label>
             <label style="${labelStyle} font: 400 14px/20px Roboto, sans-serif;">
-              <md-checkbox aria-label=${t(globals.locale, 'checkbox.developerTools')} checked class="mixed-child" id="opt-c" @mdChange=${syncParent}></md-checkbox>
+              <awc-checkbox aria-label=${t(globals.locale, 'checkbox.developerTools')} checked class="mixed-child" id="opt-c" @mdChange=${syncParent}></awc-checkbox>
               ${t(globals.locale, 'checkbox.developerTools')}
             </label>
           </div>
@@ -389,31 +389,31 @@ export const States: Story = {
   render: () => html`
     <div style="display: flex; gap: 32px; align-items: center; flex-wrap: wrap;">
       <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
-        <md-checkbox aria-label="Enabled"></md-checkbox>
+        <awc-checkbox aria-label="Enabled"></awc-checkbox>
         <span style="font-size: 12px;">Enabled</span>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
-        <md-checkbox aria-label="Checked" checked></md-checkbox>
+        <awc-checkbox aria-label="Checked" checked></awc-checkbox>
         <span style="font-size: 12px;">Checked</span>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
-        <md-checkbox aria-label="Disabled" disabled></md-checkbox>
+        <awc-checkbox aria-label="Disabled" disabled></awc-checkbox>
         <span style="font-size: 12px;">Disabled</span>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
-        <md-checkbox aria-label="Disabled Checked" checked disabled></md-checkbox>
+        <awc-checkbox aria-label="Disabled Checked" checked disabled></awc-checkbox>
         <span style="font-size: 12px;">Disabled Checked</span>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
-        <md-checkbox aria-label="Disabled Indeterminate" indeterminate disabled></md-checkbox>
+        <awc-checkbox aria-label="Disabled Indeterminate" indeterminate disabled></awc-checkbox>
         <span style="font-size: 12px;">Disabled Indeterminate</span>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
-        <md-checkbox aria-label="Soft-disabled" soft-disabled></md-checkbox>
+        <awc-checkbox aria-label="Soft-disabled" soft-disabled></awc-checkbox>
         <span style="font-size: 12px;">Soft-disabled</span>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
-        <md-checkbox aria-label="Soft-disabled Checked" checked soft-disabled></md-checkbox>
+        <awc-checkbox aria-label="Soft-disabled Checked" checked soft-disabled></awc-checkbox>
         <span style="font-size: 12px;">Soft-disabled Checked</span>
       </div>
     </div>
@@ -425,15 +425,15 @@ export const RTL: Story = {
   render: () => html`
     <div dir="rtl" style="display: flex; flex-direction: column; gap: 12px;">
       <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);">
-        <md-checkbox aria-label="خيار محدد" checked></md-checkbox>
+        <awc-checkbox aria-label="خيار محدد" checked></awc-checkbox>
         خيار محدد
       </label>
       <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);">
-        <md-checkbox aria-label="خيار غير محدد"></md-checkbox>
+        <awc-checkbox aria-label="خيار غير محدد"></awc-checkbox>
         خيار غير محدد
       </label>
       <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);">
-        <md-checkbox aria-label="حالة مختلطة" indeterminate></md-checkbox>
+        <awc-checkbox aria-label="حالة مختلطة" indeterminate></awc-checkbox>
         حالة مختلطة
       </label>
     </div>
@@ -444,11 +444,11 @@ export const RTL: Story = {
 export const DarkTheme: Story = {
   render: () => html`
     <div style="display: flex; gap: 32px; align-items: center; flex-wrap: wrap;">
-      <md-checkbox aria-label="Unchecked"></md-checkbox>
-      <md-checkbox aria-label="Checked" checked></md-checkbox>
-      <md-checkbox aria-label="Indeterminate" indeterminate></md-checkbox>
-      <md-checkbox aria-label="Disabled" disabled></md-checkbox>
-      <md-checkbox aria-label="Checked and disabled" checked disabled></md-checkbox>
+      <awc-checkbox aria-label="Unchecked"></awc-checkbox>
+      <awc-checkbox aria-label="Checked" checked></awc-checkbox>
+      <awc-checkbox aria-label="Indeterminate" indeterminate></awc-checkbox>
+      <awc-checkbox aria-label="Disabled" disabled></awc-checkbox>
+      <awc-checkbox aria-label="Checked and disabled" checked disabled></awc-checkbox>
     </div>
   `,
   decorators: [
@@ -470,19 +470,19 @@ export const CustomCSS: Story = {
     </style>
     <div style="display: flex; gap: 32px; align-items: center; flex-wrap: wrap;">
       <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
-        <md-checkbox aria-label="Error" checked class="error-cb"></md-checkbox>
+        <awc-checkbox aria-label="Error" checked class="error-cb"></awc-checkbox>
         <span style="font-size: 12px;">Error</span>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
-        <md-checkbox aria-label="Brand" checked class="brand-cb"></md-checkbox>
+        <awc-checkbox aria-label="Brand" checked class="brand-cb"></awc-checkbox>
         <span style="font-size: 12px;">Brand</span>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
-        <md-checkbox aria-label="Large" checked class="large-cb"></md-checkbox>
+        <awc-checkbox aria-label="Large" checked class="large-cb"></awc-checkbox>
         <span style="font-size: 12px;">Large</span>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
-        <md-checkbox aria-label="Inline" checked style="--md-checkbox-selected-container-color: coral;"></md-checkbox>
+        <awc-checkbox aria-label="Inline" checked style="--md-checkbox-selected-container-color: coral;"></awc-checkbox>
         <span style="font-size: 12px;">Inline</span>
       </div>
     </div>
@@ -498,11 +498,11 @@ export const CSSParts: Story = {
     </style>
     <div style="display: flex; gap: 32px; align-items: center; flex-wrap: wrap;">
       <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
-        <md-checkbox aria-label="Round" checked class="round-cb"></md-checkbox>
+        <awc-checkbox aria-label="Round" checked class="round-cb"></awc-checkbox>
         <span style="font-size: 12px;">Round</span>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
-        <md-checkbox aria-label="Shadow" checked class="shadow-cb"></md-checkbox>
+        <awc-checkbox aria-label="Shadow" checked class="shadow-cb"></awc-checkbox>
         <span style="font-size: 12px;">Shadow</span>
       </div>
     </div>
@@ -529,15 +529,15 @@ export const Uncontrolled: Story = {
           </h3>
           <div style="display: flex; flex-direction: column; gap: 8px;">
             <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);">
-              <md-checkbox aria-label="Lettuce" @mdChange=${log('Lettuce')}></md-checkbox>
+              <awc-checkbox aria-label="Lettuce" @mdChange=${log('Lettuce')}></awc-checkbox>
               Lettuce
             </label>
             <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);">
-              <md-checkbox aria-label="Tomato" checked @mdChange=${log('Tomato')}></md-checkbox>
+              <awc-checkbox aria-label="Tomato" checked @mdChange=${log('Tomato')}></awc-checkbox>
               Tomato
             </label>
             <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);">
-              <md-checkbox aria-label="Onion" @mdChange=${log('Onion')}></md-checkbox>
+              <awc-checkbox aria-label="Onion" @mdChange=${log('Onion')}></awc-checkbox>
               Onion
             </label>
           </div>
@@ -601,7 +601,7 @@ export const Controlled: Story = {
           </h3>
           <div style="display: flex; align-items: center; gap: 16px;">
             <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);">
-              <md-checkbox aria-label="Controlled checkbox" checked @mdChange=${handleChange}></md-checkbox>
+              <awc-checkbox aria-label="Controlled checkbox" checked @mdChange=${handleChange}></awc-checkbox>
               Controlled checkbox
             </label>
             <button
@@ -657,7 +657,7 @@ export const ProgrammaticControl: Story = {
             Programmatic control — set properties from application code
           </h3>
           <div style="display: flex; align-items: center; gap: 16px;">
-            <md-checkbox id="prog-cb" aria-label="Programmatically controlled checkbox"></md-checkbox>
+            <awc-checkbox id="prog-cb" aria-label="Programmatically controlled checkbox"></awc-checkbox>
             <button @click=${() => setChecked(true)} style="${btnStyle}">Set checked</button>
             <button @click=${() => setChecked(false)} style="${btnStyle}">Set unchecked</button>
             <button @click=${setIndeterminate} style="${btnStyle}">Set indeterminate</button>
@@ -724,7 +724,7 @@ export const Accessibility: Story = {
           Dual-state checkbox with <code>aria-labelledby</code>
         </h3>
         <div style="display: flex; align-items: center; gap: 8px;">
-          <md-checkbox id="a11y-cb-1" aria-labelledby="a11y-label-1"></md-checkbox>
+          <awc-checkbox id="a11y-cb-1" aria-labelledby="a11y-label-1"></awc-checkbox>
           <span id="a11y-label-1" style="font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);">
             ${t(globals.locale, 'checkbox.agreeTos')}
           </span>
@@ -736,7 +736,7 @@ export const Accessibility: Story = {
         <h3 style="font: 500 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F); margin: 0 0 8px;">
           Checkbox with <code>aria-label</code> (no visible label)
         </h3>
-        <md-checkbox aria-label="Toggle dark mode"></md-checkbox>
+        <awc-checkbox aria-label="Toggle dark mode"></awc-checkbox>
         <span style="font: 400 12px/16px Roboto, sans-serif; color: var(--md-sys-color-on-surface-variant, #49454F); margin-inline-start: 8px;">
           ← Inspect with screen reader: announces "Toggle dark mode"
         </span>
@@ -748,11 +748,11 @@ export const Accessibility: Story = {
           Required checkbox with <code>aria-describedby</code>
         </h3>
         <div style="display: flex; align-items: center; gap: 8px;">
-          <md-checkbox
+          <awc-checkbox
             required
             aria-labelledby="a11y-label-req"
             aria-describedby="a11y-desc-req"
-          ></md-checkbox>
+          ></awc-checkbox>
           <div>
             <span id="a11y-label-req" style="font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);">
               ${t(globals.locale, 'checkbox.acceptPrivacy')}
@@ -780,15 +780,15 @@ export const Accessibility: Story = {
           </legend>
           <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
             <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);">
-              <md-checkbox aria-label=${t(globals.locale, 'checkbox.emailNotifications')} checked></md-checkbox>
+              <awc-checkbox aria-label=${t(globals.locale, 'checkbox.emailNotifications')} checked></awc-checkbox>
               ${t(globals.locale, 'checkbox.emailNotifications')}
             </label>
             <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);">
-              <md-checkbox aria-label=${t(globals.locale, 'checkbox.smsNotifications')}></md-checkbox>
+              <awc-checkbox aria-label=${t(globals.locale, 'checkbox.smsNotifications')}></awc-checkbox>
               ${t(globals.locale, 'checkbox.smsNotifications')}
             </label>
             <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);">
-              <md-checkbox aria-label=${t(globals.locale, 'checkbox.pushNotifications')} checked></md-checkbox>
+              <awc-checkbox aria-label=${t(globals.locale, 'checkbox.pushNotifications')} checked></awc-checkbox>
               ${t(globals.locale, 'checkbox.pushNotifications')}
             </label>
           </div>
@@ -802,11 +802,11 @@ export const Accessibility: Story = {
         </h3>
         <div style="display: flex; gap: 24px; align-items: center;">
           <label style="display: inline-flex; align-items: center; gap: 8px; font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);">
-            <md-checkbox aria-label="Disabled" disabled checked></md-checkbox>
+            <awc-checkbox aria-label="Disabled" disabled checked></awc-checkbox>
             Disabled (<code>tabindex="-1"</code>)
           </label>
           <label style="display: inline-flex; align-items: center; gap: 8px; font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);">
-            <md-checkbox aria-label="Soft-disabled" soft-disabled checked></md-checkbox>
+            <awc-checkbox aria-label="Soft-disabled" soft-disabled checked></awc-checkbox>
             Soft-disabled (<code>tabindex="0"</code>, focusable)
           </label>
         </div>
@@ -850,11 +850,11 @@ export const Localization: Story = {
         html`
           <div lang="de" style="display: flex; flex-direction: column; gap: 12px;">
             <label style="${l10nLabelRowStyle}">
-              <md-checkbox aria-label="${longGermanLabel}" checked style="flex-shrink: 0;"></md-checkbox>
+              <awc-checkbox aria-label="${longGermanLabel}" checked style="flex-shrink: 0;"></awc-checkbox>
               <span style="${l10nEllipsisTextStyle}">${longGermanLabel}</span>
             </label>
             <label style="${l10nLabelRowStyle}">
-              <md-checkbox required aria-labelledby="l10n-de-label" aria-describedby="l10n-de-desc" style="flex-shrink: 0;"></md-checkbox>
+              <awc-checkbox required aria-labelledby="l10n-de-label" aria-describedby="l10n-de-desc" style="flex-shrink: 0;"></awc-checkbox>
               <div style="min-inline-size: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px;">
                 <span id="l10n-de-label" style="${l10nEllipsisTextStyle}">${longGermanLabel}</span>
                 <span id="l10n-de-desc" style="${l10nSupportingStyle}">${longGermanSupporting}</span>
@@ -868,7 +868,7 @@ export const Localization: Story = {
         '320px',
         html`
           <label style="${l10nLabelRowStyle}">
-            <md-checkbox aria-label=${pseudoLabel} style="flex-shrink: 0;"></md-checkbox>
+            <awc-checkbox aria-label=${pseudoLabel} style="flex-shrink: 0;"></awc-checkbox>
             <div style="min-inline-size: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px;">
               <span style="${l10nEllipsisTextStyle}">${pseudoLabel}</span>
               <span style="${l10nSupportingStyle}">${pseudoSupporting}</span>
@@ -883,17 +883,17 @@ export const Localization: Story = {
           html`
             <div dir="rtl" lang="ar" style="display: flex; flex-direction: column; gap: 12px;">
               <label style="${l10nLabelRowStyle}">
-                <md-checkbox aria-label="أوافق على إعدادات الإشعارات والخصوصية لحسابي على جميع الأجهزة" checked style="flex-shrink: 0;"></md-checkbox>
+                <awc-checkbox aria-label="أوافق على إعدادات الإشعارات والخصوصية لحسابي على جميع الأجهزة" checked style="flex-shrink: 0;"></awc-checkbox>
                 <span style="${l10nEllipsisTextStyle}">
                   أوافق على إعدادات الإشعارات والخصوصية لحسابي على جميع الأجهزة
                 </span>
               </label>
               <label style="${l10nLabelRowStyle}">
-                <md-checkbox
+                <awc-checkbox
                   aria-labelledby="l10n-ar-label"
                   aria-describedby="l10n-ar-desc"
                   style="flex-shrink: 0;"
-                ></md-checkbox>
+                ></awc-checkbox>
                 <div style="min-inline-size: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px;">
                   <span id="l10n-ar-label" style="${l10nEllipsisTextStyle}">
                     أوافق على إعدادات الإشعارات والخصوصية لحسابي
@@ -912,17 +912,17 @@ export const Localization: Story = {
           html`
             <div style="display: flex; flex-direction: column; gap: 12px;">
               <label style="${l10nLabelRowStyle}">
-                <md-checkbox aria-label="I agree to notification and privacy settings for my account" checked style="flex-shrink: 0;"></md-checkbox>
+                <awc-checkbox aria-label="I agree to notification and privacy settings for my account" checked style="flex-shrink: 0;"></awc-checkbox>
                 <span style="${l10nEllipsisTextStyle}">
                   I agree to notification and privacy settings for my account
                 </span>
               </label>
               <label style="${l10nLabelRowStyle}">
-                <md-checkbox
+                <awc-checkbox
                   aria-labelledby="l10n-en-label"
                   aria-describedby="l10n-en-desc"
                   style="flex-shrink: 0;"
-                ></md-checkbox>
+                ></awc-checkbox>
                 <div style="min-inline-size: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px;">
                   <span id="l10n-en-label" style="${l10nEllipsisTextStyle}">
                     I agree to notification and privacy settings for my account
@@ -979,7 +979,7 @@ export const Responsiveness: Story = {
         container-type: inline-size;
         margin-block-end: 12px;
       }
-      /* center, not flex-start. md-checkbox's host IS its 48px touch target, and
+      /* center, not flex-start. awc-checkbox's host IS its 48px touch target, and
          the visible 24px box sits centred inside it — so flex-start aligned the
          TARGET's top edge with the text, dropping the visible box 12px below the
          label's centre on every row. Centring aligns what you can actually see.
@@ -990,7 +990,7 @@ export const Responsiveness: Story = {
          the negative margin pulls the visible 24px box up onto it, since the
          target overhangs the box by (48 - 24) / 2 on each side. */
       .cb-resp-label-row--block { align-items: flex-start; }
-      .cb-resp-label-row--block > md-checkbox { margin-block-start: -12px; }
+      .cb-resp-label-row--block > awc-checkbox { margin-block-start: -12px; }
 
       .cb-resp-label-row {
         display: flex; align-items: center; gap: 8px; cursor: pointer;
@@ -1029,7 +1029,7 @@ export const Responsiveness: Story = {
               <div class="cb-resp-vp__label">${vp.label}</div>
               <div class="cb-resp-vp" style="inline-size: ${vp.width}; max-inline-size: 100%;">
                 <label class="cb-resp-label-row cb-resp-label-row--block">
-                  <md-checkbox aria-label="I agree to notification and privacy settings for my account on all devices" checked style="flex-shrink: 0;"></md-checkbox>
+                  <awc-checkbox aria-label="I agree to notification and privacy settings for my account on all devices" checked style="flex-shrink: 0;"></awc-checkbox>
                   <div style="min-inline-size: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px;">
                     <span class="cb-resp-label-text">
                       I agree to notification and privacy settings for my account on all devices
@@ -1063,7 +1063,7 @@ export const Responsiveness: Story = {
                   ${['Email', 'Push', 'SMS', 'In-app'].map(
                     (item, i) => html`
                       <label class="cb-resp-label-row" style="flex: 0 1 auto;">
-                        <md-checkbox aria-label="${item}" ?checked=${i < 2} style="flex-shrink: 0;"></md-checkbox>
+                        <awc-checkbox aria-label="${item}" ?checked=${i < 2} style="flex-shrink: 0;"></awc-checkbox>
                         <span>${item}</span>
                       </label>
                     `,
@@ -1082,7 +1082,7 @@ export const Responsiveness: Story = {
         </p>
         <div class="cb-resp-vp cb-resp-live">
           <label class="cb-resp-label-row" style="margin-block-end: 12px;">
-            <md-checkbox aria-label="I agree to notification and privacy settings for my account on all devices" checked style="flex-shrink: 0;"></md-checkbox>
+            <awc-checkbox aria-label="I agree to notification and privacy settings for my account on all devices" checked style="flex-shrink: 0;"></awc-checkbox>
             <div style="min-inline-size: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px;">
               <span class="cb-resp-label-text">
                 I agree to notification and privacy settings for my account on all devices
@@ -1094,7 +1094,7 @@ export const Responsiveness: Story = {
             ${['Email', 'Push', 'SMS', 'In-app'].map(
               (item, i) => html`
                 <label class="cb-resp-label-row" style="flex: 0 1 auto;">
-                  <md-checkbox aria-label="${item}" ?checked=${i < 2} style="flex-shrink: 0;"></md-checkbox>
+                  <awc-checkbox aria-label="${item}" ?checked=${i < 2} style="flex-shrink: 0;"></awc-checkbox>
                   <span>${item}</span>
                 </label>
               `,
@@ -1111,11 +1111,11 @@ export const DisabledAndDecorative: Story = {
   render: () => html`
     <div style="display: flex; gap: 32px; align-items: center; flex-wrap: wrap;">
       <label style="display: inline-flex; align-items: center; gap: 8px; font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);">
-        <md-checkbox id="edge-disabled" aria-label="Disabled option" disabled></md-checkbox>
+        <awc-checkbox id="edge-disabled" aria-label="Disabled option" disabled></awc-checkbox>
         Disabled — clicks &amp; Space are inert
       </label>
       <span style="display: inline-flex; align-items: center; gap: 8px; font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);">
-        <md-checkbox id="edge-decorative" aria-hidden="true" checked></md-checkbox>
+        <awc-checkbox id="edge-decorative" aria-hidden="true" checked></awc-checkbox>
         Decorative glyph — mirrors row state, not focusable
       </span>
     </div>
@@ -1159,7 +1159,7 @@ export const FormParticipation: Story = {
       style="display: flex; align-items: center; gap: 16px; font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);"
     >
       <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
-        <md-checkbox id="form-cb" name="subscribe" value="yes" required aria-label="Subscribe to updates"></md-checkbox>
+        <awc-checkbox id="form-cb" name="subscribe" value="yes" required aria-label="Subscribe to updates"></awc-checkbox>
         Subscribe to updates
       </label>
       <button
@@ -1205,7 +1205,7 @@ export const FormParticipation: Story = {
 export const SoftDisabledGuards: Story = {
   render: () => html`
     <label style="display: inline-flex; align-items: center; gap: 8px; font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);">
-      <md-checkbox id="soft-cb" soft-disabled aria-label="Soft-disabled option"></md-checkbox>
+      <awc-checkbox id="soft-cb" soft-disabled aria-label="Soft-disabled option"></awc-checkbox>
       Soft-disabled — inert to input, yet stays in the tab order
     </label>
   `,
@@ -1249,11 +1249,11 @@ export const FormResetRestoresState: Story = {
       style="display: flex; flex-direction: column; gap: 12px; font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F);"
     >
       <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
-        <md-checkbox id="reset-checked-cb" name="a" value="on" checked aria-label="Starts checked"></md-checkbox>
+        <awc-checkbox id="reset-checked-cb" name="a" value="on" checked aria-label="Starts checked"></awc-checkbox>
         Starts checked
       </label>
       <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
-        <md-checkbox id="reset-indet-cb" name="b" indeterminate aria-label="Starts indeterminate"></md-checkbox>
+        <awc-checkbox id="reset-indet-cb" name="b" indeterminate aria-label="Starts indeterminate"></awc-checkbox>
         Starts indeterminate
       </label>
       <button

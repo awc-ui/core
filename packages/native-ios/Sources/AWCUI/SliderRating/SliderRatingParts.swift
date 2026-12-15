@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// md-slider's exported shadow parts. `md-slider::part(<name>)` rules come from the outer tree, so they win over the hooks and
-/// the component's own state rules; natively the same fields are typed (`AWCAccordionPartAppearance`, as md-list / md-accordion)
+/// awc-slider's exported shadow parts. `awc-slider::part(<name>)` rules come from the outer tree, so they win over the hooks and
+/// the component's own state rules; natively the same fields are typed (`AWCAccordionPartAppearance`, as awc-list / awc-accordion)
 /// and applied with the source's CSS semantics per part:
 /// - `track`: corner shape (the clip of the segments, stops and inset).
 /// - `track-active`, `track-inactive`: background colour, corner shape, and the block size (horizontal `height`, vertical
@@ -31,7 +31,7 @@ private struct AWCSliderPartModifier: ViewModifier {
     }
 }
 public extension View {
-    /// `md-slider::part(<part>)` styling for descendant sliders (nearer values win).
+    /// `awc-slider::part(<part>)` styling for descendant sliders (nearer values win).
     func awcSliderPartAppearance(_ value: AWCAccordionPartAppearance, part: AWCSliderPart) -> some View {
         modifier(AWCSliderPartModifier(part: part, value: value))
     }
@@ -92,12 +92,12 @@ enum AWCSliderParts {
     }
 }
 
-/// md-rating's exported shadow parts. Every rule a part carries feeds the layout through the value it overrides
+/// awc-rating's exported shadow parts. Every rule a part carries feeds the layout through the value it overrides
 /// (part rules win over the hooks and the state rules):
 /// - `items`: gap. `item` (also `item-full` / `item-half` / `item-empty`, the same element): width / height = the item box (the glyph keeps the item-size hook, centred in it).
 /// - `icon-filled`, `icon-empty`: colour. `state-layer`: background colour (hover / press layer).
 /// - `value-label`: colour, font size / weight / line height, letter spacing.
-/// - `ripple`: md-ripple's own surface (its colour comes from the state-layer colour).
+/// - `ripple`: awc-ripple's own surface (its colour comes from the state-layer colour).
 public enum AWCRatingPart: String, CaseIterable, Sendable, Hashable {
     case items, item, iconFilled = "icon-filled", iconEmpty = "icon-empty", stateLayer = "state-layer", ripple, valueLabel = "value-label"
 }
@@ -115,7 +115,7 @@ private struct AWCRatingPartModifier: ViewModifier {
     }
 }
 public extension View {
-    /// `md-rating::part(<part>)` styling for descendant ratings (nearer values win).
+    /// `awc-rating::part(<part>)` styling for descendant ratings (nearer values win).
     func awcRatingPartAppearance(_ value: AWCAccordionPartAppearance, part: AWCRatingPart) -> some View {
         modifier(AWCRatingPartModifier(part: part, value: value))
     }

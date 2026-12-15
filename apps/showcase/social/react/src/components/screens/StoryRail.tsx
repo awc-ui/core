@@ -82,7 +82,7 @@ export function StoryRail({ rings }: { rings: StoryRing[] }) {
 
   return (
     <section className="story-rail" aria-label={t('social.panel.stories')}>
-      <md-icon-button
+      <awc-icon-button
         class="story-rail__nav story-rail__nav--prev"
         icon="chevron_left"
         aria-label={t('social.action.previous')}
@@ -99,7 +99,7 @@ export function StoryRail({ rings }: { rings: StoryRing[] }) {
         ))}
       </div>
 
-      <md-icon-button
+      <awc-icon-button
         class="story-rail__nav story-rail__nav--next"
         icon="chevron_right"
         aria-label={t('social.action.next')}

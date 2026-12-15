@@ -15,9 +15,9 @@
 <Screen title={$t('banking.screen.notFound.title')} subtitle={$t('banking.screen.notFound.body')}>
   <svelte:fragment slot="aside">
     <!-- `href` on the component, never a component inside an `<a>` (§7.3). -->
-    <md-button variant="tonal" size="sm" icon="account_balance_wallet" href={withBase(route.home())}>
+    <awc-button variant="tonal" size="sm" icon="account_balance_wallet" href={withBase(route.home())}>
       {$t('banking.nav.home')}
-    </md-button>
+    </awc-button>
   </svelte:fragment>
 
   <EmptyState message={$t('banking.screen.notFound.body')} />

@@ -1,9 +1,9 @@
 {
-  "tag": "md-table-toolbar",
+  "tag": "awc-table-toolbar",
   "title": "Table Toolbar",
   "slug": "table-toolbar",
   "category": "Data Display",
-  "subComponentOf": "md-table",
+  "subComponentOf": "awc-table",
   "storyId": null,
   "props": [
     {
@@ -148,8 +148,8 @@
     }
   ],
   "dependencies": [
-    "md-table",
-    "md-table-container"
+    "awc-table",
+    "awc-table-container"
   ],
   "dataTypes": [],
   "callableProps": [],

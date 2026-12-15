@@ -2,10 +2,10 @@ import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
 const shell = '[data-testid="text-draft"] awc-shell';
-const host = `${shell} > md-text-field`;
+const host = `${shell} > awc-text-field`;
 const value = 'Initial display name';
 const label = 'Display name';
-const coreEntry = /\/core\/components\/md-text-field(?:\.[^/.]+)?\.js$/;
+const coreEntry = /\/core\/components\/awc-text-field(?:\.[^/.]+)?\.js$/;
 
 function monitor({ host, label, value }) {
   const frames = [];

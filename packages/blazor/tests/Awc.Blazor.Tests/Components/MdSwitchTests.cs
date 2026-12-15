@@ -48,7 +48,7 @@ public sealed class MdSwitchTests : BunitContext
         var presentation = Assert.Single(Sent(peer).OfType<SnapshotMessage>()).Presentation;
         var properties = presentation.GetProperty("properties");
         Assert.Null(typeof(MdSwitch).GetCustomAttribute<ExperimentalAttribute>());
-        Assert.Equal("md-switch", field.Find("awc-shell").GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-switch", field.Find("awc-shell").GetAttribute("data-awc-kind"));
         Assert.Equal("Send updates", presentation.GetProperty("attributes").GetProperty("aria-label").GetString());
         Assert.Equal("model.Enabled", properties.GetProperty("name").GetString());
         Assert.True(properties.GetProperty("required").GetBoolean());

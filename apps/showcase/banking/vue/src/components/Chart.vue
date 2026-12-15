@@ -1,13 +1,13 @@
 <!--
   One wrapper for the four plot types.
 
-  `<component :is>` picks the tag, so `md-bar-chart`, `md-line-chart`,
-  `md-area-chart` and `md-pie-chart` share one implementation rather than four
+  `<component :is>` picks the tag, so `awc-bar-chart`, `awc-line-chart`,
+  `awc-area-chart` and `awc-pie-chart` share one implementation rather than four
   files that would drift. Everything structured — series, axes, the value
   formatter — goes through `v-awc`; everything else falls through as an
   attribute.
 
-  NOTE ON md-pie-chart: it takes `data`, not `series` — the Overview screen's
+  NOTE ON awc-pie-chart: it takes `data`, not `series` — the Overview screen's
   donut hand-wires the element for that reason in the React source; here it can
   pass `:data-prop` and skip `series`. Both are forwarded, undefined ones are
   skipped by the directive.
@@ -25,9 +25,9 @@ import { useT } from '~/composables/useShowcase';
 import type { ChartSeries } from '~/lib/types';
 
 const props = defineProps<{
-  tag?: 'md-bar-chart' | 'md-line-chart' | 'md-area-chart' | 'md-pie-chart';
+  tag?: 'awc-bar-chart' | 'awc-line-chart' | 'awc-area-chart' | 'awc-pie-chart';
   series?: ChartSeries[];
-  /** md-pie-chart's data prop — it has no `series`. */
+  /** awc-pie-chart's data prop — it has no `series`. */
   dataProp?: unknown;
   xAxis?: Record<string, unknown>;
   yAxis?: Record<string, unknown>;
@@ -54,7 +54,7 @@ const listeners = computed(() => (props.onBarClick ? { mdBarClick: props.onBarCl
 
 <template>
   <component
-    :is="tag ?? 'md-bar-chart'"
+    :is="tag ?? 'awc-bar-chart'"
     v-awc="{ props: objectProps, on: listeners }"
     :label-plot="t('banking.chart.plotHint')"
   >

@@ -15,7 +15,7 @@ internal sealed record CatalogProps(string Tag, JsonElement Snapshot,
     {
         get
         {
-            if (Tag is not { Length: > 3 and <= 64 } || !Tag.StartsWith("md-", StringComparison.Ordinal) ||
+            if (Tag is not { Length: > 4 and <= 64 } || !Tag.StartsWith("awc-", StringComparison.Ordinal) ||
                 !Tag.All(character => char.IsAsciiLetterLower(character) || character == '-') ||
                 Snapshot.ValueKind != JsonValueKind.Object) return false;
             var nodes = 0;

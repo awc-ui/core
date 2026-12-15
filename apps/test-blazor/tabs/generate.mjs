@@ -10,11 +10,11 @@ if (errors.length) throw new Error(errors.join("\n"));
 const collection = read("./overrides/collection.json");
 const { problems, outputs, kinds } = buildFromDocuments({
   metadata: read("./metadata/awc-components.json", root),
-  binding: { bindings: {} },
+  binding: read("./generator/overrides/binding.json", root),
   helpers: read("./generator/overrides/helper-components.json", root),
   components: {
-    "md-tabs.json": read("./overrides/md-tabs.json"),
-    "md-tab.json": read("./overrides/md-tab.json"),
+    "awc-tabs.json": read("./overrides/awc-tabs.json"),
+    "awc-tab.json": read("./overrides/awc-tab.json"),
   },
   registry,
 });
@@ -37,6 +37,8 @@ const labNamespace = "Awc.Blazor.Prototype.Client.TabsLab";
 const command = "node apps/test-blazor/tabs/generate.mjs";
 for (const [file, content] of outputs) {
   const name = file.split("/").at(-1);
+  // This lab uses a local prerender port, not the production SSR catalog.
+  if (name === "catalog-metadata.generated.json") continue;
   let text = content.replaceAll("pnpm --filter @awc-ui/blazor generate", command);
   if (name.endsWith(".cs")) {
     text = text.replace(/^namespace Awc\.Blazor\.(Components|Prerendering);$/m, `namespace ${labNamespace};`)
@@ -48,15 +50,26 @@ for (const [file, content] of outputs) {
     const declaration = `    [global::Microsoft.AspNetCore.Components.Parameter]\n    public global::System.Collections.Generic.IReadOnlyList<${collection.child}Data>? ${collection.dataParameter} { get; set; }\n`;
     text = inject(text, "partial class MdTabs : global::Awc.Blazor.Components.MdComponentBase\n" + anchor,
       "partial class MdTabs : global::Awc.Blazor.Components.MdComponentBase\n" + anchor + declaration);
-    text = inject(text, "        ActiveTabIndex = ActiveTabIndex,",
-      "        ActiveTabIndex = ActiveTabIndex,\n        Children = PrerenderTabs(),",
-    );
+    // The generator now supplies Children. Keep the lab's existing request field.
+    text = inject(text, "        Value = PrerenderValue(),", "        ActiveTabIndex = ActiveTabIndex,");
     text = inject(text, "    private static readonly string[] ImmutableParameterNames",
       `    private static string? CollectionKey(${collection.child}Data tab) => string.IsNullOrEmpty(tab.Key) ? tab.${collection.key} : tab.Key;\n\n    private static readonly string[] ImmutableParameterNames`);
+  }
+  if (name === "MdTabsPrerenderRequest.g.cs") {
+    text = inject(text, "The bound <c>Value</c>", "The bound <c>ActiveTabIndex</c>");
+    text = inject(text, "public int Value { get; init; }", "public int ActiveTabIndex { get; init; }");
   }
   if (name === "MdTab.g.cs") {
     const anchor = "partial class MdTab : global::Microsoft.AspNetCore.Components.ComponentBase\n{\n";
     text = inject(text, anchor, anchor + "    [global::Microsoft.AspNetCore.Components.Parameter]\n    public string? Key { get; set; }\n");
+    // The lab registers tab labels only. Its request has no panel text.
+    text = inject(text, "        PanelText = PanelText,\n", "");
+  }
+  if (name === "MdTabPrerenderRequest.g.cs") {
+    text = inject(text, `
+    /// <summary>The <see cref="global::${labNamespace}.MdTab.PanelText"/> parameter.</summary>
+    public string PanelText { get; init; } = "";
+`, "");
   }
   const destination = new URL(`./Generated/${name}`, import.meta.url);
   if (process.argv.includes("--check")) {

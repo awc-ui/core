@@ -10,22 +10,22 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdAutocompleteCustomEvent } from "@awc-ui/core";
+import type { AwcAutocompleteCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdAutocomplete as MdAutocompleteElement, defineCustomElement as defineMdAutocomplete } from "@awc-ui/core/dist/components/md-autocomplete.js";
+import { AwcAutocomplete as AwcAutocompleteElement, defineCustomElement as defineAwcAutocomplete } from "@awc-ui/core/dist/components/awc-autocomplete.js";
 
 export type MdAutocompleteEvents = {
-    onMdChange: EventName<MdAutocompleteCustomEvent<string | string[]>>,
-    onMdInput: EventName<MdAutocompleteCustomEvent<string>>,
-    onMdOpen: EventName<MdAutocompleteCustomEvent<void>>,
-    onMdClose: EventName<MdAutocompleteCustomEvent<void>>,
-    onMdClear: EventName<MdAutocompleteCustomEvent<void>>,
-    onMdValidityChange: EventName<MdAutocompleteCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
+    onMdChange: EventName<AwcAutocompleteCustomEvent<string | string[]>>,
+    onMdInput: EventName<AwcAutocompleteCustomEvent<string>>,
+    onMdOpen: EventName<AwcAutocompleteCustomEvent<void>>,
+    onMdClose: EventName<AwcAutocompleteCustomEvent<void>>,
+    onMdClear: EventName<AwcAutocompleteCustomEvent<void>>,
+    onMdValidityChange: EventName<AwcAutocompleteCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
 };
 
-export const MdAutocomplete: StencilReactComponent<MdAutocompleteElement, MdAutocompleteEvents, Components.MdAutocomplete> = /*@__PURE__*/ createComponent<MdAutocompleteElement, MdAutocompleteEvents, Components.MdAutocomplete>({
-    tagName: 'md-autocomplete',
-    elementClass: MdAutocompleteElement,
+export const MdAutocomplete: StencilReactComponent<AwcAutocompleteElement, MdAutocompleteEvents, Components.AwcAutocomplete> = /*@__PURE__*/ createComponent<AwcAutocompleteElement, MdAutocompleteEvents, Components.AwcAutocomplete>({
+    tagName: 'awc-autocomplete',
+    elementClass: AwcAutocompleteElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -36,5 +36,5 @@ export const MdAutocomplete: StencilReactComponent<MdAutocompleteElement, MdAuto
         onMdClear: 'mdClear',
         onMdValidityChange: 'mdValidityChange'
     } as MdAutocompleteEvents,
-    defineCustomElement: defineMdAutocomplete
+    defineCustomElement: defineAwcAutocomplete
 });

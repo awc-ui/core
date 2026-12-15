@@ -15,16 +15,16 @@ import { ActionButtonComponent } from './household-tabs.component';
  * not write your own trap, and there is none here.
  *
  * WHY SWITCHES AND NOT CHECKBOXES. Every one of them takes effect the moment it
- * is flipped; there is no Apply. That is the §5.3 rule for `md-switch` — an
+ * is flipped; there is no Apply. That is the §5.3 rule for `awc-switch` — an
  * instant on/off setting — and it is why the only other control in the panel is
  * a reset rather than a save.
  *
  * THREE THINGS THE MANUALS SAY THAT THIS FILE DEPENDS ON:
  *
- *   - `md-switch` has NO default slot. The label is not slotted content: it is
+ *   - `awc-switch` has NO default slot. The label is not slotted content: it is
  *     the list row's headline, and the switch itself carries `aria-label` with
  *     the same words, because a bare switch has no accessible name at all.
- *   - `md-switch` emits `mdChange` AFTER it has already flipped itself, and it
+ *   - `awc-switch` emits `mdChange` AFTER it has already flipped itself, and it
  *     emits nothing when `selected` is assigned from script — or, here, when
  *     Angular rewrites the attribute. So the flip cannot re-enter the handler,
  *     and a controlled `selected` is safe.
@@ -45,7 +45,7 @@ import { ActionButtonComponent } from './household-tabs.component';
  *
  * The switch listener is delegated to the list rather than attached per
  * control: `mdChange` bubbles and is composed, and the retargeted
- * `event.target` is the `md-switch` host itself, so a `data-` attribute says
+ * `event.target` is the `awc-switch` host itself, so a `data-` attribute says
  * which one moved. Four template refs and four handlers for four switches is
  * the version of this that rots.
  */
@@ -95,7 +95,7 @@ const TOGGLES: { key: keyof HouseholdView; labelKey: string; icon: string }[] = 
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   imports: [ActionButtonComponent],
   template: `
-    <md-side-sheet
+    <awc-side-sheet
       [attr.open]="open ? '' : null"
       variant="modal"
       side="end"
@@ -104,9 +104,9 @@ const TOGGLES: { key: keyof HouseholdView; labelKey: string; icon: string }[] = 
       (mdClose)="closed.emit()"
     >
       <div class="row row--end">
-        <md-button awcAction icon="restart_alt" (activate)="viewChange.emit(defaults)">
+        <awc-button awcAction icon="restart_alt" (activate)="viewChange.emit(defaults)">
           {{ t('wealth.action.clearFilters') }}
-        </md-button>
+        </awc-button>
       </div>
 
       <!--
@@ -116,28 +116,28 @@ const TOGGLES: { key: keyof HouseholdView; labelKey: string; icon: string }[] = 
         \`interaction-mode="multi-action"\` is the M3 shape for a settings row:
         the row is a label, the trailing control is the action.
       -->
-      <md-list
+      <awc-list
         class="table-host"
         [attr.label]="t('wealth.action.filter')"
         interaction-mode="multi-action"
         (mdChange)="onToggle($event)"
       >
         @for (toggle of toggles; track toggle.key) {
-          <md-list-item
+          <awc-list-item
             [attr.headline]="t(toggle.labelKey)"
             [attr.leading-icon]="toggle.icon"
             lines="1"
           >
-            <md-switch
+            <awc-switch
               slot="trailing"
               [attr.data-key]="toggle.key"
               [attr.selected]="view[toggle.key] ? '' : null"
               [attr.aria-label]="t(toggle.labelKey)"
-            ></md-switch>
-          </md-list-item>
+            ></awc-switch>
+          </awc-list-item>
         }
-      </md-list>
-    </md-side-sheet>
+      </awc-list>
+    </awc-side-sheet>
   `,
 })
 export class HouseholdSettingsSheetComponent extends ShowcaseComponent {

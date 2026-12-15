@@ -51,13 +51,13 @@ function installObserver() {
   };
   const root = () => document.querySelector('[data-bench-run]');
   const target = row => {
-    const core = row?.querySelector('md-text-field,md-select');
+    const core = row?.querySelector('awc-text-field,awc-select');
     if (!core) return row?.querySelector('input,select');
     return core.shadowRoot?.querySelector('[part~="input"]') ??
-      core.shadowRoot?.querySelector('md-text-field')?.shadowRoot?.querySelector('[part~="input"]');
+      core.shadowRoot?.querySelector('awc-text-field')?.shadowRoot?.querySelector('[part~="input"]');
   };
   const coreReady = row => target(row) &&
-    row.querySelector('md-text-field,md-select')?.classList.contains('hydrated');
+    row.querySelector('awc-text-field,awc-select')?.classList.contains('hydrated');
   const attached = row => row.querySelector('awc-shell')?.getAttribute('data-awc-ready')
     ?.split(/\s+/).includes('attached');
   const captureEdit = event => {
@@ -170,7 +170,7 @@ async function measure(context, variant, kind, count, size, cache, repetition) {
       await target.selectOption('1');
     } else {
       await target.press('ArrowDown');
-      await row.locator('md-menu-item[part~="option"]').filter({ hasText: 'Option 0001' }).click({ timeout: 4_000 });
+      await row.locator('awc-menu-item[part~="option"]').filter({ hasText: 'Option 0001' }).click({ timeout: 4_000 });
     }
     const expectedValue = kind === 'text' ? 'initialx' : '1';
     await page.waitForFunction(expected => window.benchmarkMarks?.value === expected &&

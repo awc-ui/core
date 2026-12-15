@@ -103,7 +103,7 @@ import { emptyState, panel, screen } from '../components/shell.mjs';
 /**
  * Initials for a DECORATIVE avatar.
  *
- * `md-avatar` derives initials from `name` itself — but setting `name` also
+ * `awc-avatar` derives initials from `name` itself — but setting `name` also
  * gives the avatar `role="img"` and an `aria-label`, and the row it sits in
  * already announces that same name as its headline. Passing `initials` and
  * leaving `name` / `label` / `alt` empty is the documented way to make the
@@ -117,21 +117,21 @@ function initialsOf(name) {
 }
 
 /**
- * An `md-button` for the roving toolbar / action rows.
+ * An `awc-button` for the roving toolbar / action rows.
  *
  * §9.1: the client listens to the component's own `mdClick`, never the native
  * `click` — the native one fires even when `soft-disabled` has already
- * suppressed the action. Bare, never wrapped: `md-toolbar` and the action rows
+ * suppressed the action. Bare, never wrapped: `awc-toolbar` and the action rows
  * wire roving focus over their DIRECT children.
  */
 function actionButton(t, { icon, label, variant = 'text', softDisabled = false, attributes = {} }) {
-  return html`<md-button${attrs({
+  return html`<awc-button${attrs({
     variant,
     size: 'sm',
     icon,
     'soft-disabled': softDisabled || undefined,
     ...attributes,
-  })}>${label}</md-button>`;
+  })}>${label}</awc-button>`;
 }
 
 export function householdScreen(t, locale, id) {
@@ -208,7 +208,7 @@ export function householdScreen(t, locale, id) {
 /**
  * Avatar, member-count badge and KYC dot as ONE object.
  *
- * `md-badge` and `md-status-dot` both position themselves absolutely against
+ * `awc-badge` and `awc-status-dot` both position themselves absolutely against
  * the nearest POSITIONED ancestor, which is what `.badge-anchor` is for. The
  * badge takes the top corner and the dot the bottom, and the dot is
  * deliberately unlabelled: the KYC chip beside it already says the same word,
@@ -216,9 +216,9 @@ export function householdScreen(t, locale, id) {
  */
 function aside(t, household) {
   return html`<span class="badge-anchor">
-      <md-avatar${attrs({ name: household.name, label: household.name, size: 'medium' })}></md-avatar>
-      <md-badge${attrs({ shape: 'circle', value: String(household.memberCount) })}></md-badge>
-      <md-status-dot${attrs({ shape: 'circle', state: kycDot[household.kycStatus], size: 'small' })}></md-status-dot>
+      <awc-avatar${attrs({ name: household.name, label: household.name, size: 'medium' })}></awc-avatar>
+      <awc-badge${attrs({ shape: 'circle', value: String(household.memberCount) })}></awc-badge>
+      <awc-status-dot${attrs({ shape: 'circle', state: kycDot[household.kycStatus], size: 'small' })}></awc-status-dot>
     </span>
     ${segmentChip(t, household.segment)}
     ${mandateChip(t, household.mandate)}
@@ -227,8 +227,8 @@ function aside(t, household) {
 }
 
 /**
- * The three toolbar actions. An `md-toolbar` is ONE tab stop with arrow-key
- * movement between its DIRECT children, so these are bare `md-button`s. None
+ * The three toolbar actions. An `awc-toolbar` is ONE tab stop with arrow-key
+ * movement between its DIRECT children, so these are bare `awc-button`s. None
  * is emphasised: the rail's FAB is already the loudest control here.
  *
  * Rebalance is a NAVIGATION, so it is an `href` — this build's routing is a
@@ -347,10 +347,10 @@ function performancePanel(t, locale, { portfolio, growth, windows }) {
       })}
 
       <!-- THE SAME SURFACE THE CHART SITS ON, read off the chart rather than
-           picked by eye: md-line-chart's host paints
+           picked by eye: awc-line-chart's host paints
            --md-sys-color-surface-container-low at a 16px corner, which is
-           exactly what md-card variant="outlined" is. -->
-      <md-card variant="outlined" full-width class="surface-card fact-card">
+           exactly what awc-card variant="outlined" is. -->
+      <awc-card variant="outlined" full-width class="surface-card fact-card">
         <dl class="dl">
           ${windows.map((window) =>
             fact(
@@ -361,7 +361,7 @@ function performancePanel(t, locale, { portfolio, growth, windows }) {
           ${fact(t('wealth.kpi.maxDrawdown'), signed(t, portfolio.maxDrawdown, { kind: 'percent' }))}
           ${fact(t('wealth.table.benchmark'), portfolio.benchmarkName)}
         </dl>
-      </md-card>
+      </awc-card>
     </div>`,
   });
 }
@@ -401,7 +401,7 @@ function allocationPanel(t, { allocation, sheet, drifted, orders }) {
            * panel exists to make. The weights stay FRACTIONS all the way to
            * the axis — the percent formatter is what turns 0.62 into 62%, so
            * the tooltip, the axis and the figures beside them cannot disagree.
-           * `md-bar-chart` has no `summary` prop, so `label` is both the
+           * `awc-bar-chart` has no `summary` prop, so `label` is both the
            * visible title and the seed of the accessible name.
            */
           series: [
@@ -431,7 +431,7 @@ function allocationPanel(t, { allocation, sheet, drifted, orders }) {
              height (a 260px chart against ~800px of stacked cards). -->
         <div class="grid-2" data-alloc-cards>
           ${sheet.map(
-            (row) => html`<md-card variant="outlined" full-width class="alloc-row"${attrs({
+            (row) => html`<awc-card variant="outlined" full-width class="alloc-row"${attrs({
               'data-asset-class': row.assetClass,
               'data-status': row.status,
             })}>
@@ -456,7 +456,7 @@ function allocationPanel(t, { allocation, sheet, drifted, orders }) {
                 <span class="muted">${t('wealth.table.rebalance')}</span>
                 ${signed(t, row.rebalanceAmount, { compact: true })}
               </div>
-            </md-card>`,
+            </awc-card>`,
           )}
         </div>
 
@@ -465,7 +465,7 @@ function allocationPanel(t, { allocation, sheet, drifted, orders }) {
              advisor acts on it is whether some of it is already done. A list
              rather than a table: a mandate has one or two tickets, and
              list-style="segmented" keeps each one a tile. -->
-        <md-divider></md-divider>
+        <awc-divider></awc-divider>
 
         <div class="row row--between">
           <h3 class="panel__title" id="household-tickets">${t('wealth.panel.blotter')}</h3>
@@ -474,13 +474,13 @@ function allocationPanel(t, { allocation, sheet, drifted, orders }) {
 
         ${orders.length === 0
           ? emptyState(t, t('wealth.empty.orders'))
-          : html`<md-list${attrs({
+          : html`<awc-list${attrs({
               labelledby: 'household-tickets',
               'list-style': 'segmented',
               'interaction-mode': 'multi-action',
             })}>
               ${orders.map((order) => ticketRow(t, order))}
-            </md-list>`}
+            </awc-list>`}
       </div>`,
   });
 }
@@ -497,7 +497,7 @@ function allocationPanel(t, { allocation, sheet, drifted, orders }) {
  * DOM at 0×0.
  */
 function ticketRow(t, order) {
-  return html`<md-list-item${attrs({
+  return html`<awc-list-item${attrs({
     headline: order.instrumentName,
     overline: `${order.ticker} · ${t(order.assetClassKey)}`,
     'leading-icon': 'receipt_long',
@@ -512,7 +512,7 @@ function ticketRow(t, order) {
       ${orderStatusChip(t, order.status)}
       ${money(t, order.estimatedValueEur, { compact: true })}
     </span>
-  </md-list-item>`;
+  </awc-list-item>`;
 }
 
 /* ----------------------------------------------------------------- holdings */
@@ -574,24 +574,24 @@ function householdHoldings(t, { household, portfolio }) {
   /** Columns whose first click should sort biggest-first rather than A–Z. */
   const numericKeys = ['marketValueEur', 'unrealisedPl', 'unrealisedPlPct', 'weight', 'dayChangePct'];
 
-  const footRow = ({ marketValue, unrealisedPl }) => html`<md-table-row rowgroup="foot">
-    <md-table-cell head scope="row" colspan="6">${t('wealth.common.total')}</md-table-cell>
-    <md-table-cell numeric>${money(t, marketValue, { compact: true })}</md-table-cell>
-    <md-table-cell numeric>${signed(t, unrealisedPl, { compact: true })}</md-table-cell>
-    <md-table-cell></md-table-cell>
-    <md-table-cell></md-table-cell>
-    <md-table-cell></md-table-cell>
-  </md-table-row>`;
+  const footRow = ({ marketValue, unrealisedPl }) => html`<awc-table-row rowgroup="foot">
+    <awc-table-cell head scope="row" colspan="6">${t('wealth.common.total')}</awc-table-cell>
+    <awc-table-cell numeric>${money(t, marketValue, { compact: true })}</awc-table-cell>
+    <awc-table-cell numeric>${signed(t, unrealisedPl, { compact: true })}</awc-table-cell>
+    <awc-table-cell></awc-table-cell>
+    <awc-table-cell></awc-table-cell>
+    <awc-table-cell></awc-table-cell>
+  </awc-table-row>`;
 
   return html`<div class="stack">
     <div class="row" data-facets>
       ${facets.map(
-        (facet) => html`<md-chip${attrs({
+        (facet) => html`<awc-chip${attrs({
           'data-class': facet.assetClass,
           variant: 'filter',
           appearance: 'outlined',
           label: t(facet.assetClassKey),
-        })}></md-chip>`,
+        })}></awc-chip>`,
       )}
       <span class="muted"${attrs({
         'data-count': true,
@@ -599,8 +599,8 @@ function householdHoldings(t, { household, portfolio }) {
       })}>${t('wealth.common.showing', { shown: rows.length, total: all.length })}</span>
     </div>
 
-    <md-table-container variant="outlined" class="table-host">
-      <md-table${attrs({
+    <awc-table-container variant="outlined" class="table-host">
+      <awc-table${attrs({
         'data-sortable': true,
         label: t('wealth.panel.holdings'),
         'column-template': layout.columns,
@@ -613,28 +613,28 @@ function householdHoldings(t, { household, portfolio }) {
         'sort-by': 'marketValueEur',
         'sort-order': 'desc',
       })}>
-        <md-table-head>
-          <!-- No active / order on the labels: md-table declares the sort
+        <awc-table-head>
+          <!-- No active / order on the labels: awc-table declares the sort
                above and pushes both down into every label on sync, so a value
                written here could only ever disagree with it. -->
-          <md-table-row rowgroup="head">
+          <awc-table-row rowgroup="head">
             ${columns.map(
-              (column) => html`<md-table-cell head scope="col"${attrs({ numeric: column.numeric || undefined })}>${
+              (column) => html`<awc-table-cell head scope="col"${attrs({ numeric: column.numeric || undefined })}>${
                 column.key
-                  ? html`<md-table-sort-label${attrs({
+                  ? html`<awc-table-sort-label${attrs({
                       column: column.key,
                       'default-order': numericKeys.includes(column.key) ? 'desc' : 'asc',
                       'icon-position': column.numeric ? 'start' : 'end',
-                    })}>${column.label}</md-table-sort-label>`
+                    })}>${column.label}</awc-table-sort-label>`
                   : column.label
-              }</md-table-cell>`,
+              }</awc-table-cell>`,
             )}
-          </md-table-row>
-        </md-table-head>
+          </awc-table-row>
+        </awc-table-head>
 
-        <md-table-body>
+        <awc-table-body>
           ${rows.map(
-            (position) => html`<md-table-row${attrs({
+            (position) => html`<awc-table-row${attrs({
               value: position.id,
               'data-class': position.assetClass,
               // Attribute names are lowercased by the parser, so the client
@@ -647,26 +647,26 @@ function householdHoldings(t, { household, portfolio }) {
               'data-sort-weight': position.weight,
               'data-sort-daychangepct': position.dayChangePct,
             })}>
-              <md-table-cell><span class="strong">${position.ticker}</span></md-table-cell>
-              <md-table-cell>${position.instrumentName}</md-table-cell>
-              <md-table-cell>${assetClassChip(t, position.assetClass)}</md-table-cell>
-              <md-table-cell>${position.currency}</md-table-cell>
-              <md-table-cell numeric>${num(t, position.quantity)}</md-table-cell>
+              <awc-table-cell><span class="strong">${position.ticker}</span></awc-table-cell>
+              <awc-table-cell>${position.instrumentName}</awc-table-cell>
+              <awc-table-cell>${assetClassChip(t, position.assetClass)}</awc-table-cell>
+              <awc-table-cell>${position.currency}</awc-table-cell>
+              <awc-table-cell numeric>${num(t, position.quantity)}</awc-table-cell>
               <!-- The LOCAL price, in the instrument's own currency — the EUR
                    twin is the market-value column beside it. -->
-              <md-table-cell numeric>${money(t, position.price, { currency: position.currency, digits: 2 })}</md-table-cell>
-              <md-table-cell numeric>${money(t, position.marketValueEur, { compact: true })}</md-table-cell>
-              <md-table-cell numeric>${signed(t, position.unrealisedPl, { compact: true })}</md-table-cell>
-              <md-table-cell numeric>${signed(t, position.unrealisedPlPct, { kind: 'percent' })}</md-table-cell>
-              <md-table-cell numeric>${percent(t, position.weight, { digits: 1 })}</md-table-cell>
-              <md-table-cell numeric>${signed(t, position.dayChangePct, { kind: 'percent' })}</md-table-cell>
-            </md-table-row>`,
+              <awc-table-cell numeric>${money(t, position.price, { currency: position.currency, digits: 2 })}</awc-table-cell>
+              <awc-table-cell numeric>${money(t, position.marketValueEur, { compact: true })}</awc-table-cell>
+              <awc-table-cell numeric>${signed(t, position.unrealisedPl, { compact: true })}</awc-table-cell>
+              <awc-table-cell numeric>${signed(t, position.unrealisedPlPct, { kind: 'percent' })}</awc-table-cell>
+              <awc-table-cell numeric>${percent(t, position.weight, { digits: 1 })}</awc-table-cell>
+              <awc-table-cell numeric>${signed(t, position.dayChangePct, { kind: 'percent' })}</awc-table-cell>
+            </awc-table-row>`,
           )}
-        </md-table-body>
+        </awc-table-body>
 
-        ${totals ? html`<md-table-foot>${footRow(totals)}</md-table-foot>` : null}
-      </md-table>
-    </md-table-container>
+        ${totals ? html`<awc-table-foot>${footRow(totals)}</awc-table-foot>` : null}
+      </awc-table>
+    </awc-table-container>
 
     <!-- One foot per facet, from the kit's own per-class roll-up. The client
          swaps the live foot row for the chosen class's and back; a template's
@@ -722,7 +722,7 @@ function objectivesPanel(t, { goals, objectives }) {
 /**
  * Four sibling views of ONE household: members, mandate, documents, activity.
  *
- * THIS IS THE LEGITIMATE USE OF `md-tabs` (§7.3): the tabs do not navigate —
+ * THIS IS THE LEGITIMATE USE OF `awc-tabs` (§7.3): the tabs do not navigate —
  * every panel describes the same household from a different angle and the URL
  * does not change. App destinations remain the rail and the bar.
  *
@@ -755,28 +755,28 @@ function householdTabs(t, locale, { household, portfolio, members, goals, propos
          very different lengths and equal tracks would truncate the longest.
          Every tab carries an icon — M3 forbids mixing icon+text tabs with
          text-only ones in the same set. -->
-    <md-tabs${attrs({
+    <awc-tabs${attrs({
       id: 'household-tabs',
       'aria-label': t('wealth.nav.household'),
       'active-tab-index': 0,
       'tab-width': 'auto',
     })}>
       ${tabs.map(
-        (tab) => html`<md-tab${attrs({
+        (tab) => html`<awc-tab${attrs({
           label: t(tab.labelKey),
           icon: tab.icon,
           'inline-icon': true,
           badge: tab.badge,
-        })}></md-tab>`,
+        })}></awc-tab>`,
       )}
-    </md-tabs>
+    </awc-tabs>
 
-    <md-tab-panels for="household-tabs" sizing="active">
-      <md-tab-panel>${membersPanel(t, { household, portfolio, members, goals })}</md-tab-panel>
-      <md-tab-panel>${mandatePanel(t, { household, portfolio, allocation, breachCount })}</md-tab-panel>
-      <md-tab-panel>${documentsPanel(t, locale, proposals)}</md-tab-panel>
-      <md-tab-panel>${activityPanel(t, activity)}</md-tab-panel>
-    </md-tab-panels>
+    <awc-tab-panels for="household-tabs" sizing="active">
+      <awc-tab-panel>${membersPanel(t, { household, portfolio, members, goals })}</awc-tab-panel>
+      <awc-tab-panel>${mandatePanel(t, { household, portfolio, allocation, breachCount })}</awc-tab-panel>
+      <awc-tab-panel>${documentsPanel(t, locale, proposals)}</awc-tab-panel>
+      <awc-tab-panel>${activityPanel(t, activity)}</awc-tab-panel>
+    </awc-tab-panels>
   </div>`;
 }
 
@@ -872,16 +872,16 @@ function membersPanel(t, { household, portfolio, members, goals }) {
       <!-- The detail pane beside the org chart, on a surface of its own: the
            same surface-container-low the charts sit on, which is what makes it
            read as a panel beside the tree rather than as loose text under it. -->
-      <md-card variant="outlined" full-width class="surface-card fact-card" data-node-detail>
+      <awc-card variant="outlined" full-width class="surface-card fact-card" data-node-detail>
         ${nodeDetailBody(t, focusId, household)}
-      </md-card>
+      </awc-card>
     </div>
 
     ${detailIds.map(
       (nodeId) => html`<template${attrs({ 'data-node': nodeId })}>${nodeDetailBody(t, nodeId, household)}</template>`,
     )}
 
-    <md-divider></md-divider>
+    <awc-divider></awc-divider>
 
     <div class="row row--between">
       <h3 class="panel__title">${t('wealth.panel.members')}</h3>
@@ -906,14 +906,14 @@ function membersPanel(t, { household, portfolio, members, goals }) {
          controls are the actions, each keeping its own tab stop. No
          selection-mode — the checkbox IS the selection here, and a listbox
          mode would put a second, competing selected state on the row. -->
-    <md-list${attrs({
+    <awc-list${attrs({
       'data-members': true,
       'data-notify-message': t('wealth.activity.client-contacted'),
       label: t('wealth.panel.members'),
       'interaction-mode': 'multi-action',
     })}>
       ${members.map(
-        (client) => html`<md-list-item${attrs({
+        (client) => html`<awc-list-item${attrs({
           headline: client.name,
           overline: t(client.roleKey),
           /* THE KYC STATE IS IN THE SUPPORTING TEXT, not in a trailing chip:
@@ -930,25 +930,25 @@ function membersPanel(t, { household, portfolio, members, goals }) {
                name and the supporting text the KYC state in words, so the
                dot's colour repeats it rather than being its only carrier. -->
           <span slot="leading" class="badge-anchor">
-            <md-avatar${attrs({ initials: initialsOf(client.name), size: 'small' })}></md-avatar>
-            <md-status-dot${attrs({ shape: 'circle', state: kycDot[client.kycStatus], size: 'small' })}></md-status-dot>
+            <awc-avatar${attrs({ initials: initialsOf(client.name), size: 'small' })}></awc-avatar>
+            <awc-status-dot${attrs({ shape: 'circle', state: kycDot[client.kycStatus], size: 'small' })}></awc-status-dot>
           </span>
 
           <!-- ONE trailing element holding two controls: the slot stacks its
                children, so two siblings would double the row height. -->
           <span slot="trailing" class="row">
-            <md-icon-button${attrs({
+            <awc-icon-button${attrs({
               'data-id': client.id,
               icon: 'mail',
               'aria-label': `${t('wealth.action.contact')} — ${client.name}`,
-            })}></md-icon-button>
-            <!-- md-checkbox renders no slot at all — aria-label is the only
+            })}></awc-icon-button>
+            <!-- awc-checkbox renders no slot at all — aria-label is the only
                  accessible name a checkbox inside a row can have. -->
-            <md-checkbox${attrs({ 'data-id': client.id, 'aria-label': client.name })}></md-checkbox>
+            <awc-checkbox${attrs({ 'data-id': client.id, 'aria-label': client.name })}></awc-checkbox>
           </span>
-        </md-list-item>`,
+        </awc-list-item>`,
       )}
-    </md-list>
+    </awc-list>
   </div>`;
 }
 
@@ -1032,16 +1032,16 @@ function nodeDetailBody(t, id, household) {
 /**
  * The mandate: its terms as facts, its clauses as an accordion.
  *
- * `md-accordion` and not a second tab strip — these are independent sections a
+ * `awc-accordion` and not a second tab strip — these are independent sections a
  * reader opens on demand (§5.5's progressive disclosure), and comparing the
  * fee clause against the rebalancing clause means having both open, so
  * `exclusive` is off. `heading-level="3"` puts the clause headers under the
- * panel's own `h2` — `md-accordion-item` renders a REAL `<h3>`.
+ * panel's own `h2` — `awc-accordion-item` renders a REAL `<h3>`.
  *
  * THE RATING IS A CONTROL, NOT A READOUT: the score an advisor records at a
  * review is a judgement made here rather than a fact about the book, which is
  * why it is not in the fixture. It gates the review action through
- * `soft-disabled` plus an `md-tooltip` (§9.2: keep a contextually-unavailable
+ * `soft-disabled` plus an `awc-tooltip` (§9.2: keep a contextually-unavailable
  * control focusable and say what is missing). The gate, the recorded date and
  * the confirmation note are client behaviour; their target states wait in the
  * two templates at the foot of the clause.
@@ -1067,8 +1067,8 @@ function mandatePanel(t, { household, portfolio, allocation, breachCount }) {
       </div>
     </dl>
 
-    <md-accordion variant="outlined" heading-level="3" default-expanded="0">
-      <md-accordion-item${attrs({ headline: t('wealth.table.strategy'), icon: 'pie_chart' })}>
+    <awc-accordion variant="outlined" heading-level="3" default-expanded="0">
+      <awc-accordion-item${attrs({ headline: t('wealth.table.strategy'), icon: 'pie_chart' })}>
         <div class="stack">
           <!-- THREE LABELLED FACTS, not a bare row of chips: risk profile and
                strategy share the words "balanced" and "growth" and their
@@ -1084,9 +1084,9 @@ function mandatePanel(t, { household, portfolio, allocation, breachCount }) {
             ${allocation.map((row) => fact(t(row.assetClassKey), percent(t, row.targetWeight, { digits: 0 })))}
           </dl>
         </div>
-      </md-accordion-item>
+      </awc-accordion-item>
 
-      <md-accordion-item${attrs({ headline: t('wealth.table.fee'), icon: 'receipt_long' })}>
+      <awc-accordion-item${attrs({ headline: t('wealth.table.fee'), icon: 'receipt_long' })}>
         <dl class="dl">
           ${fact(t('wealth.table.fee'), t('wealth.unit.bps', { value: t.formatNumber(portfolio.feeBps) }))}
           ${fact(t('wealth.table.costBasis'), money(t, portfolio.costBasis, { compact: true }))}
@@ -1094,18 +1094,18 @@ function mandatePanel(t, { household, portfolio, allocation, breachCount }) {
           ${fact(t('wealth.table.unrealisedPl'), signed(t, portfolio.unrealisedPl, { compact: true }))}
           ${fact(t('wealth.table.plPct'), signed(t, portfolio.unrealisedPlPct, { kind: 'percent' }))}
         </dl>
-      </md-accordion-item>
+      </awc-accordion-item>
 
-      <md-accordion-item${attrs({ headline: t('wealth.panel.rebalance'), icon: 'balance' })}>
+      <awc-accordion-item${attrs({ headline: t('wealth.panel.rebalance'), icon: 'balance' })}>
         <dl class="dl">
           ${fact(t('wealth.table.lastRebalance'), dateText(t, portfolio.lastRebalanceDate))}
           ${fact(t('wealth.table.nextReview'), dateText(t, portfolio.nextReviewDate))}
           ${fact(t('wealth.table.lastContact'), dateText(t, household.lastContactDate))}
           ${fact(t('wealth.kpi.driftBreaches'), num(t, breachCount))}
         </dl>
-      </md-accordion-item>
+      </awc-accordion-item>
 
-      <md-accordion-item${attrs({ headline: t('wealth.table.riskProfile'), icon: 'shield' })}>
+      <awc-accordion-item${attrs({ headline: t('wealth.table.riskProfile'), icon: 'shield' })}>
         <div class="stack">
           <dl class="dl">
             ${fact(t('wealth.kpi.maxDrawdown'), signed(t, portfolio.maxDrawdown, { kind: 'percent' }))}
@@ -1118,7 +1118,7 @@ function mandatePanel(t, { household, portfolio, allocation, breachCount }) {
             <!-- getLabel is a FUNCTION prop with no attribute form — it drives
                  the visible value label AND aria-valuetext, so the client
                  resolves it through the dictionary, never a template literal. -->
-            <md-rating${attrs({
+            <awc-rating${attrs({
               'data-rating': true,
               value: 0,
               max: '5',
@@ -1126,14 +1126,14 @@ function mandatePanel(t, { household, portfolio, allocation, breachCount }) {
               size: 'sm',
               'show-value-label': true,
               'rating-label': t('wealth.table.riskTolerance'),
-            })}></md-rating>
+            })}></awc-rating>
           </div>
 
           <div class="row">
             <!-- The tooltip exists only while the gate does: once a score is
                  recorded the button is live, and an explanation of why it is
                  off would be a lie. A tooltip is a DESCRIPTION, never a name. -->
-            <md-tooltip${attrs({ 'data-review-tooltip': true, text: t('wealth.table.riskTolerance') })}>
+            <awc-tooltip${attrs({ 'data-review-tooltip': true, text: t('wealth.table.riskTolerance') })}>
               ${actionButton(t, {
                 icon: 'task_alt',
                 variant: 'tonal',
@@ -1144,7 +1144,7 @@ function mandatePanel(t, { household, portfolio, allocation, breachCount }) {
                   'data-message': t('wealth.activity.review-completed'),
                 },
               })}
-            </md-tooltip>
+            </awc-tooltip>
             <template data-review-note><span class="muted">${t('wealth.activity.review-completed')}</span></template>
           </div>
 
@@ -1155,8 +1155,8 @@ function mandatePanel(t, { household, portfolio, allocation, breachCount }) {
             </div>
           </template>
         </div>
-      </md-accordion-item>
-    </md-accordion>
+      </awc-accordion-item>
+    </awc-accordion>
   </div>`;
 }
 
@@ -1166,7 +1166,7 @@ function mandatePanel(t, { household, portfolio, allocation, breachCount }) {
  * The household's advice documents. A proposal IS the document in this domain,
  * so this list is `getProposalsFor()` and not a second, invented entity.
  *
- * The drill is the trailing `md-icon-button`; on this build the navigation is
+ * The drill is the trailing `awc-icon-button`; on this build the navigation is
  * a page load into this page's own locale, baked into `data-href` on the list.
  */
 function documentsPanel(t, locale, proposals) {
@@ -1174,7 +1174,7 @@ function documentsPanel(t, locale, proposals) {
     return emptyState(t, t('wealth.empty.proposals'));
   }
 
-  return html`<md-list${attrs({
+  return html`<awc-list${attrs({
     'data-documents': true,
     'data-href': localeHref(locale, route.proposals()),
     label: t('wealth.kpi.proposals'),
@@ -1182,7 +1182,7 @@ function documentsPanel(t, locale, proposals) {
     'list-style': 'segmented',
   })}>
     ${proposals.map(
-      (proposal) => html`<md-list-item${attrs({
+      (proposal) => html`<awc-list-item${attrs({
         headline: t(proposal.typeKey),
         overline: proposal.id,
         'supporting-text': `${t('wealth.common.of', {
@@ -1196,15 +1196,15 @@ function documentsPanel(t, locale, proposals) {
         <span slot="trailing" class="row">
           ${proposalTypeChip(t, proposal.type)}
           ${proposalStatusChip(t, proposal.status)}
-          <md-icon-button${attrs({
+          <awc-icon-button${attrs({
             'data-id': proposal.id,
             icon: 'open_in_new',
             'aria-label': `${t('wealth.action.review')} — ${proposal.id}`,
-          })}></md-icon-button>
+          })}></awc-icon-button>
         </span>
-      </md-list-item>`,
+      </awc-list-item>`,
     )}
-  </md-list>`;
+  </awc-list>`;
 }
 
 /* ----------------------------------------------------------------- activity */
@@ -1215,9 +1215,9 @@ function activityPanel(t, activity) {
     return emptyState(t, t('wealth.empty.activity'));
   }
 
-  return html`<md-list${attrs({ label: t('wealth.panel.activity') })}>
+  return html`<awc-list${attrs({ label: t('wealth.panel.activity') })}>
     ${activity.map(
-      (entry) => html`<md-list-item${attrs({
+      (entry) => html`<awc-list-item${attrs({
         headline: t(entry.actionKey),
         overline: `${t(entry.targetTypeKey)} · ${entry.targetLabel}`,
         'supporting-text': entry.actorName,
@@ -1226,9 +1226,9 @@ function activityPanel(t, activity) {
       })}>
         <span slot="trailing" class="row">${activityCategoryChip(t, entry.category)}</span>
         <span slot="trailing-supporting-text">${dateText(t, entry.date, 'short')}</span>
-      </md-list-item>`,
+      </awc-list-item>`,
     )}
-  </md-list>`;
+  </awc-list>`;
 }
 
 /* ----------------------------------------------------------------- settings */
@@ -1259,7 +1259,7 @@ const TOGGLES = [
  * invisible, and unclickable.
  */
 function settingsSheet(t) {
-  return html`<md-side-sheet${attrs({
+  return html`<awc-side-sheet${attrs({
     'data-settings': true,
     variant: 'modal',
     side: 'end',
@@ -1277,31 +1277,31 @@ function settingsSheet(t) {
     <!-- selection-mode is deliberately absent: a listbox mode would put a
          second, competing selected state on the row beside the switch that is
          the real control. -->
-    <md-list${attrs({
+    <awc-list${attrs({
       'data-settings-list': true,
       class: 'table-host',
       label: t('wealth.action.filter'),
       'interaction-mode': 'multi-action',
     })}>
       ${TOGGLES.map(
-        (toggle) => html`<md-list-item${attrs({
+        (toggle) => html`<awc-list-item${attrs({
           headline: t(toggle.labelKey),
           'leading-icon': toggle.icon,
           lines: '1',
         })}>
-          <!-- md-switch has NO default slot: the label is the row's headline,
+          <!-- awc-switch has NO default slot: the label is the row's headline,
                and the switch carries aria-label with the same words, because a
                bare switch has no accessible name at all. -->
-          <md-switch${attrs({
+          <awc-switch${attrs({
             slot: 'trailing',
             'data-key': toggle.key,
             selected: true,
             'aria-label': t(toggle.labelKey),
-          })}></md-switch>
-        </md-list-item>`,
+          })}></awc-switch>
+        </awc-list-item>`,
       )}
-    </md-list>
-  </md-side-sheet>`;
+    </awc-list>
+  </awc-side-sheet>`;
 }
 
 /* ----------------------------------------------------------------- snackbar */
@@ -1315,12 +1315,12 @@ function settingsSheet(t) {
  * the other screens that toast so all of them land in the same place.
  */
 function snackbar(t) {
-  return html`<md-snackbar${attrs({
+  return html`<awc-snackbar${attrs({
     'data-snackbar': true,
     class: 'wealth-snackbar',
     position: 'bottom',
     closeable: true,
     'auto-hide': true,
     'dismiss-label': t('wealth.action.close'),
-  })}></md-snackbar>`;
+  })}></awc-snackbar>`;
 }

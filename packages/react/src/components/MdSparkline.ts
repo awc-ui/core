@@ -10,23 +10,23 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdSparklineCustomEvent } from "@awc-ui/core";
+import type { AwcSparklineCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdSparkline as MdSparklineElement, defineCustomElement as defineMdSparkline } from "@awc-ui/core/dist/components/md-sparkline.js";
+import { AwcSparkline as AwcSparklineElement, defineCustomElement as defineAwcSparkline } from "@awc-ui/core/dist/components/awc-sparkline.js";
 
 export type MdSparklineEvents = {
-    onMdSparkClick: EventName<MdSparklineCustomEvent<{ dataIndex: number; value: number | null }>>,
-    onMdReady: EventName<MdSparklineCustomEvent<void>>
+    onMdSparkClick: EventName<AwcSparklineCustomEvent<{ dataIndex: number; value: number | null }>>,
+    onMdReady: EventName<AwcSparklineCustomEvent<void>>
 };
 
-export const MdSparkline: StencilReactComponent<MdSparklineElement, MdSparklineEvents, Components.MdSparkline> = /*@__PURE__*/ createComponent<MdSparklineElement, MdSparklineEvents, Components.MdSparkline>({
-    tagName: 'md-sparkline',
-    elementClass: MdSparklineElement,
+export const MdSparkline: StencilReactComponent<AwcSparklineElement, MdSparklineEvents, Components.AwcSparkline> = /*@__PURE__*/ createComponent<AwcSparklineElement, MdSparklineEvents, Components.AwcSparkline>({
+    tagName: 'awc-sparkline',
+    elementClass: AwcSparklineElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
         onMdSparkClick: 'mdSparkClick',
         onMdReady: 'mdReady'
     } as MdSparklineEvents,
-    defineCustomElement: defineMdSparkline
+    defineCustomElement: defineAwcSparkline
 });

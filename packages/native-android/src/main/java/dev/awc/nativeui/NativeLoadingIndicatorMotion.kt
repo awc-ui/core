@@ -1,6 +1,6 @@
 package dev.awc.nativeui
 
-// Polygon coordinates transcribed from the md-loading-indicator source keyframes.
+// Polygon coordinates transcribed from the awc-loading-indicator source keyframes.
 internal object LoadingIndicatorMotion {
     val offsets=doubleArrayOf(0.0,0.14300000000000002,0.28600000000000003,0.429,0.5710000000000001,0.7140000000000001,0.857,1.0)
     private val rotations=doubleArrayOf(0.0,154.0,309.0,463.0,617.0,771.0,926.0,1080.0)

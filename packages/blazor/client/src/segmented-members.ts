@@ -3,7 +3,7 @@ import { readAssetFailureMs } from "./head-config";
 import { childKeyAttribute, createKeyedChildren, type KeyedChild } from "./keyed-children";
 import type { ChildEntry } from "./protocol/messages";
 
-export const segmentTag = "md-segmented-button";
+export const segmentTag = "awc-segmented-button";
 type Segment = HTMLElement & { disabled: boolean; segmentTotal: number; groupTabindex?: number | null };
 type FrameClock = Parameters<typeof waitForReadoutHandoff>[0];
 

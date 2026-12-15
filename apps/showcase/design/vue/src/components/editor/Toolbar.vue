@@ -57,27 +57,27 @@ const doc = useDocument();
 const { window, Event } = globalThis;
 </script>
 <template>
-  <md-toolbar
+  <awc-toolbar
     class="toolbar studio-toolbar"
     variant="floating"
     :aria-label="t('Canvas editing tools')"
     v-awc="{ props: { density: -2 }, on: {} }"
   >
     <div class="toolbar__group">
-      <md-icon-button
+      <awc-icon-button
         icon="left_panel_open"
         :aria-label="t('Toggle layers panel')"
         @click="onLayers"
-      ></md-icon-button
-      ><md-icon-button
+      ></awc-icon-button
+      ><awc-icon-button
         icon="add_circle"
         :aria-label="t('Insert assets and live components')"
         @click="() => onInsert('components')"
-      ></md-icon-button>
+      ></awc-icon-button>
     </div>
     <div class="toolbar__group" role="group" :aria-label="t('Drawing tools')">
       <template v-for="{ tool, icon, label, shortcut } in TOOLS" :key="tool"
-        ><md-icon-button
+        ><awc-icon-button
           :aria-label="`${t(label)} (${shortcut})`"
           :title="`${t(label)} · ${shortcut}`"
           :aria-pressed="doc.tool === tool"
@@ -90,11 +90,11 @@ const { window, Event } = globalThis;
             }
           "
           v-awc="{ props: { icon: icon }, on: {} }"
-        ></md-icon-button
+        ></awc-icon-button
       ></template>
     </div>
     <div class="toolbar__group">
-      <md-icon-button
+      <awc-icon-button
         icon="undo"
         :aria-label="t('Undo (⌘Z)')"
         @click="() => doc.undo()"
@@ -105,8 +105,8 @@ const { window, Event } = globalThis;
           },
           on: {},
         }"
-      ></md-icon-button
-      ><md-icon-button
+      ></awc-icon-button
+      ><awc-icon-button
         icon="redo"
         :aria-label="t('Redo (⌘⇧Z)')"
         @click="() => doc.redo()"
@@ -117,18 +117,18 @@ const { window, Event } = globalThis;
           },
           on: {},
         }"
-      ></md-icon-button>
+      ></awc-icon-button>
     </div>
     <span class="toolbar__spacer"></span>
     <div class="toolbar__group toolbar__view">
-      <md-icon-button
+      <awc-icon-button
         icon="grid_4x4"
         :aria-label="t('Toggle grid')"
         :aria-pressed="doc.showGrid"
         @click="() => doc.toggleGrid()"
         v-awc="{ props: { 'data-grid-toggle': true }, on: {} }"
-      ></md-icon-button
-      ><md-icon-button
+      ></awc-icon-button
+      ><awc-icon-button
         icon="zoom_out"
         :aria-label="t('Zoom out')"
         @click="() => doc.zoomOut()"
@@ -139,7 +139,7 @@ const { window, Event } = globalThis;
           },
           on: {},
         }"
-      ></md-icon-button
+      ></awc-icon-button
       ><button
         class="studio-zoom"
         :aria-label="t('Fit and center canvas')"
@@ -147,7 +147,7 @@ const { window, Event } = globalThis;
         @click="() => window.dispatchEvent(new Event('pictor:fit'))"
       >
         {{ zoomPercent(doc.zoomIndex) }}% <span>⌄</span></button
-      ><md-icon-button
+      ><awc-icon-button
         icon="zoom_in"
         :aria-label="t('Zoom in')"
         @click="() => doc.zoomIn()"
@@ -158,27 +158,27 @@ const { window, Event } = globalThis;
           },
           on: {},
         }"
-      ></md-icon-button>
+      ></awc-icon-button>
     </div>
     <div class="toolbar__group">
-      <md-icon-button
+      <awc-icon-button
         icon="right_panel_open"
         :aria-label="t('Toggle inspector')"
         @click="onInspector"
-      ></md-icon-button
-      ><md-icon-button
+      ></awc-icon-button
+      ><awc-icon-button
         icon="play_arrow"
         :aria-label="t('Present design')"
         @click="onPresent"
         v-awc="{ props: { 'data-present': true }, on: {} }"
-      ></md-icon-button
-      ><md-button
+      ></awc-icon-button
+      ><awc-button
         variant="filled"
         icon="download"
         @click="onExport"
         v-awc="{ props: { 'data-export': true }, on: {} }"
-        >{{ t("Export") }}</md-button
+        >{{ t("Export") }}</awc-button
       >
     </div>
-  </md-toolbar>
+  </awc-toolbar>
 </template>

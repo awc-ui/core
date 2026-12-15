@@ -23,14 +23,14 @@ const NUMERIC_KEYS: CounterpartySortKey[] = [
 /**
  * The counterparty table, used by the overview and by every sector screen.
  *
- * SORTING. `md-table` sorts nothing by itself — `sort-by`/`sort-order` are
+ * SORTING. `awc-table` sorts nothing by itself — `sort-by`/`sort-order` are
  * display state and `mdSortChange` is a REQUEST. The handler pushes the request
  * into component state, and the rows are re-read through `getCounterparties()`,
  * whose filter takes the same sort keys the header offers. So the sort is done
  * by the selector that owns the data, not by a second comparator here that could
  * disagree with it.
  *
- * PAGING. `md-table-pagination` is display state plus a REQUEST too: it renders
+ * PAGING. `awc-table-pagination` is display state plus a REQUEST too: it renders
  * the readout and the controls, and this component owns which slice is rendered.
  *
  * DRILLING. The legal name is a real anchor, not a row click: reachable by
@@ -47,9 +47,9 @@ const NUMERIC_KEYS: CounterpartySortKey[] = [
     @if (rows.length === 0) {
       <awc-empty-state [message]="t('empty.counterparties')" [hint]="true" />
     } @else {
-      <md-table-container variant="outlined">
+      <awc-table-container variant="outlined">
         <!--
-          keep-height: md-table ratchets its height by default so paging cannot
+          keep-height: awc-table ratchets its height by default so paging cannot
           make the page jump. That baseline is measured once and never
           recomputed, so a density change strands the taller height and leaves
           dead space below the rows — 176px at rung -4. Pagination already holds
@@ -58,9 +58,9 @@ const NUMERIC_KEYS: CounterpartySortKey[] = [
 
           row-offset / row-count: without them assistive tech announces "row 1 of
           10" on every page instead of the row's position in the whole book.
-          row-count takes the BODY total; md-table adds the head and foot rows.
+          row-count takes the BODY total; awc-table adds the head and foot rows.
         -->
-        <md-table
+        <awc-table
           [attr.label]="t('screen.counterparties.title')"
           [attr.column-template]="layout.columns"
           [attr.min-width]="layout.minWidth"
@@ -72,79 +72,79 @@ const NUMERIC_KEYS: CounterpartySortKey[] = [
           [attr.row-count]="allRows.length"
           (mdSortChange)="onSortChange($event)"
         >
-          <md-table-head>
-            <!-- The sort labels carry no active/order: md-table already declares
+          <awc-table-head>
+            <!-- The sort labels carry no active/order: awc-table already declares
                  sort-by / sort-order above and pushes both down into every label
                  on sync, so anything written here could only ever disagree. -->
-            <md-table-row rowgroup="head">
+            <awc-table-row rowgroup="head">
               @for (column of columns; track column.label) {
-                <md-table-cell head scope="col" [attr.numeric]="column.numeric ? '' : null">
+                <awc-table-cell head scope="col" [attr.numeric]="column.numeric ? '' : null">
                   @if (column.key) {
-                    <md-table-sort-label
+                    <awc-table-sort-label
                       [attr.column]="column.key"
                       [attr.default-order]="defaultOrder(column.key)"
                       [attr.icon-position]="column.numeric ? 'start' : 'end'"
                     >
                       {{ column.label }}
-                    </md-table-sort-label>
+                    </awc-table-sort-label>
                   } @else {
                     {{ column.label }}
                   }
-                </md-table-cell>
+                </awc-table-cell>
               }
-            </md-table-row>
-          </md-table-head>
-          <md-table-body>
+            </awc-table-row>
+          </awc-table-head>
+          <awc-table-body>
             @for (cp of rows; track cp.id) {
-              <md-table-row [attr.value]="cp.id">
-                <md-table-cell>
+              <awc-table-row [attr.value]="cp.id">
+                <awc-table-cell>
                   <span class="row" style="gap: var(--md-sys-spacing-gap-xs, 4px)">
-                    <md-status-dot awcDot kind="watch" [value]="cp.watchlist"></md-status-dot>
+                    <awc-status-dot awcDot kind="watch" [value]="cp.watchlist"></awc-status-dot>
                     <a class="drill" [routerLink]="appPath(route.counterparty(cp.id))">
                       {{ cp.legalName }}
                     </a>
                   </span>
-                </md-table-cell>
+                </awc-table-cell>
                 @if (showSector) {
-                  <md-table-cell>
+                  <awc-table-cell>
                     <a class="drill" [routerLink]="appPath(route.sector(cp.sectorId))">
                       {{ t('sector.' + cp.sectorId) }}
                     </a>
-                  </md-table-cell>
+                  </awc-table-cell>
                 }
-                <md-table-cell>{{ t('country.' + cp.country) }}</md-table-cell>
-                <md-table-cell>
-                  <md-chip awcChip
+                <awc-table-cell>{{ t('country.' + cp.country) }}</awc-table-cell>
+                <awc-table-cell>
+                  <awc-chip awcChip
                     kind="rating"
                     [value]="cp.ratingLabel"
                     [band]="cp.ratingBand"
-                    [grade]="cp.grade"></md-chip>
-                </md-table-cell>
-                <md-table-cell numeric>
+                    [grade]="cp.grade"></awc-chip>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   {{ t.formatPercent(cp.pd, { maximumFractionDigits: 2 }) }}
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   {{ t.formatPercent(cp.lgd, { maximumFractionDigits: 0 }) }}
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   {{ t.formatCurrency(cp.ead, { notation: 'compact' }) }}
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   {{ t.formatCurrency(cp.expectedLoss, { notation: 'compact' }) }}
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   {{ t.formatCurrency(cp.rwa, { notation: 'compact' }) }}
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <span [style.color]="'var(--md-sys-color-' + utilisationColor(cp.utilisation) + ')'">
                     {{ t.formatPercent(cp.utilisation, { maximumFractionDigits: 0 }) }}
                   </span>
-                </md-table-cell>
-              </md-table-row>
+                </awc-table-cell>
+              </awc-table-row>
             }
-          </md-table-body>
-        </md-table>
-        <md-table-pagination
+          </awc-table-body>
+        </awc-table>
+        <awc-table-pagination
           slot="bottom"
           [attr.count]="allRows.length"
           [attr.page]="safePage"
@@ -160,8 +160,8 @@ const NUMERIC_KEYS: CounterpartySortKey[] = [
           [attr.label-all]="t('table.all')"
           (mdPageChange)="onPageChange($event)"
           (mdRowsPerPageChange)="onRowsPerPageChange($event)"
-        ></md-table-pagination>
-      </md-table-container>
+        ></awc-table-pagination>
+      </awc-table-container>
     }
   `,
 })
@@ -237,7 +237,7 @@ export class CounterpartyTableComponent extends ShowcaseComponent {
   }
 
   protected onRowsPerPageChange(event: Event): void {
-    // No `page = 0` here: md-table-pagination has already reset the page and
+    // No `page = 0` here: awc-table-pagination has already reset the page and
     // emitted mdPageChange, which the handler above consumes. Resetting again is
     // the component's documented anti-pattern.
     this.rowsPerPage = (event as CustomEvent<{ rowsPerPage: number }>).detail.rowsPerPage;

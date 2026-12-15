@@ -18,12 +18,12 @@ export interface SnackbarMessage {
  * English word order and handed it to the Arabic build intact.
  */
 @Component({
-  selector: 'awc-snackbar',
+  selector: 'awc-showcase-snackbar',
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   styles: ':host { display: contents; }',
   template: `
-    <md-snackbar
+    <awc-snackbar
       class="app-snackbar"
       position="bottom"
       closeable
@@ -32,7 +32,7 @@ export interface SnackbarMessage {
       [attr.message]="message ? t(message.key, message.params) : ''"
       [attr.dismiss-label]="t('community.action.close')"
       (mdClose)="closed()"
-    ></md-snackbar>
+    ></awc-snackbar>
   `,
 })
 export class SnackbarComponent extends ShowcaseComponent {

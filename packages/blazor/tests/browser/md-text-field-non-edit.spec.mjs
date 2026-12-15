@@ -11,7 +11,7 @@ for (const [mode, renderer] of [['server', 'Server'], ['wasm', 'WebAssembly'], [
       await page.goto(`/md-text-field-binding/${mode}/prerender-on?provider=browser`);
       await expect(page.locator('#md-text-field-binding-lab')).toHaveAttribute('data-renderer', renderer);
       await expect(page.getByTestId('text-draft').locator('awc-shell')).toHaveAttribute('data-awc-ready', /\battached\b/);
-      const host = page.getByTestId('text-draft').locator('md-text-field');
+      const host = page.getByTestId('text-draft').locator('awc-text-field');
       const editor = host.locator('input');
       const model = page.getByTestId('text-model');
       const count = page.getByTestId('commit-count');

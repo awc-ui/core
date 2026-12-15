@@ -47,14 +47,14 @@ fun awcHostCursor(tag: String, p: Map<String, AWCValue>): AWCCursorStyle? {
     fun b(k: String) = p[k] == true
     val disabled = b("disabled"); val soft = b("softDisabled") && !disabled
     return when (tag) {
-        "md-button", "md-icon-button", "md-fab", "md-fab-menu-item", "md-checkbox", "md-switch", "md-radio", "md-chip",
-        "md-segmented-button", "md-split-button" -> if (disabled) null else if (soft) AWCCursorStyle.Default else AWCCursorStyle.Pointer
-        "md-menu-item", "md-sub-menu-item", "md-tab", "md-navigation-rail-tab", "md-table-sort-label" -> if (disabled) null else AWCCursorStyle.Pointer
-        "md-navigation-tab" -> if (disabled) null else if (soft) AWCCursorStyle.NotAllowed else AWCCursorStyle.Pointer
+        "awc-button", "awc-icon-button", "awc-fab", "awc-fab-menu-item", "awc-checkbox", "awc-switch", "awc-radio", "awc-chip",
+        "awc-segmented-button", "awc-split-button" -> if (disabled) null else if (soft) AWCCursorStyle.Default else AWCCursorStyle.Pointer
+        "awc-menu-item", "awc-sub-menu-item", "awc-tab", "awc-navigation-rail-tab", "awc-table-sort-label" -> if (disabled) null else AWCCursorStyle.Pointer
+        "awc-navigation-tab" -> if (disabled) null else if (soft) AWCCursorStyle.NotAllowed else AWCCursorStyle.Pointer
         // `.md-slider__input { cursor: pointer }` covers the control even when the host is disabled (`not-allowed`).
-        "md-slider" -> AWCCursorStyle.Pointer
-        "md-table-row" -> if (b("clickable")) AWCCursorStyle.Pointer else null
-        "md-time-picker" -> if (disabled) AWCCursorStyle.NotAllowed else null
+        "awc-slider" -> AWCCursorStyle.Pointer
+        "awc-table-row" -> if (b("clickable")) AWCCursorStyle.Pointer else null
+        "awc-time-picker" -> if (disabled) AWCCursorStyle.NotAllowed else null
         else -> null
     }
 }
@@ -77,5 +77,5 @@ fun Modifier.awcActiveObserver(onActive: (Boolean) -> Unit): Modifier = this.poi
 }
 
 /** Tags whose renderers handle `hidden` themselves (their parents coordinate display:none members, or they keep tracking). */
-internal val AWCSelfHiddenTags = setOf("md-navigation-rail-tab", "md-accordion-item", "md-list-item", "md-ripple", "md-breadcrumb-item", "md-navigation-tab",
-    "md-tab", "md-tab-panel", "md-toolbar")
+internal val AWCSelfHiddenTags = setOf("awc-navigation-rail-tab", "awc-accordion-item", "awc-list-item", "awc-ripple", "awc-breadcrumb-item", "awc-navigation-tab",
+    "awc-tab", "awc-tab-panel", "awc-toolbar")

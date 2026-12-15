@@ -31,7 +31,7 @@ for (const mode of ['server', 'wasm', 'auto-cold', 'auto-warm']) {
       await expect(lab).toHaveAttribute('data-renderer', runtime, { timeout: 120_000 });
       await expect(lab.locator('awc-shell')).toHaveAttribute('data-awc-ready', /\battached\b/, { timeout: 30_000 });
 
-      const input = lab.locator('md-text-field input');
+      const input = lab.locator('awc-text-field input');
       const value = 'Edit followed immediately by blur';
       const before = latency.measure();
       const started = performance.now();

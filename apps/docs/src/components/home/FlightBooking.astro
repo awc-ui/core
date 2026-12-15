@@ -20,70 +20,70 @@ const flights = [
       <span class="airline-symbol" aria-hidden="true"><Icon name="near_me" size={27}/></span>
       <span><strong>AERO</strong><small>Fly a little lighter</small></span>
     </div>
-    <div class="topbar-right"><span class="demo-indicator"><i></i> Booking preview</span><md-button variant="text" size="sm" data-help trailing-icon="help" aria-label="Help">Help</md-button></div>
+    <div class="topbar-right"><span class="demo-indicator"><i></i> Booking preview</span><awc-button variant="text" size="sm" data-help trailing-icon="help" aria-label="Help">Help</awc-button></div>
   </header>
 
   <div class="flight-content">
     <div class="flight-intro">
       <div><span class="eyebrow"><span class="eyebrow-line"></span> The world, a little closer</span><h2>Where to next?</h2><p>Thoughtful fares for the places you can’t stop thinking about.</p></div>
-      <div class="trip-type"><md-chip variant="assist" icon="flight_takeoff" label="One way"></md-chip><span class="trip-caption" data-trip-caption>2 travelers · Economy</span></div>
+      <div class="trip-type"><awc-chip variant="assist" icon="flight_takeoff" label="One way"></awc-chip><span class="trip-caption" data-trip-caption>2 travelers · Economy</span></div>
     </div>
 
-    <md-card variant="outlined" class="search-card">
+    <awc-card variant="outlined" class="search-card">
       <div class="route-fields">
         <div class="airport-field">
-          <md-select data-flight-from label="From" value="LHR" density="-2">
-            {airports.map(({code, city, airport}) => <md-select-option value={code} label={`${city} · ${code}`} supporting-text={airport}></md-select-option>)}
-          </md-select>
+          <awc-select data-flight-from label="From" value="LHR" density="-2">
+            {airports.map(({code, city, airport}) => <awc-select-option value={code} label={`${city} · ${code}`} supporting-text={airport}></awc-select-option>)}
+          </awc-select>
         </div>
-        <md-icon-button class="swap-button" data-flight-swap aria-label="Swap departure and destination" title="Swap route" icon="swap_horiz"></md-icon-button>
+        <awc-icon-button class="swap-button" data-flight-swap aria-label="Swap departure and destination" title="Swap route" icon="swap_horiz"></awc-icon-button>
         <div class="airport-field">
-          <md-select data-flight-to label="To" value="CDG" density="-2">
-            {airports.map(({code, city, airport}) => <md-select-option value={code} label={`${city} · ${code}`} supporting-text={airport}></md-select-option>)}
-          </md-select>
+          <awc-select data-flight-to label="To" value="CDG" density="-2">
+            {airports.map(({code, city, airport}) => <awc-select-option value={code} label={`${city} · ${code}`} supporting-text={airport}></awc-select-option>)}
+          </awc-select>
         </div>
-        <md-divider vertical class="field-divider"></md-divider>
-        <md-date-picker class="date-field" variant="modal-input" label="Departure" data-flight-date
-          locale="en-GB" density="-2" supporting-text=" " commit-on-select></md-date-picker>
+        <awc-divider vertical class="field-divider"></awc-divider>
+        <awc-date-picker class="date-field" variant="modal-input" label="Departure" data-flight-date
+          locale="en-GB" density="-2" supporting-text=" " commit-on-select></awc-date-picker>
         <div class="traveler-field">
-          <md-select data-flight-travelers label="Travelers" value="2" density="-2">
-            <md-select-option value="1" label="1 traveler">1 traveler</md-select-option><md-select-option value="2" label="2 travelers">2 travelers</md-select-option><md-select-option value="3" label="3 travelers">3 travelers</md-select-option><md-select-option value="4" label="4 travelers">4 travelers</md-select-option>
-          </md-select>
+          <awc-select data-flight-travelers label="Travelers" value="2" density="-2">
+            <awc-select-option value="1" label="1 traveler">1 traveler</awc-select-option><awc-select-option value="2" label="2 travelers">2 travelers</awc-select-option><awc-select-option value="3" label="3 travelers">3 travelers</awc-select-option><awc-select-option value="4" label="4 travelers">4 travelers</awc-select-option>
+          </awc-select>
         </div>
-        <md-button class="search-button" variant="filled" data-flight-search icon="search" aria-label="Find flights">Find flights</md-button>
+        <awc-button class="search-button" variant="filled" data-flight-search icon="search" aria-label="Find flights">Find flights</awc-button>
       </div>
-      <div class="cabin-line"><span>Cabin</span><md-segmented-button-set aria-label="Choose cabin class" density="-2" data-flight-cabin>
-        <md-segmented-button value="economy" label="Economy" no-checkmark selected></md-segmented-button><md-segmented-button value="premium" label="Premium" no-checkmark></md-segmented-button><md-segmented-button value="business" label="Business" no-checkmark></md-segmented-button>
-      </md-segmented-button-set><span class="flex-spacer"></span><span class="flexibility"><Icon name="light_mode" size={15}/>Flexible dates</span></div>
-    </md-card>
+      <div class="cabin-line"><span>Cabin</span><awc-segmented-button-set aria-label="Choose cabin class" density="-2" data-flight-cabin>
+        <awc-segmented-button value="economy" label="Economy" no-checkmark selected></awc-segmented-button><awc-segmented-button value="premium" label="Premium" no-checkmark></awc-segmented-button><awc-segmented-button value="business" label="Business" no-checkmark></awc-segmented-button>
+      </awc-segmented-button-set><span class="flex-spacer"></span><span class="flexibility"><Icon name="light_mode" size={15}/>Flexible dates</span></div>
+    </awc-card>
 
     <div class="results-head"><div><span class="eyebrow">A better way to get there</span><h3><span data-route-title>London to Paris</span><Icon name="auto_awesome" size={15}/></h3><p><span data-result-count>3</span> carefully picked flights <span class="dot-separator">·</span> <span data-trip-date></span></p></div>
-      <md-segmented-button-set aria-label="Sort flight results" density="-2" data-flight-sort>
-        <md-segmented-button value="best" label="Best" no-checkmark selected></md-segmented-button><md-segmented-button value="cheapest" label="Cheapest" no-checkmark></md-segmented-button><md-segmented-button value="fastest" label="Fastest" no-checkmark></md-segmented-button>
-      </md-segmented-button-set>
+      <awc-segmented-button-set aria-label="Sort flight results" density="-2" data-flight-sort>
+        <awc-segmented-button value="best" label="Best" no-checkmark selected></awc-segmented-button><awc-segmented-button value="cheapest" label="Cheapest" no-checkmark></awc-segmented-button><awc-segmented-button value="fastest" label="Fastest" no-checkmark></awc-segmented-button>
+      </awc-segmented-button-set>
     </div>
 
     <div class="results-layout">
       <div class="flight-list" data-flight-list>
-        {flights.map((flight, index) => <md-card variant="outlined" class:list={['flight-result', index === 0 && 'is-selected']} data-flight-result={flight.id}>
-          <div class="flight-card-top"><span class={`carrier-mark carrier-mark--${flight.color}`} aria-hidden="true">{flight.airline === 'Aero Air' ? 'A' : 'N'}</span><div class="carrier-name"><strong>{flight.airline}</strong><small>{flight.code}</small></div><md-chip variant="assist" label={flight.tag}></md-chip><span class="fare-label">one-way · each</span><strong class="fare-price" data-flight-price={flight.id}>{flight.id === 'sunrise' ? '€101' : flight.id === 'swift' ? '€124' : '€90'}</strong></div>
-          <div class="flight-card-main"><div class="flight-time"><strong data-flight-depart={flight.id}>{flight.depart}</strong><span data-flight-origin>LHR</span></div><div class="flight-path"><div class="flight-path-label"><span data-flight-duration={flight.id}>{flight.duration}</span><span>{flight.stops}</span></div><div class="path-line"><i></i><Icon name="flight" size={14}/><i></i></div></div><div class="flight-time flight-time--arrival"><strong data-flight-arrive={flight.id}>{flight.arrive}</strong><span data-flight-dest>CDG</span></div><md-button variant={index === 0 ? 'filled' : 'outlined'} size="sm" data-select-flight={flight.id}>{index === 0 ? 'Selected' : 'Select flight'}</md-button></div>
+        {flights.map((flight, index) => <awc-card variant="outlined" class:list={['flight-result', index === 0 && 'is-selected']} data-flight-result={flight.id}>
+          <div class="flight-card-top"><span class={`carrier-mark carrier-mark--${flight.color}`} aria-hidden="true">{flight.airline === 'Aero Air' ? 'A' : 'N'}</span><div class="carrier-name"><strong>{flight.airline}</strong><small>{flight.code}</small></div><awc-chip variant="assist" label={flight.tag}></awc-chip><span class="fare-label">one-way · each</span><strong class="fare-price" data-flight-price={flight.id}>{flight.id === 'sunrise' ? '€101' : flight.id === 'swift' ? '€124' : '€90'}</strong></div>
+          <div class="flight-card-main"><div class="flight-time"><strong data-flight-depart={flight.id}>{flight.depart}</strong><span data-flight-origin>LHR</span></div><div class="flight-path"><div class="flight-path-label"><span data-flight-duration={flight.id}>{flight.duration}</span><span>{flight.stops}</span></div><div class="path-line"><i></i><Icon name="flight" size={14}/><i></i></div></div><div class="flight-time flight-time--arrival"><strong data-flight-arrive={flight.id}>{flight.arrive}</strong><span data-flight-dest>CDG</span></div><awc-button variant={index === 0 ? 'filled' : 'outlined'} size="sm" data-select-flight={flight.id}>{index === 0 ? 'Selected' : 'Select flight'}</awc-button></div>
           {index === 0 && <div class="flight-included"><span><Icon name="check" size={13}/>Carry-on included</span><span><Icon name="eco" size={13}/>Lower emissions</span><span><Icon name="edit_calendar" size={13}/>Changes for €35</span></div>}
-        </md-card>)}
+        </awc-card>)}
       </div>
 
       <aside class="trip-aside">
-        <md-card variant="outlined" class="ticket-card">
+        <awc-card variant="outlined" class="ticket-card">
           <div class="ticket-heading"><span class="ticket-icon" aria-hidden="true"><Icon name="near_me" size={24}/></span><div><span class="eyebrow">Your trip, at a glance</span><strong>One lovely getaway</strong></div></div>
           <div class="ticket-route"><div class="ticket-point"><strong data-ticket-origin>LHR</strong><span data-ticket-origin-city>London</span></div><div class="ticket-journey"><span data-ticket-duration>1h 20m</span><div class="path-line"><i></i><Icon name="flight" size={13}/><i></i></div><span>Nonstop</span></div><div class="ticket-point ticket-point--right"><strong data-ticket-dest>CDG</strong><span data-ticket-dest-city>Paris</span></div></div>
-          <md-divider></md-divider>
+          <awc-divider></awc-divider>
           <div class="ticket-details"><span>Departure</span><strong data-ticket-date></strong><span>Flight</span><strong data-ticket-flight>Aero Air · AE 204</strong><span>Cabin</span><strong data-ticket-cabin>Economy · 2 travelers</strong></div>
-          <md-divider></md-divider>
+          <awc-divider></awc-divider>
           <div class="ticket-total"><div><span>Estimated total</span><small>One way · taxes included</small></div><strong data-ticket-total>€202</strong></div>
-          <md-button variant="tonal" full-width data-trip-summary trailing-icon="chevron_right" mirror-icon aria-label="View trip summary">View trip summary</md-button>
+          <awc-button variant="tonal" full-width data-trip-summary trailing-icon="chevron_right" mirror-icon aria-label="View trip summary">View trip summary</awc-button>
           <p class="preview-note"><Icon name="info" size={14}/>Preview only. No booking or payment takes place.</p>
-        </md-card>
-        <md-card variant="outlined" class="care-card"><span class="care-icon" aria-hidden="true"><Icon name="verified_user" size={17}/></span><div><strong>Good trips start with care</strong><p>Thoughtful choices, from takeoff to landing.</p></div></md-card>
+        </awc-card>
+        <awc-card variant="outlined" class="care-card"><span class="care-icon" aria-hidden="true"><Icon name="verified_user" size={17}/></span><div><strong>Good trips start with care</strong><p>Thoughtful choices, from takeoff to landing.</p></div></awc-card>
       </aside>
     </div>
     <p class="flight-status" data-flight-status role="status" aria-live="polite"></p>
@@ -106,11 +106,11 @@ const flights = [
   const dateFormatter = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
   document.querySelectorAll<HTMLElement>('[data-flight-booking]').forEach(app => {
     const get = <T extends HTMLElement = HTMLElement>(query: string) => app.querySelector<T>(query)!;
-    const from = get<HTMLElement & { value: string }>('md-select[data-flight-from]');
-    const to = get<HTMLElement & { value: string }>('md-select[data-flight-to]');
-    const travelers = get<HTMLElement & { value: string }>('md-select[data-flight-travelers]');
-    const cabin = get<HTMLElement>('md-segmented-button-set[data-flight-cabin]');
-    const sort = get<HTMLElement>('md-segmented-button-set[data-flight-sort]');
+    const from = get<HTMLElement & { value: string }>('awc-select[data-flight-from]');
+    const to = get<HTMLElement & { value: string }>('awc-select[data-flight-to]');
+    const travelers = get<HTMLElement & { value: string }>('awc-select[data-flight-travelers]');
+    const cabin = get<HTMLElement>('awc-segmented-button-set[data-flight-cabin]');
+    const sort = get<HTMLElement>('awc-segmented-button-set[data-flight-sort]');
     const status = get('[data-flight-status]');
     const calendar = get('[data-flight-date]');
     const today = new Date();
@@ -255,14 +255,14 @@ const flights = [
     font: 400 14px/1.45 var(--sl-font, Inter, system-ui, sans-serif);
   }
   .flight-booking * { box-sizing: border-box; }
-  .flight-booking md-button { --md-button-icon-size:18px; }
+  .flight-booking awc-button { --md-button-icon-size:18px; }
   .flight-topbar { min-height: 76px; padding: 14px clamp(18px, 3.5vw, 42px); display:flex; align-items:center; justify-content:space-between; gap:18px; border-bottom:1px solid var(--line); background:var(--panel); }
   .airline-mark { display:inline-flex; align-items:center; gap:11px; color:var(--ink); text-decoration:none; }
   .airline-symbol { display:grid; place-items:center; width:40px; height:40px; border-radius:13px; color:var(--bg); background:var(--accent); }
   .airline-mark strong { display:block; font-size:15px; letter-spacing:.14em; }
   .airline-mark small { display:block; margin-top:1px; color:var(--muted); font-size:11px; }
   .topbar-right { display:flex; align-items:center; gap:10px; }
-  .topbar-right md-button { --md-button-label-color:var(--muted); }
+  .topbar-right awc-button { --md-button-label-color:var(--muted); }
   .demo-indicator { display:inline-flex; align-items:center; gap:7px; color:var(--muted); font-size:12px; }
   .demo-indicator i { width:7px; height:7px; border-radius:50%; background:var(--shine); box-shadow:0 0 0 4px color-mix(in srgb,var(--shine) 13%,transparent); }
   .flight-content { padding:clamp(22px,4vw,48px) clamp(18px,4vw,56px) 32px; background:radial-gradient(ellipse at 75% -5%,var(--wash),transparent 40%),var(--bg); }
@@ -277,13 +277,13 @@ const flights = [
   .route-fields { display:grid; grid-template-columns:minmax(155px,1fr) 38px minmax(155px,1fr) 1px minmax(165px,.92fr) minmax(146px,.8fr) auto; align-items:center; gap:13px; padding:17px 18px; }
   .airport-field,.traveler-field { min-width:0; display:grid; gap:5px; }
   .airport-field,.traveler-field,.date-field { align-self:start; }
-  .route-fields md-select { width:100%; --md-text-field-container-shape:11px; }
+  .route-fields awc-select { width:100%; --md-text-field-container-shape:11px; }
   .swap-button { justify-self:center; width:38px; height:38px; --md-icon-button-icon-size:19px; --md-icon-button-container-color:var(--wash); --md-icon-button-icon-color:var(--accent); }
   .field-divider { height:42px; --md-divider-color:var(--line); }
   .date-field { min-width:0; width:100%; --md-date-picker-trigger-max-width:100%; --md-date-picker-field-container-shape:11px; }
   .search-button { min-height:48px; white-space:nowrap; --md-button-container-shape:13px; }
   .cabin-line { display:flex; align-items:center; gap:14px; min-height:56px; padding:10px 19px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
-  .cabin-line md-segmented-button-set { max-width:100%; --md-segmented-button-container-color:var(--raised); --md-segmented-button-outline-color:var(--edge); }
+  .cabin-line awc-segmented-button-set { max-width:100%; --md-segmented-button-container-color:var(--raised); --md-segmented-button-outline-color:var(--edge); }
   .flex-spacer { flex:1; }
   .flexibility { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
   .results-head { display:flex; align-items:end; justify-content:space-between; gap:16px; margin:34px 0 16px; }
@@ -291,7 +291,7 @@ const flights = [
   .results-head p { margin:0; color:var(--muted); font-size:12px; }
   .results-head h3 :global(.home-symbol), .flexibility :global(.home-symbol) { color:var(--shine); }
   .dot-separator { padding-inline:5px; color:var(--edge); }
-  .results-head md-segmented-button-set { --md-segmented-button-container-color:var(--panel); --md-segmented-button-outline-color:var(--edge); }
+  .results-head awc-segmented-button-set { --md-segmented-button-container-color:var(--panel); --md-segmented-button-outline-color:var(--edge); }
   .results-layout { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(250px,.8fr); gap:18px; align-items:start; }
   .flight-list { display:grid; gap:11px; min-width:0; }
   .flight-result {
@@ -312,7 +312,7 @@ const flights = [
   .carrier-name { display:grid; gap:1px; min-width:0; }
   .carrier-name strong { font-size:12px; }
   .carrier-name small { color:var(--muted); font-size:10px; }
-  .flight-card-top md-chip { margin-inline-start:4px; --md-chip-container-color:var(--raised); --md-chip-label-color:var(--muted); }
+  .flight-card-top awc-chip { margin-inline-start:4px; --md-chip-container-color:var(--raised); --md-chip-label-color:var(--muted); }
   .fare-label { margin-inline-start:auto; color:var(--muted); font-size:10px; }
   .fare-price { font-size:20px; letter-spacing:-.035em; white-space:nowrap; }
   .flight-card-main { display:grid; grid-template-columns:58px minmax(90px,1fr) 58px auto; align-items:center; gap:13px; padding:7px 17px 14px; }
@@ -329,7 +329,7 @@ const flights = [
   .path-line::before, .path-line::after { content:''; flex:1; height:1px; background:var(--edge); }
   .path-line :global(.home-symbol) { margin-inline:4px; transform:rotate(90deg); }
   .path-line:dir(rtl) :global(.home-symbol) { transform:rotate(-90deg); }
-  .flight-card-main md-button { white-space:nowrap; --md-button-container-shape:10px; }
+  .flight-card-main awc-button { white-space:nowrap; --md-button-container-shape:10px; }
   .flight-included { display:flex; flex-wrap:wrap; gap:8px 18px; padding:9px 17px 12px; border-top:1px dashed var(--line); color:var(--muted); font-size:10px; }
   .flight-included > span { display:inline-flex; align-items:center; gap:5px; }
   .flight-included :global(.home-symbol) { color:var(--accent); }
@@ -346,7 +346,7 @@ const flights = [
   .ticket-point--right { text-align:right; }
   .ticket-journey { display:grid; gap:5px; justify-items:center; color:var(--muted); font-size:9px; white-space:nowrap; }
   .ticket-journey i { width:5px; height:5px; background:currentColor; }
-  .ticket-card md-divider { --md-divider-color:var(--line); }
+  .ticket-card awc-divider { --md-divider-color:var(--line); }
   .ticket-details { display:grid; grid-template-columns:1fr auto; gap:8px 10px; }
   .ticket-details span { color:var(--muted); font-size:10px; }
   .ticket-details strong { font-size:10px; font-weight:650; text-align:right; }
@@ -355,7 +355,7 @@ const flights = [
   .ticket-total span { font-size:11px; font-weight:650; }
   .ticket-total small { color:var(--muted); font-size:9px; }
   .ticket-total > strong { color:var(--accent); font-size:24px; letter-spacing:-.045em; }
-  .ticket-card > md-button { --md-button-container-shape:11px; }
+  .ticket-card > awc-button { --md-button-container-shape:11px; }
   .preview-note { display:flex; align-items:start; gap:7px; margin:0; color:var(--muted); font-size:9px; line-height:1.45; }
   .care-card { display:flex; align-items:center; gap:11px; padding:13px 15px; --md-card-container-color:var(--raised); --md-card-outline-color:var(--line); --md-card-container-shape:15px; --md-card-padding:0; }
   .care-icon { display:grid; place-items:center; width:32px; height:32px; flex:none; border-radius:10px; color:var(--shine); background:color-mix(in srgb,var(--shine) 13%,transparent); }
@@ -363,7 +363,7 @@ const flights = [
   .care-card p { margin:3px 0 0; color:var(--muted); font-size:9px; }
   .flight-status { min-height:0; margin:0; color:var(--muted); font-size:12px; }
   .flight-status:not(:empty) { margin-top:12px; padding:10px 13px; border-radius:10px; color:var(--accent); background:var(--wash); }
-  .flight-booking :is(md-button,md-icon-button,md-select,md-segmented-button-set,.date-field):focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+  .flight-booking :is(awc-button,awc-icon-button,awc-select,awc-segmented-button-set,.date-field):focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
   @media (max-width: 1200px) {
     .route-fields { grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr) minmax(145px,.8fr); gap:14px; }
     .field-divider { display:none; }
@@ -385,13 +385,13 @@ const flights = [
     .traveler-field { grid-column:2 / -1; grid-row:2; }
     .search-button { grid-column:1 / -1; grid-row:3; justify-content:center; }
     .cabin-line { flex-wrap:wrap; gap:9px; padding:10px 14px; }
-    .cabin-line md-segmented-button-set { order:3; width:100%; }
-    .cabin-line md-segmented-button { flex:1; }
+    .cabin-line awc-segmented-button-set { order:3; width:100%; }
+    .cabin-line awc-segmented-button { flex:1; }
     .flex-spacer { display:none; }
     .flexibility { margin-inline-start:auto; }
     .results-head { align-items:start; flex-direction:column; margin-top:27px; }
-    .results-head md-segmented-button-set { width:100%; }
-    .results-head md-segmented-button { flex:1; }
+    .results-head awc-segmented-button-set { width:100%; }
+    .results-head awc-segmented-button { flex:1; }
     .results-layout { grid-template-columns:1fr; }
     .trip-aside { grid-row:1; }
     .ticket-card { grid-template-columns:1fr; }
@@ -410,23 +410,23 @@ const flights = [
     .airline-symbol { width:35px; height:35px; }
     .topbar-right { gap:3px; }
     .demo-indicator { font-size:10px; }
-    .topbar-right md-button { padding-inline:6px; }
+    .topbar-right awc-button { padding-inline:6px; }
     .flight-content { padding:21px 13px; }
     .flight-intro h2 { font-size:28px; }
     .flight-intro p { max-width:32ch; font-size:12px; }
     .route-fields { padding:17px 12px 12px; }
-    .route-fields md-select { --md-text-field-container-shape:9px; }
+    .route-fields awc-select { --md-text-field-container-shape:9px; }
     .date-field { --md-date-picker-field-container-shape:9px; }
     .swap-button { width:34px; height:34px; }
     .flight-card-top { gap:7px; padding-inline:11px; }
     .carrier-mark { width:28px; height:28px; }
-    .flight-card-top md-chip { display:none; }
+    .flight-card-top awc-chip { display:none; }
     .fare-label { font-size:9px; }
     .fare-price { font-size:17px; }
     .flight-card-main { grid-template-columns:45px minmax(55px,1fr) 45px auto; gap:7px; padding:7px 11px 12px; }
     .flight-time strong { font-size:16px; }
     .flight-path-label { font-size:8px; }
-    .flight-card-main md-button { padding-inline:8px; font-size:10px; }
+    .flight-card-main awc-button { padding-inline:8px; font-size:10px; }
     .flight-included { gap:6px 11px; padding-inline:11px; font-size:9px; }
     .ticket-card { padding:15px; }
   }

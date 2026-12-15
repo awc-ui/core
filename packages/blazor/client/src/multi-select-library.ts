@@ -15,7 +15,7 @@ import { createSelectOptions } from "./select-options";
 import { clearStartupFailure, showStartupFailure } from "./startup-failure";
 import { attachDiscreteSubmit } from "./submit-flush";
 
-const tag = "md-multi-select";
+const tag = "awc-multi-select";
 const selectionEvent = "mdChange";
 
 interface MultiSelectHost extends HTMLElement {
@@ -176,7 +176,7 @@ export function createMultiSelectLibrary(
       });
       if (!current()) return;
       if (!applied || !appliedValue) throw new Error("Core did not apply the first multi-select snapshot");
-      const trigger = () => host.shadowRoot?.querySelector('md-text-field[part~="field"]')?.shadowRoot;
+      const trigger = () => host.shadowRoot?.querySelector('awc-text-field[part~="field"]')?.shadowRoot;
       await waitForReadoutHandoff(scope, lifetime.signal, readAssetFailureMs(host.ownerDocument), () =>
         !current() || newer() || (host.hasAttribute("data-awc-motion-ready") &&
           !!trigger()?.querySelector("input,textarea")), [host, host.shadowRoot, trigger()]);

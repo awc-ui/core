@@ -1,7 +1,7 @@
 /* Browser-only MdTextField and MdSelect readouts follow the single-line
  * Core field. The renderer supplies static text, and the owner swaps the
  * readout for the existing host in one update when interaction is ready. */
-:is([data-awc-browser-placeholder='md-text-field'], [data-awc-browser-placeholder='md-select']) {
+:is([data-awc-browser-placeholder='awc-text-field'], [data-awc-browser-placeholder='awc-select']) {
   --_awc-field-density: var(--md-sys-density-scale, 0);
   --_awc-field-height: calc(56px + var(--_awc-field-density) * 4px);
   --_awc-field-inset: calc(var(--md-sys-spacing-inset-lg, 16px) + 7px);
@@ -26,28 +26,28 @@
 
 /* Tokens hide unhydrated Core hosts by default. This opt-in host has a
  * visible static readout in its light DOM even before the slot exists. */
-md-text-field[data-awc-browser-pending]:has(> [slot='awc-browser-placeholder']) {
+awc-text-field[data-awc-browser-pending]:has(> [slot='awc-browser-placeholder']) {
   display: block;
   visibility: visible;
   inline-size: 100%;
 }
 
-:is([data-awc-browser-placeholder='md-text-field'], [data-awc-browser-placeholder='md-select'])[data-awc-placeholder-density='-1'] { --_awc-field-density: -1; }
-:is([data-awc-browser-placeholder='md-text-field'], [data-awc-browser-placeholder='md-select'])[data-awc-placeholder-density='-2'] { --_awc-field-density: -2; }
-:is([data-awc-browser-placeholder='md-text-field'], [data-awc-browser-placeholder='md-select'])[data-awc-placeholder-density='-3'] { --_awc-field-density: -3; }
-:is([data-awc-browser-placeholder='md-text-field'], [data-awc-browser-placeholder='md-select'])[data-awc-placeholder-density='-4'] { --_awc-field-density: -4; }
+:is([data-awc-browser-placeholder='awc-text-field'], [data-awc-browser-placeholder='awc-select'])[data-awc-placeholder-density='-1'] { --_awc-field-density: -1; }
+:is([data-awc-browser-placeholder='awc-text-field'], [data-awc-browser-placeholder='awc-select'])[data-awc-placeholder-density='-2'] { --_awc-field-density: -2; }
+:is([data-awc-browser-placeholder='awc-text-field'], [data-awc-browser-placeholder='awc-select'])[data-awc-placeholder-density='-3'] { --_awc-field-density: -3; }
+:is([data-awc-browser-placeholder='awc-text-field'], [data-awc-browser-placeholder='awc-select'])[data-awc-placeholder-density='-4'] { --_awc-field-density: -4; }
 
-:is([data-awc-browser-placeholder='md-text-field'], [data-awc-browser-placeholder='md-select'])[data-awc-placeholder-density] {
+:is([data-awc-browser-placeholder='awc-text-field'], [data-awc-browser-placeholder='awc-select'])[data-awc-placeholder-density] {
   --_awc-label-font-size: 11px;
   --_awc-label-line-height: 12px;
   --_awc-floating-label-top: calc(var(--_awc-filled-padding) + 1px);
 }
 
-:is([data-awc-browser-placeholder='md-text-field'], [data-awc-browser-placeholder='md-select'])[data-awc-placeholder-density='-2'] {
+:is([data-awc-browser-placeholder='awc-text-field'], [data-awc-browser-placeholder='awc-select'])[data-awc-placeholder-density='-2'] {
   --_awc-floating-label-top: calc(var(--_awc-filled-padding) - 2px);
 }
 
-:is([data-awc-browser-placeholder='md-text-field'], [data-awc-browser-placeholder='md-select'])[data-awc-placeholder-variant='outlined'] {
+:is([data-awc-browser-placeholder='awc-text-field'], [data-awc-browser-placeholder='awc-select'])[data-awc-placeholder-variant='outlined'] {
   --_awc-value-line-height: max(18px, calc(24px + var(--_awc-field-density) * 1px));
   --_awc-label-font-size: max(10px, calc(12px + var(--_awc-field-density) * 0.5px));
   --_awc-label-line-height: max(12px, calc(16px + var(--_awc-field-density) * 1px));
@@ -55,7 +55,7 @@ md-text-field[data-awc-browser-pending]:has(> [slot='awc-browser-placeholder']) 
   --_awc-floating-value-top: calc((var(--_awc-field-height) - var(--_awc-value-line-height)) / 2 + var(--md-text-field-optical-nudge, 0px));
 }
 
-:is([data-awc-browser-placeholder='md-text-field'], [data-awc-browser-placeholder='md-select']) > :is([data-awc-placeholder-label], [data-awc-placeholder-value]) {
+:is([data-awc-browser-placeholder='awc-text-field'], [data-awc-browser-placeholder='awc-select']) > :is([data-awc-placeholder-label], [data-awc-placeholder-value]) {
   position: absolute;
   inset-inline-start: var(--md-text-field-padding-inline-start, var(--_awc-field-inset));
   inset-inline-end: var(--md-text-field-padding-inline-end, var(--_awc-field-inset));
@@ -66,30 +66,30 @@ md-text-field[data-awc-browser-pending]:has(> [slot='awc-browser-placeholder']) 
   line-height: var(--_awc-value-line-height);
 }
 
-:is([data-awc-browser-placeholder='md-text-field'], [data-awc-browser-placeholder='md-select']) > [data-awc-placeholder-label] {
+:is([data-awc-browser-placeholder='awc-text-field'], [data-awc-browser-placeholder='awc-select']) > [data-awc-placeholder-label] {
   inset-block-start: calc((var(--_awc-field-height) - var(--_awc-label-rest-line-height)) / 2);
   line-height: var(--_awc-label-rest-line-height);
   color: var(--md-text-field-label-color, var(--md-sys-color-on-surface-variant, #49454f));
   text-overflow: ellipsis;
 }
 
-:is([data-awc-browser-placeholder='md-text-field'], [data-awc-browser-placeholder='md-select']) > [data-awc-placeholder-value] {
+:is([data-awc-browser-placeholder='awc-text-field'], [data-awc-browser-placeholder='awc-select']) > [data-awc-placeholder-value] {
   color: var(--md-text-field-input-color, var(--md-sys-color-on-surface, #1c1b1f));
   font-weight: var(--md-sys-typescale-body-large-weight, 400);
   letter-spacing: var(--md-sys-typescale-body-large-tracking, 0.5px);
 }
 
-:is([data-awc-browser-placeholder='md-text-field'], [data-awc-browser-placeholder='md-select']):is([data-awc-placeholder-floating], :has(> [data-awc-placeholder-value]:not(:empty))) > [data-awc-placeholder-label]:not(:empty) {
+:is([data-awc-browser-placeholder='awc-text-field'], [data-awc-browser-placeholder='awc-select']):is([data-awc-placeholder-floating], :has(> [data-awc-placeholder-value]:not(:empty))) > [data-awc-placeholder-label]:not(:empty) {
   inset-block-start: var(--_awc-floating-label-top);
   font-size: var(--_awc-label-font-size);
   line-height: var(--_awc-label-line-height);
 }
 
-:is([data-awc-browser-placeholder='md-text-field'], [data-awc-browser-placeholder='md-select']):is([data-awc-placeholder-floating], :has(> [data-awc-placeholder-value]:not(:empty))):has(> [data-awc-placeholder-label]:not(:empty)) > [data-awc-placeholder-value] {
+:is([data-awc-browser-placeholder='awc-text-field'], [data-awc-browser-placeholder='awc-select']):is([data-awc-placeholder-floating], :has(> [data-awc-placeholder-value]:not(:empty))):has(> [data-awc-placeholder-label]:not(:empty)) > [data-awc-placeholder-value] {
   inset-block-start: var(--_awc-floating-value-top);
 }
 
-:is([data-awc-browser-placeholder='md-text-field'], [data-awc-browser-placeholder='md-select']) > [data-awc-placeholder-support] {
+:is([data-awc-browser-placeholder='awc-text-field'], [data-awc-browser-placeholder='awc-select']) > [data-awc-placeholder-support] {
   display: flex;
   justify-content: space-between;
   gap: 16px;
@@ -101,13 +101,13 @@ md-text-field[data-awc-browser-pending]:has(> [slot='awc-browser-placeholder']) 
   color: var(--md-text-field-supporting-text-color, var(--md-sys-color-on-surface-variant, #49454f));
 }
 
-:is([data-awc-browser-placeholder='md-text-field'], [data-awc-browser-placeholder='md-select']) > [data-awc-placeholder-support] > :last-child:not(:first-child) {
+:is([data-awc-browser-placeholder='awc-text-field'], [data-awc-browser-placeholder='awc-select']) > [data-awc-placeholder-support] > :last-child:not(:first-child) {
   flex-shrink: 0;
 }
 
 /* Select uses the same field geometry. Its static value is the selected
  * option's display text; the live trigger and its caret appear at handoff. */
-md-select[data-awc-browser-pending]:not([hidden]):has(> [slot='awc-browser-placeholder'][data-awc-browser-placeholder='md-select']) {
+awc-select[data-awc-browser-pending]:not([hidden]):has(> [slot='awc-browser-placeholder'][data-awc-browser-placeholder='awc-select']) {
   display: inline-block;
   inline-size: var(--md-select-width, 100%);
   min-inline-size: var(--md-select-min-width, 0);
@@ -116,16 +116,16 @@ md-select[data-awc-browser-pending]:not([hidden]):has(> [slot='awc-browser-place
   cursor: default;
 }
 
-md-select[data-awc-browser-pending][full-width]:not([hidden]):has(> [slot='awc-browser-placeholder'][data-awc-browser-placeholder='md-select']) {
+awc-select[data-awc-browser-pending][full-width]:not([hidden]):has(> [slot='awc-browser-placeholder'][data-awc-browser-placeholder='awc-select']) {
   display: block;
   inline-size: 100%;
 }
 
-md-select[data-awc-browser-pending] > :is(md-select-option, [slot]:not([slot='awc-browser-placeholder'])) {
+awc-select[data-awc-browser-pending] > :is(awc-select-option, [slot]:not([slot='awc-browser-placeholder'])) {
   display: none;
 }
 
-[data-awc-browser-placeholder='md-select'] > [data-awc-placeholder-value] {
+[data-awc-browser-placeholder='awc-select'] > [data-awc-placeholder-value] {
   /* Reserve the live caret inset without presenting it as an affordance. */
   inset-inline-end: calc(var(--md-sys-spacing-inset-lg, 16px) + var(--md-select-caret-size, 24px) + 7px);
   text-overflow: ellipsis;
@@ -134,7 +134,7 @@ md-select[data-awc-browser-pending] > :is(md-select-option, [slot]:not([slot='aw
 /* Browser-only MdCheckbox readout. The author supplies the external label as
  * usual. The readout paints a static state mark and an optional supporting line
  * at the same positions as the Core checkbox, without a target or state layer. */
-md-checkbox[data-awc-browser-pending]:not([hidden]):has(> [slot='awc-browser-placeholder'][data-awc-browser-placeholder='md-checkbox']) {
+awc-checkbox[data-awc-browser-pending]:not([hidden]):has(> [slot='awc-browser-placeholder'][data-awc-browser-placeholder='awc-checkbox']) {
   --_awc-checkbox-size: max(32px, calc(var(--md-checkbox-touch-target-size, 48px) + var(--md-sys-density-scale, 0) * 4px));
   --_awc-checkbox-box-size: var(--md-checkbox-container-size, max(14px, calc(18px + var(--md-sys-density-scale, 0) * 1px)));
   display: inline-flex;
@@ -152,19 +152,19 @@ md-checkbox[data-awc-browser-pending]:not([hidden]):has(> [slot='awc-browser-pla
   cursor: default;
 }
 
-md-checkbox[data-awc-browser-pending][density='-1'] { --md-sys-density-scale: -1; }
-md-checkbox[data-awc-browser-pending][density='-2'] { --md-sys-density-scale: -2; }
-md-checkbox[data-awc-browser-pending][density='-3'] { --md-sys-density-scale: -3; }
-md-checkbox[data-awc-browser-pending][density='-4'] { --md-sys-density-scale: -4; }
+awc-checkbox[data-awc-browser-pending][density='-1'] { --md-sys-density-scale: -1; }
+awc-checkbox[data-awc-browser-pending][density='-2'] { --md-sys-density-scale: -2; }
+awc-checkbox[data-awc-browser-pending][density='-3'] { --md-sys-density-scale: -3; }
+awc-checkbox[data-awc-browser-pending][density='-4'] { --md-sys-density-scale: -4; }
 
-[data-awc-browser-placeholder='md-checkbox'] {
+[data-awc-browser-placeholder='awc-checkbox'] {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   inline-size: 100%;
 }
 
-[data-awc-browser-placeholder='md-checkbox'] > [data-awc-placeholder-mark] {
+[data-awc-browser-placeholder='awc-checkbox'] > [data-awc-placeholder-mark] {
   display: grid;
   place-items: center;
   inline-size: var(--_awc-checkbox-size);
@@ -172,13 +172,13 @@ md-checkbox[data-awc-browser-pending][density='-4'] { --md-sys-density-scale: -4
   color: var(--md-sys-color-on-surface-variant, #49454f);
 }
 
-[data-awc-browser-placeholder='md-checkbox'] > [data-awc-placeholder-mark]::before,
-[data-awc-browser-placeholder='md-checkbox'] > [data-awc-placeholder-mark]::after {
+[data-awc-browser-placeholder='awc-checkbox'] > [data-awc-placeholder-mark]::before,
+[data-awc-browser-placeholder='awc-checkbox'] > [data-awc-placeholder-mark]::after {
   grid-area: 1 / 1;
   box-sizing: border-box;
 }
 
-[data-awc-browser-placeholder='md-checkbox'] > [data-awc-placeholder-mark]::before {
+[data-awc-browser-placeholder='awc-checkbox'] > [data-awc-placeholder-mark]::before {
   content: '';
   inline-size: var(--_awc-checkbox-box-size);
   block-size: var(--_awc-checkbox-box-size);
@@ -186,7 +186,7 @@ md-checkbox[data-awc-browser-pending][density='-4'] { --md-sys-density-scale: -4
   border-radius: var(--md-checkbox-container-shape, 2px);
 }
 
-[data-awc-browser-placeholder='md-checkbox'] > [data-awc-placeholder-mark='checked']::after {
+[data-awc-browser-placeholder='awc-checkbox'] > [data-awc-placeholder-mark='checked']::after {
   content: '';
   inline-size: calc(var(--_awc-checkbox-box-size) * 0.55);
   block-size: calc(var(--_awc-checkbox-box-size) * 0.32);
@@ -196,13 +196,13 @@ md-checkbox[data-awc-browser-pending][density='-4'] { --md-sys-density-scale: -4
   direction: ltr;
 }
 
-[data-awc-browser-placeholder='md-checkbox'] > [data-awc-placeholder-mark='mixed']::after {
+[data-awc-browser-placeholder='awc-checkbox'] > [data-awc-placeholder-mark='mixed']::after {
   content: '';
   inline-size: calc(var(--_awc-checkbox-box-size) * 0.55);
   border-block-end: 2px solid currentColor;
 }
 
-[data-awc-browser-placeholder='md-checkbox'] > [data-awc-placeholder-support] {
+[data-awc-browser-placeholder='awc-checkbox'] > [data-awc-placeholder-support] {
   display: block;
   margin-block-start: 2px;
   margin-inline-start: calc((var(--_awc-checkbox-size) - var(--_awc-checkbox-box-size)) / 2);
@@ -217,7 +217,7 @@ md-checkbox[data-awc-browser-pending][density='-4'] { --md-sys-density-scale: -4
 
 /* The button readout uses the live size and type metrics, with neutral text
  * on a plain surface. An outlined button reserves its border without painting it. */
-:where(md-button[data-awc-browser-pending]:not([hidden]):has(> [slot='awc-browser-placeholder'][data-awc-browser-placeholder='md-button'])) {
+:where(awc-button[data-awc-browser-pending]:not([hidden]):has(> [slot='awc-browser-placeholder'][data-awc-browser-placeholder='awc-button'])) {
   --_awc-button-min-width: 58px;
   --_awc-button-min-height: 40px;
   --_awc-button-inset: 16px;
@@ -231,7 +231,7 @@ md-checkbox[data-awc-browser-pending][density='-4'] { --md-sys-density-scale: -4
   --_awc-button-icon: max(10px, calc(20px + var(--md-sys-density-scale, 0) * 2.5px));
 }
 
-md-button[data-awc-browser-pending]:not([hidden]):has(> [slot='awc-browser-placeholder'][data-awc-browser-placeholder='md-button']) {
+awc-button[data-awc-browser-pending]:not([hidden]):has(> [slot='awc-browser-placeholder'][data-awc-browser-placeholder='awc-button']) {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -257,7 +257,7 @@ md-button[data-awc-browser-pending]:not([hidden]):has(> [slot='awc-browser-place
   transition: none;
 }
 
-md-button[data-awc-browser-pending][size='xs'] {
+awc-button[data-awc-browser-pending][size='xs'] {
   --_awc-button-min-width: 48px;
   --_awc-button-min-height: 32px;
   --_awc-button-inset: 12px;
@@ -270,7 +270,7 @@ md-button[data-awc-browser-pending][size='xs'] {
   --_awc-button-track: var(--md-sys-typescale-label-medium-letter-spacing, 0.5px);
 }
 
-md-button[data-awc-browser-pending][size='md'] {
+awc-button[data-awc-browser-pending][size='md'] {
   --_awc-button-min-width: 72px;
   --_awc-button-min-height: 56px;
   --_awc-button-inset: 24px;
@@ -281,7 +281,7 @@ md-button[data-awc-browser-pending][size='md'] {
   --_awc-button-icon: max(12px, calc(24px + var(--md-sys-density-scale, 0) * 3px));
 }
 
-md-button[data-awc-browser-pending][size='lg'] {
+awc-button[data-awc-browser-pending][size='lg'] {
   --_awc-button-min-width: 88px;
   --_awc-button-min-height: 96px;
   --_awc-button-inset: 48px;
@@ -295,7 +295,7 @@ md-button[data-awc-browser-pending][size='lg'] {
   --_awc-button-icon: max(16px, calc(32px + var(--md-sys-density-scale, 0) * 4px));
 }
 
-md-button[data-awc-browser-pending][size='xl'] {
+awc-button[data-awc-browser-pending][size='xl'] {
   --_awc-button-min-width: 120px;
   --_awc-button-min-height: 136px;
   --_awc-button-inset: 64px;
@@ -309,26 +309,26 @@ md-button[data-awc-browser-pending][size='xl'] {
   --_awc-button-icon: max(20px, calc(40px + var(--md-sys-density-scale, 0) * 5px));
 }
 
-md-button[data-awc-browser-pending][density='-1'] { --md-sys-density-scale: -1; }
-md-button[data-awc-browser-pending][density='-2'] { --md-sys-density-scale: -2; }
-md-button[data-awc-browser-pending][density='-3'] { --md-sys-density-scale: -3; }
-md-button[data-awc-browser-pending][density='-4'] { --md-sys-density-scale: -4; }
+awc-button[data-awc-browser-pending][density='-1'] { --md-sys-density-scale: -1; }
+awc-button[data-awc-browser-pending][density='-2'] { --md-sys-density-scale: -2; }
+awc-button[data-awc-browser-pending][density='-3'] { --md-sys-density-scale: -3; }
+awc-button[data-awc-browser-pending][density='-4'] { --md-sys-density-scale: -4; }
 
-md-button[data-awc-browser-pending][full-width]:not([hidden]):has(> [slot='awc-browser-placeholder'][data-awc-browser-placeholder='md-button']) {
+awc-button[data-awc-browser-pending][full-width]:not([hidden]):has(> [slot='awc-browser-placeholder'][data-awc-browser-placeholder='awc-button']) {
   display: flex;
   inline-size: var(--md-button-width, 100%);
 }
 
-md-button[data-awc-browser-pending][variant='outlined']:not([hidden]):has(> [slot='awc-browser-placeholder'][data-awc-browser-placeholder='md-button']) {
+awc-button[data-awc-browser-pending][variant='outlined']:not([hidden]):has(> [slot='awc-browser-placeholder'][data-awc-browser-placeholder='awc-button']) {
   padding-inline: calc(var(--_awc-button-outlined-inset) * max(0.5, 1 + var(--md-sys-density-scale, 0) / 16));
   border: var(--md-button-outline-width, 1px) solid transparent;
 }
 
-md-button[data-awc-browser-pending] > :not([slot='awc-browser-placeholder']) {
+awc-button[data-awc-browser-pending] > :not([slot='awc-browser-placeholder']) {
   display: none;
 }
 
-[data-awc-browser-placeholder='md-button'] {
+[data-awc-browser-placeholder='awc-button'] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -342,7 +342,7 @@ md-button[data-awc-browser-pending] > :not([slot='awc-browser-placeholder']) {
   white-space: nowrap;
 }
 
-[data-awc-browser-placeholder='md-button'] > [data-awc-placeholder-icon] {
+[data-awc-browser-placeholder='awc-button'] > [data-awc-placeholder-icon] {
   flex: none;
   inline-size: var(--md-button-icon-size, var(--_awc-button-icon));
   block-size: var(--md-button-icon-size, var(--_awc-button-icon));

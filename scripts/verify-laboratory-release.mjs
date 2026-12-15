@@ -37,7 +37,7 @@ assert.deepEqual(new Set(contracts), new Set(Object.keys(stories)));
 for (const tag of tags) assert.ok(stories[tag], `Missing Laboratory component ${tag}`);
 for (const [tag, id] of Object.entries(stories)) {
   assert.equal(entries[id]?.type, 'story', `Missing Storybook target for ${tag}: ${id}`);
-  const docs = await json(`laboratory/repo/apps/docs/src/data/components/${tag.slice(3)}.json`);
+  const docs = await json(`laboratory/repo/apps/docs/src/data/components/${tag.slice(4)}.json`);
   assert.equal(docs.storyId, id, `Stale Laboratory documentation for ${tag}`);
   const report = await json(`laboratory/data/coverage/${tag}.json`);
   assert.equal(report.tag, tag);
@@ -46,6 +46,8 @@ for (const [tag, id] of Object.entries(stories)) {
   assert.ok(markdown.includes(compose) && markdown.includes(swift), `Stale native instructions for ${tag}`);
   assert.doesNotMatch(markdown, /AWCUI-[\d.]+\.zip/);
 }
+assert.equal(chartPages.get('md-bar-chart--events')?.tag, 'awc-bar-chart');
+assert.equal(chartPages.get('md-sparkline--kpi-card')?.tag, 'awc-sparkline');
 for (const page of chartPages.values()) {
   assert.equal(entries[page.storyId || stories[page.tag]]?.type, 'story', `Missing chart story for ${page.id}`);
 }

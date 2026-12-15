@@ -14,9 +14,9 @@ const modes = [
 ];
 
 const shell = section => section.locator('awc-shell');
-const host = section => shell(section).locator(':scope > md-select');
-const options = section => host(section).locator(':scope > md-select-option');
-const trigger = section => host(section).locator('md-text-field[part="field"] input');
+const host = section => shell(section).locator(':scope > awc-select');
+const options = section => host(section).locator(':scope > awc-select-option');
+const trigger = section => host(section).locator('awc-text-field[part="field"] input');
 
 async function expectDirectOptions(section, expected) {
   await expect.poll(() => options(section).evaluateAll(nodes => nodes.map(node =>
@@ -29,7 +29,7 @@ async function expectCoreChoices(section, expected, checkpoint) {
   const editor = trigger(section);
   await editor.press('ArrowDown');
   await expect(host(section)).toHaveClass(/\bmd-select--open\b/);
-  const menuItems = host(section).locator('md-menu-item[part~="option"]');
+  const menuItems = host(section).locator('awc-menu-item[part~="option"]');
   const actualLabels = () => menuItems.evaluateAll(nodes => nodes.map(node => node.headline));
   // Continue independently measurable operations when Core's menu is stale.
   await expect.soft.poll(actualLabels, { message: checkpoint }).toEqual(expected.map(([, , label]) => label));
@@ -42,14 +42,14 @@ async function expectCoreChoices(section, expected, checkpoint) {
 async function remember(section) {
   return host(section).evaluateHandle(element => ({
     host: element,
-    options: new Map(Array.from(element.querySelectorAll(':scope > md-select-option'), option =>
+    options: new Map(Array.from(element.querySelectorAll(':scope > awc-select-option'), option =>
       [option.getAttribute('data-awc-child-key'), option])),
   }));
 }
 
 async function expectOriginals(section, original, kept, removed = []) {
   const actual = await host(section).evaluate((element, { saved, kept, removed }) => {
-    const children = new Map(Array.from(element.querySelectorAll(':scope > md-select-option'), option =>
+    const children = new Map(Array.from(element.querySelectorAll(':scope > awc-select-option'), option =>
       [option.getAttribute('data-awc-child-key'), option]));
     return {
       sameHost: element === saved.host,
@@ -76,17 +76,17 @@ for (const [mode, runtime, temperature] of modes) {
 
     try {
       if (temperature === 'warm') {
-        await page.goto('/md-select/wasm/prerender-on' + query);
+        await page.goto('/awc-select/wasm/prerender-on' + query);
         await expect(page.getByTestId('select-runtime')).toHaveText('WebAssembly', { timeout: 30_000 });
         // Finish the warm-up document's font fetch before navigating away.
         await page.evaluate(() => document.fonts.load('24px "Material Symbols Outlined"', 'arrow_drop_down'));
       }
 
       await gateBlazor(page);
-      const response = await page.goto(`/md-select/${mode}/prerender-on${query}`, { waitUntil: 'commit' });
+      const response = await page.goto(`/awc-select/${mode}/prerender-on${query}`, { waitUntil: 'commit' });
       expect(response.status()).toBe(200);
       const html = await response.text();
-      evidence.selectTemplates = [...html.matchAll(/<md-select(?=[\s>])[^>]*>\s*<template\b[^>]*shadowrootmode="open"/g)].length;
+      evidence.selectTemplates = [...html.matchAll(/<awc-select(?=[\s>])[^>]*>\s*<template\b[^>]*shadowrootmode="open"/g)].length;
       expect(evidence.selectTemplates).toBe(prerenderProvider === "Node SSR" ? 2 : 0);
       const declared = page.getByTestId('select-ownership-declared');
       const ordered = page.getByTestId('select-ownership-ordered');
@@ -131,10 +131,10 @@ for (const [mode, runtime, temperature] of modes) {
 
       await page.getByRole('button', { name: 'Rename Oak option' }).click();
       await expectDirectOptions(declared, [first, originalDeclared[0], middle, renamed, last]);
-      evidence.renameCarrier = await host(declared).locator(':scope > md-select-option[data-awc-child-key="renamable"]').evaluate(node => ({
+      evidence.renameCarrier = await host(declared).locator(':scope > awc-select-option[data-awc-child-key="renamable"]').evaluate(node => ({
         attribute: node.getAttribute("label"),
         labelProperty: node.label ?? null,
-        upgraded: Boolean(customElements.get("md-select-option")),
+        upgraded: Boolean(customElements.get("awc-select-option")),
       }));
       evidence.choices.rename = await expectCoreChoices(declared, [first, originalDeclared[0], middle, renamed, last], "rename");
       await expectOriginals(declared, prvDeclared, ['stable', 'renamable']);

@@ -39,7 +39,7 @@ public sealed partial class MdToolbar : global::Awc.Blazor.Components.MdComponen
 
     /// <summary>
     /// Toolbar color scheme (bar chrome). Also applies the MD3 expressive **toolbar-only**
-    /// token map to slotted <c>md-icon-button</c> — does not change standalone icon buttons elsewhere.
+    /// token map to slotted <c>awc-icon-button</c> — does not change standalone icon buttons elsewhere.
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdToolbarColor Color { get; set; } = global::Awc.Blazor.Components.MdToolbarColor.Standard;
 
@@ -70,7 +70,7 @@ public sealed partial class MdToolbar : global::Awc.Blazor.Components.MdComponen
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-toolbar";
+    internal override string InteractiveOnlyTag => "awc-toolbar";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {
@@ -131,7 +131,7 @@ public sealed partial class MdToolbar : global::Awc.Blazor.Components.MdComponen
     };
 }
 
-/// <summary>The values Core accepts for the property <c>alignment</c> of <c>md-toolbar</c>.</summary>
+/// <summary>The values Core accepts for the property <c>alignment</c> of <c>awc-toolbar</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -150,7 +150,7 @@ public enum MdToolbarAlignment
     Start,
 }
 
-/// <summary>The values Core accepts for the property <c>color</c> of <c>md-toolbar</c>.</summary>
+/// <summary>The values Core accepts for the property <c>color</c> of <c>awc-toolbar</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -163,7 +163,7 @@ public enum MdToolbarColor
     Vibrant,
 }
 
-/// <summary>The values Core accepts for the property <c>containerSemantics</c> of <c>md-toolbar</c>.</summary>
+/// <summary>The values Core accepts for the property <c>containerSemantics</c> of <c>awc-toolbar</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -176,7 +176,7 @@ public enum MdToolbarContainerSemantics
     Toolbar,
 }
 
-/// <summary>The values Core accepts for the property <c>layout</c> of <c>md-toolbar</c>.</summary>
+/// <summary>The values Core accepts for the property <c>layout</c> of <c>awc-toolbar</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -189,7 +189,7 @@ public enum MdToolbarLayout
     Vertical,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-toolbar</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-toolbar</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

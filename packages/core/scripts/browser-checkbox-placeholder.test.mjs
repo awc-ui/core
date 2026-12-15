@@ -63,19 +63,19 @@ test('Core checkbox paints the static state at its final geometry through either
             });
             let openGate;
             const networkGate = new Promise(resolve => { openGate = resolve; });
-            await page.route('**/dist/components/md-checkbox.js', async route => {
+            await page.route('**/dist/components/awc-checkbox.js', async route => {
               await networkGate;
               await route.continue();
             });
             await page.goto(origin + (attachFirst ? '/' : '/?reverse'));
             await page.waitForFunction(() => window.run?.samples.length >= 2);
             if (attachFirst) await page.evaluate(() => window.run.attach());
-            const request = page.waitForRequest('**/dist/components/md-checkbox.js');
+            const request = page.waitForRequest('**/dist/components/awc-checkbox.js');
             await page.evaluate(() => { void window.run.upgrade(); });
             await request;
             await delay(3000);
             assert.deepEqual(await page.evaluate(() => [
-              !!customElements.get('md-checkbox'),
+              !!customElements.get('awc-checkbox'),
               Array.from(document.querySelectorAll('[data-awc-browser-placeholder]')).map(readout => {
                 const mark = readout.querySelector('[data-awc-placeholder-mark]');
                 return [
@@ -97,7 +97,7 @@ test('Core checkbox paints the static state at its final geometry through either
             if (!attachFirst) {
               await page.waitForFunction(() => window.run.upgraded);
               assert.deepEqual(await page.evaluate(() =>
-                Array.from(document.querySelectorAll('md-checkbox')).map(host => {
+                Array.from(document.querySelectorAll('awc-checkbox')).map(host => {
                   const readout = host.querySelector('[data-awc-browser-placeholder]');
                   host.click();
                   host.nextElementSibling.click();
@@ -112,10 +112,10 @@ test('Core checkbox paints the static state at its final geometry through either
               await page.evaluate(() => window.run.attach());
             }
             await page.waitForFunction(() => window.run.finished &&
-              Array.from(document.querySelectorAll('md-checkbox')).every(host => host.getAttribute('role') === 'checkbox'));
+              Array.from(document.querySelectorAll('awc-checkbox')).every(host => host.getAttribute('role') === 'checkbox'));
             const result = await page.evaluate(() => ({
               ...window.run,
-              states: Array.from(document.querySelectorAll('md-checkbox'), host => host.getAttribute('aria-checked')),
+              states: Array.from(document.querySelectorAll('awc-checkbox'), host => host.getAttribute('aria-checked')),
               placeholder: !!document.querySelector('[data-awc-browser-placeholder]'),
             }));
             const [initial] = result.samples;

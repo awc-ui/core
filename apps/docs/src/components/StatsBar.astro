@@ -52,7 +52,7 @@ const items = [
 <section class="awc-stats" aria-label="AWC UI at a glance">
   <div class="awc-stats__inner wrap">
     {items.map((item) => (
-      <md-card variant="outlined" full-height class={`awc-stat awc-stat--${item.tone}`} data-awc-stat>
+      <awc-card variant="outlined" full-height class={`awc-stat awc-stat--${item.tone}`} data-awc-stat>
         <div class="awc-stat__icon" aria-hidden="true"><Icon name={item.icon} size={21}/></div>
         <div class="awc-stat__copy">
           <div
@@ -64,7 +64,7 @@ const items = [
           </div>
           <div class="awc-stat__label">{item.label}</div>
         </div>
-      </md-card>
+      </awc-card>
     ))}
   </div>
 </section>

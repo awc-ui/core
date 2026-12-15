@@ -3,8 +3,8 @@
 namespace Awc.Blazor.Prototype.Client.TabsLab;
 
 /// <summary>
-/// **One tab in a <c>md-tabs</c> strip.** A label and/or icon, an optional badge, and
-/// the active indicator that <c>md-tabs</c> glides between tabs.
+/// **One tab in a <c>awc-tabs</c> strip.** A label and/or icon, an optional badge, and
+/// the active indicator that <c>awc-tabs</c> glides between tabs.
 /// </summary>
 public sealed partial class MdTab : global::Microsoft.AspNetCore.Components.ComponentBase
 {

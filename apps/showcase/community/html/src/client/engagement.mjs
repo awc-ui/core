@@ -213,7 +213,7 @@ function bindJoinButtons(root) {
       const card = button.closest('.group-card') ?? button.closest('.panel__inner');
       const template = card?.querySelector('template.group-next-role');
       if (template) {
-        const chip = card.querySelector('md-chip.group-role');
+        const chip = card.querySelector('awc-chip.group-role');
         const replacement = template.content.cloneNode(true);
         if (chip) chip.replaceWith(replacement);
         else template.before(replacement);
@@ -247,7 +247,7 @@ function bindRsvp(root) {
         const isThis = other === button;
         other.toggleAttribute('data-on', isThis && on);
         other.setAttribute('aria-pressed', String(isThis && on));
-        if (other.tagName === 'MD-BUTTON') {
+        if (other.tagName === 'AWC-BUTTON') {
           other.setAttribute('variant', isThis && on ? 'filled' : 'outlined');
         } else if (isThis && on) {
           other.setAttribute('color', 'primary');

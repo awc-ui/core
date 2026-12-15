@@ -10,17 +10,17 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdSubMenuItemCustomEvent } from "@awc-ui/core";
+import type { AwcSubMenuItemCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdSubMenuItem as MdSubMenuItemElement, defineCustomElement as defineMdSubMenuItem } from "@awc-ui/core/dist/components/md-sub-menu-item.js";
+import { AwcSubMenuItem as AwcSubMenuItemElement, defineCustomElement as defineAwcSubMenuItem } from "@awc-ui/core/dist/components/awc-sub-menu-item.js";
 
-export type MdSubMenuItemEvents = { onMdClick: EventName<MdSubMenuItemCustomEvent<void>> };
+export type MdSubMenuItemEvents = { onMdClick: EventName<AwcSubMenuItemCustomEvent<void>> };
 
-export const MdSubMenuItem: StencilReactComponent<MdSubMenuItemElement, MdSubMenuItemEvents, Components.MdSubMenuItem> = /*@__PURE__*/ createComponent<MdSubMenuItemElement, MdSubMenuItemEvents, Components.MdSubMenuItem>({
-    tagName: 'md-sub-menu-item',
-    elementClass: MdSubMenuItemElement,
+export const MdSubMenuItem: StencilReactComponent<AwcSubMenuItemElement, MdSubMenuItemEvents, Components.AwcSubMenuItem> = /*@__PURE__*/ createComponent<AwcSubMenuItemElement, MdSubMenuItemEvents, Components.AwcSubMenuItem>({
+    tagName: 'awc-sub-menu-item',
+    elementClass: AwcSubMenuItemElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: { onMdClick: 'mdClick' } as MdSubMenuItemEvents,
-    defineCustomElement: defineMdSubMenuItem
+    defineCustomElement: defineAwcSubMenuItem
 });

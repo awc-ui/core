@@ -7,7 +7,7 @@ import { gateBlazor } from './startup-gates.mjs';
 // Each expectation comes from a real lab fixture. An empty interactive marker,
 // a catalog diagnostic placeholder, or client-created content cannot satisfy this matrix.
 // Unchanged baseline controls have only the explicit placeholder exceptions below.
-const baselineTags = new Set(['md-button', 'md-checkbox', 'md-select', 'md-text-field']);
+const baselineTags = new Set(['awc-button', 'awc-checkbox', 'awc-select', 'awc-text-field']);
 const pages = JSON.parse(readFileSync(new URL('./catalog-prerender-pages.json', import.meta.url), 'utf8'));
 expect(pages).toHaveLength(49);
 expect(new Set(pages.map(page => page.path)).size).toBe(49);
@@ -33,7 +33,7 @@ function htmlInventory(html) {
         role: attribute(host, 'role'), id: attribute(host, 'data-awc-radio-group-id'),
         name: attribute(host, 'data-awc-radio-group-name'), label: attribute(host, 'aria-label'),
         inert: attribute(host, 'inert'), pending: attribute(host, 'data-awc-catalog-pending'),
-        radios: (host.childNodes ?? []).filter(node => node.tagName === 'md-radio').map(node => ({
+        radios: (host.childNodes ?? []).filter(node => node.tagName === 'awc-radio').map(node => ({
           key: attribute(node, 'data-awc-child-key'), id: attribute(node, 'id'),
           checked: attribute(node, 'aria-checked'), shadows: shadows(node),
         })),
@@ -151,7 +151,7 @@ async function checkNativeRadioGroups(page, fixture) {
     name: node.getAttribute('data-awc-radio-group-name'),
     owned: Boolean(node.getAttribute('data-awc-radio-group-id')) && node.getAttribute('data-awc-radio-group-id') === node.parentElement.getAttribute('data-awc-id'),
     shadow: Boolean(node.shadowRoot),
-    members: [...node.children].filter(child => child.localName === 'md-radio').map(child => ({
+    members: [...node.children].filter(child => child.localName === 'awc-radio').map(child => ({
       id: child.id, key: child.getAttribute('data-awc-child-key'), checked: child.getAttribute('aria-checked'), shadow: Boolean(child.shadowRoot),
     })),
   })));
@@ -333,9 +333,9 @@ function installProbe(samples) {
   // Only documented ongoing loading animations are ambient. Finite bloom,
   // completion, indicator travel and interaction transitions remain failures.
   const ambient = {
-    'md-loading-indicator': ['md-loading-morph', 'md-loading-pulse'],
-    'md-skeleton': ['md-skeleton-pulse', 'md-skeleton-wave'],
-    'md-progress-indicator': ['md-wave-travel', 'md-linear-primary-translate', 'md-linear-primary-scale',
+    'awc-loading-indicator': ['md-loading-morph', 'md-loading-pulse'],
+    'awc-skeleton': ['md-skeleton-pulse', 'md-skeleton-wave'],
+    'awc-progress-indicator': ['md-wave-travel', 'md-linear-primary-translate', 'md-linear-primary-scale',
       'md-linear-secondary-translate', 'md-linear-secondary-scale', 'md-circular-rotate',
       'md-circular-dash', 'md-circular-dash-track', 'md-four-color'],
   };
@@ -364,13 +364,13 @@ function installProbe(samples) {
     const owned = [...document.querySelectorAll('awc-shell[data-awc-kind]')].map(shell => ({
       shell, host: [...shell.children].find(child => child.localName === shell.getAttribute('data-awc-kind')),
     }));
-    for (const host of document.querySelectorAll('[data-awc-radio-group-id] > md-radio')) owned.push({ shell: host.parentElement, host });
+    for (const host of document.querySelectorAll('[data-awc-radio-group-id] > awc-radio')) owned.push({ shell: host.parentElement, host });
     return owned;
   }
   function captureIdentity() {
     state.identities = hostInventory().map(({ shell, host }) => ({ shell, host, root: host?.shadowRoot,
       nativeGroup: host?.matches('div[role="radiogroup"][data-awc-radio-group-id]') && shell.getAttribute('data-awc-kind') === 'div',
-      selected: host?.localName === 'md-radio' ? host.getAttribute('aria-checked') : undefined,
+      selected: host?.localName === 'awc-radio' ? host.getAttribute('aria-checked') : undefined,
       children: host ? deep(shell, '[data-awc-child-key]').map(node => ({ node, key: node.getAttribute('data-awc-child-key') })) : [] }));
     return state.identities.map(({ host, children }) => ({ tag: host?.localName, keys: children.map(child => child.key) }));
   }
@@ -381,7 +381,7 @@ function installProbe(samples) {
       if (checkSelection && selected !== undefined && host?.getAttribute('aria-checked') !== selected) errors.push(`${host?.id}: initial radio selection changed`);
       if (!host?.isConnected || (root !== null && host.shadowRoot !== root) ||
           (nativeGroup && (host.shadowRoot !== null || !host.matches('div[role="radiogroup"][data-awc-radio-group-id]'))) ||
-          (root === null && !nativeGroup && !['md-button', 'md-checkbox', 'md-select', 'md-text-field'].includes(host?.localName))) errors.push(`${host?.localName}: host/shadow root replaced`);
+          (root === null && !nativeGroup && !['awc-button', 'awc-checkbox', 'awc-select', 'awc-text-field'].includes(host?.localName))) errors.push(`${host?.localName}: host/shadow root replaced`);
       // Ownership moves the retained host and siblings into the interactive
       // shell. Compare the original nodes in their current owner, not the
       // discarded prerender shell; the keyed nodes themselves must be identical.
@@ -473,7 +473,7 @@ async function delayedStartup(page, fixture, testInfo, observe = true) {
   for (const shell of await shells.all()) await expect(shell).not.toHaveAttribute('data-awc-ready', /\battached\b/);
   for (const shell of await page.locator('awc-shell[data-awc-kind="div"]').all()) {
     await expect(shell, 'The static native group has no interactive attachment token').not.toHaveAttribute('data-awc-attach');
-    const members = shell.locator(':scope > div[role="radiogroup"] > md-radio');
+    const members = shell.locator(':scope > div[role="radiogroup"] > awc-radio');
     expect(await members.count()).toBeGreaterThan(0);
     for (const member of await members.all()) await expect(member).toHaveAttribute('data-awc-catalog-pending', '');
   }
@@ -499,7 +499,7 @@ async function delayedStartup(page, fixture, testInfo, observe = true) {
         })).then(() => { window.catalogCoreReady = true; }, error => { window.catalogCoreError = String(error); });
       }, await page.evaluate(() => [...new Set([
         ...[...document.querySelectorAll('awc-shell[data-awc-kind]')].map(shell => shell.getAttribute('data-awc-kind')).filter(kind => kind !== 'div'),
-        ...[...document.querySelectorAll('awc-shell[data-awc-kind="div"] > div[role="radiogroup"] > md-radio')].map(node => node.localName),
+        ...[...document.querySelectorAll('awc-shell[data-awc-kind="div"] > div[role="radiogroup"] > awc-radio')].map(node => node.localName),
       ])]));
       await expect.poll(() => requested, { message: 'A real Core entry request reached the gate' }).toBeGreaterThan(0);
       release();
@@ -507,7 +507,7 @@ async function delayedStartup(page, fixture, testInfo, observe = true) {
       for (const shell of await shells.all()) {
         await expect(shell).not.toHaveAttribute('data-awc-ready', /\bblazor-connected\b/);
         if (await shell.getAttribute('data-awc-kind') === 'div') {
-          const radios = shell.locator(':scope > div[role="radiogroup"] > md-radio');
+          const radios = shell.locator(':scope > div[role="radiogroup"] > awc-radio');
           expect(await radios.count(), 'The native group contains actual Core radios').toBeGreaterThan(0);
           for (const radio of await radios.all()) await expect(radio).toHaveAttribute('data-awc-motion-ready', '');
         } else await expect(shell.locator(':scope > [data-awc-motion-ready]')).toHaveCount(1);
@@ -518,16 +518,16 @@ async function delayedStartup(page, fixture, testInfo, observe = true) {
       await managedRenderStarted(page);
       for (const shell of await shells.all()) {
         const kind = await shell.getAttribute('data-awc-kind');
-        if (kind === 'md-radio') {
+        if (kind === 'awc-radio') {
           // The dedicated standalone Radio adapter also omits the generic
           // blazor-connected token. Its interactive managed render is identified
           // by the GUID-N token; the real Core request is held below. Final
           // attached readiness, identity and selection remain mandatory.
           await expect(shell).toHaveAttribute('data-awc-attach', /^[0-9a-f]{32}$/);
-          const radio = shell.locator(':scope > md-radio');
+          const radio = shell.locator(':scope > awc-radio');
           await expect(radio).toHaveJSProperty('inert', true);
           expect(await radio.evaluate(node => ({ shadow: Boolean(node.shadowRoot),
-            defined: Boolean(customElements.get('md-radio')) }))).toEqual({ shadow: true, defined: false });
+            defined: Boolean(customElements.get('awc-radio')) }))).toEqual({ shadow: true, defined: false });
           continue;
         }
         if (kind !== 'div') {
@@ -543,7 +543,7 @@ async function delayedStartup(page, fixture, testInfo, observe = true) {
         const groupName = await group.getAttribute('data-awc-radio-group-name');
         const expected = fixture.nativeRadioGroups.find(row => row.name === groupName);
         expect(expected, 'Only the declared native radio-group contract uses this gate').toBeTruthy();
-        const members = group.locator(':scope > md-radio');
+        const members = group.locator(':scope > awc-radio');
         await expect(members).toHaveCount(expected.members.length);
         for (const member of await members.all()) {
           await expect(member, 'The actual group adapter has adopted this member').not.toHaveAttribute('data-awc-catalog-pending');
@@ -552,7 +552,7 @@ async function delayedStartup(page, fixture, testInfo, observe = true) {
         await expect(group).toHaveJSProperty('inert', true);
         await expect(group).not.toHaveAttribute('data-awc-radio-ready');
         expect(await group.evaluate(node => ({ nativeShadow: Boolean(node.shadowRoot),
-          radioDefined: Boolean(customElements.get('md-radio')) }))).toEqual({ nativeShadow: false, radioDefined: false });
+          radioDefined: Boolean(customElements.get('awc-radio')) }))).toEqual({ nativeShadow: false, radioDefined: false });
       }
       await expect.poll(() => requested).toBeGreaterThan(0);
       for (const shell of await shells.all()) await expect(shell).not.toHaveAttribute('data-awc-ready', /\battached\b/);
@@ -644,7 +644,7 @@ for (const fixture of pages) for (const order of ['Core first', 'Blazor first',
         await group.locator('#shipping-radio-b').click();
         await expect(page.getByTestId('selection')).toHaveText('b');
         await expect(page.getByTestId('changes')).toHaveText('1');
-        await expect(group.locator('md-radio[aria-checked="true"]')).toHaveCount(1);
+        await expect(group.locator('awc-radio[aria-checked="true"]')).toHaveCount(1);
         await expect(group.locator('#shipping-radio-b')).toHaveAttribute('aria-checked', 'true');
         // Selection changes only after the physical click; retained nodes must not.
         expect(await page.evaluate(() => window.catalogPrerenderProbe.identityErrors(false))).toEqual([]);
@@ -657,11 +657,11 @@ for (const fixture of pages) for (const order of ['Core first', 'Blazor first',
 }
 
 const editableCases = [
-  { route: 'md-search-experimental', tag: 'md-search', input: 'input[part="input"]', draft: 'harbor', model: 'bound-query', expected: 'harbor', command: 'entered-query', commandInitial: '' },
-  { route: 'md-autocomplete-experimental', tag: 'md-autocomplete', input: 'md-text-field[part="field"] input', draft: 'sea', model: 'last-query', expected: 'sea', command: 'selection-changes', commandInitial: '0' },
-  { route: 'numeric-controls-experimental', tag: 'md-number-field', input: 'md-text-field[part="field"] input', draft: '7,5', model: 'target-model', expected: '7.5', commit: 'Tab' },
-  { route: 'md-date-picker-experimental', tag: 'md-date-picker', input: 'md-text-field[part="field"] input', draft: '29.02.2024', model: 'date-model', expected: '2024-02-29', commit: 'Tab' },
-  { route: 'md-otp-field-experimental', tag: 'md-otp-field', input: 'input[part~="cell"]', draft: '7', model: 'code-length', expected: '1', command: 'completions', commandInitial: '0', cells: true },
+  { route: 'md-search-experimental', tag: 'awc-search', input: 'input[part="input"]', draft: 'harbor', model: 'bound-query', expected: 'harbor', command: 'entered-query', commandInitial: '' },
+  { route: 'md-autocomplete-experimental', tag: 'awc-autocomplete', input: 'awc-text-field[part="field"] input', draft: 'sea', model: 'last-query', expected: 'sea', command: 'selection-changes', commandInitial: '0' },
+  { route: 'numeric-controls-experimental', tag: 'awc-number-field', input: 'awc-text-field[part="field"] input', draft: '7,5', model: 'target-model', expected: '7.5', commit: 'Tab' },
+  { route: 'md-date-picker-experimental', tag: 'awc-date-picker', input: 'awc-text-field[part="field"] input', draft: '29.02.2024', model: 'date-model', expected: '2024-02-29', commit: 'Tab' },
+  { route: 'md-otp-field-experimental', tag: 'awc-otp-field', input: 'input[part~="cell"]', draft: '7', model: 'code-length', expected: '1', command: 'completions', commandInitial: '0', cells: true },
 ];
 
 // Prove that the browser accepted real pointer/keyboard input. Inert rejection
@@ -764,7 +764,7 @@ for (const spec of editableCases) for (const phase of ['before either', 'Core fi
       await expect(host, 'The advertised editable startup policy must release inert before native typing').toHaveJSProperty('inert', false);
       const input = host.locator(spec.input).first();
       await expect(input, 'A native editable draft must be accepted while attachment is withheld').toBeEditable();
-      if (spec.tag === 'md-search') await host.evaluate(node => {
+      if (spec.tag === 'awc-search') await host.evaluate(node => {
         window.catalogSearchSubmits = [];
         node.addEventListener('mdSubmit', event => window.catalogSearchSubmits.push(event.detail?.value));
       });
@@ -788,7 +788,7 @@ for (const spec of editableCases) for (const phase of ['before either', 'Core fi
       if (spec.command) await expect(page.getByTestId(spec.command)).toHaveText(spec.commandInitial);
       if (spec.commit) await input.press(spec.commit);
       await expect(page.getByTestId(spec.model)).toHaveText(spec.expected);
-      if (spec.tag === 'md-autocomplete') {
+      if (spec.tag === 'awc-autocomplete') {
         await expect(page.getByTestId('bound-city')).toHaveText('bos');
         await input.press('ArrowDown', { timeout: 5000 });
         await expect(input).toHaveAttribute('aria-expanded', 'true');
@@ -803,7 +803,7 @@ for (const spec of editableCases) for (const phase of ['before either', 'Core fi
         await expect(page.getByTestId('bound-city')).toHaveText('sea');
         await expect(page.getByTestId('selection-changes')).toHaveText('1');
       }
-      if (spec.tag === 'md-search') {
+      if (spec.tag === 'awc-search') {
         const wasOpen = await host.evaluate(node => node.open);
         expect(wasOpen, 'Only typing while Core was present opened its view; restoring text does not replay activation').toBe(phase === 'Core first');
         expect(await page.evaluate(() => window.catalogSearchSubmits)).toEqual([]);
@@ -831,18 +831,18 @@ for (const spec of editableCases) for (const phase of ['before either', 'Core fi
 // enforce a loading guard. These are explicit contracts, not an "editable OR
 // disabled" escape hatch selected according to whatever the implementation does.
 const guardedCases = [
-  { route: 'md-color-picker-experimental', tag: 'md-color-picker', input: '[part="field-hex"] input', model: 'color-model', initial: '#126A7080' },
-  { route: 'md-time-picker-experimental', tag: 'md-time-picker', input: '[part="trigger"] input', model: 'time-model', initial: '09:05' },
-  { route: 'numeric-controls-experimental', tag: 'md-slider', input: 'input[type="range"]', model: 'volume-model', initial: 'none' },
-  { route: 'md-rating-experimental', tag: 'md-rating', input: '[part="items"]', model: 'rating-score', initial: 'none' },
-  { route: 'md-switch-experimental', tag: 'md-switch', input: '[part="track"]', model: 'alerts-model', initial: 'false' },
-  { route: 'md-radio-experimental', tag: 'md-radio', model: 'standalone', initial: 'False' },
-  { route: 'md-segmented-button-set-experimental', tag: 'md-segmented-button-set', input: 'md-segmented-button[value="two"]', model: 'bound-selection', initial: '["one"]' },
-  { route: 'md-multi-select-experimental', tag: 'md-multi-select', input: '[part~="field"]', model: 'selection', initial: '["late","one"]' },
-  { route: 'md-transfer-list-experimental', tag: 'md-transfer-list', input: '[role="option"]', model: 'transfer-model', initial: 'beta' },
-  { route: 'md-fab-experimental', tag: 'md-fab', model: 'commands', initial: '0' },
-  { route: 'md-icon-button-experimental', tag: 'md-icon-button', model: 'commands', initial: '0' },
-  { route: 'md-split-button-experimental', tag: 'md-split-button', input: '[part="leading"]', model: 'leading-commands', initial: '0' },
+  { route: 'md-color-picker-experimental', tag: 'awc-color-picker', input: '[part="field-hex"] input', model: 'color-model', initial: '#126A7080' },
+  { route: 'md-time-picker-experimental', tag: 'awc-time-picker', input: '[part="trigger"] input', model: 'time-model', initial: '09:05' },
+  { route: 'numeric-controls-experimental', tag: 'awc-slider', input: 'input[type="range"]', model: 'volume-model', initial: 'none' },
+  { route: 'md-rating-experimental', tag: 'awc-rating', input: '[part="items"]', model: 'rating-score', initial: 'none' },
+  { route: 'md-switch-experimental', tag: 'awc-switch', input: '[part="track"]', model: 'alerts-model', initial: 'false' },
+  { route: 'md-radio-experimental', tag: 'awc-radio', model: 'standalone', initial: 'False' },
+  { route: 'md-segmented-button-set-experimental', tag: 'awc-segmented-button-set', input: 'awc-segmented-button[value="two"]', model: 'bound-selection', initial: '["one"]' },
+  { route: 'md-multi-select-experimental', tag: 'awc-multi-select', input: '[part~="field"]', model: 'selection', initial: '["late","one"]' },
+  { route: 'md-transfer-list-experimental', tag: 'awc-transfer-list', input: '[role="option"]', model: 'transfer-model', initial: 'beta' },
+  { route: 'md-fab-experimental', tag: 'awc-fab', model: 'commands', initial: '0' },
+  { route: 'md-icon-button-experimental', tag: 'awc-icon-button', model: 'commands', initial: '0' },
+  { route: 'md-split-button-experimental', tag: 'awc-split-button', input: '[part="leading"]', model: 'leading-commands', initial: '0' },
 ];
 for (const spec of guardedCases) for (const phase of ['Core first', 'Blazor first']) {
   const fixture = pages.find(row => row.path === `/catalog-prerender/${spec.route}`);
@@ -887,12 +887,12 @@ for (const spec of guardedCases) for (const phase of ['Core first', 'Blazor firs
 // This keeps every engine's case meaningful without treating a simulation as
 // equivalent to the trusted regression. No OS/device IME coverage is claimed.
 const compositionCases = [
-  { route: 'md-search-experimental', tag: 'md-search', input: 'input[part="input"]', partial: 'に', final: '日本', model: 'bound-query', initial: 'forest' },
-  { route: 'numeric-controls-experimental', tag: 'md-number-field', input: 'md-text-field[part="field"] input', partial: '7,', final: '7,5', model: 'target-model', initial: '1.5' },
+  { route: 'md-search-experimental', tag: 'awc-search', input: 'input[part="input"]', partial: 'に', final: '日本', model: 'bound-query', initial: 'forest' },
+  { route: 'numeric-controls-experimental', tag: 'awc-number-field', input: 'awc-text-field[part="field"] input', partial: '7,', final: '7,5', model: 'target-model', initial: '1.5' },
 ];
 for (const spec of compositionCases) for (const phase of ['Core first', 'Blazor first']) {
   const fixture = pages.find(row => row.path === `/catalog-prerender/${spec.route}`);
-  const cdpCase = spec.tag === 'md-number-field' && phase === 'Core first';
+  const cdpCase = spec.tag === 'awc-number-field' && phase === 'Core first';
   const coverage = cdpCase ? 'Chromium trusted CDP; Firefox/WebKit simulated' : 'simulated event rejection';
   scenario(`Catalog prerender composition ${spec.tag}, ${phase}, ${coverage}`, engines, async ({ browser, browserName }, testInfo) => {
     const context = await browser.newContext({ reducedMotion: 'no-preference', viewport: { width: 1280, height: 900 } });

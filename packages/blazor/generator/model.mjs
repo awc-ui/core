@@ -3,15 +3,15 @@
 // generator diagnostics, cited by name and formatted from the registry entry
 // (loadRegistry), or tool errors without an ID. Node built-ins only.
 import { readFileSync } from "node:fs";
-import { eventStem, initializer, mapEventDetail, mapPropertyType, overrideType, parseLiteral, pascal, wireType } from "./types.mjs";
+import { componentName, eventStem, hostClass, initializer, mapEventDetail, mapPropertyType, overrideType, parseLiteral, pascal, wireType } from "./types.mjs";
 
-const zoomCharts = new Set(["md-area-chart", "md-bar-chart", "md-line-chart"]);
+const zoomCharts = new Set(["awc-area-chart", "awc-bar-chart", "awc-line-chart"]);
 const chartData = {
-  "md-sparkline": ["data", "MdChartDataPoint[]", "double?", "WriteSeries"],
-  "md-area-chart": ["series", "MdChartSeries[]", "global::Awc.Blazor.Components.MdChartSeries", "WriteCategorySeries"],
-  "md-bar-chart": ["series", "MdChartSeries[]", "global::Awc.Blazor.Components.MdChartSeries", "WriteCategorySeries"],
-  "md-line-chart": ["series", "MdChartXYSeries[]", "global::Awc.Blazor.Components.MdLineChartSeries", "WriteLineSeries"],
-  "md-pie-chart": ["data", "MdPieDatum[]", "global::Awc.Blazor.Components.MdPieDatum", "WritePieData"],
+  "awc-sparkline": ["data", "MdChartDataPoint[]", "double?", "WriteSeries"],
+  "awc-area-chart": ["series", "MdChartSeries[]", "global::Awc.Blazor.Components.MdChartSeries", "WriteCategorySeries"],
+  "awc-bar-chart": ["series", "MdChartSeries[]", "global::Awc.Blazor.Components.MdChartSeries", "WriteCategorySeries"],
+  "awc-line-chart": ["series", "MdChartXYSeries[]", "global::Awc.Blazor.Components.MdLineChartSeries", "WriteLineSeries"],
+  "awc-pie-chart": ["data", "MdPieDatum[]", "global::Awc.Blazor.Components.MdPieDatum", "WritePieData"],
 };
 
 function chartDataType(tag, prop) {
@@ -80,7 +80,7 @@ function reservedNames(component, override) {
     if (name !== "" && !attributes.includes(name)) attributes.push(name);
   }
   for (const name of [...override.hostAttributes, "s-id", "c-id", "slot", "data-awc-*", "on*"]) if (!attributes.includes(name)) attributes.push(name);
-  return { classes: ["hydrated", component.tag, `${component.tag}--*`, "sc-md-*"], attributes, declarations: [...override.hostDeclarations] };
+  return { classes: ["hydrated", hostClass(component.tag), `${hostClass(component.tag)}--*`, "sc-awc-*"], attributes, declarations: [...override.hostDeclarations] };
 }
 
 // The bracketed remedy of UnmappedMember names only what each kind of member accepts.
@@ -150,7 +150,7 @@ function checkMode(component, override, context) {
 function buildKind(component, override, context) {
   const { problems, bindings } = context;
   const { tag } = component;
-  const name = pascal(tag);
+  const name = componentName(tag);
   const report = (diagnostic, args, detail) => problems.report(diagnostic, args, detail);
   const member = (core) => memberLabel(tag, core);
   const unmapped = (kind, core, why) => report("UnmappedMember", { member: member(core) }, `${why}; ${REMEDY[kind]}`);
@@ -167,7 +167,7 @@ function buildKind(component, override, context) {
   if (override.collection) {
     const { child, dataParameter, key } = override.collection;
     const childOverride = context.componentOverrides.get(child);
-    const dataType = `${pascal(child)}Data`;
+    const dataType = `${componentName(child)}Data`;
     if (override.mode !== "shell" || childOverride?.mode !== "registration-only" ||
         childOverride.parent !== tag || childOverride.discovery !== "direct") {
       problems.tool(`${tag}: collection.child must be a direct registration-only child of the shell`);
@@ -222,7 +222,7 @@ function buildKind(component, override, context) {
     }
     const enumName = `${name}${pascal(prop.name)}`;
     // The JS-only Intl object is serialized through a dedicated MdMeter scalar writer.
-    const mapped = tag === "md-meter" && prop.name === "formatOptions" &&
+    const mapped = tag === "awc-meter" && prop.name === "formatOptions" &&
       prop.original === "Intl.NumberFormatOptions" && prop.attribute === null && prop.nullable
       ? { kind: "meter-format-options", nullable: true, csharp: "global::Awc.Blazor.Components.MdMeterFormatOptions?" }
       : chartDataType(tag, prop) ?? (entry?.type ? overrideType(entry.type) : mapPropertyType(prop, enumName));
@@ -247,7 +247,7 @@ function buildKind(component, override, context) {
     if (propertyClass === "bound") {
       // The prerender request's bound member defaults to Core's literal default, like a parameter.
       // CreatePrerenderRequest always assigns it, so a non-literal default (such as
-      // md-multi-select's this.unsetValue) is left to C#: no initializer, or `default!` for a
+      // awc-multi-select's this.unsetValue) is left to C#: no initializer, or `default!` for a
       // non-nullable reference type. A literal that does not fit the type is still unmapped.
       const nonLiteral = ["none", "other"].includes(parseLiteral(prop.default).kind);
       const boundInit = nonLiteral ? { value: boundDefault(mapped) } : initializer(prop.default, mapped, context.csString);
@@ -342,7 +342,7 @@ function buildKind(component, override, context) {
     else if (Object.hasOwn(entry, "deferred")) deferred.push({ kind: "slot", core: slot.name, reason: entry.deferred });
     else slots.push({ core: slot.name, parameter: entry.parameter, docs: slot.docs, deprecation: deprecationOf(slot) });
   }
-  const presentation = (Object.hasOwn(chartData, tag) || ["md-organization-chart", "md-dialog", "md-side-sheet", "md-bottom-sheet", "md-sparkline", "md-snackbar", "md-table", "md-table-container", "md-tooltip", "md-menu", "md-fab-menu", "md-navigation-bar", "md-navigation-rail", "md-breadcrumbs", "md-stepper", "md-tabs", "md-app-bar", "md-list", "md-card", "md-toolbar", "md-accordion", "md-time-picker", "md-color-picker", "md-transfer-list", "md-radio", "md-text-field", "md-checkbox", "md-chip", "md-avatar", "md-badge", "md-divider", "md-loading-indicator", "md-meter", "md-progress-indicator", "md-skeleton", "md-status-dot", "md-autocomplete", "md-date-picker", "md-search", "md-otp-field", "md-number-field", "md-slider", "md-rating", "md-switch", "md-select", "md-multi-select", "md-button", "md-fab", "md-icon-button", "md-split-button", "md-button-group", "md-segmented-button-set"].includes(tag)) ? {
+  const presentation = (Object.hasOwn(chartData, tag) || ["awc-organization-chart", "awc-dialog", "awc-side-sheet", "awc-bottom-sheet", "awc-sparkline", "awc-snackbar", "awc-table", "awc-table-container", "awc-tooltip", "awc-menu", "awc-fab-menu", "awc-navigation-bar", "awc-navigation-rail", "awc-breadcrumbs", "awc-stepper", "awc-tabs", "awc-app-bar", "awc-list", "awc-card", "awc-toolbar", "awc-accordion", "awc-time-picker", "awc-color-picker", "awc-transfer-list", "awc-radio", "awc-text-field", "awc-checkbox", "awc-chip", "awc-avatar", "awc-badge", "awc-divider", "awc-loading-indicator", "awc-meter", "awc-progress-indicator", "awc-skeleton", "awc-status-dot", "awc-autocomplete", "awc-date-picker", "awc-search", "awc-otp-field", "awc-number-field", "awc-slider", "awc-rating", "awc-switch", "awc-select", "awc-multi-select", "awc-button", "awc-fab", "awc-icon-button", "awc-split-button", "awc-button-group", "awc-segmented-button-set"].includes(tag)) ? {
     properties: properties.filter((property) => property.parameter !== null &&
       (property.class === "consumer" || property.class === "semantic")),
     slots,
@@ -361,7 +361,7 @@ function buildKind(component, override, context) {
       deferred.push({ kind: "method", core: method.name, reason: entry.deferred });
       continue;
     }
-    if (!Object.hasOwn(chartData, tag) && !["md-sparkline", "md-tooltip", "md-fab-menu", "md-time-picker", "md-radio", "md-text-field", "md-select", "md-autocomplete", "md-date-picker", "md-search", "md-otp-field", "md-rating", "md-number-field"].includes(tag)) {
+    if (!Object.hasOwn(chartData, tag) && !["awc-sparkline", "awc-tooltip", "awc-fab-menu", "awc-time-picker", "awc-radio", "awc-text-field", "awc-select", "awc-autocomplete", "awc-date-picker", "awc-search", "awc-otp-field", "awc-rating", "awc-number-field"].includes(tag)) {
       problems.tool(`${tag}: methods.${method.name}: the component has no method transport; defer it`);
       continue;
     }
@@ -389,7 +389,7 @@ function buildKind(component, override, context) {
   const valueEvents = eventTable.filter((event) => event.class === "value").map((event) => event.core);
   if (bindings === null) {
     // binding.json is missing or has a schema problem, already reported; nothing to compare against.
-  } else if (override.base === "MdInputBase" || tag === "md-tabs") {
+  } else if (override.base === "MdInputBase" || tag === "awc-tabs") {
     const table = bindings.get(tag);
     if (!table) {
       mismatch("no generator/overrides/binding.json entry");
@@ -435,11 +435,11 @@ function buildKind(component, override, context) {
     taken.set(UNMATCHED_PARAMETER, "the CaptureUnmatchedValues parameter");
   }
   if (override.mode === "registration-only") taken.set("Key", "the registration key");
-  if (["md-select", "md-multi-select"].includes(tag)) taken.set("ChildContent", "the Razor option registrations");
-  if (tag === "md-accordion") taken.set("ChildContent", "the Razor accordion item registrations");
-  if (tag === "md-stepper") taken.set("ChildContent", "the Razor step registrations");
-  if (tag === "md-segmented-button-set") taken.set("ChildContent", "the Razor segment registrations");
-  if (tag === "md-segmented-button") taken.set("AriaLabel", "the wrapper's accessible name");
+  if (["awc-select", "awc-multi-select"].includes(tag)) taken.set("ChildContent", "the Razor option registrations");
+  if (tag === "awc-accordion") taken.set("ChildContent", "the Razor accordion item registrations");
+  if (tag === "awc-stepper") taken.set("ChildContent", "the Razor step registrations");
+  if (tag === "awc-segmented-button-set") taken.set("ChildContent", "the Razor segment registrations");
+  if (tag === "awc-segmented-button") taken.set("AriaLabel", "the wrapper's accessible name");
   if (enums.length > 0) taken.set(LITERAL_METHOD, "the enum literal mapping");
   for (const [memberName, source] of Object.entries(reserved.partialMembers?.[name] ?? {})) taken.set(memberName, source);
   if (override.prerender && override.base === "MdInputBase") taken.set(PRERENDER_VALUE_METHOD, "the prerender value hook");
@@ -499,10 +499,10 @@ function buildKind(component, override, context) {
     for (const slot of slots) {
       request.members.push({ name: slot.parameter, bound: false, slot: slot.core, source: `slot ${slot.core}`, csharp: SLOT_TYPE, initializer: null, deprecation: slot.deprecation });
     }
-    if (tag === "md-tab") {
+    if (tag === "awc-tab") {
       request.members.push({ name: "PanelText", bound: false, source: "the wrapper's plain text panel", csharp: "string", initializer: context.csString(""), deprecation: null });
     }
-    if (tag === "md-checkbox") {
+    if (tag === "awc-checkbox") {
       request.members.push({ name: "Label", bound: false, source: "the wrapper label", csharp: "string?", initializer: null });
       if (taken.has("Label")) report("NameCollision", { component: name, parameter: "Label" },
         "conflicts with the checkbox wrapper label");

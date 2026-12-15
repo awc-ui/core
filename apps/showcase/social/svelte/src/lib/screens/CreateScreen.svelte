@@ -2,10 +2,10 @@
   The composer — the form screen, and the one that argues back.
 
   FOUR STEPS IN A LINEAR STEPPER: pick a picture, write a caption, choose an
-  audience, check it. `md-stepper` in `linear` mode refuses to advance while a
+  audience, check it. `awc-stepper` in `linear` mode refuses to advance while a
   step is invalid, which is the behaviour worth demonstrating.
 
-  THREE THINGS ABOUT `md-stepper` THAT ARE EASY TO GET WRONG, all found by
+  THREE THINGS ABOUT `awc-stepper` THAT ARE EASY TO GET WRONG, all found by
   pressing the buttons in the React port:
     · the mode prop is `mode`, not `variant` (`variant` is default | mobile);
     · the controlled index is `active`, not `active-index`;
@@ -101,7 +101,7 @@
 
   <div class="composer">
     <div class="composer__form">
-      <md-stepper
+      <awc-stepper
         on:mdBeforeChange={onBeforeChange}
         on:mdStepChange={(e) => (step = e.detail?.index ?? 0)}
         mode="linear"
@@ -118,7 +118,7 @@
         back-label={$t('social.stepper.back')}
         finish-label={$t('social.stepper.finish')}
       >
-        <md-step
+        <awc-step
           label={$t('social.panel.media')}
           icon="image"
           completed={media !== null || undefined}
@@ -140,14 +140,14 @@
               </li>
             {/each}
           </ul>
-        </md-step>
+        </awc-step>
 
-        <md-step
+        <awc-step
           label={$t('social.panel.caption')}
           icon="edit"
           completed={caption.trim() !== '' || undefined}
         >
-          <md-text-field
+          <awc-text-field
             on:mdInput={onCaption}
             label={$t('social.panel.caption')}
             value={caption}
@@ -156,25 +156,25 @@
             full-width
             maxlength={CAPTION_MAX}
             supporting-text={$t('social.hint.captionLimit', { max: CAPTION_MAX })}
-          ></md-text-field>
+          ></awc-text-field>
           <p class="muted composer__count">
             {$t('social.common.characters', { count: caption.length, max: CAPTION_MAX })}
           </p>
-        </md-step>
+        </awc-step>
 
-        <md-step label={$t('social.panel.audience')} icon="visibility" completed>
+        <awc-step label={$t('social.panel.audience')} icon="visibility" completed>
           <!-- A RADIO GROUP, NOT A SELECT. Four options, each needing a sentence
                of explanation — a select shows one at a time and hides the
                explanations behind it. -->
           <div class="composer__audience" role="radiogroup" aria-label={$t('social.panel.audience')}>
             {#each AUDIENCES as option (option.value)}
               <label class="composer__option" data-on={audience === option.value ? '' : undefined}>
-                <md-radio
+                <awc-radio
                   name="audience"
                   value={option.value}
                   checked={audience === option.value || undefined}
                   on:click={() => (audience = option.value)}
-                ></md-radio>
+                ></awc-radio>
                 <span class="composer__option-text">
                   <span class="strong">
                     <span class="material-symbols-outlined" aria-hidden="true">
@@ -193,32 +193,32 @@
           <p class="muted">{$t('social.hint.tapToTag')}</p>
           <div class="facet-row">
             {#each people.slice(0, 8) as person (person.id)}
-              <md-chip
+              <awc-chip
                 variant="filter"
                 appearance="outlined"
                 label={person.displayName}
                 selected={tagged.includes(person.id) || undefined}
                 on:click={() => toggleTag(person.id)}
-              ></md-chip>
+              ></awc-chip>
             {/each}
           </div>
-        </md-step>
+        </awc-step>
 
-        <md-step label={$t('social.panel.preview')} icon="task_alt">
+        <awc-step label={$t('social.panel.preview')} icon="task_alt">
           <div class="row">
-            <md-button
+            <awc-button
               on:mdClick={() => { say('social.msg.posted'); reset(); }}
               variant="filled"
               icon="send"
             >
               {$t('social.action.post')}
-            </md-button>
-            <md-button on:mdClick={reset} variant="text">
+            </awc-button>
+            <awc-button on:mdClick={reset} variant="text">
               {$t('social.action.cancel')}
-            </md-button>
+            </awc-button>
           </div>
-        </md-step>
-      </md-stepper>
+        </awc-step>
+      </awc-stepper>
     </div>
 
     <!-- THE PREVIEW IS ALWAYS VISIBLE, not a fourth step you arrive at. It is
@@ -237,13 +237,13 @@
                 <PersonName person={viewer} />
               </span>
             </span>
-            <md-chip
+            <awc-chip
               variant="assist"
               appearance="outlined"
               color="secondary"
               icon={audienceIcon[audience]}
               label={$t(audienceSpec.labelKey)}
-            ></md-chip>
+            ></awc-chip>
           </header>
 
           {#if media}

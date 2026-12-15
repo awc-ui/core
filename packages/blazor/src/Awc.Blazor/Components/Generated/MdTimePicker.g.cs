@@ -132,7 +132,7 @@ public sealed partial class MdTimePicker : global::Awc.Blazor.Components.MdInput
     /// <summary>
     /// Always occupy the supporting-text line, even when there is no message, so a
     /// validation error does not push the content below it down. Forwarded to the
-    /// embedded md-text-field. See that component for why it is opt-in.
+    /// embedded awc-text-field. See that component for why it is opt-in.
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool ReserveSupportingSpace { get; set; }
 
@@ -202,7 +202,7 @@ public sealed partial class MdTimePicker : global::Awc.Blazor.Components.MdInput
     public global::System.Threading.Tasks.Task ShowAsync(global::System.Threading.CancellationToken cancellationToken = default) =>
         CallVoidMethodAsync("show", NoMethodArgs, cancellationToken);
 
-    internal override string InteractiveOnlyTag => "md-time-picker";
+    internal override string InteractiveOnlyTag => "awc-time-picker";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json, bool error, string errorText)
     {
@@ -267,7 +267,7 @@ public sealed partial class MdTimePicker : global::Awc.Blazor.Components.MdInput
     };
 }
 
-/// <summary>The values Core accepts for the property <c>orientation</c> of <c>md-time-picker</c>.</summary>
+/// <summary>The values Core accepts for the property <c>orientation</c> of <c>awc-time-picker</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -280,7 +280,7 @@ public enum MdTimePickerOrientation
     Vertical,
 }
 
-/// <summary>The values Core accepts for the property <c>periodLayout</c> of <c>md-time-picker</c>.</summary>
+/// <summary>The values Core accepts for the property <c>periodLayout</c> of <c>awc-time-picker</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -293,7 +293,7 @@ public enum MdTimePickerPeriodLayout
     Vertical,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-time-picker</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-time-picker</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

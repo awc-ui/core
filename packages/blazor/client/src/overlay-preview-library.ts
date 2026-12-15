@@ -25,9 +25,9 @@ interface Mounted {
 }
 
 const reasonsByTag: Record<string, ReadonlySet<string>> = {
-  "md-dialog": new Set(["escape", "scrim", "cancel", "close-button", "confirm"]),
-  "md-side-sheet": new Set(["escape", "scrim", "close-button"]),
-  "md-bottom-sheet": new Set(["escape", "scrim", "close-button", "drag"]),
+  "awc-dialog": new Set(["escape", "scrim", "cancel", "close-button", "confirm"]),
+  "awc-side-sheet": new Set(["escape", "scrim", "close-button"]),
+  "awc-bottom-sheet": new Set(["escape", "scrim", "close-button", "drag"]),
 };
 
 export function createOverlayPreviewLibrary(

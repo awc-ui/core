@@ -3,8 +3,8 @@
 namespace Awc.Blazor.Components;
 
 /// <summary>
-/// <c>md-stepper</c> — Material Design 3 stepper. Orchestrates a set of slotted
-/// <c>md-step</c> children: it owns the active index and navigation, and pushes
+/// <c>awc-stepper</c> — Material Design 3 stepper. Orchestrates a set of slotted
+/// <c>awc-step</c> children: it owns the active index and navigation, and pushes
 /// layout / i18n down to each step.
 /// </summary>
 /// <remarks>
@@ -136,7 +136,7 @@ public sealed partial class MdStepper : global::Awc.Blazor.Components.MdInputBas
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-stepper";
+    internal override string InteractiveOnlyTag => "awc-stepper";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json, bool error, string errorText)
     {
@@ -191,7 +191,7 @@ public sealed partial class MdStepper : global::Awc.Blazor.Components.MdInputBas
     };
 }
 
-/// <summary>The values Core accepts for the property <c>indicator</c> of <c>md-stepper</c>.</summary>
+/// <summary>The values Core accepts for the property <c>indicator</c> of <c>awc-stepper</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -204,7 +204,7 @@ public enum MdStepperIndicator
     Numbered,
 }
 
-/// <summary>The values Core accepts for the property <c>mode</c> of <c>md-stepper</c>.</summary>
+/// <summary>The values Core accepts for the property <c>mode</c> of <c>awc-stepper</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -217,7 +217,7 @@ public enum MdStepperMode
     NonLinear,
 }
 
-/// <summary>The values Core accepts for the property <c>orientation</c> of <c>md-stepper</c>.</summary>
+/// <summary>The values Core accepts for the property <c>orientation</c> of <c>awc-stepper</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -230,7 +230,7 @@ public enum MdStepperOrientation
     Vertical,
 }
 
-/// <summary>The detail of the Core event <c>mdComplete</c> of <c>md-stepper</c>.</summary>
+/// <summary>The detail of the Core event <c>mdComplete</c> of <c>awc-stepper</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

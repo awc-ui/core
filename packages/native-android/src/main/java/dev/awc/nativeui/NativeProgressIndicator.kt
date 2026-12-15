@@ -40,7 +40,7 @@ private fun progressBox(x:Double,y:Double,width:Double,height:Double)=Rect(x.toF
     val actions=LocalAWCAction.current;val target=LocalAWCActionTarget.current
     val targetID=remember { java.util.UUID.randomUUID().toString() }
     val completion by rememberUpdatedState {
-        dispatchNativeAction(AWCActionEvent("mdComplete","md-progress-indicator",emptyMap(),targetID=target?.id ?: targetID,rawDetail=null),
+        dispatchNativeAction(AWCActionEvent("mdComplete","awc-progress-indicator",emptyMap(),targetID=target?.id ?: targetID,rawDetail=null),
             actions,target?.listeners?.invoke().orEmpty())
         emit("mdComplete",null)
     }
@@ -74,7 +74,7 @@ private fun progressBox(x:Double,y:Double,width:Double,height:Double)=Rect(x.toF
         progressBarRangeInfo=if(requested.indeterminate) ProgressBarRangeInfo.Indeterminate
             else ProgressBarRangeInfo(nativeFloat(requested.value),0f..nativeFloat(requested.maximum))
     }
-    val root=if(motion.completedHidden) semantics else semantics.inspectAWCNode(inspection,"","md-progress-indicator",AWCInspectionMetrics(
+    val root=if(motion.completedHidden) semantics else semantics.inspectAWCNode(inspection,"","awc-progress-indicator",AWCInspectionMetrics(
         padding=AWCInspectionInsets(),margin=AWCInspectionInsets(),border=AWCInspectionInsets(),
         display="Compose Canvas",direction=if(rtl) "rtl" else "ltr"),allowZeroSize=true)
     androidx.compose.ui.layout.SubcomposeLayout(root) { constraints ->

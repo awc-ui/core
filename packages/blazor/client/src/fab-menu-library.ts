@@ -8,7 +8,7 @@ import type { ReconcileKind } from "./reconcile";
 import { bindShellOverlay, type ShellOverlayHost } from "./shell-overlay";
 import { showStartupFailure } from "./startup-failure";
 
-const itemTag = "md-fab-menu-item";
+const itemTag = "awc-fab-menu-item";
 const managed = "data-awc-fab-menu-managed";
 const instanceAttribute = "data-awc-fab-menu-instance";
 const toggleRequest = "awc-fab-menu-toggle-request";

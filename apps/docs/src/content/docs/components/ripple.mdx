@@ -17,15 +17,15 @@ directly when building a **custom** interactive surface.
 
 :::note[Infrastructure component]
 If you're using a library component, it already has a ripple (usually behind a
-`ripple` prop). `md-button`, `md-card`, `md-checkbox`, `md-chip`, `md-fab`,
-`md-icon-button`, `md-list-item`, `md-menu-item`, `md-radio`,
-`md-segmented-button`, `md-tab` and others embed one already. Add `md-ripple`
+`ripple` prop). `awc-button`, `awc-card`, `awc-checkbox`, `awc-chip`, `awc-fab`,
+`awc-icon-button`, `awc-list-item`, `awc-menu-item`, `awc-radio`,
+`awc-segmented-button`, `awc-tab` and others embed one already. Add `awc-ripple`
 yourself only for controls you build.
 :::
 
 <ComponentDemo
   html={`<div style="position: relative; overflow: hidden; padding: 32px 48px; border: 1px solid var(--md-sys-color-outline-variant); border-radius: 12px; cursor: pointer;">
-  <md-ripple></md-ripple>
+  <awc-ripple></awc-ripple>
   <span style="position: relative;">Press anywhere on this surface</span>
 </div>`}
   label="Live preview — press and hold"
@@ -33,7 +33,7 @@ yourself only for controls you build.
 
 ## Install
 
-<ComponentSetup tag="md-ripple" example="" />
+<ComponentSetup tag="awc-ripple" example="" />
 
 :::danger[The parent must be positioned]
 The ripple positions itself absolutely inside its parent, so that parent needs
@@ -69,7 +69,7 @@ see [button](/storybook/?path=/story/actions-button--ripple) and
 | Any library component | It already ripples — use its `ripple` prop |
 | A non-interactive surface | Nothing — a ripple implies interactivity |
 | Hover / focus styling | The component's state layer, or your own CSS |
-| Loading feedback | [`md-progress-indicator`](/components/progress-indicator/) / [`md-loading-indicator`](/components/loading-indicator/) |
+| Loading feedback | [`awc-progress-indicator`](/components/progress-indicator/) / [`awc-loading-indicator`](/components/loading-indicator/) |
 | Turning ripples off globally | `data-ripple="off"` on an ancestor |
 
 ## Usage
@@ -80,7 +80,7 @@ alone.
 
 <ComponentDemo
   html={`<div style="position: relative; overflow: hidden; display: flex; gap: 12px; align-items: center; padding: 16px 20px; min-inline-size: 260px; border-radius: 16px; background: var(--md-sys-color-surface-container-highest); cursor: pointer;" role="button" tabindex="0">
-  <md-ripple></md-ripple>
+  <awc-ripple></awc-ripple>
   <span class="material-symbols-outlined" aria-hidden="true">insert_chart</span>
   <span style="position: relative;">
     <strong>Reports</strong><br />
@@ -101,13 +101,13 @@ get no press feedback at all.
 ```html
 <div class="tile" tabindex="0" role="button"
      style="position: relative; overflow: hidden;">
-  <md-ripple></md-ripple>
+  <awc-ripple></awc-ripple>
   <h3>Reports</h3>
 </div>
 
 <script type="module">
   const tile = document.querySelector('.tile');
-  const ripple = tile.querySelector('md-ripple');
+  const ripple = tile.querySelector('awc-ripple');
 
   tile.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -125,11 +125,11 @@ get no press feedback at all.
 
 <ComponentDemo
   html={`<div style="position: relative; overflow: hidden; padding: 24px 32px; border: 1px solid var(--md-sys-color-outline-variant); border-radius: 12px; cursor: pointer;">
-  <md-ripple></md-ripple>
+  <awc-ripple></awc-ripple>
   <span style="position: relative;">Enabled</span>
 </div>
 <div style="position: relative; overflow: hidden; padding: 24px 32px; border: 1px solid var(--md-sys-color-outline-variant); border-radius: 12px; opacity: 0.5;">
-  <md-ripple disabled></md-ripple>
+  <awc-ripple disabled></awc-ripple>
   <span style="position: relative;">Disabled — no ripple</span>
 </div>`}
   label="disabled"
@@ -147,15 +147,15 @@ ripples library-wide. A per-component `ripple="off"` — or this component's
 
 <ComponentDemo
   html={`<div style="position: relative; overflow: hidden; padding: 24px 32px; border-radius: 12px; background: var(--md-sys-color-surface-container-highest); cursor: pointer; --md-ripple-color: var(--md-sys-color-primary);">
-  <md-ripple></md-ripple>
+  <awc-ripple></awc-ripple>
   <span style="position: relative;">Primary tint</span>
 </div>
 <div style="position: relative; overflow: hidden; padding: 24px 32px; border-radius: 12px; background: var(--md-sys-color-surface-container-highest); cursor: pointer; --md-ripple-color: var(--md-sys-color-error); --md-ripple-opacity: 0.24;">
-  <md-ripple></md-ripple>
+  <awc-ripple></awc-ripple>
   <span style="position: relative;">Error tint, double opacity</span>
 </div>
 <div style="position: relative; overflow: hidden; padding: 24px 32px; border-radius: 12px; background: var(--md-sys-color-surface-container-highest); cursor: pointer; --md-ripple-opacity: 0.04;">
-  <md-ripple></md-ripple>
+  <awc-ripple></awc-ripple>
   <span style="position: relative;">Barely there</span>
 </div>`}
   label="Themed ripples"
@@ -209,11 +209,11 @@ direction. There is no `density` prop and no text of its own to translate.
 | `--md-ripple-grow-easing` | Companion to `--md-ripple-grow-duration` | `cubic-bezier(0.2, 0, 0, 1)` |
 
 ```css
-md-ripple.brand {
+awc-ripple.brand {
   --md-ripple-color: var(--md-sys-color-primary);
 }
 
-md-ripple.subtle {
+awc-ripple.subtle {
   --md-ripple-opacity: 0.06;
 }
 ```
@@ -224,21 +224,21 @@ custom property, so a `calc()`, `clamp()` or `%` expression arrives unparsed and
 `parseFloat` gives `NaN`. Compute the value yourself and write it back as fixed
 pixels — `el.style.setProperty('--md-ripple-extend-inline', '120px')`. This is
 for surfaces that grow *during* the ripple's lifetime (e.g.
-[`md-search`](/components/search/) springing out on focus), so the wave is sized
+[`awc-search`](/components/search/) springing out on focus), so the wave is sized
 for the settled rect.
 :::
 
 
 ## Related
 
-[`md-button`](/components/button/) ·
-[`md-icon-button`](/components/icon-button/) ·
-[`md-card`](/components/card/) ·
-[`md-list-item`](/components/list/#the-row--md-list-item) ·
-[`md-menu-item`](/components/menu/#md-menu-item) ·
-[`md-chip`](/components/chip/) ·
-[`md-tab`](/components/tabs/#md-tab)
+[`awc-button`](/components/button/) ·
+[`awc-icon-button`](/components/icon-button/) ·
+[`awc-card`](/components/card/) ·
+[`awc-list-item`](/components/list/#the-row--md-list-item) ·
+[`awc-menu-item`](/components/menu/#awc-menu-item) ·
+[`awc-chip`](/components/chip/) ·
+[`awc-tab`](/components/tabs/#awc-tab)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-ripple" />
+<LLMContext tag="awc-ripple" />

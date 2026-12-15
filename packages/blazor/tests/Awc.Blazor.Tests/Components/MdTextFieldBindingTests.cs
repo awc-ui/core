@@ -195,7 +195,7 @@ public sealed class MdTextFieldBindingTests : BunitContext
             .Add(x => x.UpdateOn, MdTextFieldUpdateOn.Change)
             .Add(x => x.AdditionalAttributes, attributes));
 
-        Assert.Null(field.Find("awc-shell").QuerySelector("md-text-field"));
+        Assert.Null(field.Find("awc-shell").QuerySelector("awc-text-field"));
         Assert.Empty(JSInterop.Invocations);
         var attach = ReadAttachId(field);
         await Connect(field, module);

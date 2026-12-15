@@ -1,6 +1,6 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// md-date-picker: the 42 source hooks as a native hook map (AWCDatePickerAppearance keeps CSS text), the retained property
+// awc-date-picker: the 42 source hooks as a native hook map (AWCDatePickerAppearance keeps CSS text), the retained property
 // updates and the methods (AWCDatePickerController).
 const plain = value => value !== null && typeof value === 'object' && !Array.isArray(value) && [Object.prototype, null].includes(Object.getPrototypeOf(value));
 const quote = (text, platform) => JSON.stringify(text).replace(platform === 'kotlin' ? /\$/g : /(?!)/g, '\\$');
@@ -74,8 +74,8 @@ const DP_RULES = { variant: enumOf(['modal', 'modal-input', 'docked']), fieldVar
   reserveSupportingSpace: bool, open: bool, disabled: bool, required: bool, clearable: bool, error: bool, scrimDismissible: bool, outsideClickDismissible: bool, commitOnSelect: bool,
   // -1 follows the locale; 0 (Sunday) … 6 (Saturday).
   firstDayOfWeek: value => Number.isInteger(value) && value >= -1 && value <= 6 };
-export const DATE_PICKER_UPDATES = Object.freeze({ 'md-date-picker': DATE_PICKER_UPDATE_PROPERTIES });
-export const DATE_PICKER_UPDATE_LABELS = Object.freeze({ 'md-date-picker': 'Date Picker' });
+export const DATE_PICKER_UPDATES = Object.freeze({ 'awc-date-picker': DATE_PICKER_UPDATE_PROPERTIES });
+export const DATE_PICKER_UPDATE_LABELS = Object.freeze({ 'awc-date-picker': 'Date Picker' });
 export function validDatePickerUpdate(key, value) {
   const rule = DP_RULES[key];
   return rule ? rule(value) : text(value);

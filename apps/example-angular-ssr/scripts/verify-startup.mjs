@@ -7,7 +7,7 @@ import puppeteer from 'puppeteer';
 
 const assets = new URL('../dist/browser/', import.meta.url);
 const index = await readFile(new URL('index.html', assets));
-const selector = 'md-card, md-button, md-badge, md-checkbox';
+const selector = 'awc-card, awc-button, awc-badge, awc-checkbox';
 let releaseScripts;
 const scriptGate = new Promise(resolve => { releaseScripts = resolve; });
 
@@ -43,7 +43,7 @@ try {
   await staticPage.goto(origin);
   assert.deepEqual(await staticPage.evaluate(selector => {
     const hosts = Array.from(document.querySelectorAll(selector));
-    const checkbox = document.querySelector('md-checkbox');
+    const checkbox = document.querySelector('awc-checkbox');
     const glyph = checkbox?.shadowRoot?.querySelector('[part="icon"] > span');
     return {
       tags: hosts.map(host => host.localName),
@@ -54,7 +54,7 @@ try {
       glyph: glyph && [glyph.textContent.trim(), getComputedStyle(glyph).animationName],
     };
   }, selector), {
-    tags: ['md-card', 'md-button', 'md-button', 'md-badge', 'md-checkbox'],
+    tags: ['awc-card', 'awc-button', 'awc-button', 'awc-badge', 'awc-checkbox'],
     visibleDsd: true, angular: true, checked: 'true', glyph: ['check', 'none'],
   }, 'the prerender must display native DSD without JavaScript');
   await staticPage.close();
@@ -81,7 +81,7 @@ try {
   }, { timeout: 10_000 }, selector);
   await page.evaluate(selector => {
     const hosts = Array.from(document.querySelectorAll(selector));
-    const checkbox = document.querySelector('md-checkbox');
+    const checkbox = document.querySelector('awc-checkbox');
     const shadows = hosts.map(host => host.shadowRoot);
     const probe = window.awcStartup = {
       selector, hosts, shadows, shadowNodes: shadows.map(shadow => shadow.querySelector('[c-id]')),
@@ -137,11 +137,11 @@ try {
     hosts: true, shadows: true, angular: true, sampled: true, wrongState: 0, motion: [], changes: [],
   }, 'Angular and Stencil must adopt the original DOM with a visible, quiet checked state');
 
-  await page.click('md-checkbox');
+  await page.click('awc-checkbox');
   await page.waitForFunction(() => {
     const p = window.awcStartup;
     return p.trustedInput && p.checkboxTransition &&
-      document.querySelector('md-checkbox').getAttribute('aria-checked') === 'false' &&
+      document.querySelector('awc-checkbox').getAttribute('aria-checked') === 'false' &&
       p.changes.some(change => change.checked === false);
   }, { timeout: 5_000 });
   assert.deepEqual(errors, []);

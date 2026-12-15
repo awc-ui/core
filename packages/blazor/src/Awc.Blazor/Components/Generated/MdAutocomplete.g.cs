@@ -3,7 +3,7 @@
 namespace Awc.Blazor.Components;
 
 /// <summary>
-/// <c>md-autocomplete</c> — Material Design 3 combobox: a text field that filters
+/// <c>awc-autocomplete</c> — Material Design 3 combobox: a text field that filters
 /// a dropdown listbox **as you type in the input** (no separate search row),
 /// with single or multiple (chips) selection.
 /// </summary>
@@ -54,7 +54,7 @@ public sealed partial class MdAutocomplete : global::Awc.Blazor.Components.MdInp
     [global::Microsoft.AspNetCore.Components.Parameter] public bool Disabled { get; set; }
 
     /// <summary>
-    /// Caret glyph; rotates 180° when open (matches md-select). Slot
+    /// Caret glyph; rotates 180° when open (matches awc-select). Slot
     /// <c>dropdown-icon</c> overrides it.
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string DropdownIcon { get; set; } = "arrow_drop_down";
@@ -104,7 +104,7 @@ public sealed partial class MdAutocomplete : global::Awc.Blazor.Components.MdInp
     /// <summary>
     /// Always occupy the supporting-text line, even when there is no message, so a
     /// validation error does not push the content below it down. Forwarded to the
-    /// embedded md-text-field. See that component for why it is opt-in.
+    /// embedded awc-text-field. See that component for why it is opt-in.
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool ReserveSupportingSpace { get; set; }
 
@@ -148,9 +148,9 @@ public sealed partial class MdAutocomplete : global::Awc.Blazor.Components.MdInp
     /// <summary>
     /// <para>Fires when this control's validity CHANGES — never on every keystroke, and
     /// never for a re-publish that lands on the same state.</para>
-    /// <para><c>composed: false</c> is deliberate. Composites like md-select embed an
-    /// md-text-field, and a composed event escapes that inner shadow root, so a
-    /// listener on md-select would receive the inner field's event as well as the
+    /// <para><c>composed: false</c> is deliberate. Composites like awc-select embed an
+    /// awc-text-field, and a composed event escapes that inner shadow root, so a
+    /// listener on awc-select would receive the inner field's event as well as the
     /// host's — two events, different payloads, for one logical control. Keeping
     /// it uncomposed means each component reports only for itself, while
     /// <c>bubbles: true</c> still lets a &lt;form&gt; or app root hear every control.</para>
@@ -162,7 +162,7 @@ public sealed partial class MdAutocomplete : global::Awc.Blazor.Components.MdInp
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
     /// <summary>
-    /// Constraint-validation API, matching md-text-field and the native contract.
+    /// Constraint-validation API, matching awc-text-field and the native contract.
     /// Validity was already published to the form here, but with no public method
     /// a consumer could not ASK this control whether it was valid.
     /// </summary>
@@ -205,7 +205,7 @@ public sealed partial class MdAutocomplete : global::Awc.Blazor.Components.MdInp
     public global::System.Threading.Tasks.Task ShowAsync(global::System.Threading.CancellationToken cancellationToken = default) =>
         CallVoidMethodAsync("showMenu", NoMethodArgs, cancellationToken);
 
-    internal override string InteractiveOnlyTag => "md-autocomplete";
+    internal override string InteractiveOnlyTag => "awc-autocomplete";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json, bool error, string errorText)
     {
@@ -262,7 +262,7 @@ public sealed partial class MdAutocomplete : global::Awc.Blazor.Components.MdInp
     };
 }
 
-/// <summary>The values Core accepts for the property <c>placement</c> of <c>md-autocomplete</c>.</summary>
+/// <summary>The values Core accepts for the property <c>placement</c> of <c>awc-autocomplete</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -281,7 +281,7 @@ public enum MdAutocompletePlacement
     TopStart,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-autocomplete</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-autocomplete</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -294,7 +294,7 @@ public enum MdAutocompleteVariant
     Outlined,
 }
 
-/// <summary>The detail of the Core event <c>mdChange</c> of <c>md-autocomplete</c>.</summary>
+/// <summary>The detail of the Core event <c>mdChange</c> of <c>awc-autocomplete</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -304,7 +304,7 @@ public sealed class MdAutocompleteChangeEventArgs : global::System.EventArgs
     public required string Value { get; init; }
 }
 
-/// <summary>The detail of the Core event <c>mdClear</c> of <c>md-autocomplete</c>.</summary>
+/// <summary>The detail of the Core event <c>mdClear</c> of <c>awc-autocomplete</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -312,7 +312,7 @@ public sealed class MdAutocompleteClearEventArgs : global::System.EventArgs
 {
 }
 
-/// <summary>The detail of the Core event <c>mdClose</c> of <c>md-autocomplete</c>.</summary>
+/// <summary>The detail of the Core event <c>mdClose</c> of <c>awc-autocomplete</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -320,7 +320,7 @@ public sealed class MdAutocompleteCloseEventArgs : global::System.EventArgs
 {
 }
 
-/// <summary>The detail of the Core event <c>mdInput</c> of <c>md-autocomplete</c>.</summary>
+/// <summary>The detail of the Core event <c>mdInput</c> of <c>awc-autocomplete</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -330,7 +330,7 @@ public sealed class MdAutocompleteInputEventArgs : global::System.EventArgs
     public required string Value { get; init; }
 }
 
-/// <summary>The detail of the Core event <c>mdOpen</c> of <c>md-autocomplete</c>.</summary>
+/// <summary>The detail of the Core event <c>mdOpen</c> of <c>awc-autocomplete</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -338,7 +338,7 @@ public sealed class MdAutocompleteOpenEventArgs : global::System.EventArgs
 {
 }
 
-/// <summary>The detail of the Core event <c>mdValidityChange</c> of <c>md-autocomplete</c>.</summary>
+/// <summary>The detail of the Core event <c>mdValidityChange</c> of <c>awc-autocomplete</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

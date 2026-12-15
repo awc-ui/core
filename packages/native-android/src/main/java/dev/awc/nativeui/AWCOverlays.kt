@@ -20,11 +20,11 @@ import java.time.*
     var open by awcState(p["open"]) { p.bool("open") }
     fun close(cancel: Boolean = false) { if(cancel) emit("mdCancel", null); open = false; emit("mdClose", null) }
     LaunchedEffect(open) { if(open) emit("mdOpen", null) }
-    if (LocalAWCPreviewPresentation.current != null && !open && tag in setOf("md-dialog", "md-bottom-sheet", "md-side-sheet", "md-menu", "md-fab-menu")) {
-        OutlinedButton(onClick = { open = true }, enabled = p.enabled()) { Text("Open " + tag.removePrefix("md-").replace('-', ' ')) }
+    if (LocalAWCPreviewPresentation.current != null && !open && tag in setOf("awc-dialog", "awc-bottom-sheet", "awc-side-sheet", "awc-menu", "awc-fab-menu")) {
+        OutlinedButton(onClick = { open = true }, enabled = p.enabled()) { Text("Open " + tag.removePrefix("awc-").replace('-', ' ')) }
     }
     when(tag) {
-        "md-dialog" -> if(open) AWCAlertDialog(
+        "awc-dialog" -> if(open) AWCAlertDialog(
             onDismissRequest = { if(p.bool("scrimDismissible", true)) close(true) },
             title = { Text(p.str("headline")) },
             text = { Column { slot?.invoke("") } },
@@ -33,7 +33,7 @@ import java.time.*
             dismissButton = { TextButton(onClick = { close(true) }) { Text(p.str("cancelLabel").ifBlank { "Cancel" }) } },
             properties = DialogProperties(dismissOnClickOutside = p.bool("scrimDismissible", true), usePlatformDefaultWidth = !p.bool("fullscreen"))
         )
-        "md-bottom-sheet" -> if(open) AWCModalBottomSheet(onDismissRequest = { if(p.bool("scrimDismissible", true)) close(true) }, dragHandle = if(p.bool("showDragHandle", true)) ({ BottomSheetDefaults.DragHandle() }) else null) {
+        "awc-bottom-sheet" -> if(open) AWCModalBottomSheet(onDismissRequest = { if(p.bool("scrimDismissible", true)) close(true) }, dragHandle = if(p.bool("showDragHandle", true)) ({ BottomSheetDefaults.DragHandle() }) else null) {
             Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text(p.str("headline"), style = MaterialTheme.typography.headlineSmall)
                 if(p.bool("topDivider")) HorizontalDivider()
@@ -44,7 +44,7 @@ import java.time.*
                 Spacer(Modifier.height(16.dp))
             }
         }
-        "md-side-sheet" -> if(open) AWCDialog(onDismissRequest = { if(p.bool("scrimDismissible", true)) close(true) }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        "awc-side-sheet" -> if(open) AWCDialog(onDismissRequest = { if(p.bool("scrimDismissible", true)) close(true) }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
             Box(Modifier.fillMaxSize(), contentAlignment = if(p.str("side") == "start") Alignment.CenterStart else Alignment.CenterEnd) {
                 Surface(Modifier.fillMaxHeight().fillMaxWidth(.85f), tonalElevation = 4.dp) {
                     Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -58,18 +58,18 @@ import java.time.*
                 }
             }
         }
-        "md-menu", "md-fab-menu" -> {
+        "awc-menu", "awc-fab-menu" -> {
             slot?.invoke("anchor")
             AWCDropdownMenu(expanded = open, onDismissRequest = { close() }) {
-                if(tag == "md-fab-menu" && p.str("menuLabel").isNotEmpty()) Text(p.str("menuLabel"), Modifier.padding(12.dp))
+                if(tag == "awc-fab-menu" && p.str("menuLabel").isNotEmpty()) Text(p.str("menuLabel"), Modifier.padding(12.dp))
                 slot?.invoke("")
             }
         }
-        "md-tooltip" -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        "awc-tooltip" -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Box(Modifier.clickable(enabled = p.enabled()) { open = !open; emit(if(open) "mdOpen" else "mdClose", null) }) { slot?.invoke("") }
             if(open && p.enabled()) Surface(color = MaterialTheme.colorScheme.inverseSurface, contentColor = MaterialTheme.colorScheme.inverseOnSurface, shape = MaterialTheme.shapes.small) { Column(Modifier.padding(12.dp)) { if(p.str("subhead").isNotEmpty()) Text(p.str("subhead"), style = MaterialTheme.typography.titleSmall); Text(p.str("text")); slot?.invoke("actions") } }
         }
-        "md-snackbar" -> {
+        "awc-snackbar" -> {
             if(open) Snackbar(action = if(p.str("action").isNotBlank()) ({ TextButton(onClick = { emit("mdAction", null) }) { Text(p.str("action")) } }) else null, dismissAction = if(p.bool("closeable")) ({ IconButton(onClick = { close() }) { Glyph("close", p.str("dismissLabel", "Dismiss")) } }) else null, actionOnNewLine = p.bool("stacked")) { Text(p.str("message")); slot?.invoke("") }
             LaunchedEffect(open, p["autoHideDuration"]) { if(open && p.bool("autoHide", true)) { delay(p.num("autoHideDuration", 5000f).toLong().coerceAtLeast(100)); close() } }
         }
@@ -79,16 +79,16 @@ import java.time.*
 @Composable internal fun PickerComponent(tag: String, p: Props, emit: EventSink) {
     var open by awcState(p["open"]) { p.bool("open") }
     var value by awcState(p["value"]) { p.str("value") }
-    fun openPicker() { open = true; emit(if(tag == "md-color-picker") "mdOpenChange" else "mdOpen", if(tag == "md-color-picker") mapOf("open" to true) else null) }
-    fun closePicker(cancel: Boolean = false) { if(cancel) emit("mdCancel", null); open = false; emit(if(tag == "md-color-picker") "mdOpenChange" else "mdClose", if(tag == "md-color-picker") mapOf("open" to false) else null) }
+    fun openPicker() { open = true; emit(if(tag == "awc-color-picker") "mdOpenChange" else "mdOpen", if(tag == "awc-color-picker") mapOf("open" to true) else null) }
+    fun closePicker(cancel: Boolean = false) { if(cancel) emit("mdCancel", null); open = false; emit(if(tag == "awc-color-picker") "mdOpenChange" else "mdClose", if(tag == "awc-color-picker") mapOf("open" to false) else null) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        if(!p.bool("hideTrigger")) OutlinedButton(onClick = ::openPicker, enabled = p.enabled()) { Glyph(when(tag) { "md-date-picker" -> "calendar_today"; "md-time-picker" -> "schedule"; else -> "palette" }); Spacer(Modifier.width(8.dp)); Text(value.ifBlank { p.label(if(tag == "md-date-picker") "Choose date" else if(tag == "md-time-picker") "Choose time" else "Choose color") }) }
+        if(!p.bool("hideTrigger")) OutlinedButton(onClick = ::openPicker, enabled = p.enabled()) { Glyph(when(tag) { "awc-date-picker" -> "calendar_today"; "awc-time-picker" -> "schedule"; else -> "palette" }); Spacer(Modifier.width(8.dp)); Text(value.ifBlank { p.label(if(tag == "awc-date-picker") "Choose date" else if(tag == "awc-time-picker") "Choose time" else "Choose color") }) }
         if(p.str("supportingText").isNotEmpty()) Text(p.str("supportingText"), style = MaterialTheme.typography.bodySmall)
         if(p.bool("error")) Text(p.str("errorText"), color = MaterialTheme.colorScheme.error)
     }
     if(!open || !p.enabled()) return
     when(tag) {
-        "md-date-picker" -> {
+        "awc-date-picker" -> {
             val initial = runCatching { LocalDate.parse(value).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli() }.getOrNull()
             val min = runCatching { LocalDate.parse(p.str("min")) }.getOrNull()
             val max = runCatching { LocalDate.parse(p.str("max")) }.getOrNull()
@@ -99,7 +99,7 @@ import java.time.*
                 state.selectedDateMillis?.let { millis -> value = Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate().toString(); val detail = mapOf("value" to value, "date" to value); emit("mdSelected", detail); emit("mdChange", detail) }; closePicker()
             }, enabled = state.selectedDateMillis != null) { Text(p.str("okLabel").ifBlank { "OK" }) } }, dismissButton = { TextButton(onClick = { closePicker(true) }) { Text(p.str("cancelLabel").ifBlank { "Cancel" }) } }) { DatePicker(state) }
         }
-        "md-time-picker" -> {
+        "awc-time-picker" -> {
             val time = runCatching { LocalTime.parse(value) }.getOrDefault(LocalTime.of(12, 0))
             val state = rememberTimePickerState(time.hour, time.minute, !p.str("format").startsWith("12"))
             AWCAlertDialog(onDismissRequest = { closePicker(true) }, title = { Text(p.str("headline", "Select time")) }, text = { TimePicker(state) }, confirmButton = { TextButton(onClick = {
@@ -110,7 +110,7 @@ import java.time.*
                 if(valid) { value = "%02d:%02d".format(candidate.hour, candidate.minute); val date = LocalDate.now().atTime(candidate).atZone(ZoneId.systemDefault()).toInstant().toString(); val detail = mapOf("value" to value, "iso" to "$value:00", "isoDateTime" to date, "date" to date, "hours" to candidate.hour, "minutes" to candidate.minute, "period" to if(candidate.hour >= 12) "PM" else "AM"); emit("mdInput", detail); emit("mdChange", detail); closePicker() }
             }) { Text(p.str("okLabel").ifBlank { "OK" }) } }, dismissButton = { TextButton(onClick = { closePicker(true) }) { Text(p.str("cancelLabel").ifBlank { "Cancel" }) } })
         }
-        "md-color-picker" -> {
+        "awc-color-picker" -> {
             var color by remember(value) { mutableStateOf(awcColor(value, Color(0xff6750a4))) }
             fun hex(c: Color): String {
                 val r = (c.red * 255).toInt(); val g = (c.green * 255).toInt(); val b = (c.blue * 255).toInt()

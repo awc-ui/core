@@ -24,7 +24,7 @@ let storageWarned = false;
 let pendingSection = null;
 const paint = () => new Promise(resolve => requestAnimationFrame(() => resolve()));
 async function ready(host) {
-  const elements = [...host.querySelectorAll('*')].filter(el => el.localName.startsWith('md-'));
+  const elements = [...host.querySelectorAll('*')].filter(el => el.localName.startsWith('awc-'));
   await Promise.all(elements.map(async el => {
     await customElements.whenDefined(el.localName);
     await el.componentOnReady?.();
@@ -32,7 +32,7 @@ async function ready(host) {
 }
 async function notify(message) {
   const toast = $('#toast');
-  await customElements.whenDefined('md-snackbar');
+  await customElements.whenDefined('awc-snackbar');
   await toast.componentOnReady?.();
   await toast.show(message);
 }
@@ -60,7 +60,7 @@ state.profile = identity.profile;
 const preferences = initPreferences({ notify });
 const app = $('#app');
 app.innerHTML = views.shell(state.profile);
-$('#overlays').innerHTML = `<md-dialog id="travel-dialog" class="stay-dialog" headline="Your stay"><div class="stay-dialog-content" id="travel-dialog-content"></div><div slot="actions" id="travel-dialog-actions"></div></md-dialog>`;
+$('#overlays').innerHTML = `<awc-dialog id="travel-dialog" class="stay-dialog" headline="Your stay"><div class="stay-dialog-content" id="travel-dialog-content"></div><div slot="actions" id="travel-dialog-actions"></div></awc-dialog>`;
 const dialog = $('#travel-dialog');
 
 function go(page = '', id = '') {
@@ -163,7 +163,7 @@ function saveStay(id) {
   for (const button of document.querySelectorAll(`[data-action="save"][data-id="${id}"]`)) {
     button.selected = saved;
     button.setAttribute('aria-label', `${saved ? 'Unsave' : 'Save'} ${property.name}`);
-    const tooltip = button.closest('md-tooltip'); if (tooltip) tooltip.text = saved ? 'Remove saved stay' : 'Save this stay';
+    const tooltip = button.closest('awc-tooltip'); if (tooltip) tooltip.text = saved ? 'Remove saved stay' : 'Save this stay';
   }
   updateHeader();
   if (currentRoute.page === 'saved') render({ scroll: false });
@@ -176,15 +176,15 @@ async function openDialog(title, body, actions) {
   await ready($('#overlays'));
   await dialog.show();
 }
-const closeAction = (text = 'Close') => `<md-button variant="text" data-action="close-dialog">${text}</md-button>`;
+const closeAction = (text = 'Close') => `<awc-button variant="text" data-action="close-dialog">${text}</awc-button>`;
 function guestFields(search) {
-  return `<div class="guest-fields"><md-number-field id="travel-adults" label="Adults" supporting-text="Ages 18+ · one adult per room" variant="outlined" min="1" max="8" value="${views.escape(search.adults)}"></md-number-field><md-number-field id="travel-children" label="Children" supporting-text="Ages 0–17" variant="outlined" min="0" max="6" value="${views.escape(search.children)}"></md-number-field><md-number-field id="travel-rooms" label="Rooms / units" supporting-text="Up to 4 per reservation" variant="outlined" min="1" max="4" value="${views.escape(search.rooms)}"></md-number-field></div><p id="travel-error" class="form-error" role="alert" hidden></p>`;
+  return `<div class="guest-fields"><awc-number-field id="travel-adults" label="Adults" supporting-text="Ages 18+ · one adult per room" variant="outlined" min="1" max="8" value="${views.escape(search.adults)}"></awc-number-field><awc-number-field id="travel-children" label="Children" supporting-text="Ages 0–17" variant="outlined" min="0" max="6" value="${views.escape(search.children)}"></awc-number-field><awc-number-field id="travel-rooms" label="Rooms / units" supporting-text="Up to 4 per reservation" variant="outlined" min="1" max="4" value="${views.escape(search.rooms)}"></awc-number-field></div><p id="travel-error" class="form-error" role="alert" hidden></p>`;
 }
 async function openTravel(includeDates = false) {
   dialogContext = { kind: 'travel', includeDates };
   const search = searchFields();
-  const dates = includeDates ? `<div class="dialog-dates"><md-date-picker id="travel-in" label="Check-in" variant="docked" locale="en-GB" supporting-text=" " min="${new Date().toISOString().slice(0,10)}" value="${views.escape(search.checkIn)}" commit-on-select></md-date-picker><md-date-picker id="travel-out" label="Check-out" variant="docked" locale="en-GB" supporting-text=" " min="${views.escape(search.checkIn)}" value="${views.escape(search.checkOut)}" commit-on-select></md-date-picker></div>` : '';
-  await openDialog(includeDates ? 'A little time for away' : "Who's coming along?", `<p>Make room for your kind of getaway.</p>${dates}${guestFields(search)}`, `${closeAction('Cancel')}<md-button data-action="apply-travel">Apply</md-button>`);
+  const dates = includeDates ? `<div class="dialog-dates"><awc-date-picker id="travel-in" label="Check-in" variant="docked" locale="en-GB" supporting-text=" " min="${new Date().toISOString().slice(0,10)}" value="${views.escape(search.checkIn)}" commit-on-select></awc-date-picker><awc-date-picker id="travel-out" label="Check-out" variant="docked" locale="en-GB" supporting-text=" " min="${views.escape(search.checkIn)}" value="${views.escape(search.checkOut)}" commit-on-select></awc-date-picker></div>` : '';
+  await openDialog(includeDates ? 'A little time for away' : "Who's coming along?", `<p>Make room for your kind of getaway.</p>${dates}${guestFields(search)}`, `${closeAction('Cancel')}<awc-button data-action="apply-travel">Apply</awc-button>`);
 }
 async function applyTravel() {
   const next = { ...searchFields(), adults: Number($('#travel-adults').value), children: Number($('#travel-children').value), rooms: Number($('#travel-rooms').value) };
@@ -213,7 +213,7 @@ async function action(element) {
     case 'preferences': await preferences.open(); break;
     case 'login': case 'signup': await identity.open(name); break;
     case 'profile':
-      await openDialog('Your Roam account', `<p>Welcome, ${views.escape(state.profile?.name)}.</p><p>${views.escape(state.profile?.email)}</p><p class="small-note">This is a local demo profile verified with the sample MFA code. No real account has been created.</p>`, `${closeAction()}<md-button variant="outlined" data-action="signout">Sign out</md-button>`); break;
+      await openDialog('Your Roam account', `<p>Welcome, ${views.escape(state.profile?.name)}.</p><p>${views.escape(state.profile?.email)}</p><p class="small-note">This is a local demo profile verified with the sample MFA code. No real account has been created.</p>`, `${closeAction()}<awc-button variant="outlined" data-action="signout">Sign out</awc-button>`); break;
     case 'signout': await dialog.close(); await identity.signOut(); break;
     case 'help': await openDialog('A little about Roam', '<p>Roam is an interactive travel booking showcase built with AWC UI.</p><p>Explore nine fictional stays in Portugal, save a wishlist, and try the reservation flow. Prices, reviews, availability and the €2 per adult/night demo tax are sample data.</p><p>Your wishlist and preferences stay in this browser. Guest details and reservations stay in this tab’s session. No real rooms are reserved, payments taken, or messages sent.</p>', closeAction()); break;
     case 'browse': state.search.destination = ''; state.filters = filterDefaults(); saveSearch(); go('search'); break;
@@ -245,7 +245,7 @@ async function action(element) {
     case 'cancel-booking': {
       const b = state.bookings.find(item => item.id === id); if (!b) break;
       dialogContext = { kind: 'cancel', id };
-      await openDialog('Cancel this reservation?', `<p>Your demo stay at <strong>${views.escape(b.propertyName)}</strong> will be cancelled.</p><p>There is no cancellation charge. You can explore another stay whenever you’re ready.</p><p id="travel-error" class="form-error" role="alert" hidden></p>`, `${closeAction('Keep reservation')}<md-button data-action="cancel-confirmed">Cancel reservation</md-button>`); break;
+      await openDialog('Cancel this reservation?', `<p>Your demo stay at <strong>${views.escape(b.propertyName)}</strong> will be cancelled.</p><p>There is no cancellation charge. You can explore another stay whenever you’re ready.</p><p id="travel-error" class="form-error" role="alert" hidden></p>`, `${closeAction('Keep reservation')}<awc-button data-action="cancel-confirmed">Cancel reservation</awc-button>`); break;
     }
     case 'cancel-confirmed':
       await busy(element, async () => {
@@ -311,7 +311,7 @@ document.addEventListener('submit', async event => {
         draft.guest = guest; draft.step = 1; await render();
       } catch (error) {
         showError('booking-error', error.message);
-        for (const field of form.querySelectorAll('md-text-field')) { if (!await field.checkValidity()) { await field.setFocus(); break; } }
+        for (const field of form.querySelectorAll('awc-text-field')) { if (!await field.checkValidity()) { await field.setFocus(); break; } }
       }
     } else if (form.id === 'confirm-form') {
       if (!$('#demo-consent').checked) { showError('booking-error', 'Please acknowledge that this is a demo reservation.'); await $('#demo-consent').reportValidity(); return; }

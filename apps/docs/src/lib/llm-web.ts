@@ -10,10 +10,10 @@ import mainLlmRaw from "../../../../main-llm.md?raw";
  */
 export const mainLlmWeb = mainLlmRaw
   .replace(
-    /(?:\.\/)?packages\/core\/src\/components\/md-([a-z0-9-]+)\/readme\.md/g,
+    /(?:\.\/)?packages\/core\/src\/components\/awc-([a-z0-9-]+)\/readme\.md/g,
     "https://awc-ui.dev/components/$1/readme.md",
   )
   .replace(
     /(?:\.\/)?packages\/core\/src\/components\/<tag>\/readme\.md/g,
-    "https://awc-ui.dev/components/<tag-without-md-prefix>/readme.md",
+    "https://awc-ui.dev/components/<tag-without-awc-prefix>/readme.md",
   );

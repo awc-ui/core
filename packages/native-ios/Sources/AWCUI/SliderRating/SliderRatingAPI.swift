@@ -1,7 +1,7 @@
 import SwiftUI
 
-// Public native API of md-slider and md-rating: typed hook appearances (the `--md-slider-*` / `--md-rating-*` custom
-// properties, inherited like CSS — nearer values win, the host's own inline `style` wins over all) and md-rating's
+// Public native API of awc-slider and awc-rating: typed hook appearances (the `--md-slider-*` / `--md-rating-*` custom
+// properties, inherited like CSS — nearer values win, the host's own inline `style` wins over all) and awc-rating's
 // method controller.
 
 // MARK: - Slider
@@ -77,7 +77,7 @@ public struct AWCRatingAppearance: Equatable, Sendable {
     var hooks: [String: String] { Dictionary(uniqueKeysWithValues: css.map { ("--md-rating-\($0.key)", $0.value) }) }
 }
 
-/// md-rating's method: `focusRating()` moves keyboard focus to the rating (the source focuses its radiogroup host).
+/// awc-rating's method: `focusRating()` moves keyboard focus to the rating (the source focuses its radiogroup host).
 @MainActor @Observable public final class AWCRatingController {
     @ObservationIgnored var focus: (() -> Void)?
     /// The source's `getLabel` property: the value's text for the value label and the accessible value (nil: "N Stars").
@@ -104,9 +104,9 @@ private struct AWCSRAppearanceModifier<V: Equatable>: ViewModifier {
     func body(content: Content) -> some View { content.environment(keyPath, merge(env[keyPath: keyPath])) }
 }
 public extension View {
-    /// Applies md-slider hook values to descendant sliders (inherited; nearer values win).
+    /// Applies awc-slider hook values to descendant sliders (inherited; nearer values win).
     func awcSliderAppearance(_ value: AWCSliderAppearance) -> some View { modifier(AWCSRAppearanceModifier(keyPath: \.awcSliderAppearance) { $0.merging(value) }) }
-    /// Applies md-rating hook values to descendant ratings (inherited; nearer values win).
+    /// Applies awc-rating hook values to descendant ratings (inherited; nearer values win).
     func awcRatingAppearance(_ value: AWCRatingAppearance) -> some View { modifier(AWCSRAppearanceModifier(keyPath: \.awcRatingAppearance) { $0.merging(value) }) }
     /// Binds `focusRating()` of the rating element below.
     func awcRatingController(_ controller: AWCRatingController) -> some View { environment(\.awcRatingController, controller) }

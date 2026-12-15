@@ -1,9 +1,9 @@
 {
-  "tag": "md-menu-item-group",
+  "tag": "awc-menu-item-group",
   "title": "Menu Item Group",
   "slug": "menu-item-group",
   "category": "Navigation",
-  "subComponentOf": "md-menu",
+  "subComponentOf": "awc-menu",
   "storyId": null,
   "props": [
     {

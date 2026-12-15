@@ -2,7 +2,7 @@
 #nullable enable
 namespace Awc.Blazor.Components;
 
-/// <summary><c>md-checkbox</c> — Material Design 3 checkbox (with tri-state / indeterminate).</summary>
+/// <summary><c>awc-checkbox</c> — Material Design 3 checkbox (with tri-state / indeterminate).</summary>
 public sealed partial class MdCheckbox : global::Awc.Blazor.Components.MdInputBase<bool>
 {
     /// <summary>
@@ -23,7 +23,7 @@ public sealed partial class MdCheckbox : global::Awc.Blazor.Components.MdInputBa
     /// <para>A checkbox previously had nowhere to put a message, so a failed <c>required</c>
     /// could only surface as the browser's own validation balloon — visually
     /// unrelated to the field, and gone the moment you click away. This gives it
-    /// the same inline supporting line md-text-field has.</para>
+    /// the same inline supporting line awc-text-field has.</para>
     /// <para>The host is a fixed-size touch target, so the line is positioned OUT of
     /// that box rather than laid out inside it; see the CSS for why that cannot
     /// simply be a flex child.</para>
@@ -47,7 +47,7 @@ public sealed partial class MdCheckbox : global::Awc.Blazor.Components.MdInputBa
 
     /// <summary>
     /// <para>Localized constraint-validation message shown when <c>required</c> is unmet.</para>
-    /// <para>A prop rather than a hardcoded string, matching md-time-picker's
+    /// <para>A prop rather than a hardcoded string, matching awc-time-picker's
     /// <c>value-missing-label</c>: components stay i18n-engine-agnostic and the
     /// consumer localizes through its own dictionary. Native inputs get their
     /// message from the browser's locale for free; a form-associated custom
@@ -62,9 +62,9 @@ public sealed partial class MdCheckbox : global::Awc.Blazor.Components.MdInputBa
     /// <summary>
     /// <para>Fires when this control's validity CHANGES — never on every keystroke, and
     /// never for a re-publish that lands on the same state.</para>
-    /// <para><c>composed: false</c> is deliberate. Composites like md-select embed an
-    /// md-text-field, and a composed event escapes that inner shadow root, so a
-    /// listener on md-select would receive the inner field's event as well as the
+    /// <para><c>composed: false</c> is deliberate. Composites like awc-select embed an
+    /// awc-text-field, and a composed event escapes that inner shadow root, so a
+    /// listener on awc-select would receive the inner field's event as well as the
     /// host's — two events, different payloads, for one logical control. Keeping
     /// it uncomposed means each component reports only for itself, while
     /// <c>bubbles: true</c> still lets a &lt;form&gt; or app root hear every control.</para>
@@ -113,7 +113,7 @@ public sealed partial class MdCheckbox : global::Awc.Blazor.Components.MdInputBa
     }
 }
 
-/// <summary>The detail of the Core event <c>mdChange</c> of <c>md-checkbox</c>.</summary>
+/// <summary>The detail of the Core event <c>mdChange</c> of <c>awc-checkbox</c>.</summary>
 public sealed class MdCheckboxChangeEventArgs : global::System.EventArgs
 {
     /// <summary>The <c>checked</c> member of the <c>mdChange</c> event detail.</summary>
@@ -123,7 +123,7 @@ public sealed class MdCheckboxChangeEventArgs : global::System.EventArgs
     public required bool Indeterminate { get; init; }
 }
 
-/// <summary>The detail of the Core event <c>mdValidityChange</c> of <c>md-checkbox</c>.</summary>
+/// <summary>The detail of the Core event <c>mdValidityChange</c> of <c>awc-checkbox</c>.</summary>
 public sealed class MdCheckboxValidityChangeEventArgs : global::System.EventArgs
 {
     /// <summary>The <c>valid</c> member of the <c>mdValidityChange</c> event detail.</summary>

@@ -108,7 +108,7 @@ const byGrade = scale.map((grade) =>
 */}
 <section class="grid-2">
   <Panel>
-    <md-bar-chart
+    <awc-bar-chart
       {...props({ series: [{ label: t('kpi.ead'), data: sectors.map((s) => s.ead) }] })}
       data-chart={chartConfig({
         xAxis: { data: sectors.map((s) => t(s.nameKey)) },
@@ -124,11 +124,11 @@ const byGrade = scale.map((grade) =>
       axis-ticks
       height="320px"
       label={t('kpi.ead')}
-      subtitle={t('table.sector')}></md-bar-chart>
+      subtitle={t('table.sector')}></awc-bar-chart>
   </Panel>
 
   <Panel>
-    <md-bar-chart
+    <awc-bar-chart
       {...props({ series: [{ label: t('kpi.ead'), data: byGrade }] })}
       data-chart={chartConfig({
         xAxis: { data: scale.map((g) => t(`rating.${g.label}`)) },
@@ -140,12 +140,12 @@ const byGrade = scale.map((grade) =>
       axis-ticks
       height="320px"
       label={t('screen.ratings.title')}
-      subtitle={t('screen.ratings.subtitle')}></md-bar-chart>
+      subtitle={t('screen.ratings.subtitle')}></awc-bar-chart>
   </Panel>
 </section>
 
 <Panel>
-  <md-area-chart
+  <awc-area-chart
     {...props({
       series: [
         { label: t('ratingBand.investment'), data: quarters.map((q) => q.byBand.investment) },
@@ -169,7 +169,7 @@ const byGrade = scale.map((grade) =>
     summary={t('chart.summary.area', {
       label: `${t('kpi.ead')} · ${t('table.band')}`,
       count: 3,
-    })}></md-area-chart>
+    })}></awc-area-chart>
 </Panel>
 
 {/*

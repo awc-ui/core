@@ -37,16 +37,16 @@ import { ProposalBuilderComponent } from './proposal-builder.component';
  *
  * Three panels, in the order an advisor works in them:
  *
- *   1. THE BUILDER — `md-stepper` driving a four-step advice document. It
+ *   1. THE BUILDER — `awc-stepper` driving a four-step advice document. It
  *      lives in `proposal-builder.component.ts`, which carries the reasoning
  *      for every control choice and for why the stepper is NOT inside a
  *      dialog.
  *   2. THE BOOK — every proposal the fixture holds, filtered through the
- *      kit's selector, sorted and paged here, in `md-table-container` wrapping
- *      `md-table` with the toolbar in `top` and the pagination in `bottom`
+ *      kit's selector, sorted and paged here, in `awc-table-container` wrapping
+ *      `awc-table` with the toolbar in `top` and the pagination in `bottom`
  *      (§7.1). Clicking a row picks it up in panel 3.
  *   3. THE TRAIL — the five stages that proposal has moved through, as a
- *      read-only `md-stepper` whose step states come from the kit's
+ *      read-only `awc-stepper` whose step states come from the kit's
  *      `stepState` map, never from a ternary here.
  *
  * WHERE THE SORTING LIVES, AND WHY IT IS HERE. Every other list selector takes
@@ -135,7 +135,7 @@ const DEFAULT_ROWS_PER_PAGE = 5;
 /**
  * One proposal's five stages, read-only.
  *
- * The fixture's `StepState` and `md-step`'s own four states are not the same
+ * The fixture's `StepState` and `awc-step`'s own four states are not the same
  * four — a `current` stage is the component's `active` and a `blocked` one is
  * its `error` — so the mapping goes through the kit's `stepState` and never
  * through a ternary here.
@@ -173,11 +173,11 @@ const DEFAULT_ROWS_PER_PAGE = 5;
         [title]="t('wealth.proposal.trail.title')"
         [subtitle]="t('wealth.proposal.trail.hint')"
       >
-        <md-chip awcChip actions kind="proposalStatus" [value]="p.status"></md-chip>
+        <awc-chip awcChip actions kind="proposalStatus" [value]="p.status"></awc-chip>
 
         <div class="stack">
           @for (id of [p.id]; track id) {
-            <md-stepper
+            <awc-stepper
               [attr.active]="p.currentStepIndex"
               nav="false"
               readonly
@@ -191,22 +191,22 @@ const DEFAULT_ROWS_PER_PAGE = 5;
               [attr.optional-word]="t('wealth.proposal.stepper.optional')"
             >
               @for (step of p.steps; track step.id) {
-                <md-step
+                <awc-step
                   [attr.label]="t(step.nameKey)"
                   [attr.description]="t(step.stateKey)"
                   [attr.completed]="stepStates[step.state] === 'complete' ? '' : null"
                   [attr.error]="stepStates[step.state] === 'error' ? '' : null"
                   [attr.error-text]="stepStates[step.state] === 'error' ? t(step.stateKey) : ''"
-                ></md-step>
+                ></awc-step>
               }
-            </md-stepper>
+            </awc-stepper>
           }
 
           <dl class="dl">
             <div awcFact [label]="t('wealth.table.id')">{{ p.id }}</div>
             <div awcFact [label]="t('wealth.table.household')">{{ p.householdName }}</div>
             <div awcFact [label]="t('wealth.table.type')">
-              <md-chip awcChip kind="proposalType" [value]="p.type"></md-chip>
+              <awc-chip awcChip kind="proposalType" [value]="p.type"></awc-chip>
             </div>
             <div awcFact [label]="t('wealth.table.estimatedValue')">
               <span awcMoney [value]="p.estimatedValue"></span>
@@ -287,7 +287,7 @@ export class ReviewTrailComponent extends ShowcaseComponent {
         out of the tab order and take the explanation with it. The tooltip
         wraps its trigger; it never points at one by id (§7.1).
       -->
-      <md-tooltip
+      <awc-tooltip
         actions
         [attr.text]="
           filtersActive
@@ -296,7 +296,7 @@ export class ReviewTrailComponent extends ShowcaseComponent {
         "
         position="bottom"
       >
-        <md-button
+        <awc-button
           variant="text"
           size="sm"
           icon="filter_alt_off"
@@ -304,15 +304,15 @@ export class ReviewTrailComponent extends ShowcaseComponent {
           (mdClick)="clearFilters()"
         >
           {{ t('wealth.action.clearFilters') }}
-        </md-button>
-      </md-tooltip>
+        </awc-button>
+      </awc-tooltip>
 
       <section class="kpi-grid">
         <awc-kpi-tile [label]="t('wealth.kpi.openProposals')" [hasFoot]="true">
           <ng-container ngProjectAs="[value]">{{ open.length }}</ng-container>
           <ng-container ngProjectAs="[hint]">{{ t('wealth.kpi.proposals') }}</ng-container>
           <ng-container ngProjectAs="[trailing]">
-            <md-chip awcCount [value]="everyProposal.length"></md-chip>
+            <awc-chip awcCount [value]="everyProposal.length"></awc-chip>
           </ng-container>
         </awc-kpi-tile>
         <awc-kpi-tile [label]="t('wealth.table.estimatedValue')" [hasFoot]="true">
@@ -341,24 +341,24 @@ export class ReviewTrailComponent extends ShowcaseComponent {
         [title]="t('wealth.proposal.table.title')"
         [subtitle]="t('wealth.proposal.table.hint')"
       >
-        <md-chip awcCount actions [value]="rows.length"></md-chip>
+        <awc-chip awcCount actions [value]="rows.length"></awc-chip>
 
         <div class="table-host">
           <!--
-            md-table-container WRAPS md-table — the toolbar goes in its top
+            awc-table-container WRAPS awc-table — the toolbar goes in its top
             slot and the pagination in its bottom slot, both OUTSIDE the
             scroll region, and neither ever goes inside the table (§7.1). The
             container is also what arms the table's row motion for a page
             change, which is why the pagination is slotted here rather than
             placed beside the container.
           -->
-          <md-table-container variant="outlined" max-height="60vh">
-            <md-table-toolbar
+          <awc-table-container variant="outlined" max-height="60vh">
+            <awc-table-toolbar
               slot="top"
               [attr.headline]="t('wealth.proposal.table.title')"
               [attr.supporting-text]="t('wealth.proposal.table.hint')"
             >
-              <md-select
+              <awc-select
                 slot="actions"
                 variant="outlined"
                 density="-2"
@@ -371,29 +371,29 @@ export class ReviewTrailComponent extends ShowcaseComponent {
                 (mdChange)="onStatus($event)"
               >
                 @for (option of statusFilters; track option) {
-                  <md-select-option
+                  <awc-select-option
                     [attr.value]="option"
                     [attr.label]="t('wealth.proposalStatus.' + option)"
-                  ></md-select-option>
+                  ></awc-select-option>
                 }
-              </md-select>
-            </md-table-toolbar>
+              </awc-select>
+            </awc-table-toolbar>
 
             <!--
               THE FACET SET IS A SECOND top CHILD, not one more thing in the
-              toolbar's actions slot: md-table-toolbar is a single non-wrapping
+              toolbar's actions slot: awc-table-toolbar is a single non-wrapping
               flex row, and four chips in there truncate (measured — see the
               React source). The container's top part is a flex COLUMN, so this
               stacks under the toolbar, stays outside the scroll viewport with
               it, and wraps on its own line when the panel is narrow.
 
-              role="group" + aria-label is md-chip's own Filter-sets contract:
+              role="group" + aria-label is awc-chip's own Filter-sets contract:
               four chips are a set, and a set needs a name. The chips stay
               non-removable so each host keeps role="button" + aria-pressed.
 
               ONE delegated listener for the whole set: mdSelect bubbles and is
               composed, and a composed event retargets to the shadow HOST — so
-              event.target is the md-chip and its data-facet can be read
+              event.target is the awc-chip and its data-facet can be read
               straight off it. The chip has already flipped its own selected by
               the time this runs; all that is left is to mirror it into state.
             -->
@@ -405,17 +405,17 @@ export class ReviewTrailComponent extends ShowcaseComponent {
               (mdSelect)="onFacet($event)"
             >
               @for (facet of facetDefs; track facet.id) {
-                <md-chip
+                <awc-chip
                   [attr.data-facet]="facet.id"
                   variant="filter"
                   appearance="outlined"
                   [attr.label]="t(facet.labelKey)"
                   [attr.selected]="facets[facet.id] ? '' : null"
-                ></md-chip>
+                ></awc-chip>
               }
             </div>
 
-            <md-table
+            <awc-table
               [attr.column-template]="layout.columns"
               [attr.min-width]="layout.minWidth"
               [attr.label]="t('wealth.proposal.table.label')"
@@ -429,52 +429,52 @@ export class ReviewTrailComponent extends ShowcaseComponent {
               (mdSortChange)="onSort($event)"
               (mdRowClick)="onRowClick($event)"
             >
-              <md-table-head>
-                <md-table-row rowgroup="head">
-                  <md-table-cell head scope="col">{{ t('wealth.table.id') }}</md-table-cell>
-                  <md-table-cell head scope="col">
-                    <md-table-sort-label column="householdName">{{
+              <awc-table-head>
+                <awc-table-row rowgroup="head">
+                  <awc-table-cell head scope="col">{{ t('wealth.table.id') }}</awc-table-cell>
+                  <awc-table-cell head scope="col">
+                    <awc-table-sort-label column="householdName">{{
                       t('wealth.table.household')
-                    }}</md-table-sort-label>
-                  </md-table-cell>
-                  <md-table-cell head scope="col">{{ t('wealth.table.type') }}</md-table-cell>
-                  <md-table-cell head scope="col">{{ t('wealth.table.status') }}</md-table-cell>
-                  <md-table-cell head scope="col">{{ t('wealth.table.progress') }}</md-table-cell>
-                  <md-table-cell head scope="col" numeric>
-                    <md-table-sort-label column="estimatedValue" default-order="desc">{{
+                    }}</awc-table-sort-label>
+                  </awc-table-cell>
+                  <awc-table-cell head scope="col">{{ t('wealth.table.type') }}</awc-table-cell>
+                  <awc-table-cell head scope="col">{{ t('wealth.table.status') }}</awc-table-cell>
+                  <awc-table-cell head scope="col">{{ t('wealth.table.progress') }}</awc-table-cell>
+                  <awc-table-cell head scope="col" numeric>
+                    <awc-table-sort-label column="estimatedValue" default-order="desc">{{
                       t('wealth.table.estimatedValue')
-                    }}</md-table-sort-label>
-                  </md-table-cell>
-                  <md-table-cell head scope="col">
-                    <md-table-sort-label column="createdDate" default-order="desc">{{
+                    }}</awc-table-sort-label>
+                  </awc-table-cell>
+                  <awc-table-cell head scope="col">
+                    <awc-table-sort-label column="createdDate" default-order="desc">{{
                       t('wealth.table.created')
-                    }}</md-table-sort-label>
-                  </md-table-cell>
-                  <md-table-cell head scope="col" numeric>
-                    <md-table-sort-label column="daysOpen" default-order="desc">{{
+                    }}</awc-table-sort-label>
+                  </awc-table-cell>
+                  <awc-table-cell head scope="col" numeric>
+                    <awc-table-sort-label column="daysOpen" default-order="desc">{{
                       t('wealth.table.daysOpen')
-                    }}</md-table-sort-label>
-                  </md-table-cell>
-                  <md-table-cell head scope="col">{{ t('wealth.table.advisor') }}</md-table-cell>
-                </md-table-row>
-              </md-table-head>
+                    }}</awc-table-sort-label>
+                  </awc-table-cell>
+                  <awc-table-cell head scope="col">{{ t('wealth.table.advisor') }}</awc-table-cell>
+                </awc-table-row>
+              </awc-table-head>
 
-              <md-table-body>
+              <awc-table-body>
                 @for (proposal of pageRows; track proposal.id) {
-                  <md-table-row
+                  <awc-table-row
                     [attr.value]="proposal.id"
                     clickable
                     [attr.highlight]="proposal.id === selectedId ? '' : null"
                   >
-                    <md-table-cell>{{ proposal.id }}</md-table-cell>
-                    <md-table-cell ellipsis>{{ proposal.householdName }}</md-table-cell>
-                    <md-table-cell>
-                      <md-chip awcChip kind="proposalType" [value]="proposal.type"></md-chip>
-                    </md-table-cell>
-                    <md-table-cell>
-                      <md-chip awcChip kind="proposalStatus" [value]="proposal.status"></md-chip>
-                    </md-table-cell>
-                    <md-table-cell>
+                    <awc-table-cell>{{ proposal.id }}</awc-table-cell>
+                    <awc-table-cell ellipsis>{{ proposal.householdName }}</awc-table-cell>
+                    <awc-table-cell>
+                      <awc-chip awcChip kind="proposalType" [value]="proposal.type"></awc-chip>
+                    </awc-table-cell>
+                    <awc-table-cell>
+                      <awc-chip awcChip kind="proposalStatus" [value]="proposal.status"></awc-chip>
+                    </awc-table-cell>
+                    <awc-table-cell>
                       <!-- Two facts, no arithmetic: how many stages are done,
                            and the name of the one it is sitting in. -->
                       <span class="with-dot">
@@ -494,29 +494,29 @@ export class ReviewTrailComponent extends ShowcaseComponent {
                           }}
                         </span>
                       </span>
-                    </md-table-cell>
-                    <md-table-cell numeric>
+                    </awc-table-cell>
+                    <awc-table-cell numeric>
                       <span awcMoney [value]="proposal.estimatedValue"></span>
-                    </md-table-cell>
-                    <md-table-cell>
+                    </awc-table-cell>
+                    <awc-table-cell>
                       <time awcDate [value]="proposal.createdDate"></time>
-                    </md-table-cell>
-                    <md-table-cell numeric>
+                    </awc-table-cell>
+                    <awc-table-cell numeric>
                       <span awcNum [value]="proposal.daysOpen"></span>
-                    </md-table-cell>
-                    <md-table-cell ellipsis>{{ proposal.advisorName }}</md-table-cell>
-                  </md-table-row>
+                    </awc-table-cell>
+                    <awc-table-cell ellipsis>{{ proposal.advisorName }}</awc-table-cell>
+                  </awc-table-row>
                 }
-              </md-table-body>
+              </awc-table-body>
 
               @if (pageRows.length === 0) {
                 <div slot="empty">
                   <awc-empty-state [message]="t('wealth.empty.proposals')" [hint]="filtersActive" />
                 </div>
               }
-            </md-table>
+            </awc-table>
 
-            <md-table-pagination
+            <awc-table-pagination
               slot="bottom"
               [attr.count]="rows.length"
               [attr.page]="page"
@@ -532,8 +532,8 @@ export class ReviewTrailComponent extends ShowcaseComponent {
               [attr.label-all]="t('wealth.table.all')"
               (mdPageChange)="onPageChange($event)"
               (mdRowsPerPageChange)="onRowsPerPageChange($event)"
-            ></md-table-pagination>
-          </md-table-container>
+            ></awc-table-pagination>
+          </awc-table-container>
         </div>
       </awc-panel>
 
@@ -563,7 +563,7 @@ export class ReviewTrailComponent extends ShowcaseComponent {
           <awc-kpi-skeleton [spark]="false" foot="16px" />
         </section>
 
-        <!-- The builder. One block rather than four step outlines: md-stepper
+        <!-- The builder. One block rather than four step outlines: awc-stepper
              shows one step at a time and the panel is a single surface. -->
         <awc-panel-skeleton height="522px" />
 
@@ -676,7 +676,7 @@ export class ProposalsScreen extends ShowcaseComponent {
   /* -------------------------------------------------------- table events */
 
   /*
-   * `md-table` sorts nothing by itself — `mdSortChange` is a REQUEST and the
+   * `awc-table` sorts nothing by itself — `mdSortChange` is a REQUEST and the
    * rows are ours to reorder. The table has already cycled its own three-state
    * `sort-by` / `sort-order` and pushed them into every sort label by the time
    * this fires, so all that is left is to mirror them into state.
@@ -716,7 +716,7 @@ export class ProposalsScreen extends ShowcaseComponent {
   }
 
   protected onFacet(event: Event): void {
-    const chip = (event.target as HTMLElement | null)?.closest?.('md-chip') as HTMLElement | null;
+    const chip = (event.target as HTMLElement | null)?.closest?.('awc-chip') as HTMLElement | null;
     const id = chip?.dataset['facet'] as FacetId | undefined;
     if (!id) return;
     const { selected } = (event as CustomEvent<{ selected: boolean }>).detail;

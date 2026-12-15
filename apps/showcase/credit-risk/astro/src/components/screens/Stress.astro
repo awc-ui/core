@@ -53,7 +53,7 @@ const initial = scenarios.find((s) => s.id === DEFAULT_SCENARIO) ?? scenarios[0]
       heading is not printed twice. */}
   <section class="grid-2">
     <Panel>
-      <md-bar-chart
+      <awc-bar-chart
         {...props({
           series: scenarios.map((s) => ({
             id: s.id,
@@ -71,11 +71,11 @@ const initial = scenarios.find((s) => s.id === DEFAULT_SCENARIO) ?? scenarios[0]
         axis-ticks
         height="340px"
         label={t('kpi.expectedLoss')}
-        subtitle={t('scenario.compare')}></md-bar-chart>
+        subtitle={t('scenario.compare')}></awc-bar-chart>
     </Panel>
 
     <Panel>
-      <md-bar-chart
+      <awc-bar-chart
         {...props({
           series: scenarios.map((s) => ({
             id: s.id,
@@ -93,7 +93,7 @@ const initial = scenarios.find((s) => s.id === DEFAULT_SCENARIO) ?? scenarios[0]
         axis-ticks
         height="340px"
         label={t('kpi.rwa')}
-        subtitle={t('scenario.compare')}></md-bar-chart>
+        subtitle={t('scenario.compare')}></awc-bar-chart>
     </Panel>
   </section>
 

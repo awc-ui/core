@@ -28,7 +28,7 @@ import { DESTINATIONS, destinationIndex, type Destination } from '../lib/routes'
  * THE FAB is the one on the screen, and the rail is where M3 puts it: at the
  * top, above the destinations, in `slot="fab"` — the only slot it belongs in.
  * The rail drives its `extended` state from its own expansion, so `extended` is
- * never set here. `mdClick` on md-fab is dispatched cancelable but the
+ * never set here. `mdClick` on awc-fab is dispatched cancelable but the
  * component never reads `defaultPrevented` — there is no veto hook — so this
  * listens and routes rather than pretending to intercept. It routes to the
  * exchange screen, a real destination with a real ticket on it, unlike
@@ -40,7 +40,7 @@ import { DESTINATIONS, destinationIndex, type Destination } from '../lib/routes'
   styles: ':host { display: contents; }',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <md-navigation-rail
+    <awc-navigation-rail
       class="shell__rail"
       [attr.label]="t('banking.nav.label')"
       [attr.variant]="shell.railExpanded() ? 'expanded' : 'standard'"
@@ -48,23 +48,23 @@ import { DESTINATIONS, destinationIndex, type Destination } from '../lib/routes'
       label-visibility="all"
       (click)="intercept($event)"
     >
-      <md-fab
+      <awc-fab
         slot="fab"
         icon="currency_exchange"
         [attr.label]="t('banking.action.exchange')"
         (mdClick)="newProposal()"
-      ></md-fab>
+      ></awc-fab>
 
       @for (destination of destinations; track destination.value) {
-        <md-navigation-rail-tab
+        <awc-navigation-rail-tab
           [attr.icon]="destination.icon"
           [attr.label]="t(destination.labelKey)"
           [attr.value]="destination.value"
           [attr.href]="withBase(destination.path)"
           [attr.badge-value]="badgeFor(destination)"
-        ></md-navigation-rail-tab>
+        ></awc-navigation-rail-tab>
       }
-    </md-navigation-rail>
+    </awc-navigation-rail>
   `,
 })
 export class RailComponent extends ShowcaseComponent {
@@ -95,7 +95,7 @@ export class RailComponent extends ShowcaseComponent {
       .composedPath()
       .find(
         (node): node is HTMLElement =>
-          node instanceof HTMLElement && node.tagName === 'MD-NAVIGATION-RAIL-TAB',
+          node instanceof HTMLElement && node.tagName === 'AWC-NAVIGATION-RAIL-TAB',
       );
     const value = tab?.getAttribute('value');
     const destination = DESTINATIONS.find((d) => d.value === value);

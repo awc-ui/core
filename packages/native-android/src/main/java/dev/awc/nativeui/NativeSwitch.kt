@@ -50,7 +50,7 @@ internal fun switchColorHex(value:String?)=value?.takeIf { it.matches(SwitchHex)
 private fun switchLength(value:Double?)=value?.takeIf { it.isFinite() && it>=0 }
 
 /**
- * The twelve public md-switch hooks (`--md-switch-*`). Track width replaces the density-scaled
+ * The twelve public awc-switch hooks (`--md-switch-*`). Track width replaces the density-scaled
  * default; track height is the density base (each rung trims 4 dp, floored at 16); handle size
  * replaces the selected handle (unselected = 2/3, pressed = 7/6 of it). Colours are `#RRGGBB` or
  * `#RRGGBBAA`. Interaction and disabled rules still override the colour hooks where the source does.
@@ -100,7 +100,7 @@ internal val LocalAWCSwitchAppearance=staticCompositionLocalOf { AWCSwitchAppear
 internal val LocalAWCSwitchPartAppearance=staticCompositionLocalOf { AWCSwitchPartAppearance() }
 internal val LocalAWCSelectionReducedMotion=staticCompositionLocalOf<Boolean?> { null }
 internal val LocalAWCSwitchInspector=staticCompositionLocalOf<((AWCSwitchInspection)->Unit)?> { null }
-/** Applies md-switch hook values to descendant switches. */
+/** Applies awc-switch hook values to descendant switches. */
 @Composable fun AWCSwitchAppearanceScope(appearance:AWCSwitchAppearance,content:@Composable ()->Unit)=
     CompositionLocalProvider(LocalAWCSwitchAppearance provides LocalAWCSwitchAppearance.current.merge(appearance.normalized()),content=content)
 /** Applies `::part(...)` styling to descendant switches. */
@@ -112,7 +112,7 @@ internal val LocalAWCSwitchInspector=staticCompositionLocalOf<((AWCSwitchInspect
 @Composable fun AWCSwitchInspectionScope(onSwitch:(AWCSwitchInspection)->Unit,content:@Composable ()->Unit)=
     CompositionLocalProvider(LocalAWCSwitchInspector provides onSwitch,content=content)
 
-/** md-switch render/class logic (md-switch.tsx). */
+/** awc-switch render/class logic (awc-switch.tsx). */
 internal data class SwitchModel(val selected:Boolean,val disabled:Boolean,val softDisabled:Boolean,val icons:Boolean,val showOnlySelectedIcon:Boolean,
                                 val hidden:Boolean,val selectedIcon:String,val unselectedIcon:String) {
     /** `.md-switch--disabled` covers hard and soft disabled. */
@@ -124,7 +124,7 @@ internal data class SwitchModel(val selected:Boolean,val disabled:Boolean,val so
 }
 /** `:hover`, `:focus-visible`, `:active`, `.md-switch--pressed` and the programmatic focus ring. */
 internal data class SwitchStates(val hover:Boolean=false,val focusVisible:Boolean=false,val active:Boolean=false,val pressed:Boolean=false,val focusRing:Boolean=false)
-/** Every value md-switch.css derives, rule by rule in specificity and source order (lengths in dp). */
+/** Every value awc-switch.css derives, rule by rule in specificity and source order (lengths in dp). */
 internal class SwitchStyle(val m:SwitchModel,val a:AWCSwitchAppearance,val parts:AWCSwitchPartAppearance,val tokens:Map<String,String>,val d:Double) {
     fun token(name:String,fallback:String)=awcColor(tokens["--md-sys-color-$name"] ?: fallback,awcColor(fallback,Color.Black))
     private fun mix(c:Color,alpha:Float)=c.copy(alpha=c.alpha*alpha)
@@ -241,7 +241,7 @@ private val SwitchFullShape=AWCCornerShape.uniform(9999.0)
 }
 
 /**
- * md-switch: the source switch (track, handle container with state layer, handle and icon) with
+ * awc-switch: the source switch (track, handle container with state layer, handle and icon) with
  * native pointer, focus and Space handling. mdInput is cancelable through native action scopes;
  * a cancelled toggle reaches [onEvent] only (an associated form keeps its value).
  */
@@ -293,12 +293,12 @@ internal fun NativeSwitch(p:Props,onEvent:EventSink,controlEvent:EventSink,slot:
     /** `toggle()`: cancelable mdInput with the proposed state, then the commit and mdChange. */
     fun toggle() {
         val detail=mapOf("selected" to !selected)
-        val input=AWCActionEvent("mdInput","md-switch",detail,cancelable=true,targetID=target?.id ?: targetID)
+        val input=AWCActionEvent("mdInput","awc-switch",detail,cancelable=true,targetID=target?.id ?: targetID)
         dispatchNativeAction(input,actions,target?.listeners?.invoke().orEmpty())
         if(input.defaultPrevented) { emitRaw("mdInput",detail);return }
         emitControl("mdInput",detail)
         selected=!selected
-        dispatchNativeAction(AWCActionEvent("mdChange","md-switch",detail,cancelable=false,targetID=target?.id ?: targetID),actions,target?.listeners?.invoke().orEmpty())
+        dispatchNativeAction(AWCActionEvent("mdChange","awc-switch",detail,cancelable=false,targetID=target?.id ?: targetID),actions,target?.listeners?.invoke().orEmpty())
         emitControl("mdChange",detail)
     }
     val toggleLatest=rememberUpdatedState { toggle() }

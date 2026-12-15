@@ -19,7 +19,7 @@ public sealed partial class MdButton : global::Awc.Blazor.Components.MdComponent
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public int Density { get; set; }
 
-    /// <summary>Maps the Core property <c>disabled</c> of <c>md-button</c>.</summary>
+    /// <summary>Maps the Core property <c>disabled</c> of <c>awc-button</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool Disabled { get; set; }
 
     /// <summary>
@@ -36,13 +36,13 @@ public sealed partial class MdButton : global::Awc.Blazor.Components.MdComponent
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool FullWidth { get; set; }
 
-    /// <summary>Maps the Core property <c>href</c> of <c>md-button</c>.</summary>
+    /// <summary>Maps the Core property <c>href</c> of <c>awc-button</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string Href { get; set; } = "";
 
-    /// <summary>Maps the Core property <c>icon</c> of <c>md-button</c>.</summary>
+    /// <summary>Maps the Core property <c>icon</c> of <c>awc-button</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string Icon { get; set; } = "";
 
-    /// <summary>Maps the Core property <c>loading</c> of <c>md-button</c>.</summary>
+    /// <summary>Maps the Core property <c>loading</c> of <c>awc-button</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool Loading { get; set; }
 
     /// <summary>
@@ -54,44 +54,44 @@ public sealed partial class MdButton : global::Awc.Blazor.Components.MdComponent
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool MirrorIcon { get; set; }
 
-    /// <summary>Maps the Core property <c>ripple</c> of <c>md-button</c>.</summary>
+    /// <summary>Maps the Core property <c>ripple</c> of <c>awc-button</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool Ripple { get; set; } = true;
 
     /// <summary>
     /// Override the default <c>role="button"</c>. Used by composite widgets such as
-    /// <c>md-date-picker</c> day cells (<c>role="gridcell"</c>). Leave empty for <c>button</c>.
+    /// <c>awc-date-picker</c> day cells (<c>role="gridcell"</c>). Leave empty for <c>button</c>.
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string RoleOverride { get; set; } = "";
 
     /// <summary>Current selected state (toggle mode)</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool Selected { get; set; }
 
-    /// <summary>Maps the Core property <c>shape</c> of <c>md-button</c>.</summary>
+    /// <summary>Maps the Core property <c>shape</c> of <c>awc-button</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdButtonShape Shape { get; set; } = global::Awc.Blazor.Components.MdButtonShape.Round;
 
     /// <summary>Enable M3 Expressive shape morphing on press and toggle</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool ShapeMorph { get; set; } = true;
 
-    /// <summary>Maps the Core property <c>size</c> of <c>md-button</c>.</summary>
+    /// <summary>Maps the Core property <c>size</c> of <c>awc-button</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdButtonSize Size { get; set; } = global::Awc.Blazor.Components.MdButtonSize.Sm;
 
-    /// <summary>Maps the Core property <c>softDisabled</c> of <c>md-button</c>.</summary>
+    /// <summary>Maps the Core property <c>softDisabled</c> of <c>awc-button</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool SoftDisabled { get; set; }
 
     /// <summary>
     /// When true, suppresses the default 180° trailing-icon rotation while
     /// <c>aria-expanded="true"</c>. Use when the consumer swaps the glyph (e.g.
-    /// docked <c>md-date-picker</c> month/year triggers use <c>chevron_right</c>).
+    /// docked <c>awc-date-picker</c> month/year triggers use <c>chevron_right</c>).
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool SuppressExpandIconFlip { get; set; }
 
-    /// <summary>Maps the Core property <c>target</c> of <c>md-button</c>.</summary>
+    /// <summary>Maps the Core property <c>target</c> of <c>awc-button</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string Target { get; set; } = "_self";
 
     /// <summary>Enable toggle behavior (selected/unselected)</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool Toggle { get; set; }
 
-    /// <summary>Maps the Core property <c>trailingIcon</c> of <c>md-button</c>.</summary>
+    /// <summary>Maps the Core property <c>trailingIcon</c> of <c>awc-button</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string TrailingIcon { get; set; } = "";
 
     /// <summary>
@@ -104,7 +104,7 @@ public sealed partial class MdButton : global::Awc.Blazor.Components.MdComponent
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdButtonType Type { get; set; } = global::Awc.Blazor.Components.MdButtonType.Button;
 
-    /// <summary>Maps the Core property <c>variant</c> of <c>md-button</c>.</summary>
+    /// <summary>Maps the Core property <c>variant</c> of <c>awc-button</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdButtonVariant Variant { get; set; } = global::Awc.Blazor.Components.MdButtonVariant.Filled;
 
     /// <summary>The default slot</summary>
@@ -130,7 +130,7 @@ public sealed partial class MdButton : global::Awc.Blazor.Components.MdComponent
     /// <para>The event bubbles and is composed, so listeners outside the
     /// shadow tree (the typical case) receive it.</para>
     /// <para>```ts
-    /// document.querySelector('md-button')!.addEventListener('mdClick', (e) =&gt; {
+    /// document.querySelector('awc-button')!.addEventListener('mdClick', (e) =&gt; {
     /// const { href, selected } = (e as CustomEvent).detail;
     /// if (!confirm('Continue?')) e.preventDefault();
     /// });
@@ -239,7 +239,7 @@ public sealed partial class MdButton : global::Awc.Blazor.Components.MdComponent
     };
 }
 
-/// <summary>The values Core accepts for the property <c>shape</c> of <c>md-button</c>.</summary>
+/// <summary>The values Core accepts for the property <c>shape</c> of <c>awc-button</c>.</summary>
 public enum MdButtonShape
 {
     /// <summary>The Core literal <c>round</c>.</summary>
@@ -249,7 +249,7 @@ public enum MdButtonShape
     Square,
 }
 
-/// <summary>The values Core accepts for the property <c>size</c> of <c>md-button</c>.</summary>
+/// <summary>The values Core accepts for the property <c>size</c> of <c>awc-button</c>.</summary>
 public enum MdButtonSize
 {
     /// <summary>The Core literal <c>lg</c>.</summary>
@@ -268,7 +268,7 @@ public enum MdButtonSize
     Xs,
 }
 
-/// <summary>The values Core accepts for the property <c>type</c> of <c>md-button</c>.</summary>
+/// <summary>The values Core accepts for the property <c>type</c> of <c>awc-button</c>.</summary>
 public enum MdButtonType
 {
     /// <summary>The Core literal <c>button</c>.</summary>
@@ -281,7 +281,7 @@ public enum MdButtonType
     Submit,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-button</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-button</c>.</summary>
 public enum MdButtonVariant
 {
     /// <summary>The Core literal <c>elevated</c>.</summary>
@@ -300,7 +300,7 @@ public enum MdButtonVariant
     Tonal,
 }
 
-/// <summary>The detail of the Core event <c>mdChange</c> of <c>md-button</c>.</summary>
+/// <summary>The detail of the Core event <c>mdChange</c> of <c>awc-button</c>.</summary>
 public sealed class MdButtonChangeEventArgs : global::System.EventArgs
 {
     /// <summary>The <c>selected</c> member of the <c>mdChange</c> event detail.</summary>
@@ -310,7 +310,7 @@ public sealed class MdButtonChangeEventArgs : global::System.EventArgs
     public required string Value { get; init; }
 }
 
-/// <summary>The detail of the Core event <c>mdClick</c> of <c>md-button</c>.</summary>
+/// <summary>The detail of the Core event <c>mdClick</c> of <c>awc-button</c>.</summary>
 public sealed class MdButtonClickEventArgs : global::System.EventArgs
 {
     /// <summary>The <c>value</c> member of the <c>mdClick</c> event detail.</summary>

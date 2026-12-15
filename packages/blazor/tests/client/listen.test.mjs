@@ -21,13 +21,13 @@ function page(t) {
   window.addEventListener("error", (event) => errors.push(event.error ?? event.message));
   const host = window.document.getElementById("host");
   const shadow = host.attachShadow({ mode: "open" });
-  const menu = window.document.createElement("md-menu");
-  const field = window.document.createElement("md-text-field");
+  const menu = window.document.createElement("awc-menu");
+  const field = window.document.createElement("awc-text-field");
   shadow.append(menu, field);
   return { window, document: window.document, menu, field, errors };
 }
 
-function connected(tag = "md-menu") {
+function connected(tag = "awc-menu") {
   const calls = [];
   const lines = [];
   const output = {
@@ -63,8 +63,8 @@ test("Non-bubbling: an uncomposed, non-bubbling event on a Core element inside a
 
 test("Nesting: a nested Core element's bubbling event never fires the ancestor's routes", (t) => {
   const { window, menu, errors } = page(t);
-  const { sent, sink } = connected("md-select");
-  const inner = window.document.createElement("md-menu");
+  const { sent, sink } = connected("awc-select");
+  const inner = window.document.createElement("awc-menu");
   menu.append(inner);
   listen(menu, [{ name: "mdClose", class: "command" }, { name: "mdChange", class: "value", property: "value" }], sink);
   inner.dispatchEvent(new window.CustomEvent("mdClose", { bubbles: true, composed: true }));
@@ -77,15 +77,15 @@ test("Nesting: a nested Core element's bubbling event never fires the ancestor's
 
 test("A value route edits with the element's property as it is; the detail is not used and nothing is converted", (t) => {
   const { window, field } = page(t);
-  const { calls, sent, sink } = connected("md-text-field");
+  const { calls, sent, sink } = connected("awc-text-field");
   listen(field, [{ name: "mdInput", class: "value", property: "value" }], sink);
   field.value = "ab";
   field.dispatchEvent(new window.CustomEvent("mdInput", { bubbles: true, composed: true, detail: "ignored" }));
   calls[0].resolve(null);
   assert.deepEqual(sent(), [{ type: "edit", controlId: A, bindingGeneration: 0, baseRevision: 0, sequence: 1, value: "ab" }]);
 
-  const { calls: numbers, sent: sentNumbers, sink: numberSink } = connected("md-slider");
-  const slider = window.document.createElement("md-slider");
+  const { calls: numbers, sent: sentNumbers, sink: numberSink } = connected("awc-slider");
+  const slider = window.document.createElement("awc-slider");
   slider.value = 42;
   listen(slider, [{ name: "mdChange", class: "value", property: "value" }], numberSink);
   slider.dispatchEvent(new window.CustomEvent("mdChange"));
@@ -95,14 +95,14 @@ test("A value route edits with the element's property as it is; the detail is no
 
 test("An event that cannot be forwarded is reported as EventNotForwarded instead of throwing in the listener", (t) => {
   const { window, field, errors } = page(t);
-  const { sent, lines, sink } = connected("md-text-field");
+  const { sent, lines, sink } = connected("awc-text-field");
   listen(field, [{ name: "mdInput", class: "value", property: "value" }], sink);
   field.value = { not: "a control value" };
   field.dispatchEvent(new window.CustomEvent("mdInput", { bubbles: true, composed: true }));
   assert.deepEqual(errors, [], "nothing escaped the listener");
-  assert.deepEqual(sent(), [{ type: "diagnostic", id: diagnostics.eventNotForwarded.id, args: ["mdInput", "md-text-field"] }]);
+  assert.deepEqual(sent(), [{ type: "diagnostic", id: diagnostics.eventNotForwarded.id, args: ["mdInput", "awc-text-field"] }]);
   assert.equal(lines.length, 1);
-  assert.match(lines[0][1], /^AWC2005: The mdInput event of md-text-field was not forwarded to \.NET/);
+  assert.match(lines[0][1], /^AWC2005: The mdInput event of awc-text-field was not forwarded to \.NET/);
 });
 
 test("A detail is made JSON-safe: an Event is {}, a Date its ISO string, and what JSON cannot carry is dropped", async (t) => {

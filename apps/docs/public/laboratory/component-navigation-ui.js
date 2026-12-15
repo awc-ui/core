@@ -15,9 +15,9 @@ export function filterDocumentationNavigation(navigation, components, query = ''
 export function navigationMarkup(groups, selected) {
   const items = groups.flatMap(group => group.items);
   if (!items.length) return '<p class="empty-state" role="status">No matching components.</p>';
-  return `<md-navigation-rail id="studio-component-navigation" variant="expanded" label="Components" density="-2" active-index="${items.findIndex(item => item.tag === selected)}">${groups.map(group =>
-    `<h3 data-section-header><span>${escape(group.title)}</span><md-chip class="count-chip nav-group-count" variant="input" selectable="false" removable="false" density="-4" inert aria-hidden="true">${group.items.length}</md-chip><span class="studio-visually-hidden">, ${group.items.length} ${group.items.length === 1 ? 'component' : 'components'}</span></h3>${group.items.map(item => `<md-navigation-rail-tab data-tag="${escape(item.tag)}" value="${escape(item.tag)}" label="${escape(item.title)}" title="${escape(item.title)}" href="#${escape(item.tag)}" icon="${escape(componentIcon(item.tag))}" density="-2"${item.tag === selected ? ' active' : ''}></md-navigation-rail-tab>`).join('')}`
-  ).join('')}</md-navigation-rail><span class="studio-visually-hidden" role="status">${items.length} components shown.</span>`;
+  return `<awc-navigation-rail id="studio-component-navigation" variant="expanded" label="Components" density="-2" active-index="${items.findIndex(item => item.tag === selected)}">${groups.map(group =>
+    `<h3 data-section-header><span>${escape(group.title)}</span><awc-chip class="count-chip nav-group-count" variant="input" selectable="false" removable="false" density="-4" inert aria-hidden="true">${group.items.length}</awc-chip><span class="studio-visually-hidden">, ${group.items.length} ${group.items.length === 1 ? 'component' : 'components'}</span></h3>${group.items.map(item => `<awc-navigation-rail-tab data-tag="${escape(item.tag)}" value="${escape(item.tag)}" label="${escape(item.title)}" title="${escape(item.title)}" href="#${escape(item.tag)}" icon="${escape(componentIcon(item.tag))}" density="-2"${item.tag === selected ? ' active' : ''}></awc-navigation-rail-tab>`).join('')}`
+  ).join('')}</awc-navigation-rail><span class="studio-visually-hidden" role="status">${items.length} components shown.</span>`;
 }
 
 /** Let the real AWC rail own focus, keyboard navigation and link semantics. */
@@ -29,7 +29,7 @@ export function createComponentNavigation({ container, onSelect }) {
   const activate = event => {
     if (event.target?.id !== 'studio-component-navigation') return;
     const tag = event.detail?.value;
-    const items = container.querySelectorAll('md-navigation-rail-tab');
+    const items = container.querySelectorAll('awc-navigation-rail-tab');
     if ([...items].some(item => item.dataset.tag === tag)) onSelect(tag);
   };
   container.addEventListener('mdTabChange', activate);
@@ -41,9 +41,9 @@ export function createComponentNavigation({ container, onSelect }) {
         container.innerHTML = navigationMarkup(groups, selected);
       } else {
         // Selection must not replace focused native destinations or reset scroll.
-        const items = [...container.querySelectorAll('md-navigation-rail-tab')];
+        const items = [...container.querySelectorAll('awc-navigation-rail-tab')];
         const index = items.findIndex(item => item.dataset.tag === selected);
-        container.querySelector('md-navigation-rail')?.setAttribute('active-index', String(index));
+        container.querySelector('awc-navigation-rail')?.setAttribute('active-index', String(index));
         items.forEach(item => item.toggleAttribute('active', item.dataset.tag === selected));
       }
     },

@@ -76,31 +76,31 @@ export const config: Config = {
       // everywhere, and mdInput only for the text-like controls where Angular
       // expects per-keystroke updates.
       //
-      // `targetAttr` is the property the accessor writes back. Note md-switch
+      // `targetAttr` is the property the accessor writes back. Note awc-switch
       // uses `selected`, NOT `checked` like checkbox/radio — writing `checked`
       // there would silently no-op, since it is not a property the component
       // defines.
       valueAccessorConfigs: [
         {
-          elementSelectors: ['md-text-field', 'md-autocomplete', 'md-otp-field'],
+          elementSelectors: ['awc-text-field', 'awc-autocomplete', 'awc-otp-field'],
           event: 'mdInput',
           targetAttr: 'value',
           type: 'text',
         },
         {
-          elementSelectors: ['md-select', 'md-date-picker', 'md-time-picker'],
+          elementSelectors: ['awc-select', 'awc-date-picker', 'awc-time-picker'],
           event: 'mdChange',
           targetAttr: 'value',
           type: 'select',
         },
         {
-          // md-switch is deliberately NOT here. Two configs sharing a `type`
+          // awc-switch is deliberately NOT here. Two configs sharing a `type`
           // are MERGED into one generated directive, which can only carry one
           // targetAttr — the result hardcoded writeValue to `.checked` while
-          // reading `.selected`, breaking both controls. md-switch uses
+          // reading `.selected`, breaking both controls. awc-switch uses
           // `selected`, so it gets its own hand-written accessor in
           // ../angular/src/directives/switch-value-accessor.ts.
-          elementSelectors: ['md-checkbox'],
+          elementSelectors: ['awc-checkbox'],
           event: 'mdChange',
           targetAttr: 'checked',
           type: 'boolean',
@@ -109,7 +109,7 @@ export const config: Config = {
         // value and maps the selected form value to checked. The generated
         // radio accessor instead overwrites value, so do not generate it.
         {
-          elementSelectors: ['md-rating', 'md-slider', 'md-number-field'],
+          elementSelectors: ['awc-rating', 'awc-slider', 'awc-number-field'],
           event: 'mdChange',
           targetAttr: 'value',
           type: 'number',
@@ -128,10 +128,10 @@ export const config: Config = {
       includeImportCustomElements: true,
       customElementsDir: 'dist/components',
       componentModels: [
-        { elements: ['md-text-field', 'md-autocomplete', 'md-otp-field'], event: 'mdInput', targetAttr: 'value' },
-        { elements: ['md-select', 'md-multi-select', 'md-date-picker', 'md-time-picker', 'md-rating', 'md-slider', 'md-number-field', 'md-radio'], event: 'mdChange', targetAttr: 'value' },
-        { elements: ['md-checkbox'], event: 'mdChange', targetAttr: 'checked' },
-        { elements: ['md-switch'], event: 'mdChange', targetAttr: 'selected' },
+        { elements: ['awc-text-field', 'awc-autocomplete', 'awc-otp-field'], event: 'mdInput', targetAttr: 'value' },
+        { elements: ['awc-select', 'awc-multi-select', 'awc-date-picker', 'awc-time-picker', 'awc-rating', 'awc-slider', 'awc-number-field', 'awc-radio'], event: 'mdChange', targetAttr: 'value' },
+        { elements: ['awc-checkbox'], event: 'mdChange', targetAttr: 'checked' },
+        { elements: ['awc-switch'], event: 'mdChange', targetAttr: 'selected' },
       ],
     })),
     {

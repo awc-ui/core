@@ -6,7 +6,7 @@ import { loadModules } from "./support/bundle.mjs";
 const { createButtonLibrary, metadata } = await loadModules([
   "./client/src/button-library.ts", "./client/src/generated/metadata.ts",
 ]);
-const tag = "md-button";
+const tag = "awc-button";
 const control = "a".repeat(32);
 const first = "b".repeat(32);
 const second = "c".repeat(32);
@@ -21,7 +21,7 @@ async function settle() {
 }
 
 function fixture(t) {
-  const { window } = new JSDOM('<awc-shell data-awc-kind="md-button" data-awc-ready="mounting"><md-button></md-button></awc-shell>', {
+  const { window } = new JSDOM('<awc-shell data-awc-kind="awc-button" data-awc-ready="mounting"><awc-button></awc-button></awc-shell>', {
     url: "https://example.test/",
   });
   t.after(() => window.close());

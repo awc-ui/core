@@ -9,6 +9,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inspectStarterFirstPaint } from './lib/starter-first-paint.mjs';
+import { packedStarterHtml } from './lib/starter-html.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -17,8 +18,8 @@ if (args.includes('--help')) {
 
 Default: packed candidates, all starters, Chromium verification.
 Build core + React first. Packed mode runs pnpm pack with lifecycle scripts disabled;
-registry mode uses each starter's declared package ranges unchanged. HTML always
-installs its package manifest but checks published CDN URLs, with no build step.
+registry mode uses each starter's declared package ranges and published CDN URLs.
+The HTML starter uses the installed runtime in packed mode, without a build step.
 Install/build work and npm's cache use a fresh OS temporary directory.
 --cache=PATH reuses an explicit cache; --offline requires cached registry packages.
 An explicit npm_config_cache environment variable is also respected. --skip-browser validates install/build/server HTML only and reports
@@ -82,10 +83,27 @@ async function start(name, cwd) {
   await new Promise((resolve) => reservation.close(resolve));
   const url = `http://127.0.0.1:${port}/`;
   if (name === 'html') {
-    const html = await readFile(join(cwd, 'index.html'));
-    const server = createServer((_request, response) => {
-      response.setHeader('content-type', 'text/html');
-      response.end(html);
+    let html = await readFile(join(cwd, 'index.html'), 'utf8');
+    const installed = join(cwd, 'node_modules/@awc-ui/core');
+    if (source === 'packed') {
+      // The new major cannot be on the public CDN until its candidate passes.
+      const { version } = JSON.parse(await readFile(join(installed, 'package.json'), 'utf8'));
+      const { dependencies } = JSON.parse(await readFile(join(root, 'starters/html/package.json'), 'utf8'));
+      html = packedStarterHtml(html, dependencies['@awc-ui/core'], version);
+    }
+    const server = createServer(async (request, response) => {
+      if (request.url === '/') {
+        response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end(html);
+        return;
+      }
+      const asset = /^\/packed-core\/([\w.-]+\.(js|css))$/.exec(request.url);
+      if (source !== 'packed' || !asset) return response.writeHead(404).end();
+      try {
+        const bytes = await readFile(join(installed, 'dist/md3', asset[1]));
+        response.writeHead(200, { 'content-type': asset[2] === 'js' ? 'text/javascript' : 'text/css' }).end(bytes);
+      } catch {
+        response.writeHead(404).end();
+      }
     });
     await listen(server, port);
     return { url, stop: () => new Promise((resolve) => server.close(resolve)) };
@@ -117,12 +135,18 @@ async function start(name, cwd) {
   });
   let startupError;
   child.once('error', (error) => { startupError = error; });
+  const signalServer = (signal) => {
+    try {
+      if (process.platform === 'win32') child.kill(signal);
+      else process.kill(-child.pid, signal);
+    } catch { /* The process may already have exited. */ }
+  };
   const stop = async () => {
     if (child.exitCode !== null || !child.pid) return;
-    try { process.platform === 'win32' ? child.kill('SIGTERM') : process.kill(-child.pid, 'SIGTERM'); } catch {}
+    signalServer('SIGTERM');
     await new Promise((resolve) => {
       const timer = setTimeout(() => {
-        try { process.platform === 'win32' ? child.kill('SIGKILL') : process.kill(-child.pid, 'SIGKILL'); } catch {}
+        signalServer('SIGKILL');
         resolve();
       }, 5000);
       child.once('exit', () => { clearTimeout(timer); resolve(); });
@@ -154,23 +178,23 @@ async function inspectBrowser(url) {
     await page.goto(url, { waitUntil: 'networkidle0' });
     await page.waitForFunction(() => {
       const visit = (root) => [...root.querySelectorAll('*')].every((element) => {
-        if (element.tagName.startsWith('MD-') && (!customElements.get(element.localName) || !element.shadowRoot)) return false;
+        if (element.tagName.startsWith('AWC-') && (!customElements.get(element.localName) || !element.shadowRoot)) return false;
         return !element.shadowRoot || (element.shadowRoot.querySelectorAll('[c-id]').length === 0 && visit(element.shadowRoot));
       });
-      const chart = document.querySelector('md-line-chart');
+      const chart = document.querySelector('awc-line-chart');
       return visit(document) && chart?.series?.[0]?.data?.length === 8 && !!chart.shadowRoot?.querySelector('canvas');
     }, { timeout: 30_000 });
     const before = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
-    await page.click('md-switch');
+    await page.click('awc-switch');
     await page.waitForFunction((value) => document.documentElement.getAttribute('data-theme') !== value, {}, before);
     assert.deepEqual(failures, [], 'starter reported browser errors');
   } catch (error) {
     const state = await page.evaluate(() => ({
       unresolved: [...document.querySelectorAll('*')]
-        .filter(element => element.tagName.startsWith('MD-') && !element.shadowRoot)
+        .filter(element => element.tagName.startsWith('AWC-') && !element.shadowRoot)
         .map(element => element.localName),
-      points: document.querySelector('md-line-chart')?.series?.[0]?.data?.length ?? 0,
-      canvas: !!document.querySelector('md-line-chart')?.shadowRoot?.querySelector('canvas'),
+      points: document.querySelector('awc-line-chart')?.series?.[0]?.data?.length ?? 0,
+      canvas: !!document.querySelector('awc-line-chart')?.shadowRoot?.querySelector('canvas'),
     })).catch(() => null);
     console.error('[verify-starters] Browser initialization failed:', { url, failures, state });
     throw error;
@@ -185,7 +209,7 @@ try {
     browser = await puppeteer.launch({ headless: true, userDataDir: join(scratch, 'browser-profile'), args: ['--no-sandbox'] });
   }
   for (const name of names) {
-    console.log(`[verify-starters] ${name}${name === 'html' ? ' (published CDN URLs)' : ''}`);
+    console.log(`[verify-starters] ${name}${name === 'html' ? (source === 'packed' ? ' (packed runtime)' : ' (published CDN URLs)') : ''}`);
     const cwd = join(scratch, name);
     await cp(join(root, 'starters', name), cwd, { recursive: true, filter: (path) => !excluded.has(path.split(/[\\/]/).at(-1)) });
     {
@@ -213,7 +237,7 @@ try {
         if (name !== 'html') await inspectStarterFirstPaint(browser, server.url, { framework: name, artifactDir: join(scratch, 'evidence') });
         await inspectBrowser(server.url);
       }
-      console.log(`[verify-starters] PASS ${name}: install${name === 'html' ? ', CDN document' : '/build, server DSD'}${browser ? ', browser upgrade/adoption, chart and switch' : '; browser checks SKIPPED'}`);
+      console.log(`[verify-starters] PASS ${name}: install${name === 'html' ? ', HTML document' : '/build, server DSD'}${browser ? ', browser upgrade/adoption, chart and switch' : '; browser checks SKIPPED'}`);
     } finally { await server.stop(); }
   }
 } finally {

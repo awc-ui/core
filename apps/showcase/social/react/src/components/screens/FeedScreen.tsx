@@ -92,13 +92,13 @@ export function FeedScreen() {
       <div className="feed-layout">
         <div className="feed">
           <div className="discovery-tools">
-            <md-text-field ref={searchRef} label={copy.search} value={search}>
+            <awc-text-field ref={searchRef} label={copy.search} value={search}>
               <span slot="leading-icon" className="material-symbols-outlined" aria-hidden="true">
                 search
               </span>
-            </md-text-field>
+            </awc-text-field>
             <div className="discovery-tools__filters" role="group" aria-label={copy.eyebrow}>
-              <md-button
+              <awc-button
                 variant={filter === 'all' ? 'tonal' : 'text'}
                 size="sm"
                 icon="auto_awesome"
@@ -109,8 +109,8 @@ export function FeedScreen() {
                 }}
               >
                 {copy.all}
-              </md-button>
-              <md-button
+              </awc-button>
+              <awc-button
                 variant={filter === 'saved' ? 'tonal' : 'text'}
                 size="sm"
                 icon="bookmark"
@@ -121,8 +121,8 @@ export function FeedScreen() {
                 }}
               >
                 {copy.second}
-              </md-button>
-              <md-button
+              </awc-button>
+              <awc-button
                 variant={filter === 'carousel' ? 'tonal' : 'text'}
                 size="sm"
                 icon="view_carousel"
@@ -133,13 +133,13 @@ export function FeedScreen() {
                 }}
               >
                 {copy.third}
-              </md-button>
+              </awc-button>
             </div>
             <div className="discovery-tools__row">
               <p className="discovery-tools__count" role="status">
                 {discoveryCount(items.length, t.locale)}
               </p>
-              <md-button
+              <awc-button
                 class="discovery-tools__reset"
                 size="sm"
                 variant="text"
@@ -152,7 +152,7 @@ export function FeedScreen() {
                 }}
               >
                 {copy.clear}
-              </md-button>
+              </awc-button>
             </div>
           </div>
           {visible.length === 0 ? (
@@ -172,9 +172,9 @@ export function FeedScreen() {
 
           {shown < items.length ? (
             <div className="feed__more">
-              <md-button variant="tonal" icon="expand_more" onClick={() => setShown(items.length)}>
+              <awc-button variant="tonal" icon="expand_more" onClick={() => setShown(items.length)}>
                 {t('social.action.viewAll')}
-              </md-button>
+              </awc-button>
             </div>
           ) : (
             <div className="feed__end" hidden={items.length === 0}>
@@ -196,7 +196,7 @@ export function FeedScreen() {
         <aside className="feed-aside">
           <Panel title={t('social.panel.suggested')} actions={<Count value={suggestions.length} />}>
             {/*
-              PLAIN ROWS, NOT `md-list-item`. Four text slots and a trailing
+              PLAIN ROWS, NOT `awc-list-item`. Four text slots and a trailing
               action do not fit in a 340px aside: the handle rendered as a
               truncated small-caps overline and "Follows you" wrapped to three
               lines beside the button. The component was honest about the space

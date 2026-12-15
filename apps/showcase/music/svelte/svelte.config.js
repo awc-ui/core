@@ -23,11 +23,11 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
  * custom element's shadow root, so it is wrong about all three of these in the
  * same way:
  *
- * - `a11y-misplaced-scope` on `<md-table-cell head scope="col">`. The component
+ * - `a11y-misplaced-scope` on `<awc-table-cell head scope="col">`. The component
  *   renders a real `<th>` and forwards `scope` onto it — which is exactly why
  *   the prop exists, and dropping it would cost every table its column
  *   associations. 26 of these, one per header cell in the app.
- * - the two click-handler warnings on `<md-button on:click>`. It renders a real
+ * - the two click-handler warnings on `<awc-button on:click>`. It renders a real
  *   `<button>`; adding a `role` or a keyboard handler on the host would give
  *   the accessibility tree a second, competing control.
  *

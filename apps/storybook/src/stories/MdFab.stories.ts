@@ -8,7 +8,7 @@ import { t } from '../i18n';
  *  role="button" and the reflected state attributes) directly. */
 type FabEl = HTMLElement & { disabled: boolean; softDisabled: boolean; label: string; icon: string; extended?: boolean };
 const getFab = async (canvasElement: HTMLElement): Promise<FabEl> => {
-  const fab = canvasElement.querySelector('md-fab') as FabEl;
+  const fab = canvasElement.querySelector('awc-fab') as FabEl;
   await waitFor(() => expect(fab.classList.contains('hydrated')).toBe(true));
   return fab;
 };
@@ -17,7 +17,7 @@ const press = (target: Element, key: string) =>
 
 const meta: Meta = {
   title: 'Actions/FAB',
-  component: 'md-fab',
+  component: 'awc-fab',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -81,17 +81,17 @@ export const Playground: Story = {
   parameters: {
     docs: {
       source: {
-        code: `<md-fab
+        code: `<awc-fab
   variant="primary-container"
   size="standard"
   icon="add"
   aria-label="Create"
-></md-fab>`,
+></awc-fab>`,
       },
     },
   },
   render: (args) => html`
-    <md-fab
+    <awc-fab
       .variant="${args.variant}"
       .size="${args.size}"
       .disabled="${args.disabled}"
@@ -101,7 +101,7 @@ export const Playground: Story = {
       .icon="${args.icon}"
       .label="${args.label}"
       aria-label="Action"
-    ></md-fab>
+    ></awc-fab>
   `,
   /** Activation contract: pointer + keyboard emit mdClick; disabled/soft-disabled
    *  stay silent (see the Interactions panel). */
@@ -307,19 +307,19 @@ export const AllVariants: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">Surface — M3's own default</p>
       <div style="${ROW}">
-        <md-fab variant="surface" icon="edit" aria-label="surface"></md-fab>
-        <md-fab variant="surface" lowered icon="edit" aria-label="surface lowered"></md-fab>
-        <md-fab variant="surface" extended icon="edit" label="Surface extended"></md-fab>
+        <awc-fab variant="surface" icon="edit" aria-label="surface"></awc-fab>
+        <awc-fab variant="surface" lowered icon="edit" aria-label="surface lowered"></awc-fab>
+        <awc-fab variant="surface" extended icon="edit" label="Surface extended"></awc-fab>
       </div>
 
       <p style="${HEADING}">Container variants</p>
       <div style="${ROW}">
-        ${containerVariants.map(v => html`<md-fab variant="${v}" icon="edit" aria-label="${v}"></md-fab>`)}
+        ${containerVariants.map(v => html`<awc-fab variant="${v}" icon="edit" aria-label="${v}"></awc-fab>`)}
       </div>
 
       <p style="${HEADING}">Direct variants (M3 Expressive)</p>
       <div style="${ROW}">
-        ${directVariants.map(v => html`<md-fab variant="${v}" icon="edit" aria-label="${v}"></md-fab>`)}
+        ${directVariants.map(v => html`<awc-fab variant="${v}" icon="edit" aria-label="${v}"></awc-fab>`)}
       </div>
     </div>
   `,
@@ -334,17 +334,17 @@ export const States: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">Enabled</p>
       <div style="${ROW}">
-        ${allVariants.map(v => html`<md-fab variant="${v}" icon="edit" aria-label="${v}"></md-fab>`)}
+        ${allVariants.map(v => html`<awc-fab variant="${v}" icon="edit" aria-label="${v}"></awc-fab>`)}
       </div>
 
       <p style="${HEADING}">Disabled</p>
       <div style="${ROW}">
-        ${allVariants.map(v => html`<md-fab variant="${v}" icon="edit" disabled aria-label="${v}"></md-fab>`)}
+        ${allVariants.map(v => html`<awc-fab variant="${v}" icon="edit" disabled aria-label="${v}"></awc-fab>`)}
       </div>
 
       <p style="${HEADING}">Soft-Disabled (focusable)</p>
       <div style="${ROW}">
-        ${allVariants.map(v => html`<md-fab variant="${v}" icon="edit" soft-disabled aria-label="${v}"></md-fab>`)}
+        ${allVariants.map(v => html`<awc-fab variant="${v}" icon="edit" soft-disabled aria-label="${v}"></awc-fab>`)}
       </div>
 
       <p style="color:#49454F; font-size:12px; margin-top:16px;">
@@ -362,14 +362,14 @@ export const Sizes: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">All sizes</p>
       <div style="${ROW}; align-items: flex-end;">
-        ${sizes.map(s => html`<md-fab size="${s}" icon="add" aria-label="${s}"></md-fab>`)}
+        ${sizes.map(s => html`<awc-fab size="${s}" icon="add" aria-label="${s}"></awc-fab>`)}
       </div>
 
       <p style="${HEADING}">Extended FAB</p>
       <div style="${ROW}">
-        <md-fab icon="add" label="${t(globals.locale, 'fab.create')}"></md-fab>
-        <md-fab variant="secondary-container" icon="edit" label="${t(globals.locale, 'edit')}"></md-fab>
-        <md-fab variant="tertiary-container" label="${t(globals.locale, 'fab.reroute')}"></md-fab>
+        <awc-fab icon="add" label="${t(globals.locale, 'fab.create')}"></awc-fab>
+        <awc-fab variant="secondary-container" icon="edit" label="${t(globals.locale, 'edit')}"></awc-fab>
+        <awc-fab variant="tertiary-container" label="${t(globals.locale, 'fab.reroute')}"></awc-fab>
       </div>
     </div>
   `,
@@ -384,10 +384,10 @@ export const ExtendedFab: Story = {
     docs: {
       source: {
         code: `<!-- With icon + label -->
-<md-fab icon="add" label="Create"></md-fab>
+<awc-fab icon="add" label="Create"></awc-fab>
 
 <!-- Label only -->
-<md-fab label="Reroute"></md-fab>`,
+<awc-fab label="Reroute"></awc-fab>`,
       },
     },
   },
@@ -395,23 +395,23 @@ export const ExtendedFab: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">With icon + label</p>
       <div style="${ROW}">
-        <md-fab icon="add" label="${t(globals.locale, 'fab.create')}"></md-fab>
-        <md-fab variant="secondary-container" icon="edit" label="${t(globals.locale, 'edit')}"></md-fab>
-        <md-fab variant="tertiary-container" icon="navigation" label="${t(globals.locale, 'fab.navigate')}"></md-fab>
-        <md-fab variant="primary" icon="bookmark" label="${t(globals.locale, 'fab.bookmark')}"></md-fab>
+        <awc-fab icon="add" label="${t(globals.locale, 'fab.create')}"></awc-fab>
+        <awc-fab variant="secondary-container" icon="edit" label="${t(globals.locale, 'edit')}"></awc-fab>
+        <awc-fab variant="tertiary-container" icon="navigation" label="${t(globals.locale, 'fab.navigate')}"></awc-fab>
+        <awc-fab variant="primary" icon="bookmark" label="${t(globals.locale, 'fab.bookmark')}"></awc-fab>
       </div>
 
       <p style="${HEADING}">Label only (no icon)</p>
       <div style="${ROW}">
-        <md-fab label="${t(globals.locale, 'fab.create')}"></md-fab>
-        <md-fab variant="secondary-container" label="${t(globals.locale, 'fab.reroute')}"></md-fab>
-        <md-fab variant="tertiary" label="${t(globals.locale, 'fab.navigate')}"></md-fab>
+        <awc-fab label="${t(globals.locale, 'fab.create')}"></awc-fab>
+        <awc-fab variant="secondary-container" label="${t(globals.locale, 'fab.reroute')}"></awc-fab>
+        <awc-fab variant="tertiary" label="${t(globals.locale, 'fab.navigate')}"></awc-fab>
       </div>
 
       <p style="${HEADING}">Extended + lowered</p>
       <div style="${ROW}">
-        <md-fab icon="add" label="${t(globals.locale, 'fab.create')}" lowered></md-fab>
-        <md-fab variant="tertiary-container" icon="edit" label="${t(globals.locale, 'edit')}" lowered></md-fab>
+        <awc-fab icon="add" label="${t(globals.locale, 'fab.create')}" lowered></awc-fab>
+        <awc-fab variant="tertiary-container" icon="edit" label="${t(globals.locale, 'edit')}" lowered></awc-fab>
       </div>
     </div>
   `,
@@ -428,12 +428,12 @@ export const Lowered: Story = {
       </p>
       <p style="${HEADING}">Normal elevation</p>
       <div style="${ROW}">
-        ${containerVariants.map(v => html`<md-fab variant="${v}" icon="edit" aria-label="${v}"></md-fab>`)}
+        ${containerVariants.map(v => html`<awc-fab variant="${v}" icon="edit" aria-label="${v}"></awc-fab>`)}
       </div>
 
       <p style="${HEADING}">Lowered elevation</p>
       <div style="${ROW}">
-        ${containerVariants.map(v => html`<md-fab variant="${v}" icon="edit" lowered aria-label="${v}"></md-fab>`)}
+        ${containerVariants.map(v => html`<awc-fab variant="${v}" icon="edit" lowered aria-label="${v}"></awc-fab>`)}
       </div>
     </div>
   `,
@@ -447,10 +447,10 @@ export const Ripple: Story = {
     docs: {
       source: {
         code: `<!-- With ripple (default) -->
-<md-fab icon="add" aria-label="Add"></md-fab>
+<awc-fab icon="add" aria-label="Add"></awc-fab>
 
 <!-- Without ripple -->
-<md-fab icon="add" .ripple="\${false}" aria-label="Add"></md-fab>`,
+<awc-fab icon="add" .ripple="\${false}" aria-label="Add"></awc-fab>`,
       },
     },
   },
@@ -461,12 +461,12 @@ export const Ripple: Story = {
       </p>
       <p style="${HEADING}">With ripple (default)</p>
       <div style="${ROW}">
-        ${containerVariants.map(v => html`<md-fab variant="${v}" icon="edit" aria-label="${v}"></md-fab>`)}
+        ${containerVariants.map(v => html`<awc-fab variant="${v}" icon="edit" aria-label="${v}"></awc-fab>`)}
       </div>
 
       <p style="${HEADING}">Without ripple</p>
       <div style="${ROW}">
-        ${containerVariants.map(v => html`<md-fab variant="${v}" icon="edit" .ripple="${false}" aria-label="${v}"></md-fab>`)}
+        ${containerVariants.map(v => html`<awc-fab variant="${v}" icon="edit" .ripple="${false}" aria-label="${v}"></awc-fab>`)}
       </div>
     </div>
   `,
@@ -481,8 +481,8 @@ export const AllVariantsAllSizes: Story = {
       ${allVariants.map(variant => html`
         <p style="${HEADING}">${variant}</p>
         <div style="${ROW}; align-items: flex-end;">
-          ${sizes.map(s => html`<md-fab variant="${variant}" size="${s}" icon="edit" aria-label="${variant} ${s}"></md-fab>`)}
-          <md-fab variant="${variant}" icon="edit" label="${t(globals.locale, 'fab.extended')}"></md-fab>
+          ${sizes.map(s => html`<awc-fab variant="${variant}" size="${s}" icon="edit" aria-label="${variant} ${s}"></awc-fab>`)}
+          <awc-fab variant="${variant}" icon="edit" label="${t(globals.locale, 'fab.extended')}"></awc-fab>
         </div>
       `)}
     </div>
@@ -509,21 +509,21 @@ export const CustomCSS: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">--md-fab-container-color / --md-fab-icon-color</p>
       <div style="${ROW}">
-        <md-fab class="danger-fab" icon="delete" aria-label="Delete"></md-fab>
-        <md-fab class="brand-fab" icon="add" aria-label="Add"></md-fab>
+        <awc-fab class="danger-fab" icon="delete" aria-label="Delete"></awc-fab>
+        <awc-fab class="brand-fab" icon="add" aria-label="Add"></awc-fab>
       </div>
 
       <p style="${HEADING}">--md-fab-container-shape</p>
       <div style="${ROW}">
-        <md-fab icon="add" style="--md-fab-container-shape: 0px" aria-label="Add"></md-fab>
-        <md-fab icon="add" style="--md-fab-container-shape: 4px" aria-label="Add"></md-fab>
-        <md-fab icon="add" aria-label="Add"></md-fab>
-        <md-fab icon="add" style="--md-fab-container-shape: 50%" aria-label="Add"></md-fab>
+        <awc-fab icon="add" style="--md-fab-container-shape: 0px" aria-label="Add"></awc-fab>
+        <awc-fab icon="add" style="--md-fab-container-shape: 4px" aria-label="Add"></awc-fab>
+        <awc-fab icon="add" aria-label="Add"></awc-fab>
+        <awc-fab icon="add" style="--md-fab-container-shape: 50%" aria-label="Add"></awc-fab>
       </div>
 
       <p style="${HEADING}">--md-fab-icon-size</p>
       <div style="${ROW}; align-items: flex-end;">
-        <md-fab size="large" icon="add" style="--md-fab-icon-size: 48px" aria-label="Add"></md-fab>
+        <awc-fab size="large" icon="add" style="--md-fab-icon-size: 48px" aria-label="Add"></awc-fab>
       </div>
     </div>
   `,
@@ -538,11 +538,11 @@ export const SlottedIcons: Story = {
     docs: {
       source: {
         code: `<!-- SVG icon via slot -->
-<md-fab aria-label="Star">
+<awc-fab aria-label="Star">
   <svg slot="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77z"/>
   </svg>
-</md-fab>`,
+</awc-fab>`,
       },
     },
   },
@@ -550,26 +550,26 @@ export const SlottedIcons: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">SVG icon via slot="icon"</p>
       <div style="${ROW}">
-        <md-fab aria-label="Star">
+        <awc-fab aria-label="Star">
           <svg slot="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
           </svg>
-        </md-fab>
-        <md-fab aria-label="Favorite">
+        </awc-fab>
+        <awc-fab aria-label="Favorite">
           <svg slot="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
-        </md-fab>
+        </awc-fab>
       </div>
 
       <p style="${HEADING}">Emoji as slotted icon</p>
       <div style="${ROW}">
-        <md-fab aria-label="Launch">
+        <awc-fab aria-label="Launch">
           <span slot="icon" style="font-size:24px">🚀</span>
-        </md-fab>
-        <md-fab label="${t(globals.locale, 'fab.celebrate')}">
+        </awc-fab>
+        <awc-fab label="${t(globals.locale, 'fab.celebrate')}">
           <span slot="icon" style="font-size:24px">🎉</span>
-        </md-fab>
+        </awc-fab>
       </div>
     </div>
   `,
@@ -594,26 +594,26 @@ export const RTL: Story = {
     <div dir="rtl" lang="ar" style="${SECTION}">
       <p style="${HEADING}">Standard FAB (icon-only)</p>
       <div style="${ROW}">
-        <md-fab icon="add" aria-label="إنشاء"></md-fab>
-        <md-fab variant="secondary-container" icon="edit" aria-label="تحرير"></md-fab>
-        <md-fab variant="tertiary-container" icon="navigation" aria-label="تنقل"></md-fab>
-        <md-fab size="medium" icon="favorite" aria-label="مفضلة"></md-fab>
-        <md-fab size="large" icon="share" aria-label="مشاركة"></md-fab>
+        <awc-fab icon="add" aria-label="إنشاء"></awc-fab>
+        <awc-fab variant="secondary-container" icon="edit" aria-label="تحرير"></awc-fab>
+        <awc-fab variant="tertiary-container" icon="navigation" aria-label="تنقل"></awc-fab>
+        <awc-fab size="medium" icon="favorite" aria-label="مفضلة"></awc-fab>
+        <awc-fab size="large" icon="share" aria-label="مشاركة"></awc-fab>
       </div>
 
       <p style="${HEADING}">Extended FAB (icon + label)</p>
       <div style="${ROW}">
-        <md-fab icon="add" label="إنشاء"></md-fab>
-        <md-fab variant="secondary-container" icon="edit" label="تحرير"></md-fab>
-        <md-fab variant="tertiary-container" icon="navigation" label="تنقل"></md-fab>
-        <md-fab label="إعادة التوجيه"></md-fab>
+        <awc-fab icon="add" label="إنشاء"></awc-fab>
+        <awc-fab variant="secondary-container" icon="edit" label="تحرير"></awc-fab>
+        <awc-fab variant="tertiary-container" icon="navigation" label="تنقل"></awc-fab>
+        <awc-fab label="إعادة التوجيه"></awc-fab>
       </div>
 
       <p style="${HEADING}">Hebrew (עברית)</p>
       <div style="${ROW}">
-        <md-fab icon="add" aria-label="הוסף"></md-fab>
-        <md-fab icon="edit" label="עריכה"></md-fab>
-        <md-fab variant="secondary-container" icon="share" label="שיתוף"></md-fab>
+        <awc-fab icon="add" aria-label="הוסף"></awc-fab>
+        <awc-fab icon="edit" label="עריכה"></awc-fab>
+        <awc-fab variant="secondary-container" icon="share" label="שיתוף"></awc-fab>
       </div>
     </div>
   `,
@@ -690,9 +690,9 @@ export const Localization: Story = {
                 <span class="name">${r.name}</span>
               </div>
               <div class="fabs">
-                <md-fab icon="add" aria-label="${r.create}"></md-fab>
-                <md-fab icon="edit" label="${r.edit}"></md-fab>
-                <md-fab variant="secondary-container" icon="share" label="${r.share}"></md-fab>
+                <awc-fab icon="add" aria-label="${r.create}"></awc-fab>
+                <awc-fab icon="edit" label="${r.edit}"></awc-fab>
+                <awc-fab variant="secondary-container" icon="share" label="${r.share}"></awc-fab>
               </div>
             </div>
           `)}
@@ -719,34 +719,34 @@ export const DarkTheme: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}; color:#CAC4D0;">Container variants</p>
       <div style="${ROW}">
-        ${containerVariants.map(v => html`<md-fab variant="${v}" icon="edit" aria-label="${v}"></md-fab>`)}
+        ${containerVariants.map(v => html`<awc-fab variant="${v}" icon="edit" aria-label="${v}"></awc-fab>`)}
       </div>
 
       <p style="${HEADING}; color:#CAC4D0;">Direct variants</p>
       <div style="${ROW}">
-        ${directVariants.map(v => html`<md-fab variant="${v}" icon="edit" aria-label="${v}"></md-fab>`)}
+        ${directVariants.map(v => html`<awc-fab variant="${v}" icon="edit" aria-label="${v}"></awc-fab>`)}
       </div>
 
       <p style="${HEADING}; color:#CAC4D0;">All sizes</p>
       <div style="${ROW}; align-items: flex-end;">
-        ${sizes.map(s => html`<md-fab size="${s}" icon="add" aria-label="Add"></md-fab>`)}
+        ${sizes.map(s => html`<awc-fab size="${s}" icon="add" aria-label="Add"></awc-fab>`)}
       </div>
 
       <p style="${HEADING}; color:#CAC4D0;">Extended</p>
       <div style="${ROW}">
-        <md-fab icon="add" label="${t(globals.locale, 'fab.create')}"></md-fab>
-        <md-fab variant="secondary-container" icon="edit" label="${t(globals.locale, 'edit')}"></md-fab>
-        <md-fab label="${t(globals.locale, 'fab.reroute')}"></md-fab>
+        <awc-fab icon="add" label="${t(globals.locale, 'fab.create')}"></awc-fab>
+        <awc-fab variant="secondary-container" icon="edit" label="${t(globals.locale, 'edit')}"></awc-fab>
+        <awc-fab label="${t(globals.locale, 'fab.reroute')}"></awc-fab>
       </div>
 
       <p style="${HEADING}; color:#CAC4D0;">Lowered</p>
       <div style="${ROW}">
-        ${containerVariants.map(v => html`<md-fab variant="${v}" icon="edit" lowered aria-label="${v}"></md-fab>`)}
+        ${containerVariants.map(v => html`<awc-fab variant="${v}" icon="edit" lowered aria-label="${v}"></awc-fab>`)}
       </div>
 
       <p style="${HEADING}; color:#CAC4D0;">Disabled</p>
       <div style="${ROW}">
-        ${containerVariants.map(v => html`<md-fab variant="${v}" icon="edit" disabled aria-label="${v}"></md-fab>`)}
+        ${containerVariants.map(v => html`<awc-fab variant="${v}" icon="edit" disabled aria-label="${v}"></awc-fab>`)}
       </div>
     </div>
   `,
@@ -835,7 +835,7 @@ export const Responsiveness: Story = {
                   Page content area — FAB floats in the corner.
                 </div>
                 <div class="fab-resp-corner">
-                  <md-fab icon="add" aria-label="Create new"></md-fab>
+                  <awc-fab icon="add" aria-label="Create new"></awc-fab>
                 </div>
               </div>
             </div>
@@ -860,7 +860,7 @@ export const Responsiveness: Story = {
                   Resize to see the extended label appear.
                 </div>
                 <div class="fab-resp-corner">
-                  <md-fab class="fab-resp-extended" icon="edit" label="${t(globals.locale, 'fab.compose')}" aria-label="Compose"></md-fab>
+                  <awc-fab class="fab-resp-extended" icon="edit" label="${t(globals.locale, 'fab.compose')}" aria-label="Compose"></awc-fab>
                 </div>
               </div>
             </div>
@@ -876,7 +876,7 @@ export const Responsiveness: Story = {
         <div class="fab-resp-vp fab-resp-live">
           <div class="fab-resp-scaffold">Drag to resize this frame.</div>
           <div class="fab-resp-corner">
-            <md-fab class="fab-resp-extended" icon="add" label="${t(globals.locale, 'fab.create')}" aria-label="Create"></md-fab>
+            <awc-fab class="fab-resp-extended" icon="add" label="${t(globals.locale, 'fab.create')}" aria-label="Create"></awc-fab>
           </div>
         </div>
       </section>
@@ -910,13 +910,13 @@ export const SlotChangeUpdatesIcon: Story = {
       <p style="${HEADING}">Icon slotted at runtime</p>
       <div style="${ROW}; align-items: flex-start; gap: 40px;">
         <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
-          <md-fab id="fab-slot-runtime" aria-label="Bookmark"></md-fab>
+          <awc-fab id="fab-slot-runtime" aria-label="Bookmark"></awc-fab>
           <span style="font-size: 12px; opacity: 0.7;">No icon yet — empty by design</span>
         </div>
         <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
-          <md-fab aria-label="Bookmark">
+          <awc-fab aria-label="Bookmark">
             <span slot="icon" class="material-symbols-outlined">bookmark</span>
-          </md-fab>
+          </awc-fab>
           <span style="font-size: 12px; opacity: 0.7;">After an icon is slotted</span>
         </div>
       </div>
@@ -972,7 +972,7 @@ export const MissingAccessibleNameWarns: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">Correctly labelled (no warning)</p>
       <div style="${ROW}">
-        <md-fab icon="add" label="Labelled FAB"></md-fab>
+        <awc-fab icon="add" label="Labelled FAB"></awc-fab>
       </div>
     </div>
   `,
@@ -984,10 +984,10 @@ export const MissingAccessibleNameWarns: Story = {
       warnings.push(String(args[0]));
     };
     try {
-      const nameless = document.createElement('md-fab');
+      const nameless = document.createElement('awc-fab');
       nameless.setAttribute('icon', 'add'); // no aria-label / aria-labelledby / label
       canvasElement.appendChild(nameless);
-      await customElements.whenDefined('md-fab');
+      await customElements.whenDefined('awc-fab');
       await waitFor(() => expect(nameless.classList.contains('hydrated')).toBe(true));
       // componentDidLoad → warnMissingAccessibleName fires the WCAG warning.
       await waitFor(() =>
@@ -1020,8 +1020,8 @@ export const AccessibleNameSources: Story = {
     <div style="${SECTION}">
       <span id="fab-ext-name" style="display:block; margin-bottom:8px; color:#49454F; font-size:13px;">Compose message</span>
       <div style="${ROW}">
-        <md-fab id="fab-name-label" icon="edit" label="Compose"></md-fab>
-        <md-fab id="fab-name-labelledby" icon="edit" aria-labelledby="fab-ext-name"></md-fab>
+        <awc-fab id="fab-name-label" icon="edit" label="Compose"></awc-fab>
+        <awc-fab id="fab-name-labelledby" icon="edit" aria-labelledby="fab-ext-name"></awc-fab>
       </div>
     </div>
   `,

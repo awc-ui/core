@@ -56,14 +56,14 @@ const otpListeners = {
 </script>
 
 <template>
-  <md-step
+  <awc-step
     :label="c('wealth.proposal.step.sign')"
     :description="c('wealth.proposal.step.signHint')"
     :error="inError"
     :error-text="inError ? c(STEP_MESSAGE[STEP_SIGN]) : ''"
   >
     <div class="grid-wide">
-      <md-card variant="outlined" full-width class="surface-card step-card">
+      <awc-card variant="outlined" full-width class="surface-card step-card">
         <div class="stack">
           <p class="field-label">{{ c('wealth.proposal.summary.title') }}</p>
           <p class="muted">{{ c('wealth.proposal.summary.hint') }}</p>
@@ -105,7 +105,7 @@ const otpListeners = {
 
           <div v-if="excluded.length > 0" class="row">
             <span class="muted">{{ c('wealth.proposal.summary.excluded') }}</span>
-            <md-chip
+            <awc-chip
               v-for="entry in excluded"
               :key="entry"
               variant="assist"
@@ -113,12 +113,12 @@ const otpListeners = {
               color="warning"
               icon="block"
               :label="c(`wealth.instrumentType.${entry}`)"
-            ></md-chip>
+            ></awc-chip>
           </div>
 
           <div class="sign-block">
             <!--
-              A one-time code goes in `md-otp-field`, never a row of text
+              A one-time code goes in `awc-otp-field`, never a row of text
               fields (§5.2). `incomplete-label` is what makes a half-typed
               code invalid rather than merely empty.
 
@@ -129,7 +129,7 @@ const otpListeners = {
               occupying, so nothing moves and nothing shouts. What actually
               enforces the rule is `next-disabled` on the stepper.
             -->
-            <md-otp-field
+            <awc-otp-field
               v-awc="{ on: otpListeners }"
               name="confirmationCode"
               :length="CODE_LENGTH"
@@ -142,12 +142,12 @@ const otpListeners = {
               :incomplete-label="c('wealth.proposal.error.code')"
               reserve-supporting-space
               required
-            ></md-otp-field>
+            ></awc-otp-field>
           </div>
         </div>
-      </md-card>
+      </awc-card>
 
-      <md-card variant="outlined" full-width class="surface-card step-card">
+      <awc-card variant="outlined" full-width class="surface-card step-card">
         <div class="stack">
           <div class="row row--between">
             <p class="field-label">{{ c('wealth.proposal.summary.instruments') }}</p>
@@ -155,8 +155,8 @@ const otpListeners = {
           </div>
           <!-- A vertical set of records, not a table (§5.5). `lines` matches
                what is actually passed — a headline and one supporting line. -->
-          <md-list :aria-label="c('wealth.proposal.summary.instruments')">
-            <md-list-item
+          <awc-list :aria-label="c('wealth.proposal.summary.instruments')">
+            <awc-list-item
               v-for="instrument in instruments.slice(0, SUMMARY_LIST_LIMIT)"
               :key="instrument.id"
               :lines="2"
@@ -168,13 +168,13 @@ const otpListeners = {
                   currency: instrument.currency,
                 })
               "
-            ></md-list-item>
-          </md-list>
+            ></awc-list-item>
+          </awc-list>
           <p v-if="instruments.length > SUMMARY_LIST_LIMIT" class="muted">
             {{ c('wealth.common.more', { count: instruments.length - SUMMARY_LIST_LIMIT }) }}
           </p>
         </div>
-      </md-card>
+      </awc-card>
     </div>
-  </md-step>
+  </awc-step>
 </template>

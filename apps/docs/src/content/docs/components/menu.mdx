@@ -17,27 +17,27 @@ import subMenuItemApi from "../../../data/components/sub-menu-item.json";
 
 **A temporary set of actions or options, anchored to a trigger.** It handles
 placement, flipping, roving focus, typeahead and dismissal. It is also the
-dropdown surface inside [`md-select`](/components/select/),
-[`md-multi-select`](/components/multi-select/),
-[`md-autocomplete`](/components/autocomplete/) and
-[`md-date-picker`](/components/date-picker/).
+dropdown surface inside [`awc-select`](/components/select/),
+[`awc-multi-select`](/components/multi-select/),
+[`awc-autocomplete`](/components/autocomplete/) and
+[`awc-date-picker`](/components/date-picker/).
 
 The menus below start **closed** — click a trigger to open one.
 
 <ComponentDemo
-  html={`<md-icon-button id="menu-demo-more" icon="more_vert" aria-label="More actions" onclick="document.getElementById('menu-demo-overflow').show()"></md-icon-button>
-<md-menu id="menu-demo-overflow" anchor="menu-demo-more" placement="bottom-start">
-  <md-menu-item headline="Rename"></md-menu-item>
-  <md-menu-item headline="Duplicate"></md-menu-item>
-  <md-menu-item headline="Delete"></md-menu-item>
-</md-menu>`}
-  htmlForCode={`<md-icon-button id="more" icon="more_vert" aria-label="More actions"></md-icon-button>
+  html={`<awc-icon-button id="menu-demo-more" icon="more_vert" aria-label="More actions" onclick="document.getElementById('menu-demo-overflow').show()"></awc-icon-button>
+<awc-menu id="menu-demo-overflow" anchor="menu-demo-more" placement="bottom-start">
+  <awc-menu-item headline="Rename"></awc-menu-item>
+  <awc-menu-item headline="Duplicate"></awc-menu-item>
+  <awc-menu-item headline="Delete"></awc-menu-item>
+</awc-menu>`}
+  htmlForCode={`<awc-icon-button id="more" icon="more_vert" aria-label="More actions"></awc-icon-button>
 
-<md-menu id="overflow" anchor="more" placement="bottom-start">
-  <md-menu-item headline="Rename"></md-menu-item>
-  <md-menu-item headline="Duplicate"></md-menu-item>
-  <md-menu-item headline="Delete"></md-menu-item>
-</md-menu>
+<awc-menu id="overflow" anchor="more" placement="bottom-start">
+  <awc-menu-item headline="Rename"></awc-menu-item>
+  <awc-menu-item headline="Duplicate"></awc-menu-item>
+  <awc-menu-item headline="Delete"></awc-menu-item>
+</awc-menu>
 
 <script type="module">
   const trigger = document.getElementById('more');
@@ -56,7 +56,7 @@ The menus below start **closed** — click a trigger to open one.
 
 ## Install
 
-<ComponentSetup tag="md-menu" example="" />
+<ComponentSetup tag="awc-menu" example="" />
 
 ## When to use
 
@@ -64,20 +64,20 @@ The menus below start **closed** — click a trigger to open one.
   row actions.
 - More options than fit comfortably on screen — M3 notes a menu takes less
   space than a set of radio buttons or chips.
-- Nested action groups via [`md-sub-menu-item`](/components/menu/#md-sub-menu-item).
+- Nested action groups via [`awc-sub-menu-item`](/components/menu/#awc-sub-menu-item).
 
 ### When not to use
 
 | Situation | Use instead |
 |---|---|
-| Actions that should always be visible | [`md-toolbar`](/components/toolbar/) |
-| Choosing a value in a form | [`md-select`](/components/select/) / [`md-multi-select`](/components/multi-select/) |
-| 2–5 exclusive options | [`md-segmented-button`](/components/segmented-button/) |
-| A list of records | [`md-list`](/components/list/) |
-| A blocking decision | [`md-dialog`](/components/dialog/) |
-| Supplementary panel content | [`md-side-sheet`](/components/side-sheet/) / [`md-bottom-sheet`](/components/bottom-sheet/) |
-| Top-level navigation | [`md-navigation-bar`](/components/navigation-bar/) / [`md-navigation-rail`](/components/navigation-rail/) |
-| One default action plus variants | [`md-split-button`](/components/split-button/) |
+| Actions that should always be visible | [`awc-toolbar`](/components/toolbar/) |
+| Choosing a value in a form | [`awc-select`](/components/select/) / [`awc-multi-select`](/components/multi-select/) |
+| 2–5 exclusive options | [`awc-segmented-button`](/components/segmented-button/) |
+| A list of records | [`awc-list`](/components/list/) |
+| A blocking decision | [`awc-dialog`](/components/dialog/) |
+| Supplementary panel content | [`awc-side-sheet`](/components/side-sheet/) / [`awc-bottom-sheet`](/components/bottom-sheet/) |
+| Top-level navigation | [`awc-navigation-bar`](/components/navigation-bar/) / [`awc-navigation-rail`](/components/navigation-rail/) |
+| One default action plus variants | [`awc-split-button`](/components/split-button/) |
 
 ### Decision cues
 
@@ -86,7 +86,7 @@ The menus below start **closed** — click a trigger to open one.
 | Commands (rename, delete) | Default `menu` semantics |
 | Values the user picks from | `listbox` + `presentation="option"` rows |
 | Multi-select rows | `keep-open` on the items (add `persistent` only if the menu should also survive an outside click) |
-| Sections with headings | `layout="grouped"` + `md-menu-item-group` |
+| Sections with headings | `layout="grouped"` + `awc-menu-item-group` |
 | Surface at least as wide as the trigger | `match-anchor-width` |
 | A sheet on compact viewports | `responsive` |
 | No open animation | `quick` |
@@ -105,14 +105,14 @@ The menu does **not** wire the trigger for you. Call `show()` yourself, and set
 Any element can be the trigger — a button, an icon button, a chip, a row:
 
 <ComponentDemo
-  html={`<md-button id="mt-btn" variant="filled" trailing-icon="arrow_drop_down" onclick="document.getElementById('mt-m1').show()">Button</md-button>
-<md-menu id="mt-m1" anchor="mt-btn"><md-menu-item headline="Rename"></md-menu-item><md-menu-item headline="Duplicate"></md-menu-item></md-menu>
+  html={`<awc-button id="mt-btn" variant="filled" trailing-icon="arrow_drop_down" onclick="document.getElementById('mt-m1').show()">Button</awc-button>
+<awc-menu id="mt-m1" anchor="mt-btn"><awc-menu-item headline="Rename"></awc-menu-item><awc-menu-item headline="Duplicate"></awc-menu-item></awc-menu>
 
-<md-icon-button id="mt-icon" icon="more_vert" aria-label="More actions" onclick="document.getElementById('mt-m2').show()"></md-icon-button>
-<md-menu id="mt-m2" anchor="mt-icon"><md-menu-item headline="Rename"></md-menu-item><md-menu-item headline="Delete"></md-menu-item></md-menu>
+<awc-icon-button id="mt-icon" icon="more_vert" aria-label="More actions" onclick="document.getElementById('mt-m2').show()"></awc-icon-button>
+<awc-menu id="mt-m2" anchor="mt-icon"><awc-menu-item headline="Rename"></awc-menu-item><awc-menu-item headline="Delete"></awc-menu-item></awc-menu>
 
-<md-chip id="mt-chip" appearance="assist" onclick="document.getElementById('mt-m3').show()">Filter</md-chip>
-<md-menu id="mt-m3" anchor="mt-chip"><md-menu-item headline="Newest" type="radio" selected></md-menu-item><md-menu-item headline="Oldest" type="radio"></md-menu-item></md-menu>`}
+<awc-chip id="mt-chip" appearance="assist" onclick="document.getElementById('mt-m3').show()">Filter</awc-chip>
+<awc-menu id="mt-m3" anchor="mt-chip"><awc-menu-item headline="Newest" type="radio" selected></awc-menu-item><awc-menu-item headline="Oldest" type="radio"></awc-menu-item></awc-menu>`}
   label="Three trigger shapes — the wiring is identical"
   storyId="navigation-menu--menu-triggers"
 />
@@ -124,14 +124,14 @@ menu flips to the opposite side when it would overflow the viewport, and slides
 along the anchor when it would run off the inline edge — you do not opt in.
 
 <ComponentDemo
-  html={`<md-button id="ap-1" variant="outlined" onclick="document.getElementById('ap-m1').show()">bottom-start</md-button>
-<md-menu id="ap-m1" anchor="ap-1" placement="bottom-start"><md-menu-item headline="One"></md-menu-item><md-menu-item headline="Two"></md-menu-item></md-menu>
+  html={`<awc-button id="ap-1" variant="outlined" onclick="document.getElementById('ap-m1').show()">bottom-start</awc-button>
+<awc-menu id="ap-m1" anchor="ap-1" placement="bottom-start"><awc-menu-item headline="One"></awc-menu-item><awc-menu-item headline="Two"></awc-menu-item></awc-menu>
 
-<md-button id="ap-2" variant="outlined" onclick="document.getElementById('ap-m2').show()">bottom-end</md-button>
-<md-menu id="ap-m2" anchor="ap-2" placement="bottom-end"><md-menu-item headline="One"></md-menu-item><md-menu-item headline="Two"></md-menu-item></md-menu>
+<awc-button id="ap-2" variant="outlined" onclick="document.getElementById('ap-m2').show()">bottom-end</awc-button>
+<awc-menu id="ap-m2" anchor="ap-2" placement="bottom-end"><awc-menu-item headline="One"></awc-menu-item><awc-menu-item headline="Two"></awc-menu-item></awc-menu>
 
-<md-button id="ap-3" variant="outlined" onclick="document.getElementById('ap-m3').show()">top-start</md-button>
-<md-menu id="ap-m3" anchor="ap-3" placement="top-start"><md-menu-item headline="One"></md-menu-item><md-menu-item headline="Two"></md-menu-item></md-menu>`}
+<awc-button id="ap-3" variant="outlined" onclick="document.getElementById('ap-m3').show()">top-start</awc-button>
+<awc-menu id="ap-m3" anchor="ap-3" placement="top-start"><awc-menu-item headline="One"></awc-menu-item><awc-menu-item headline="Two"></awc-menu-item></awc-menu>`}
   label="Placement — and it flips itself near a viewport edge"
   storyId="navigation-menu--auto-positioning"
 />
@@ -142,23 +142,23 @@ along the anchor when it would run off the inline edge — you do not opt in.
 sparingly.
 
 <ComponentDemo
-  html={`<md-button id="menu-demo-t-baseline" variant="outlined" onclick="document.getElementById('menu-demo-m-baseline').show()">Baseline</md-button>
-<md-menu id="menu-demo-m-baseline" anchor="menu-demo-t-baseline" variant="baseline">
-  <md-menu-item headline="Rename"></md-menu-item>
-  <md-menu-item headline="Duplicate"></md-menu-item>
-</md-menu>
+  html={`<awc-button id="menu-demo-t-baseline" variant="outlined" onclick="document.getElementById('menu-demo-m-baseline').show()">Baseline</awc-button>
+<awc-menu id="menu-demo-m-baseline" anchor="menu-demo-t-baseline" variant="baseline">
+  <awc-menu-item headline="Rename"></awc-menu-item>
+  <awc-menu-item headline="Duplicate"></awc-menu-item>
+</awc-menu>
 
-<md-button id="menu-demo-t-standard" variant="outlined" onclick="document.getElementById('menu-demo-m-standard').show()">Standard</md-button>
-<md-menu id="menu-demo-m-standard" anchor="menu-demo-t-standard" variant="standard">
-  <md-menu-item headline="Rename"></md-menu-item>
-  <md-menu-item headline="Duplicate"></md-menu-item>
-</md-menu>
+<awc-button id="menu-demo-t-standard" variant="outlined" onclick="document.getElementById('menu-demo-m-standard').show()">Standard</awc-button>
+<awc-menu id="menu-demo-m-standard" anchor="menu-demo-t-standard" variant="standard">
+  <awc-menu-item headline="Rename"></awc-menu-item>
+  <awc-menu-item headline="Duplicate"></awc-menu-item>
+</awc-menu>
 
-<md-button id="menu-demo-t-vibrant" variant="outlined" onclick="document.getElementById('menu-demo-m-vibrant').show()">Vibrant</md-button>
-<md-menu id="menu-demo-m-vibrant" anchor="menu-demo-t-vibrant" variant="vibrant">
-  <md-menu-item headline="Rename"></md-menu-item>
-  <md-menu-item headline="Duplicate"></md-menu-item>
-</md-menu>`}
+<awc-button id="menu-demo-t-vibrant" variant="outlined" onclick="document.getElementById('menu-demo-m-vibrant').show()">Vibrant</awc-button>
+<awc-menu id="menu-demo-m-vibrant" anchor="menu-demo-t-vibrant" variant="vibrant">
+  <awc-menu-item headline="Rename"></awc-menu-item>
+  <awc-menu-item headline="Duplicate"></awc-menu-item>
+</awc-menu>`}
   label="Three surface tones"
   storyId="navigation-menu--baseline"
 />
@@ -176,39 +176,39 @@ should keep:
   html={`<div style="display: flex; gap: 32px; flex-wrap: wrap;">
   <div style="display: grid; gap: 8px; justify-items: start;">
     <span style="font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface-variant);">Checkbox — check end (default)</span>
-    <md-button id="sel-cb-end-t" variant="outlined" onclick="document.getElementById('sel-cb-end-m').show()">Preferences</md-button>
-    <md-menu id="sel-cb-end-m" anchor="sel-cb-end-t" variant="standard">
-      <md-menu-item headline="Notifications" type="checkbox" keep-open selected><span slot="leading-icon" class="material-symbols-outlined">notifications</span></md-menu-item>
-      <md-menu-item headline="Dark mode" type="checkbox" keep-open><span slot="leading-icon" class="material-symbols-outlined">dark_mode</span></md-menu-item>
-      <md-menu-item headline="Compact view" type="checkbox" keep-open><span slot="leading-icon" class="material-symbols-outlined">view_compact</span></md-menu-item>
-    </md-menu>
+    <awc-button id="sel-cb-end-t" variant="outlined" onclick="document.getElementById('sel-cb-end-m').show()">Preferences</awc-button>
+    <awc-menu id="sel-cb-end-m" anchor="sel-cb-end-t" variant="standard">
+      <awc-menu-item headline="Notifications" type="checkbox" keep-open selected><span slot="leading-icon" class="material-symbols-outlined">notifications</span></awc-menu-item>
+      <awc-menu-item headline="Dark mode" type="checkbox" keep-open><span slot="leading-icon" class="material-symbols-outlined">dark_mode</span></awc-menu-item>
+      <awc-menu-item headline="Compact view" type="checkbox" keep-open><span slot="leading-icon" class="material-symbols-outlined">view_compact</span></awc-menu-item>
+    </awc-menu>
   </div>
   <div style="display: grid; gap: 8px; justify-items: start;">
     <span style="font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface-variant);">Checkbox — check start</span>
-    <md-button id="sel-cb-start-t" variant="outlined" onclick="document.getElementById('sel-cb-start-m').show()">Preferences</md-button>
-    <md-menu id="sel-cb-start-m" anchor="sel-cb-start-t" variant="standard" check-position="start">
-      <md-menu-item headline="Notifications" type="checkbox" keep-open selected><span slot="leading-icon" class="material-symbols-outlined">notifications</span></md-menu-item>
-      <md-menu-item headline="Dark mode" type="checkbox" keep-open><span slot="leading-icon" class="material-symbols-outlined">dark_mode</span></md-menu-item>
-      <md-menu-item headline="Compact view" type="checkbox" keep-open><span slot="leading-icon" class="material-symbols-outlined">view_compact</span></md-menu-item>
-    </md-menu>
+    <awc-button id="sel-cb-start-t" variant="outlined" onclick="document.getElementById('sel-cb-start-m').show()">Preferences</awc-button>
+    <awc-menu id="sel-cb-start-m" anchor="sel-cb-start-t" variant="standard" check-position="start">
+      <awc-menu-item headline="Notifications" type="checkbox" keep-open selected><span slot="leading-icon" class="material-symbols-outlined">notifications</span></awc-menu-item>
+      <awc-menu-item headline="Dark mode" type="checkbox" keep-open><span slot="leading-icon" class="material-symbols-outlined">dark_mode</span></awc-menu-item>
+      <awc-menu-item headline="Compact view" type="checkbox" keep-open><span slot="leading-icon" class="material-symbols-outlined">view_compact</span></awc-menu-item>
+    </awc-menu>
   </div>
   <div style="display: grid; gap: 8px; justify-items: start;">
     <span style="font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface-variant);">Radio — check end (default)</span>
-    <md-button id="sel-rd-end-t" variant="outlined" onclick="document.getElementById('sel-rd-end-m').show()">Sort</md-button>
-    <md-menu id="sel-rd-end-m" anchor="sel-rd-end-t" variant="standard">
-      <md-menu-item headline="Newest first" type="radio" keep-open selected><span slot="leading-icon" class="material-symbols-outlined">arrow_upward</span></md-menu-item>
-      <md-menu-item headline="Oldest first" type="radio" keep-open><span slot="leading-icon" class="material-symbols-outlined">arrow_downward</span></md-menu-item>
-      <md-menu-item headline="Name" type="radio" keep-open><span slot="leading-icon" class="material-symbols-outlined">sort_by_alpha</span></md-menu-item>
-    </md-menu>
+    <awc-button id="sel-rd-end-t" variant="outlined" onclick="document.getElementById('sel-rd-end-m').show()">Sort</awc-button>
+    <awc-menu id="sel-rd-end-m" anchor="sel-rd-end-t" variant="standard">
+      <awc-menu-item headline="Newest first" type="radio" keep-open selected><span slot="leading-icon" class="material-symbols-outlined">arrow_upward</span></awc-menu-item>
+      <awc-menu-item headline="Oldest first" type="radio" keep-open><span slot="leading-icon" class="material-symbols-outlined">arrow_downward</span></awc-menu-item>
+      <awc-menu-item headline="Name" type="radio" keep-open><span slot="leading-icon" class="material-symbols-outlined">sort_by_alpha</span></awc-menu-item>
+    </awc-menu>
   </div>
   <div style="display: grid; gap: 8px; justify-items: start;">
     <span style="font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface-variant);">Radio — check start</span>
-    <md-button id="sel-rd-start-t" variant="outlined" onclick="document.getElementById('sel-rd-start-m').show()">Sort</md-button>
-    <md-menu id="sel-rd-start-m" anchor="sel-rd-start-t" variant="standard" check-position="start">
-      <md-menu-item headline="Newest first" type="radio" keep-open selected><span slot="leading-icon" class="material-symbols-outlined">arrow_upward</span></md-menu-item>
-      <md-menu-item headline="Oldest first" type="radio" keep-open><span slot="leading-icon" class="material-symbols-outlined">arrow_downward</span></md-menu-item>
-      <md-menu-item headline="Name" type="radio" keep-open><span slot="leading-icon" class="material-symbols-outlined">sort_by_alpha</span></md-menu-item>
-    </md-menu>
+    <awc-button id="sel-rd-start-t" variant="outlined" onclick="document.getElementById('sel-rd-start-m').show()">Sort</awc-button>
+    <awc-menu id="sel-rd-start-m" anchor="sel-rd-start-t" variant="standard" check-position="start">
+      <awc-menu-item headline="Newest first" type="radio" keep-open selected><span slot="leading-icon" class="material-symbols-outlined">arrow_upward</span></awc-menu-item>
+      <awc-menu-item headline="Oldest first" type="radio" keep-open><span slot="leading-icon" class="material-symbols-outlined">arrow_downward</span></awc-menu-item>
+      <awc-menu-item headline="Name" type="radio" keep-open><span slot="leading-icon" class="material-symbols-outlined">sort_by_alpha</span></awc-menu-item>
+    </awc-menu>
   </div>
 </div>`}
   label="Checkbox and radio rows, with the check leading or trailing"
@@ -219,13 +219,13 @@ One menu can mix a command, a checkbox and a radio group — the row `type` is
 per row, not per menu:
 
 <ComponentDemo
-  html={`<md-button id="sel-mix-t" variant="outlined" onclick="document.getElementById('sel-mix-m').show()">View</md-button>
-<md-menu id="sel-mix-m" anchor="sel-mix-t" variant="standard">
-  <md-menu-item headline="Reload"><span slot="leading-icon" class="material-symbols-outlined">refresh</span></md-menu-item>
-  <md-menu-item headline="Show sidebar" type="checkbox" keep-open selected divider><span slot="leading-icon" class="material-symbols-outlined">view_sidebar</span></md-menu-item>
-  <md-menu-item headline="Comfortable" type="radio" keep-open selected><span slot="leading-icon" class="material-symbols-outlined">density_large</span></md-menu-item>
-  <md-menu-item headline="Compact" type="radio" keep-open><span slot="leading-icon" class="material-symbols-outlined">density_small</span></md-menu-item>
-</md-menu>`}
+  html={`<awc-button id="sel-mix-t" variant="outlined" onclick="document.getElementById('sel-mix-m').show()">View</awc-button>
+<awc-menu id="sel-mix-m" anchor="sel-mix-t" variant="standard">
+  <awc-menu-item headline="Reload"><span slot="leading-icon" class="material-symbols-outlined">refresh</span></awc-menu-item>
+  <awc-menu-item headline="Show sidebar" type="checkbox" keep-open selected divider><span slot="leading-icon" class="material-symbols-outlined">view_sidebar</span></awc-menu-item>
+  <awc-menu-item headline="Comfortable" type="radio" keep-open selected><span slot="leading-icon" class="material-symbols-outlined">density_large</span></awc-menu-item>
+  <awc-menu-item headline="Compact" type="radio" keep-open><span slot="leading-icon" class="material-symbols-outlined">density_small</span></awc-menu-item>
+</awc-menu>`}
   label="Mixed row types in one menu"
   storyId="navigation-menu--selection"
 />
@@ -239,34 +239,34 @@ the menu's `variant` change:
   html={`<div style="display: flex; gap: 40px; flex-wrap: wrap;">
   <div style="display: grid; gap: 8px; justify-items: start;">
     <span style="font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface-variant);">Filled button — baseline menu</span>
-    <md-button id="tr-bl-t" variant="filled" onclick="document.getElementById('tr-bl-m').show()">Actions</md-button>
-    <md-menu id="tr-bl-m" anchor="tr-bl-t" variant="baseline">
-      <md-menu-item headline="Edit"><span slot="leading-icon" class="material-symbols-outlined">edit</span></md-menu-item>
-      <md-menu-item headline="Duplicate"><span slot="leading-icon" class="material-symbols-outlined">content_copy</span></md-menu-item>
-      <md-menu-item headline="Delete" divider><span slot="leading-icon" class="material-symbols-outlined">delete</span></md-menu-item>
-      <md-menu-item headline="Move to"><span slot="leading-icon" class="material-symbols-outlined">drive_file_move</span></md-menu-item>
-    </md-menu>
+    <awc-button id="tr-bl-t" variant="filled" onclick="document.getElementById('tr-bl-m').show()">Actions</awc-button>
+    <awc-menu id="tr-bl-m" anchor="tr-bl-t" variant="baseline">
+      <awc-menu-item headline="Edit"><span slot="leading-icon" class="material-symbols-outlined">edit</span></awc-menu-item>
+      <awc-menu-item headline="Duplicate"><span slot="leading-icon" class="material-symbols-outlined">content_copy</span></awc-menu-item>
+      <awc-menu-item headline="Delete" divider><span slot="leading-icon" class="material-symbols-outlined">delete</span></awc-menu-item>
+      <awc-menu-item headline="Move to"><span slot="leading-icon" class="material-symbols-outlined">drive_file_move</span></awc-menu-item>
+    </awc-menu>
   </div>
 
   <div style="display: grid; gap: 8px; justify-items: start;">
     <span style="font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface-variant);">Outlined button — standard menu</span>
-    <md-button id="tr-st-t" variant="outlined" onclick="document.getElementById('tr-st-m').show()">File</md-button>
-    <md-menu id="tr-st-m" anchor="tr-st-t" variant="standard">
-      <md-menu-item headline="New" trailing-text="⌘N"><span slot="leading-icon" class="material-symbols-outlined">note_add</span></md-menu-item>
-      <md-menu-item headline="Open" trailing-text="⌘O"><span slot="leading-icon" class="material-symbols-outlined">folder_open</span></md-menu-item>
-      <md-menu-item headline="Save" trailing-text="⌘S" divider><span slot="leading-icon" class="material-symbols-outlined">save</span></md-menu-item>
-      <md-menu-item headline="Export"><span slot="leading-icon" class="material-symbols-outlined">download</span></md-menu-item>
-    </md-menu>
+    <awc-button id="tr-st-t" variant="outlined" onclick="document.getElementById('tr-st-m').show()">File</awc-button>
+    <awc-menu id="tr-st-m" anchor="tr-st-t" variant="standard">
+      <awc-menu-item headline="New" trailing-text="⌘N"><span slot="leading-icon" class="material-symbols-outlined">note_add</span></awc-menu-item>
+      <awc-menu-item headline="Open" trailing-text="⌘O"><span slot="leading-icon" class="material-symbols-outlined">folder_open</span></awc-menu-item>
+      <awc-menu-item headline="Save" trailing-text="⌘S" divider><span slot="leading-icon" class="material-symbols-outlined">save</span></awc-menu-item>
+      <awc-menu-item headline="Export"><span slot="leading-icon" class="material-symbols-outlined">download</span></awc-menu-item>
+    </awc-menu>
   </div>
 
   <div style="display: grid; gap: 8px; justify-items: start;">
     <span style="font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface-variant);">Icon button — vibrant menu</span>
-    <md-icon-button id="tr-vb-t" icon="more_vert" aria-label="More actions" onclick="document.getElementById('tr-vb-m').show()"></md-icon-button>
-    <md-menu id="tr-vb-m" anchor="tr-vb-t" variant="vibrant">
-      <md-menu-item headline="Rename"><span slot="leading-icon" class="material-symbols-outlined">edit</span></md-menu-item>
-      <md-menu-item headline="Share"><span slot="leading-icon" class="material-symbols-outlined">share</span></md-menu-item>
-      <md-menu-item headline="Archive"><span slot="leading-icon" class="material-symbols-outlined">archive</span></md-menu-item>
-    </md-menu>
+    <awc-icon-button id="tr-vb-t" icon="more_vert" aria-label="More actions" onclick="document.getElementById('tr-vb-m').show()"></awc-icon-button>
+    <awc-menu id="tr-vb-m" anchor="tr-vb-t" variant="vibrant">
+      <awc-menu-item headline="Rename"><span slot="leading-icon" class="material-symbols-outlined">edit</span></awc-menu-item>
+      <awc-menu-item headline="Share"><span slot="leading-icon" class="material-symbols-outlined">share</span></awc-menu-item>
+      <awc-menu-item headline="Archive"><span slot="leading-icon" class="material-symbols-outlined">archive</span></awc-menu-item>
+    </awc-menu>
   </div>
 </div>`}
   label="Three trigger shapes, three surface tones"
@@ -281,25 +281,25 @@ carry navigation rather than one-off commands.
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 24px; flex-wrap: wrap;">
-  <md-button id="vib-flat-t" variant="outlined" onclick="document.getElementById('vib-flat-m').show()">Vibrant, flat</md-button>
-  <md-menu id="vib-flat-m" anchor="vib-flat-t" variant="vibrant">
-    <md-menu-item headline="Inbox"><span slot="leading-icon" class="material-symbols-outlined">inbox</span></md-menu-item>
-    <md-menu-item headline="Starred" selected><span slot="leading-icon" class="material-symbols-outlined">star</span></md-menu-item>
-    <md-menu-item headline="Sent"><span slot="leading-icon" class="material-symbols-outlined">send</span></md-menu-item>
-    <md-menu-item headline="Drafts"><span slot="leading-icon" class="material-symbols-outlined">drafts</span></md-menu-item>
-  </md-menu>
+  <awc-button id="vib-flat-t" variant="outlined" onclick="document.getElementById('vib-flat-m').show()">Vibrant, flat</awc-button>
+  <awc-menu id="vib-flat-m" anchor="vib-flat-t" variant="vibrant">
+    <awc-menu-item headline="Inbox"><span slot="leading-icon" class="material-symbols-outlined">inbox</span></awc-menu-item>
+    <awc-menu-item headline="Starred" selected><span slot="leading-icon" class="material-symbols-outlined">star</span></awc-menu-item>
+    <awc-menu-item headline="Sent"><span slot="leading-icon" class="material-symbols-outlined">send</span></awc-menu-item>
+    <awc-menu-item headline="Drafts"><span slot="leading-icon" class="material-symbols-outlined">drafts</span></awc-menu-item>
+  </awc-menu>
 
-  <md-button id="vib-gap-t" variant="outlined" onclick="document.getElementById('vib-gap-m').show()">Vibrant, grouped</md-button>
-  <md-menu id="vib-gap-m" anchor="vib-gap-t" variant="vibrant" layout="grouped" use-gap>
-    <md-menu-item-group label="Overview">
-        <md-menu-item headline="Dashboard"><span slot="leading-icon" class="material-symbols-outlined">dashboard</span></md-menu-item>
-        <md-menu-item headline="Analytics"><span slot="leading-icon" class="material-symbols-outlined">analytics</span></md-menu-item>
-    </md-menu-item-group>
-    <md-menu-item-group label="Tools">
-        <md-menu-item headline="Reports"><span slot="leading-icon" class="material-symbols-outlined">description</span></md-menu-item>
-        <md-menu-item headline="Settings"><span slot="leading-icon" class="material-symbols-outlined">settings</span></md-menu-item>
-    </md-menu-item-group>
-  </md-menu>
+  <awc-button id="vib-gap-t" variant="outlined" onclick="document.getElementById('vib-gap-m').show()">Vibrant, grouped</awc-button>
+  <awc-menu id="vib-gap-m" anchor="vib-gap-t" variant="vibrant" layout="grouped" use-gap>
+    <awc-menu-item-group label="Overview">
+        <awc-menu-item headline="Dashboard"><span slot="leading-icon" class="material-symbols-outlined">dashboard</span></awc-menu-item>
+        <awc-menu-item headline="Analytics"><span slot="leading-icon" class="material-symbols-outlined">analytics</span></awc-menu-item>
+    </awc-menu-item-group>
+    <awc-menu-item-group label="Tools">
+        <awc-menu-item headline="Reports"><span slot="leading-icon" class="material-symbols-outlined">description</span></awc-menu-item>
+        <awc-menu-item headline="Settings"><span slot="leading-icon" class="material-symbols-outlined">settings</span></awc-menu-item>
+    </awc-menu-item-group>
+  </awc-menu>
 </div>`}
   label="Vibrant — flat, and grouped with gaps"
   storyId="navigation-menu--vertical-vibrant"
@@ -311,36 +311,36 @@ carry navigation rather than one-off commands.
 and scrolls with them.
 
 `use-gap` on a grouped menu swaps the divider between sections for real
-whitespace, and each `md-menu-item-group` keeps its own label. Compare the two
+whitespace, and each `awc-menu-item-group` keeps its own label. Compare the two
 variants — `standard` keeps the flat surface, `vibrant` tints the group bands:
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 24px; flex-wrap: wrap;">
-  <md-button id="gap-std-t" variant="outlined" onclick="document.getElementById('gap-std-m').show()">Standard</md-button>
-  <md-menu id="gap-std-m" anchor="gap-std-t" variant="standard" layout="grouped" use-gap>
-    <md-menu-item-group label="File">
-        <md-menu-item headline="New"><span slot="leading-icon" class="material-symbols-outlined">note_add</span></md-menu-item>
-        <md-menu-item headline="Open"><span slot="leading-icon" class="material-symbols-outlined">folder_open</span></md-menu-item>
-        <md-menu-item headline="Save" trailing-text="⌘S"><span slot="leading-icon" class="material-symbols-outlined">save</span></md-menu-item>
-    </md-menu-item-group>
-    <md-menu-item-group label="Edit">
-        <md-menu-item headline="Undo" trailing-text="⌘Z"><span slot="leading-icon" class="material-symbols-outlined">undo</span></md-menu-item>
-        <md-menu-item headline="Redo" trailing-text="⌘⇧Z"><span slot="leading-icon" class="material-symbols-outlined">redo</span></md-menu-item>
-    </md-menu-item-group>
-  </md-menu>
+  <awc-button id="gap-std-t" variant="outlined" onclick="document.getElementById('gap-std-m').show()">Standard</awc-button>
+  <awc-menu id="gap-std-m" anchor="gap-std-t" variant="standard" layout="grouped" use-gap>
+    <awc-menu-item-group label="File">
+        <awc-menu-item headline="New"><span slot="leading-icon" class="material-symbols-outlined">note_add</span></awc-menu-item>
+        <awc-menu-item headline="Open"><span slot="leading-icon" class="material-symbols-outlined">folder_open</span></awc-menu-item>
+        <awc-menu-item headline="Save" trailing-text="⌘S"><span slot="leading-icon" class="material-symbols-outlined">save</span></awc-menu-item>
+    </awc-menu-item-group>
+    <awc-menu-item-group label="Edit">
+        <awc-menu-item headline="Undo" trailing-text="⌘Z"><span slot="leading-icon" class="material-symbols-outlined">undo</span></awc-menu-item>
+        <awc-menu-item headline="Redo" trailing-text="⌘⇧Z"><span slot="leading-icon" class="material-symbols-outlined">redo</span></awc-menu-item>
+    </awc-menu-item-group>
+  </awc-menu>
 
-  <md-button id="gap-vib-t" variant="outlined" onclick="document.getElementById('gap-vib-m').show()">Vibrant</md-button>
-  <md-menu id="gap-vib-m" anchor="gap-vib-t" variant="vibrant" layout="grouped" use-gap>
-    <md-menu-item-group label="Mail">
-        <md-menu-item headline="Inbox"><span slot="leading-icon" class="material-symbols-outlined">inbox</span></md-menu-item>
-        <md-menu-item headline="Starred" selected><span slot="leading-icon" class="material-symbols-outlined">star</span></md-menu-item>
-        <md-menu-item headline="Sent"><span slot="leading-icon" class="material-symbols-outlined">send</span></md-menu-item>
-    </md-menu-item-group>
-    <md-menu-item-group label="Manage">
-        <md-menu-item headline="Archive"><span slot="leading-icon" class="material-symbols-outlined">archive</span></md-menu-item>
-        <md-menu-item headline="Delete"><span slot="leading-icon" class="material-symbols-outlined">delete</span></md-menu-item>
-    </md-menu-item-group>
-  </md-menu>
+  <awc-button id="gap-vib-t" variant="outlined" onclick="document.getElementById('gap-vib-m').show()">Vibrant</awc-button>
+  <awc-menu id="gap-vib-m" anchor="gap-vib-t" variant="vibrant" layout="grouped" use-gap>
+    <awc-menu-item-group label="Mail">
+        <awc-menu-item headline="Inbox"><span slot="leading-icon" class="material-symbols-outlined">inbox</span></awc-menu-item>
+        <awc-menu-item headline="Starred" selected><span slot="leading-icon" class="material-symbols-outlined">star</span></awc-menu-item>
+        <awc-menu-item headline="Sent"><span slot="leading-icon" class="material-symbols-outlined">send</span></awc-menu-item>
+    </awc-menu-item-group>
+    <awc-menu-item-group label="Manage">
+        <awc-menu-item headline="Archive"><span slot="leading-icon" class="material-symbols-outlined">archive</span></awc-menu-item>
+        <awc-menu-item headline="Delete"><span slot="leading-icon" class="material-symbols-outlined">delete</span></awc-menu-item>
+    </awc-menu-item-group>
+  </awc-menu>
 </div>`}
   label="Grouped with use-gap — standard next to vibrant"
   storyId="navigation-menu--grouped-with-gap"
@@ -353,59 +353,59 @@ Groups work without labels too — the cards alone carry the grouping — and
   html={`<div style="display: flex; gap: 32px; flex-wrap: wrap;">
   <div style="display: grid; gap: 8px; justify-items: start;">
     <span style="font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface-variant);">Standard — no labels</span>
-    <md-button id="gap-nl-std-t" variant="outlined" onclick="document.getElementById('gap-nl-std-m').show()">Edit</md-button>
-    <md-menu id="gap-nl-std-m" anchor="gap-nl-std-t" variant="standard" layout="grouped" use-gap>
-      <md-menu-item-group>
-        <md-menu-item headline="Undo" trailing-text="⌘Z"><span slot="leading-icon" class="material-symbols-outlined">undo</span></md-menu-item>
-        <md-menu-item headline="Redo" trailing-text="⌘⇧Z"><span slot="leading-icon" class="material-symbols-outlined">redo</span></md-menu-item>
-      </md-menu-item-group>
-      <md-menu-item-group>
-        <md-menu-item headline="Cut" trailing-text="⌘X"><span slot="leading-icon" class="material-symbols-outlined">content_cut</span></md-menu-item>
-        <md-menu-item headline="Copy" trailing-text="⌘C"><span slot="leading-icon" class="material-symbols-outlined">content_copy</span></md-menu-item>
-      </md-menu-item-group>
-    </md-menu>
+    <awc-button id="gap-nl-std-t" variant="outlined" onclick="document.getElementById('gap-nl-std-m').show()">Edit</awc-button>
+    <awc-menu id="gap-nl-std-m" anchor="gap-nl-std-t" variant="standard" layout="grouped" use-gap>
+      <awc-menu-item-group>
+        <awc-menu-item headline="Undo" trailing-text="⌘Z"><span slot="leading-icon" class="material-symbols-outlined">undo</span></awc-menu-item>
+        <awc-menu-item headline="Redo" trailing-text="⌘⇧Z"><span slot="leading-icon" class="material-symbols-outlined">redo</span></awc-menu-item>
+      </awc-menu-item-group>
+      <awc-menu-item-group>
+        <awc-menu-item headline="Cut" trailing-text="⌘X"><span slot="leading-icon" class="material-symbols-outlined">content_cut</span></awc-menu-item>
+        <awc-menu-item headline="Copy" trailing-text="⌘C"><span slot="leading-icon" class="material-symbols-outlined">content_copy</span></awc-menu-item>
+      </awc-menu-item-group>
+    </awc-menu>
   </div>
   <div style="display: grid; gap: 8px; justify-items: start;">
     <span style="font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface-variant);">Vibrant — no labels</span>
-    <md-button id="gap-nl-vib-t" variant="outlined" onclick="document.getElementById('gap-nl-vib-m').show()">Edit</md-button>
-    <md-menu id="gap-nl-vib-m" anchor="gap-nl-vib-t" variant="vibrant" layout="grouped" use-gap>
-      <md-menu-item-group>
-        <md-menu-item headline="Undo" trailing-text="⌘Z"><span slot="leading-icon" class="material-symbols-outlined">undo</span></md-menu-item>
-        <md-menu-item headline="Redo" trailing-text="⌘⇧Z"><span slot="leading-icon" class="material-symbols-outlined">redo</span></md-menu-item>
-      </md-menu-item-group>
-      <md-menu-item-group>
-        <md-menu-item headline="Cut" trailing-text="⌘X"><span slot="leading-icon" class="material-symbols-outlined">content_cut</span></md-menu-item>
-        <md-menu-item headline="Copy" trailing-text="⌘C"><span slot="leading-icon" class="material-symbols-outlined">content_copy</span></md-menu-item>
-      </md-menu-item-group>
-    </md-menu>
+    <awc-button id="gap-nl-vib-t" variant="outlined" onclick="document.getElementById('gap-nl-vib-m').show()">Edit</awc-button>
+    <awc-menu id="gap-nl-vib-m" anchor="gap-nl-vib-t" variant="vibrant" layout="grouped" use-gap>
+      <awc-menu-item-group>
+        <awc-menu-item headline="Undo" trailing-text="⌘Z"><span slot="leading-icon" class="material-symbols-outlined">undo</span></awc-menu-item>
+        <awc-menu-item headline="Redo" trailing-text="⌘⇧Z"><span slot="leading-icon" class="material-symbols-outlined">redo</span></awc-menu-item>
+      </awc-menu-item-group>
+      <awc-menu-item-group>
+        <awc-menu-item headline="Cut" trailing-text="⌘X"><span slot="leading-icon" class="material-symbols-outlined">content_cut</span></awc-menu-item>
+        <awc-menu-item headline="Copy" trailing-text="⌘C"><span slot="leading-icon" class="material-symbols-outlined">content_copy</span></awc-menu-item>
+      </awc-menu-item-group>
+    </awc-menu>
   </div>
   <div style="display: grid; gap: 8px; justify-items: start;">
     <span style="font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface-variant);">use-gap — cards</span>
-    <md-button id="gap-cmp-gap-t" variant="outlined" onclick="document.getElementById('gap-cmp-gap-m').show()">With gap</md-button>
-    <md-menu id="gap-cmp-gap-m" anchor="gap-cmp-gap-t" variant="standard" layout="grouped" use-gap>
-      <md-menu-item-group label="History">
-        <md-menu-item headline="Undo" trailing-text="⌘Z"><span slot="leading-icon" class="material-symbols-outlined">undo</span></md-menu-item>
-        <md-menu-item headline="Redo" trailing-text="⌘⇧Z"><span slot="leading-icon" class="material-symbols-outlined">redo</span></md-menu-item>
-      </md-menu-item-group>
-      <md-menu-item-group label="Clipboard">
-        <md-menu-item headline="Cut" trailing-text="⌘X"><span slot="leading-icon" class="material-symbols-outlined">content_cut</span></md-menu-item>
-        <md-menu-item headline="Copy" trailing-text="⌘C"><span slot="leading-icon" class="material-symbols-outlined">content_copy</span></md-menu-item>
-      </md-menu-item-group>
-    </md-menu>
+    <awc-button id="gap-cmp-gap-t" variant="outlined" onclick="document.getElementById('gap-cmp-gap-m').show()">With gap</awc-button>
+    <awc-menu id="gap-cmp-gap-m" anchor="gap-cmp-gap-t" variant="standard" layout="grouped" use-gap>
+      <awc-menu-item-group label="History">
+        <awc-menu-item headline="Undo" trailing-text="⌘Z"><span slot="leading-icon" class="material-symbols-outlined">undo</span></awc-menu-item>
+        <awc-menu-item headline="Redo" trailing-text="⌘⇧Z"><span slot="leading-icon" class="material-symbols-outlined">redo</span></awc-menu-item>
+      </awc-menu-item-group>
+      <awc-menu-item-group label="Clipboard">
+        <awc-menu-item headline="Cut" trailing-text="⌘X"><span slot="leading-icon" class="material-symbols-outlined">content_cut</span></awc-menu-item>
+        <awc-menu-item headline="Copy" trailing-text="⌘C"><span slot="leading-icon" class="material-symbols-outlined">content_copy</span></awc-menu-item>
+      </awc-menu-item-group>
+    </awc-menu>
   </div>
   <div style="display: grid; gap: 8px; justify-items: start;">
     <span style="font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface-variant);">no use-gap — divider</span>
-    <md-button id="gap-cmp-div-t" variant="outlined" onclick="document.getElementById('gap-cmp-div-m').show()">With divider</md-button>
-    <md-menu id="gap-cmp-div-m" anchor="gap-cmp-div-t" variant="standard" layout="grouped">
-      <md-menu-item-group label="History">
-        <md-menu-item headline="Undo" trailing-text="⌘Z"><span slot="leading-icon" class="material-symbols-outlined">undo</span></md-menu-item>
-        <md-menu-item headline="Redo" trailing-text="⌘⇧Z"><span slot="leading-icon" class="material-symbols-outlined">redo</span></md-menu-item>
-      </md-menu-item-group>
-      <md-menu-item-group label="Clipboard">
-        <md-menu-item headline="Cut" trailing-text="⌘X"><span slot="leading-icon" class="material-symbols-outlined">content_cut</span></md-menu-item>
-        <md-menu-item headline="Copy" trailing-text="⌘C"><span slot="leading-icon" class="material-symbols-outlined">content_copy</span></md-menu-item>
-      </md-menu-item-group>
-    </md-menu>
+    <awc-button id="gap-cmp-div-t" variant="outlined" onclick="document.getElementById('gap-cmp-div-m').show()">With divider</awc-button>
+    <awc-menu id="gap-cmp-div-m" anchor="gap-cmp-div-t" variant="standard" layout="grouped">
+      <awc-menu-item-group label="History">
+        <awc-menu-item headline="Undo" trailing-text="⌘Z"><span slot="leading-icon" class="material-symbols-outlined">undo</span></awc-menu-item>
+        <awc-menu-item headline="Redo" trailing-text="⌘⇧Z"><span slot="leading-icon" class="material-symbols-outlined">redo</span></awc-menu-item>
+      </awc-menu-item-group>
+      <awc-menu-item-group label="Clipboard">
+        <awc-menu-item headline="Cut" trailing-text="⌘X"><span slot="leading-icon" class="material-symbols-outlined">content_cut</span></awc-menu-item>
+        <awc-menu-item headline="Copy" trailing-text="⌘C"><span slot="leading-icon" class="material-symbols-outlined">content_copy</span></awc-menu-item>
+      </awc-menu-item-group>
+    </awc-menu>
   </div>
 </div>`}
   label="Unlabelled groups, and gap against divider"
@@ -420,12 +420,12 @@ menu, or `keep-open` on individual items, for multi-select-style menus.
 presents *values*, not commands.
 
 <ComponentDemo
-  html={`<md-button id="menu-demo-t-cols" variant="outlined" onclick="document.getElementById('menu-demo-m-cols').show()">Columns</md-button>
-<md-menu id="menu-demo-m-cols" anchor="menu-demo-t-cols" persistent listbox list-label="Columns">
-  <md-menu-item headline="Name" type="checkbox" keep-open selected></md-menu-item>
-  <md-menu-item headline="Owner" type="checkbox" keep-open></md-menu-item>
-  <md-menu-item headline="Modified" type="checkbox" keep-open selected></md-menu-item>
-</md-menu>`}
+  html={`<awc-button id="menu-demo-t-cols" variant="outlined" onclick="document.getElementById('menu-demo-m-cols').show()">Columns</awc-button>
+<awc-menu id="menu-demo-m-cols" anchor="menu-demo-t-cols" persistent listbox list-label="Columns">
+  <awc-menu-item headline="Name" type="checkbox" keep-open selected></awc-menu-item>
+  <awc-menu-item headline="Owner" type="checkbox" keep-open></awc-menu-item>
+  <awc-menu-item headline="Modified" type="checkbox" keep-open selected></awc-menu-item>
+</awc-menu>`}
   label="Persistent listbox"
   storyId="navigation-menu--selection"
 />
@@ -433,17 +433,17 @@ presents *values*, not commands.
 ## Submenus
 
 <ComponentDemo
-  html={`<md-button id="menu-demo-t-sub" variant="outlined" onclick="document.getElementById('menu-demo-m-sub').show()">File</md-button>
-<md-menu id="menu-demo-m-sub" anchor="menu-demo-t-sub">
-  <md-menu-item headline="New"></md-menu-item>
-  <md-sub-menu-item headline="Share">
-    <md-menu slot="submenu">
-      <md-menu-item headline="Copy link"></md-menu-item>
-      <md-menu-item headline="Email"></md-menu-item>
-    </md-menu>
-  </md-sub-menu-item>
-  <md-menu-item headline="Delete"></md-menu-item>
-</md-menu>`}
+  html={`<awc-button id="menu-demo-t-sub" variant="outlined" onclick="document.getElementById('menu-demo-m-sub').show()">File</awc-button>
+<awc-menu id="menu-demo-m-sub" anchor="menu-demo-t-sub">
+  <awc-menu-item headline="New"></awc-menu-item>
+  <awc-sub-menu-item headline="Share">
+    <awc-menu slot="submenu">
+      <awc-menu-item headline="Copy link"></awc-menu-item>
+      <awc-menu-item headline="Email"></awc-menu-item>
+    </awc-menu>
+  </awc-sub-menu-item>
+  <awc-menu-item headline="Delete"></awc-menu-item>
+</awc-menu>`}
   label="Nested groups"
   storyId="navigation-menu--submenus"
 />
@@ -455,17 +455,17 @@ still grows wider if the rows need it. `max-height` caps the surface;
 `empty-text` covers the no-rows case.
 
 <ComponentDemo
-  html={`<md-button id="menu-demo-t-wide" variant="outlined" onclick="document.getElementById('menu-demo-m-wide').show()">Match anchor width</md-button>
-<md-menu id="menu-demo-m-wide" anchor="menu-demo-t-wide" match-anchor-width max-height="200">
-  <md-menu-item headline="One"></md-menu-item>
-  <md-menu-item headline="Two"></md-menu-item>
-  <md-menu-item headline="Three"></md-menu-item>
-  <md-menu-item headline="Four"></md-menu-item>
-  <md-menu-item headline="Five"></md-menu-item>
-</md-menu>
+  html={`<awc-button id="menu-demo-t-wide" variant="outlined" onclick="document.getElementById('menu-demo-m-wide').show()">Match anchor width</awc-button>
+<awc-menu id="menu-demo-m-wide" anchor="menu-demo-t-wide" match-anchor-width max-height="200">
+  <awc-menu-item headline="One"></awc-menu-item>
+  <awc-menu-item headline="Two"></awc-menu-item>
+  <awc-menu-item headline="Three"></awc-menu-item>
+  <awc-menu-item headline="Four"></awc-menu-item>
+  <awc-menu-item headline="Five"></awc-menu-item>
+</awc-menu>
 
-<md-button id="menu-demo-t-empty" variant="outlined" onclick="document.getElementById('menu-demo-m-empty').show()">Empty</md-button>
-<md-menu id="menu-demo-m-empty" anchor="menu-demo-t-empty" empty-text="No actions"></md-menu>`}
+<awc-button id="menu-demo-t-empty" variant="outlined" onclick="document.getElementById('menu-demo-m-empty').show()">Empty</awc-button>
+<awc-menu id="menu-demo-m-empty" anchor="menu-demo-t-empty" empty-text="No actions"></awc-menu>`}
   label="Anchor width, max height, empty text"
   storyId="navigation-menu--responsive"
 />
@@ -480,20 +480,20 @@ trailing text, and a trailing icon. Everything is optional — a menu of plain
 headlines is a perfectly good menu.
 
 <ComponentDemo
-  html={`<md-button id="ra-t" variant="outlined" onclick="document.getElementById('ra-m').show()">Full anatomy</md-button>
-<md-menu id="ra-m" anchor="ra-t">
-  <md-menu-item headline="Rename" icon="edit" trailing-text="⌘R"></md-menu-item>
-  <md-menu-item headline="Duplicate" icon="content_copy" supporting-text="Creates a copy in place"></md-menu-item>
-  <md-menu-item headline="Notifications" icon="notifications" badge="3"></md-menu-item>
-  <md-menu-item headline="Delete" icon="delete" trailing-text="⌫"></md-menu-item>
-</md-menu>
+  html={`<awc-button id="ra-t" variant="outlined" onclick="document.getElementById('ra-m').show()">Full anatomy</awc-button>
+<awc-menu id="ra-m" anchor="ra-t">
+  <awc-menu-item headline="Rename" icon="edit" trailing-text="⌘R"></awc-menu-item>
+  <awc-menu-item headline="Duplicate" icon="content_copy" supporting-text="Creates a copy in place"></awc-menu-item>
+  <awc-menu-item headline="Notifications" icon="notifications" badge="3"></awc-menu-item>
+  <awc-menu-item headline="Delete" icon="delete" trailing-text="⌫"></awc-menu-item>
+</awc-menu>
 
-<md-button id="ra-t2" variant="outlined" onclick="document.getElementById('ra-m2').show()">No icons</md-button>
-<md-menu id="ra-m2" anchor="ra-t2">
-  <md-menu-item headline="Rename"></md-menu-item>
-  <md-menu-item headline="Duplicate"></md-menu-item>
-  <md-menu-item headline="Delete"></md-menu-item>
-</md-menu>`}
+<awc-button id="ra-t2" variant="outlined" onclick="document.getElementById('ra-m2').show()">No icons</awc-button>
+<awc-menu id="ra-m2" anchor="ra-t2">
+  <awc-menu-item headline="Rename"></awc-menu-item>
+  <awc-menu-item headline="Duplicate"></awc-menu-item>
+  <awc-menu-item headline="Delete"></awc-menu-item>
+</awc-menu>`}
   label="Icons, supporting text, badges, trailing text — and a menu with none of it"
   storyId="navigation-menu--no-leading-icon"
 />
@@ -510,14 +510,14 @@ from `type="checkbox"` / `type="radio"` plus `selected`; `indeterminate` is a
 presentational mixed state on checkbox rows only.
 
 <ComponentDemo
-  html={`<md-button id="rs-t" variant="outlined" onclick="document.getElementById('rs-m').show()">States</md-button>
-<md-menu id="rs-m" anchor="rs-t">
-  <md-menu-item headline="Enabled" icon="check_circle"></md-menu-item>
-  <md-menu-item headline="Disabled" icon="block" disabled></md-menu-item>
-  <md-menu-item headline="Checked" type="checkbox" selected keep-open></md-menu-item>
-  <md-menu-item headline="Unchecked" type="checkbox" keep-open></md-menu-item>
-  <md-menu-item headline="Indeterminate" type="checkbox" indeterminate keep-open></md-menu-item>
-</md-menu>`}
+  html={`<awc-button id="rs-t" variant="outlined" onclick="document.getElementById('rs-m').show()">States</awc-button>
+<awc-menu id="rs-m" anchor="rs-t">
+  <awc-menu-item headline="Enabled" icon="check_circle"></awc-menu-item>
+  <awc-menu-item headline="Disabled" icon="block" disabled></awc-menu-item>
+  <awc-menu-item headline="Checked" type="checkbox" selected keep-open></awc-menu-item>
+  <awc-menu-item headline="Unchecked" type="checkbox" keep-open></awc-menu-item>
+  <awc-menu-item headline="Indeterminate" type="checkbox" indeterminate keep-open></awc-menu-item>
+</awc-menu>`}
   label="Enabled, disabled, checked, unchecked, indeterminate"
   storyId="navigation-menu--states"
 />
@@ -525,13 +525,13 @@ presentational mixed state on checkbox rows only.
 ### Badges
 
 <ComponentDemo
-  html={`<md-button id="bd-t" variant="outlined" onclick="document.getElementById('bd-m').show()">Badges</md-button>
-<md-menu id="bd-m" anchor="bd-t">
-  <md-menu-item headline="Inbox" icon="inbox" badge="3"></md-menu-item>
-  <md-menu-item headline="Drafts" icon="drafts" badge="12"></md-menu-item>
-  <md-menu-item headline="Spam" icon="report" badge="99+"></md-menu-item>
-  <md-menu-item headline="Archive" icon="archive"></md-menu-item>
-</md-menu>`}
+  html={`<awc-button id="bd-t" variant="outlined" onclick="document.getElementById('bd-m').show()">Badges</awc-button>
+<awc-menu id="bd-m" anchor="bd-t">
+  <awc-menu-item headline="Inbox" icon="inbox" badge="3"></awc-menu-item>
+  <awc-menu-item headline="Drafts" icon="drafts" badge="12"></awc-menu-item>
+  <awc-menu-item headline="Spam" icon="report" badge="99+"></awc-menu-item>
+  <awc-menu-item headline="Archive" icon="archive"></awc-menu-item>
+</awc-menu>`}
   label="Counts on menu rows"
   storyId="navigation-menu--badges"
 />
@@ -539,101 +539,101 @@ presentational mixed state on checkbox rows only.
 ### Nested submenus
 
 <ComponentDemo
-  html={`<md-button id="ns-t" variant="outlined" onclick="document.getElementById('ns-m').show()">Nested</md-button>
-<md-menu id="ns-m" anchor="ns-t">
-  <md-menu-item headline="New" icon="add"></md-menu-item>
-  <md-sub-menu-item headline="Share" icon="share">
-    <md-menu slot="submenu">
-      <md-menu-item headline="Copy link"></md-menu-item>
-      <md-sub-menu-item headline="Send to">
-        <md-menu slot="submenu">
-          <md-menu-item headline="Email"></md-menu-item>
-          <md-menu-item headline="Slack"></md-menu-item>
-        </md-menu>
-      </md-sub-menu-item>
-    </md-menu>
-  </md-sub-menu-item>
-  <md-menu-item headline="Delete" icon="delete"></md-menu-item>
-</md-menu>`}
+  html={`<awc-button id="ns-t" variant="outlined" onclick="document.getElementById('ns-m').show()">Nested</awc-button>
+<awc-menu id="ns-m" anchor="ns-t">
+  <awc-menu-item headline="New" icon="add"></awc-menu-item>
+  <awc-sub-menu-item headline="Share" icon="share">
+    <awc-menu slot="submenu">
+      <awc-menu-item headline="Copy link"></awc-menu-item>
+      <awc-sub-menu-item headline="Send to">
+        <awc-menu slot="submenu">
+          <awc-menu-item headline="Email"></awc-menu-item>
+          <awc-menu-item headline="Slack"></awc-menu-item>
+        </awc-menu>
+      </awc-sub-menu-item>
+    </awc-menu>
+  </awc-sub-menu-item>
+  <awc-menu-item headline="Delete" icon="delete"></awc-menu-item>
+</awc-menu>`}
     label="Two levels — which is one level more than you should ship"
     storyId="navigation-menu--nested-submenus"
   />
 
 Three levels, both variants, as a stress test — every level is its own
-`md-menu` in the parent row's `submenu` slot, and each one flips side or
+`awc-menu` in the parent row's `submenu` slot, and each one flips side or
 direction on its own when it would leave the viewport:
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 40px; flex-wrap: wrap;">
   <div style="display: grid; gap: 8px; justify-items: start;">
     <span style="font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface-variant);">Standard — 3 levels</span>
-    <md-button id="deep-std-t" variant="filled" onclick="document.getElementById('deep-std-m').show()">File</md-button>
-    <md-menu id="deep-std-m" anchor="deep-std-t" variant="standard">
-      <md-menu-item headline="New file" trailing-text="⌘N"><span slot="leading-icon" class="material-symbols-outlined">note_add</span></md-menu-item>
-      <md-sub-menu-item headline="Open recent" supporting-text="Last 5 files">
+    <awc-button id="deep-std-t" variant="filled" onclick="document.getElementById('deep-std-m').show()">File</awc-button>
+    <awc-menu id="deep-std-m" anchor="deep-std-t" variant="standard">
+      <awc-menu-item headline="New file" trailing-text="⌘N"><span slot="leading-icon" class="material-symbols-outlined">note_add</span></awc-menu-item>
+      <awc-sub-menu-item headline="Open recent" supporting-text="Last 5 files">
         <span slot="leading-icon" class="material-symbols-outlined">history</span>
-        <md-menu slot="submenu" variant="standard">
-          <md-menu-item headline="document.txt" supporting-text="Modified yesterday"></md-menu-item>
-          <md-menu-item headline="styles.css" supporting-text="Modified 3 days ago"></md-menu-item>
-          <md-sub-menu-item headline="Projects" supporting-text="Browse all">
+        <awc-menu slot="submenu" variant="standard">
+          <awc-menu-item headline="document.txt" supporting-text="Modified yesterday"></awc-menu-item>
+          <awc-menu-item headline="styles.css" supporting-text="Modified 3 days ago"></awc-menu-item>
+          <awc-sub-menu-item headline="Projects" supporting-text="Browse all">
             <span slot="leading-icon" class="material-symbols-outlined">folder</span>
-            <md-menu slot="submenu" variant="standard">
-              <md-menu-item headline="my-app" supporting-text="React project"></md-menu-item>
-              <md-menu-item headline="website" supporting-text="Static site"></md-menu-item>
-              <md-menu-item headline="design-system" supporting-text="Stencil components"></md-menu-item>
-            </md-menu>
-          </md-sub-menu-item>
-        </md-menu>
-      </md-sub-menu-item>
-      <md-sub-menu-item headline="Export as" supporting-text="Save to disk" divider>
+            <awc-menu slot="submenu" variant="standard">
+              <awc-menu-item headline="my-app" supporting-text="React project"></awc-menu-item>
+              <awc-menu-item headline="website" supporting-text="Static site"></awc-menu-item>
+              <awc-menu-item headline="design-system" supporting-text="Stencil components"></awc-menu-item>
+            </awc-menu>
+          </awc-sub-menu-item>
+        </awc-menu>
+      </awc-sub-menu-item>
+      <awc-sub-menu-item headline="Export as" supporting-text="Save to disk" divider>
         <span slot="leading-icon" class="material-symbols-outlined">download</span>
-        <md-menu slot="submenu" variant="standard">
-          <md-sub-menu-item headline="Image" supporting-text="Raster or vector">
+        <awc-menu slot="submenu" variant="standard">
+          <awc-sub-menu-item headline="Image" supporting-text="Raster or vector">
             <span slot="leading-icon" class="material-symbols-outlined">image</span>
-            <md-menu slot="submenu" variant="standard">
-              <md-menu-item headline="PNG"></md-menu-item>
-              <md-menu-item headline="JPEG"></md-menu-item>
-              <md-menu-item headline="SVG"></md-menu-item>
-            </md-menu>
-          </md-sub-menu-item>
-          <md-menu-item headline="PDF"><span slot="leading-icon" class="material-symbols-outlined">picture_as_pdf</span></md-menu-item>
-          <md-menu-item headline="CSV"><span slot="leading-icon" class="material-symbols-outlined">table_chart</span></md-menu-item>
-        </md-menu>
-      </md-sub-menu-item>
-      <md-menu-item headline="Save" trailing-text="⌘S"><span slot="leading-icon" class="material-symbols-outlined">save</span></md-menu-item>
-    </md-menu>
+            <awc-menu slot="submenu" variant="standard">
+              <awc-menu-item headline="PNG"></awc-menu-item>
+              <awc-menu-item headline="JPEG"></awc-menu-item>
+              <awc-menu-item headline="SVG"></awc-menu-item>
+            </awc-menu>
+          </awc-sub-menu-item>
+          <awc-menu-item headline="PDF"><span slot="leading-icon" class="material-symbols-outlined">picture_as_pdf</span></awc-menu-item>
+          <awc-menu-item headline="CSV"><span slot="leading-icon" class="material-symbols-outlined">table_chart</span></awc-menu-item>
+        </awc-menu>
+      </awc-sub-menu-item>
+      <awc-menu-item headline="Save" trailing-text="⌘S"><span slot="leading-icon" class="material-symbols-outlined">save</span></awc-menu-item>
+    </awc-menu>
   </div>
 
   <div style="display: grid; gap: 8px; justify-items: start;">
     <span style="font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface-variant);">Vibrant — 3 levels</span>
-    <md-button id="deep-vib-t" variant="tonal" onclick="document.getElementById('deep-vib-m').show()">Share</md-button>
-    <md-menu id="deep-vib-m" anchor="deep-vib-t" variant="vibrant">
-      <md-menu-item headline="Copy link" supporting-text="To clipboard"><span slot="leading-icon" class="material-symbols-outlined">link</span></md-menu-item>
-      <md-sub-menu-item headline="Social" supporting-text="Post to a network">
+    <awc-button id="deep-vib-t" variant="tonal" onclick="document.getElementById('deep-vib-m').show()">Share</awc-button>
+    <awc-menu id="deep-vib-m" anchor="deep-vib-t" variant="vibrant">
+      <awc-menu-item headline="Copy link" supporting-text="To clipboard"><span slot="leading-icon" class="material-symbols-outlined">link</span></awc-menu-item>
+      <awc-sub-menu-item headline="Social" supporting-text="Post to a network">
         <span slot="leading-icon" class="material-symbols-outlined">public</span>
-        <md-menu slot="submenu" variant="vibrant">
-          <md-menu-item headline="Twitter" supporting-text="Post a tweet"><span slot="leading-icon" class="material-symbols-outlined">tag</span></md-menu-item>
-          <md-menu-item headline="LinkedIn" supporting-text="Share with your network"><span slot="leading-icon" class="material-symbols-outlined">work</span></md-menu-item>
-          <md-sub-menu-item headline="More" supporting-text="Other platforms">
+        <awc-menu slot="submenu" variant="vibrant">
+          <awc-menu-item headline="Twitter" supporting-text="Post a tweet"><span slot="leading-icon" class="material-symbols-outlined">tag</span></awc-menu-item>
+          <awc-menu-item headline="LinkedIn" supporting-text="Share with your network"><span slot="leading-icon" class="material-symbols-outlined">work</span></awc-menu-item>
+          <awc-sub-menu-item headline="More" supporting-text="Other platforms">
             <span slot="leading-icon" class="material-symbols-outlined">more_horiz</span>
-            <md-menu slot="submenu" variant="vibrant">
-              <md-menu-item headline="Facebook"></md-menu-item>
-              <md-menu-item headline="Reddit"></md-menu-item>
-              <md-menu-item headline="Mastodon"></md-menu-item>
-            </md-menu>
-          </md-sub-menu-item>
-        </md-menu>
-      </md-sub-menu-item>
-      <md-sub-menu-item headline="Send to" supporting-text="Direct message" divider>
+            <awc-menu slot="submenu" variant="vibrant">
+              <awc-menu-item headline="Facebook"></awc-menu-item>
+              <awc-menu-item headline="Reddit"></awc-menu-item>
+              <awc-menu-item headline="Mastodon"></awc-menu-item>
+            </awc-menu>
+          </awc-sub-menu-item>
+        </awc-menu>
+      </awc-sub-menu-item>
+      <awc-sub-menu-item headline="Send to" supporting-text="Direct message" divider>
         <span slot="leading-icon" class="material-symbols-outlined">send</span>
-        <md-menu slot="submenu" variant="vibrant">
-          <md-menu-item headline="Email" supporting-text="Compose a message"><span slot="leading-icon" class="material-symbols-outlined">email</span></md-menu-item>
-          <md-menu-item headline="Messages" supporting-text="Via iMessage"><span slot="leading-icon" class="material-symbols-outlined">chat</span></md-menu-item>
-          <md-menu-item headline="AirDrop" supporting-text="Nearby devices"><span slot="leading-icon" class="material-symbols-outlined">wifi</span></md-menu-item>
-        </md-menu>
-      </md-sub-menu-item>
-      <md-menu-item headline="Embed" supporting-text="Get the embed code"><span slot="leading-icon" class="material-symbols-outlined">code</span></md-menu-item>
-    </md-menu>
+        <awc-menu slot="submenu" variant="vibrant">
+          <awc-menu-item headline="Email" supporting-text="Compose a message"><span slot="leading-icon" class="material-symbols-outlined">email</span></awc-menu-item>
+          <awc-menu-item headline="Messages" supporting-text="Via iMessage"><span slot="leading-icon" class="material-symbols-outlined">chat</span></awc-menu-item>
+          <awc-menu-item headline="AirDrop" supporting-text="Nearby devices"><span slot="leading-icon" class="material-symbols-outlined">wifi</span></awc-menu-item>
+        </awc-menu>
+      </awc-sub-menu-item>
+      <awc-menu-item headline="Embed" supporting-text="Get the embed code"><span slot="leading-icon" class="material-symbols-outlined">code</span></awc-menu-item>
+    </awc-menu>
   </div>
 </div>`}
   label="Three levels deep — standard and vibrant"
@@ -655,17 +655,17 @@ direction on its own when it would leave the viewport:
 
   :::danger[Both events are `composed: true`]
   They also fire on an **embedding shadow host** at `AT_TARGET`. If you wrap
-  `md-menu` in your own component, guard with `e.target === menu` or you will
+  `awc-menu` in your own component, guard with `e.target === menu` or you will
   handle each open/close twice — this has caused real duplicate open/close bugs
-  in `md-select` / `md-multi-select`.
+  in `awc-select` / `awc-multi-select`.
   :::
 
   <TechnologyTabs
-    html={`<md-icon-button id="more" icon="more_vert" aria-label="More actions"></md-icon-button>
-  <md-menu id="menu" anchor="more" placement="bottom-end">
-    <md-menu-item headline="Rename"></md-menu-item>
-    <md-menu-item headline="Delete"></md-menu-item>
-  </md-menu>
+    html={`<awc-icon-button id="more" icon="more_vert" aria-label="More actions"></awc-icon-button>
+  <awc-menu id="menu" anchor="more" placement="bottom-end">
+    <awc-menu-item headline="Rename"></awc-menu-item>
+    <awc-menu-item headline="Delete"></awc-menu-item>
+  </awc-menu>
 
   <script type="module">
     const menu = document.getElementById('menu');
@@ -684,7 +684,7 @@ direction on its own when it would leave the viewport:
   import { MdIconButton, MdMenu, MdMenuItem } from '@awc-ui/react';
 
   export function OverflowMenu() {
-    const menu = useRef<HTMLMdMenuElement>(null);
+    const menu = useRef<HTMLAwcMenuElement>(null);
 
     return (
       <>
@@ -715,13 +715,13 @@ direction on its own when it would leave the viewport:
   @Component({
     selector: 'app-overflow-menu',
     template: \`
-      <md-icon-button id="more" icon="more_vert" aria-label="More actions"
-                      (mdClick)="menu.nativeElement.show()"></md-icon-button>
+      <awc-icon-button id="more" icon="more_vert" aria-label="More actions"
+                      (mdClick)="menu.nativeElement.show()"></awc-icon-button>
 
-      <md-menu #menu anchor="more" placement="bottom-end" (mdOpen)="onOpen($event)">
-        <md-menu-item headline="Rename"></md-menu-item>
-        <md-menu-item headline="Delete"></md-menu-item>
-      </md-menu>
+      <awc-menu #menu anchor="more" placement="bottom-end" (mdOpen)="onOpen($event)">
+        <awc-menu-item headline="Rename"></awc-menu-item>
+        <awc-menu-item headline="Delete"></awc-menu-item>
+      </awc-menu>
     \`,
   })
   export class OverflowMenuComponent {
@@ -743,17 +743,17 @@ direction on its own when it would leave the viewport:
   </script>
 
   <template>
-    <md-icon-button
+    <awc-icon-button
       id="more"
       icon="more_vert"
       aria-label="More actions"
       @mdClick="menu?.show()"
     />
 
-    <md-menu ref="menu" anchor="more" placement="bottom-end" @mdOpen="onOpen">
-      <md-menu-item headline="Rename" />
-      <md-menu-item headline="Delete" />
-    </md-menu>
+    <awc-menu ref="menu" anchor="more" placement="bottom-end" @mdOpen="onOpen">
+      <awc-menu-item headline="Rename" />
+      <awc-menu-item headline="Delete" />
+    </awc-menu>
   </template>`}
     svelte={`<script lang="ts">
     let menu: HTMLElement;
@@ -764,17 +764,17 @@ direction on its own when it would leave the viewport:
     }
   </script>
 
-  <md-icon-button
+  <awc-icon-button
     id="more"
     icon="more_vert"
     aria-label="More actions"
     on:mdClick={() => menu.show()}
-  ></md-icon-button>
+  ></awc-icon-button>
 
-  <md-menu bind:this={menu} anchor="more" placement="bottom-end" on:mdOpen={onOpen}>
-    <md-menu-item headline="Rename"></md-menu-item>
-    <md-menu-item headline="Delete"></md-menu-item>
-  </md-menu>`}
+  <awc-menu bind:this={menu} anchor="more" placement="bottom-end" on:mdOpen={onOpen}>
+    <awc-menu-item headline="Rename"></awc-menu-item>
+    <awc-menu-item headline="Delete"></awc-menu-item>
+  </awc-menu>`}
   />
 
   ## Methods
@@ -803,7 +803,7 @@ direction on its own when it would leave the viewport:
   on their own pages: none of them mean anything outside a menu, and the parent
   owns focus, keyboard navigation and dismissal for all of them.
 
-  ### `md-menu-item`
+  ### `awc-menu-item`
 
   **One row in the menu** — a command, or a checkbox/radio option, with optional
   icons, supporting text, a badge and trailing text.
@@ -826,20 +826,20 @@ direction on its own when it would leave the viewport:
   is the whole-menu one and additionally disables outside-click dismissal, so
   reach for it only when you manage closing yourself.
   - **`type="radio"` does not group itself.** Put radio rows in an
-    [`md-menu-item-group`](#md-menu-item-group) and enforce exclusivity in your
+    [`awc-menu-item-group`](#awc-menu-item-group) and enforce exclusivity in your
     handler — nothing does it for you.
   - `mdClick` carries **no payload**. Identify the row by the element you bound
     the listener to, or by its `headline`.
   - `indeterminate` is presentational only — a mixed state on a `checkbox` row.
     It is ignored for `button` / `radio` types and when `selected` is true.
   - `presentation` and `role-override` change the announced role. Leave them
-    alone unless you are building a picker; `md-select` uses
+    alone unless you are building a picker; `awc-select` uses
     `presentation="option"` so its popup is a real listbox rather than a menu.
   - `density` here overrides the density inherited from the menu.
 
   <ApiTable {...menuItemApi} />
 
-  ### `md-menu-item-group`
+  ### `awc-menu-item-group`
 
   **A labelled section within the menu** — groups related rows under a heading so
   a long menu stays scannable.
@@ -849,8 +849,8 @@ direction on its own when it would leave the viewport:
   visual and semantic grouping only — you enforce the one-of-many rule yourself:
 
   ```js
-  for (const group of document.querySelectorAll('md-menu-item-group')) {
-    const items = [...group.querySelectorAll('md-menu-item[type="radio"]')];
+  for (const group of document.querySelectorAll('awc-menu-item-group')) {
+    const items = [...group.querySelectorAll('awc-menu-item[type="radio"]')];
     items.forEach((i) =>
       i.addEventListener('mdClick', () => {
         items.forEach((o) => (o.selected = o === i));
@@ -869,15 +869,15 @@ direction on its own when it would leave the viewport:
     sections doesn't render as intended.
   - Its only theming knob is `--md-menu-group-gap`, set on the menu — it exposes
     no custom properties, no events, no methods and no CSS parts of its own.
-  - The default slot accepts [`md-menu-item`](#md-menu-item) and
-    [`md-sub-menu-item`](#md-sub-menu-item) children.
+  - The default slot accepts [`awc-menu-item`](#awc-menu-item) and
+    [`awc-sub-menu-item`](#awc-sub-menu-item) children.
 
   <ApiTable {...menuItemGroupApi} />
 
-  ### `md-sub-menu-item`
+  ### `awc-sub-menu-item`
 
   **A menu row that opens a nested submenu** — the same anatomy as
-  [`md-menu-item`](#md-menu-item), plus a `submenu` slot holding the nested
+  [`awc-menu-item`](#awc-menu-item), plus a `submenu` slot holding the nested
   content.
 
   :::caution[Submenus are a web-only affordance]
@@ -887,9 +887,9 @@ direction on its own when it would leave the viewport:
   with a keyboard.
   :::
 
-  - **Nothing selectable here.** Unlike `md-menu-item` there is **no `type`, no
+  - **Nothing selectable here.** Unlike `awc-menu-item` there is **no `type`, no
     `selected`, no `keep-open`** — a submenu row is a branch, not an option. If
-    you are reaching for those, you want [`md-menu-item`](#md-menu-item).
+    you are reaching for those, you want [`awc-menu-item`](#awc-menu-item).
   - **`collapse()` exists; there is no `expand()`.** Opening is driven by user
     interaction; `collapse()` closes the branch and resets its visual state, and
     an ancestor menu calls it on close so reopening always starts fresh.
@@ -927,19 +927,19 @@ direction on its own when it would leave the viewport:
   | `Tab` | Close and move on — a menu is not a tab stop |
 
   <ComponentDemo
-    html={`<md-button id="a11y-t" variant="outlined" onclick="document.getElementById('a11y-m').show()">Open and drive it from the keyboard</md-button>
-  <md-menu id="a11y-m" anchor="a11y-t" list-label="Document actions">
-    <md-menu-item headline="Rename" icon="edit"></md-menu-item>
-    <md-menu-item headline="Duplicate" icon="content_copy"></md-menu-item>
-    <md-menu-item headline="Download" icon="download" disabled></md-menu-item>
-    <md-sub-menu-item headline="Share" icon="share">
-      <md-menu slot="submenu">
-        <md-menu-item headline="Copy link"></md-menu-item>
-        <md-menu-item headline="Email"></md-menu-item>
-      </md-menu>
-    </md-sub-menu-item>
-  <md-menu-item headline="Delete" icon="delete"></md-menu-item>
-</md-menu>`}
+    html={`<awc-button id="a11y-t" variant="outlined" onclick="document.getElementById('a11y-m').show()">Open and drive it from the keyboard</awc-button>
+  <awc-menu id="a11y-m" anchor="a11y-t" list-label="Document actions">
+    <awc-menu-item headline="Rename" icon="edit"></awc-menu-item>
+    <awc-menu-item headline="Duplicate" icon="content_copy"></awc-menu-item>
+    <awc-menu-item headline="Download" icon="download" disabled></awc-menu-item>
+    <awc-sub-menu-item headline="Share" icon="share">
+      <awc-menu slot="submenu">
+        <awc-menu-item headline="Copy link"></awc-menu-item>
+        <awc-menu-item headline="Email"></awc-menu-item>
+      </awc-menu>
+    </awc-sub-menu-item>
+  <awc-menu-item headline="Delete" icon="delete"></awc-menu-item>
+</awc-menu>`}
   label="Roving focus, typeahead, Escape to close"
   storyId="navigation-menu--accessibility"
 />
@@ -954,19 +954,19 @@ arrow keys that drive it. See [RTL](/behaviour/rtl/).
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:20px 16px;align-items:center;">
   <span style="inline-size:2.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr">
-    <md-button id="rtl-a" variant="outlined" onclick="document.getElementById('rtl-ma').show()">Actions</md-button>
-    <md-menu id="rtl-ma" anchor="rtl-a" placement="bottom-start">
-      <md-menu-item headline="Rename" icon="edit"></md-menu-item>
-      <md-sub-menu-item headline="Share" icon="share"><md-menu slot="submenu"><md-menu-item headline="Copy link"></md-menu-item></md-menu></md-sub-menu-item>
-    </md-menu>
+    <awc-button id="rtl-a" variant="outlined" onclick="document.getElementById('rtl-ma').show()">Actions</awc-button>
+    <awc-menu id="rtl-ma" anchor="rtl-a" placement="bottom-start">
+      <awc-menu-item headline="Rename" icon="edit"></awc-menu-item>
+      <awc-sub-menu-item headline="Share" icon="share"><awc-menu slot="submenu"><awc-menu-item headline="Copy link"></awc-menu-item></awc-menu></awc-sub-menu-item>
+    </awc-menu>
   </div>
   <span style="inline-size:2.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl">
-    <md-button id="rtl-b" variant="outlined" onclick="document.getElementById('rtl-mb').show()">إجراءات</md-button>
-    <md-menu id="rtl-mb" anchor="rtl-b" placement="bottom-start">
-      <md-menu-item headline="إعادة تسمية" icon="edit"></md-menu-item>
-      <md-sub-menu-item headline="مشاركة" icon="share"><md-menu slot="submenu"><md-menu-item headline="نسخ الرابط"></md-menu-item></md-menu></md-sub-menu-item>
-    </md-menu>
+    <awc-button id="rtl-b" variant="outlined" onclick="document.getElementById('rtl-mb').show()">إجراءات</awc-button>
+    <awc-menu id="rtl-mb" anchor="rtl-b" placement="bottom-start">
+      <awc-menu-item headline="إعادة تسمية" icon="edit"></awc-menu-item>
+      <awc-sub-menu-item headline="مشاركة" icon="share"><awc-menu slot="submenu"><awc-menu-item headline="نسخ الرابط"></awc-menu-item></awc-menu></awc-sub-menu-item>
+    </awc-menu>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl"
@@ -978,20 +978,20 @@ arrow keys that drive it. See [RTL](/behaviour/rtl/).
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 12px; flex-wrap: wrap;">
-<md-button id="dn-0" variant="outlined" onclick="document.getElementById('dn-m0').show()">0</md-button>
-<md-menu id="dn-m0" anchor="dn-0" density="0"><md-menu-item headline="Rename" icon="edit"></md-menu-item><md-menu-item headline="Duplicate" icon="content_copy"></md-menu-item><md-menu-item headline="Delete" icon="delete"></md-menu-item></md-menu>
+<awc-button id="dn-0" variant="outlined" onclick="document.getElementById('dn-m0').show()">0</awc-button>
+<awc-menu id="dn-m0" anchor="dn-0" density="0"><awc-menu-item headline="Rename" icon="edit"></awc-menu-item><awc-menu-item headline="Duplicate" icon="content_copy"></awc-menu-item><awc-menu-item headline="Delete" icon="delete"></awc-menu-item></awc-menu>
 
-<md-button id="dn-1" variant="outlined" onclick="document.getElementById('dn-m1').show()">-1</md-button>
-<md-menu id="dn-m1" anchor="dn-1" density="-1"><md-menu-item headline="Rename" icon="edit"></md-menu-item><md-menu-item headline="Duplicate" icon="content_copy"></md-menu-item><md-menu-item headline="Delete" icon="delete"></md-menu-item></md-menu>
+<awc-button id="dn-1" variant="outlined" onclick="document.getElementById('dn-m1').show()">-1</awc-button>
+<awc-menu id="dn-m1" anchor="dn-1" density="-1"><awc-menu-item headline="Rename" icon="edit"></awc-menu-item><awc-menu-item headline="Duplicate" icon="content_copy"></awc-menu-item><awc-menu-item headline="Delete" icon="delete"></awc-menu-item></awc-menu>
 
-<md-button id="dn-2" variant="outlined" onclick="document.getElementById('dn-m2').show()">-2</md-button>
-<md-menu id="dn-m2" anchor="dn-2" density="-2"><md-menu-item headline="Rename" icon="edit"></md-menu-item><md-menu-item headline="Duplicate" icon="content_copy"></md-menu-item><md-menu-item headline="Delete" icon="delete"></md-menu-item></md-menu>
+<awc-button id="dn-2" variant="outlined" onclick="document.getElementById('dn-m2').show()">-2</awc-button>
+<awc-menu id="dn-m2" anchor="dn-2" density="-2"><awc-menu-item headline="Rename" icon="edit"></awc-menu-item><awc-menu-item headline="Duplicate" icon="content_copy"></awc-menu-item><awc-menu-item headline="Delete" icon="delete"></awc-menu-item></awc-menu>
 
-<md-button id="dn-3" variant="outlined" onclick="document.getElementById('dn-m3').show()">-3</md-button>
-<md-menu id="dn-m3" anchor="dn-3" density="-3"><md-menu-item headline="Rename" icon="edit"></md-menu-item><md-menu-item headline="Duplicate" icon="content_copy"></md-menu-item><md-menu-item headline="Delete" icon="delete"></md-menu-item></md-menu>
+<awc-button id="dn-3" variant="outlined" onclick="document.getElementById('dn-m3').show()">-3</awc-button>
+<awc-menu id="dn-m3" anchor="dn-3" density="-3"><awc-menu-item headline="Rename" icon="edit"></awc-menu-item><awc-menu-item headline="Duplicate" icon="content_copy"></awc-menu-item><awc-menu-item headline="Delete" icon="delete"></awc-menu-item></awc-menu>
 
-<md-button id="dn-4" variant="outlined" onclick="document.getElementById('dn-m4').show()">-4</md-button>
-<md-menu id="dn-m4" anchor="dn-4" density="-4"><md-menu-item headline="Rename" icon="edit"></md-menu-item><md-menu-item headline="Duplicate" icon="content_copy"></md-menu-item><md-menu-item headline="Delete" icon="delete"></md-menu-item></md-menu>
+<awc-button id="dn-4" variant="outlined" onclick="document.getElementById('dn-m4').show()">-4</awc-button>
+<awc-menu id="dn-m4" anchor="dn-4" density="-4"><awc-menu-item headline="Rename" icon="edit"></awc-menu-item><awc-menu-item headline="Duplicate" icon="content_copy"></awc-menu-item><awc-menu-item headline="Delete" icon="delete"></awc-menu-item></awc-menu>
 </div>`}
   label="Rows at every density rung — open each to compare"
 />
@@ -1005,15 +1005,15 @@ text. Menu width follows content, so longer translations widen the surface —
 check `--md-menu-max-width`.
 
 <ComponentDemo
-  html={`<md-button id="i18-de" variant="outlined" onclick="document.getElementById('i18-mde').show()">Aktionen</md-button>
-<md-menu id="i18-mde" anchor="i18-de" list-label="Dokumentaktionen" empty-text="Keine Aktionen">
-  <md-menu-item headline="Umbenennen" icon="edit"></md-menu-item>
-  <md-menu-item headline="Vervielfältigen" icon="content_copy" supporting-text="Erstellt eine Kopie am selben Ort"></md-menu-item>
-  <md-menu-item headline="Löschen" icon="delete"></md-menu-item>
-</md-menu>
+  html={`<awc-button id="i18-de" variant="outlined" onclick="document.getElementById('i18-mde').show()">Aktionen</awc-button>
+<awc-menu id="i18-mde" anchor="i18-de" list-label="Dokumentaktionen" empty-text="Keine Aktionen">
+  <awc-menu-item headline="Umbenennen" icon="edit"></awc-menu-item>
+  <awc-menu-item headline="Vervielfältigen" icon="content_copy" supporting-text="Erstellt eine Kopie am selben Ort"></awc-menu-item>
+  <awc-menu-item headline="Löschen" icon="delete"></awc-menu-item>
+</awc-menu>
 
-<md-button id="i18-empty" variant="outlined" onclick="document.getElementById('i18-mempty').show()">Leer</md-button>
-<md-menu id="i18-mempty" anchor="i18-empty" empty-text="Keine Aktionen verfügbar"></md-menu>`}
+<awc-button id="i18-empty" variant="outlined" onclick="document.getElementById('i18-mempty').show()">Leer</awc-button>
+<awc-menu id="i18-mempty" anchor="i18-empty" empty-text="Keine Aktionen verfügbar"></awc-menu>`}
   label="Localised rows, list label and empty text"
   storyId="navigation-menu--localization"
 />
@@ -1027,7 +1027,7 @@ check `--md-menu-max-width`.
 | `--md-menu-inline-fill-radius-end` | Inline surface corner | `0` |
 | `--md-menu-viewport-margin` | Gap from the viewport edge | — |
 | `--md-menu-section-gap` | Space between groups | `2px` |
-| `--md-menu-group-gap` | Space after a `md-menu-item-group` | `2px` |
+| `--md-menu-group-gap` | Space after a `awc-menu-item-group` | `2px` |
 | `--md-menu-item-height` | Row height (opts out of density) | 48px, density-derived |
 | `--md-menu-item-padding-inline` | Row padding | `12px` |
 | `--md-menu-item-gap` | Gap between row elements | `12px` |
@@ -1035,31 +1035,31 @@ check `--md-menu-max-width`.
 | `--md-menu-item-check-size` | Selection check / radio glyph | `20px` |
 
 <ComponentDemo
-  html={`<md-button id="th-1" variant="outlined" onclick="document.getElementById('th-m1').show()">Wide and roomy</md-button>
-<md-menu id="th-m1" anchor="th-1" style="--md-menu-min-width: 260px; --md-menu-item-height: 56px; --md-menu-item-padding-inline: 20px; --md-menu-item-gap: 16px;">
-  <md-menu-item headline="Rename" icon="edit"></md-menu-item>
-  <md-menu-item headline="Duplicate" icon="content_copy"></md-menu-item>
-  <md-menu-item headline="Delete" icon="delete"></md-menu-item>
-</md-menu>
+  html={`<awc-button id="th-1" variant="outlined" onclick="document.getElementById('th-m1').show()">Wide and roomy</awc-button>
+<awc-menu id="th-m1" anchor="th-1" style="--md-menu-min-width: 260px; --md-menu-item-height: 56px; --md-menu-item-padding-inline: 20px; --md-menu-item-gap: 16px;">
+  <awc-menu-item headline="Rename" icon="edit"></awc-menu-item>
+  <awc-menu-item headline="Duplicate" icon="content_copy"></awc-menu-item>
+  <awc-menu-item headline="Delete" icon="delete"></awc-menu-item>
+</awc-menu>
 
-<md-button id="th-2" variant="outlined" onclick="document.getElementById('th-m2').show()">Narrow and dense</md-button>
-<md-menu id="th-m2" anchor="th-2" style="--md-menu-min-width: 140px; --md-menu-max-width: 180px; --md-menu-item-height: 34px; --md-menu-item-icon-size: 18px; --md-menu-item-gap: 8px;">
-  <md-menu-item headline="Rename" icon="edit"></md-menu-item>
-  <md-menu-item headline="Duplicate" icon="content_copy"></md-menu-item>
-  <md-menu-item headline="Delete" icon="delete"></md-menu-item>
-</md-menu>
+<awc-button id="th-2" variant="outlined" onclick="document.getElementById('th-m2').show()">Narrow and dense</awc-button>
+<awc-menu id="th-m2" anchor="th-2" style="--md-menu-min-width: 140px; --md-menu-max-width: 180px; --md-menu-item-height: 34px; --md-menu-item-icon-size: 18px; --md-menu-item-gap: 8px;">
+  <awc-menu-item headline="Rename" icon="edit"></awc-menu-item>
+  <awc-menu-item headline="Duplicate" icon="content_copy"></awc-menu-item>
+  <awc-menu-item headline="Delete" icon="delete"></awc-menu-item>
+</awc-menu>
 
-<md-button id="th-3" variant="outlined" onclick="document.getElementById('th-m3').show()">Grouped, wide gaps</md-button>
-<md-menu id="th-m3" anchor="th-3" layout="grouped" style="--md-menu-section-gap: 12px; --md-menu-group-gap: 12px;">
-  <md-menu-item-group label="Order">
-    <md-menu-item headline="Newest" type="radio" selected></md-menu-item>
-    <md-menu-item headline="Oldest" type="radio"></md-menu-item>
-  </md-menu-item-group>
-  <md-menu-item-group label="Field">
-    <md-menu-item headline="Name" type="radio"></md-menu-item>
-    <md-menu-item headline="Size" type="radio"></md-menu-item>
-  </md-menu-item-group>
-</md-menu>`}
+<awc-button id="th-3" variant="outlined" onclick="document.getElementById('th-m3').show()">Grouped, wide gaps</awc-button>
+<awc-menu id="th-m3" anchor="th-3" layout="grouped" style="--md-menu-section-gap: 12px; --md-menu-group-gap: 12px;">
+  <awc-menu-item-group label="Order">
+    <awc-menu-item headline="Newest" type="radio" selected></awc-menu-item>
+    <awc-menu-item headline="Oldest" type="radio"></awc-menu-item>
+  </awc-menu-item-group>
+  <awc-menu-item-group label="Field">
+    <awc-menu-item headline="Name" type="radio"></awc-menu-item>
+    <awc-menu-item headline="Size" type="radio"></awc-menu-item>
+  </awc-menu-item-group>
+</awc-menu>`}
   label="Width, row height, padding, icon size and section gaps"
 />
 
@@ -1075,16 +1075,16 @@ The menu exposes three parts; the rows expose their own seven.
 
 | Part | On | Element |
 |---|---|---|
-| `surface` | `md-menu` | The elevated popup surface |
-| `menu-viewport` | `md-menu` | The scrolling region inside the surface |
-| `empty-text` | `md-menu` | The `empty-text` message |
-| `state-layer` | `md-menu-item` | Hover / focus / press overlay |
-| `leading-icon` | `md-menu-item` | Leading glyph container |
-| `content` | `md-menu-item` | Headline + supporting-text wrapper |
-| `headline` | `md-menu-item` | Primary label |
-| `supporting-text` | `md-menu-item` | Secondary label |
-| `badge` | `md-menu-item` | The badge |
-| `trailing` | `md-menu-item` | Trailing text / icon region |
+| `surface` | `awc-menu` | The elevated popup surface |
+| `menu-viewport` | `awc-menu` | The scrolling region inside the surface |
+| `empty-text` | `awc-menu` | The `empty-text` message |
+| `state-layer` | `awc-menu-item` | Hover / focus / press overlay |
+| `leading-icon` | `awc-menu-item` | Leading glyph container |
+| `content` | `awc-menu-item` | Headline + supporting-text wrapper |
+| `headline` | `awc-menu-item` | Primary label |
+| `supporting-text` | `awc-menu-item` | Secondary label |
+| `badge` | `awc-menu-item` | The badge |
+| `trailing` | `awc-menu-item` | Trailing text / icon region |
 
 <ComponentDemo
   html={`<style>
@@ -1094,23 +1094,23 @@ The menu exposes three parts; the rows expose their own seven.
     border-radius: 4px;
   }
   .parts-menu::part(menu-viewport) { padding-block: 6px; }
-  .parts-menu md-menu-item::part(headline) { text-transform: uppercase; letter-spacing: .06em; font-size: 13px; }
-  .parts-menu md-menu-item::part(trailing) { opacity: .6; font-variant-numeric: tabular-nums; }
+  .parts-menu awc-menu-item::part(headline) { text-transform: uppercase; letter-spacing: .06em; font-size: 13px; }
+  .parts-menu awc-menu-item::part(trailing) { opacity: .6; font-variant-numeric: tabular-nums; }
 </style>
-<md-button id="pm-t" variant="outlined" onclick="document.getElementById('pm-m').show()">Styled parts</md-button>
-<md-menu id="pm-m" class="parts-menu" anchor="pm-t">
-  <md-menu-item headline="Rename" icon="edit" trailing-text="⌘R"></md-menu-item>
-  <md-menu-item headline="Duplicate" icon="content_copy" trailing-text="⌘D"></md-menu-item>
-  <md-menu-item headline="Delete" icon="delete" trailing-text="⌫"></md-menu-item>
-</md-menu>
+<awc-button id="pm-t" variant="outlined" onclick="document.getElementById('pm-m').show()">Styled parts</awc-button>
+<awc-menu id="pm-m" class="parts-menu" anchor="pm-t">
+  <awc-menu-item headline="Rename" icon="edit" trailing-text="⌘R"></awc-menu-item>
+  <awc-menu-item headline="Duplicate" icon="content_copy" trailing-text="⌘D"></awc-menu-item>
+  <awc-menu-item headline="Delete" icon="delete" trailing-text="⌫"></awc-menu-item>
+</awc-menu>
 
-<md-button id="pm-t2" variant="outlined" onclick="document.getElementById('pm-m2').show()">Styled empty state</md-button>
-<md-menu id="pm-m2" class="parts-menu" anchor="pm-t2" empty-text="Nothing here yet"></md-menu>`}
+<awc-button id="pm-t2" variant="outlined" onclick="document.getElementById('pm-m2').show()">Styled empty state</awc-button>
+<awc-menu id="pm-m2" class="parts-menu" anchor="pm-t2" empty-text="Nothing here yet"></awc-menu>`}
   label="surface, menu-viewport, headline and trailing"
 />
 
 ```css
-md-menu::part(surface) {
+awc-menu::part(surface) {
   box-shadow: none;
   border: 1px solid var(--md-sys-color-outline-variant);
 }
@@ -1119,15 +1119,15 @@ md-menu::part(surface) {
 
 ## Related
 
-[`md-menu-item`](/components/menu/#md-menu-item) ·
-[`md-menu-item-group`](/components/menu/#md-menu-item-group) ·
-[`md-sub-menu-item`](/components/menu/#md-sub-menu-item) ·
-[`md-select`](/components/select/) ·
-[`md-multi-select`](/components/multi-select/) ·
-[`md-autocomplete`](/components/autocomplete/) ·
-[`md-toolbar`](/components/toolbar/) ·
-[`md-split-button`](/components/split-button/)
+[`awc-menu-item`](/components/menu/#awc-menu-item) ·
+[`awc-menu-item-group`](/components/menu/#awc-menu-item-group) ·
+[`awc-sub-menu-item`](/components/menu/#awc-sub-menu-item) ·
+[`awc-select`](/components/select/) ·
+[`awc-multi-select`](/components/multi-select/) ·
+[`awc-autocomplete`](/components/autocomplete/) ·
+[`awc-toolbar`](/components/toolbar/) ·
+[`awc-split-button`](/components/split-button/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-menu" />
+<LLMContext tag="awc-menu" />

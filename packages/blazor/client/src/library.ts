@@ -19,7 +19,7 @@ import { checkPresentation, type Presentation } from "./protocol/presentation";
 import { type Reconciler, type ReconcileScope } from "./reconcile";
 import { listenToTextField, type TextFieldEvents, type TextFieldEventScope, type TextFieldHost } from "./text-field-events";
 
-const tag = "md-text-field";
+const tag = "awc-text-field";
 const kind = { tag, ...metadata[tag] };
 /** A lease on the ownership store's host. It survives a move of the same host. */
 export interface TextFieldOwner {

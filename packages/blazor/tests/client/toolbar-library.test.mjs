@@ -7,7 +7,7 @@ import { loadModules } from "./support/bundle.mjs";
 const { createToolbarLibrary, metadata } = await loadModules([
   "./client/src/toolbar-library.ts", "./client/src/generated/metadata.ts",
 ]);
-const tag = "md-toolbar";
+const tag = "awc-toolbar";
 const control = "a".repeat(32);
 const connection = "b".repeat(32);
 const connected = JSON.stringify({ type: "connected", stateVersion: 1, environment: "Production", verbosity: "none" });
@@ -20,12 +20,12 @@ for (const moveFocus of [false, true]) {
     ? "Toolbar cancels pending recovery after the user focuses another control"
     : "Toolbar awaits the latest keyed replacement's Core readout before focusing",
   async t => {
-    const { window } = new JSDOM('<awc-shell><md-toolbar></md-toolbar></awc-shell><input>', {
+    const { window } = new JSDOM('<awc-shell><awc-toolbar></awc-toolbar></awc-shell><input>', {
       url: "https://example.test/",
       pretendToBeVisual: true,
     });
     t.after(() => window.close());
-    for (const name of ["md-button", "md-icon-button", tag]) {
+    for (const name of ["awc-button", "awc-icon-button", tag]) {
       window.customElements.define(name, class extends window.HTMLElement {});
     }
     const document = window.document;
@@ -71,7 +71,7 @@ for (const moveFocus of [false, true]) {
     send(3, true);
     await setImmediate();
     const icon = host.lastElementChild;
-    assert.equal(icon.localName, "md-icon-button");
+    assert.equal(icon.localName, "awc-icon-button");
     assert.equal(document.activeElement, document.body);
 
     if (moveFocus) {
@@ -86,7 +86,7 @@ for (const moveFocus of [false, true]) {
       send(4, false);
       const replacement = host.lastElementChild;
       assert.notEqual(replacement, original);
-      assert.equal(replacement.localName, "md-button");
+      assert.equal(replacement.localName, "awc-button");
       render(icon, -1);
       replacement.setAttribute("role", "button");
       replacement.tabIndex = -1;

@@ -13,22 +13,22 @@ import apiData from "../../../data/components/accordion.json";
 import itemApiData from "../../../data/components/accordion-item.json";
 
 **Progressive disclosure for a set of sections.** Groups
-[`md-accordion-item`](#the-item--md-accordion-item) children, coordinates which
+[`awc-accordion-item`](#the-item--md-accordion-item) children, coordinates which
 are expanded, sets the heading level and the panel landmark policy, and adds
 optional drag-reordering and a floating "chassis" mode.
 
 <ComponentDemo
-  html={`<md-accordion exclusive heading-level="2" default-expanded="0" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);">
-  <md-accordion-item headline="Shipping" supporting-text="Arrives in 3-5 days" icon="local_shipping">
+  html={`<awc-accordion exclusive heading-level="2" default-expanded="0" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);">
+  <awc-accordion-item headline="Shipping" supporting-text="Arrives in 3-5 days" icon="local_shipping">
     <p>Standard delivery is free on orders over 50.</p>
-  </md-accordion-item>
-  <md-accordion-item headline="Returns" icon="undo">
+  </awc-accordion-item>
+  <awc-accordion-item headline="Returns" icon="undo">
     <p>Unused items can be returned within 30 days.</p>
-  </md-accordion-item>
-  <md-accordion-item headline="Payment" icon="credit_card">
+  </awc-accordion-item>
+  <awc-accordion-item headline="Payment" icon="credit_card">
     <p>Cards, bank transfer and store credit.</p>
-  </md-accordion-item>
-</md-accordion>`}
+  </awc-accordion-item>
+</awc-accordion>`}
   label="Live preview"
   storyId="containment-accordion--playground"
 />
@@ -43,7 +43,7 @@ M3 guidance.
 
 ## Install
 
-<ComponentSetup tag="md-accordion" example="" />
+<ComponentSetup tag="awc-accordion" example="" />
 
 ## When to use
 
@@ -56,12 +56,12 @@ M3 guidance.
 
 | Situation | Use instead |
 |---|---|
-| Switching between sibling views | [`md-tabs`](/components/tabs/) |
-| A linear, ordered process | [`md-stepper`](/components/stepper/) |
-| A list of records | [`md-list`](/components/list/) |
-| Content users need to compare side by side | Show it all, or [`md-tabs`](/components/tabs/) |
-| A single collapsible region | One [`md-accordion-item`](#the-item--md-accordion-item), or a plain `details` element |
-| Navigation | [`md-navigation-rail`](/components/navigation-rail/) / [`md-navigation-bar`](/components/navigation-bar/) |
+| Switching between sibling views | [`awc-tabs`](/components/tabs/) |
+| A linear, ordered process | [`awc-stepper`](/components/stepper/) |
+| A list of records | [`awc-list`](/components/list/) |
+| Content users need to compare side by side | Show it all, or [`awc-tabs`](/components/tabs/) |
+| A single collapsible region | One [`awc-accordion-item`](#the-item--md-accordion-item), or a plain `details` element |
+| Navigation | [`awc-navigation-rail`](/components/navigation-rail/) / [`awc-navigation-bar`](/components/navigation-bar/) |
 | Hiding critical information | Nothing — keep it visible |
 
 ## Variants
@@ -75,15 +75,15 @@ differs.
 | `outlined` | Items share one rounded chassis with an outline and internal dividers |
 
 <ComponentDemo
-  html={`<md-accordion variant="filled" default-expanded="0" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);">
-  <md-accordion-item headline="Filled — one">Tonal tiles.</md-accordion-item>
-  <md-accordion-item headline="Filled — two">Each with its own surface.</md-accordion-item>
-</md-accordion>
+  html={`<awc-accordion variant="filled" default-expanded="0" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);">
+  <awc-accordion-item headline="Filled — one">Tonal tiles.</awc-accordion-item>
+  <awc-accordion-item headline="Filled — two">Each with its own surface.</awc-accordion-item>
+</awc-accordion>
 
-<md-accordion variant="outlined" default-expanded="0">
-  <md-accordion-item headline="Outlined — one">A shared chassis.</md-accordion-item>
-  <md-accordion-item headline="Outlined — two">Divided, not separated.</md-accordion-item>
-</md-accordion>`}
+<awc-accordion variant="outlined" default-expanded="0">
+  <awc-accordion-item headline="Outlined — one">A shared chassis.</awc-accordion-item>
+  <awc-accordion-item headline="Outlined — two">Divided, not separated.</awc-accordion-item>
+</awc-accordion>`}
   label="filled and outlined"
 />
 
@@ -95,11 +95,11 @@ Each item takes an `icon`, and `disabled` locks one closed — it also drops out
 of keyboard reordering.
 
 <ComponentDemo
-  html={`<md-accordion style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);">
-  <md-accordion-item headline="Flights" supporting-text="Outbound and return" icon="flight">Two seats, 09:40 departure.</md-accordion-item>
-  <md-accordion-item headline="Hotel" supporting-text="Three nights" icon="hotel">Hotel Meridian, sea view.</md-accordion-item>
-  <md-accordion-item headline="Insurance" supporting-text="Not yet available" icon="shield" disabled>Add a policy once travel is confirmed.</md-accordion-item>
-</md-accordion>`}
+  html={`<awc-accordion style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);">
+  <awc-accordion-item headline="Flights" supporting-text="Outbound and return" icon="flight">Two seats, 09:40 departure.</awc-accordion-item>
+  <awc-accordion-item headline="Hotel" supporting-text="Three nights" icon="hotel">Hotel Meridian, sea view.</awc-accordion-item>
+  <awc-accordion-item headline="Insurance" supporting-text="Not yet available" icon="shield" disabled>Add a policy once travel is confirmed.</awc-accordion-item>
+</awc-accordion>`}
   label="Leading icons, and a disabled section"
 />
 
@@ -122,11 +122,11 @@ land on the open panel's header and hear that it will not close.
 :::
 
 <ComponentDemo
-  html={`<md-accordion style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);">
-  <md-accordion-item headline="Available now">Click to expand.</md-accordion-item>
-  <md-accordion-item headline="Coming soon" supporting-text="Available in v2" icon="lock" disabled>This section unlocks in v2.</md-accordion-item>
-  <md-accordion-item headline="Also available">Click to expand.</md-accordion-item>
-</md-accordion>`}
+  html={`<awc-accordion style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);">
+  <awc-accordion-item headline="Available now">Click to expand.</awc-accordion-item>
+  <awc-accordion-item headline="Coming soon" supporting-text="Available in v2" icon="lock" disabled>This section unlocks in v2.</awc-accordion-item>
+  <awc-accordion-item headline="Also available">Click to expand.</awc-accordion-item>
+</awc-accordion>`}
   label="A disabled section between two enabled ones — Tab skips it"
 />
 
@@ -152,11 +152,11 @@ index wins** when more than one would be open.
 one open"** behaviour:
 
 <ComponentDemo
-  html={`<md-accordion exclusive keep-one-expanded variant="outlined" default-expanded="0">
-  <md-accordion-item headline="Appearance">Theme, density, motion.</md-accordion-item>
-  <md-accordion-item headline="Notifications">Email and push.</md-accordion-item>
-  <md-accordion-item headline="Privacy">Data sharing and export.</md-accordion-item>
-</md-accordion>`}
+  html={`<awc-accordion exclusive keep-one-expanded variant="outlined" default-expanded="0">
+  <awc-accordion-item headline="Appearance">Theme, density, motion.</awc-accordion-item>
+  <awc-accordion-item headline="Notifications">Email and push.</awc-accordion-item>
+  <awc-accordion-item headline="Privacy">Data sharing and export.</awc-accordion-item>
+</awc-accordion>`}
   label="exclusive + keep-one-expanded — try closing the open section"
 />
 
@@ -179,7 +179,7 @@ covers `default-expanded` conflicting with per-item `expanded`.
 and is pushed down onto every child, overriding anything the item sets itself.
 
 ```html
-<md-accordion heading-level="2" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);">…</md-accordion>
+<awc-accordion heading-level="2" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);">…</awc-accordion>
 ```
 
 The two accordions below are pixel-identical and structurally different: the
@@ -190,13 +190,13 @@ a visual review will never catch it.
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">h2</span>
-  <md-accordion heading-level="2" variant="outlined">
-    <md-accordion-item headline="Billing" supporting-text="Rendered inside an h2">Invoices and payment method.</md-accordion-item>
-  </md-accordion>
+  <awc-accordion heading-level="2" variant="outlined">
+    <awc-accordion-item headline="Billing" supporting-text="Rendered inside an h2">Invoices and payment method.</awc-accordion-item>
+  </awc-accordion>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">h4</span>
-  <md-accordion heading-level="4" variant="outlined">
-    <md-accordion-item headline="Billing" supporting-text="Rendered inside an h4">Invoices and payment method.</md-accordion-item>
-  </md-accordion>
+  <awc-accordion heading-level="4" variant="outlined">
+    <awc-accordion-item headline="Billing" supporting-text="Rendered inside an h4">Invoices and payment method.</awc-accordion-item>
+  </awc-accordion>
 </div>`}
   label="heading-level 2 vs 4 — identical on screen, different in the accessibility tree"
 />
@@ -226,7 +226,7 @@ panel is helpful for a handful of sections and pure noise for dozens, because
 every one of them shows up in the screen reader's landmark list.
 
 ```html
-<md-accordion region="never" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);">…30 sections…</md-accordion>
+<awc-accordion region="never" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);">…30 sections…</awc-accordion>
 ```
 
 Nothing below looks different, and that is the whole point: the only thing
@@ -237,21 +237,21 @@ a `region-threshold` of `2`, so `auto` has already downgraded its panels to
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">auto</span>
-  <md-accordion region="auto" variant="outlined">
-    <md-accordion-item headline="Two sections, under the threshold">Panels are landmark regions.</md-accordion-item>
-    <md-accordion-item headline="Second section">Panels are landmark regions.</md-accordion-item>
-  </md-accordion>
+  <awc-accordion region="auto" variant="outlined">
+    <awc-accordion-item headline="Two sections, under the threshold">Panels are landmark regions.</awc-accordion-item>
+    <awc-accordion-item headline="Second section">Panels are landmark regions.</awc-accordion-item>
+  </awc-accordion>
   <span style="inline-size:5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">auto (2)</span>
-  <md-accordion region="auto" region-threshold="2" variant="outlined">
-    <md-accordion-item headline="Three sections, over the threshold">Panels downgrade to group.</md-accordion-item>
-    <md-accordion-item headline="Second section">Panels downgrade to group.</md-accordion-item>
-    <md-accordion-item headline="Third section">Panels downgrade to group.</md-accordion-item>
-  </md-accordion>
+  <awc-accordion region="auto" region-threshold="2" variant="outlined">
+    <awc-accordion-item headline="Three sections, over the threshold">Panels downgrade to group.</awc-accordion-item>
+    <awc-accordion-item headline="Second section">Panels downgrade to group.</awc-accordion-item>
+    <awc-accordion-item headline="Third section">Panels downgrade to group.</awc-accordion-item>
+  </awc-accordion>
   <span style="inline-size:5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">never</span>
-  <md-accordion region="never" variant="outlined">
-    <md-accordion-item headline="Never a landmark">Still labelled by its header.</md-accordion-item>
-    <md-accordion-item headline="Second section">Still labelled by its header.</md-accordion-item>
-  </md-accordion>
+  <awc-accordion region="never" variant="outlined">
+    <awc-accordion-item headline="Never a landmark">Still labelled by its header.</awc-accordion-item>
+    <awc-accordion-item headline="Second section">Still labelled by its header.</awc-accordion-item>
+  </awc-accordion>
 </div>`}
   label="Three region policies — visually identical, three different panel roles"
 />
@@ -279,11 +279,11 @@ host so item CSS can pick it up.
 
 <ComponentDemo
   html={`<div style="display: grid; gap: 20px; max-inline-size: 520px;">
-  <md-accordion transition="expressive" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><md-accordion-item headline="expressive" supporting-text="Default — spring chevron, morphing container">Asymmetric easing with a shape and elevation morph.</md-accordion-item></md-accordion>
-  <md-accordion transition="standard" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><md-accordion-item headline="standard" supporting-text="Symmetric emphasized easing">No overshoot — the neutral choice for dense UI.</md-accordion-item></md-accordion>
-  <md-accordion transition="fade" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><md-accordion-item headline="fade" supporting-text="Cross-fade with the height change">Unobtrusive for long copy and forms.</md-accordion-item></md-accordion>
-  <md-accordion transition="collapse" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><md-accordion-item headline="collapse" supporting-text="Plain height, ease-in-out">The classic disclosure look.</md-accordion-item></md-accordion>
-  <md-accordion transition="none" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><md-accordion-item headline="none" supporting-text="No transition at all">Instant snap.</md-accordion-item></md-accordion>
+  <awc-accordion transition="expressive" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><awc-accordion-item headline="expressive" supporting-text="Default — spring chevron, morphing container">Asymmetric easing with a shape and elevation morph.</awc-accordion-item></awc-accordion>
+  <awc-accordion transition="standard" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><awc-accordion-item headline="standard" supporting-text="Symmetric emphasized easing">No overshoot — the neutral choice for dense UI.</awc-accordion-item></awc-accordion>
+  <awc-accordion transition="fade" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><awc-accordion-item headline="fade" supporting-text="Cross-fade with the height change">Unobtrusive for long copy and forms.</awc-accordion-item></awc-accordion>
+  <awc-accordion transition="collapse" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><awc-accordion-item headline="collapse" supporting-text="Plain height, ease-in-out">The classic disclosure look.</awc-accordion-item></awc-accordion>
+  <awc-accordion transition="none" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><awc-accordion-item headline="none" supporting-text="No transition at all">Instant snap.</awc-accordion-item></awc-accordion>
 </div>`}
   label="All five presets"
 />
@@ -312,9 +312,9 @@ seen the content, so the closing move does not need to be admired.
   .acc-fast { --md-accordion-item-expand-duration: 120ms; --md-accordion-item-collapse-duration: 100ms; }
 </style>
 <div style="display: grid; gap: 20px; max-inline-size: 520px;">
-  <md-accordion transition="standard" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><md-accordion-item headline="Preset timing" supporting-text="300ms open / 300ms close — no override" icon="schedule">Open and close me.</md-accordion-item></md-accordion>
-  <md-accordion transition="standard" class="acc-slow" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><md-accordion-item headline="Slow" supporting-text="800ms open / 600ms close" icon="timer">Watch the easing stretch.</md-accordion-item></md-accordion>
-  <md-accordion transition="standard" class="acc-fast" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><md-accordion-item headline="Fast" supporting-text="120ms open / 100ms close" icon="bolt">Almost instant — but still eased.</md-accordion-item></md-accordion>
+  <awc-accordion transition="standard" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><awc-accordion-item headline="Preset timing" supporting-text="300ms open / 300ms close — no override" icon="schedule">Open and close me.</awc-accordion-item></awc-accordion>
+  <awc-accordion transition="standard" class="acc-slow" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><awc-accordion-item headline="Slow" supporting-text="800ms open / 600ms close" icon="timer">Watch the easing stretch.</awc-accordion-item></awc-accordion>
+  <awc-accordion transition="standard" class="acc-fast" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><awc-accordion-item headline="Fast" supporting-text="120ms open / 100ms close" icon="bolt">Almost instant — but still eased.</awc-accordion-item></awc-accordion>
 </div>`}
   label="Same easing, three speeds"
 />
@@ -334,7 +334,7 @@ with **`Alt` + `ArrowUp` / `ArrowDown`** while a header is focused. Disabled
 items can't be moved.
 
 ```html
-<md-accordion reorderable style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);">…</md-accordion>
+<awc-accordion reorderable style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);">…</awc-accordion>
 <script type="module">
   accordion.addEventListener('mdReorder', (e) => saveOrder(e.detail.order));
 </script>
@@ -348,16 +348,16 @@ Persist `e.detail.order` yourself or the order resets on reload.
 :::
 
 While an item is dragged the accordion opens a **drop-target ghost** in the slot
-it will land in — the same affordance [`md-list`](/components/list/) uses, so the
+it will land in — the same affordance [`awc-list`](/components/list/) uses, so the
 two reorder surfaces read as one pattern. It is a `drop-placeholder` part, tinted
 from `--md-accordion-drop-placeholder-*`.
 
 <ComponentDemo
-  html={`<md-accordion reorderable style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);">
-  <md-accordion-item headline="Trip basics" supporting-text="Dates and travellers">Two adults, 4–11 May.</md-accordion-item>
-  <md-accordion-item headline="Accommodation" supporting-text="Where you are staying">Hotel Meridian, sea view.</md-accordion-item>
-  <md-accordion-item headline="Payment" supporting-text="How you are paying">Card ending 4242.</md-accordion-item>
-</md-accordion>`}
+  html={`<awc-accordion reorderable style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);">
+  <awc-accordion-item headline="Trip basics" supporting-text="Dates and travellers">Two adults, 4–11 May.</awc-accordion-item>
+  <awc-accordion-item headline="Accommodation" supporting-text="Where you are staying">Hotel Meridian, sea view.</awc-accordion-item>
+  <awc-accordion-item headline="Payment" supporting-text="How you are paying">Card ending 4242.</awc-accordion-item>
+</awc-accordion>`}
   label="Drag a handle, or focus a header and press Alt+ArrowDown"
   storyId="containment-accordion--reorderable"
 />
@@ -374,9 +374,9 @@ becomes a `position: fixed` panel with a drag bar, translated by CSS transform
 and draggable anywhere in the viewport.
 
 ```html
-<md-accordion floating initial-x="24" initial-y="24" bring-to-front style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);">
-  <md-accordion-item headline="Layers">…</md-accordion-item>
-</md-accordion>
+<awc-accordion floating initial-x="24" initial-y="24" bring-to-front style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);">
+  <awc-accordion-item headline="Layers">…</awc-accordion-item>
+</awc-accordion>
 ```
 
 - `initial-x` / `initial-y` are **physical viewport pixels** from the top-left
@@ -396,15 +396,15 @@ by it. **Grab the grip above the first headline and drag it around.**
 
 <ComponentDemo
   html={`<div style="position:relative;inline-size:100%;block-size:260px;overflow:hidden;transform:translateZ(0);contain:layout paint;border:1px dashed var(--md-sys-color-outline);border-radius:12px;background:var(--md-sys-color-surface-container-lowest);">
-  <md-accordion floating initial-x="24" initial-y="24" default-expanded="0" style="--md-accordion-floating-width: 280px;">
-    <md-accordion-item headline="Layers" supporting-text="Drag me by the grip" icon="layers">Background, artwork, annotations.</md-accordion-item>
-    <md-accordion-item headline="Filters" icon="tune">Blur, contrast, grain.</md-accordion-item>
-  </md-accordion>
+  <awc-accordion floating initial-x="24" initial-y="24" default-expanded="0" style="--md-accordion-floating-width: 280px;">
+    <awc-accordion-item headline="Layers" supporting-text="Drag me by the grip" icon="layers">Background, artwork, annotations.</awc-accordion-item>
+    <awc-accordion-item headline="Filters" icon="tune">Blur, contrast, grain.</awc-accordion-item>
+  </awc-accordion>
 </div>`}
-  htmlForCode={`<md-accordion floating initial-x="24" initial-y="24" bring-to-front default-expanded="0">
-  <md-accordion-item headline="Layers" supporting-text="Drag me by the grip" icon="layers">Background, artwork, annotations.</md-accordion-item>
-  <md-accordion-item headline="Filters" icon="tune">Blur, contrast, grain.</md-accordion-item>
-</md-accordion>`}
+  htmlForCode={`<awc-accordion floating initial-x="24" initial-y="24" bring-to-front default-expanded="0">
+  <awc-accordion-item headline="Layers" supporting-text="Drag me by the grip" icon="layers">Background, artwork, annotations.</awc-accordion-item>
+  <awc-accordion-item headline="Filters" icon="tune">Blur, contrast, grain.</awc-accordion-item>
+</awc-accordion>`}
   label="A floating panel, contained to the demo box — drag it by the grip"
 />
 
@@ -443,14 +443,14 @@ the accordion covers every item.
 
 <ComponentDemo
   html={`<div style="display: grid; gap: 12px; max-inline-size: 560px;">
-  <md-accordion id="faq" exclusive reorderable style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);">
-    <md-accordion-item headline="How do refunds work?" icon="receipt_long">Refunds land back on the original card within five working days.</md-accordion-item>
-    <md-accordion-item headline="Can I change my plan?" icon="tune">Switch at any time — the change applies on the next billing date.</md-accordion-item>
-    <md-accordion-item headline="Where do you ship?" icon="public">Thirty-two countries, tracked as standard.</md-accordion-item>
-  </md-accordion>
+  <awc-accordion id="faq" exclusive reorderable style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);">
+    <awc-accordion-item headline="How do refunds work?" icon="receipt_long">Refunds land back on the original card within five working days.</awc-accordion-item>
+    <awc-accordion-item headline="Can I change my plan?" icon="tune">Switch at any time — the change applies on the next billing date.</awc-accordion-item>
+    <awc-accordion-item headline="Where do you ship?" icon="public">Thirty-two countries, tracked as standard.</awc-accordion-item>
+  </awc-accordion>
   <pre data-log style="margin:0;min-block-size:5.5rem;padding:12px;border-radius:8px;background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface);font:12px/1.6 ui-monospace,monospace;white-space:pre-wrap;">Expand a section, or drag a handle…</pre>
 </div>`}
-  script={`var acc = root.querySelector('md-accordion');
+  script={`var acc = root.querySelector('awc-accordion');
 var log = root.querySelector('[data-log]');
 if (!acc || !log) return;
 var lines = [];
@@ -466,11 +466,11 @@ acc.addEventListener('mdReorder', function (e) {
   push('mdReorder  from=' + e.detail.from + '  to=' + e.detail.to + '  order=[' + e.detail.order.join(',') + ']');
 });`}
   label="mdToggle and mdReorder — one listener on the accordion"
-  htmlCode={`<md-accordion id="faq" exclusive reorderable>
-  <md-accordion-item headline="How do refunds work?" icon="receipt_long">Refunds land back on the original card within five working days.</md-accordion-item>
-  <md-accordion-item headline="Can I change my plan?" icon="tune">Switch at any time — the change applies on the next billing date.</md-accordion-item>
-  <md-accordion-item headline="Where do you ship?" icon="public">Thirty-two countries, tracked as standard.</md-accordion-item>
-</md-accordion>
+  htmlCode={`<awc-accordion id="faq" exclusive reorderable>
+  <awc-accordion-item headline="How do refunds work?" icon="receipt_long">Refunds land back on the original card within five working days.</awc-accordion-item>
+  <awc-accordion-item headline="Can I change my plan?" icon="tune">Switch at any time — the change applies on the next billing date.</awc-accordion-item>
+  <awc-accordion-item headline="Where do you ship?" icon="public">Thirty-two countries, tracked as standard.</awc-accordion-item>
+</awc-accordion>
 
 <script type="module">
   const faq = document.getElementById('faq');
@@ -528,11 +528,11 @@ export function Faq() {
 @Component({
   selector: 'app-faq',
   template: \`
-    <md-accordion exclusive reorderable (mdToggle)="onToggle($event)" (mdReorder)="onReorder($event)">
-      <md-accordion-item headline="How do refunds work?" icon="receipt_long">Refunds land back on the original card within five working days.</md-accordion-item>
-      <md-accordion-item headline="Can I change my plan?" icon="tune">Switch at any time — the change applies on the next billing date.</md-accordion-item>
-      <md-accordion-item headline="Where do you ship?" icon="public">Thirty-two countries, tracked as standard.</md-accordion-item>
-    </md-accordion>
+    <awc-accordion exclusive reorderable (mdToggle)="onToggle($event)" (mdReorder)="onReorder($event)">
+      <awc-accordion-item headline="How do refunds work?" icon="receipt_long">Refunds land back on the original card within five working days.</awc-accordion-item>
+      <awc-accordion-item headline="Can I change my plan?" icon="tune">Switch at any time — the change applies on the next billing date.</awc-accordion-item>
+      <awc-accordion-item headline="Where do you ship?" icon="public">Thirty-two countries, tracked as standard.</awc-accordion-item>
+    </awc-accordion>
 
     <pre>@for (line of log; track line) {<span>{{ line }}</span>}</pre>
   \`,
@@ -570,11 +570,11 @@ function onReorder(e: CustomEvent) {
 </script>
 
 <template>
-  <md-accordion exclusive reorderable @mdToggle="onToggle" @mdReorder="onReorder">
-    <md-accordion-item headline="How do refunds work?" icon="receipt_long">Refunds land back on the original card within five working days.</md-accordion-item>
-    <md-accordion-item headline="Can I change my plan?" icon="tune">Switch at any time — the change applies on the next billing date.</md-accordion-item>
-    <md-accordion-item headline="Where do you ship?" icon="public">Thirty-two countries, tracked as standard.</md-accordion-item>
-  </md-accordion>
+  <awc-accordion exclusive reorderable @mdToggle="onToggle" @mdReorder="onReorder">
+    <awc-accordion-item headline="How do refunds work?" icon="receipt_long">Refunds land back on the original card within five working days.</awc-accordion-item>
+    <awc-accordion-item headline="Can I change my plan?" icon="tune">Switch at any time — the change applies on the next billing date.</awc-accordion-item>
+    <awc-accordion-item headline="Where do you ship?" icon="public">Thirty-two countries, tracked as standard.</awc-accordion-item>
+  </awc-accordion>
 
   <pre><span v-for="line in log" :key="line">{{ line }}</span></pre>
 </template>`}
@@ -594,11 +594,11 @@ function onReorder(e: CustomEvent) {
   }
 </script>
 
-<md-accordion exclusive reorderable on:mdToggle={onToggle} on:mdReorder={onReorder}>
-  <md-accordion-item headline="How do refunds work?" icon="receipt_long">Refunds land back on the original card within five working days.</md-accordion-item>
-  <md-accordion-item headline="Can I change my plan?" icon="tune">Switch at any time — the change applies on the next billing date.</md-accordion-item>
-  <md-accordion-item headline="Where do you ship?" icon="public">Thirty-two countries, tracked as standard.</md-accordion-item>
-</md-accordion>
+<awc-accordion exclusive reorderable on:mdToggle={onToggle} on:mdReorder={onReorder}>
+  <awc-accordion-item headline="How do refunds work?" icon="receipt_long">Refunds land back on the original card within five working days.</awc-accordion-item>
+  <awc-accordion-item headline="Can I change my plan?" icon="tune">Switch at any time — the change applies on the next billing date.</awc-accordion-item>
+  <awc-accordion-item headline="Where do you ship?" icon="public">Thirty-two countries, tracked as standard.</awc-accordion-item>
+</awc-accordion>
 
 <pre>{#each log as line}<span>{line}</span>{/each}</pre>`}
 />
@@ -633,11 +633,11 @@ Because `keep-one-expanded` is on, the one open header reports
 `aria-disabled="true"` instead of silently ignoring you.
 
 <ComponentDemo
-  html={`<md-accordion keep-one-expanded reorderable heading-level="3" default-expanded="0" variant="outlined">
-  <md-accordion-item headline="Appearance" supporting-text="Theme, density, motion" icon="palette">Locked open while it is the only expanded section.</md-accordion-item>
-  <md-accordion-item headline="Notifications" supporting-text="Email and push" icon="notifications">Arrow down to reach me, Enter to open.</md-accordion-item>
-  <md-accordion-item headline="Privacy" supporting-text="Data sharing and export" icon="lock">End jumps straight here.</md-accordion-item>
-</md-accordion>`}
+  html={`<awc-accordion keep-one-expanded reorderable heading-level="3" default-expanded="0" variant="outlined">
+  <awc-accordion-item headline="Appearance" supporting-text="Theme, density, motion" icon="palette">Locked open while it is the only expanded section.</awc-accordion-item>
+  <awc-accordion-item headline="Notifications" supporting-text="Email and push" icon="notifications">Arrow down to reach me, Enter to open.</awc-accordion-item>
+  <awc-accordion-item headline="Privacy" supporting-text="Data sharing and export" icon="lock">End jumps straight here.</awc-accordion-item>
+</awc-accordion>`}
   label="Keyboard model — tab in, then use the arrows, Home, End and Alt+arrows"
 />
 
@@ -649,7 +649,7 @@ needs changing.
 
 ```html
 <div dir="rtl">
-  <md-accordion reorderable>…</md-accordion>
+  <awc-accordion reorderable>…</awc-accordion>
 </div>
 ```
 
@@ -661,17 +661,17 @@ and [RTL](/behaviour/rtl/).
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr">
-    <md-accordion reorderable variant="outlined">
-      <md-accordion-item headline="تفاصيل الرحلة" supporting-text="التواريخ والمسافرون" icon="flight">بالغان، ٤–١١ مايو.</md-accordion-item>
-      <md-accordion-item headline="الإقامة" supporting-text="مكان إقامتك" icon="hotel">فندق ميريديان، إطلالة على البحر.</md-accordion-item>
-    </md-accordion>
+    <awc-accordion reorderable variant="outlined">
+      <awc-accordion-item headline="تفاصيل الرحلة" supporting-text="التواريخ والمسافرون" icon="flight">بالغان، ٤–١١ مايو.</awc-accordion-item>
+      <awc-accordion-item headline="الإقامة" supporting-text="مكان إقامتك" icon="hotel">فندق ميريديان، إطلالة على البحر.</awc-accordion-item>
+    </awc-accordion>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl">
-    <md-accordion reorderable variant="outlined">
-      <md-accordion-item headline="تفاصيل الرحلة" supporting-text="التواريخ والمسافرون" icon="flight">بالغان، ٤–١١ مايو.</md-accordion-item>
-      <md-accordion-item headline="الإقامة" supporting-text="مكان إقامتك" icon="hotel">فندق ميريديان، إطلالة على البحر.</md-accordion-item>
-    </md-accordion>
+    <awc-accordion reorderable variant="outlined">
+      <awc-accordion-item headline="تفاصيل الرحلة" supporting-text="التواريخ والمسافرون" icon="flight">بالغان، ٤–١١ مايو.</awc-accordion-item>
+      <awc-accordion-item headline="الإقامة" supporting-text="مكان إقامتك" icon="hotel">فندق ميريديان، إطلالة على البحر.</awc-accordion-item>
+    </awc-accordion>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl"
@@ -691,15 +691,15 @@ the *trailing* edge, the opposite of what the mirroring was meant to achieve.
   html={`<div style="display:grid;inline-size:100%;grid-template-columns:auto minmax(0,1fr);gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">correct</span>
   <div dir="rtl" style="position:relative;block-size:150px;overflow:hidden;transform:translateZ(0);contain:layout paint;border:1px dashed var(--md-sys-color-outline);border-radius:12px;">
-    <md-accordion floating initial-x="24" initial-y="24" style="--md-accordion-floating-width: 240px;">
-      <md-accordion-item headline="الطبقات" icon="layers">initial-x="24"</md-accordion-item>
-    </md-accordion>
+    <awc-accordion floating initial-x="24" initial-y="24" style="--md-accordion-floating-width: 240px;">
+      <awc-accordion-item headline="الطبقات" icon="layers">initial-x="24"</awc-accordion-item>
+    </awc-accordion>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">wrong</span>
   <div dir="rtl" style="position:relative;block-size:150px;overflow:hidden;transform:translateZ(0);contain:layout paint;border:1px dashed var(--md-sys-color-error);border-radius:12px;">
-    <md-accordion floating initial-x="-24" initial-y="24" style="--md-accordion-floating-width: 240px;">
-      <md-accordion-item headline="الطبقات" icon="layers">initial-x="-24"</md-accordion-item>
-    </md-accordion>
+    <awc-accordion floating initial-x="-24" initial-y="24" style="--md-accordion-floating-width: 240px;">
+      <awc-accordion-item headline="الطبقات" icon="layers">initial-x="-24"</awc-accordion-item>
+    </awc-accordion>
   </div>
 </div>`}
   label="Both under dir=rtl — a negated initial-x slides off the edge"
@@ -716,15 +716,15 @@ than by the rung alone.
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
-  <md-accordion density="0" variant="outlined"><md-accordion-item headline="Rung 0" supporting-text="Same content at every rung">Panel body.</md-accordion-item></md-accordion>
+  <awc-accordion density="0" variant="outlined"><awc-accordion-item headline="Rung 0" supporting-text="Same content at every rung">Panel body.</awc-accordion-item></awc-accordion>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
-  <md-accordion density="-1" variant="outlined"><md-accordion-item headline="Rung -1" supporting-text="Same content at every rung">Panel body.</md-accordion-item></md-accordion>
+  <awc-accordion density="-1" variant="outlined"><awc-accordion-item headline="Rung -1" supporting-text="Same content at every rung">Panel body.</awc-accordion-item></awc-accordion>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-  <md-accordion density="-2" variant="outlined"><md-accordion-item headline="Rung -2" supporting-text="Same content at every rung">Panel body.</md-accordion-item></md-accordion>
+  <awc-accordion density="-2" variant="outlined"><awc-accordion-item headline="Rung -2" supporting-text="Same content at every rung">Panel body.</awc-accordion-item></awc-accordion>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
-  <md-accordion density="-3" variant="outlined"><md-accordion-item headline="Rung -3" supporting-text="Same content at every rung">Panel body.</md-accordion-item></md-accordion>
+  <awc-accordion density="-3" variant="outlined"><awc-accordion-item headline="Rung -3" supporting-text="Same content at every rung">Panel body.</awc-accordion-item></awc-accordion>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <md-accordion density="-4" variant="outlined"><md-accordion-item headline="Rung -4" supporting-text="Same content at every rung">Panel body.</md-accordion-item></md-accordion>
+  <awc-accordion density="-4" variant="outlined"><awc-accordion-item headline="Rung -4" supporting-text="Same content at every rung">Panel body.</awc-accordion-item></awc-accordion>
 </div>`}
   label="Density 0 through -4 — header, icon and hit area all taper"
 />
@@ -752,15 +752,15 @@ decides how tall it is. They compose without either one leaking into the other.
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr / 0</span>
   <div dir="ltr">
-    <md-accordion density="0" reorderable variant="outlined"><md-accordion-item headline="Trip basics" supporting-text="Dates and travellers" icon="flight">Two adults, 4–11 May.</md-accordion-item></md-accordion>
+    <awc-accordion density="0" reorderable variant="outlined"><awc-accordion-item headline="Trip basics" supporting-text="Dates and travellers" icon="flight">Two adults, 4–11 May.</awc-accordion-item></awc-accordion>
   </div>
   <span style="inline-size:5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl / 0</span>
   <div dir="rtl">
-    <md-accordion density="0" reorderable variant="outlined"><md-accordion-item headline="تفاصيل الرحلة" supporting-text="التواريخ والمسافرون" icon="flight">بالغان، ٤–١١ مايو.</md-accordion-item></md-accordion>
+    <awc-accordion density="0" reorderable variant="outlined"><awc-accordion-item headline="تفاصيل الرحلة" supporting-text="التواريخ والمسافرون" icon="flight">بالغان، ٤–١١ مايو.</awc-accordion-item></awc-accordion>
   </div>
   <span style="inline-size:5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl / -3</span>
   <div dir="rtl">
-    <md-accordion density="-3" reorderable variant="outlined"><md-accordion-item headline="تفاصيل الرحلة" supporting-text="التواريخ والمسافرون" icon="flight">بالغان، ٤–١١ مايو.</md-accordion-item></md-accordion>
+    <awc-accordion density="-3" reorderable variant="outlined"><awc-accordion-item headline="تفاصيل الرحلة" supporting-text="التواريخ والمسافرون" icon="flight">بالغان، ٤–١١ مايو.</awc-accordion-item></awc-accordion>
   </div>
 </div>`}
   label="dir=rtl combined with density=-3"
@@ -793,14 +793,14 @@ covers narrow viewports.
 
 Item-level colours, padding and shape live on the
 `--md-accordion-item-*` properties documented on
-[`md-accordion-item`](#the-item--md-accordion-item) — set them on the accordion
+[`awc-accordion-item`](#the-item--md-accordion-item) — set them on the accordion
 and they cascade to every item.
 
 <ComponentDemo
-  html={`<md-accordion variant="outlined" style="--md-accordion-outline-color: var(--md-sys-color-primary); --md-accordion-container-shape: 4px;">
-  <md-accordion-item headline="Themed chassis">Squared corners, primary outline.</md-accordion-item>
-  <md-accordion-item headline="Second section">Same chassis.</md-accordion-item>
-</md-accordion>`}
+  html={`<awc-accordion variant="outlined" style="--md-accordion-outline-color: var(--md-sys-color-primary); --md-accordion-container-shape: 4px;">
+  <awc-accordion-item headline="Themed chassis">Squared corners, primary outline.</awc-accordion-item>
+  <awc-accordion-item headline="Second section">Same chassis.</awc-accordion-item>
+</awc-accordion>`}
   label="Themed instance"
 />
 
@@ -811,9 +811,9 @@ property because the floating mode swaps between two levels while dragging.
 
 <ComponentDemo
   html={`<div style="display: grid; gap: 24px;">
-  <md-accordion elevation="0" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><md-accordion-item headline="elevation 0">Flat — the default.</md-accordion-item></md-accordion>
-  <md-accordion elevation="2" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><md-accordion-item headline="elevation 2">Lifted off the surface.</md-accordion-item></md-accordion>
-  <md-accordion elevation="4" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><md-accordion-item headline="elevation 4">Card-like.</md-accordion-item></md-accordion>
+  <awc-accordion elevation="0" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><awc-accordion-item headline="elevation 0">Flat — the default.</awc-accordion-item></awc-accordion>
+  <awc-accordion elevation="2" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><awc-accordion-item headline="elevation 2">Lifted off the surface.</awc-accordion-item></awc-accordion>
+  <awc-accordion elevation="4" style="--md-accordion-gap: var(--md-sys-spacing-gap-lg, 16px);"><awc-accordion-item headline="elevation 4">Card-like.</awc-accordion-item></awc-accordion>
 </div>`}
   label="elevation 0, 2 and 4"
 />
@@ -829,13 +829,13 @@ scrollable region with no focusable child is an axe violation.
 <ComponentDemo
   html={`<div style="display: grid; gap: 24px;">
   <div style="max-inline-size: 320px;">
-    <md-accordion variant="outlined"><md-accordion-item headline="In a 320px column">The accordion fills whatever box you put it in.</md-accordion-item></md-accordion>
+    <awc-accordion variant="outlined"><awc-accordion-item headline="In a 320px column">The accordion fills whatever box you put it in.</awc-accordion-item></awc-accordion>
   </div>
-  <md-accordion variant="outlined">
-    <md-accordion-item headline="Capped panel" content-max-height="90px" expanded>
+  <awc-accordion variant="outlined">
+    <awc-accordion-item headline="Capped panel" content-max-height="90px" expanded>
       This panel is capped with content-max-height, so a long body scrolls inside the panel instead of pushing the rest of the page down. Keep adding copy and the panel stays the same height. The scrollbar belongs to the panel, not the page, which is what you want inside a dense settings screen where several sections may be open at once.
-    </md-accordion-item>
-  </md-accordion>
+    </awc-accordion-item>
+  </awc-accordion>
 </div>`}
   label="Constrained width, and a capped panel"
 />
@@ -845,12 +845,12 @@ let it scroll, rather than capping the accordion itself:
 
 <ComponentDemo
   html={`<div style="block-size: 220px; overflow: auto; padding: 8px; border: 1px dashed var(--md-sys-color-outline); border-radius: 12px; max-inline-size: 420px;">
-  <md-accordion variant="outlined">
-    <md-accordion-item headline="Shipping" supporting-text="Arrives in 3–5 days">Standard delivery is free over 50.</md-accordion-item>
-    <md-accordion-item headline="Returns" supporting-text="30 days">Unused items in original packaging.</md-accordion-item>
-    <md-accordion-item headline="Warranty" supporting-text="Two years">Covers manufacturing defects.</md-accordion-item>
-    <md-accordion-item headline="Support" supporting-text="24/7">Chat and email.</md-accordion-item>
-  </md-accordion>
+  <awc-accordion variant="outlined">
+    <awc-accordion-item headline="Shipping" supporting-text="Arrives in 3–5 days">Standard delivery is free over 50.</awc-accordion-item>
+    <awc-accordion-item headline="Returns" supporting-text="30 days">Unused items in original packaging.</awc-accordion-item>
+    <awc-accordion-item headline="Warranty" supporting-text="Two years">Covers manufacturing defects.</awc-accordion-item>
+    <awc-accordion-item headline="Support" supporting-text="24/7">Chat and email.</awc-accordion-item>
+  </awc-accordion>
 </div>`}
   label="A capped, scrolling wrapper"
 />
@@ -865,15 +865,15 @@ the column gets.
   html={`<div style="display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap;">
   <div style="inline-size: 260px;">
     <p style="margin: 0 0 8px; font: 500 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);">260px</p>
-    <md-accordion variant="outlined">
-      <md-accordion-item headline="A headline long enough to wrap in a narrow column" supporting-text="Supporting text also wraps">Panel body.</md-accordion-item>
-    </md-accordion>
+    <awc-accordion variant="outlined">
+      <awc-accordion-item headline="A headline long enough to wrap in a narrow column" supporting-text="Supporting text also wraps">Panel body.</awc-accordion-item>
+    </awc-accordion>
   </div>
   <div style="flex: 1; min-inline-size: 320px;">
     <p style="margin: 0 0 8px; font: 500 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);">fluid</p>
-    <md-accordion variant="outlined">
-      <md-accordion-item headline="A headline long enough to wrap in a narrow column" supporting-text="Supporting text also wraps">Panel body.</md-accordion-item>
-    </md-accordion>
+    <awc-accordion variant="outlined">
+      <awc-accordion-item headline="A headline long enough to wrap in a narrow column" supporting-text="Supporting text also wraps">Panel body.</awc-accordion-item>
+    </awc-accordion>
   </div>
 </div>`}
   label="The same item at two widths"
@@ -887,18 +887,18 @@ slotting your own into `trailing-icon`.
 
 <ComponentDemo
   html={`<div style="display: grid; gap: 24px;">
-  <md-accordion variant="outlined" style="--md-accordion-item-header-color-expanded: var(--md-sys-color-tertiary-container); --md-accordion-item-headline-color-expanded: var(--md-sys-color-on-tertiary-container); --md-accordion-item-icon-color-expanded: var(--md-sys-color-on-tertiary-container);">
-    <md-accordion-item headline="Recoloured expanded state" icon="palette" expanded>The expanded header uses the tertiary role.</md-accordion-item>
-  </md-accordion>
-  <md-accordion variant="outlined" style="--md-accordion-item-header-padding: 24px; --md-accordion-item-header-min-height: 72px;">
-    <md-accordion-item headline="Roomier header" supporting-text="24px padding, 72px minimum">Sizing is token-driven.</md-accordion-item>
-  </md-accordion>
-  <md-accordion variant="outlined">
-    <md-accordion-item headline="Replaced caret">
+  <awc-accordion variant="outlined" style="--md-accordion-item-header-color-expanded: var(--md-sys-color-tertiary-container); --md-accordion-item-headline-color-expanded: var(--md-sys-color-on-tertiary-container); --md-accordion-item-icon-color-expanded: var(--md-sys-color-on-tertiary-container);">
+    <awc-accordion-item headline="Recoloured expanded state" icon="palette" expanded>The expanded header uses the tertiary role.</awc-accordion-item>
+  </awc-accordion>
+  <awc-accordion variant="outlined" style="--md-accordion-item-header-padding: 24px; --md-accordion-item-header-min-height: 72px;">
+    <awc-accordion-item headline="Roomier header" supporting-text="24px padding, 72px minimum">Sizing is token-driven.</awc-accordion-item>
+  </awc-accordion>
+  <awc-accordion variant="outlined">
+    <awc-accordion-item headline="Replaced caret">
       <svg slot="trailing-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       A slotted chevron rotates with the same transform as the built-in one.
-    </md-accordion-item>
-  </md-accordion>
+    </awc-accordion-item>
+  </awc-accordion>
 </div>`}
   label="Custom colours, sizes and caret"
 />
@@ -927,25 +927,25 @@ of the default dashed primary tint.
     border-color: var(--md-sys-color-tertiary);
   }
 </style>
-<md-accordion class="acc-ghost" reorderable variant="outlined">
-  <md-accordion-item headline="Trip basics" supporting-text="Dates and travellers">Two adults, 4–11 May.</md-accordion-item>
-  <md-accordion-item headline="Accommodation" supporting-text="Where you are staying">Hotel Meridian, sea view.</md-accordion-item>
-  <md-accordion-item headline="Payment" supporting-text="How you are paying">Card ending 4242.</md-accordion-item>
-</md-accordion>`}
+<awc-accordion class="acc-ghost" reorderable variant="outlined">
+  <awc-accordion-item headline="Trip basics" supporting-text="Dates and travellers">Two adults, 4–11 May.</awc-accordion-item>
+  <awc-accordion-item headline="Accommodation" supporting-text="Where you are staying">Hotel Meridian, sea view.</awc-accordion-item>
+  <awc-accordion-item headline="Payment" supporting-text="How you are paying">Card ending 4242.</awc-accordion-item>
+</awc-accordion>`}
   label="A restyled drop ghost — drag a handle to see it"
 />
 
 ```css
-md-accordion::part(drop-placeholder) {
+awc-accordion::part(drop-placeholder) {
   border-style: solid;
   border-color: var(--md-sys-color-tertiary);
 }
 ```
 
 
-## The item — `md-accordion-item`
+## The item — `awc-accordion-item`
 
-Each section is an `md-accordion-item`. It has its own props, parts and tokens,
+Each section is an `awc-accordion-item`. It has its own props, parts and tokens,
 documented here rather than on a separate page: outside an accordion it is only
 half a component, and inside one the parent overrides several of its settings.
 
@@ -955,9 +955,9 @@ legitimate use. What does not exist outside an accordion is *group* behaviour:
 drag / `Alt`+arrow reordering, and the coordinated heading level and panel role.
 
 <ComponentDemo
-  html={`<md-accordion-item headline="Advanced options" supporting-text="Rarely needed" heading-level="2">
+  html={`<awc-accordion-item headline="Advanced options" supporting-text="Rarely needed" heading-level="2">
   <p style="margin: 0;">Proxy, retries and request timeout.</p>
-</md-accordion-item>`}
+</awc-accordion-item>`}
   label="A standalone item, outside any accordion"
 />
 
@@ -1009,19 +1009,19 @@ Set these on the parent accordion so every section stays uniform — they cascad
 `content-inner`, `drag-handle`, `chassis-handle`, `chassis-handle-bar`.
 
 ```css
-md-accordion-item::part(headline) {
+awc-accordion-item::part(headline) {
   letter-spacing: 0.1px;
 }
 ```
 
 ## Related
 
-[`md-tabs`](/components/tabs/) ·
-[`md-tab-panel`](/components/tabs/#md-tab-panel) ·
-[`md-list`](/components/list/) ·
-[`md-card`](/components/card/) ·
-[`md-divider`](/components/divider/)
+[`awc-tabs`](/components/tabs/) ·
+[`awc-tab-panel`](/components/tabs/#awc-tab-panel) ·
+[`awc-list`](/components/list/) ·
+[`awc-card`](/components/card/) ·
+[`awc-divider`](/components/divider/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-accordion" />
+<LLMContext tag="awc-accordion" />

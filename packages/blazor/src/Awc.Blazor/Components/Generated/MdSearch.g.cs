@@ -122,7 +122,7 @@ public sealed partial class MdSearch : global::Awc.Blazor.Components.MdInputBase
     public global::System.Threading.Tasks.Task WhenClosedAsync(global::System.Threading.CancellationToken cancellationToken = default) =>
         CallVoidMethodAsync("whenClosed", NoMethodArgs, cancellationToken);
 
-    internal override string InteractiveOnlyTag => "md-search";
+    internal override string InteractiveOnlyTag => "awc-search";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json, bool error, string errorText)
     {
@@ -138,7 +138,7 @@ public sealed partial class MdSearch : global::Awc.Blazor.Components.MdInputBase
     }
 }
 
-/// <summary>The detail of the Core event <c>mdChange</c> of <c>md-search</c>.</summary>
+/// <summary>The detail of the Core event <c>mdChange</c> of <c>awc-search</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -148,7 +148,7 @@ public sealed class MdSearchChangeEventArgs : global::System.EventArgs
     public required string Value { get; init; }
 }
 
-/// <summary>The detail of the Core event <c>mdSearch</c> of <c>md-search</c>.</summary>
+/// <summary>The detail of the Core event <c>mdSearch</c> of <c>awc-search</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -158,7 +158,7 @@ public sealed class MdSearchSearchEventArgs : global::System.EventArgs
     public required string Value { get; init; }
 }
 
-/// <summary>The detail of the Core event <c>mdSubmit</c> of <c>md-search</c>.</summary>
+/// <summary>The detail of the Core event <c>mdSubmit</c> of <c>awc-search</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

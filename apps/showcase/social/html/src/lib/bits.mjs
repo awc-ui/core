@@ -77,14 +77,14 @@ export function when(t, at, { style = 'narrow' } = {}) {
 
 /** Every chip in the app resolves its label and colour the same way. */
 export function stateChip(t, { labelKey, color, icon, appearance = 'outlined', attributes = {} }) {
-  return html`<md-chip${attrs({
+  return html`<awc-chip${attrs({
     ...attributes,
     variant: 'assist',
     appearance,
     color,
     icon,
     label: t(labelKey),
-  })}></md-chip>`;
+  })}></awc-chip>`;
 }
 
 /**
@@ -96,13 +96,13 @@ export function stateChip(t, { labelKey, color, icon, appearance = 'outlined', a
  * `attrs()` already drops `false`, which is exactly why it does.
  */
 export function topicChip(t, id, { selected = false } = {}) {
-  return html`<md-chip${attrs({
+  return html`<awc-chip${attrs({
     variant: 'filter',
     appearance: 'outlined',
     'data-topic': id,
     selected,
     label: t(`social.topic.${id}`),
-  })}></md-chip>`;
+  })}></awc-chip>`;
 }
 
 /* ----------------------------------------------------------------- people */
@@ -110,7 +110,7 @@ export function topicChip(t, id, { selected = false } = {}) {
 /**
  * An avatar, with the story ring when there is a story behind it.
  *
- * THE RING IS A CLASS, NOT A BORDER PROP. `md-avatar` has no ring of its own,
+ * THE RING IS A CLASS, NOT A BORDER PROP. `awc-avatar` has no ring of its own,
  * and giving it one with a `style` attribute would be refused outright by the
  * deployed Content-Security-Policy (`style-src-attr 'none'`). So the state goes
  * on a wrapping span as a data attribute and `app.css` draws the ring, which
@@ -120,7 +120,7 @@ export function avatar(t, person, { size = 'small', ring = false } = {}) {
   const state = !ring ? 'none' : person.storyUnseen ? 'unseen' : person.hasStory ? 'seen' : 'none';
 
   return html`<span class="avatar"${attrs({ 'data-ring': state })}>
-    <md-avatar${attrs({
+    <awc-avatar${attrs({
       src: person.avatar,
       name: person.displayName,
       initials: person.initials,
@@ -131,7 +131,7 @@ export function avatar(t, person, { size = 'small', ring = false } = {}) {
          generated portrait artwork and naming it is convention 5. */
       label: person.displayName,
       alt: t('social.alt.arcs'),
-    })}></md-avatar>
+    })}></awc-avatar>
     ${state === 'none'
       ? null
       : html`<span class="visually-hidden">${t(
@@ -143,11 +143,11 @@ export function avatar(t, person, { size = 'small', ring = false } = {}) {
 /** The blue tick, with a name a screen reader can read. */
 export function verified(t, person) {
   if (!person.verified) return null;
-  return html`<md-tooltip${attrs({ text: t('social.verified') })}><span${attrs({
+  return html`<awc-tooltip${attrs({ text: t('social.verified') })}><span${attrs({
     class: 'verified material-symbols-outlined',
     role: 'img',
     'aria-label': t('social.verified'),
-  })}>verified</span></md-tooltip>`;
+  })}>verified</span></awc-tooltip>`;
 }
 
 /**
@@ -211,7 +211,7 @@ export function followButton(t, person, { following, size = 'sm' } = {}) {
   const action = following ? on : off;
   if (!action) return null;
 
-  return html`<md-button${attrs({
+  return html`<awc-button${attrs({
     class: 'follow-button',
     variant: action.variant,
     size,
@@ -228,7 +228,7 @@ export function followButton(t, person, { following, size = 'sm' } = {}) {
        substituted. The client picks one; it never builds one. */
     'data-msg-on': t('social.msg.followed', { name: person.displayName }),
     'data-msg-off': t('social.msg.unfollowed', { name: person.displayName }),
-  })}>${t(action.labelKey)}</md-button>`;
+  })}>${t(action.labelKey)}</awc-button>`;
 }
 
 /* ------------------------------------------------------------------ media */
@@ -303,17 +303,17 @@ export function postMedia(t, post, { eager = false, href } = {}) {
   return html`<div class="post-media"${attrs({ 'data-total': String(total) })}>
     ${post.media.map(frame)}
     ${total > 1
-      ? html`<md-icon-button${attrs({
+      ? html`<awc-icon-button${attrs({
           class: 'post-media__nav post-media__nav--prev',
           icon: 'chevron_left',
           'aria-label': t('social.action.previous'),
           'soft-disabled': true,
-        })}></md-icon-button>
-        <md-icon-button${attrs({
+        })}></awc-icon-button>
+        <awc-icon-button${attrs({
           class: 'post-media__nav post-media__nav--next',
           icon: 'chevron_right',
           'aria-label': t('social.action.next'),
-        })}></md-icon-button>
+        })}></awc-icon-button>
         <div class="post-media__dots" role="status">
           <!-- The count sentence is a TEMPLATE with two holes, refilled in place
                by the client when the picture changes. Never assembled in
@@ -351,7 +351,7 @@ export function postMedia(t, post, { eager = false, href } = {}) {
  */
 export function postActions(t, { postId, liked, saved }) {
   return html`<div class="post-actions"${attrs({ 'data-post': postId })}>
-    <md-icon-button${attrs({
+    <awc-icon-button${attrs({
       class: 'post-actions__like',
       icon: liked ? 'favorite' : 'favorite_border',
       color: liked ? 'error' : undefined,
@@ -360,19 +360,19 @@ export function postActions(t, { postId, liked, saved }) {
       'data-on-label': t('social.action.unlike'),
       'data-off-label': t('social.action.like'),
       'data-msg-on': t('social.msg.liked'),
-    })}></md-icon-button>
-    <md-icon-button${attrs({
+    })}></awc-icon-button>
+    <awc-icon-button${attrs({
       icon: 'mode_comment',
       'aria-label': t('social.action.comment'),
-    })}></md-icon-button>
-    <md-icon-button${attrs({
+    })}></awc-icon-button>
+    <awc-icon-button${attrs({
       class: 'post-actions__share',
       icon: 'send',
       'aria-label': t('social.action.share'),
       'data-msg': t('social.msg.linkCopied'),
-    })}></md-icon-button>
+    })}></awc-icon-button>
     <span class="post-actions__spacer"></span>
-    <md-icon-button${attrs({
+    <awc-icon-button${attrs({
       class: 'post-actions__save',
       icon: saved ? 'bookmark' : 'bookmark_border',
       'data-on': saved,
@@ -381,7 +381,7 @@ export function postActions(t, { postId, liked, saved }) {
       'data-off-label': t('social.action.save'),
       'data-msg-on': t('social.msg.saved'),
       'data-msg-off': t('social.msg.unsaved'),
-    })}></md-icon-button>
+    })}></awc-icon-button>
   </div>`;
 }
 

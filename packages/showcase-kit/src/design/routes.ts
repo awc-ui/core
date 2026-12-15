@@ -65,7 +65,7 @@ export type RouteName = keyof typeof route;
  * FOUR DESTINATIONS FOR SEVEN ROUTES, and four rather than five on purpose.
  * This vertical is editor-dominant: the Editor screen carries a toolbar, a
  * layer tree, a canvas and an inspector, and padding the navigation out to five
- * would mean inventing a destination to sit beside it. `md-navigation-bar` is
+ * would mean inventing a destination to sit beside it. `awc-navigation-bar` is
  * specified for 3–5 and the rail for 3–7, so four works in both and the two
  * surfaces render the SAME array.
  *

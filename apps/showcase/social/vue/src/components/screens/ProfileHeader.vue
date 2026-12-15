@@ -69,7 +69,7 @@ const t = useT();
 
     <div v-if="summary.topTopics.length > 0" class="row">
       <span class="muted">{{ t('social.panel.topics') }}</span>
-      <md-chip
+      <awc-chip
         v-for="topic in summary.topTopics"
         :key="topic.id"
         variant="assist"
@@ -77,7 +77,7 @@ const t = useT();
         color="secondary"
         :icon="topic.icon"
         :label="t(topic.labelKey)"
-      ></md-chip>
+      ></awc-chip>
     </div>
   </Panel>
 </template>

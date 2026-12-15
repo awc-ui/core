@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { compile } from '../src/compiler.mjs';
 
 const source = `import {Component,Prop,Event,EventEmitter} from '@stencil/core';
-@Component({tag:'md-fixture',shadow:true,styleUrl:'md-fixture.css'}) export class Fixture {
+@Component({tag:'awc-fixture',shadow:true,styleUrl:'awc-fixture.css'}) export class Fixture {
  @Prop() disabled:boolean=false;
  @Event() mdClick:EventEmitter<void>;
  internals:ElementInternals;
@@ -25,11 +25,11 @@ async function fixture(t) {
     await mkdir(dirname(location), { recursive: true });
     await writeFile(location, typeof value === 'string' ? value : JSON.stringify(value));
   }
-  const policy = (platform, value = entry) => put(policyPaths[platform], { components: { 'md-fixture': value } });
+  const policy = (platform, value = entry) => put(policyPaths[platform], { components: { 'awc-fixture': value } });
   await Promise.all([
-    put('packages/core/custom-elements.json', { modules: [{ declarations: [{ tagName: 'md-fixture', customElement: true, slots: [{ name: '' }] }] }] }),
-    put('packages/core/src/components/md-fixture/md-fixture.tsx', source),
-    put('packages/core/src/components/md-fixture/md-fixture.css', ':host { display:inline-block; }'),
+    put('packages/core/custom-elements.json', { modules: [{ declarations: [{ tagName: 'awc-fixture', customElement: true, slots: [{ name: '' }] }] }] }),
+    put('packages/core/src/components/awc-fixture/awc-fixture.tsx', source),
+    put('packages/core/src/components/awc-fixture/awc-fixture.css', ':host { display:inline-block; }'),
     put('apps/docs/src/data/components/fixture.json', { title: 'Fixture', category: 'Actions' }),
     put('packages/tokens/src/tokens.css', ':root { --md-sys-color-primary:#6750A4; }'),
     policy('ios'), policy('android'),
@@ -48,7 +48,7 @@ test('native equivalents reach catalog and IR without removing diagnostics or as
   await policy('ios', { ...entry, nativeEquivalents: ios });
   await policy('android', { ...entry, nativeEquivalents: android });
   const after = await compile({ root, write: false, strict: true });
-  const ir = JSON.parse(after.outputs.get('packages/native-compiler/generated/ir/md-fixture.json'));
+  const ir = JSON.parse(after.outputs.get('packages/native-compiler/generated/ir/awc-fixture.json'));
   for (const component of [after.components[0], after.catalog.components[0], ir]) {
     assert.deepEqual(component.support.ios.nativeEquivalents, ios);
     assert.deepEqual(component.support.android.nativeEquivalents, android);
@@ -97,11 +97,11 @@ test('malformed or stale equivalent metadata fails compilation with policy and c
   for (const nativeEquivalents of malformed) {
     await policy('ios', { ...entry, nativeEquivalents });
     await assert.rejects(compile({ root, write: false }), error => {
-      assert.match(error.message, /packages\/native-ios\/NativeSupport\.json: md-fixture\.nativeEquivalents/);
+      assert.match(error.message, /packages\/native-ios\/NativeSupport\.json: awc-fixture\.nativeEquivalents/);
       return true;
     }, JSON.stringify(nativeEquivalents));
   }
   await policy('ios');
   await policy('android', { ...entry, nativeEquivalents: { HTML_FORM: { ...valid, status: 'complete' } } });
-  await assert.rejects(compile({ root, write: false }), /packages\/native-android\/support\.json: md-fixture\.nativeEquivalents\.HTML_FORM\.status/);
+  await assert.rejects(compile({ root, write: false }), /packages\/native-android\/support\.json: awc-fixture\.nativeEquivalents\.HTML_FORM\.status/);
 });

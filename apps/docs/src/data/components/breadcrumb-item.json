@@ -1,9 +1,9 @@
 {
-  "tag": "md-breadcrumb-item",
+  "tag": "awc-breadcrumb-item",
   "title": "Breadcrumb Item",
   "slug": "breadcrumb-item",
   "category": "Navigation",
-  "subComponentOf": "md-breadcrumbs",
+  "subComponentOf": "awc-breadcrumbs",
   "storyId": null,
   "props": [
     {
@@ -165,8 +165,8 @@
     }
   ],
   "dependencies": [
-    "md-breadcrumbs",
-    "md-ripple"
+    "awc-breadcrumbs",
+    "awc-ripple"
   ],
   "dataTypes": [],
   "callableProps": [],

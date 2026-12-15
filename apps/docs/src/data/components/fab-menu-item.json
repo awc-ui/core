@@ -1,9 +1,9 @@
 {
-  "tag": "md-fab-menu-item",
+  "tag": "awc-fab-menu-item",
   "title": "FAB Menu Item",
   "slug": "fab-menu-item",
   "category": "Actions",
-  "subComponentOf": "md-fab-menu",
+  "subComponentOf": "awc-fab-menu",
   "storyId": null,
   "props": [
     {
@@ -109,7 +109,7 @@
     }
   ],
   "dependencies": [
-    "md-ripple"
+    "awc-ripple"
   ],
   "dataTypes": [],
   "callableProps": [],

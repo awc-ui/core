@@ -1,11 +1,11 @@
 // AWC draws the placeholders. Only real content readiness removes them.
-export const imageSkeleton = () => '<md-skeleton class="image-skeleton" variant="rectangular" animation="wave" full-width full-height announce="false"></md-skeleton>';
+export const imageSkeleton = () => '<awc-skeleton class="image-skeleton" variant="rectangular" animation="wave" full-width full-height announce="false"></awc-skeleton>';
 
 export function startupMarkup() {
-  const row = '<md-skeleton variant="circular" width="40px" height="40px" announce="false"></md-skeleton><md-skeleton variant="text" lines="2" full-width announce="false"></md-skeleton>';
+  const row = '<awc-skeleton variant="circular" width="40px" height="40px" announce="false"></awc-skeleton><awc-skeleton variant="text" lines="2" full-width announce="false"></awc-skeleton>';
   return `<div id="startup-loading" class="startup-loading" role="status" aria-label="Loading Frame" aria-busy="true">
-    <div class="startup-header"><md-skeleton variant="rounded" width="150px" height="32px" announce="false"></md-skeleton><md-skeleton variant="rounded" width="44rem" height="44px" announce="false"></md-skeleton></div>
-    <div class="startup-content"><md-skeleton variant="text" width="min(26rem, 80%)" height="2.2rem" announce="false"></md-skeleton><md-skeleton variant="text" width="min(20rem, 65%)" announce="false"></md-skeleton>
+    <div class="startup-header"><awc-skeleton variant="rounded" width="150px" height="32px" announce="false"></awc-skeleton><awc-skeleton variant="rounded" width="44rem" height="44px" announce="false"></awc-skeleton></div>
+    <div class="startup-content"><awc-skeleton variant="text" width="min(26rem, 80%)" height="2.2rem" announce="false"></awc-skeleton><awc-skeleton variant="text" width="min(20rem, 65%)" announce="false"></awc-skeleton>
     <div class="video-grid startup-grid">${Array.from({ length: 6 }, () => `<div><div class="startup-thumbnail">${imageSkeleton()}</div><div class="startup-row">${row}</div></div>`).join('')}</div></div>
     <span class="sr-only">Loading videos and controls…</span>
   </div>`;

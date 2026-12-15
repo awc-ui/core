@@ -42,7 +42,7 @@ public sealed partial class MdTableCell : global::Microsoft.AspNetCore.Component
     };
 }
 
-/// <summary>The values Core accepts for the property <c>align</c> of <c>md-table-cell</c>.</summary>
+/// <summary>The values Core accepts for the property <c>align</c> of <c>awc-table-cell</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

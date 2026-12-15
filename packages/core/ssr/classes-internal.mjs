@@ -1,5 +1,22 @@
+import { CORE_TAGS } from './core-tags-internal.mjs';
+
+const coreHosts = new Set(CORE_TAGS);
+export const isCoreHost = tag => coreHosts.has(tag);
+
+/**
+ * Core hosts are `awc-*` elements, but their internal host classes keep the
+ * `md-*` spelling (`<awc-button class="md-button md-button--filled">`). The
+ * tag and its internal class are therefore different strings.
+ */
+export function hostClass(tag) {
+  if (tag === 'awc-organization-chart') return 'md-org-chart';
+  if (tag === 'awc-tooltip') return 'md-tooltip-wrapper';
+  return isCoreHost(tag) ? `md-${tag.slice(4)}` : tag;
+}
+
 export function reserved(token, tag) {
-  return token === 'hydrated' || token === tag || token.startsWith(`${tag}--`) || token.startsWith('sc-md-');
+  const host = hostClass(tag);
+  return token === 'hydrated' || token === host || token.startsWith(`${host}--`) || token.startsWith('sc-awc-');
 }
 
 /** Merge only library-owned classes; framework-owned classes stay authoritative. */
@@ -40,7 +57,7 @@ export function createSsrClassHandoff(document) {
   const repair = element => {
     const saved = pending.get(element);
     if (!saved) return;
-    if (element.classList.contains(element.localName)) {
+    if (element.classList.contains(hostClass(element.localName))) {
       // Component renders own the latest state; never replay an old selection.
       pending.set(element, [...element.classList].filter(token => reserved(token, element.localName)));
       mergeSsrClasses(element, 'hydrated');
@@ -65,7 +82,7 @@ export function createSsrClassHandoff(document) {
       // Preserve intermediate Core state when a framework replaces className
       // later in the same task, before MutationObserver delivers either write.
       const previous = (oldValue ?? '').split(/\s+/);
-      if (previous.includes(target.localName)) {
+      if (previous.includes(hostClass(target.localName))) {
         pending.set(target, previous.filter(token => reserved(token, target.localName)));
       }
       changed.add(target);
@@ -108,7 +125,7 @@ export function createSsrClassHandoff(document) {
       const candidates = [...root.querySelectorAll('[s-id], .hydrated')];
       if (root.nodeType === 1) candidates.unshift(root);
       for (const element of candidates) {
-        if (pending.has(element) || !element.localName.startsWith('md-') || !element.shadowRoot) continue;
+        if (pending.has(element) || !isCoreHost(element.localName) || !element.shadowRoot) continue;
         if (!element.hasAttribute('s-id') && !element.classList.contains('hydrated')) continue;
         pending.set(element, [...element.classList].filter(token => reserved(token, element.localName)));
       }

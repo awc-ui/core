@@ -4,8 +4,8 @@
  *
  * WHY THIS EXISTS
  *
- * The docs site rendered every component as inert markup. `<md-bar-chart>`,
- * `<md-tooltip>`, `<md-fab-menu>` and `<md-split-button>` showed a blank box;
+ * The docs site rendered every component as inert markup. `<awc-bar-chart>`,
+ * `<awc-tooltip>`, `<awc-fab-menu>` and `<awc-split-button>` showed a blank box;
  * simpler components looked half-right only because their slotted text still
  * renders without an upgrade. Measured in the browser: the element was in the
  * DOM, `hydrated` was false, and its shadow root was never created.
@@ -24,10 +24,10 @@
  * them:
  *   - `/loader` and `/define` (which wraps it) resolve each component's chunk
  *     at runtime by URL. Astro's static build does not emit Stencil's lazy
- *     entry chunks, so every one 404s (`/_astro/md-bar-chart.entry.js`).
+ *     entry chunks, so every one 404s (`/_astro/awc-bar-chart.entry.js`).
  *   - `dist/components/index.js` looked like the answer (it is the
  *     `dist-custom-elements` output) but that index exports only utilities —
- *     it defines no elements. Only the individual `md-*.js` modules
+ *     it defines no elements. Only the individual `awc-*.js` modules
  *     self-register, and importing 79 of them by hand rots immediately.
  *   - What works: copy Stencil's own lazy build to `public/awc-runtime` (see
  *     the `sync-runtime` script) and hand the loader that URL, so it fetches

@@ -968,7 +968,7 @@ describe('forecast / mark-line features', () => {
     expect(sub!.y).toBeGreaterThan(title.y);
   });
 
-  // The mechanism behind the `show-line` toggle on md-area-chart / md-line-chart:
+  // The mechanism behind the `show-line` toggle on awc-area-chart / awc-line-chart:
   // a false stroke drops the line but keeps the area fill. Lets a fill-only area
   // stay readable at fillOpacity:1, where the same-coloured line merges into it.
   it('stroke:false keeps the area fill but drops the line (show-line off)', () => {

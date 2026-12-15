@@ -62,7 +62,7 @@ function GroupCard({
             : ''}
         </p>
         {action ? (
-          <md-button
+          <awc-button
             variant={action.variant}
             size="sm"
             icon={action.icon}
@@ -86,7 +86,7 @@ function GroupCard({
             }}
           >
             {t(action.labelKey)}
-          </md-button>
+          </awc-button>
         ) : null}
       </div>
     </Panel>

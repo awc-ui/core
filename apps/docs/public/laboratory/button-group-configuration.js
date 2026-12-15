@@ -4,8 +4,8 @@ export function createButtonGroupConfigurationUI({ getState, onChange }) {
   const root = () => document.querySelector('#props-controls');
   function markup() {
     const state = getState();
-    if (state.selected?.tag !== 'md-button-group') return '';
-    return `<div class="prop-control" data-search="child buttons selected selection"><h4>Child selection</h4><p class="prop-note">Set each authored button’s initial selection. User interactions follow the group’s selection mode and required setting.</p>${(state.buttonGroupChildren || []).map((child, index) => `<md-switch id="group-child-${index}" data-group-child="${index}" aria-label="${escape(child.label)} selected" supporting-text="${escape(child.label)}${child.value ? ' · ' + escape(child.value) : ''}"${state.buttonGroupSelection?.[index] ? ' selected' : ''}></md-switch>`).join('')}</div>`;
+    if (state.selected?.tag !== 'awc-button-group') return '';
+    return `<div class="prop-control" data-search="child buttons selected selection"><h4>Child selection</h4><p class="prop-note">Set each authored button’s initial selection. User interactions follow the group’s selection mode and required setting.</p>${(state.buttonGroupChildren || []).map((child, index) => `<awc-switch id="group-child-${index}" data-group-child="${index}" aria-label="${escape(child.label)} selected" supporting-text="${escape(child.label)}${child.value ? ' · ' + escape(child.value) : ''}"${state.buttonGroupSelection?.[index] ? ' selected' : ''}></awc-switch>`).join('')}</div>`;
   }
   function sync() {
     const state = getState();
@@ -19,6 +19,6 @@ export function createButtonGroupConfigurationUI({ getState, onChange }) {
       if (updateButtonGroupSelection(getState(), next)) onChange?.();
     }));
   }
-  function apply(target) { if (getState().selected?.tag === 'md-button-group') applyButtonGroupSelection(target, getState().buttonGroupSelection); }
+  function apply(target) { if (getState().selected?.tag === 'awc-button-group') applyButtonGroupSelection(target, getState().buttonGroupSelection); }
   return { markup, bind, apply, sync };
 }

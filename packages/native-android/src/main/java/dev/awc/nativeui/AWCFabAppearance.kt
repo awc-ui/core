@@ -2,7 +2,7 @@ package dev.awc.nativeui
 
 import androidx.compose.runtime.*
 
-/** The five public md-fab appearance hooks, with lengths in dp. */
+/** The five public awc-fab appearance hooks, with lengths in dp. */
 @Immutable
 data class AWCFabAppearance(
     val containerColor: String? = null,

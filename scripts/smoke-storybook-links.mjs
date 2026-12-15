@@ -14,9 +14,9 @@ const previewsOnly = process.argv.includes('--previews');
 // These three custom elements provide data to the parent chart. Their own
 // shadow trees intentionally have no painted content.
 const chartOwners = {
-  'md-chart-series': 'md-line-chart',
-  'md-pie-slice': 'md-pie-chart',
-  'md-sparkline-point': 'md-sparkline',
+  'awc-chart-series': 'awc-line-chart',
+  'awc-pie-slice': 'awc-pie-chart',
+  'awc-sparkline-point': 'awc-sparkline',
 };
 const browser = await chromium.launch({ args: local ? [] : ['--disable-quic'] });
 const failures = [];
@@ -43,7 +43,7 @@ async function checkElement(frame, selector) {
   await component.waitFor({ state: 'attached' });
   const rendered = await component.evaluate(element => {
     // The dot is painted entirely by :host styles and has no child nodes.
-    if (element.localName === 'md-status-dot') {
+    if (element.localName === 'awc-status-dot') {
       return element.classList.contains('md-status-dot') && element.offsetWidth > 0 && element.offsetHeight > 0;
     }
     return element.shadowRoot?.childElementCount > 0;
@@ -73,7 +73,7 @@ async function runGroup(pages) {
   });
 
   const lab = await context.newPage();
-  await lab.goto(origin + '/laboratory/#md-button', { waitUntil: 'domcontentloaded' });
+  await lab.goto(origin + '/laboratory/#awc-button', { waitUntil: 'domcontentloaded' });
   const link = lab.locator('#canvas-storybook-link');
   if (process.argv.includes('--coverage')) await lab.locator('#coverage-tab').click();
   await link.waitFor({ state: 'visible' });
@@ -100,7 +100,7 @@ async function runGroup(pages) {
       if (process.argv.includes('--coverage') && !part) {
         await lab.waitForFunction(tag => document.querySelector('#coverage-description code')?.textContent === tag, tag);
         const unit = lab.locator('#coverage-panel [data-category="unit"]');
-        await unit.locator('md-meter.hydrated').first().waitFor();
+        await unit.locator('awc-meter.hydrated').first().waitFor();
         assert.match(await unit.locator('.coverage-measurement strong').first().textContent(), /^\d+(?:\.\d+)?%$/);
       }
       const href = new URL(await link.getAttribute('href'), lab.url());
@@ -131,8 +131,8 @@ async function runGroup(pages) {
 try {
   const index = await browser.newPage();
   index.setDefaultTimeout(local ? 30000 : 60000);
-  await index.goto(origin + '/laboratory/#md-button', { waitUntil: 'domcontentloaded' });
-  const tabs = index.locator('#component-list md-navigation-rail-tab[data-tag]');
+  await index.goto(origin + '/laboratory/#awc-button', { waitUntil: 'domcontentloaded' });
+  const tabs = index.locator('#component-list awc-navigation-rail-tab[data-tag]');
   await tabs.first().waitFor({ state: 'attached' });
   const tags = await tabs.evaluateAll(items => items.map(item => item.dataset.tag));
   assert.equal(tags.length, 56);

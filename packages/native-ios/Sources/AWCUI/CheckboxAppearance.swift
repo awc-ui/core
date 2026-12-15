@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The fourteen public md-checkbox hooks (`--md-checkbox-*`). Lengths are points; the container
+/// The fourteen public awc-checkbox hooks (`--md-checkbox-*`). Lengths are points; the container
 /// shape is a corner shape; colours are `#RRGGBB`/`#RRGGBBAA`. The density-scaled defaults apply
 /// where a hook is unset; the touch target hook is the density base (each rung trims 4, floor 32).
 public struct AWCCheckboxAppearance: Equatable, Sendable {
@@ -75,7 +75,7 @@ private struct AWCCheckboxPartAppearanceModifier: ViewModifier {
     func body(content: Content) -> some View { content.environment(\.awcCheckboxPartAppearance, inherited.merging(value)) }
 }
 public extension View {
-    /// Applies md-checkbox hook values to descendant checkboxes.
+    /// Applies awc-checkbox hook values to descendant checkboxes.
     func awcCheckboxAppearance(_ value: AWCCheckboxAppearance) -> some View { modifier(AWCCheckboxAppearanceModifier(value: value)) }
     /// Applies `::part(...)` styling to descendant checkboxes.
     func awcCheckboxPartAppearance(_ value: AWCCheckboxPartAppearance) -> some View { modifier(AWCCheckboxPartAppearanceModifier(value: value)) }

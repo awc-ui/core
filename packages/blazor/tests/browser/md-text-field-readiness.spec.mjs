@@ -10,7 +10,7 @@ function recordMotion() {
   const original = Element.prototype.attachShadow;
   Element.prototype.attachShadow = function (...args) {
     const root = original.apply(this, args);
-    if (this.localName !== 'md-text-field') return root;
+    if (this.localName !== 'awc-text-field') return root;
     roots.add(root);
     for (const type of ['transitionrun', 'animationstart']) {
       root.addEventListener(type, event => {
@@ -51,7 +51,7 @@ for (const coreFirst of [true, false]) {
           await gateBlazor(page);
         } else {
           const gate = new Promise(resolve => { releaseCore = resolve; });
-          await page.route(url => /\/core\/components\/md-text-field(?:\.[^/.]+)?\.js$/.test(url.pathname),
+          await page.route(url => /\/core\/components\/awc-text-field(?:\.[^/.]+)?\.js$/.test(url.pathname),
             async route => { await gate; await route.continue(); });
         }
         await page.goto('/md-text-field-readiness?ChangeAtAttach=true', { waitUntil: 'commit' });
@@ -61,14 +61,14 @@ for (const coreFirst of [true, false]) {
           // Use the actual published Core definition while withholding Blazor.
           await page.evaluate(async () => {
             const { library } = JSON.parse(document.querySelector('meta[name="awc-compat"]').content);
-            const url = new URL(`_content/Awc.Blazor/v/${library}/core/components/md-text-field.js`, document.baseURI);
+            const url = new URL(`_content/Awc.Blazor/v/${library}/core/components/awc-text-field.js`, document.baseURI);
             const { defineCustomElement } = await import(url.href);
-            if (!customElements.get('md-text-field')) defineCustomElement();
+            if (!customElements.get('awc-text-field')) defineCustomElement();
           });
           await expect(shell).toHaveAttribute('data-awc-ready', /\bcore-upgraded\b/);
           await expect(shell).not.toHaveAttribute('data-awc-ready', /\bblazor-connected\b/);
           await expect(shell).toHaveAttribute('data-awc-ready', /\bcapture-ready\b/);
-          await expect(shell.locator('md-text-field input')).toHaveValue('Second value');
+          await expect(shell.locator('awc-text-field input')).toHaveValue('Second value');
           await new Promise(resolve => setTimeout(resolve, 3000));
           await expect.poll(() => page.evaluate(() => typeof window.awcStartBlazor)).toBe('function');
           await page.evaluate(() => window.awcStartBlazor());
@@ -79,7 +79,7 @@ for (const coreFirst of [true, false]) {
         }
 
         await expect(shell).toHaveAttribute('data-awc-ready', /\battached\b/);
-        const input = shell.locator('md-text-field input');
+        const input = shell.locator('awc-text-field input');
         await expect(input).toHaveValue('Interactive value');
         await expect(shell.getByText('Interactive label', { exact: true })).toBeVisible();
         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));

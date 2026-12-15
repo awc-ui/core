@@ -528,7 +528,7 @@ export type ProposalStepId =
   | 'client-review'
   | 'execution';
 
-/** Maps onto `md-step`'s own vocabulary through `status.ts`. */
+/** Maps onto `awc-step`'s own vocabulary through `status.ts`. */
 export type StepState = 'complete' | 'current' | 'pending' | 'blocked';
 
 export interface ProposalStep {

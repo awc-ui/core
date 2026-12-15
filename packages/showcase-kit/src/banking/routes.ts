@@ -12,7 +12,7 @@
  * - `route.account('acc-eur')` → `/accounts/acc-eur/`, root-relative and
  *   UNPREFIXED. Feed these to a router that already knows its own base.
  * - `withBase(route.account('acc-eur'))` → `/showcase/banking/react/accounts/acc-eur/`.
- *   For anywhere nothing prefixes for us: a raw `href` on `md-breadcrumb-item`,
+ *   For anywhere nothing prefixes for us: a raw `href` on `awc-breadcrumb-item`,
  *   an `<a>` in a static page, `location.assign`.
  *
  * Every path ends in `/`. The static builds export directories with an
@@ -58,7 +58,7 @@ export type RouteName = keyof typeof route;
  * are only reachable by choosing a row on the screen above. Listing them in the
  * rail would put a destination in the navigation surface with no address.
  *
- * The count also has to hold for the compact layout. `md-navigation-bar` is
+ * The count also has to hold for the compact layout. `awc-navigation-bar` is
  * specified for 3–5 destinations and its manual says so twice; six would make
  * the bar an M3 violation at every phone width. Five works in both surfaces —
  * the rail takes 3–7 — so the rail and the bar render the SAME array and the

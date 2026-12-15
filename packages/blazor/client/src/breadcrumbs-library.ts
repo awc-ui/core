@@ -7,7 +7,7 @@ import type { LibraryOptions } from "./library";
 import type { ChildEntry } from "./protocol/messages";
 import type { ReconcileKind } from "./reconcile";
 
-const itemTag = "md-breadcrumb-item";
+const itemTag = "awc-breadcrumb-item";
 const nativeNavigation = "data-enhance-nav";
 const textAttributes = ["href", "target", "rel", "icon"] as const;
 const itemAttributes = [childKeyAttribute, ...textAttributes, "disabled", "density", nativeNavigation];

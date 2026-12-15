@@ -8,7 +8,7 @@
   .example-browser #laboratory-guide-index { display: none; }
 }
 .example-browser #laboratory-topic-navigation { margin-top: 2px; }
-.example-browser #laboratory-topic-navigation md-navigation-rail-tab { position: relative; padding-inline-end: 48px; }
+.example-browser #laboratory-topic-navigation awc-navigation-rail-tab { position: relative; padding-inline-end: 48px; }
 .example-browser [data-count]::after {
   content: attr(data-count); pointer-events: none; position: absolute; inset-inline-end: 12px;
   inset-block-start: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 500;
@@ -19,7 +19,7 @@
 .example-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; }
 .example-card { display: block; min-width: 0; color: var(--ink); text-decoration: none; border-radius: 18px; }
 .example-card[hidden] { display: none; }
-.example-card md-card, .recipe-live {
+.example-card awc-card, .recipe-live {
   --md-card-padding: 0; --md-card-gap: 0; --md-card-shape: 18px; --md-card-min-width: 0;
   display: block; overflow: hidden; min-inline-size: 0; height: 100%;
 }
@@ -50,7 +50,7 @@
 .recipe-live a:hover { background: var(--md-sys-color-surface-container-high); }
 .recipe-live iframe { display: block; border: 0; height: 440px; width: 100%; }
 .recipe-source { margin-top: 36px; }
-.recipe-source md-tabs { display: block; margin-block: 14px 20px; }
+.recipe-source awc-tabs { display: block; margin-block: 14px 20px; }
 .recipe-source .laboratory-guide-code pre { white-space: pre; max-height: min(75vh, 800px); overflow: auto; }
 @media (max-width: 810px) {
   .example-browser .handbook-heading { align-items: stretch; }

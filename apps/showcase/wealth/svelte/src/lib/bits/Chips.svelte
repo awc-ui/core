@@ -4,7 +4,7 @@
   Deliberately NOT one file per chip. The React build has a `bits.tsx` full of
   one-line chip components because a React component is a function call and
   costs nothing to declare. A Svelte component is a separate file with its own
-  script block, and seventeen of them that each render a single `<md-chip>`
+  script block, and seventeen of them that each render a single `<awc-chip>`
   with a different colour lookup would be more ceremony than the thing they
   wrap. So this is one component with a `kind` — the same trade the credit-risk
   Svelte build made.
@@ -76,7 +76,7 @@
 
   // The kit's maps are keyed on their own union types; the chip receives the
   // value as a plain string, so the lookup goes through a widened view. A
-  // value outside the union resolves to `undefined`, which md-chip treats as
+  // value outside the union resolves to `undefined`, which awc-chip treats as
   // its neutral surface — the same behaviour a wrong key would get in React.
   const pick =
     (map: unknown) =>
@@ -124,4 +124,4 @@
   $: label = $t(`${look.key}.${value}`);
 </script>
 
-<md-chip variant="assist" appearance={look.appearance} {color} {label} {title}></md-chip>
+<awc-chip variant="assist" appearance={look.appearance} {color} {label} {title}></awc-chip>

@@ -1,6 +1,6 @@
 import Foundation
 
-// md-date-picker model: a port of the source's date-utils.ts (pure calendar-day helpers). Days are civil dates (no time zone):
+// awc-date-picker model: a port of the source's date-utils.ts (pure calendar-day helpers). Days are civil dates (no time zone):
 // ISO `YYYY-MM-DD` values, the 6-row month matrix with outside days, locale field order / separator / week start, typed-entry
 // parsing (ISO, compact digits, separated fields) and the min / max range. Locale data comes from the platform's ICU (CLDR),
 // the same source Chrome's Intl reads.
@@ -205,7 +205,7 @@ public struct AWCDateLocale: Sendable {
     }
 }
 
-/// md-date-picker's calendar arithmetic (date-utils.ts).
+/// awc-date-picker's calendar arithmetic (date-utils.ts).
 public enum AWCDatePickerModel {
     /// `buildMonthMatrix`: 42 days starting on the week containing the 1st (`firstDayOfWeek` 0 = Sunday).
     public static func monthMatrix(year: Int, month: Int, firstDayOfWeek: Int) -> [AWCDayCell] {

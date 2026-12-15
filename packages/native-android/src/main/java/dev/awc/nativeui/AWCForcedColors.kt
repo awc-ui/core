@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.offset
 import kotlin.math.roundToInt
 
 /**
- * CSS `@media (forced-colors: active)` system colours for md-divider, md-avatar, md-card, md-dialog and md-accordion(+item).
+ * CSS `@media (forced-colors: active)` system colours for awc-divider, awc-avatar, awc-card, awc-dialog and awc-accordion(+item).
  * Android has no forced-palette mode: hosts opt in with `AWCAccessibilityAppearanceScope(forcedColors = true)` (and may
  * supply their own palette with [AWCForcedColorPaletteScope]); [standard] is Chrome's forced palette (Chrome 153).
  */
@@ -38,7 +38,7 @@ private fun forcedRole(role:String,p:AWCForcedColorPalette):String =
     else p.canvas
 
 /**
- * md-accordion(+item) under forced colours: the subtree's colour roles become the system colours the UA forces them to
+ * awc-accordion(+item) under forced colours: the subtree's colour roles become the system colours the UA forces them to
  * (foreground roles CanvasText, backgrounds Canvas, `secondary` — the focus rings, `outline-color: Highlight` in the
  * source — Highlight) and elevation shadows none. No-op when [palette] is null.
  */

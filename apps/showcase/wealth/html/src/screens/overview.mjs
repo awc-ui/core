@@ -13,12 +13,12 @@
  *
  * DECISIONS CARRIED OVER FROM THE REACT SCREEN, same reasons:
  *
- *   1. NO `md-toolbar`. `md-fab-menu`'s manual (and M3) say not to pair a FAB
+ *   1. NO `awc-toolbar`. `awc-fab-menu`'s manual (and M3) say not to pair a FAB
  *      menu with a toolbar or a navigation rail. The screen's actions live
- *      where they belong anyway — the table's filters in `md-table-toolbar`,
+ *      where they belong anyway — the table's filters in `awc-table-toolbar`,
  *      the period picker in the chart panel's head — and the quick-actions FAB
  *      exists ONLY below the rail breakpoint, where `app.css` swaps the rail
- *      for `md-navigation-bar` (a FAB's proper companion). On this build that
+ *      for `awc-navigation-bar` (a FAB's proper companion). On this build that
  *      cluster ships in a `<template data-quick-actions>` and the client mounts
  *      it under the media query, so the desktop document holds exactly the
  *      elements React's does.
@@ -27,7 +27,7 @@
  *      library's `resolveSeriesColor` resolves `var(--md-sys-color-*)` against
  *      the chart host.
  *
- *   3. THE DONUT IS `md-pie-chart`, whose payload prop is `data`, NOT `series`
+ *   3. THE DONUT IS `awc-pie-chart`, whose payload prop is `data`, NOT `series`
  *      — `pieChart()` in `lib/charts.mjs` writes the right attribute.
  *
  * WHAT THE CLIENT SCRIPT ADDS (all three progressive; the page is complete
@@ -129,7 +129,7 @@ const FAB_ID = 'wealth-overview-quick-actions';
 export function overviewScreen(t, locale) {
   const totals = getBookTotals();
 
-  const aside = html`<md-chip${attrs({
+  const aside = html`<awc-chip${attrs({
     variant: 'assist',
     appearance: 'outlined',
     icon: 'groups',
@@ -138,7 +138,7 @@ export function overviewScreen(t, locale) {
       total: totals.clientCount,
     }),
     title: `${t('wealth.kpi.households')} / ${t('wealth.kpi.clients')}`,
-  })}></md-chip>`;
+  })}></awc-chip>`;
 
   const children = html`${kpiRow(t)}
 
@@ -210,7 +210,7 @@ function kpiRow(t) {
 
     <!-- No sparkline: there is no history behind these two counts in the
          fixture, and drawing a flat line would invent one. 'trailing' is a
-         count() chip rather than an md-badge, which would anchor to the card's
+         count() chip rather than an awc-badge, which would anchor to the card's
          corner and be clipped in half — see lib/bits.mjs. -->
     ${kpiTile(t, {
       label: t('wealth.kpi.driftBreaches'),
@@ -302,21 +302,21 @@ function performancePanel(t) {
     ]),
   );
 
-  const picker = html`<md-segmented-button-set${attrs({
+  const picker = html`<awc-segmented-button-set${attrs({
     'aria-label': title,
     'data-period-picker': true,
   })}>
     ${PERIODS.map(
       (period) =>
-        html`<md-segmented-button${attrs({
+        html`<awc-segmented-button${attrs({
           value: String(period),
           // `label`, never slotted text: slotted label content is read once
           // before the first render, and the picker is re-rendered by nothing.
           label: t('wealth.unit.months', { value: period }),
           selected: period === initial.months,
-        })}></md-segmented-button>`,
+        })}></awc-segmented-button>`,
     )}
-  </md-segmented-button-set>`;
+  </awc-segmented-button-set>`;
 
   return panel({
     title,
@@ -343,7 +343,7 @@ function performancePanel(t) {
         },
       })}
 
-      <md-divider></md-divider>
+      <awc-divider></awc-divider>
 
       ${figures(initial, { 'data-period-facts': true })}
       ${windows.map(
@@ -411,18 +411,18 @@ function allocationPanel(t) {
 
 /**
  * One asset class, target against actual, with the drift as a meter.
- * `md-card`, not a `<div>` with a border — `variant="outlined"` is what the
+ * `awc-card`, not a `<div>` with a border — `variant="outlined"` is what the
  * old hand-rolled rule was imitating, without the component's density scale,
  * RTL-safe padding or state layer.
  */
 function allocationRowBlock(t, row) {
-  return html`<md-card variant="outlined" full-width class="alloc-row">
+  return html`<awc-card variant="outlined" full-width class="alloc-row">
     <div class="alloc-row__head">
       <h3 class="alloc-row__name">${t(row.assetClassKey)}</h3>
       ${allocationChip(t, row.status)}
     </div>
 
-    <!-- md-meter, not md-progress-indicator: this is a STATE (how far from
+    <!-- awc-meter, not awc-progress-indicator: this is a STATE (how far from
          target), not an activity. The bar carries the distance, the colour the
          band, the signed text the direction — colour is never the only signal. -->
     ${driftMeter(t, row.drift)}
@@ -434,7 +434,7 @@ function allocationRowBlock(t, row) {
         >${t('wealth.table.rebalance')} ${signed(t, row.rebalanceAmount, { compact: true })}</span
       >
     </div>
-  </md-card>`;
+  </awc-card>`;
 }
 
 function driftPanel(t) {
@@ -454,13 +454,13 @@ function driftPanel(t) {
 function driftedRow(t, locale, entry) {
   const { household, worst } = entry;
 
-  return html`<md-card variant="outlined" full-width class="alloc-row">
+  return html`<awc-card variant="outlined" full-width class="alloc-row">
     <div class="alloc-row__head">
       <span class="with-dot">
         <!-- 'label' names it for assistive tech; 'name' only supplies the
              initials. A household is not a control and opens nothing, so the
              avatar is presentational beside the link that does. -->
-        <md-avatar${attrs({ name: household.name, label: household.name, size: 'small' })}></md-avatar>
+        <awc-avatar${attrs({ name: household.name, label: household.name, size: 'small' })}></awc-avatar>
         ${drill(locale, route.household(household.id), household.name)}
       </span>
       ${allocationChip(t, worst.status)}
@@ -471,7 +471,7 @@ function driftedRow(t, locale, entry) {
       <span>${t('wealth.kpi.driftBreaches')} ${num(t, entry.breachCount)}</span>
       <span>${t('wealth.allocationStatus.drifted')} ${num(t, entry.driftedCount)}</span>
     </div>
-  </md-card>`;
+  </awc-card>`;
 }
 
 function rebalancePanel(t, locale) {
@@ -490,7 +490,7 @@ function rebalancePanel(t, locale) {
     subtitle: t('wealth.panel.rebalanceHint'),
     attributes: { 'data-rebalance-queue': true },
     actions: html`<span data-rebalance-count>${count(t, all.length, { color: 'warning' })}</span>`,
-    children: html`<md-button-group
+    children: html`<awc-button-group
         class="overview-filters"
         variant="connected"
         selection-mode="single-select"
@@ -499,8 +499,8 @@ function rebalancePanel(t, locale) {
         aria-label="${t('wealth.panel.rebalance')}"
         data-rebalance-picker
       >
-        ${REBALANCE_FILTERS.map((option) => html`<md-button${attrs({ value: option.value, icon: option.icon, selected: option.value === 'all', 'aria-pressed': option.value === 'all' })}>${t(option.labelKey)}</md-button>`)}
-      </md-button-group>
+        ${REBALANCE_FILTERS.map((option) => html`<awc-button${attrs({ value: option.value, icon: option.icon, selected: option.value === 'all', 'aria-pressed': option.value === 'all' })}>${t(option.labelKey)}</awc-button>`)}
+      </awc-button-group>
       ${queue('all')}
       ${REBALANCE_FILTERS.map((option) => html`<template data-rebalance-template="${option.value}">${queue(option.value)}</template><template data-rebalance-count-template="${option.value}">${count(t, rebalanceQueue(option.value).length, { color: 'warning' })}</template>`)}`,
   });
@@ -550,7 +550,7 @@ function bookTable(t, locale) {
     { key: 'nextReviewDate', label: t('wealth.table.nextReview') },
   ];
 
-  const row = (household) => html`<md-table-row${attrs({
+  const row = (household) => html`<awc-table-row${attrs({
     value: household.id,
     'data-name': household.name,
     'data-segment': household.segment,
@@ -561,7 +561,7 @@ function bookTable(t, locale) {
     'data-sort-membercount': household.memberCount,
     'data-sort-nextreviewdate': household.nextReviewDate,
   })}>
-    <md-table-cell>
+    <awc-table-cell>
       ${nameCell(
         kycStatusDot(t, household.kycStatus),
         // The name is the only searched field this table shows — the client's
@@ -569,27 +569,27 @@ function bookTable(t, locale) {
         // matches on `id`, which no column renders.
         drill(locale, route.household(household.id), household.name),
       )}
-    </md-table-cell>
-    <md-table-cell>${segmentChip(t, household.segment)}</md-table-cell>
-    <md-table-cell>${mandateChip(t, household.mandate)}</md-table-cell>
-    <md-table-cell>${strategyChip(t, household.strategy)}</md-table-cell>
-    <md-table-cell numeric>${money(t, household.totalAum, { compact: true })}</md-table-cell>
-    <md-table-cell numeric>${signed(t, household.ytdReturn, { kind: 'percent' })}</md-table-cell>
-    <md-table-cell numeric>${signed(t, household.unrealisedPl, { compact: true })}</md-table-cell>
-    <md-table-cell numeric>${num(t, household.memberCount)}</md-table-cell>
-    <md-table-cell>${dateText(t, household.nextReviewDate)}</md-table-cell>
-  </md-table-row>`;
+    </awc-table-cell>
+    <awc-table-cell>${segmentChip(t, household.segment)}</awc-table-cell>
+    <awc-table-cell>${mandateChip(t, household.mandate)}</awc-table-cell>
+    <awc-table-cell>${strategyChip(t, household.strategy)}</awc-table-cell>
+    <awc-table-cell numeric>${money(t, household.totalAum, { compact: true })}</awc-table-cell>
+    <awc-table-cell numeric>${signed(t, household.ytdReturn, { kind: 'percent' })}</awc-table-cell>
+    <awc-table-cell numeric>${signed(t, household.unrealisedPl, { compact: true })}</awc-table-cell>
+    <awc-table-cell numeric>${num(t, household.memberCount)}</awc-table-cell>
+    <awc-table-cell>${dateText(t, household.nextReviewDate)}</awc-table-cell>
+  </awc-table-row>`;
 
   return html`<div class="table-host">
-    <md-table-container variant="outlined">
-      <md-table-toolbar${attrs({
+    <awc-table-container variant="outlined">
+      <awc-table-toolbar${attrs({
         slot: 'top',
         headline: t('wealth.panel.book'),
         'supporting-text': t('wealth.common.showing', { shown: rows.length, total }),
         // `{shown} of {total}` with the shown count still open — the client
         // fills %shown% as the filters narrow, without re-translating.
         'data-count-template': t('wealth.common.showing', { shown: '%shown%', total }),
-      })}></md-table-toolbar>
+      })}></awc-table-toolbar>
 
       <!-- THE FILTERS ARE A SECOND 'top' CHILD, not the toolbar's 'actions'
            slot: the toolbar's actions container is flex 0 0 auto — sized for
@@ -607,7 +607,7 @@ function bookTable(t, locale) {
              back into a field the user is typing in. 'clearable="internal"'
              gives it its own ✕, which emits mdInput with an empty string,
              landing in the client like any other keystroke. -->
-        <md-text-field${attrs({
+        <awc-text-field${attrs({
           'data-filter-search': true,
           variant: 'outlined',
           type: 'search',
@@ -615,8 +615,8 @@ function bookTable(t, locale) {
           label: t('wealth.action.searchHouseholds'),
           density: '-2',
           style: style({ flex: '1 1 200px', 'max-inline-size': '300px' }),
-        })}></md-text-field>
-        <md-select value=""${attrs({
+        })}></awc-text-field>
+        <awc-select value=""${attrs({
           'data-filter-segment': true,
           variant: 'outlined',
           clearable: true,
@@ -628,12 +628,12 @@ function bookTable(t, locale) {
         })}>
           ${segments.map(
             (value) =>
-              html`<md-select-option${attrs({ value })}>${t(`wealth.segment.${value}`)}</md-select-option>`,
+              html`<awc-select-option${attrs({ value })}>${t(`wealth.segment.${value}`)}</awc-select-option>`,
           )}
-        </md-select>
+        </awc-select>
       </div>
 
-      <md-table${attrs({
+      <awc-table${attrs({
         'data-book': true,
         label: t('wealth.panel.book'),
         'column-template': layout.columns,
@@ -646,34 +646,34 @@ function bookTable(t, locale) {
         'sort-order': 'desc',
         'row-count': rows.length,
       })}>
-        <md-table-head>
-          <!-- No 'active' / 'order' on the labels: md-table declares the sort
+        <awc-table-head>
+          <!-- No 'active' / 'order' on the labels: awc-table declares the sort
                above and pushes both down into every label itself. -->
-          <md-table-row rowgroup="head">
+          <awc-table-row rowgroup="head">
             ${columns.map(
               (column) =>
-                html`<md-table-cell
+                html`<awc-table-cell
                   head
                   scope="col"
                   ${attrs({ numeric: column.numeric || undefined })}
                 >
                   ${
                     column.key
-                      ? html`<md-table-sort-label${attrs({
+                      ? html`<awc-table-sort-label${attrs({
                           column: column.key,
                           'default-order': NUMERIC_KEYS.includes(column.key) ? 'desc' : 'asc',
                           'icon-position': column.numeric ? 'start' : 'end',
-                        })}>${column.label}</md-table-sort-label>`
+                        })}>${column.label}</awc-table-sort-label>`
                       : column.label
                   }
-                </md-table-cell>`,
+                </awc-table-cell>`,
             )}
-          </md-table-row>
-        </md-table-head>
+          </awc-table-row>
+        </awc-table-head>
 
-        <md-table-body>${rows.map(row)}</md-table-body>
-      </md-table>
-    </md-table-container>
+        <awc-table-body>${rows.map(row)}</awc-table-body>
+      </awc-table>
+    </awc-table-container>
 
     <!-- The empty state stays INSIDE the container when a filter empties the
          table (swapping the table out would take the search field away with
@@ -708,8 +708,8 @@ function activityPanel(t, locale) {
     children:
       rows.length === 0
         ? emptyState(t, t('wealth.empty.activity'))
-        : html`<md-list${attrs({ label: t('wealth.panel.activity') })}>
-            <md-list-item${attrs({
+        : html`<awc-list${attrs({ label: t('wealth.panel.activity') })}>
+            <awc-list-item${attrs({
               expandable: true,
               expanded: true,
               'leading-icon': 'history',
@@ -720,12 +720,12 @@ function activityPanel(t, locale) {
             })}>
               ${rows.map(
                 (entry, index) => html`${
-                  // Hairlines are interleaved md-dividers — md-list has no
+                  // Hairlines are interleaved md-dividers — awc-list has no
                   // `dividers` prop, and the list hides them from assistive
                   // tech itself. Everything is slotted: `expanded-content`
-                  // takes a FLAT run of rows, never a nested md-list chassis.
-                  index > 0 ? html`<md-divider slot="expanded-content" inset></md-divider>` : null
-                }<md-list-item${attrs({
+                  // takes a FLAT run of rows, never a nested awc-list chassis.
+                  index > 0 ? html`<awc-divider slot="expanded-content" inset></awc-divider>` : null
+                }<awc-list-item${attrs({
                   slot: 'expanded-content',
                   type: 'link',
                   href: localeHref(locale, route.household(entry.householdId)),
@@ -738,10 +738,10 @@ function activityPanel(t, locale) {
                   lines: '1',
                 })}>
                   <span slot="trailing-supporting-text">${dateText(t, entry.date, 'short')} · ${entry.actorName}</span>
-                </md-list-item>`,
+                </awc-list-item>`,
               )}
-            </md-list-item>
-          </md-list>`,
+            </awc-list-item>
+          </awc-list>`,
   });
 }
 
@@ -758,7 +758,7 @@ const QUICK_ACTIONS = [
  *
  * COMPACT-ONLY, same as React and for the manual's reason: above 900px this
  * app has a rail, and the rail already carries the one FAB M3 allows there;
- * below 900px the rail leaves the DOM and `md-navigation-bar` — a FAB's proper
+ * below 900px the rail leaves the DOM and `awc-navigation-bar` — a FAB's proper
  * companion — takes its place. React gates the mount with `useMediaQuery`;
  * this build parks the cluster in a `<template>` (inert: no live elements, no
  * upgraded components) and `client/quick-actions.mjs` mounts it under the same
@@ -767,7 +767,7 @@ const QUICK_ACTIONS = [
  * The FAB is icon-only, so it carries its own `aria-label`; the popup is named
  * separately by `menu-label`. The menu wires itself to the FAB by `anchor` id
  * and manages `aria-expanded`, `aria-haspopup` and the icon morph itself.
- * `md-fab-menu-item` has no `value` prop, so each item's target rides on
+ * `awc-fab-menu-item` has no `value` prop, so each item's target rides on
  * `data-path` — already localized, because on this build a quick action is a
  * page load. Positioning is logical (`inset-inline-end`) so the cluster lands
  * in the correct corner under `dir="rtl"`, clearing both the docked navigation
@@ -775,7 +775,7 @@ const QUICK_ACTIONS = [
  */
 function quickActions(t, locale) {
   return html`<template data-quick-actions>
-    <md-fab${attrs({
+    <awc-fab${attrs({
       id: FAB_ID,
       icon: 'add',
       'aria-label': t('wealth.nav.toolbar'),
@@ -786,20 +786,20 @@ function quickActions(t, locale) {
           'calc(var(--awc-dock-height, 0px) + 80px + var(--md-sys-spacing-inset-lg, 16px))',
         'z-index': 'var(--md-sys-z-index-navigation, 200)',
       }),
-    })}></md-fab>
-    <md-fab-menu${attrs({
+    })}></awc-fab>
+    <awc-fab-menu${attrs({
       anchor: FAB_ID,
       placement: 'up',
       'menu-label': t('wealth.nav.toolbar'),
     })}>
       ${QUICK_ACTIONS.map(
         (action) =>
-          html`<md-fab-menu-item${attrs({
+          html`<awc-fab-menu-item${attrs({
             icon: action.icon,
             label: t(action.labelKey),
             'data-path': localeHref(locale, action.path),
-          })}></md-fab-menu-item>`,
+          })}></awc-fab-menu-item>`,
       )}
-    </md-fab-menu>
+    </awc-fab-menu>
   </template>`;
 }

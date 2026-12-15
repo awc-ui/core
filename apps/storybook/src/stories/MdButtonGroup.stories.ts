@@ -9,12 +9,12 @@ import { t } from '../i18n';
  *  reflected `aria-pressed` attributes (which land on the NEXT render flush). */
 type ChangeDetail = { values: string[]; added: string[]; removed: string[] };
 const getGroups = async (canvasElement: HTMLElement): Promise<HTMLElement[]> => {
-  const groups = [...canvasElement.querySelectorAll('md-button-group')] as HTMLElement[];
+  const groups = [...canvasElement.querySelectorAll('awc-button-group')] as HTMLElement[];
   await waitFor(() => {
     expect(groups.length).toBeGreaterThan(0);
     groups.forEach((g) => {
       expect(g.classList.contains('hydrated')).toBe(true);
-      const kids = g.querySelectorAll('md-button, md-icon-button');
+      const kids = g.querySelectorAll('awc-button, awc-icon-button');
       expect(kids.length).toBeGreaterThan(0);
       kids.forEach((b) => {
         expect(b.classList.contains('hydrated')).toBe(true);
@@ -34,7 +34,7 @@ const pressedCount = (group: HTMLElement) =>
 
 const meta: Meta = {
   title: 'Actions/Button Group',
-  component: 'md-button-group',
+  component: 'awc-button-group',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -72,7 +72,7 @@ const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 export const Playground: Story = {
   render: (args) => html`
     <div style="${SECTION}">
-      <md-button-group
+      <awc-button-group
         variant="${args.variant}"
         size="${args.size}"
         shape="${args.shape}"
@@ -80,10 +80,10 @@ export const Playground: Story = {
         ?required="${args.required}"
         ?full-width="${args.fullWidth}"
       >
-        <md-button variant="tonal" value="a">Option A</md-button>
-        <md-button variant="tonal" value="b">Option B</md-button>
-        <md-button variant="tonal" value="c">Option C</md-button>
-      </md-button-group>
+        <awc-button variant="tonal" value="a">Option A</awc-button>
+        <awc-button variant="tonal" value="b">Option B</awc-button>
+        <awc-button variant="tonal" value="c">Option C</awc-button>
+      </awc-button-group>
     </div>
   `,
 };
@@ -97,38 +97,38 @@ export const SelectionModes: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">Single-select (one at a time, click again to deselect)</p>
       <div style="${ROW}">
-        <md-button-group variant="connected" size="sm" shape="round" selection-mode="single-select">
-          <md-button variant="tonal" value="day">${t(globals.locale, 'buttonGroup.day')}</md-button>
-          <md-button variant="tonal" value="week">${t(globals.locale, 'buttonGroup.week')}</md-button>
-          <md-button variant="tonal" value="month">${t(globals.locale, 'buttonGroup.month')}</md-button>
-        </md-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round" selection-mode="single-select">
+          <awc-button variant="tonal" value="day">${t(globals.locale, 'buttonGroup.day')}</awc-button>
+          <awc-button variant="tonal" value="week">${t(globals.locale, 'buttonGroup.week')}</awc-button>
+          <awc-button variant="tonal" value="month">${t(globals.locale, 'buttonGroup.month')}</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Single-select + required (always one active)</p>
       <div style="${ROW}">
-        <md-button-group variant="connected" size="sm" shape="round" selection-mode="single-select" required>
-          <md-button variant="tonal" value="list" icon="view_list" selected>${t(globals.locale, 'buttonGroup.list')}</md-button>
-          <md-button variant="tonal" value="grid" icon="grid_view">${t(globals.locale, 'buttonGroup.grid')}</md-button>
-          <md-button variant="tonal" value="module" icon="view_module">${t(globals.locale, 'buttonGroup.module')}</md-button>
-        </md-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round" selection-mode="single-select" required>
+          <awc-button variant="tonal" value="list" icon="view_list" selected>${t(globals.locale, 'buttonGroup.list')}</awc-button>
+          <awc-button variant="tonal" value="grid" icon="grid_view">${t(globals.locale, 'buttonGroup.grid')}</awc-button>
+          <awc-button variant="tonal" value="module" icon="view_module">${t(globals.locale, 'buttonGroup.module')}</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Multi-select (toggle each independently)</p>
       <div style="${ROW}">
-        <md-button-group variant="connected" size="sm" shape="round" selection-mode="multi-select">
-          <md-button variant="tonal" value="bold" icon="format_bold">${t(globals.locale, 'buttonGroup.bold')}</md-button>
-          <md-button variant="tonal" value="italic" icon="format_italic">${t(globals.locale, 'buttonGroup.italic')}</md-button>
-          <md-button variant="tonal" value="underline" icon="format_underlined">${t(globals.locale, 'buttonGroup.underline')}</md-button>
-        </md-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round" selection-mode="multi-select">
+          <awc-button variant="tonal" value="bold" icon="format_bold">${t(globals.locale, 'buttonGroup.bold')}</awc-button>
+          <awc-button variant="tonal" value="italic" icon="format_italic">${t(globals.locale, 'buttonGroup.italic')}</awc-button>
+          <awc-button variant="tonal" value="underline" icon="format_underlined">${t(globals.locale, 'buttonGroup.underline')}</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Multi-select + required (at least one stays active)</p>
       <div style="${ROW}">
-        <md-button-group variant="connected" size="sm" shape="round" selection-mode="multi-select" required>
-          <md-button variant="tonal" value="bold" icon="format_bold" selected>${t(globals.locale, 'buttonGroup.bold')}</md-button>
-          <md-button variant="tonal" value="italic" icon="format_italic">${t(globals.locale, 'buttonGroup.italic')}</md-button>
-          <md-button variant="tonal" value="underline" icon="format_underlined">${t(globals.locale, 'buttonGroup.underline')}</md-button>
-        </md-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round" selection-mode="multi-select" required>
+          <awc-button variant="tonal" value="bold" icon="format_bold" selected>${t(globals.locale, 'buttonGroup.bold')}</awc-button>
+          <awc-button variant="tonal" value="italic" icon="format_italic">${t(globals.locale, 'buttonGroup.italic')}</awc-button>
+          <awc-button variant="tonal" value="underline" icon="format_underlined">${t(globals.locale, 'buttonGroup.underline')}</awc-button>
+        </awc-button-group>
       </div>
     </div>
   `,
@@ -215,7 +215,7 @@ export const SelectionModes: Story = {
 
     await step('Arrow keys move the roving focus to an adjacent child (and back)', async () => {
       const day = btn(single, 'day'); // active from the Home step above
-      const zeros = () => [...single.querySelectorAll('md-button')].filter(b => b.getAttribute('tabindex') === '0');
+      const zeros = () => [...single.querySelectorAll('awc-button')].filter(b => b.getAttribute('tabindex') === '0');
       day.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
       await waitFor(() => {
         expect(zeros().length).toBe(1); // still exactly one tab stop after moving
@@ -254,7 +254,7 @@ export const SelectionModes: Story = {
     await step('Adding a child re-syncs connected edges via the MutationObserver', async () => {
       const month = btn(single, 'month'); // currently the last child of the connected group
       await waitFor(() => expect(month.hasAttribute('connected-right')).toBe(false)); // last -> no inner right edge
-      const extra = document.createElement('md-button');
+      const extra = document.createElement('awc-button');
       extra.setAttribute('variant', 'tonal');
       extra.setAttribute('value', 'quarter');
       extra.textContent = 'Quarter';
@@ -292,43 +292,43 @@ export const Standard: Story = {
       ${sizes.map(s => html`
         <div style="${ROW}; margin-bottom:12px;">
           <span style="width:24px; font-size:11px; color:#49454F; font-weight:600;">${s.toUpperCase()}</span>
-          <md-button-group variant="standard" size="${s}" shape="round">
-            <md-button variant="tonal" value="a">First</md-button>
-            <md-button variant="tonal" value="b">Second</md-button>
-            <md-button variant="tonal" value="c">Third</md-button>
-          </md-button-group>
+          <awc-button-group variant="standard" size="${s}" shape="round">
+            <awc-button variant="tonal" value="a">First</awc-button>
+            <awc-button variant="tonal" value="b">Second</awc-button>
+            <awc-button variant="tonal" value="c">Third</awc-button>
+          </awc-button-group>
         </div>
       `)}
 
       <p style="${HEADING}">Square</p>
       <div style="${ROW}">
-        <md-button-group variant="standard" size="md" shape="square">
-          <md-button variant="tonal" value="a">Option A</md-button>
-          <md-button variant="tonal" value="b">Option B</md-button>
-          <md-button variant="tonal" value="c">Option C</md-button>
-        </md-button-group>
+        <awc-button-group variant="standard" size="md" shape="square">
+          <awc-button variant="tonal" value="a">Option A</awc-button>
+          <awc-button variant="tonal" value="b">Option B</awc-button>
+          <awc-button variant="tonal" value="c">Option C</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Icon buttons — round — all sizes</p>
       ${sizes.map(s => html`
         <div style="${ROW}; margin-bottom:12px;">
           <span style="width:24px; font-size:11px; color:#49454F; font-weight:600;">${s.toUpperCase()}</span>
-          <md-button-group variant="standard" size="${s}" shape="round">
-            <md-icon-button variant="filled" value="a" icon="format_bold" aria-label="Bold"></md-icon-button>
-            <md-icon-button variant="filled" value="b" icon="format_italic" aria-label="Italic"></md-icon-button>
-            <md-icon-button variant="filled" value="c" icon="format_underlined" aria-label="Underline"></md-icon-button>
-          </md-button-group>
+          <awc-button-group variant="standard" size="${s}" shape="round">
+            <awc-icon-button variant="filled" value="a" icon="format_bold" aria-label="Bold"></awc-icon-button>
+            <awc-icon-button variant="filled" value="b" icon="format_italic" aria-label="Italic"></awc-icon-button>
+            <awc-icon-button variant="filled" value="c" icon="format_underlined" aria-label="Underline"></awc-icon-button>
+          </awc-button-group>
         </div>
       `)}
 
       <p style="${HEADING}">Icon buttons — square</p>
       <div style="${ROW}">
-        <md-button-group variant="standard" size="md" shape="square">
-          <md-icon-button variant="tonal" value="a" icon="format_align_left" aria-label="Align left"></md-icon-button>
-          <md-icon-button variant="tonal" value="b" icon="format_align_center" aria-label="Align center"></md-icon-button>
-          <md-icon-button variant="tonal" value="c" icon="format_align_right" aria-label="Align right"></md-icon-button>
-          <md-icon-button variant="tonal" value="d" icon="format_align_justify" aria-label="Justify"></md-icon-button>
-        </md-button-group>
+        <awc-button-group variant="standard" size="md" shape="square">
+          <awc-icon-button variant="tonal" value="a" icon="format_align_left" aria-label="Align left"></awc-icon-button>
+          <awc-icon-button variant="tonal" value="b" icon="format_align_center" aria-label="Align center"></awc-icon-button>
+          <awc-icon-button variant="tonal" value="c" icon="format_align_right" aria-label="Align right"></awc-icon-button>
+          <awc-icon-button variant="tonal" value="d" icon="format_align_justify" aria-label="Justify"></awc-icon-button>
+        </awc-button-group>
       </div>
     </div>
   `,
@@ -353,11 +353,11 @@ export const Connected: Story = {
       ${sizes.map(s => html`
         <div style="${ROW}; margin-bottom:12px;">
           <span style="width:24px; font-size:11px; color:#49454F; font-weight:600;">${s.toUpperCase()}</span>
-          <md-button-group variant="connected" size="${s}" shape="round">
-            <md-button variant="tonal" value="a">First</md-button>
-            <md-button variant="tonal" value="b">Second</md-button>
-            <md-button variant="tonal" value="c">Third</md-button>
-          </md-button-group>
+          <awc-button-group variant="connected" size="${s}" shape="round">
+            <awc-button variant="tonal" value="a">First</awc-button>
+            <awc-button variant="tonal" value="b">Second</awc-button>
+            <awc-button variant="tonal" value="c">Third</awc-button>
+          </awc-button-group>
         </div>
       `)}
 
@@ -365,11 +365,11 @@ export const Connected: Story = {
       ${sizes.map(s => html`
         <div style="${ROW}; margin-bottom:12px;">
           <span style="width:24px; font-size:11px; color:#49454F; font-weight:600;">${s.toUpperCase()}</span>
-          <md-button-group variant="connected" size="${s}" shape="square">
-            <md-button variant="tonal" value="a">First</md-button>
-            <md-button variant="tonal" value="b">Second</md-button>
-            <md-button variant="tonal" value="c">Third</md-button>
-          </md-button-group>
+          <awc-button-group variant="connected" size="${s}" shape="square">
+            <awc-button variant="tonal" value="a">First</awc-button>
+            <awc-button variant="tonal" value="b">Second</awc-button>
+            <awc-button variant="tonal" value="c">Third</awc-button>
+          </awc-button-group>
         </div>
       `)}
 
@@ -377,11 +377,11 @@ export const Connected: Story = {
       ${sizes.map(s => html`
         <div style="${ROW}; margin-bottom:12px;">
           <span style="width:24px; font-size:11px; color:#49454F; font-weight:600;">${s.toUpperCase()}</span>
-          <md-button-group variant="connected" size="${s}" shape="round">
-            <md-icon-button variant="tonal" value="a" icon="format_bold" aria-label="Bold"></md-icon-button>
-            <md-icon-button variant="tonal" value="b" icon="format_italic" aria-label="Italic"></md-icon-button>
-            <md-icon-button variant="tonal" value="c" icon="format_underlined" aria-label="Underline"></md-icon-button>
-          </md-button-group>
+          <awc-button-group variant="connected" size="${s}" shape="round">
+            <awc-icon-button variant="tonal" value="a" icon="format_bold" aria-label="Bold"></awc-icon-button>
+            <awc-icon-button variant="tonal" value="b" icon="format_italic" aria-label="Italic"></awc-icon-button>
+            <awc-icon-button variant="tonal" value="c" icon="format_underlined" aria-label="Underline"></awc-icon-button>
+          </awc-button-group>
         </div>
       `)}
 
@@ -389,72 +389,72 @@ export const Connected: Story = {
       ${sizes.map(s => html`
         <div style="${ROW}; margin-bottom:12px;">
           <span style="width:24px; font-size:11px; color:#49454F; font-weight:600;">${s.toUpperCase()}</span>
-          <md-button-group variant="connected" size="${s}" shape="square">
-            <md-icon-button variant="tonal" value="a" icon="format_align_left" aria-label="Align left"></md-icon-button>
-            <md-icon-button variant="tonal" value="b" icon="format_align_center" aria-label="Align center"></md-icon-button>
-            <md-icon-button variant="tonal" value="c" icon="format_align_right" aria-label="Align right"></md-icon-button>
-          </md-button-group>
+          <awc-button-group variant="connected" size="${s}" shape="square">
+            <awc-icon-button variant="tonal" value="a" icon="format_align_left" aria-label="Align left"></awc-icon-button>
+            <awc-icon-button variant="tonal" value="b" icon="format_align_center" aria-label="Align center"></awc-icon-button>
+            <awc-icon-button variant="tonal" value="c" icon="format_align_right" aria-label="Align right"></awc-icon-button>
+          </awc-button-group>
         </div>
       `)}
 
       <p style="${HEADING}">Minimum width — XS/SM icon buttons (48px target area)</p>
       <div style="${ROW}; margin-bottom:12px;">
         <span style="width:24px; font-size:11px; color:#49454F; font-weight:600;">XS</span>
-        <md-button-group variant="connected" size="xs" shape="round">
-          <md-icon-button variant="tonal" value="a" icon="home" aria-label="Home"></md-icon-button>
-          <md-icon-button variant="tonal" value="b" icon="search" aria-label="Search"></md-icon-button>
-          <md-icon-button variant="tonal" value="c" icon="settings" aria-label="Settings"></md-icon-button>
-        </md-button-group>
+        <awc-button-group variant="connected" size="xs" shape="round">
+          <awc-icon-button variant="tonal" value="a" icon="home" aria-label="Home"></awc-icon-button>
+          <awc-icon-button variant="tonal" value="b" icon="search" aria-label="Search"></awc-icon-button>
+          <awc-icon-button variant="tonal" value="c" icon="settings" aria-label="Settings"></awc-icon-button>
+        </awc-button-group>
       </div>
       <div style="${ROW}; margin-bottom:12px;">
         <span style="width:24px; font-size:11px; color:#49454F; font-weight:600;">SM</span>
-        <md-button-group variant="connected" size="sm" shape="round">
-          <md-icon-button variant="tonal" value="a" icon="home" aria-label="Home"></md-icon-button>
-          <md-icon-button variant="tonal" value="b" icon="search" aria-label="Search"></md-icon-button>
-          <md-icon-button variant="tonal" value="c" icon="settings" aria-label="Settings"></md-icon-button>
-        </md-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round">
+          <awc-icon-button variant="tonal" value="a" icon="home" aria-label="Home"></awc-icon-button>
+          <awc-icon-button variant="tonal" value="b" icon="search" aria-label="Search"></awc-icon-button>
+          <awc-icon-button variant="tonal" value="c" icon="settings" aria-label="Settings"></awc-icon-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Two buttons — round / square</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="connected" size="sm" shape="round">
-          <md-button variant="tonal" value="a">${t(globals.locale, 'buttonGroup.yes')}</md-button>
-          <md-button variant="tonal" value="b">${t(globals.locale, 'buttonGroup.no')}</md-button>
-        </md-button-group>
-        <md-button-group variant="connected" size="sm" shape="square">
-          <md-button variant="tonal" value="a">${t(globals.locale, 'buttonGroup.yes')}</md-button>
-          <md-button variant="tonal" value="b">${t(globals.locale, 'buttonGroup.no')}</md-button>
-        </md-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round">
+          <awc-button variant="tonal" value="a">${t(globals.locale, 'buttonGroup.yes')}</awc-button>
+          <awc-button variant="tonal" value="b">${t(globals.locale, 'buttonGroup.no')}</awc-button>
+        </awc-button-group>
+        <awc-button-group variant="connected" size="sm" shape="square">
+          <awc-button variant="tonal" value="a">${t(globals.locale, 'buttonGroup.yes')}</awc-button>
+          <awc-button variant="tonal" value="b">${t(globals.locale, 'buttonGroup.no')}</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Single button (all outer radii)</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="connected" size="sm" shape="round">
-          <md-button variant="tonal" value="a">Only</md-button>
-        </md-button-group>
-        <md-button-group variant="connected" size="sm" shape="square">
-          <md-button variant="tonal" value="a">Only</md-button>
-        </md-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round">
+          <awc-button variant="tonal" value="a">Only</awc-button>
+        </awc-button-group>
+        <awc-button-group variant="connected" size="sm" shape="square">
+          <awc-button variant="tonal" value="a">Only</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Five buttons (many inner segments)</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="connected" size="sm" shape="round">
-          <md-button variant="tonal" value="a">${t(globals.locale, 'buttonGroup.mon')}</md-button>
-          <md-button variant="tonal" value="b">${t(globals.locale, 'buttonGroup.tue')}</md-button>
-          <md-button variant="tonal" value="c">${t(globals.locale, 'buttonGroup.wed')}</md-button>
-          <md-button variant="tonal" value="d">${t(globals.locale, 'buttonGroup.thu')}</md-button>
-          <md-button variant="tonal" value="e">${t(globals.locale, 'buttonGroup.fri')}</md-button>
-        </md-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round">
+          <awc-button variant="tonal" value="a">${t(globals.locale, 'buttonGroup.mon')}</awc-button>
+          <awc-button variant="tonal" value="b">${t(globals.locale, 'buttonGroup.tue')}</awc-button>
+          <awc-button variant="tonal" value="c">${t(globals.locale, 'buttonGroup.wed')}</awc-button>
+          <awc-button variant="tonal" value="d">${t(globals.locale, 'buttonGroup.thu')}</awc-button>
+          <awc-button variant="tonal" value="e">${t(globals.locale, 'buttonGroup.fri')}</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">No motion animation (click to verify — shape only, no neighbor effects)</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="connected" size="md" shape="round" selection-mode="single-select">
-          <md-button variant="tonal" value="a">Option A</md-button>
-          <md-button variant="tonal" value="b">Option B</md-button>
-          <md-button variant="tonal" value="c">Option C</md-button>
-        </md-button-group>
+        <awc-button-group variant="connected" size="md" shape="round" selection-mode="single-select">
+          <awc-button variant="tonal" value="a">Option A</awc-button>
+          <awc-button variant="tonal" value="b">Option B</awc-button>
+          <awc-button variant="tonal" value="c">Option C</awc-button>
+        </awc-button-group>
       </div>
     </div>
   `,
@@ -469,116 +469,116 @@ export const ButtonVariants: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">Filled — standard</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="standard" size="sm" shape="round">
-          <md-button variant="filled" value="a">First</md-button>
-          <md-button variant="filled" value="b">Second</md-button>
-          <md-button variant="filled" value="c">Third</md-button>
-        </md-button-group>
+        <awc-button-group variant="standard" size="sm" shape="round">
+          <awc-button variant="filled" value="a">First</awc-button>
+          <awc-button variant="filled" value="b">Second</awc-button>
+          <awc-button variant="filled" value="c">Third</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Filled — connected</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="connected" size="sm" shape="round">
-          <md-button variant="filled" value="a">First</md-button>
-          <md-button variant="filled" value="b">Second</md-button>
-          <md-button variant="filled" value="c">Third</md-button>
-        </md-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round">
+          <awc-button variant="filled" value="a">First</awc-button>
+          <awc-button variant="filled" value="b">Second</awc-button>
+          <awc-button variant="filled" value="c">Third</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Tonal — standard</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="standard" size="sm" shape="round">
-          <md-button variant="tonal" value="a">First</md-button>
-          <md-button variant="tonal" value="b">Second</md-button>
-          <md-button variant="tonal" value="c">Third</md-button>
-        </md-button-group>
+        <awc-button-group variant="standard" size="sm" shape="round">
+          <awc-button variant="tonal" value="a">First</awc-button>
+          <awc-button variant="tonal" value="b">Second</awc-button>
+          <awc-button variant="tonal" value="c">Third</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Tonal — connected</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="connected" size="sm" shape="round">
-          <md-button variant="tonal" value="a">First</md-button>
-          <md-button variant="tonal" value="b">Second</md-button>
-          <md-button variant="tonal" value="c">Third</md-button>
-        </md-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round">
+          <awc-button variant="tonal" value="a">First</awc-button>
+          <awc-button variant="tonal" value="b">Second</awc-button>
+          <awc-button variant="tonal" value="c">Third</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Outlined — standard</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="standard" size="sm" shape="round">
-          <md-button variant="outlined" value="a">First</md-button>
-          <md-button variant="outlined" value="b">Second</md-button>
-          <md-button variant="outlined" value="c">Third</md-button>
-        </md-button-group>
+        <awc-button-group variant="standard" size="sm" shape="round">
+          <awc-button variant="outlined" value="a">First</awc-button>
+          <awc-button variant="outlined" value="b">Second</awc-button>
+          <awc-button variant="outlined" value="c">Third</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Outlined — connected</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="connected" size="sm" shape="round">
-          <md-button variant="outlined" value="a">First</md-button>
-          <md-button variant="outlined" value="b">Second</md-button>
-          <md-button variant="outlined" value="c">Third</md-button>
-        </md-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round">
+          <awc-button variant="outlined" value="a">First</awc-button>
+          <awc-button variant="outlined" value="b">Second</awc-button>
+          <awc-button variant="outlined" value="c">Third</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Elevated — standard</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="standard" size="sm" shape="round">
-          <md-button variant="elevated" value="a">First</md-button>
-          <md-button variant="elevated" value="b">Second</md-button>
-          <md-button variant="elevated" value="c">Third</md-button>
-        </md-button-group>
+        <awc-button-group variant="standard" size="sm" shape="round">
+          <awc-button variant="elevated" value="a">First</awc-button>
+          <awc-button variant="elevated" value="b">Second</awc-button>
+          <awc-button variant="elevated" value="c">Third</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Elevated — connected</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="connected" size="sm" shape="round">
-          <md-button variant="elevated" value="a">First</md-button>
-          <md-button variant="elevated" value="b">Second</md-button>
-          <md-button variant="elevated" value="c">Third</md-button>
-        </md-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round">
+          <awc-button variant="elevated" value="a">First</awc-button>
+          <awc-button variant="elevated" value="b">Second</awc-button>
+          <awc-button variant="elevated" value="c">Third</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Icon buttons — filled</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="standard" size="sm" shape="round">
-          <md-icon-button variant="filled" value="a" icon="play_arrow" aria-label="Play"></md-icon-button>
-          <md-icon-button variant="filled" value="b" icon="pause" aria-label="Pause"></md-icon-button>
-          <md-icon-button variant="filled" value="c" icon="stop" aria-label="Stop"></md-icon-button>
-        </md-button-group>
-        <md-button-group variant="connected" size="sm" shape="round">
-          <md-icon-button variant="filled" value="a" icon="play_arrow" aria-label="Play"></md-icon-button>
-          <md-icon-button variant="filled" value="b" icon="pause" aria-label="Pause"></md-icon-button>
-          <md-icon-button variant="filled" value="c" icon="stop" aria-label="Stop"></md-icon-button>
-        </md-button-group>
+        <awc-button-group variant="standard" size="sm" shape="round">
+          <awc-icon-button variant="filled" value="a" icon="play_arrow" aria-label="Play"></awc-icon-button>
+          <awc-icon-button variant="filled" value="b" icon="pause" aria-label="Pause"></awc-icon-button>
+          <awc-icon-button variant="filled" value="c" icon="stop" aria-label="Stop"></awc-icon-button>
+        </awc-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round">
+          <awc-icon-button variant="filled" value="a" icon="play_arrow" aria-label="Play"></awc-icon-button>
+          <awc-icon-button variant="filled" value="b" icon="pause" aria-label="Pause"></awc-icon-button>
+          <awc-icon-button variant="filled" value="c" icon="stop" aria-label="Stop"></awc-icon-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Icon buttons — tonal</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="standard" size="sm" shape="round">
-          <md-icon-button variant="tonal" value="a" icon="thumb_up" aria-label="Like"></md-icon-button>
-          <md-icon-button variant="tonal" value="b" icon="thumb_down" aria-label="Dislike"></md-icon-button>
-          <md-icon-button variant="tonal" value="c" icon="bookmark" aria-label="Bookmark"></md-icon-button>
-        </md-button-group>
-        <md-button-group variant="connected" size="sm" shape="round">
-          <md-icon-button variant="tonal" value="a" icon="thumb_up" aria-label="Like"></md-icon-button>
-          <md-icon-button variant="tonal" value="b" icon="thumb_down" aria-label="Dislike"></md-icon-button>
-          <md-icon-button variant="tonal" value="c" icon="bookmark" aria-label="Bookmark"></md-icon-button>
-        </md-button-group>
+        <awc-button-group variant="standard" size="sm" shape="round">
+          <awc-icon-button variant="tonal" value="a" icon="thumb_up" aria-label="Like"></awc-icon-button>
+          <awc-icon-button variant="tonal" value="b" icon="thumb_down" aria-label="Dislike"></awc-icon-button>
+          <awc-icon-button variant="tonal" value="c" icon="bookmark" aria-label="Bookmark"></awc-icon-button>
+        </awc-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round">
+          <awc-icon-button variant="tonal" value="a" icon="thumb_up" aria-label="Like"></awc-icon-button>
+          <awc-icon-button variant="tonal" value="b" icon="thumb_down" aria-label="Dislike"></awc-icon-button>
+          <awc-icon-button variant="tonal" value="c" icon="bookmark" aria-label="Bookmark"></awc-icon-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Icon buttons — outlined</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="standard" size="sm" shape="round">
-          <md-icon-button variant="outlined" value="a" icon="share" aria-label="Share"></md-icon-button>
-          <md-icon-button variant="outlined" value="b" icon="link" aria-label="Copy link"></md-icon-button>
-          <md-icon-button variant="outlined" value="c" icon="content_copy" aria-label="Copy"></md-icon-button>
-        </md-button-group>
-        <md-button-group variant="connected" size="sm" shape="round">
-          <md-icon-button variant="outlined" value="a" icon="share" aria-label="Share"></md-icon-button>
-          <md-icon-button variant="outlined" value="b" icon="link" aria-label="Copy link"></md-icon-button>
-          <md-icon-button variant="outlined" value="c" icon="content_copy" aria-label="Copy"></md-icon-button>
-        </md-button-group>
+        <awc-button-group variant="standard" size="sm" shape="round">
+          <awc-icon-button variant="outlined" value="a" icon="share" aria-label="Share"></awc-icon-button>
+          <awc-icon-button variant="outlined" value="b" icon="link" aria-label="Copy link"></awc-icon-button>
+          <awc-icon-button variant="outlined" value="c" icon="content_copy" aria-label="Copy"></awc-icon-button>
+        </awc-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round">
+          <awc-icon-button variant="outlined" value="a" icon="share" aria-label="Share"></awc-icon-button>
+          <awc-icon-button variant="outlined" value="b" icon="link" aria-label="Copy link"></awc-icon-button>
+          <awc-icon-button variant="outlined" value="c" icon="content_copy" aria-label="Copy"></awc-icon-button>
+        </awc-button-group>
       </div>
     </div>
   `,
@@ -593,52 +593,52 @@ export const MixedContent: Story = {
     <div style="${SECTION}">
       <p style="${HEADING}">Label + icon buttons — standard</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="standard" size="sm" shape="round">
-          <md-button variant="tonal" value="a" icon="edit">${t(globals.locale, 'edit')}</md-button>
-          <md-icon-button variant="tonal" value="b" icon="delete" aria-label="Delete"></md-icon-button>
-          <md-button variant="tonal" value="c" icon="share">${t(globals.locale, 'buttonGroup.share')}</md-button>
-        </md-button-group>
+        <awc-button-group variant="standard" size="sm" shape="round">
+          <awc-button variant="tonal" value="a" icon="edit">${t(globals.locale, 'edit')}</awc-button>
+          <awc-icon-button variant="tonal" value="b" icon="delete" aria-label="Delete"></awc-icon-button>
+          <awc-button variant="tonal" value="c" icon="share">${t(globals.locale, 'buttonGroup.share')}</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Label + icon buttons — connected</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="connected" size="sm" shape="round">
-          <md-button variant="tonal" value="a">Label A</md-button>
-          <md-icon-button variant="tonal" value="b" icon="favorite" aria-label="Favorite"></md-icon-button>
-          <md-button variant="tonal" value="c">Label C</md-button>
-        </md-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round">
+          <awc-button variant="tonal" value="a">Label A</awc-button>
+          <awc-icon-button variant="tonal" value="b" icon="favorite" aria-label="Favorite"></awc-icon-button>
+          <awc-button variant="tonal" value="c">Label C</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Two buttons</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="standard" size="sm" shape="round">
-          <md-button variant="tonal" value="a">${t(globals.locale, 'buttonGroup.yes')}</md-button>
-          <md-button variant="tonal" value="b">${t(globals.locale, 'buttonGroup.no')}</md-button>
-        </md-button-group>
-        <md-button-group variant="connected" size="sm" shape="round">
-          <md-icon-button variant="filled" value="a" icon="check" aria-label="Confirm"></md-icon-button>
-          <md-icon-button variant="filled" value="b" icon="close" aria-label="Close"></md-icon-button>
-        </md-button-group>
+        <awc-button-group variant="standard" size="sm" shape="round">
+          <awc-button variant="tonal" value="a">${t(globals.locale, 'buttonGroup.yes')}</awc-button>
+          <awc-button variant="tonal" value="b">${t(globals.locale, 'buttonGroup.no')}</awc-button>
+        </awc-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round">
+          <awc-icon-button variant="filled" value="a" icon="check" aria-label="Confirm"></awc-icon-button>
+          <awc-icon-button variant="filled" value="b" icon="close" aria-label="Close"></awc-icon-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Five buttons</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="standard" size="sm" shape="round">
-          <md-button variant="tonal" value="a">${t(globals.locale, 'buttonGroup.mon')}</md-button>
-          <md-button variant="tonal" value="b">${t(globals.locale, 'buttonGroup.tue')}</md-button>
-          <md-button variant="tonal" value="c">${t(globals.locale, 'buttonGroup.wed')}</md-button>
-          <md-button variant="tonal" value="d">${t(globals.locale, 'buttonGroup.thu')}</md-button>
-          <md-button variant="tonal" value="e">${t(globals.locale, 'buttonGroup.fri')}</md-button>
-        </md-button-group>
+        <awc-button-group variant="standard" size="sm" shape="round">
+          <awc-button variant="tonal" value="a">${t(globals.locale, 'buttonGroup.mon')}</awc-button>
+          <awc-button variant="tonal" value="b">${t(globals.locale, 'buttonGroup.tue')}</awc-button>
+          <awc-button variant="tonal" value="c">${t(globals.locale, 'buttonGroup.wed')}</awc-button>
+          <awc-button variant="tonal" value="d">${t(globals.locale, 'buttonGroup.thu')}</awc-button>
+          <awc-button variant="tonal" value="e">${t(globals.locale, 'buttonGroup.fri')}</awc-button>
+        </awc-button-group>
       </div>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="connected" size="sm" shape="round">
-          <md-button variant="tonal" value="a">${t(globals.locale, 'buttonGroup.mon')}</md-button>
-          <md-button variant="tonal" value="b">${t(globals.locale, 'buttonGroup.tue')}</md-button>
-          <md-button variant="tonal" value="c">${t(globals.locale, 'buttonGroup.wed')}</md-button>
-          <md-button variant="tonal" value="d">${t(globals.locale, 'buttonGroup.thu')}</md-button>
-          <md-button variant="tonal" value="e">${t(globals.locale, 'buttonGroup.fri')}</md-button>
-        </md-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round">
+          <awc-button variant="tonal" value="a">${t(globals.locale, 'buttonGroup.mon')}</awc-button>
+          <awc-button variant="tonal" value="b">${t(globals.locale, 'buttonGroup.tue')}</awc-button>
+          <awc-button variant="tonal" value="c">${t(globals.locale, 'buttonGroup.wed')}</awc-button>
+          <awc-button variant="tonal" value="d">${t(globals.locale, 'buttonGroup.thu')}</awc-button>
+          <awc-button variant="tonal" value="e">${t(globals.locale, 'buttonGroup.fri')}</awc-button>
+        </awc-button-group>
       </div>
     </div>
   `,
@@ -659,68 +659,68 @@ export const ToggleColors: Story = {
 
       <p style="${HEADING}">Filled</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="connected" size="sm" shape="round" selection-mode="single-select">
-          <md-button variant="filled" value="a" selected>${t(globals.locale, 'buttonGroup.selected')}</md-button>
-          <md-button variant="filled" value="b">${t(globals.locale, 'buttonGroup.unselected')}</md-button>
-          <md-button variant="filled" value="c">${t(globals.locale, 'buttonGroup.unselected')}</md-button>
-        </md-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round" selection-mode="single-select">
+          <awc-button variant="filled" value="a" selected>${t(globals.locale, 'buttonGroup.selected')}</awc-button>
+          <awc-button variant="filled" value="b">${t(globals.locale, 'buttonGroup.unselected')}</awc-button>
+          <awc-button variant="filled" value="c">${t(globals.locale, 'buttonGroup.unselected')}</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Tonal</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="connected" size="sm" shape="round" selection-mode="single-select">
-          <md-button variant="tonal" value="a" selected>${t(globals.locale, 'buttonGroup.selected')}</md-button>
-          <md-button variant="tonal" value="b">${t(globals.locale, 'buttonGroup.unselected')}</md-button>
-          <md-button variant="tonal" value="c">${t(globals.locale, 'buttonGroup.unselected')}</md-button>
-        </md-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round" selection-mode="single-select">
+          <awc-button variant="tonal" value="a" selected>${t(globals.locale, 'buttonGroup.selected')}</awc-button>
+          <awc-button variant="tonal" value="b">${t(globals.locale, 'buttonGroup.unselected')}</awc-button>
+          <awc-button variant="tonal" value="c">${t(globals.locale, 'buttonGroup.unselected')}</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Outlined</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="connected" size="sm" shape="round" selection-mode="single-select">
-          <md-button variant="outlined" value="a" selected>${t(globals.locale, 'buttonGroup.selected')}</md-button>
-          <md-button variant="outlined" value="b">${t(globals.locale, 'buttonGroup.unselected')}</md-button>
-          <md-button variant="outlined" value="c">${t(globals.locale, 'buttonGroup.unselected')}</md-button>
-        </md-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round" selection-mode="single-select">
+          <awc-button variant="outlined" value="a" selected>${t(globals.locale, 'buttonGroup.selected')}</awc-button>
+          <awc-button variant="outlined" value="b">${t(globals.locale, 'buttonGroup.unselected')}</awc-button>
+          <awc-button variant="outlined" value="c">${t(globals.locale, 'buttonGroup.unselected')}</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Elevated</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="standard" size="sm" shape="round" selection-mode="single-select">
-          <md-button variant="elevated" value="a" selected>${t(globals.locale, 'buttonGroup.selected')}</md-button>
-          <md-button variant="elevated" value="b">${t(globals.locale, 'buttonGroup.unselected')}</md-button>
-          <md-button variant="elevated" value="c">${t(globals.locale, 'buttonGroup.unselected')}</md-button>
-        </md-button-group>
+        <awc-button-group variant="standard" size="sm" shape="round" selection-mode="single-select">
+          <awc-button variant="elevated" value="a" selected>${t(globals.locale, 'buttonGroup.selected')}</awc-button>
+          <awc-button variant="elevated" value="b">${t(globals.locale, 'buttonGroup.unselected')}</awc-button>
+          <awc-button variant="elevated" value="c">${t(globals.locale, 'buttonGroup.unselected')}</awc-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">Icon buttons — filled / tonal / outlined</p>
       <div style="${ROW}; margin-bottom:12px;">
-        <md-button-group variant="connected" size="sm" shape="round" selection-mode="single-select">
-          <md-icon-button variant="filled" value="a" icon="format_bold" aria-label="Bold" selected></md-icon-button>
-          <md-icon-button variant="filled" value="b" icon="format_italic" aria-label="Italic"></md-icon-button>
-          <md-icon-button variant="filled" value="c" icon="format_underlined" aria-label="Underline"></md-icon-button>
-        </md-button-group>
-        <md-button-group variant="connected" size="sm" shape="round" selection-mode="single-select">
-          <md-icon-button variant="tonal" value="a" icon="format_align_left" aria-label="Align left" selected></md-icon-button>
-          <md-icon-button variant="tonal" value="b" icon="format_align_center" aria-label="Align center"></md-icon-button>
-          <md-icon-button variant="tonal" value="c" icon="format_align_right" aria-label="Align right"></md-icon-button>
-        </md-button-group>
-        <md-button-group variant="connected" size="sm" shape="round" selection-mode="single-select">
-          <md-icon-button variant="outlined" value="a" icon="view_list" aria-label="List view" selected></md-icon-button>
-          <md-icon-button variant="outlined" value="b" icon="grid_view" aria-label="Grid view"></md-icon-button>
-          <md-icon-button variant="outlined" value="c" icon="view_module" aria-label="Module view"></md-icon-button>
-        </md-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round" selection-mode="single-select">
+          <awc-icon-button variant="filled" value="a" icon="format_bold" aria-label="Bold" selected></awc-icon-button>
+          <awc-icon-button variant="filled" value="b" icon="format_italic" aria-label="Italic"></awc-icon-button>
+          <awc-icon-button variant="filled" value="c" icon="format_underlined" aria-label="Underline"></awc-icon-button>
+        </awc-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round" selection-mode="single-select">
+          <awc-icon-button variant="tonal" value="a" icon="format_align_left" aria-label="Align left" selected></awc-icon-button>
+          <awc-icon-button variant="tonal" value="b" icon="format_align_center" aria-label="Align center"></awc-icon-button>
+          <awc-icon-button variant="tonal" value="c" icon="format_align_right" aria-label="Align right"></awc-icon-button>
+        </awc-button-group>
+        <awc-button-group variant="connected" size="sm" shape="round" selection-mode="single-select">
+          <awc-icon-button variant="outlined" value="a" icon="view_list" aria-label="List view" selected></awc-icon-button>
+          <awc-icon-button variant="outlined" value="b" icon="grid_view" aria-label="Grid view"></awc-icon-button>
+          <awc-icon-button variant="outlined" value="c" icon="view_module" aria-label="Module view"></awc-icon-button>
+        </awc-button-group>
       </div>
 
       <p style="${HEADING}">All sizes — icon buttons (tonal, connected)</p>
       ${sizes.map(s => html`
         <div style="${ROW}; margin-bottom:12px;">
           <span style="width:24px; font-size:11px; color:#49454F; font-weight:600;">${s.toUpperCase()}</span>
-          <md-button-group variant="connected" size="${s}" shape="round" selection-mode="single-select">
-            <md-icon-button variant="tonal" value="a" icon="home" aria-label="Home" selected></md-icon-button>
-            <md-icon-button variant="tonal" value="b" icon="search" aria-label="Search"></md-icon-button>
-            <md-icon-button variant="tonal" value="c" icon="settings" aria-label="Settings"></md-icon-button>
-          </md-button-group>
+          <awc-button-group variant="connected" size="${s}" shape="round" selection-mode="single-select">
+            <awc-icon-button variant="tonal" value="a" icon="home" aria-label="Home" selected></awc-icon-button>
+            <awc-icon-button variant="tonal" value="b" icon="search" aria-label="Search"></awc-icon-button>
+            <awc-icon-button variant="tonal" value="c" icon="settings" aria-label="Settings"></awc-icon-button>
+          </awc-button-group>
         </div>
       `)}
     </div>
@@ -744,11 +744,11 @@ export const PressMotion: Story = {
       ${sizes.map(s => html`
         <div style="${ROW}; margin-bottom:12px;">
           <span style="width:24px; font-size:11px; color:#49454F; font-weight:600;">${s.toUpperCase()}</span>
-          <md-button-group variant="standard" size="${s}" shape="round">
-            <md-button variant="tonal" value="a">First</md-button>
-            <md-button variant="tonal" value="b">Second</md-button>
-            <md-button variant="tonal" value="c">Third</md-button>
-          </md-button-group>
+          <awc-button-group variant="standard" size="${s}" shape="round">
+            <awc-button variant="tonal" value="a">First</awc-button>
+            <awc-button variant="tonal" value="b">Second</awc-button>
+            <awc-button variant="tonal" value="c">Third</awc-button>
+          </awc-button-group>
         </div>
       `)}
 
@@ -756,21 +756,21 @@ export const PressMotion: Story = {
       ${sizes.map(s => html`
         <div style="${ROW}; margin-bottom:12px;">
           <span style="width:24px; font-size:11px; color:#49454F; font-weight:600;">${s.toUpperCase()}</span>
-          <md-button-group variant="standard" size="${s}" shape="round">
-            <md-icon-button variant="filled" value="a" icon="format_bold" aria-label="Bold"></md-icon-button>
-            <md-icon-button variant="filled" value="b" icon="format_italic" aria-label="Italic"></md-icon-button>
-            <md-icon-button variant="filled" value="c" icon="format_underlined" aria-label="Underline"></md-icon-button>
-          </md-button-group>
+          <awc-button-group variant="standard" size="${s}" shape="round">
+            <awc-icon-button variant="filled" value="a" icon="format_bold" aria-label="Bold"></awc-icon-button>
+            <awc-icon-button variant="filled" value="b" icon="format_italic" aria-label="Italic"></awc-icon-button>
+            <awc-icon-button variant="filled" value="c" icon="format_underlined" aria-label="Underline"></awc-icon-button>
+          </awc-button-group>
         </div>
       `)}
 
       <p style="${HEADING}">With required (no motion on active button)</p>
       <div style="${ROW}">
-        <md-button-group variant="standard" size="sm" shape="round" selection-mode="single-select" required>
-          <md-button variant="tonal" value="a" selected>Active</md-button>
-          <md-button variant="tonal" value="b">Option B</md-button>
-          <md-button variant="tonal" value="c">Option C</md-button>
-        </md-button-group>
+        <awc-button-group variant="standard" size="sm" shape="round" selection-mode="single-select" required>
+          <awc-button variant="tonal" value="a" selected>Active</awc-button>
+          <awc-button variant="tonal" value="b">Option B</awc-button>
+          <awc-button variant="tonal" value="c">Option C</awc-button>
+        </awc-button-group>
       </div>
     </div>
   `,
@@ -845,7 +845,7 @@ export const Accessibility: Story = {
       description: {
         story:
           'Each section demonstrates a WAI-ARIA pattern that ' +
-          '<code>md-button-group</code> implements. Tab into a group and ' +
+          '<code>awc-button-group</code> implements. Tab into a group and ' +
           'use the keyboard — every state is announced by screen readers.',
       },
     },
@@ -884,16 +884,16 @@ export const Accessibility: Story = {
           is always set so AT users know arrow keys move horizontally.
         </p>
         <div class="demo">
-          <md-button-group selection-mode="single-select">
-            <md-button variant="tonal" value="a">Single</md-button>
-            <md-button variant="tonal" value="b">select</md-button>
-            <md-button variant="tonal" value="c">role</md-button>
-          </md-button-group>
-          <md-button-group selection-mode="multi-select">
-            <md-button variant="tonal" value="a">Multi</md-button>
-            <md-button variant="tonal" value="b">select</md-button>
-            <md-button variant="tonal" value="c">role</md-button>
-          </md-button-group>
+          <awc-button-group selection-mode="single-select">
+            <awc-button variant="tonal" value="a">Single</awc-button>
+            <awc-button variant="tonal" value="b">select</awc-button>
+            <awc-button variant="tonal" value="c">role</awc-button>
+          </awc-button-group>
+          <awc-button-group selection-mode="multi-select">
+            <awc-button variant="tonal" value="a">Multi</awc-button>
+            <awc-button variant="tonal" value="b">select</awc-button>
+            <awc-button variant="tonal" value="c">role</awc-button>
+          </awc-button-group>
         </div>
       </section>
 
@@ -907,11 +907,11 @@ export const Accessibility: Story = {
           visible label.
         </p>
         <div class="demo">
-          <md-button-group selection-mode="single-select">
-            <md-button variant="tonal" value="a" selected>Active</md-button>
-            <md-button variant="tonal" value="b">Inactive</md-button>
-            <md-button variant="tonal" value="c">Inactive</md-button>
-          </md-button-group>
+          <awc-button-group selection-mode="single-select">
+            <awc-button variant="tonal" value="a" selected>Active</awc-button>
+            <awc-button variant="tonal" value="b">Inactive</awc-button>
+            <awc-button variant="tonal" value="c">Inactive</awc-button>
+          </awc-button-group>
         </div>
       </section>
 
@@ -935,12 +935,12 @@ export const Accessibility: Story = {
           focus jumps cleanly past the rest of the group.
         </p>
         <div class="demo" style="margin-block-start: 12px;">
-          <md-button-group variant="connected" selection-mode="single-select">
-            <md-button variant="tonal" value="a">First</md-button>
-            <md-button variant="tonal" value="b" disabled>Disabled (skipped)</md-button>
-            <md-button variant="tonal" value="c" selected>Third (active)</md-button>
-            <md-button variant="tonal" value="d">Fourth</md-button>
-          </md-button-group>
+          <awc-button-group variant="connected" selection-mode="single-select">
+            <awc-button variant="tonal" value="a">First</awc-button>
+            <awc-button variant="tonal" value="b" disabled>Disabled (skipped)</awc-button>
+            <awc-button variant="tonal" value="c" selected>Third (active)</awc-button>
+            <awc-button variant="tonal" value="d">Fourth</awc-button>
+          </awc-button-group>
         </div>
       </section>
 
@@ -953,11 +953,11 @@ export const Accessibility: Story = {
           active button, so AT users hear the consistent state.
         </p>
         <div class="demo">
-          <md-button-group selection-mode="single-select" required>
-            <md-button variant="tonal" value="list" icon="view_list" selected>List</md-button>
-            <md-button variant="tonal" value="grid" icon="grid_view">Grid</md-button>
-            <md-button variant="tonal" value="module" icon="view_module">Module</md-button>
-          </md-button-group>
+          <awc-button-group selection-mode="single-select" required>
+            <awc-button variant="tonal" value="list" icon="view_list" selected>List</awc-button>
+            <awc-button variant="tonal" value="grid" icon="grid_view">Grid</awc-button>
+            <awc-button variant="tonal" value="module" icon="view_module">Module</awc-button>
+          </awc-button-group>
         </div>
       </section>
 
@@ -969,11 +969,11 @@ export const Accessibility: Story = {
           navigation jumps over them.
         </p>
         <div class="demo">
-          <md-button-group>
-            <md-button variant="tonal" value="a">Available</md-button>
-            <md-button variant="tonal" value="b" disabled>Disabled</md-button>
-            <md-button variant="tonal" value="c">Available</md-button>
-          </md-button-group>
+          <awc-button-group>
+            <awc-button variant="tonal" value="a">Available</awc-button>
+            <awc-button variant="tonal" value="b" disabled>Disabled</awc-button>
+            <awc-button variant="tonal" value="c">Available</awc-button>
+          </awc-button-group>
         </div>
       </section>
     </div>
@@ -1053,16 +1053,16 @@ export const Localization: Story = {
                 <span class="name">${r.label}</span>
               </div>
               <div class="groups">
-                <md-button-group variant="connected" size="sm" shape="round" selection-mode="single-select">
-                  <md-button variant="tonal" value="day">${r.day}</md-button>
-                  <md-button variant="tonal" value="week" selected>${r.week}</md-button>
-                  <md-button variant="tonal" value="month">${r.month}</md-button>
-                </md-button-group>
-                <md-button-group variant="standard" size="sm" shape="round" selection-mode="multi-select">
-                  <md-icon-button variant="tonal" value="bold" icon="format_bold" aria-label="Bold"></md-icon-button>
-                  <md-icon-button variant="tonal" value="italic" icon="format_italic" aria-label="Italic"></md-icon-button>
-                  <md-icon-button variant="tonal" value="underline" icon="format_underlined" aria-label="Underline"></md-icon-button>
-                </md-button-group>
+                <awc-button-group variant="connected" size="sm" shape="round" selection-mode="single-select">
+                  <awc-button variant="tonal" value="day">${r.day}</awc-button>
+                  <awc-button variant="tonal" value="week" selected>${r.week}</awc-button>
+                  <awc-button variant="tonal" value="month">${r.month}</awc-button>
+                </awc-button-group>
+                <awc-button-group variant="standard" size="sm" shape="round" selection-mode="multi-select">
+                  <awc-icon-button variant="tonal" value="bold" icon="format_bold" aria-label="Bold"></awc-icon-button>
+                  <awc-icon-button variant="tonal" value="italic" icon="format_italic" aria-label="Italic"></awc-icon-button>
+                  <awc-icon-button variant="tonal" value="underline" icon="format_underlined" aria-label="Underline"></awc-icon-button>
+                </awc-button-group>
               </div>
             </div>
           `)}
@@ -1133,21 +1133,21 @@ export const RTL: Story = {
         <div class="pane" dir="ltr">
           <h5>dir="ltr" — first child on the left</h5>
           <div class="row">
-            <md-button-group variant="connected" size="sm" shape="round" selection-mode="single-select">
-              <md-button variant="tonal" value="1">First</md-button>
-              <md-button variant="tonal" value="2" selected>Second</md-button>
-              <md-button variant="tonal" value="3">Third</md-button>
-            </md-button-group>
+            <awc-button-group variant="connected" size="sm" shape="round" selection-mode="single-select">
+              <awc-button variant="tonal" value="1">First</awc-button>
+              <awc-button variant="tonal" value="2" selected>Second</awc-button>
+              <awc-button variant="tonal" value="3">Third</awc-button>
+            </awc-button-group>
           </div>
         </div>
         <div class="pane" dir="rtl">
           <h5>dir="rtl" — first child on the right</h5>
           <div class="row">
-            <md-button-group variant="connected" size="sm" shape="round" selection-mode="single-select">
-              <md-button variant="tonal" value="1">الأول</md-button>
-              <md-button variant="tonal" value="2" selected>الثاني</md-button>
-              <md-button variant="tonal" value="3">الثالث</md-button>
-            </md-button-group>
+            <awc-button-group variant="connected" size="sm" shape="round" selection-mode="single-select">
+              <awc-button variant="tonal" value="1">الأول</awc-button>
+              <awc-button variant="tonal" value="2" selected>الثاني</awc-button>
+              <awc-button variant="tonal" value="3">الثالث</awc-button>
+            </awc-button-group>
           </div>
         </div>
       </div>
@@ -1162,21 +1162,21 @@ export const RTL: Story = {
         <div class="pane" dir="ltr">
           <h5>dir="ltr"</h5>
           <div class="row">
-            <md-button-group variant="connected" size="sm" shape="round">
-              <md-button variant="tonal" value="a" icon="format_align_left">Left</md-button>
-              <md-button variant="tonal" value="b" icon="format_align_center">Center</md-button>
-              <md-button variant="tonal" value="c" icon="format_align_right">Right</md-button>
-            </md-button-group>
+            <awc-button-group variant="connected" size="sm" shape="round">
+              <awc-button variant="tonal" value="a" icon="format_align_left">Left</awc-button>
+              <awc-button variant="tonal" value="b" icon="format_align_center">Center</awc-button>
+              <awc-button variant="tonal" value="c" icon="format_align_right">Right</awc-button>
+            </awc-button-group>
           </div>
         </div>
         <div class="pane" dir="rtl">
           <h5>dir="rtl"</h5>
           <div class="row">
-            <md-button-group variant="connected" size="sm" shape="round">
-              <md-button variant="tonal" value="a" icon="format_align_left">يسار</md-button>
-              <md-button variant="tonal" value="b" icon="format_align_center">وسط</md-button>
-              <md-button variant="tonal" value="c" icon="format_align_right">يمين</md-button>
-            </md-button-group>
+            <awc-button-group variant="connected" size="sm" shape="round">
+              <awc-button variant="tonal" value="a" icon="format_align_left">يسار</awc-button>
+              <awc-button variant="tonal" value="b" icon="format_align_center">وسط</awc-button>
+              <awc-button variant="tonal" value="c" icon="format_align_right">يمين</awc-button>
+            </awc-button-group>
           </div>
         </div>
       </div>
@@ -1193,27 +1193,27 @@ export const RTL: Story = {
         <div class="pane" dir="ltr">
           <h5>dir="ltr"</h5>
           <div class="row">
-            <md-button-group variant="connected" size="sm" shape="round">
-              <md-icon-button variant="tonal" value="prev" icon="chevron_left" aria-label="Previous" mirror-icon></md-icon-button>
-              <md-icon-button variant="tonal" value="next" icon="chevron_right" aria-label="Next" mirror-icon></md-icon-button>
-            </md-button-group>
-            <md-button-group variant="standard" size="sm" shape="round">
-              <md-button variant="tonal" value="back" icon="arrow_back" mirror-icon>Back</md-button>
-              <md-button variant="tonal" value="next" trailing-icon="arrow_forward" mirror-icon>Next</md-button>
-            </md-button-group>
+            <awc-button-group variant="connected" size="sm" shape="round">
+              <awc-icon-button variant="tonal" value="prev" icon="chevron_left" aria-label="Previous" mirror-icon></awc-icon-button>
+              <awc-icon-button variant="tonal" value="next" icon="chevron_right" aria-label="Next" mirror-icon></awc-icon-button>
+            </awc-button-group>
+            <awc-button-group variant="standard" size="sm" shape="round">
+              <awc-button variant="tonal" value="back" icon="arrow_back" mirror-icon>Back</awc-button>
+              <awc-button variant="tonal" value="next" trailing-icon="arrow_forward" mirror-icon>Next</awc-button>
+            </awc-button-group>
           </div>
         </div>
         <div class="pane" dir="rtl">
           <h5>dir="rtl"</h5>
           <div class="row">
-            <md-button-group variant="connected" size="sm" shape="round">
-              <md-icon-button variant="tonal" value="prev" icon="chevron_left" aria-label="Previous" mirror-icon></md-icon-button>
-              <md-icon-button variant="tonal" value="next" icon="chevron_right" aria-label="Next" mirror-icon></md-icon-button>
-            </md-button-group>
-            <md-button-group variant="standard" size="sm" shape="round">
-              <md-button variant="tonal" value="back" icon="arrow_back" mirror-icon>عودة</md-button>
-              <md-button variant="tonal" value="next" trailing-icon="arrow_forward" mirror-icon>التالي</md-button>
-            </md-button-group>
+            <awc-button-group variant="connected" size="sm" shape="round">
+              <awc-icon-button variant="tonal" value="prev" icon="chevron_left" aria-label="Previous" mirror-icon></awc-icon-button>
+              <awc-icon-button variant="tonal" value="next" icon="chevron_right" aria-label="Next" mirror-icon></awc-icon-button>
+            </awc-button-group>
+            <awc-button-group variant="standard" size="sm" shape="round">
+              <awc-button variant="tonal" value="back" icon="arrow_back" mirror-icon>عودة</awc-button>
+              <awc-button variant="tonal" value="next" trailing-icon="arrow_forward" mirror-icon>التالي</awc-button>
+            </awc-button-group>
           </div>
         </div>
       </div>
@@ -1230,21 +1230,21 @@ export const RTL: Story = {
         <div class="pane" dir="ltr">
           <h5>dir="ltr"</h5>
           <div class="row">
-            <md-button-group variant="connected" size="sm" shape="round" selection-mode="multi-select">
-              <md-icon-button variant="tonal" value="bold" icon="format_bold" aria-label="Bold"></md-icon-button>
-              <md-icon-button variant="tonal" value="italic" icon="format_italic" aria-label="Italic"></md-icon-button>
-              <md-icon-button variant="tonal" value="underline" icon="format_underlined" aria-label="Underline"></md-icon-button>
-            </md-button-group>
+            <awc-button-group variant="connected" size="sm" shape="round" selection-mode="multi-select">
+              <awc-icon-button variant="tonal" value="bold" icon="format_bold" aria-label="Bold"></awc-icon-button>
+              <awc-icon-button variant="tonal" value="italic" icon="format_italic" aria-label="Italic"></awc-icon-button>
+              <awc-icon-button variant="tonal" value="underline" icon="format_underlined" aria-label="Underline"></awc-icon-button>
+            </awc-button-group>
           </div>
         </div>
         <div class="pane" dir="rtl">
           <h5>dir="rtl"</h5>
           <div class="row">
-            <md-button-group variant="connected" size="sm" shape="round" selection-mode="multi-select">
-              <md-icon-button variant="tonal" value="bold" icon="format_bold" aria-label="Bold"></md-icon-button>
-              <md-icon-button variant="tonal" value="italic" icon="format_italic" aria-label="Italic"></md-icon-button>
-              <md-icon-button variant="tonal" value="underline" icon="format_underlined" aria-label="Underline"></md-icon-button>
-            </md-button-group>
+            <awc-button-group variant="connected" size="sm" shape="round" selection-mode="multi-select">
+              <awc-icon-button variant="tonal" value="bold" icon="format_bold" aria-label="Bold"></awc-icon-button>
+              <awc-icon-button variant="tonal" value="italic" icon="format_italic" aria-label="Italic"></awc-icon-button>
+              <awc-icon-button variant="tonal" value="underline" icon="format_underlined" aria-label="Underline"></awc-icon-button>
+            </awc-button-group>
           </div>
         </div>
       </div>
@@ -1321,22 +1321,22 @@ export const WidthAndFullWidth: Story = {
         </p>
 
         <div class="ww-frame wide">
-          <md-button-group variant="standard" size="sm" shape="round" full-width>
-            <md-button variant="tonal" value="day">${t(globals.locale, 'buttonGroup.day')}</md-button>
-            <md-button variant="tonal" value="week" selected>${t(globals.locale, 'buttonGroup.week')}</md-button>
-            <md-button variant="tonal" value="month">${t(globals.locale, 'buttonGroup.month')}</md-button>
-            <md-button variant="tonal" value="year">${t(globals.locale, 'buttonGroup.year')}</md-button>
-          </md-button-group>
+          <awc-button-group variant="standard" size="sm" shape="round" full-width>
+            <awc-button variant="tonal" value="day">${t(globals.locale, 'buttonGroup.day')}</awc-button>
+            <awc-button variant="tonal" value="week" selected>${t(globals.locale, 'buttonGroup.week')}</awc-button>
+            <awc-button variant="tonal" value="month">${t(globals.locale, 'buttonGroup.month')}</awc-button>
+            <awc-button variant="tonal" value="year">${t(globals.locale, 'buttonGroup.year')}</awc-button>
+          </awc-button-group>
         </div>
 
         <p style="margin-block-start:12px;">Same group, connected variant:</p>
         <div class="ww-frame wide">
-          <md-button-group variant="connected" size="sm" shape="round" full-width>
-            <md-button variant="tonal" value="day">${t(globals.locale, 'buttonGroup.day')}</md-button>
-            <md-button variant="tonal" value="week" selected>${t(globals.locale, 'buttonGroup.week')}</md-button>
-            <md-button variant="tonal" value="month">${t(globals.locale, 'buttonGroup.month')}</md-button>
-            <md-button variant="tonal" value="year">${t(globals.locale, 'buttonGroup.year')}</md-button>
-          </md-button-group>
+          <awc-button-group variant="connected" size="sm" shape="round" full-width>
+            <awc-button variant="tonal" value="day">${t(globals.locale, 'buttonGroup.day')}</awc-button>
+            <awc-button variant="tonal" value="week" selected>${t(globals.locale, 'buttonGroup.week')}</awc-button>
+            <awc-button variant="tonal" value="month">${t(globals.locale, 'buttonGroup.month')}</awc-button>
+            <awc-button variant="tonal" value="year">${t(globals.locale, 'buttonGroup.year')}</awc-button>
+          </awc-button-group>
         </div>
       </div>
 
@@ -1347,12 +1347,12 @@ export const WidthAndFullWidth: Story = {
           when one button is icon-only and another is text-heavy.
         </p>
         <div class="ww-frame wide">
-          <md-button-group variant="connected" size="md" shape="round" full-width selection-mode="multi-select">
-            <md-icon-button variant="tonal" value="bold" icon="format_bold" aria-label="Bold"></md-icon-button>
-            <md-button variant="tonal" value="italic" icon="format_italic">${t(globals.locale, 'buttonGroup.italic')}</md-button>
-            <md-button variant="tonal" value="under" icon="format_underlined">${t(globals.locale, 'buttonGroup.underline')}</md-button>
-            <md-icon-button variant="tonal" value="strike" icon="format_strikethrough" aria-label="Strikethrough"></md-icon-button>
-          </md-button-group>
+          <awc-button-group variant="connected" size="md" shape="round" full-width selection-mode="multi-select">
+            <awc-icon-button variant="tonal" value="bold" icon="format_bold" aria-label="Bold"></awc-icon-button>
+            <awc-button variant="tonal" value="italic" icon="format_italic">${t(globals.locale, 'buttonGroup.italic')}</awc-button>
+            <awc-button variant="tonal" value="under" icon="format_underlined">${t(globals.locale, 'buttonGroup.underline')}</awc-button>
+            <awc-icon-button variant="tonal" value="strike" icon="format_strikethrough" aria-label="Strikethrough"></awc-icon-button>
+          </awc-button-group>
         </div>
       </div>
 
@@ -1363,17 +1363,17 @@ export const WidthAndFullWidth: Story = {
           to cap the group inside a wide layout (toolbar, page header).
         </p>
         <div class="ww-frame wide">
-          <md-button-group
+          <awc-button-group
             variant="connected"
             size="sm"
             shape="round"
             full-width
             style="--md-button-group-max-width: 480px;"
           >
-            <md-button variant="tonal" value="list" icon="view_list" selected>${t(globals.locale, 'buttonGroup.list')}</md-button>
-            <md-button variant="tonal" value="grid" icon="grid_view">${t(globals.locale, 'buttonGroup.grid')}</md-button>
-            <md-button variant="tonal" value="module" icon="view_module">${t(globals.locale, 'buttonGroup.module')}</md-button>
-          </md-button-group>
+            <awc-button variant="tonal" value="list" icon="view_list" selected>${t(globals.locale, 'buttonGroup.list')}</awc-button>
+            <awc-button variant="tonal" value="grid" icon="grid_view">${t(globals.locale, 'buttonGroup.grid')}</awc-button>
+            <awc-button variant="tonal" value="module" icon="view_module">${t(globals.locale, 'buttonGroup.module')}</awc-button>
+          </awc-button-group>
         </div>
       </div>
 
@@ -1386,15 +1386,15 @@ export const WidthAndFullWidth: Story = {
           intrinsic labels.
         </p>
         <div class="ww-frame wide">
-          <md-button-group
+          <awc-button-group
             variant="standard"
             size="sm"
             shape="round"
             style="--md-button-group-width: 360px;"
           >
-            <md-button variant="tonal" value="back" icon="arrow_back">${t(globals.locale, 'back')}</md-button>
-            <md-button variant="tonal" value="next" trailing-icon="arrow_forward">${t(globals.locale, 'next')}</md-button>
-          </md-button-group>
+            <awc-button variant="tonal" value="back" icon="arrow_back">${t(globals.locale, 'back')}</awc-button>
+            <awc-button variant="tonal" value="next" trailing-icon="arrow_forward">${t(globals.locale, 'next')}</awc-button>
+          </awc-button-group>
         </div>
       </div>
 
@@ -1407,11 +1407,11 @@ export const WidthAndFullWidth: Story = {
           spec touch-target on connected XS/SM.
         </p>
         <div class="ww-frame narrow">
-          <md-button-group variant="connected" size="sm" shape="round" full-width>
-            <md-button variant="tonal" value="a" icon="folder">${t(globals.locale, 'buttonGroup.documents')}</md-button>
-            <md-button variant="tonal" value="b" icon="image">${t(globals.locale, 'buttonGroup.images')}</md-button>
-            <md-button variant="tonal" value="c" icon="movie">${t(globals.locale, 'buttonGroup.videos')}</md-button>
-          </md-button-group>
+          <awc-button-group variant="connected" size="sm" shape="round" full-width>
+            <awc-button variant="tonal" value="a" icon="folder">${t(globals.locale, 'buttonGroup.documents')}</awc-button>
+            <awc-button variant="tonal" value="b" icon="image">${t(globals.locale, 'buttonGroup.images')}</awc-button>
+            <awc-button variant="tonal" value="c" icon="movie">${t(globals.locale, 'buttonGroup.videos')}</awc-button>
+          </awc-button-group>
         </div>
       </div>
 
@@ -1419,18 +1419,18 @@ export const WidthAndFullWidth: Story = {
         <h4 class="ww-h">6 · Side-by-side — auto vs. full-width</h4>
         <div class="ww-frame wide">
           <p style="font-weight:500;">Auto (default — content-sized)</p>
-          <md-button-group variant="connected" size="sm" shape="round">
-            <md-button variant="tonal" value="day">${t(globals.locale, 'buttonGroup.day')}</md-button>
-            <md-button variant="tonal" value="week" selected>${t(globals.locale, 'buttonGroup.week')}</md-button>
-            <md-button variant="tonal" value="month">${t(globals.locale, 'buttonGroup.month')}</md-button>
-          </md-button-group>
+          <awc-button-group variant="connected" size="sm" shape="round">
+            <awc-button variant="tonal" value="day">${t(globals.locale, 'buttonGroup.day')}</awc-button>
+            <awc-button variant="tonal" value="week" selected>${t(globals.locale, 'buttonGroup.week')}</awc-button>
+            <awc-button variant="tonal" value="month">${t(globals.locale, 'buttonGroup.month')}</awc-button>
+          </awc-button-group>
 
           <p style="font-weight:500; margin-block-start:16px;"><code>full-width</code></p>
-          <md-button-group variant="connected" size="sm" shape="round" full-width>
-            <md-button variant="tonal" value="day">${t(globals.locale, 'buttonGroup.day')}</md-button>
-            <md-button variant="tonal" value="week" selected>${t(globals.locale, 'buttonGroup.week')}</md-button>
-            <md-button variant="tonal" value="month">${t(globals.locale, 'buttonGroup.month')}</md-button>
-          </md-button-group>
+          <awc-button-group variant="connected" size="sm" shape="round" full-width>
+            <awc-button variant="tonal" value="day">${t(globals.locale, 'buttonGroup.day')}</awc-button>
+            <awc-button variant="tonal" value="week" selected>${t(globals.locale, 'buttonGroup.week')}</awc-button>
+            <awc-button variant="tonal" value="month">${t(globals.locale, 'buttonGroup.month')}</awc-button>
+          </awc-button-group>
         </div>
       </div>
 
@@ -1444,41 +1444,41 @@ export const WidthAndFullWidth: Story = {
         </p>
         <div class="ww-frame wide">
           <p style="font-weight:500;">56px (form-row alignment)</p>
-          <md-button-group
+          <awc-button-group
             variant="connected"
             size="sm"
             shape="round"
             style="--md-button-group-height: 56px;"
           >
-            <md-button variant="tonal" value="day">${t(globals.locale, 'buttonGroup.day')}</md-button>
-            <md-button variant="tonal" value="week" selected>${t(globals.locale, 'buttonGroup.week')}</md-button>
-            <md-button variant="tonal" value="month">${t(globals.locale, 'buttonGroup.month')}</md-button>
-          </md-button-group>
+            <awc-button variant="tonal" value="day">${t(globals.locale, 'buttonGroup.day')}</awc-button>
+            <awc-button variant="tonal" value="week" selected>${t(globals.locale, 'buttonGroup.week')}</awc-button>
+            <awc-button variant="tonal" value="month">${t(globals.locale, 'buttonGroup.month')}</awc-button>
+          </awc-button-group>
 
           <p style="font-weight:500; margin-block-start:16px;">72px (toolbar height)</p>
-          <md-button-group
+          <awc-button-group
             variant="connected"
             size="md"
             shape="round"
             style="--md-button-group-height: 72px;"
           >
-            <md-icon-button variant="tonal" value="bold" icon="format_bold" aria-label="Bold"></md-icon-button>
-            <md-icon-button variant="tonal" value="italic" icon="format_italic" aria-label="Italic" selected></md-icon-button>
-            <md-icon-button variant="tonal" value="under" icon="format_underlined" aria-label="Underline"></md-icon-button>
-          </md-button-group>
+            <awc-icon-button variant="tonal" value="bold" icon="format_bold" aria-label="Bold"></awc-icon-button>
+            <awc-icon-button variant="tonal" value="italic" icon="format_italic" aria-label="Italic" selected></awc-icon-button>
+            <awc-icon-button variant="tonal" value="under" icon="format_underlined" aria-label="Underline"></awc-icon-button>
+          </awc-button-group>
 
           <p style="font-weight:500; margin-block-start:16px;">120px (hero / banner)</p>
-          <md-button-group
+          <awc-button-group
             variant="connected"
             size="lg"
             shape="round"
             full-width
             style="--md-button-group-height: 120px; --md-button-group-max-width: 600px;"
           >
-            <md-button variant="filled" value="a" icon="rocket_launch">${t(globals.locale, 'buttonGroup.launch')}</md-button>
-            <md-button variant="tonal" value="b" icon="schedule">${t(globals.locale, 'buttonGroup.schedule')}</md-button>
-            <md-button variant="outlined" value="c" icon="bookmark">${t(globals.locale, 'save')}</md-button>
-          </md-button-group>
+            <awc-button variant="filled" value="a" icon="rocket_launch">${t(globals.locale, 'buttonGroup.launch')}</awc-button>
+            <awc-button variant="tonal" value="b" icon="schedule">${t(globals.locale, 'buttonGroup.schedule')}</awc-button>
+            <awc-button variant="outlined" value="c" icon="bookmark">${t(globals.locale, 'save')}</awc-button>
+          </awc-button-group>
         </div>
       </div>
 
@@ -1492,28 +1492,28 @@ export const WidthAndFullWidth: Story = {
         </p>
         <div class="ww-frame wide">
           <p style="font-weight:500;">Floor — at least 48px tall</p>
-          <md-button-group
+          <awc-button-group
             variant="standard"
             size="xs"
             shape="round"
             style="--md-button-group-min-height: 48px;"
           >
-            <md-button variant="tonal" value="a">${t(globals.locale, 'buttonGroup.compact')}</md-button>
-            <md-button variant="tonal" value="b" selected>${t(globals.locale, 'buttonGroup.active')}</md-button>
-            <md-button variant="tonal" value="c">${t(globals.locale, 'buttonGroup.compact')}</md-button>
-          </md-button-group>
+            <awc-button variant="tonal" value="a">${t(globals.locale, 'buttonGroup.compact')}</awc-button>
+            <awc-button variant="tonal" value="b" selected>${t(globals.locale, 'buttonGroup.active')}</awc-button>
+            <awc-button variant="tonal" value="c">${t(globals.locale, 'buttonGroup.compact')}</awc-button>
+          </awc-button-group>
 
           <p style="font-weight:500; margin-block-start:16px;">Ceiling — at most 40px tall</p>
-          <md-button-group
+          <awc-button-group
             variant="connected"
             size="lg"
             shape="round"
             style="--md-button-group-max-height: 40px;"
           >
-            <md-button variant="tonal" value="a">${t(globals.locale, 'buttonGroup.list')}</md-button>
-            <md-button variant="tonal" value="b" selected>${t(globals.locale, 'buttonGroup.grid')}</md-button>
-            <md-button variant="tonal" value="c">${t(globals.locale, 'buttonGroup.module')}</md-button>
-          </md-button-group>
+            <awc-button variant="tonal" value="a">${t(globals.locale, 'buttonGroup.list')}</awc-button>
+            <awc-button variant="tonal" value="b" selected>${t(globals.locale, 'buttonGroup.grid')}</awc-button>
+            <awc-button variant="tonal" value="c">${t(globals.locale, 'buttonGroup.module')}</awc-button>
+          </awc-button-group>
         </div>
       </div>
     </div>
@@ -1569,9 +1569,9 @@ export const Responsiveness: Story = {
 
       /* Container-query example for recipe 2: hide labels under 380px,
          turning labelled md-buttons into icon-only chips. */
-      .bg-resp-cq md-button .bg-resp-cq__label { display: inline; }
+      .bg-resp-cq awc-button .bg-resp-cq__label { display: inline; }
       @container (max-width: 380px) {
-        .bg-resp-cq md-button .bg-resp-cq__label { display: none; }
+        .bg-resp-cq awc-button .bg-resp-cq__label { display: none; }
       }
 
       /* Overflow scroller for recipe 3 */
@@ -1596,11 +1596,11 @@ export const Responsiveness: Story = {
             <div>
               <div class="bg-resp-vp__label">${vp.label}</div>
               <div class="bg-resp-vp" style="inline-size: ${vp.width}; max-inline-size: 100%;">
-                <md-button-group variant="connected" size="sm" shape="round" full-width>
-                  <md-button variant="tonal" value="day">${t(globals.locale, 'buttonGroup.day')}</md-button>
-                  <md-button variant="tonal" value="week" selected>${t(globals.locale, 'buttonGroup.week')}</md-button>
-                  <md-button variant="tonal" value="month">${t(globals.locale, 'buttonGroup.month')}</md-button>
-                </md-button-group>
+                <awc-button-group variant="connected" size="sm" shape="round" full-width>
+                  <awc-button variant="tonal" value="day">${t(globals.locale, 'buttonGroup.day')}</awc-button>
+                  <awc-button variant="tonal" value="week" selected>${t(globals.locale, 'buttonGroup.week')}</awc-button>
+                  <awc-button variant="tonal" value="month">${t(globals.locale, 'buttonGroup.month')}</awc-button>
+                </awc-button-group>
               </div>
             </div>
           `,
@@ -1623,20 +1623,20 @@ export const Responsiveness: Story = {
             <div>
               <div class="bg-resp-vp__label">${vp.label}</div>
               <div class="bg-resp-vp bg-resp-cq" style="inline-size: ${vp.width}; max-inline-size: 100%;">
-                <md-button-group variant="standard" size="md" shape="round">
-                  <md-button variant="tonal" icon="format_bold" aria-label="Bold">
+                <awc-button-group variant="standard" size="md" shape="round">
+                  <awc-button variant="tonal" icon="format_bold" aria-label="Bold">
                     <span class="bg-resp-cq__label">${t(globals.locale, 'buttonGroup.bold')}</span>
-                  </md-button>
-                  <md-button variant="tonal" icon="format_italic" aria-label="Italic">
+                  </awc-button>
+                  <awc-button variant="tonal" icon="format_italic" aria-label="Italic">
                     <span class="bg-resp-cq__label">${t(globals.locale, 'buttonGroup.italic')}</span>
-                  </md-button>
-                  <md-button variant="tonal" icon="format_underlined" aria-label="Underline">
+                  </awc-button>
+                  <awc-button variant="tonal" icon="format_underlined" aria-label="Underline">
                     <span class="bg-resp-cq__label">${t(globals.locale, 'buttonGroup.underline')}</span>
-                  </md-button>
-                  <md-button variant="tonal" icon="format_strikethrough" aria-label="Strikethrough">
+                  </awc-button>
+                  <awc-button variant="tonal" icon="format_strikethrough" aria-label="Strikethrough">
                     <span class="bg-resp-cq__label">${t(globals.locale, 'buttonGroup.strike')}</span>
-                  </md-button>
-                </md-button-group>
+                  </awc-button>
+                </awc-button-group>
               </div>
             </div>
           `,
@@ -1659,13 +1659,13 @@ export const Responsiveness: Story = {
             <div>
               <div class="bg-resp-vp__label">${vp.label}</div>
               <div class="bg-resp-vp bg-resp-scroll" style="inline-size: ${vp.width}; max-inline-size: 100%;">
-                <md-button-group variant="standard" size="sm" shape="round">
+                <awc-button-group variant="standard" size="sm" shape="round">
                   ${['All', 'Inbox', 'Drafts', 'Sent', 'Spam', 'Trash', 'Archive', 'Starred'].map(
                     (label, i) => html`
-                      <md-button variant="tonal" value=${label} ?selected=${i === 0}>${t(globals.locale, 'buttonGroup.' + label.toLowerCase())}</md-button>
+                      <awc-button variant="tonal" value=${label} ?selected=${i === 0}>${t(globals.locale, 'buttonGroup.' + label.toLowerCase())}</awc-button>
                     `,
                   )}
-                </md-button-group>
+                </awc-button-group>
               </div>
             </div>
           `,
@@ -1680,28 +1680,28 @@ export const Responsiveness: Story = {
         </p>
         <div class="bg-resp-vp bg-resp-live">
           <p style="margin: 0 0 8px; font-size: 12px; color: var(--md-sys-color-on-surface-variant, #49454F);">Default (content-sized)</p>
-          <md-button-group variant="connected" size="sm" shape="round">
-            <md-button variant="tonal" value="day">${t(globals.locale, 'buttonGroup.day')}</md-button>
-            <md-button variant="tonal" value="week" selected>${t(globals.locale, 'buttonGroup.week')}</md-button>
-            <md-button variant="tonal" value="month">${t(globals.locale, 'buttonGroup.month')}</md-button>
-          </md-button-group>
+          <awc-button-group variant="connected" size="sm" shape="round">
+            <awc-button variant="tonal" value="day">${t(globals.locale, 'buttonGroup.day')}</awc-button>
+            <awc-button variant="tonal" value="week" selected>${t(globals.locale, 'buttonGroup.week')}</awc-button>
+            <awc-button variant="tonal" value="month">${t(globals.locale, 'buttonGroup.month')}</awc-button>
+          </awc-button-group>
 
           <p style="margin: 16px 0 8px; font-size: 12px; color: var(--md-sys-color-on-surface-variant, #49454F);"><code>full-width</code></p>
-          <md-button-group variant="connected" size="sm" shape="round" full-width>
-            <md-button variant="tonal" value="day">${t(globals.locale, 'buttonGroup.day')}</md-button>
-            <md-button variant="tonal" value="week" selected>${t(globals.locale, 'buttonGroup.week')}</md-button>
-            <md-button variant="tonal" value="month">${t(globals.locale, 'buttonGroup.month')}</md-button>
-          </md-button-group>
+          <awc-button-group variant="connected" size="sm" shape="round" full-width>
+            <awc-button variant="tonal" value="day">${t(globals.locale, 'buttonGroup.day')}</awc-button>
+            <awc-button variant="tonal" value="week" selected>${t(globals.locale, 'buttonGroup.week')}</awc-button>
+            <awc-button variant="tonal" value="month">${t(globals.locale, 'buttonGroup.month')}</awc-button>
+          </awc-button-group>
 
           <p style="margin: 16px 0 8px; font-size: 12px; color: var(--md-sys-color-on-surface-variant, #49454F);">Overflow-scroll tab strip</p>
           <div style="overflow-x: auto;">
-            <md-button-group variant="standard" size="sm" shape="round">
+            <awc-button-group variant="standard" size="sm" shape="round">
               ${['All', 'Inbox', 'Drafts', 'Sent', 'Spam', 'Trash', 'Archive', 'Starred'].map(
                 (label, i) => html`
-                  <md-button variant="tonal" value=${label} ?selected=${i === 0}>${t(globals.locale, 'buttonGroup.' + label.toLowerCase())}</md-button>
+                  <awc-button variant="tonal" value=${label} ?selected=${i === 0}>${t(globals.locale, 'buttonGroup.' + label.toLowerCase())}</awc-button>
                 `,
               )}
-            </md-button-group>
+            </awc-button-group>
           </div>
         </div>
       </section>

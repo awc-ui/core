@@ -11,15 +11,15 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdMeter as MdMeterElement, defineCustomElement as defineMdMeter } from "@awc-ui/core/dist/components/md-meter.js";
+import { AwcMeter as AwcMeterElement, defineCustomElement as defineAwcMeter } from "@awc-ui/core/dist/components/awc-meter.js";
 
 export type MdMeterEvents = NonNullable<unknown>;
 
-export const MdMeter: StencilReactComponent<MdMeterElement, MdMeterEvents, Components.MdMeter> = /*@__PURE__*/ createComponent<MdMeterElement, MdMeterEvents, Components.MdMeter>({
-    tagName: 'md-meter',
-    elementClass: MdMeterElement,
+export const MdMeter: StencilReactComponent<AwcMeterElement, MdMeterEvents, Components.AwcMeter> = /*@__PURE__*/ createComponent<AwcMeterElement, MdMeterEvents, Components.AwcMeter>({
+    tagName: 'awc-meter',
+    elementClass: AwcMeterElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as MdMeterEvents,
-    defineCustomElement: defineMdMeter
+    defineCustomElement: defineAwcMeter
 });

@@ -15,17 +15,17 @@ import navTabApi from "../../../data/components/navigation-tab.json";
 
 **Top-level destinations on a compact screen.** A bottom bar of 3–5
 destinations. The bar owns the active index, the roving keyboard focus and the
-single active indicator across its [`md-navigation-tab`](/components/navigation-bar/#md-navigation-tab)
+single active indicator across its [`awc-navigation-tab`](/components/navigation-bar/#awc-navigation-tab)
 children — it does **not** route.
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 380px;">
-  <md-navigation-bar active-index="0" aria-label="Main">
-    <md-navigation-tab label="Home" icon="home" active-icon="home"></md-navigation-tab>
-    <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-    <md-navigation-tab label="Library" icon="library_music"></md-navigation-tab>
-    <md-navigation-tab label="Profile" icon="person" badge-value="3"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar active-index="0" aria-label="Main">
+    <awc-navigation-tab label="Home" icon="home" active-icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+    <awc-navigation-tab label="Library" icon="library_music"></awc-navigation-tab>
+    <awc-navigation-tab label="Profile" icon="person" badge-value="3"></awc-navigation-tab>
+  </awc-navigation-bar>
 </div>`}
   label="Live preview"
   storyId="navigation-navigation-bar--playground"
@@ -33,7 +33,7 @@ children — it does **not** route.
 
 ## Install
 
-<ComponentSetup tag="md-navigation-bar" example="" />
+<ComponentSetup tag="awc-navigation-bar" example="" />
 
 ## When to use
 
@@ -47,36 +47,36 @@ children — it does **not** route.
 
 | Situation | Use instead |
 |---|---|
-| Fewer than three destinations | [`md-tabs`](/components/tabs/) |
+| Fewer than three destinations | [`awc-tabs`](/components/tabs/) |
 | More than five destinations | A rail, a drawer, or a menu |
-| Desktop / large layouts | [`md-navigation-rail`](/components/navigation-rail/) or [`md-tabs`](/components/tabs/) |
-| Sibling views inside one screen | [`md-tabs`](/components/tabs/) |
-| Actions rather than destinations | [`md-toolbar`](/components/toolbar/) / [`md-button-group`](/components/button-group/) |
-| A linear flow | [`md-stepper`](/components/stepper/) |
-| Secondary navigation | [`md-tabs`](/components/tabs/) |
+| Desktop / large layouts | [`awc-navigation-rail`](/components/navigation-rail/) or [`awc-tabs`](/components/tabs/) |
+| Sibling views inside one screen | [`awc-tabs`](/components/tabs/) |
+| Actions rather than destinations | [`awc-toolbar`](/components/toolbar/) / [`awc-button-group`](/components/button-group/) |
+| A linear flow | [`awc-stepper`](/components/stepper/) |
+| Secondary navigation | [`awc-tabs`](/components/tabs/) |
 
 ## Destination count
 
 M3 caps the bar at **five** destinations and requires at least **three**. Two
-destinations belong in [`md-tabs`](/components/tabs/); six or more belong in a
+destinations belong in [`awc-tabs`](/components/tabs/); six or more belong in a
 rail or drawer.
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 340px;">
-  <md-navigation-bar active-index="0" aria-label="Three destinations">
-    <md-navigation-tab label="Home" icon="home"></md-navigation-tab>
-    <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-    <md-navigation-tab label="Profile" icon="person"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar active-index="0" aria-label="Three destinations">
+    <awc-navigation-tab label="Home" icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+    <awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab>
+  </awc-navigation-bar>
 </div>
 <div style="inline-size: 100%; max-inline-size: 400px;">
-  <md-navigation-bar active-index="0" aria-label="Five destinations">
-    <md-navigation-tab label="Home" icon="home"></md-navigation-tab>
-    <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-    <md-navigation-tab label="Library" icon="library_music"></md-navigation-tab>
-    <md-navigation-tab label="Inbox" icon="inbox"></md-navigation-tab>
-    <md-navigation-tab label="Profile" icon="person"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar active-index="0" aria-label="Five destinations">
+    <awc-navigation-tab label="Home" icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+    <awc-navigation-tab label="Library" icon="library_music"></awc-navigation-tab>
+    <awc-navigation-tab label="Inbox" icon="inbox"></awc-navigation-tab>
+    <awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab>
+  </awc-navigation-bar>
 </div>`}
   label="Three destinations (minimum) and five (maximum)"
   storyId="navigation-navigation-bar--three-destinations"
@@ -97,25 +97,25 @@ A child tab can override the bar with its own `label-behavior`.
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 340px;">
-  <md-navigation-bar label-behavior="always" active-index="0" aria-label="Labels always">
-    <md-navigation-tab label="Home" icon="home"></md-navigation-tab>
-    <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-    <md-navigation-tab label="Profile" icon="person"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar label-behavior="always" active-index="0" aria-label="Labels always">
+    <awc-navigation-tab label="Home" icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+    <awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab>
+  </awc-navigation-bar>
 </div>
 <div style="inline-size: 100%; max-inline-size: 340px;">
-  <md-navigation-bar label-behavior="selected" active-index="0" aria-label="Labels selected only">
-    <md-navigation-tab label="Home" icon="home"></md-navigation-tab>
-    <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-    <md-navigation-tab label="Profile" icon="person"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar label-behavior="selected" active-index="0" aria-label="Labels selected only">
+    <awc-navigation-tab label="Home" icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+    <awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab>
+  </awc-navigation-bar>
 </div>
 <div style="inline-size: 100%; max-inline-size: 340px;">
-  <md-navigation-bar label-behavior="none" active-index="0" aria-label="Icon only">
-    <md-navigation-tab label="Home" icon="home"></md-navigation-tab>
-    <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-    <md-navigation-tab label="Profile" icon="person"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar label-behavior="none" active-index="0" aria-label="Icon only">
+    <awc-navigation-tab label="Home" icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+    <awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab>
+  </awc-navigation-bar>
 </div>`}
   label="always (default) · selected · none"
   storyId="navigation-navigation-bar--label-behavior-always"
@@ -129,11 +129,11 @@ glyph, or a heavier weight when no filled variant exists. Pass both `icon` and
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 340px;">
-  <md-navigation-bar active-index="1" aria-label="Filled active icon">
-    <md-navigation-tab label="Home" icon="home" active-icon="home"></md-navigation-tab>
-    <md-navigation-tab label="Favorites" icon="favorite" active-icon="favorite"></md-navigation-tab>
-    <md-navigation-tab label="Settings" icon="settings" active-icon="settings"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar active-index="1" aria-label="Filled active icon">
+    <awc-navigation-tab label="Home" icon="home" active-icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="Favorites" icon="favorite" active-icon="favorite"></awc-navigation-tab>
+    <awc-navigation-tab label="Settings" icon="settings" active-icon="settings"></awc-navigation-tab>
+  </awc-navigation-bar>
 </div>`}
   label="Outlined when inactive, filled when active"
   storyId="navigation-navigation-bar--active-icon-filled"
@@ -159,16 +159,16 @@ glyph disappear.
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 420px;">
-  <md-navigation-bar active-index="0" aria-label="Slotted icons">
-    <md-navigation-tab label="Home">
+  <awc-navigation-bar active-index="0" aria-label="Slotted icons">
+    <awc-navigation-tab label="Home">
       <svg slot="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>
       <svg slot="active-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 3l9 8h-3v10h-5v-6h-2v6H6V11H3z"/></svg>
-    </md-navigation-tab>
-    <md-navigation-tab label="Starred">
+    </awc-navigation-tab>
+    <awc-navigation-tab label="Starred">
       <svg slot="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-    </md-navigation-tab>
-    <md-navigation-tab label="Profile" icon="person"></md-navigation-tab>
-  </md-navigation-bar>
+    </awc-navigation-tab>
+    <awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab>
+  </awc-navigation-bar>
 </div>`}
   label="Slotted inactive and active glyphs"
   storyId="navigation-navigation-bar--custom-icon-slots"
@@ -182,12 +182,12 @@ large pill; numeric values above `badge-max` (default `999`) collapse to
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 400px;">
-  <md-navigation-bar active-index="0" aria-label="Badges">
-    <md-navigation-tab label="Home" icon="home" active-icon="home"></md-navigation-tab>
-    <md-navigation-tab label="Messages" icon="chat" badge-value="3"></md-navigation-tab>
-    <md-navigation-tab label="Alerts" icon="notifications" badge></md-navigation-tab>
-    <md-navigation-tab label="Inbox" icon="inbox" badge-value="1500"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar active-index="0" aria-label="Badges">
+    <awc-navigation-tab label="Home" icon="home" active-icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="Messages" icon="chat" badge-value="3"></awc-navigation-tab>
+    <awc-navigation-tab label="Alerts" icon="notifications" badge></awc-navigation-tab>
+    <awc-navigation-tab label="Inbox" icon="inbox" badge-value="1500"></awc-navigation-tab>
+  </awc-navigation-bar>
 </div>`}
   label="Dot badge, count badge, and a value over badge-max"
   storyId="navigation-navigation-bar--with-badges"
@@ -201,12 +201,12 @@ destination and screen-reader users can discover it.
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 400px;">
-  <md-navigation-bar active-index="0" aria-label="States">
-    <md-navigation-tab label="Home" icon="home"></md-navigation-tab>
-    <md-navigation-tab label="Search" icon="search" disabled></md-navigation-tab>
-    <md-navigation-tab label="Library" icon="library_music" soft-disabled></md-navigation-tab>
-    <md-navigation-tab label="Profile" icon="person"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar active-index="0" aria-label="States">
+    <awc-navigation-tab label="Home" icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="Search" icon="search" disabled></awc-navigation-tab>
+    <awc-navigation-tab label="Library" icon="library_music" soft-disabled></awc-navigation-tab>
+    <awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab>
+  </awc-navigation-bar>
 </div>`}
   label="Enabled, disabled and soft-disabled destinations"
   storyId="navigation-navigation-bar--disabled-destination"
@@ -223,11 +223,11 @@ destructive: arrows then only preview, and `Enter` / `Space` commits.
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 340px;">
-  <md-navigation-bar manual-activation active-index="0" aria-label="Manual activation">
-    <md-navigation-tab label="Home" icon="home"></md-navigation-tab>
-    <md-navigation-tab label="Reports" icon="assessment"></md-navigation-tab>
-    <md-navigation-tab label="Sync" icon="sync"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar manual-activation active-index="0" aria-label="Manual activation">
+    <awc-navigation-tab label="Home" icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="Reports" icon="assessment"></awc-navigation-tab>
+    <awc-navigation-tab label="Sync" icon="sync"></awc-navigation-tab>
+  </awc-navigation-bar>
 </div>`}
   label="manual-activation — arrow to preview, Enter to commit"
   storyId="navigation-navigation-bar--manual-activation"
@@ -239,9 +239,9 @@ The bar does **not** position itself. Fix it to the bottom edge yourself, and
 pad the page so content isn't hidden behind it.
 
 ```html
-<md-navigation-bar style="position: fixed; inset-inline: 0; inset-block-end: 0;">
+<awc-navigation-bar style="position: fixed; inset-inline: 0; inset-block-end: 0;">
   …
-</md-navigation-bar>
+</awc-navigation-bar>
 ```
 
 <ComponentDemo
@@ -253,11 +253,11 @@ pad the page so content isn't hidden behind it.
     <p style="margin:0 0 12px;">Keep scrolling.</p>
     <p style="margin:0;">This last line clears the bar because of that padding.</p>
   </div>
-  <md-navigation-bar active-index="0" aria-label="Main" style="position:absolute; inset-inline:0; inset-block-end:0; --md-navigation-bar-container-elevation: var(--md-sys-elevation-2);">
-    <md-navigation-tab label="Home" icon="home" active-icon="home"></md-navigation-tab>
-    <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-    <md-navigation-tab label="Profile" icon="person"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar active-index="0" aria-label="Main" style="position:absolute; inset-inline:0; inset-block-end:0; --md-navigation-bar-container-elevation: var(--md-sys-elevation-2);">
+    <awc-navigation-tab label="Home" icon="home" active-icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+    <awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab>
+  </awc-navigation-bar>
 </div>`}
   label="Pinned to the bottom of a scrolling shell, with the content padded to clear it"
 />
@@ -294,7 +294,7 @@ child's `mdTabClick` instead.
 
 :::tip[`mdTabClick` only reaches a listener on the bar or the tab]
 The bar's own handler calls `stopPropagation()` on `mdTabClick`, so it never
-bubbles past `md-navigation-bar`. Bind it to the bar element itself and it still
+bubbles past `awc-navigation-bar`. Bind it to the bar element itself and it still
 fires — the bar stops the bubble, not the other listeners on the same target.
 
 That same handler sets `activeIndex` **synchronously**, and it runs first, so a
@@ -305,11 +305,11 @@ phase, where `activeIndex` still holds the pre-tap value.
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 420px;">
-  <md-navigation-bar id="nav-ev" active-index="0" aria-label="Event demo">
-    <md-navigation-tab label="Home" icon="home" active-icon="home"></md-navigation-tab>
-    <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-    <md-navigation-tab label="Messages" icon="chat" badge-value="3"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar id="nav-ev" active-index="0" aria-label="Event demo">
+    <awc-navigation-tab label="Home" icon="home" active-icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+    <awc-navigation-tab label="Messages" icon="chat" badge-value="3"></awc-navigation-tab>
+  </awc-navigation-bar>
 </div>
 <output id="nav-ev-log" style="display:block; margin-block-start:16px; min-block-size:3.2em; white-space:pre-line; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Tap a destination. Then tap the active one again — only mdTabClick fires.</output>`}
   script={`
@@ -335,11 +335,11 @@ phase, where `activeIndex` still holds the pre-tap value.
     });
   `}
   label="mdChange fires on a real change; mdTabClick fires on every tap"
-  htmlCode={`<md-navigation-bar id="nav" active-index="0" aria-label="Main">
-  <md-navigation-tab label="Home" icon="home" active-icon="home"></md-navigation-tab>
-  <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-  <md-navigation-tab label="Messages" icon="chat" badge-value="3"></md-navigation-tab>
-</md-navigation-bar>
+  htmlCode={`<awc-navigation-bar id="nav" active-index="0" aria-label="Main">
+  <awc-navigation-tab label="Home" icon="home" active-icon="home"></awc-navigation-tab>
+  <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+  <awc-navigation-tab label="Messages" icon="chat" badge-value="3"></awc-navigation-tab>
+</awc-navigation-bar>
 
 <script type="module">
   const nav = document.getElementById('nav');
@@ -384,15 +384,15 @@ export function BottomNav() {
 @Component({
   selector: 'app-bottom-nav',
   template: \`
-    <md-navigation-bar
+    <awc-navigation-bar
       [attr.active-index]="index"
       aria-label="Main"
       (mdChange)="onChange($event)"
     >
-      <md-navigation-tab label="Home" icon="home" active-icon="home"></md-navigation-tab>
-      <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-      <md-navigation-tab label="Messages" icon="chat" badge-value="3"></md-navigation-tab>
-    </md-navigation-bar>
+      <awc-navigation-tab label="Home" icon="home" active-icon="home"></awc-navigation-tab>
+      <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+      <awc-navigation-tab label="Messages" icon="chat" badge-value="3"></awc-navigation-tab>
+    </awc-navigation-bar>
   \`,
 })
 export class BottomNavComponent {
@@ -413,11 +413,11 @@ function onChange(e: CustomEvent) {
 </script>
 
 <template>
-  <md-navigation-bar :active-index="index" aria-label="Main" @mdChange="onChange">
-    <md-navigation-tab label="Home" icon="home" active-icon="home" />
-    <md-navigation-tab label="Search" icon="search" />
-    <md-navigation-tab label="Messages" icon="chat" badge-value="3" />
-  </md-navigation-bar>
+  <awc-navigation-bar :active-index="index" aria-label="Main" @mdChange="onChange">
+    <awc-navigation-tab label="Home" icon="home" active-icon="home" />
+    <awc-navigation-tab label="Search" icon="search" />
+    <awc-navigation-tab label="Messages" icon="chat" badge-value="3" />
+  </awc-navigation-bar>
 </template>`}
   svelte={`<script lang="ts">
   let index = 0;
@@ -427,11 +427,11 @@ function onChange(e: CustomEvent) {
   }
 </script>
 
-<md-navigation-bar active-index={index} aria-label="Main" on:mdChange={onChange}>
-  <md-navigation-tab label="Home" icon="home" active-icon="home" />
-  <md-navigation-tab label="Search" icon="search" />
-  <md-navigation-tab label="Messages" icon="chat" badge-value="3" />
-</md-navigation-bar>`}
+<awc-navigation-bar active-index={index} aria-label="Main" on:mdChange={onChange}>
+  <awc-navigation-tab label="Home" icon="home" active-icon="home" />
+  <awc-navigation-tab label="Search" icon="search" />
+  <awc-navigation-tab label="Messages" icon="chat" badge-value="3" />
+</awc-navigation-bar>`}
 />
 
 Routing is the step the markup cannot express: the bar reports the change, and
@@ -439,11 +439,11 @@ your router does the navigating. Keep the bar in sync the other way with
 `select(index)` when the router moves on its own.
 
 <TechnologyTabs
-  html={`<md-navigation-bar id="nav" active-index="0" aria-label="Main">
-  <md-navigation-tab label="Home" icon="home" active-icon="home"></md-navigation-tab>
-  <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-  <md-navigation-tab label="Profile" icon="person"></md-navigation-tab>
-</md-navigation-bar>
+  html={`<awc-navigation-bar id="nav" active-index="0" aria-label="Main">
+  <awc-navigation-tab label="Home" icon="home" active-icon="home"></awc-navigation-tab>
+  <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+  <awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab>
+</awc-navigation-bar>
 
 <script type="module">
   const routes = ['/', '/search', '/profile'];
@@ -484,11 +484,11 @@ const ROUTES = ['/', '/search', '/profile'];
 @Component({
   selector: 'app-bottom-nav',
   template: \`
-    <md-navigation-bar [attr.active-index]="index" aria-label="Main" (mdChange)="onChange($event)">
-      <md-navigation-tab label="Home" icon="home" active-icon="home"></md-navigation-tab>
-      <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-      <md-navigation-tab label="Profile" icon="person"></md-navigation-tab>
-    </md-navigation-bar>
+    <awc-navigation-bar [attr.active-index]="index" aria-label="Main" (mdChange)="onChange($event)">
+      <awc-navigation-tab label="Home" icon="home" active-icon="home"></awc-navigation-tab>
+      <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+      <awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab>
+    </awc-navigation-bar>
   \`,
 })
 export class BottomNavComponent {
@@ -515,11 +515,11 @@ function onChange(e: CustomEvent) {
 </script>
 
 <template>
-  <md-navigation-bar :active-index="index" aria-label="Main" @mdChange="onChange">
-    <md-navigation-tab label="Home" icon="home" active-icon="home" />
-    <md-navigation-tab label="Search" icon="search" />
-    <md-navigation-tab label="Profile" icon="person" />
-  </md-navigation-bar>
+  <awc-navigation-bar :active-index="index" aria-label="Main" @mdChange="onChange">
+    <awc-navigation-tab label="Home" icon="home" active-icon="home" />
+    <awc-navigation-tab label="Search" icon="search" />
+    <awc-navigation-tab label="Profile" icon="person" />
+  </awc-navigation-bar>
 </template>`}
   svelte={`<script lang="ts">
   import { goto } from '$app/navigation';
@@ -533,11 +533,11 @@ function onChange(e: CustomEvent) {
   }
 </script>
 
-<md-navigation-bar active-index={index} aria-label="Main" on:mdChange={onChange}>
-  <md-navigation-tab label="Home" icon="home" active-icon="home" />
-  <md-navigation-tab label="Search" icon="search" />
-  <md-navigation-tab label="Profile" icon="person" />
-</md-navigation-bar>`}
+<awc-navigation-bar active-index={index} aria-label="Main" on:mdChange={onChange}>
+  <awc-navigation-tab label="Home" icon="home" active-icon="home" />
+  <awc-navigation-tab label="Search" icon="search" />
+  <awc-navigation-tab label="Profile" icon="person" />
+</awc-navigation-bar>`}
 />
 
 ## API Reference
@@ -553,10 +553,10 @@ source of truth — the bar writes `active` onto the children itself, so setting
 ## The sub-components
 
 The bar is composed from one sub-component, documented here rather than on its
-own page: it means nothing outside `md-navigation-bar`, which owns the active
+own page: it means nothing outside `awc-navigation-bar`, which owns the active
 index and the indicator.
 
-### `md-navigation-tab`
+### `awc-navigation-tab`
 
 **One destination in the bar** — an icon, a label, an active indicator and an
 optional badge.
@@ -620,12 +620,12 @@ it — it simply refuses to activate.
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 420px;">
-  <md-navigation-bar active-index="1" aria-label="Main navigation">
-    <md-navigation-tab label="Home" icon="home" active-icon="home"></md-navigation-tab>
-    <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-    <md-navigation-tab label="Messages" icon="chat" badge-value="3"></md-navigation-tab>
-    <md-navigation-tab label="Settings" icon="settings" soft-disabled></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar active-index="1" aria-label="Main navigation">
+    <awc-navigation-tab label="Home" icon="home" active-icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+    <awc-navigation-tab label="Messages" icon="chat" badge-value="3"></awc-navigation-tab>
+    <awc-navigation-tab label="Settings" icon="settings" soft-disabled></awc-navigation-tab>
+  </awc-navigation-bar>
 </div>`}
   label="Tab in, then arrow across — one tab stop for the bar"
   storyId="navigation-navigation-bar--keyboard"
@@ -640,25 +640,25 @@ both directions. See [RTL](/behaviour/rtl/).
 
 ```html
 <div dir="rtl">
-  <md-navigation-bar active-index="0" aria-label="التنقل">…</md-navigation-bar>
+  <awc-navigation-bar active-index="0" aria-label="التنقل">…</awc-navigation-bar>
 </div>
 ```
 
 <ComponentDemo
   html={`<div style="display:grid;gap:20px;inline-size:100%;max-inline-size:420px;">
   <div dir="ltr">
-    <md-navigation-bar active-index="0" aria-label="Main">
-      <md-navigation-tab label="Home" icon="home" active-icon="home"></md-navigation-tab>
-      <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-      <md-navigation-tab label="Messages" icon="chat" badge-value="3"></md-navigation-tab>
-    </md-navigation-bar>
+    <awc-navigation-bar active-index="0" aria-label="Main">
+      <awc-navigation-tab label="Home" icon="home" active-icon="home"></awc-navigation-tab>
+      <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+      <awc-navigation-tab label="Messages" icon="chat" badge-value="3"></awc-navigation-tab>
+    </awc-navigation-bar>
   </div>
   <div dir="rtl">
-    <md-navigation-bar active-index="0" aria-label="التنقل">
-      <md-navigation-tab label="الرئيسية" icon="home" active-icon="home"></md-navigation-tab>
-      <md-navigation-tab label="بحث" icon="search"></md-navigation-tab>
-      <md-navigation-tab label="الرسائل" icon="chat" badge-value="3"></md-navigation-tab>
-    </md-navigation-bar>
+    <awc-navigation-bar active-index="0" aria-label="التنقل">
+      <awc-navigation-tab label="الرئيسية" icon="home" active-icon="home"></awc-navigation-tab>
+      <awc-navigation-tab label="بحث" icon="search"></awc-navigation-tab>
+      <awc-navigation-tab label="الرسائل" icon="chat" badge-value="3"></awc-navigation-tab>
+    </awc-navigation-bar>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl — note the badge side"
@@ -676,17 +676,17 @@ it. Both bars below are `active-index="0"`.
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;inline-size:100%;max-inline-size:480px;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">correct</span>
-  <md-navigation-bar dir="rtl" active-index="0" aria-label="DOM order">
-    <md-navigation-tab label="Home" icon="home" active-icon="home"></md-navigation-tab>
-    <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-    <md-navigation-tab label="Profile" icon="person"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar dir="rtl" active-index="0" aria-label="DOM order">
+    <awc-navigation-tab label="Home" icon="home" active-icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+    <awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab>
+  </awc-navigation-bar>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">wrong</span>
-  <md-navigation-bar dir="rtl" active-index="0" aria-label="Reversed children">
-    <md-navigation-tab label="Profile" icon="person"></md-navigation-tab>
-    <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-    <md-navigation-tab label="Home" icon="home" active-icon="home"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar dir="rtl" active-index="0" aria-label="Reversed children">
+    <awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab>
+    <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+    <awc-navigation-tab label="Home" icon="home" active-icon="home"></awc-navigation-tab>
+  </awc-navigation-bar>
 </div>`}
   label="Same active-index, reversed children — the wrong row selects Profile"
 />
@@ -701,15 +701,15 @@ deepest rungs trim the tab padding rather than the hit area.
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;inline-size:100%;max-inline-size:480px;">
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
-  <md-navigation-bar density="0" active-index="0" aria-label="d0"><md-navigation-tab label="Home" icon="home"></md-navigation-tab><md-navigation-tab label="Search" icon="search"></md-navigation-tab><md-navigation-tab label="Profile" icon="person"></md-navigation-tab></md-navigation-bar>
+  <awc-navigation-bar density="0" active-index="0" aria-label="d0"><awc-navigation-tab label="Home" icon="home"></awc-navigation-tab><awc-navigation-tab label="Search" icon="search"></awc-navigation-tab><awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab></awc-navigation-bar>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
-  <md-navigation-bar density="-1" active-index="0" aria-label="d1"><md-navigation-tab label="Home" icon="home"></md-navigation-tab><md-navigation-tab label="Search" icon="search"></md-navigation-tab><md-navigation-tab label="Profile" icon="person"></md-navigation-tab></md-navigation-bar>
+  <awc-navigation-bar density="-1" active-index="0" aria-label="d1"><awc-navigation-tab label="Home" icon="home"></awc-navigation-tab><awc-navigation-tab label="Search" icon="search"></awc-navigation-tab><awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab></awc-navigation-bar>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-  <md-navigation-bar density="-2" active-index="0" aria-label="d2"><md-navigation-tab label="Home" icon="home"></md-navigation-tab><md-navigation-tab label="Search" icon="search"></md-navigation-tab><md-navigation-tab label="Profile" icon="person"></md-navigation-tab></md-navigation-bar>
+  <awc-navigation-bar density="-2" active-index="0" aria-label="d2"><awc-navigation-tab label="Home" icon="home"></awc-navigation-tab><awc-navigation-tab label="Search" icon="search"></awc-navigation-tab><awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab></awc-navigation-bar>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
-  <md-navigation-bar density="-3" active-index="0" aria-label="d3"><md-navigation-tab label="Home" icon="home"></md-navigation-tab><md-navigation-tab label="Search" icon="search"></md-navigation-tab><md-navigation-tab label="Profile" icon="person"></md-navigation-tab></md-navigation-bar>
+  <awc-navigation-bar density="-3" active-index="0" aria-label="d3"><awc-navigation-tab label="Home" icon="home"></awc-navigation-tab><awc-navigation-tab label="Search" icon="search"></awc-navigation-tab><awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab></awc-navigation-bar>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <md-navigation-bar density="-4" active-index="0" aria-label="d4"><md-navigation-tab label="Home" icon="home"></md-navigation-tab><md-navigation-tab label="Search" icon="search"></md-navigation-tab><md-navigation-tab label="Profile" icon="person"></md-navigation-tab></md-navigation-bar>
+  <awc-navigation-bar density="-4" active-index="0" aria-label="d4"><awc-navigation-tab label="Home" icon="home"></awc-navigation-tab><awc-navigation-tab label="Search" icon="search"></awc-navigation-tab><awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab></awc-navigation-bar>
 </div>`}
   label="Density 0 through -4 — the bar shortens, the tabs tighten"
 />
@@ -730,16 +730,16 @@ bar. The wrapper below is `dir="rtl" data-density="-2"`; the second bar drops to
 
 <ComponentDemo
   html={`<div dir="rtl" data-density="-2" style="display:grid;gap:16px;inline-size:100%;max-inline-size:420px;">
-  <md-navigation-bar active-index="0" aria-label="Inherited -2">
-    <md-navigation-tab label="الرئيسية" icon="home" active-icon="home"></md-navigation-tab>
-    <md-navigation-tab label="بحث" icon="search"></md-navigation-tab>
-    <md-navigation-tab label="الرسائل" icon="chat" badge-value="3"></md-navigation-tab>
-  </md-navigation-bar>
-  <md-navigation-bar density="-4" active-index="0" aria-label="Local -4">
-    <md-navigation-tab label="الرئيسية" icon="home" active-icon="home"></md-navigation-tab>
-    <md-navigation-tab label="بحث" icon="search"></md-navigation-tab>
-    <md-navigation-tab label="الرسائل" icon="chat" badge-value="3"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar active-index="0" aria-label="Inherited -2">
+    <awc-navigation-tab label="الرئيسية" icon="home" active-icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="بحث" icon="search"></awc-navigation-tab>
+    <awc-navigation-tab label="الرسائل" icon="chat" badge-value="3"></awc-navigation-tab>
+  </awc-navigation-bar>
+  <awc-navigation-bar density="-4" active-index="0" aria-label="Local -4">
+    <awc-navigation-tab label="الرئيسية" icon="home" active-icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="بحث" icon="search"></awc-navigation-tab>
+    <awc-navigation-tab label="الرسائل" icon="chat" badge-value="3"></awc-navigation-tab>
+  </awc-navigation-bar>
 </div>`}
   label="dir=rtl with data-density=-2, and one bar overriding to -4"
 />
@@ -772,15 +772,15 @@ supported width.
 | `--md-navigation-bar-z-index` | Stacking order | `--md-sys-z-index-navigation` |
 
 Destination appearance is themed with the `--md-navigation-tab-*` properties —
-see [`md-navigation-tab`](/components/navigation-bar/#md-navigation-tab).
+see [`awc-navigation-tab`](/components/navigation-bar/#awc-navigation-tab).
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 360px;">
-  <md-navigation-bar active-index="0" aria-label="Themed" style="--md-navigation-bar-container-color: var(--md-sys-color-surface-container-highest); --md-navigation-bar-container-shape: 20px; --md-navigation-bar-divider-width: 1px; --md-navigation-bar-divider-color: var(--md-sys-color-outline-variant);">
-    <md-navigation-tab label="Home" icon="home" active-icon="home"></md-navigation-tab>
-    <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-    <md-navigation-tab label="Profile" icon="person"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar active-index="0" aria-label="Themed" style="--md-navigation-bar-container-color: var(--md-sys-color-surface-container-highest); --md-navigation-bar-container-shape: 20px; --md-navigation-bar-divider-width: 1px; --md-navigation-bar-divider-color: var(--md-sys-color-outline-variant);">
+    <awc-navigation-tab label="Home" icon="home" active-icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+    <awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab>
+  </awc-navigation-bar>
 </div>`}
   label="Themed instance"
   storyId="navigation-navigation-bar--custom-tokens"
@@ -791,12 +791,12 @@ custom properties follows the theme on its own:
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 420px;">
-  <md-navigation-bar active-index="1" aria-label="Untouched defaults">
-    <md-navigation-tab label="Home" icon="home" active-icon="home"></md-navigation-tab>
-    <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-    <md-navigation-tab label="Messages" icon="chat" badge-value="3"></md-navigation-tab>
-    <md-navigation-tab label="Profile" icon="person"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar active-index="1" aria-label="Untouched defaults">
+    <awc-navigation-tab label="Home" icon="home" active-icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+    <awc-navigation-tab label="Messages" icon="chat" badge-value="3"></awc-navigation-tab>
+    <awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab>
+  </awc-navigation-bar>
 </div>`}
   label="Untouched defaults — follows the page theme"
   storyId="navigation-navigation-bar--dark-theme"
@@ -823,23 +823,23 @@ type. Set the `--md-navigation-tab-*` properties on the bar and they cascade.
 
 <ComponentDemo
   html={`<div style="display:grid;gap:20px;inline-size:100%;max-inline-size:420px;">
-  <md-navigation-bar active-index="1" aria-label="Tonal indicator" style="--md-navigation-tab-active-indicator-color: var(--md-sys-color-tertiary-container); --md-navigation-tab-active-icon-color: var(--md-sys-color-on-tertiary-container); --md-navigation-tab-active-label-color: var(--md-sys-color-on-tertiary-container); --md-navigation-tab-active-indicator-shape: 8px;">
-    <md-navigation-tab label="Home" icon="home" active-icon="home"></md-navigation-tab>
-    <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-    <md-navigation-tab label="Profile" icon="person"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar active-index="1" aria-label="Tonal indicator" style="--md-navigation-tab-active-indicator-color: var(--md-sys-color-tertiary-container); --md-navigation-tab-active-icon-color: var(--md-sys-color-on-tertiary-container); --md-navigation-tab-active-label-color: var(--md-sys-color-on-tertiary-container); --md-navigation-tab-active-indicator-shape: 8px;">
+    <awc-navigation-tab label="Home" icon="home" active-icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+    <awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab>
+  </awc-navigation-bar>
 
-  <md-navigation-bar active-index="1" aria-label="Big glyphs" style="--md-navigation-tab-icon-size: 30px; --md-navigation-tab-active-indicator-width: 72px; --md-navigation-tab-label-font-weight: 700; --md-navigation-tab-label-font-size: 13px;">
-    <md-navigation-tab label="Home" icon="home" active-icon="home"></md-navigation-tab>
-    <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-    <md-navigation-tab label="Profile" icon="person"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar active-index="1" aria-label="Big glyphs" style="--md-navigation-tab-icon-size: 30px; --md-navigation-tab-active-indicator-width: 72px; --md-navigation-tab-label-font-weight: 700; --md-navigation-tab-label-font-size: 13px;">
+    <awc-navigation-tab label="Home" icon="home" active-icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+    <awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab>
+  </awc-navigation-bar>
 
-  <md-navigation-bar active-index="1" aria-label="Branded badge" style="--md-navigation-tab-badge-color: #7c4dff; --md-navigation-tab-badge-on-color: #ffffff; --md-navigation-tab-active-indicator-color: #ede7f6; --md-navigation-tab-active-icon-color: #311b92; --md-navigation-tab-active-label-color: #311b92;">
-    <md-navigation-tab label="Home" icon="home" active-icon="home"></md-navigation-tab>
-    <md-navigation-tab label="Messages" icon="chat" badge-value="12"></md-navigation-tab>
-    <md-navigation-tab label="Profile" icon="person"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar active-index="1" aria-label="Branded badge" style="--md-navigation-tab-badge-color: #7c4dff; --md-navigation-tab-badge-on-color: #ffffff; --md-navigation-tab-active-indicator-color: #ede7f6; --md-navigation-tab-active-icon-color: #311b92; --md-navigation-tab-active-label-color: #311b92;">
+    <awc-navigation-tab label="Home" icon="home" active-icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="Messages" icon="chat" badge-value="12"></awc-navigation-tab>
+    <awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab>
+  </awc-navigation-bar>
 </div>`}
   label="Indicator, glyph size, label type and badge — all set on the bar"
 />
@@ -850,28 +850,28 @@ The bar exposes one part; each destination exposes seven.
 
 | Part | On | Element |
 |---|---|---|
-| `container` | `md-navigation-bar` | The inner `tablist` row |
-| `container` | `md-navigation-tab` | The destination's own box |
-| `indicator` | `md-navigation-tab` | The active pill |
-| `icon-container` | `md-navigation-tab` | Wrapper holding glyph + badge |
-| `icon` | `md-navigation-tab` | The glyph |
-| `badge` | `md-navigation-tab` | The badge |
-| `label` | `md-navigation-tab` | The label text |
-| `state-layer` | `md-navigation-tab` | Hover / focus / press overlay |
+| `container` | `awc-navigation-bar` | The inner `tablist` row |
+| `container` | `awc-navigation-tab` | The destination's own box |
+| `indicator` | `awc-navigation-tab` | The active pill |
+| `icon-container` | `awc-navigation-tab` | Wrapper holding glyph + badge |
+| `icon` | `awc-navigation-tab` | The glyph |
+| `badge` | `awc-navigation-tab` | The badge |
+| `label` | `awc-navigation-tab` | The label text |
+| `state-layer` | `awc-navigation-tab` | Hover / focus / press overlay |
 
 <ComponentDemo
   html={`<style>
   .parts-nav::part(container) { padding-inline: 8px; }
-  .parts-nav md-navigation-tab::part(label) { text-transform: uppercase; letter-spacing: .08em; font-size: 10px; }
-  .parts-nav md-navigation-tab::part(indicator) { border-radius: 6px; }
-  .parts-nav md-navigation-tab::part(badge) { outline: 2px solid var(--md-sys-color-surface-container); }
+  .parts-nav awc-navigation-tab::part(label) { text-transform: uppercase; letter-spacing: .08em; font-size: 10px; }
+  .parts-nav awc-navigation-tab::part(indicator) { border-radius: 6px; }
+  .parts-nav awc-navigation-tab::part(badge) { outline: 2px solid var(--md-sys-color-surface-container); }
 </style>
 <div style="inline-size: 100%; max-inline-size: 420px;">
-  <md-navigation-bar class="parts-nav" active-index="1" aria-label="Styled parts">
-    <md-navigation-tab label="Home" icon="home" active-icon="home"></md-navigation-tab>
-    <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-    <md-navigation-tab label="Messages" icon="chat" badge-value="3"></md-navigation-tab>
-  </md-navigation-bar>
+  <awc-navigation-bar class="parts-nav" active-index="1" aria-label="Styled parts">
+    <awc-navigation-tab label="Home" icon="home" active-icon="home"></awc-navigation-tab>
+    <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+    <awc-navigation-tab label="Messages" icon="chat" badge-value="3"></awc-navigation-tab>
+  </awc-navigation-bar>
 </div>`}
   label="container, label, indicator and badge"
 />
@@ -880,11 +880,11 @@ The bar's own part is reachable from the page stylesheet; the destinations'
 parts are one level down, so select the tag first:
 
 ```css
-md-navigation-bar::part(container) {
+awc-navigation-bar::part(container) {
   padding-inline: 8px;
 }
 
-md-navigation-bar md-navigation-tab::part(indicator) {
+awc-navigation-bar awc-navigation-tab::part(indicator) {
   border-radius: 6px;
 }
 ```
@@ -892,13 +892,13 @@ md-navigation-bar md-navigation-tab::part(indicator) {
 
 ## Related
 
-[`md-navigation-tab`](/components/navigation-bar/#md-navigation-tab) ·
-[`md-navigation-rail`](/components/navigation-rail/) ·
-[`md-tabs`](/components/tabs/) ·
-[`md-app-bar`](/components/app-bar/) ·
-[`md-fab`](/components/fab/) ·
-[`md-badge`](/components/badge/)
+[`awc-navigation-tab`](/components/navigation-bar/#awc-navigation-tab) ·
+[`awc-navigation-rail`](/components/navigation-rail/) ·
+[`awc-tabs`](/components/tabs/) ·
+[`awc-app-bar`](/components/app-bar/) ·
+[`awc-fab`](/components/fab/) ·
+[`awc-badge`](/components/badge/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-navigation-bar" />
+<LLMContext tag="awc-navigation-bar" />

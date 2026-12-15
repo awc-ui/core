@@ -58,13 +58,13 @@ export function profileHeader(t, locale, summary, { action } = {}) {
         ? html`<div class="row">
             <span class="muted">${t('social.panel.topics')}</span>
             ${summary.topTopics.map(
-              (topic) => html`<md-chip${attrs({
+              (topic) => html`<awc-chip${attrs({
                 variant: 'assist',
                 appearance: 'outlined',
                 color: 'secondary',
                 icon: topic.icon,
                 label: t(topic.labelKey),
-              })}></md-chip>`,
+              })}></awc-chip>`,
             )}
           </div>`
         : null}`,

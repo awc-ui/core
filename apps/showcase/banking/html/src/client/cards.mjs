@@ -16,7 +16,7 @@
  * for that card has to be re-applied over it.
  *
  * FREEZE IS A SWITCH, BLOCK IS NOT. A blocked card is terminal: its controls
- * ship disabled and it offers no thaw. md-switch flips ITSELF before it emits
+ * ship disabled and it offers no thaw. awc-switch flips ITSELF before it emits
  * `mdChange`, so the element's own state is already right and only this has to
  * follow.
  */
@@ -104,7 +104,7 @@ export function enhanceCards(root = document) {
 
     /* The list: exactly one row is selected, and every row's chip and
        supporting text follow that card's own current state. */
-    for (const row of list.querySelectorAll('md-list-item[data-card]')) {
+    for (const row of list.querySelectorAll('awc-list-item[data-card]')) {
       const rowCard = byId.get(row.dataset.card);
       if (!rowCard) continue;
       const rowState = stateOf(rowCard);
@@ -113,7 +113,7 @@ export function enhanceCards(root = document) {
         'supporting-text',
         `${tr.t(rowCard.kindKey)} · ${tr.t(`banking.cardState.${rowState}`)}`,
       );
-      const chip = row.querySelector('md-chip');
+      const chip = row.querySelector('awc-chip');
       if (chip) {
         chip.setAttribute('label', tr.t(`banking.cardState.${rowState}`));
         chip.setAttribute('color', cardStateColor[rowState]);
@@ -123,7 +123,7 @@ export function enhanceCards(root = document) {
     /* The tile and the status chip beside it. */
     const tile = detailHost?.querySelector('.card-tile');
     if (tile) tile.setAttribute('data-state', current);
-    const statusChip = detailHost?.querySelector('[data-card-status] md-chip');
+    const statusChip = detailHost?.querySelector('[data-card-status] awc-chip');
     if (statusChip) {
       statusChip.setAttribute('label', tr.t(`banking.cardState.${current}`));
       statusChip.setAttribute('color', cardStateColor[current]);
@@ -141,13 +141,13 @@ export function enhanceCards(root = document) {
     /* The switches. A frozen card spends nothing, so its per-transaction
        controls are moot — disabling them says that, where leaving them live
        would imply they still did something. */
-    const freeze = controlsHost?.querySelector('md-switch[data-control="freeze"]');
+    const freeze = controlsHost?.querySelector('awc-switch[data-control="freeze"]');
     if (freeze) {
       freeze.selected = current === 'frozen';
       freeze.disabled = terminal;
     }
     for (const key of CONTROLS) {
-      const el = controlsHost?.querySelector(`md-switch[data-control="${key}"]`);
+      const el = controlsHost?.querySelector(`awc-switch[data-control="${key}"]`);
       if (!el) continue;
       el.selected = Boolean(controlOf(card, key));
       el.disabled = terminal || current === 'frozen';
@@ -163,7 +163,7 @@ export function enhanceCards(root = document) {
   /* ------------------------------------------------------------ the events */
 
   list.addEventListener('mdClick', (event) => {
-    const row = event.target?.closest?.('md-list-item');
+    const row = event.target?.closest?.('awc-list-item');
     const id = row?.dataset?.card;
     if (!id || id === state.selectedId) return;
     state.selectedId = id;

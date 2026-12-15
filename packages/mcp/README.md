@@ -1,5 +1,7 @@
 # AWC UI Core MCP server
 
+Use `awc-*` names such as `awc-button` and `awc-text-field` when looking up Core 2.0 elements. See the [migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/).
+
 `@awc-ui/mcp` gives AI assistants read-only access to Core's component catalog,
 exact API contracts, component manuals, and framework/theming guides. It uses
 the [official MCP SDK](https://ts.sdk.modelcontextprotocol.io/v2/) over stdio.
@@ -105,7 +107,7 @@ unreleased changes. Use the published package for a released Core version.
 | Tool | Purpose |
 | --- | --- |
 | `search_components` | Search tags, summaries and manual text; ranked results with `limit`, `offset` and `nextOffset`. Empty query lists components. |
-| `get_component` | Read `manual`, structured `api`, or `both` for an exact `md-*` tag. |
+| `get_component` | Read `manual`, structured `api`, or `both` for an exact `awc-*` tag. |
 | `list_guides` | Discover framework, SSR, build, token and accessibility guide IDs. |
 | `get_guide` | Read a guide by its advertised ID. |
 

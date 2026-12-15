@@ -147,7 +147,7 @@ private struct AWCSplitSurface:View {
         let surface=AWCSplitHalfLayout(m:m,trailing:style.trailing,stretch:!style.trailing && style.fullWidth){configuration.label}
             .foregroundStyle(ink)
             .background{shape.fill(fill)
-                .overlay{if !style.disabled{shape.fill(layer).opacity(opacity).animation(reduceMotion ? nil:.timingCurve(0.2,0,0,1,duration:0.1),value:opacity).awcInspect(nodeID:style.id,part:part+"-state-layer",parentPart:part,name:"md-split-button ::part(\(part)-state-layer)").padding(m.border)}}
+                .overlay{if !style.disabled{shape.fill(layer).opacity(opacity).animation(reduceMotion ? nil:.timingCurve(0.2,0,0,1,duration:0.1),value:opacity).awcInspect(nodeID:style.id,part:part+"-state-layer",parentPart:part,name:"awc-split-button ::part(\(part)-state-layer)").padding(m.border)}}
                 .overlay{if style.ripple{AWCNativeButtonRipple(pressed:pressed && !style.disabled,nativePressed:style.nativePressed && !style.disabled,nativeActivation:style.activation,color:layer,origin:origin).opacity(style.disabled ? 0:1)}}}
             .clipShape(shape).contentShape(shape)
             .overlay{if m.border>0{shape.strokeBorder(outline,lineWidth:m.border)}}
@@ -162,7 +162,7 @@ private struct AWCSplitSurface:View {
             .background{GeometryReader{g in Color.clear.onChange(of:g.frame(in:.named("awc-native-preview")),initial:true){_,value in frame=value}}}
             .awcObservePointerOrigin(enabled:pointer == nil){origin,down in localOrigin=origin;localDown=down}
             .onHover{hovered=$0}.onChange(of:pressed){_,value in if value{style.pointerPressed()}}
-            .awcInspect(nodeID:style.id,part:part,name:"md-split-button ::part(\(part))"){_ in inspection}
+            .awcInspect(nodeID:style.id,part:part,name:"awc-split-button ::part(\(part))"){_ in inspection}
     }
 }
 private struct AWCSplitShadowClip:ViewModifier {
@@ -187,7 +187,7 @@ extension AWCNativeView {
             }.environment(\.layoutDirection,rtl ? .rightToLeft:.leftToRight)
                 .accessibilityElement(children:.contain)
                 .awcReportSplitButtonChecked(id:node.id,value:checked)
-                .awcInspect(nodeID:node.id,name:"md-split-button"){_ in ["padding":[0,0,0,0],"border":[0,0,0,0],"margin":[0,0,0,0],"gap":["row":0,"column":2],"display":"SwiftUI split control","direction":.string(rtl ? "rtl":"ltr")]}
+                .awcInspect(nodeID:node.id,name:"awc-split-button"){_ in ["padding":[0,0,0,0],"border":[0,0,0,0],"margin":[0,0,0,0],"gap":["row":0,"column":2],"display":"SwiftUI split control","direction":.string(rtl ? "rtl":"ltr")]}
         }
     }
     private func splitHalf(trailing:Bool,metrics m:AWCNativeSplitMetrics,checked:Bool)->some View {
@@ -207,11 +207,11 @@ extension AWCNativeView {
                 AWCMaterialSymbol(s("trailingIcon","keyboard_arrow_down"),size:m.trailingIcon)
                     .rotationEffect(.degrees(checked ? 180:0))
                     .modifier(AWCSplitRotationAnimation(checked:checked))
-                    .awcInspect(nodeID:node.id,part:"trailing-icon",parentPart:"trailing",name:"md-split-button ::part(trailing-icon)")
+                    .awcInspect(nodeID:node.id,part:"trailing-icon",parentPart:"trailing",name:"awc-split-button ::part(trailing-icon)")
             }else{
                 AWCSplitContentLayout(gap:m.gap,truncate:b("fullWidth")){
-                    if !s("icon").isEmpty{AWCMaterialSymbol(s("icon"),size:m.icon).modifier(AWCSplitIconColor(color:splitButtonAppearance.iconColor,disabled:disabled)).awcInspect(nodeID:node.id,part:"icon",parentPart:"leading",name:"md-split-button ::part(icon)")}
-                    if !s("label").isEmpty{Text(awcCollapsedInlineText(s("label"))).lineLimit(1).truncationMode(.tail).frame(height:m.line).layoutValue(key:AWCSplitLabelKey.self,value:true).awcInspect(nodeID:node.id,part:"label",parentPart:"leading",name:"md-split-button ::part(label)")}
+                    if !s("icon").isEmpty{AWCMaterialSymbol(s("icon"),size:m.icon).modifier(AWCSplitIconColor(color:splitButtonAppearance.iconColor,disabled:disabled)).awcInspect(nodeID:node.id,part:"icon",parentPart:"leading",name:"awc-split-button ::part(icon)")}
+                    if !s("label").isEmpty{Text(awcCollapsedInlineText(s("label"))).lineLimit(1).truncationMode(.tail).frame(height:m.line).layoutValue(key:AWCSplitLabelKey.self,value:true).awcInspect(nodeID:node.id,part:"label",parentPart:"leading",name:"awc-split-button ::part(label)")}
                     // Web flex layout makes no item of an empty or whitespace-only text node (R1-11): no phantom gap.
                     ForEach(node.children(inSlot:nil).filter{ !["#text","#slot-text"].contains($0.tag) || !awcCollapsedInlineText($0.authoredTextContent).trimmingCharacters(in:.whitespacesAndNewlines).isEmpty }){item in
                         Group{if ["#text","#slot-text"].contains(item.tag){Text(awcCollapsedInlineText(item.authoredTextContent)).lineLimit(1).fixedSize().frame(height:m.line)}else{child(item)}}

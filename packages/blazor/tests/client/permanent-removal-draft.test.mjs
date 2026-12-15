@@ -39,7 +39,7 @@ async function fixture(t) {
     set value(value) { this.shadowRoot.firstElementChild.value = value ?? ""; }
   }
 
-  window.customElements.define("md-text-field", TextField);
+  window.customElements.define("awc-text-field", TextField);
   const ownership = installOwnership(window, "initializer");
   const library = createLibrary({
     scope: window,
@@ -52,11 +52,11 @@ async function fixture(t) {
     form.setAttribute("name", formName);
     const shell = document.createElement("awc-shell");
     shell.setAttribute("data-awc-id", identity);
-    shell.setAttribute("data-awc-kind", "md-text-field");
+    shell.setAttribute("data-awc-kind", "awc-text-field");
     shell.setAttribute("data-awc-mode", "shell");
     shell.setAttribute("data-awc-draft-claim", claim);
     if (recoveryScope) shell.setAttribute("data-awc-draft-key", recoveryScope);
-    const host = document.createElement("md-text-field");
+    const host = document.createElement("awc-text-field");
     host.shadowRoot.firstElementChild.type = editorType;
     shell.append(host);
     form.append(shell);

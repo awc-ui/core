@@ -5,9 +5,9 @@
 </script>
 
 {#if person.verified}
-  <md-tooltip text={$t('community.verified')}>
+  <awc-tooltip text={$t('community.verified')}>
     <span class="verified material-symbols-outlined" role="img" aria-label={$t('community.verified')}
       >verified</span
     >
-  </md-tooltip>
+  </awc-tooltip>
 {/if}

@@ -25,7 +25,7 @@ const checks = [
   ['baseline-form', async page => {
     await page.getByRole('textbox', { name: 'Delivery name', exact: true }).fill('Packed');
     await page.getByRole('checkbox', { name: 'Delivery accepted', exact: true }).click();
-    await page.locator('md-select').getByRole('textbox').press('Enter');
+    await page.locator('awc-select').getByRole('textbox').press('Enter');
     await page.getByRole('option', { name: 'East', exact: true }).click();
     await expect(output(page, 'baseline-model')).toHaveText('Packed|True|east');
     await click(page, 'Save delivery');
@@ -34,7 +34,7 @@ const checks = [
     await expect(output(page, 'baseline-model')).toHaveText('Initial|False|west');
     await expect(page.getByRole('textbox', { name: 'Delivery name', exact: true })).toHaveValue('Initial');
     await expect(page.getByRole('checkbox', { name: 'Delivery accepted', exact: true })).not.toBeChecked();
-    await expect(page.locator('md-select')).toHaveJSProperty('value', 'west');
+    await expect(page.locator('awc-select')).toHaveJSProperty('value', 'west');
   }],
   ['actions', async page => {
     await click(page, 'Create delivery');
@@ -79,7 +79,7 @@ const checks = [
   }],
   ['overlays', async page => {
     await page.getByRole('button', { name: 'Open delivery dialog', exact: true }).press('Enter');
-    const surface = page.locator('md-dialog [part=container]');
+    const surface = page.locator('awc-dialog [part=container]');
     await expect(page.getByRole('alertdialog', { name: 'Delivery dialog', exact: true })).toBeVisible();
     await expect(surface).toHaveCSS('opacity', '1');
     await expect(output(page, 'dialog-model')).toHaveText('True');
@@ -88,7 +88,7 @@ const checks = [
     await expect(output(page, 'dialog-closed')).toHaveText('1');
     // Core retains its closed surface for transitions; opacity and inertness
     // express closure, whereas Playwright's visibility ignores opacity.
-    await expect(page.locator('md-dialog')).toHaveJSProperty('open', false);
+    await expect(page.locator('awc-dialog')).toHaveJSProperty('open', false);
     await expect(surface).toHaveCSS('opacity', '0');
     await expect(surface).toHaveCSS('pointer-events', 'none');
     await expect(surface).toHaveAttribute('inert', '');
@@ -114,11 +114,11 @@ const checks = [
   ['tables', async page => {
     await click(page, 'Delivery project');
     await expect(output(page, 'table-model')).toHaveText('Ascending');
-    await expect(page.locator('md-table-body > md-table-row').first()).toHaveAttribute('data-awc-child-key', 'Alpha');
+    await expect(page.locator('awc-table-body > awc-table-row').first()).toHaveAttribute('data-awc-child-key', 'Alpha');
     await expect(page.getByRole('columnheader', { name: 'Delivery project sorted ascending', exact: true })).toHaveAttribute('aria-sort', 'ascending');
   }],
   ['charts', async page => {
-    const canvas = page.locator('md-sparkline [part=canvas] canvas');
+    const canvas = page.locator('awc-sparkline [part=canvas] canvas');
     await canvas.scrollIntoViewIfNeeded();
     const box = await canvas.boundingBox();
     expect(box).toBeTruthy();
@@ -254,9 +254,9 @@ async function prerenderThenAttach(page, name, result) {
       for (const [index, host] of (await hosts.all()).entries()) {
         // Supported buttons also contain placeholders. Only the Submit fixture
         // identified by the HTTP inspection may use its Browser-only readout.
-        const submitReadout = tag === 'md-button' && initialRoots[index]?.markup === 'baseline-submit-readout';
+        const submitReadout = tag === 'awc-button' && initialRoots[index]?.markup === 'baseline-submit-readout';
         if (submitReadout) {
-          const readout = host.locator(':scope > [data-awc-browser-placeholder="md-button"]');
+          const readout = host.locator(':scope > [data-awc-browser-placeholder="awc-button"]');
           await expect(readout).toHaveCount(1);
           await expect(readout).toHaveText('Save delivery');
           await expect(host).toHaveAttribute('data-awc-browser-pending', '');
@@ -265,7 +265,7 @@ async function prerenderThenAttach(page, name, result) {
         } else {
           expect(await host.evaluate(node => Boolean(node.shadowRoot?.children.length)), `${tag}: DSD was not adopted`).toBe(true);
         }
-        if (tag === 'md-status-dot') {
+        if (tag === 'awc-status-dot') {
           await expect(host).toHaveAttribute('role', 'img');
           await expect(host).toHaveAttribute('aria-label', 'Delivery service online');
           await expect.poll(() => host.evaluate(node => getComputedStyle(node).backgroundColor)).not.toMatch(/^(transparent|rgba\(0, 0, 0, 0\))$/);
@@ -277,7 +277,7 @@ async function prerenderThenAttach(page, name, result) {
         }
       }
     }
-    await expect(page.locator('awc-shell > md-text-field input')).toHaveValue('Initial');
+    await expect(page.locator('awc-shell > awc-text-field input')).toHaveValue('Initial');
     result.initialHtml.geometry = await shells.evaluateAll(nodes => nodes.map(shell => {
       const host = Array.from(shell.children).find(child => child.localName === shell.getAttribute('data-awc-kind'));
       const rect = host.getBoundingClientRect();

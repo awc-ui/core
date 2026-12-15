@@ -24,15 +24,15 @@
  * holdings row cannot compress without becoming unreadable, so scrolling is the
  * honest behaviour.
  *
- * WHERE THESE GO. `column-template` and `min-width` are `md-table` props. The
- * toolbar and the pagination do NOT go inside the table — `md-table-container`
- * wraps `md-table` and carries them in its `top` and `bottom` slots.
+ * WHERE THESE GO. `column-template` and `min-width` are `awc-table` props. The
+ * toolbar and the pagination do NOT go inside the table — `awc-table-container`
+ * wraps `awc-table` and carries them in its `top` and `bottom` slots.
  */
 
 export interface TableLayout {
-  /** `column-template` for `md-table`. */
+  /** `column-template` for `awc-table`. */
   columns: string;
-  /** `min-width` for `md-table` — where horizontal scrolling starts. */
+  /** `min-width` for `awc-table` — where horizontal scrolling starts. */
   minWidth: string;
 }
 

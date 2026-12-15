@@ -15,7 +15,7 @@ const trafficData = (locale?: string) => [
 
 const meta: Meta = {
   title: 'Charts/Pie Chart',
-  component: 'md-pie-chart',
+  component: 'awc-pie-chart',
   tags: ['autodocs'],
   // IN visual regression, on the same 0.02% tolerance as every other chart.
   //
@@ -105,7 +105,7 @@ type PieChartEl = HTMLElement & {
  * work, so `getInstance()` resolving is not on its own proof that a pointer
  * event will land.
  */
-const getChart = async (canvasElement: HTMLElement, selector = 'md-pie-chart'): Promise<PieChartEl> => {
+const getChart = async (canvasElement: HTMLElement, selector = 'awc-pie-chart'): Promise<PieChartEl> => {
   const el = canvasElement.querySelector(selector) as PieChartEl;
   await waitFor(() => expect(el.classList.contains('hydrated')).toBe(true));
   await waitFor(async () => expect(await el.getInstance()).not.toBeNull());
@@ -194,7 +194,7 @@ const reachAt = (chart: PieChartEl, midDeg: number): number => bandAt(chart, mid
 export const Playground: Story = {
   render: (args, { globals }) => html`
     <div style="width: 480px;">
-      <md-pie-chart locale=${globals.locale}
+      <awc-pie-chart locale=${globals.locale}
         label=${args.label ?? t(globals.locale, 'pieChart.traffic')}
         subtitle=${args.subtitle ?? ''}
         title-align=${args.titleAlign}
@@ -218,7 +218,7 @@ export const Playground: Story = {
         ?no-animation=${args.noAnimation}
         ?loading=${args.loading}
         ?show-labels=${args.showLabels}
-      ></md-pie-chart>
+      ></awc-pie-chart>
     </div>
   `,
   play: async ({ canvasElement, step }) => {
@@ -311,7 +311,7 @@ export const Playground: Story = {
 export const Pie: Story = {
   render: (_args, { globals }) => html`
     <div style="width: 360px;">
-      <md-pie-chart locale=${globals.locale} .data=${trafficData(globals.locale)} legend="bottom"></md-pie-chart>
+      <awc-pie-chart locale=${globals.locale} .data=${trafficData(globals.locale)} legend="bottom"></awc-pie-chart>
     </div>
   `,
   play: chartPlay(),
@@ -320,12 +320,12 @@ export const Pie: Story = {
 export const Donut: Story = {
   render: (_args, { globals }) => html`
     <div style="width: 360px;">
-      <md-pie-chart locale=${globals.locale} inner-radius="60%" .data=${trafficData(globals.locale)} legend="bottom">
+      <awc-pie-chart locale=${globals.locale} inner-radius="60%" .data=${trafficData(globals.locale)} legend="bottom">
         <div slot="center">
           <div style="font-size: 28px; font-weight: 600; line-height: 1;">${trafficData(globals.locale).reduce((a, d) => a + d.value, 0).toLocaleString()}</div>
           <div style="font-size: 12px; opacity: 0.7;">${t(globals.locale, 'pieChart.visitors')}</div>
         </div>
-      </md-pie-chart>
+      </awc-pie-chart>
     </div>
   `,
   play: chartPlay(),
@@ -334,7 +334,7 @@ export const Donut: Story = {
 export const SemiCircle: Story = {
   render: (_args, { globals }) => html`
     <div style="width: 360px;">
-      <md-pie-chart locale=${globals.locale}
+      <awc-pie-chart locale=${globals.locale}
         inner-radius="60%"
         outer-radius="95%"
         start-angle="180"
@@ -351,7 +351,7 @@ export const SemiCircle: Story = {
           <div style="font-size: 32px; font-weight: 600; line-height: 1;">68%</div>
           <div style="font-size: 12px; opacity: 0.7;">${t(globals.locale, 'pieChart.storageUsed')}</div>
         </div>
-      </md-pie-chart>
+      </awc-pie-chart>
     </div>
   `,
   play: chartPlay(),
@@ -360,7 +360,7 @@ export const SemiCircle: Story = {
 export const Exploded: Story = {
   render: (_args, { globals }) => html`
     <div style="width: 360px;">
-      <md-pie-chart locale=${globals.locale}
+      <awc-pie-chart locale=${globals.locale}
         .data=${[
           { label: t(globals.locale, 'pieChart.direct'), value: 320, selected: true },
           { label: t(globals.locale, 'pieChart.organicSearch'), value: 240 },
@@ -369,7 +369,7 @@ export const Exploded: Story = {
           { label: t(globals.locale, 'pieChart.email'), value: 80 },
         ]}
         padding-angle="2"
-      ></md-pie-chart>
+      ></awc-pie-chart>
     </div>
   `,
   play: chartPlay(),
@@ -382,7 +382,7 @@ export const PaddingAngles: Story = {
         (padding) => html`
           <div>
             <p style="margin: 0 0 4px; font-size: 12px; opacity: 0.7;">paddingAngle=${padding}</p>
-            <md-pie-chart locale=${globals.locale} inner-radius="50%" padding-angle=${padding} .data=${trafficData(globals.locale)} legend="none"></md-pie-chart>
+            <awc-pie-chart locale=${globals.locale} inner-radius="50%" padding-angle=${padding} .data=${trafficData(globals.locale)} legend="none"></awc-pie-chart>
           </div>
         `,
       )}
@@ -394,7 +394,7 @@ export const PaddingAngles: Story = {
 export const CustomColors: Story = {
   render: (_args, { globals }) => html`
     <div style="width: 360px;">
-      <md-pie-chart locale=${globals.locale}
+      <awc-pie-chart locale=${globals.locale}
         .data=${[
           { label: t(globals.locale, 'pieChart.success'), value: 60, color: '#43a047' },
           { label: t(globals.locale, 'pieChart.warning'), value: 25, color: '#fb8c00' },
@@ -402,7 +402,7 @@ export const CustomColors: Story = {
         ]}
         inner-radius="50%"
         legend="bottom"
-      ></md-pie-chart>
+      ></awc-pie-chart>
     </div>
   `,
   play: chartPlay(),
@@ -414,7 +414,7 @@ export const DarkTheme: Story = {
       data-theme="dark"
       style="background: var(--md-sys-color-surface); padding: 16px; border-radius: 16px; width: 360px;"
     >
-      <md-pie-chart locale=${globals.locale} .data=${trafficData(globals.locale)} inner-radius="55%" legend="bottom"></md-pie-chart>
+      <awc-pie-chart locale=${globals.locale} .data=${trafficData(globals.locale)} inner-radius="55%" legend="bottom"></awc-pie-chart>
     </div>
   `,
   play: chartPlay(),
@@ -430,12 +430,12 @@ export const CustomCSS: Story = {
       }
     </style>
     <div style="width: 360px;">
-      <md-pie-chart locale=${globals.locale} class="surface-card" .data=${trafficData(globals.locale)} inner-radius="50%" legend="bottom">
+      <awc-pie-chart locale=${globals.locale} class="surface-card" .data=${trafficData(globals.locale)} inner-radius="50%" legend="bottom">
         <div slot="center">
           <div style="font-size: 24px; font-weight: 600; line-height: 1;">${trafficData(globals.locale).reduce((a, d) => a + d.value, 0)}</div>
           <div style="font-size: 12px; opacity: 0.7;">${t(globals.locale, 'pieChart.visitorsLc')}</div>
         </div>
-      </md-pie-chart>
+      </awc-pie-chart>
     </div>
   `,
   play: chartPlay(),
@@ -547,7 +547,7 @@ export const DonutRace: Story = {
       </style>
       <div style="max-width: 560px;">
         <div style="display:flex; align-items:center; gap:16px; margin-bottom:12px;">
-          <md-icon-button
+          <awc-icon-button
             class="nuke-play"
             variant="filled"
             shape="round"
@@ -557,8 +557,8 @@ export const DonutRace: Story = {
               btnEl = el as typeof btnEl;
             })}
             @click=${() => (raf ? stop() : play())}
-          ></md-icon-button>
-          <md-slider
+          ></awc-icon-button>
+          <awc-slider
             min=${FIRST_YEAR}
             max=${LAST_YEAR}
             step="0.1"
@@ -580,9 +580,9 @@ export const DonutRace: Story = {
               progress = (e as CustomEvent<{ value: number }>).detail.value;
               apply();
             }}
-          ></md-slider>
+          ></awc-slider>
         </div>
-        <md-pie-chart
+        <awc-pie-chart
           style="height: 440px;"
           locale=${globals.locale}
           label=${t(globals.locale, 'pieChart.nuclearRace')}
@@ -618,7 +618,7 @@ export const DonutRace: Story = {
               >
             </div>
           </div>
-        </md-pie-chart>
+        </awc-pie-chart>
       </div>
     `;
   },
@@ -627,7 +627,7 @@ export const DonutRace: Story = {
       const chart = charts[0] as typeof charts[0] & { data: { value: number }[] };
       const centre = canvasElement.querySelector('[slot="center"]') as HTMLElement;
       const before = chart.data.map((d) => d.value).join(',');
-      const play = canvasElement.querySelector('md-button, md-icon-button') as HTMLElement | null;
+      const play = canvasElement.querySelector('awc-button, awc-icon-button') as HTMLElement | null;
       play?.click();
       // A race replaces `data` every frame — the one story where the chart is
       // re-fed continuously rather than configured once.
@@ -759,7 +759,7 @@ const BROWSER_SHARE = [
 export const NestedRings: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 620px;">
-      <md-pie-chart
+      <awc-pie-chart
         style="height: 520px;"
         locale=${globals.locale}
         label=${t(globals.locale, 'pieChart.browserShare')}
@@ -770,7 +770,7 @@ export const NestedRings: Story = {
         legend="none"
         .data=${trAll(BROWSER_SHARE, globals.locale)}
         .valueFormatter=${(v: number) => `${v.toLocaleString(globals.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`}
-      ></md-pie-chart>
+      ></awc-pie-chart>
     </div>
   `,
   play: chartPlay({
@@ -810,7 +810,7 @@ export const NestedRings: Story = {
 export const Monochrome: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 520px;">
-      <md-pie-chart
+      <awc-pie-chart
         style="height: 420px;"
         locale=${globals.locale}
         label=${t(globals.locale, 'pieChart.monochrome')}
@@ -820,7 +820,7 @@ export const Monochrome: Story = {
         legend="bottom"
         .data=${trAll(BROWSER_SHARE.map(({ label, value }) => ({ label, value })), globals.locale)}
         .valueFormatter=${(v: number) => `${v.toLocaleString(globals.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`}
-      ></md-pie-chart>
+      ></awc-pie-chart>
     </div>
   `,
   play: chartPlay(),
@@ -890,7 +890,7 @@ export const Drilldown: Story = {
       trailEl.innerHTML = crumbs
         .map(
           (label, i) =>
-            `<md-breadcrumb-item href="#" ${i === crumbs.length - 1 ? 'current' : ''}>${label}</md-breadcrumb-item>`,
+            `<awc-breadcrumb-item href="#" ${i === crumbs.length - 1 ? 'current' : ''}>${label}</awc-breadcrumb-item>`,
         )
         .join('');
     };
@@ -924,7 +924,7 @@ export const Drilldown: Story = {
 
     return html`
       <div style="max-width: 520px;">
-        <md-breadcrumbs
+        <awc-breadcrumbs
           separator="›"
           style="display:block; margin-bottom:8px; min-height:32px;"
           ${ref((el) => {
@@ -935,8 +935,8 @@ export const Drilldown: Story = {
             e.preventDefault();
             upTo(e.detail.itemIndex);
           }}
-        ></md-breadcrumbs>
-        <md-pie-chart
+        ></awc-breadcrumbs>
+        <awc-pie-chart
           style="height: 400px;"
           locale=${globals.locale}
           label=${t(globals.locale, 'pieChart.browserShare')}
@@ -949,14 +949,14 @@ export const Drilldown: Story = {
             chartEl = el as typeof chartEl;
             if (el) requestAnimationFrame(apply);
           })}
-        ></md-pie-chart>
+        ></awc-pie-chart>
       </div>
     `;
   },
   play: async ({ canvasElement, step }) => {
     const chart = await getChart(canvasElement);
     const surface = surfaceOf(chart);
-    const crumbs = () => Array.from(canvasElement.querySelectorAll('md-breadcrumb-item')).map((e) => e.textContent!.trim());
+    const crumbs = () => Array.from(canvasElement.querySelectorAll('awc-breadcrumb-item')).map((e) => e.textContent!.trim());
     const labels = () => chart.data.map((d) => d.label);
     const top = labels();
     const clickASlice = () => {
@@ -989,7 +989,7 @@ export const Drilldown: Story = {
       // later tick — a reference taken too early is both detached and
       // shadow-rootless, and clicking it does nothing at all.
       const rootLink = () =>
-        (canvasElement.querySelector('md-breadcrumb-item') as HTMLElement | null)?.shadowRoot?.querySelector(
+        (canvasElement.querySelector('awc-breadcrumb-item') as HTMLElement | null)?.shadowRoot?.querySelector(
           'a, button',
         ) as HTMLElement | null;
       await waitFor(() => expect(rootLink()).not.toBeNull());
@@ -1022,7 +1022,7 @@ export const Drilldown: Story = {
 export const GradientFill: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 520px;">
-      <md-pie-chart
+      <awc-pie-chart
         style="height: 420px;"
         locale=${globals.locale}
         label=${t(globals.locale, 'pieChart.fuelTitle')}
@@ -1036,7 +1036,7 @@ export const GradientFill: Story = {
           { label: t(globals.locale, 'pieChart.other'), value: 8.7 },
         ]}
         .valueFormatter=${(v: number) => `${v.toLocaleString(globals.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`}
-      ></md-pie-chart>
+      ></awc-pie-chart>
     </div>
   `,
   play: chartPlay(),
@@ -1068,7 +1068,7 @@ export const VariableRadius: Story = {
     const maxDensity = Math.max(...countries.map((c) => c.density));
     return html`
       <div style="max-width: 560px;">
-        <md-pie-chart
+        <awc-pie-chart
           style="height: 460px;"
           locale=${globals.locale}
           label=${t(globals.locale, 'pieChart.densityTitle')}
@@ -1079,7 +1079,7 @@ export const VariableRadius: Story = {
           label-mode="name"
           .data=${countries.map((c) => ({ label: c.label, value: c.area, radius: c.density / maxDensity }))}
           .valueFormatter=${(v: number) => `${v.toLocaleString(globals.locale)} ${t(globals.locale, 'unit.thousandKm2')}`}
-        ></md-pie-chart>
+        ></awc-pie-chart>
       </div>
     `;
   },
@@ -1094,7 +1094,7 @@ export const VariableRadius: Story = {
 export const SemiCircleDonut: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 520px;">
-      <md-pie-chart
+      <awc-pie-chart
         style="height: 300px;"
         locale=${globals.locale}
         start-angle="180"
@@ -1108,7 +1108,7 @@ export const SemiCircleDonut: Story = {
         <div slot="center" style="text-align:center; font-size:15px; font-weight:600; line-height:1.25;">
           ${t(globals.locale, 'pieChart.semiTitle')}
         </div>
-      </md-pie-chart>
+      </awc-pie-chart>
     </div>
   `,
   play: chartPlay(),
@@ -1127,12 +1127,12 @@ export const LegendPositions: Story = {
         (pos) => html`
           <div>
             <p style="margin:0 0 4px; font-size:12px; opacity:0.7;">legend="${pos}"</p>
-            <md-pie-chart
+            <awc-pie-chart
               style="height: 260px;"
               locale=${globals.locale}
               legend=${pos}
               .data=${trafficData(globals.locale)}
-            ></md-pie-chart>
+            ></awc-pie-chart>
           </div>
         `,
       )}

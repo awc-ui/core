@@ -7,9 +7,9 @@ const { mountTextFieldPlaceholder, revealTextField, hasRenderedTextFieldSnapshot
 const pending = 'data-awc-browser-pending';
 
 test('a locally mounted readout uses text nodes and preserves unrelated slots at handoff', () => {
-  const dom = new JSDOM('<md-text-field><span slot="leading-icon">person</span></md-text-field>');
+  const dom = new JSDOM('<awc-text-field><span slot="leading-icon">person</span></awc-text-field>');
   try {
-    const host = dom.window.document.querySelector('md-text-field');
+    const host = dom.window.document.querySelector('awc-text-field');
     const icon = host.firstElementChild;
     const value = '<input autofocus> & Ada';
     mountTextFieldPlaceholder(host, new Map([
@@ -46,7 +46,7 @@ test('empty readouts float their label for a placeholder or an explicitly focuse
       { value: 'Ada', hint: 'e.g. <Ada>', focused: false, floating: true, expected: 'Ada' },
     ];
     for (const { value, hint, focused, floating, expected } of cases) {
-      const host = document.createElement('md-text-field');
+      const host = document.createElement('awc-text-field');
       document.querySelector('main').append(host);
       mountTextFieldPlaceholder(host, new Map([
         ['label', 'Name'], ['placeholder', hint], ['appearFocused', focused], ['maxLength', 75],
@@ -64,9 +64,9 @@ test('empty readouts float their label for a placeholder or an explicitly focuse
 });
 
 test('password drafts stay out of the readout text, markup and character count', () => {
-  const dom = new JSDOM('<md-text-field></md-text-field>');
+  const dom = new JSDOM('<awc-text-field></awc-text-field>');
   try {
-    const host = dom.window.document.querySelector('md-text-field');
+    const host = dom.window.document.querySelector('awc-text-field');
     const secret = 'do not put this in DOM';
     mountTextFieldPlaceholder(host, new Map([['type', 'PASSWORD'], ['maxLength', 75], ['placeholder', 'Enter password']]), secret);
     assert.ok(!host.outerHTML.includes(secret));
@@ -79,9 +79,9 @@ test('password drafts stay out of the readout text, markup and character count',
 });
 
 test('handoff waits for rendered label and native value while allowing native value normalization', () => {
-  const dom = new JSDOM('<md-text-field></md-text-field>');
+  const dom = new JSDOM('<awc-text-field></awc-text-field>');
   try {
-    const host = dom.window.document.querySelector('md-text-field');
+    const host = dom.window.document.querySelector('awc-text-field');
     const root = host.attachShadow({ mode: 'open' });
     assert.equal(hasRenderedTextFieldSnapshot(host, 'Name', 'Ada'), false);
     root.innerHTML = '<label part="label">Old</label><input value="Ada">';
@@ -97,10 +97,10 @@ test('handoff waits for rendered label and native value while allowing native va
 });
 
 test('handoff normalizes a range value with the live constraints on a detached input', t => {
-  const dom = new JSDOM('<md-text-field></md-text-field>');
+  const dom = new JSDOM('<awc-text-field></awc-text-field>');
   try {
     const document = dom.window.document;
-    const host = document.querySelector('md-text-field');
+    const host = document.querySelector('awc-text-field');
     const root = host.attachShadow({ mode: 'open' });
     root.innerHTML = '<input type="range" min="100" max="200" step="5">';
     const input = root.querySelector('input');
@@ -125,9 +125,9 @@ test('handoff normalizes a range value with the live constraints on a detached i
 });
 
 test('snapshot handoff observes a real DOM change and rejects a missing snapshot at its ceiling', async () => {
-  const dom = new JSDOM('<md-text-field></md-text-field>', { pretendToBeVisual: true });
+  const dom = new JSDOM('<awc-text-field></awc-text-field>', { pretendToBeVisual: true });
   try {
-    const host = dom.window.document.querySelector('md-text-field');
+    const host = dom.window.document.querySelector('awc-text-field');
     const root = host.attachShadow({ mode: 'open' });
     root.innerHTML = '<input value="old">';
     const signal = new AbortController().signal;
@@ -142,9 +142,9 @@ test('snapshot handoff observes a real DOM change and rejects a missing snapshot
 });
 
 test('reentrant cancellation during a readiness check does not leave a scheduled frame', async () => {
-  const dom = new JSDOM('<md-text-field></md-text-field>', { pretendToBeVisual: true });
+  const dom = new JSDOM('<awc-text-field></awc-text-field>', { pretendToBeVisual: true });
   try {
-    const host = dom.window.document.querySelector('md-text-field');
+    const host = dom.window.document.querySelector('awc-text-field');
     const cancellation = new AbortController();
     const reason = new Error('disposed during the check');
     let scheduled = 0;
@@ -160,9 +160,9 @@ test('reentrant cancellation during a readiness check does not leave a scheduled
 });
 
 test('a semantic handoff finishes when browser animation frames are suspended', async () => {
-  const { window } = new JSDOM('<md-checkbox></md-checkbox>', { pretendToBeVisual: true });
+  const { window } = new JSDOM('<awc-checkbox></awc-checkbox>', { pretendToBeVisual: true });
   try {
-    const host = window.document.querySelector('md-checkbox');
+    const host = window.document.querySelector('awc-checkbox');
     const released = [];
     window.requestAnimationFrame = () => 42;
     window.cancelAnimationFrame = frame => released.push(frame);

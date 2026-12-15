@@ -55,11 +55,11 @@ import { CountComponent, MediaComponent, TopicChipComponent } from '../component
 
       <awc-panel [title]="t('social.panel.topics')">
         <div class="stack">
-          <!-- The wrapper is what makes it fill the panel: md-search carries a
+          <!-- The wrapper is what makes it fill the panel: awc-search carries a
                360px minimum and a 720px maximum and centres itself in a wider
                parent, so full-width alone left it marooned in the middle. -->
           <div class="explore-search">
-            <md-search
+            <awc-search
               layout="docked"
               trigger="bar"
               variant="contained"
@@ -69,7 +69,7 @@ import { CountComponent, MediaComponent, TopicChipComponent } from '../component
               [attr.placeholder]="t('social.count.people')"
               [attr.value]="search"
               (mdSearch)="onSearch($any($event))"
-            ></md-search>
+            ></awc-search>
           </div>
 
           <div class="facet-row" (mdSelect)="onFacet($any($event))">
@@ -84,9 +84,9 @@ import { CountComponent, MediaComponent, TopicChipComponent } from '../component
             }}</span>
             <!-- The reset exists only while there is something to reset. -->
             @if (filtered) {
-              <md-button variant="text" size="sm" icon="restart_alt" (mdClick)="clear()">
+              <awc-button variant="text" size="sm" icon="restart_alt" (mdClick)="clear()">
                 {{ t('social.action.clearFilters') }}
-              </md-button>
+              </awc-button>
             }
           </div>
         </div>
@@ -146,8 +146,8 @@ export class ExploreScreen extends ShowcaseComponent {
     return postKindIcon[post.kind];
   }
 
-  /* `md-search` carries `{ value }` on every one of its events — unlike
-     `md-text-field`, whose `mdInput` detail IS the bare string. `mdSearch`
+  /* `awc-search` carries `{ value }` on every one of its events — unlike
+     `awc-text-field`, whose `mdInput` detail IS the bare string. `mdSearch`
      rather than `mdInput` because it is debounced and distinct-until-changed. */
   protected onSearch(event: CustomEvent<{ value: string }>) {
     this.search = event.detail?.value ?? '';

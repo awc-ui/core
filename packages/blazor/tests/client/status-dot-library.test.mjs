@@ -10,13 +10,13 @@ import { loadModules, packageRoot } from "./support/bundle.mjs";
 const { createStatusDotLibrary, metadata } = await loadModules([
   "./client/src/action-library.ts", "./client/src/generated/metadata.ts",
 ]);
-const tag = "md-status-dot";
+const tag = "awc-status-dot";
 const control = "a".repeat(32);
 const connection = "b".repeat(32);
 const core = await build({
   ...bundleOptions,
   absWorkingDir: packageRoot,
-  entryPoints: ["./node_modules/@awc-ui/core/dist/components/md-status-dot.js"],
+  entryPoints: ["./node_modules/@awc-ui/core/dist/components/awc-status-dot.js"],
   format: "iife",
   write: false,
 });
@@ -25,7 +25,7 @@ const initial = {
 };
 
 function fixture(t) {
-  const { window } = new JSDOM('<awc-shell data-awc-kind="md-status-dot"><md-status-dot></md-status-dot></awc-shell>', {
+  const { window } = new JSDOM('<awc-shell data-awc-kind="awc-status-dot"><awc-status-dot></awc-status-dot></awc-shell>', {
     pretendToBeVisual: true, runScripts: "outside-only",
   });
   const shell = window.document.querySelector("awc-shell");
@@ -133,6 +133,6 @@ test("The status dot shell delegates layout, paint, and animation to Core", () =
   const shellCss = readFileSync(new URL("../../src/Awc.Blazor/wwwroot/dist/awc-blazor.css", import.meta.url), "utf8");
   const rules = shellCss.replace(/\/\*[\s\S]*?\*\//g, "").trim();
   assert.match(rules, /^awc-shell\s*\{\s*display:\s*contents;\s*\}/);
-  const dotRules = [...rules.matchAll(/([^{}]+md-status-dot[^{}]+)\{([^{}]*)\}/g)].map(([, , declarations]) => declarations.trim());
+  const dotRules = [...rules.matchAll(/([^{}]+awc-status-dot[^{}]+)\{([^{}]*)\}/g)].map(([, , declarations]) => declarations.trim());
   assert.deepEqual(dotRules, ["visibility: hidden;", "opacity: .6;"]);
 });

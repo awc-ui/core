@@ -5,7 +5,7 @@ import { delayServerTransport, observeControlChannel } from './transport-latency
 const searchPath = '/md-search-experimental';
 const otpPath = '/md-otp-field-experimental';
 const query = (page, name = 'Find a book') => page.getByRole('combobox', { name, exact: true });
-const codeCells = page => page.locator('md-otp-field input[part="cell"]');
+const codeCells = page => page.locator('awc-otp-field input[part="cell"]');
 const press = (page, name) => page.getByRole('button', { name, exact: true }).click();
 const shell = (page, kind) => page.locator(`awc-shell[data-awc-kind="${kind}"]`);
 const coreEntry = kind => url => new RegExp(`/core/components/${kind}(?:[.][^/.]+)?[.]js$`).test(url.pathname);
@@ -23,7 +23,7 @@ scenario('Experimental MdSearch binds immediately, debounces fetches, and handle
   try {
     await page.goto(searchPath);
     const input = query(page);
-    await expect(shell(page, 'md-search')).toHaveAttribute('data-awc-ready', /\battached\b/);
+    await expect(shell(page, 'awc-search')).toHaveAttribute('data-awc-ready', /\battached\b/);
     await expect(input).toHaveValue('forest');
     await press(page, 'Focus query');
     await expect(input).toBeFocused();
@@ -95,12 +95,12 @@ scenario('Experimental MdSearch flushes a new query before delayed form submissi
     transport = await delayServerTransport(page);
     await page.goto(searchPath);
     const input = query(page);
-    await expect(shell(page, 'md-search')).toHaveAttribute('data-awc-ready', /\battached\b/);
+    await expect(shell(page, 'awc-search')).toHaveAttribute('data-awc-ready', /\battached\b/);
     const before = transport.measure();
     await input.evaluate(editor => {
       editor.value = 'ocean';
       editor.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-      document.querySelector('md-search').closest('form').requestSubmit();
+      document.querySelector('awc-search').closest('form').requestSubmit();
     });
     await expect(page.getByTestId('saved-query')).toHaveText('ocean');
     transport.assertUsed(before);
@@ -115,12 +115,12 @@ scenario('Experimental MdSearch waits for composition before releasing the form'
   try {
     await page.goto(searchPath);
     const input = query(page);
-    await expect(shell(page, 'md-search')).toHaveAttribute('data-awc-ready', /\battached\b/);
+    await expect(shell(page, 'awc-search')).toHaveAttribute('data-awc-ready', /\battached\b/);
     await input.evaluate(editor => {
       editor.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true, composed: true }));
       editor.value = 'draft';
       editor.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true, isComposing: true }));
-      document.querySelector('md-search').closest('form').requestSubmit();
+      document.querySelector('awc-search').closest('form').requestSubmit();
     });
     await expect(page.getByTestId('saved-query')).toBeEmpty();
     await expect(page.getByTestId('bound-query')).toHaveText('forest');
@@ -139,7 +139,7 @@ scenario('Experimental MdSearch discards queued query callbacks after an authori
     const channel = await observeControlChannel(page, 0);
     await page.goto(searchPath);
     const input = query(page);
-    await expect(shell(page, 'md-search')).toHaveAttribute('data-awc-ready', /\battached\b/);
+    await expect(shell(page, 'awc-search')).toHaveAttribute('data-awc-ready', /\battached\b/);
     await page.evaluate(() => window.__awcLatency.holds.set('ocean', null));
     await input.fill('ocean');
     await expect.poll(async () => (await channel.calls()).some(call => call.held)).toBe(true);
@@ -169,7 +169,7 @@ scenario('Experimental MdOtpField validates partial codes, distributes paste, an
     });
     await page.goto(otpPath);
     const cells = codeCells(page);
-    await expect(shell(page, 'md-otp-field')).toHaveAttribute('data-awc-ready', /\battached\b/);
+    await expect(shell(page, 'awc-otp-field')).toHaveAttribute('data-awc-ready', /\battached\b/);
     await expect(cells).toHaveCount(6);
     await expect(cells.first()).toHaveAccessibleName('Character 1 of 6');
     await expect(cells.first()).toHaveAttribute('autocomplete', 'one-time-code');
@@ -214,9 +214,9 @@ scenario('Experimental MdOtpField flushes a complete paste before delayed automa
     transport = await delayServerTransport(page);
     await page.goto(otpPath);
     const cells = codeCells(page);
-    await expect(shell(page, 'md-otp-field')).toHaveAttribute('data-awc-ready', /\battached\b/);
+    await expect(shell(page, 'awc-otp-field')).toHaveAttribute('data-awc-ready', /\battached\b/);
     await press(page, 'Submit when complete');
-    await expect(page.locator('md-otp-field')).toHaveJSProperty('autoSubmit', true);
+    await expect(page.locator('awc-otp-field')).toHaveJSProperty('autoSubmit', true);
     const before = transport.measure();
     await pasteCode(cells.first(), '246810');
     await expect(page.getByTestId('verified-code')).toHaveText('Verified');
@@ -230,8 +230,8 @@ scenario('Experimental MdOtpField flushes a complete paste before delayed automa
 });
 
 for (const { kind, path, editor, initial } of [
-  { kind: 'md-search', path: searchPath, editor: query, initial: 'forest' },
-  { kind: 'md-otp-field', path: otpPath, editor: page => codeCells(page).first(), initial: '' },
+  { kind: 'awc-search', path: searchPath, editor: query, initial: 'forest' },
+  { kind: 'awc-otp-field', path: otpPath, editor: page => codeCells(page).first(), initial: '' },
 ]) {
   scenario(`Experimental ${kind} remains inert for delayed assets and recovers after failure`, engines, async ({ browser }) => {
     const page = await browser.newPage();
@@ -246,7 +246,7 @@ for (const { kind, path, editor, initial } of [
       await page.goto(path, { waitUntil: 'domcontentloaded' });
       await requested;
       await expect(editor(page)).toHaveCount(0);
-      if (kind === 'md-search') await press(page, 'Focus query');
+      if (kind === 'awc-search') await press(page, 'Focus query');
       release.resolve();
       const notice = shell(page, kind).locator('[data-awc-startup-failure]');
       await expect(notice).toBeVisible({ timeout: 30_000 });

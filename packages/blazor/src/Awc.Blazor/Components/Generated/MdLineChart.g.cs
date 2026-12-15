@@ -3,7 +3,7 @@
 namespace Awc.Blazor.Components;
 
 /// <summary>
-/// md-line-chart — Material Design 3 line chart rendered by the
+/// awc-line-chart — Material Design 3 line chart rendered by the
 /// in-house chart engine (Canvas2D + a DOM text overlay). No
 /// ECharts.
 /// </summary>
@@ -120,7 +120,7 @@ public sealed partial class MdLineChart : global::Awc.Blazor.Components.MdCompon
     /// irregular data needs: uneven sampling, or several series measured on
     /// completely different dates. Set <c>xAxis.scale = 'time'</c> (or <c>'value'</c>) so
     /// the gaps render proportionally; series carrying their own x need no
-    /// <c>xAxis.data</c> at all. Direct, unslotted <c>md-chart-series</c> children take
+    /// <c>xAxis.data</c> at all. Direct, unslotted <c>awc-chart-series</c> children take
     /// precedence; this array remains the fallback when no such children exist.</para>
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::System.Collections.Generic.IReadOnlyList<global::Awc.Blazor.Components.MdLineChartSeries> Series { get; set; } = [];
@@ -199,7 +199,7 @@ public sealed partial class MdLineChart : global::Awc.Blazor.Components.MdCompon
     public global::System.Threading.Tasks.Task SetZoomAsync(int startIndex, int endIndex, global::System.Threading.CancellationToken cancellationToken = default) =>
         CallVoidMethodAsync("setZoom", global::Awc.Blazor.Internal.Components.ChartDataWire.ZoomArguments(startIndex, endIndex), cancellationToken);
 
-    internal override string InteractiveOnlyTag => "md-line-chart";
+    internal override string InteractiveOnlyTag => "awc-line-chart";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {
@@ -311,7 +311,7 @@ public sealed partial class MdLineChart : global::Awc.Blazor.Components.MdCompon
     };
 }
 
-/// <summary>The values Core accepts for the property <c>animation</c> of <c>md-line-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>animation</c> of <c>awc-line-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -336,7 +336,7 @@ public enum MdLineChartAnimation
     Stagger,
 }
 
-/// <summary>The values Core accepts for the property <c>curve</c> of <c>md-line-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>curve</c> of <c>awc-line-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -361,7 +361,7 @@ public enum MdLineChartCurve
     StepMiddle,
 }
 
-/// <summary>The values Core accepts for the property <c>grid</c> of <c>md-line-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>grid</c> of <c>awc-line-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -380,7 +380,7 @@ public enum MdLineChartGrid
     Vertical,
 }
 
-/// <summary>The values Core accepts for the property <c>legend</c> of <c>md-line-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>legend</c> of <c>awc-line-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -414,7 +414,7 @@ public enum MdLineChartLegend
     TopStart,
 }
 
-/// <summary>The values Core accepts for the property <c>stack</c> of <c>md-line-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>stack</c> of <c>awc-line-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -436,7 +436,7 @@ public enum MdLineChartStack
     Wiggle,
 }
 
-/// <summary>The values Core accepts for the property <c>titleAlign</c> of <c>md-line-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>titleAlign</c> of <c>awc-line-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -452,7 +452,7 @@ public enum MdLineChartTitleAlign
     Start,
 }
 
-/// <summary>The values Core accepts for the property <c>tooltip</c> of <c>md-line-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>tooltip</c> of <c>awc-line-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -468,7 +468,7 @@ public enum MdLineChartTooltip
     None,
 }
 
-/// <summary>The detail of the Core event <c>mdAxisClick</c> of <c>md-line-chart</c>.</summary>
+/// <summary>The detail of the Core event <c>mdAxisClick</c> of <c>awc-line-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -478,7 +478,7 @@ public sealed class MdLineChartAxisClickEventArgs : global::System.EventArgs
     public required double DataIndex { get; init; }
 }
 
-/// <summary>The detail of the Core event <c>mdZoom</c> of <c>md-line-chart</c>.</summary>
+/// <summary>The detail of the Core event <c>mdZoom</c> of <c>awc-line-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

@@ -39,7 +39,7 @@
     the same rule React and Vue follow here for the same reason: the five builds
     must agree on the DOM for an unselected control.
   -->
-  <md-button
+  <awc-button
     class="react__main"
     variant="text"
     icon={reactionIcon[mine ?? 'like']}
@@ -49,7 +49,7 @@
     on:mdClick={() => dispatch('pick', mine ? null : 'like')}
   >
     {$t(`community.reaction.${mine ?? 'like'}`)}
-  </md-button>
+  </awc-button>
 
   <span
     class="react__picker"
@@ -76,11 +76,11 @@
   <!-- The touch path. `pointer: coarse` hides the hover affordance, so this is
        the only way in on a phone — a real button with a name rather than a
        long-press nobody can discover. -->
-  <md-icon-button
+  <awc-icon-button
     class="react__toggle"
     icon="add_reaction"
     aria-label={$t('community.reaction.pick')}
     aria-expanded={open}
     on:mdClick={() => (open = !open)}
-  ></md-icon-button>
+  ></awc-icon-button>
 </span>

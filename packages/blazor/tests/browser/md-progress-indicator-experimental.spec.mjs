@@ -2,15 +2,15 @@ import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
 const path = '/md-progress-indicator-experimental';
-const entry = url => /\/core\/components\/md-progress-indicator(?:\.[^/.]+)?\.js$/.test(url.pathname);
-const shellSelector = 'awc-shell[data-awc-kind="md-progress-indicator"]';
+const entry = url => /\/core\/components\/awc-progress-indicator(?:\.[^/.]+)?\.js$/.test(url.pathname);
+const shellSelector = 'awc-shell[data-awc-kind="awc-progress-indicator"]';
 
 scenario('Experimental MdProgressIndicator updates the range, variant and indeterminate state', engines, async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 320, height: 800 }, reducedMotion: 'reduce' });
   try {
     await page.goto(path);
     const shell = page.locator(shellSelector);
-    const host = shell.locator('md-progress-indicator');
+    const host = shell.locator('awc-progress-indicator');
     const press = name => page.getByRole('button', { name, exact: true }).click();
 
     await expect(shell).toHaveAttribute('data-awc-ready', /\battached\b/);
@@ -63,7 +63,7 @@ scenario('Experimental MdProgressIndicator delivers each Core completion and res
   const page = await browser.newPage({ reducedMotion: 'no-preference' });
   try {
     await page.goto(path);
-    const host = page.locator(shellSelector).locator('md-progress-indicator');
+    const host = page.locator(shellSelector).locator('awc-progress-indicator');
     const indicator = page.getByRole('progressbar', { name: 'File transfer' });
     const completions = page.getByTestId('progress-completions');
     const press = name => page.getByRole('button', { name, exact: true }).click();
@@ -90,7 +90,7 @@ scenario('Experimental MdProgressIndicator completes a wavy transfer with reduce
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   try {
     await page.goto(path);
-    const host = page.locator(shellSelector).locator('md-progress-indicator');
+    const host = page.locator(shellSelector).locator('awc-progress-indicator');
     await expect(page.getByRole('progressbar', { name: 'File transfer' })).toBeVisible();
     await page.getByRole('button', { name: 'Wave', exact: true }).click();
     await expect(host).toHaveClass(/md-progress-indicator--wave/);
@@ -109,7 +109,7 @@ scenario('Experimental MdProgressIndicator completes a circular transfer when th
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   try {
     await page.goto(path);
-    const host = page.locator(shellSelector).locator('md-progress-indicator');
+    const host = page.locator(shellSelector).locator('awc-progress-indicator');
     await expect(page.getByRole('progressbar', { name: 'File transfer' })).toBeVisible();
     await page.getByRole('button', { name: 'Circular' }).click();
     await page.getByRole('button', { name: 'Indeterminate' }).click();
@@ -174,7 +174,7 @@ for (const variant of ['linear', 'circular']) {
       await expect(page.getByRole('progressbar')).toHaveCount(0);
       await page.evaluate(variant => {
         const sample = () => {
-          const host = document.querySelector('md-progress-indicator');
+          const host = document.querySelector('awc-progress-indicator');
           const fill = host?.shadowRoot?.querySelector('[part="active-indicator"]');
           const track = host?.shadowRoot?.querySelector(variant === 'circular' ? 'svg' : '.md-progress-indicator__linear');
           if (!fill || !track || getComputedStyle(fill).visibility !== 'visible' || !track.getBoundingClientRect().width) {

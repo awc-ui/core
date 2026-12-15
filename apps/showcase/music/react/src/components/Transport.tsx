@@ -55,7 +55,7 @@ export function Transport() {
       {/* ---- the controls, centred by the grid rather than by content ---- */}
       <div className="transport__controls">
         <div className="transport__buttons">
-          <md-icon-button
+          <awc-icon-button
             class="transport__button transport__shuffle"
             icon="shuffle"
             size="sm"
@@ -65,7 +65,7 @@ export function Transport() {
             aria-label={t('music.action.shuffle')}
             onClick={() => player.toggleShuffle()}
           />
-          <md-icon-button
+          <awc-icon-button
             class="transport__button transport__previous"
             icon="skip_previous"
             aria-label={t('music.action.previous')}
@@ -79,7 +79,7 @@ export function Transport() {
            * that tells a screen-reader user the opposite of what a sighted one
            * sees.
            */}
-          <md-icon-button
+          <awc-icon-button
             class="transport__button transport__play"
             icon={transportIcon[transport.state]}
             variant="filled"
@@ -87,13 +87,13 @@ export function Transport() {
             data-playing={playing ? '' : undefined}
             onClick={() => player.toggle()}
           />
-          <md-icon-button
+          <awc-icon-button
             class="transport__button transport__next"
             icon="skip_next"
             aria-label={t('music.action.next')}
             onClick={() => player.next()}
           />
-          <md-icon-button
+          <awc-icon-button
             class="transport__button transport__repeat"
             icon={repeatIcon[transport.repeat]}
             size="sm"
@@ -124,7 +124,7 @@ export function Transport() {
 
       {/* ---- volume ---- */}
       <div className="transport__side">
-        <md-icon-button
+        <awc-icon-button
           class="transport__mute"
           icon={transport.muted || transport.volume === 0 ? 'volume_off' : 'volume_up'}
           size="sm"

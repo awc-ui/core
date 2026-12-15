@@ -42,14 +42,14 @@ Calendar navigation is keyboard-first, fully ARIA-labelled, locale-aware via the
 first-day-of-week), and renders correctly in RTL.
 
 <ComponentDemo
-  html={`<md-date-picker style="min-width: 280px;"></md-date-picker>`}
+  html={`<awc-date-picker style="min-width: 280px;"></awc-date-picker>`}
   label="Live preview"
   storyId="selection-date-picker--playground"
 />
 
 ## Install
 
-<ComponentSetup tag="md-date-picker" example="" />
+<ComponentSetup tag="awc-date-picker" example="" />
 
 ## When to use
 
@@ -62,10 +62,10 @@ first-day-of-week), and renders correctly in RTL.
 
 | Situation | Use instead |
 |---|---|
-| A time of day | [`md-time-picker`](/components/time-picker/) |
-| A date very close to today | A few [`md-chip`](/components/chip/) shortcuts ("Today", "Tomorrow") |
-| A free-form string | [`md-text-field`](/components/text-field/) |
-| Choosing from a fixed list | [`md-select`](/components/select/) |
+| A time of day | [`awc-time-picker`](/components/time-picker/) |
+| A date very close to today | A few [`awc-chip`](/components/chip/) shortcuts ("Today", "Tomorrow") |
+| A free-form string | [`awc-text-field`](/components/text-field/) |
+| Choosing from a fixed list | [`awc-select`](/components/select/) |
 
 ### Decision cues
 
@@ -93,13 +93,13 @@ first-day-of-week), and renders correctly in RTL.
 
 <ComponentDemo
   html={`<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;">
-  <md-date-picker label="modal-input" style="min-width: 240px;"></md-date-picker>
-  <md-date-picker variant="docked" label="docked" style="min-width: 240px;"></md-date-picker>
-  <md-date-picker field-variant="filled" label="filled field" style="min-width: 240px;"></md-date-picker>
+  <awc-date-picker label="modal-input" style="min-width: 240px;"></awc-date-picker>
+  <awc-date-picker variant="docked" label="docked" style="min-width: 240px;"></awc-date-picker>
+  <awc-date-picker field-variant="filled" label="filled field" style="min-width: 240px;"></awc-date-picker>
 </div>`}
-  htmlForCode={`<md-date-picker label="Due date"></md-date-picker>
-<md-date-picker variant="docked" label="Due date"></md-date-picker>
-<md-date-picker field-variant="filled" label="Due date"></md-date-picker>`}
+  htmlForCode={`<awc-date-picker label="Due date"></awc-date-picker>
+<awc-date-picker variant="docked" label="Due date"></awc-date-picker>
+<awc-date-picker field-variant="filled" label="Due date"></awc-date-picker>`}
   label="modal-input, docked, and a filled field — click one to open it"
   storyId="selection-date-picker--variants"
 />
@@ -108,22 +108,22 @@ first-day-of-week), and renders correctly in RTL.
 
 The `docked` variant follows the MD3 docked date-picker anatomy:
 
-1. **Outlined text field** — the trigger renders the shared **`md-text-field`**
+1. **Outlined text field** — the trigger renders the shared **`awc-text-field`**
    (`variant="outlined"`, `label="Date"`, supporting text `MM/DD/YYYY`) with a
-   trailing **`md-icon-button`** calendar toggle that opens the calendar.
-2. **Month menu button** (`month-menu-button`) — opens a baseline **`md-menu`**
-   with **`md-menu-item`** radio checks on the left; the day grid is hidden until
+   trailing **`awc-icon-button`** calendar toggle that opens the calendar.
+2. **Month menu button** (`month-menu-button`) — opens a baseline **`awc-menu`**
+   with **`awc-menu-item`** radio checks on the left; the day grid is hidden until
    a month is chosen.
 3. **Year menu button** (`year-menu-button`) — same pattern for years in the
    `min`/`max` range; scrollable list, day grid hidden while open.
-4. **Icon buttons** — `md-icon-button` prev/next chevrons flank each menu button
+4. **Icon buttons** — `awc-icon-button` prev/next chevrons flank each menu button
    (`prev-month-button` / `next-month-button`, `prev-year-button` /
    `next-year-button`) and step the view by one month / year. Chevrons mirror in
-   RTL. Each chevron is wrapped in **`md-tooltip`** showing the action and its
+   RTL. Each chevron is wrapped in **`awc-tooltip`** showing the action and its
    keyboard shortcut (e.g. “Previous year (Shift+Page Up)”). The tooltip sets
    `aria-description` on the trigger so screen readers announce the shortcut on
    focus. The menu buttons expose **Shift+M** / **Shift+Y** shortcuts (via
-   `md-tooltip`) to jump from the day grid into the month / year listboxes.
+   `awc-tooltip`) to jump from the day grid into the month / year listboxes.
    Each unit is both **cyclable** (chevrons) and **selectable** (dropdown).
 5. **Weekday labels** — the S M T W T F S row (24px-tall column headers).
 6. **Unselected date** (`day-unselected`) — plain in-month day text.
@@ -134,19 +134,19 @@ The `docked` variant follows the MD3 docked date-picker anatomy:
 11. **Container** (`panel`) — `corner-large` elevated surface.
 
 <ComponentDemo
-  html={`<md-date-picker variant="docked" label="Date" supporting-text="MM/DD/YYYY" style="max-inline-size: 300px;"></md-date-picker>`}
-  htmlForCode={`<md-date-picker
+  html={`<awc-date-picker variant="docked" label="Date" supporting-text="MM/DD/YYYY" style="max-inline-size: 300px;"></awc-date-picker>`}
+  htmlForCode={`<awc-date-picker
   variant="docked"
   label="Date"
   supporting-text="MM/DD/YYYY"
-></md-date-picker>`}
+></awc-date-picker>`}
   label="Open it to see the anatomy above — menu buttons, flanking chevrons, weekday row, action row"
   storyId="selection-date-picker--docked-open"
 />
 
-Month/year selection uses the shared **`md-menu`** / **`md-menu-item`** baseline
+Month/year selection uses the shared **`awc-menu`** / **`awc-menu-item`** baseline
 menu (`type="radio"`, `check-position="start"`). Arrow keys, Home/End, Enter,
-and Space follow `md-menu` roving focus; Escape closes the menu and restores
+and Space follow `awc-menu` roving focus; Escape closes the menu and restores
 the day grid.
 
 ## States
@@ -162,12 +162,12 @@ the day grid.
 
 <ComponentDemo
   html={`<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;">
-  <md-date-picker label="Empty" style="min-width: 220px;"></md-date-picker>
-  <md-date-picker label="Populated" value="2026-08-17" style="min-width: 220px;"></md-date-picker>
-  <md-date-picker label="Supporting" supporting-text="DD/MM/YYYY" style="min-width: 220px;"></md-date-picker>
-  <md-date-picker label="Error" error error-text="Date is in the past" style="min-width: 220px;"></md-date-picker>
-  <md-date-picker label="Disabled" disabled style="min-width: 220px;"></md-date-picker>
-  <md-date-picker label="Clearable" value="2026-08-17" clearable style="min-width: 220px;"></md-date-picker>
+  <awc-date-picker label="Empty" style="min-width: 220px;"></awc-date-picker>
+  <awc-date-picker label="Populated" value="2026-08-17" style="min-width: 220px;"></awc-date-picker>
+  <awc-date-picker label="Supporting" supporting-text="DD/MM/YYYY" style="min-width: 220px;"></awc-date-picker>
+  <awc-date-picker label="Error" error error-text="Date is in the past" style="min-width: 220px;"></awc-date-picker>
+  <awc-date-picker label="Disabled" disabled style="min-width: 220px;"></awc-date-picker>
+  <awc-date-picker label="Clearable" value="2026-08-17" clearable style="min-width: 220px;"></awc-date-picker>
 </div>`}
   label="Empty, populated, supporting text, error, disabled and clearable"
   storyId="selection-date-picker--states"
@@ -195,7 +195,7 @@ the day grid.
   exposes a full localized `aria-label` and `aria-selected`. Today is
   `aria-current="date"`. Weekday abbreviations rely on locale convention for
   assistive technology; sighted users see the full weekday name in an
-  **`md-tooltip` on hover** (weekdays are not focusable).
+  **`awc-tooltip` on hover** (weekdays are not focusable).
 - **Day-grid keyboard shortcuts** (modal, modal-input, and docked variants):
 
   | Key | Action |
@@ -223,14 +223,14 @@ the day grid.
   per the MD3 spec. **Shift+M** / **Shift+Y** use `Shift` + the letter key
   (`m` / `y`, case-insensitive); they work from the day grid, nav controls, and
   the docked trigger field while the panel is open.
-- Month/year nav chevrons (docked and modal) expose **`md-tooltip`** hints on
+- Month/year nav chevrons (docked and modal) expose **`awc-tooltip`** hints on
   hover and focus with the matching shortcut: **Page Up** / **Page Down** for
   month, **Shift+Page Up** / **Shift+Page Down** for year. Screen readers receive
-  the shortcut via `aria-description` on the trigger (set by `md-tooltip`).
+  the shortcut via `aria-description` on the trigger (set by `awc-tooltip`).
 - Docked month/year menu buttons expose **Shift+M** / **Shift+Y** via
-  `md-tooltip` `aria-description`. The truncated month label (e.g. **Aug**)
+  `awc-tooltip` `aria-description`. The truncated month label (e.g. **Aug**)
   shows the full month name in the tooltip on hover and keyboard focus.
-- Docked month/year dropdown menus use the shared **`md-menu`** baseline list;
+- Docked month/year dropdown menus use the shared **`awc-menu`** baseline list;
   Arrow Up/Down, Home/End, Enter/Space to select, and Escape to close
   (returning focus to the menu button).
 - Tested with axe-core — zero WCAG 2.1 AA violations.
@@ -254,7 +254,7 @@ copy; pass explicit `*-label` attributes for non-English locales.
 | OK button | `okLabel` | `ok-label` |
 | Invalid typed date error | `invalidDateLabel` | `invalid-date-label` |
 
-### Tooltips and navigation (`md-tooltip`)
+### Tooltips and navigation (`awc-tooltip`)
 
 Tooltip visible text reuses the same `*-label` props as `aria-label` on each
 control. Keyboard shortcut suffixes (`Page Up`, `Shift+M`, etc.) are appended
@@ -271,10 +271,10 @@ in English and are not localized.
 | Calendar trigger icon | `openCalendarLabel` / `closeCalendarLabel` | `aria-label` only (no tooltip) |
 
 Weekday column headers show locale-formatted full weekday names via
-`md-tooltip` (derived from `locale`, not overridable).
+`awc-tooltip` (derived from `locale`, not overridable).
 
 <ComponentDemo
-  html={`<md-date-picker
+  html={`<awc-date-picker
   label="日付"
   locale="ja-JP"
   headline="日付を選択"
@@ -297,8 +297,8 @@ Weekday column headers show locale-formatted full weekday names via
   year-grid-label="年"
   value="2025-06-15"
   style="max-inline-size: 320px;"
-></md-date-picker>`}
-  htmlForCode={`<md-date-picker
+></awc-date-picker>`}
+  htmlForCode={`<awc-date-picker
   label="日付"
   locale="ja-JP"
   headline="日付を選択"
@@ -320,7 +320,7 @@ Weekday column headers show locale-formatted full weekday names via
   close-calendar-label="カレンダーを閉じる"
   year-grid-label="年"
   value="2025-06-15"
-></md-date-picker>`}
+></awc-date-picker>`}
   label="Open the calendar — headline, month names, weekday tooltips and the キャンセル / OK row are all localized"
   storyId="selection-date-picker--japanese-locale"
 />
@@ -333,8 +333,8 @@ the inline-start edge of their buttons. See [RTL](/behaviour/rtl/).
 
 <ComponentDemo
   html={`<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;">
-  <div dir="ltr"><md-date-picker label="Date" style="min-width: 240px;"></md-date-picker></div>
-  <div dir="rtl"><md-date-picker locale="ar" label="التاريخ" style="min-width: 240px;"></md-date-picker></div>
+  <div dir="ltr"><awc-date-picker label="Date" style="min-width: 240px;"></awc-date-picker></div>
+  <div dir="rtl"><awc-date-picker locale="ar" label="التاريخ" style="min-width: 240px;"></awc-date-picker></div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl — open both to compare the calendars"
   storyId="selection-date-picker--rtl"
@@ -345,11 +345,11 @@ overrides an inherited `data-density` rung. See [Density](/behaviour/density/).
 
 <ComponentDemo
   html={`<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;">
-  <md-date-picker density="0" label="0" value="2026-08-17" style="min-width: 170px;"></md-date-picker>
-  <md-date-picker density="-1" label="-1" value="2026-08-17" style="min-width: 170px;"></md-date-picker>
-  <md-date-picker density="-2" label="-2" value="2026-08-17" style="min-width: 170px;"></md-date-picker>
-  <md-date-picker density="-3" label="-3" value="2026-08-17" style="min-width: 170px;"></md-date-picker>
-  <md-date-picker density="-4" label="-4" value="2026-08-17" style="min-width: 170px;"></md-date-picker>
+  <awc-date-picker density="0" label="0" value="2026-08-17" style="min-width: 170px;"></awc-date-picker>
+  <awc-date-picker density="-1" label="-1" value="2026-08-17" style="min-width: 170px;"></awc-date-picker>
+  <awc-date-picker density="-2" label="-2" value="2026-08-17" style="min-width: 170px;"></awc-date-picker>
+  <awc-date-picker density="-3" label="-3" value="2026-08-17" style="min-width: 170px;"></awc-date-picker>
+  <awc-date-picker density="-4" label="-4" value="2026-08-17" style="min-width: 170px;"></awc-date-picker>
 </div>`}
   label="Density 0 through -4 — open one to see the panel follow"
   storyId="selection-date-picker--responsiveness"
@@ -422,9 +422,9 @@ Override these on the host element for per-instance theming:
   }
 </style>
 <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;">
-  <md-date-picker class="dp-brand" variant="docked" label="Branded" value="2026-08-17" style="min-inline-size: 230px;"></md-date-picker>
-  <md-date-picker class="dp-tonal" variant="docked" label="Tonal" value="2026-08-17" style="min-inline-size: 230px;"></md-date-picker>
-  <md-date-picker class="dp-squared" variant="docked" label="Squared days" value="2026-08-17" style="min-inline-size: 230px;"></md-date-picker>
+  <awc-date-picker class="dp-brand" variant="docked" label="Branded" value="2026-08-17" style="min-inline-size: 230px;"></awc-date-picker>
+  <awc-date-picker class="dp-tonal" variant="docked" label="Tonal" value="2026-08-17" style="min-inline-size: 230px;"></awc-date-picker>
+  <awc-date-picker class="dp-squared" variant="docked" label="Squared days" value="2026-08-17" style="min-inline-size: 230px;"></awc-date-picker>
 </div>`}
   label="Branded, tonal, and squared day cells — open each to see the panel"
   storyId="selection-date-picker--custom-css"
@@ -435,8 +435,8 @@ custom properties follows the theme on its own:
 
 <ComponentDemo
   html={`<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;">
-  <md-date-picker label="Untouched defaults" value="2026-08-17" clearable style="min-width: 240px;"></md-date-picker>
-  <md-date-picker variant="docked" label="Docked" value="2026-08-17" style="min-width: 240px;"></md-date-picker>
+  <awc-date-picker label="Untouched defaults" value="2026-08-17" clearable style="min-width: 240px;"></awc-date-picker>
+  <awc-date-picker variant="docked" label="Docked" value="2026-08-17" style="min-width: 240px;"></awc-date-picker>
 </div>`}
   label="Untouched defaults — follows the page theme"
   storyId="selection-date-picker--dark-theme"
@@ -490,7 +490,7 @@ Style internal elements through the shadow boundary:
   .parts-dp::part(headline) { font-style: italic; }
   .parts-dp::part(ok-button) { font-weight: 700; }
 </style>
-<md-date-picker class="parts-dp" variant="docked" label="Styled parts" value="2026-08-17" style="min-width: 260px;"></md-date-picker>`}
+<awc-date-picker class="parts-dp" variant="docked" label="Styled parts" value="2026-08-17" style="min-width: 260px;"></awc-date-picker>`}
   label="day-selected, day-today, weekday, headline and ok-button — open it"
   storyId="selection-date-picker--css-parts"
 />
@@ -511,12 +511,12 @@ against the wrong bucket fails silently.
 | `actions`      | Replaces the Cancel / OK action row                |
 
 <ComponentDemo
-  html={`<md-date-picker label="Custom icon" style="min-width: 260px;">
+  html={`<awc-date-picker label="Custom icon" style="min-width: 260px;">
   <span slot="leading-icon" class="material-symbols-outlined">event</span>
-</md-date-picker>`}
-  htmlForCode={`<md-date-picker label="Custom icon">
+</awc-date-picker>`}
+  htmlForCode={`<awc-date-picker label="Custom icon">
   <span slot="leading-icon" class="material-symbols-outlined">event</span>
-</md-date-picker>`}
+</awc-date-picker>`}
   label="A slotted leading icon"
   storyId="selection-date-picker--slots"
 />
@@ -557,15 +557,15 @@ is not rendered — there is nothing left for it to confirm.
 
 <ComponentDemo
   html={`<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;">
-  <md-date-picker label="Default — stages, then OK" value="2026-08-10" style="min-inline-size: 230px;"></md-date-picker>
-  <md-date-picker label="commit-on-select" value="2026-08-10" commit-on-select style="min-inline-size: 230px;"></md-date-picker>
-  <md-date-picker label="docked + commit-on-select" variant="docked" value="2026-08-10" commit-on-select style="min-inline-size: 230px;"></md-date-picker>
+  <awc-date-picker label="Default — stages, then OK" value="2026-08-10" style="min-inline-size: 230px;"></awc-date-picker>
+  <awc-date-picker label="commit-on-select" value="2026-08-10" commit-on-select style="min-inline-size: 230px;"></awc-date-picker>
+  <awc-date-picker label="docked + commit-on-select" variant="docked" value="2026-08-10" commit-on-select style="min-inline-size: 230px;"></awc-date-picker>
 </div>`}
   htmlForCode={`<!-- default: a day click only stages; OK commits -->
-<md-date-picker label="Due date" value="2026-08-10"></md-date-picker>
+<awc-date-picker label="Due date" value="2026-08-10"></awc-date-picker>
 
 <!-- one click, no confirm step, no action row -->
-<md-date-picker label="Due date" value="2026-08-10" commit-on-select></md-date-picker>`}
+<awc-date-picker label="Due date" value="2026-08-10" commit-on-select></awc-date-picker>`}
   label="Open each and pick a day — only the first waits for OK"
   storyId="selection-date-picker--controlled"
 />
@@ -594,16 +594,16 @@ own click-away handling would otherwise close both at once.
 
 <ComponentDemo
   html={`<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;">
-  <md-date-picker label="Default — click away closes" variant="docked" value="2026-08-10" style="min-inline-size: 250px;"></md-date-picker>
-  <md-date-picker label="Stays open" variant="docked" value="2026-08-10" outside-click-dismissible="false" style="min-inline-size: 250px;"></md-date-picker>
+  <awc-date-picker label="Default — click away closes" variant="docked" value="2026-08-10" style="min-inline-size: 250px;"></awc-date-picker>
+  <awc-date-picker label="Stays open" variant="docked" value="2026-08-10" outside-click-dismissible="false" style="min-inline-size: 250px;"></awc-date-picker>
 </div>`}
-  htmlForCode={`<md-date-picker variant="docked" label="Start"></md-date-picker>
+  htmlForCode={`<awc-date-picker variant="docked" label="Start"></awc-date-picker>
 
-<md-date-picker
+<awc-date-picker
   variant="docked"
   label="Start"
   outside-click-dismissible="false"
-></md-date-picker>`}
+></awc-date-picker>`}
   label="Open each, then click on the page background — only the first closes"
   storyId="selection-date-picker--outside-click-dismissible"
 />
@@ -616,7 +616,7 @@ on unrelated page content from counting as a dismissal.
 
 <ComponentDemo
   html={`<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;inline-size:100%;">
-  <md-date-picker id="ev-dp" label="Due date" value="2026-08-18" clearable style="min-inline-size: 240px;"></md-date-picker>
+  <awc-date-picker id="ev-dp" label="Due date" value="2026-08-18" clearable style="min-inline-size: 240px;"></awc-date-picker>
   <div data-ev-log style="flex:1;min-inline-size:260px;font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;opacity:.85;min-block-size:8em;"></div>
 </div>`}
   script={`
@@ -644,7 +644,7 @@ on unrelated page content from counting as a dismissal.
   push('Open the calendar and pick a day — watch mdSelected land before mdChange.');`}
   label="Every event, live — newest first"
   storyId="selection-date-picker--controlled"
-  htmlForCode={`<md-date-picker id="demo"></md-date-picker>
+  htmlForCode={`<awc-date-picker id="demo"></awc-date-picker>
 
 <script type="module">
   import { defineCustomElements } from '@awc-ui/core/loader';
@@ -760,7 +760,7 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-root',
   template: \`
-    <md-date-picker (mdChange)="onChange(\$event)" (mdSelected)="onSelected(\$event)" (mdInput)="onInput(\$event)" (mdOpen)="onOpen(\$event)" (mdClose)="onClose(\$event)" (mdCancel)="onCancel(\$event)" (mdViewChange)="onViewChange(\$event)" (mdMenuOpen)="onMenuOpen(\$event)" (mdMenuSelect)="onMenuSelect(\$event)" (mdModeChange)="onModeChange(\$event)"></md-date-picker>
+    <awc-date-picker (mdChange)="onChange(\$event)" (mdSelected)="onSelected(\$event)" (mdInput)="onInput(\$event)" (mdOpen)="onOpen(\$event)" (mdClose)="onClose(\$event)" (mdCancel)="onCancel(\$event)" (mdViewChange)="onViewChange(\$event)" (mdMenuOpen)="onMenuOpen(\$event)" (mdMenuSelect)="onMenuSelect(\$event)" (mdModeChange)="onModeChange(\$event)"></awc-date-picker>
   \`,
 })
 export class AppComponent {
@@ -848,7 +848,7 @@ function onMdModeChange(event) {
 </script>
 
 <template>
-  <md-date-picker @md-change="onMdChange" @md-selected="onMdSelected" @md-input="onMdInput" @md-open="onMdOpen" @md-close="onMdClose" @md-cancel="onMdCancel" @md-view-change="onMdViewChange" @md-menu-open="onMdMenuOpen" @md-menu-select="onMdMenuSelect" @md-mode-change="onMdModeChange" />
+  <awc-date-picker @md-change="onMdChange" @md-selected="onMdSelected" @md-input="onMdInput" @md-open="onMdOpen" @md-close="onMdClose" @md-cancel="onMdCancel" @md-view-change="onMdViewChange" @md-menu-open="onMdMenuOpen" @md-menu-select="onMdMenuSelect" @md-mode-change="onMdModeChange" />
 </template>`}
   svelte={`<script>
   import '@awc-ui/core/define';
@@ -902,7 +902,7 @@ function onMdModeChange(event) {
 
 </script>
 
-<md-date-picker on:mdChange={onMdChange} on:mdSelected={onMdSelected} on:mdInput={onMdInput} on:mdOpen={onMdOpen} on:mdClose={onMdClose} on:mdCancel={onMdCancel} on:mdViewChange={onMdViewChange} on:mdMenuOpen={onMdMenuOpen} on:mdMenuSelect={onMdMenuSelect} on:mdModeChange={onMdModeChange} />`}
+<awc-date-picker on:mdChange={onMdChange} on:mdSelected={onMdSelected} on:mdInput={onMdInput} on:mdOpen={onMdOpen} on:mdClose={onMdClose} on:mdCancel={onMdCancel} on:mdViewChange={onMdViewChange} on:mdMenuOpen={onMdMenuOpen} on:mdMenuSelect={onMdMenuSelect} on:mdModeChange={onMdModeChange} />`}
 />
 
 ## API Reference
@@ -912,13 +912,13 @@ function onMdModeChange(event) {
 
 ## Related
 
-[`md-time-picker`](/components/time-picker/) ·
-[`md-text-field`](/components/text-field/) ·
-[`md-select`](/components/select/) ·
-[`md-menu`](/components/menu/) ·
-[`md-dialog`](/components/dialog/) ·
-[`md-icon-button`](/components/icon-button/)
+[`awc-time-picker`](/components/time-picker/) ·
+[`awc-text-field`](/components/text-field/) ·
+[`awc-select`](/components/select/) ·
+[`awc-menu`](/components/menu/) ·
+[`awc-dialog`](/components/dialog/) ·
+[`awc-icon-button`](/components/icon-button/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-date-picker" />
+<LLMContext tag="awc-date-picker" />

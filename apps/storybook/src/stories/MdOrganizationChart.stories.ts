@@ -4,7 +4,7 @@ import { html } from 'lit';
 import { t } from '../i18n';
 
 /**
- * `md-organization-chart` — Material Design 3 Expressive organization chart.
+ * `awc-organization-chart` — Material Design 3 Expressive organization chart.
  *
  * Visualises hierarchical org data as a top-down tree of avatar cards joined by
  * connector lines. Data-driven via the `nodes` property; collapsible subtrees;
@@ -16,7 +16,7 @@ import { t } from '../i18n';
  *  shadow roots, so interactions address the real internals directly. */
 type ChartEl = HTMLElement & { selectedIds: string[] };
 const getChart = async (canvasElement: HTMLElement): Promise<ChartEl> => {
-  const chart = canvasElement.querySelector('md-organization-chart') as ChartEl;
+  const chart = canvasElement.querySelector('awc-organization-chart') as ChartEl;
   await waitFor(() => expect(chart.classList.contains('hydrated')).toBe(true));
   return chart;
 };
@@ -63,7 +63,7 @@ const org = (loc: string) => [
 
 const meta: Meta = {
   title: 'Data Display/Organization Chart',
-  component: 'md-organization-chart',
+  component: 'awc-organization-chart',
   tags: ['autodocs'],
   parameters: { layout: 'padded', docs: { source: { language: 'html' } } },
   argTypes: {
@@ -74,13 +74,13 @@ const meta: Meta = {
   },
   args: { selectionMode: 'none', orientation: 'vertical', collapsible: true, label: 'Organization chart' },
   render: (args, { globals }) => html`
-    <md-organization-chart
+    <awc-organization-chart
       .nodes=${org(globals.locale)}
       selection-mode=${args.selectionMode}
       orientation=${args.orientation}
       ?collapsible=${args.collapsible}
       label=${args.label}
-    ></md-organization-chart>
+    ></awc-organization-chart>
   `,
 };
 export default meta;
@@ -163,7 +163,7 @@ export const Playground: Story = {
 
 export const SingleSelection: Story = {
   render: (_args, { globals }) => html`
-    <md-organization-chart .nodes=${org(globals.locale)} selection-mode="single" .selectedIds=${['prod']}></md-organization-chart>
+    <awc-organization-chart .nodes=${org(globals.locale)} selection-mode="single" .selectedIds=${['prod']}></awc-organization-chart>
   `,
   /** The WAI-ARIA tree keyboard model, scripted (see the Interactions panel). */
   play: async ({ canvasElement, step }) => {
@@ -252,11 +252,11 @@ export const SingleSelection: Story = {
 
 export const MultipleSelection: Story = {
   render: (_args, { globals }) => html`
-    <md-organization-chart
+    <awc-organization-chart
       .nodes=${org(globals.locale)}
       selection-mode="multiple"
       .selectedIds=${['ux', 'be']}
-    ></md-organization-chart>
+    ></awc-organization-chart>
   `,
   /** Multiple mode accumulates and toggles selection off the same node. */
   play: async ({ canvasElement, step }) => {
@@ -301,7 +301,7 @@ export const Collapsible: Story = {
   render: (_args, { globals }) => {
     const [root] = org(globals.locale);
     return html`
-      <md-organization-chart
+      <awc-organization-chart
         .nodes=${[
           {
             ...root,
@@ -311,7 +311,7 @@ export const Collapsible: Story = {
             ],
           },
         ]}
-      ></md-organization-chart>
+      ></awc-organization-chart>
     `;
   },
 };
@@ -319,7 +319,7 @@ export const Collapsible: Story = {
 /** Initials fall back automatically when no `avatar` image is supplied. */
 export const InitialsFallback: Story = {
   render: (_args, { globals }) => html`
-    <md-organization-chart
+    <awc-organization-chart
       .nodes=${[
         {
           id: 'a', name: 'Ada Lovelace', title: t(globals.locale, 'orgchart.chiefScientist'),
@@ -329,19 +329,19 @@ export const InitialsFallback: Story = {
           ],
         },
       ]}
-    ></md-organization-chart>
+    ></awc-organization-chart>
   `,
 };
 
 /** Multiple roots render side by side. */
 export const MultipleRoots: Story = {
   render: (_args, { globals }) => html`
-    <md-organization-chart
+    <awc-organization-chart
       .nodes=${[
         { id: 'r1', name: t(globals.locale, 'orgchart.sales'), title: t(globals.locale, 'orgchart.regionWest'), children: [{ id: 'r1a', name: t(globals.locale, 'orgchart.teamA'), title: '' }] },
         { id: 'r2', name: t(globals.locale, 'orgchart.sales'), title: t(globals.locale, 'orgchart.regionEast'), children: [{ id: 'r2a', name: t(globals.locale, 'orgchart.teamB'), title: '' }] },
       ]}
-    ></md-organization-chart>
+    ></awc-organization-chart>
   `,
 };
 
@@ -352,12 +352,12 @@ export const MultipleRoots: Story = {
  */
 export const Horizontal: Story = {
   render: (_args, { globals }) => html`
-    <md-organization-chart
+    <awc-organization-chart
       orientation="horizontal"
       selection-mode="single"
       .selectedIds=${['prod']}
       .nodes=${org(globals.locale)}
-    ></md-organization-chart>
+    ></awc-organization-chart>
   `,
 };
 
@@ -372,28 +372,28 @@ export const Localization: Story = {
     <div style="display:flex; flex-direction:column; gap:32px;">
       <div>
         <p style="font:600 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin:0 0 8px;">Deutsch</p>
-        <md-organization-chart
+        <awc-organization-chart
           label=${L10N.de.label} expand-label=${L10N.de.expand} collapse-label=${L10N.de.collapse}
           .nodes=${[{ id: 'c', name: 'Amy Elsner', title: L10N.de.ceo, avatar: 'https://i.pravatar.cc/80?img=1',
             children: [{ id: 'p', name: 'Asiya Javayant', title: L10N.de.prod, avatar: 'https://i.pravatar.cc/80?img=5' },
                        { id: 'e', name: 'Onyama Limba', title: L10N.de.eng, avatar: 'https://i.pravatar.cc/80?img=15' }] }]}
-        ></md-organization-chart>
+        ></awc-organization-chart>
       </div>
       <div dir="rtl">
         <p style="font:600 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin:0 0 8px;">العربية (RTL)</p>
-        <md-organization-chart
+        <awc-organization-chart
           label=${L10N.ar.label} expand-label=${L10N.ar.expand} collapse-label=${L10N.ar.collapse}
           .nodes=${[{ id: 'c', name: 'إيمي إلسنر', title: L10N.ar.ceo, avatar: 'https://i.pravatar.cc/80?img=1',
             children: [{ id: 'p', name: 'آسيا جافايانت', title: L10N.ar.prod, avatar: 'https://i.pravatar.cc/80?img=5' },
                        { id: 'e', name: 'أونياما ليمبا', title: L10N.ar.eng, avatar: 'https://i.pravatar.cc/80?img=15' }] }]}
-        ></md-organization-chart>
+        ></awc-organization-chart>
       </div>
     </div>
   `,
 };
 
 export const RTL: Story = {
-  render: (_args, { globals }) => html`<div dir="rtl"><md-organization-chart .nodes=${org(globals.locale)} selection-mode="single"></md-organization-chart></div>`,
+  render: (_args, { globals }) => html`<div dir="rtl"><awc-organization-chart .nodes=${org(globals.locale)} selection-mode="single"></awc-organization-chart></div>`,
   /** Under dir="rtl" the horizontal arrows invert (forward = ArrowLeft). */
   play: async ({ canvasElement }) => {
     const chart = await getChart(canvasElement);
@@ -427,7 +427,7 @@ export const RTL: Story = {
 export const DarkTheme: Story = {
   parameters: { backgrounds: { default: 'dark' } },
   globals: { theme: 'dark' },
-  render: (_args, { globals }) => html`<md-organization-chart .nodes=${org(globals.locale)} selection-mode="single" .selectedIds=${['eng']}></md-organization-chart>`,
+  render: (_args, { globals }) => html`<awc-organization-chart .nodes=${org(globals.locale)} selection-mode="single" .selectedIds=${['eng']}></awc-organization-chart>`,
 };
 
 /** Per-instance theming via the public CSS custom properties. */
@@ -442,7 +442,7 @@ export const CustomCSS: Story = {
         --md-org-chart-sibling-gap: 24px;
       }
     </style>
-    <md-organization-chart class="branded" .nodes=${org(globals.locale)} selection-mode="single"></md-organization-chart>
+    <awc-organization-chart class="branded" .nodes=${org(globals.locale)} selection-mode="single"></awc-organization-chart>
   `,
 };
 
@@ -466,12 +466,12 @@ export const Accessibility: Story = {
     },
   },
   render: (_args, { globals }) => html`
-    <md-organization-chart
+    <awc-organization-chart
       label="Company org chart"
       selection-mode="single"
       .selectedIds=${['prod']}
       .nodes=${org(globals.locale)}
-    ></md-organization-chart>
+    ></awc-organization-chart>
     <details style="font: 13px/1.6 system-ui; opacity: 0.85; margin-top: 20px; max-inline-size: 560px;">
       <summary>Keyboard &amp; AT contract</summary>
       <ul style="line-height: 1.9;">
@@ -491,16 +491,16 @@ export const Accessibility: Story = {
 
 export const Empty: Story = {
   render: (_args, { globals }) => html`
-    <md-organization-chart .nodes=${[]}>
+    <awc-organization-chart .nodes=${[]}>
       <span slot="empty">${t(globals.locale, 'orgchart.empty')}</span>
-    </md-organization-chart>
+    </awc-organization-chart>
   `,
 };
 
 /** A node flagged `selectable: false` stays inert even in a selectable mode. */
 export const NonSelectableNode: Story = {
   render: () => html`
-    <md-organization-chart
+    <awc-organization-chart
       selection-mode="single"
       .nodes=${[
         {
@@ -511,7 +511,7 @@ export const NonSelectableNode: Story = {
           ],
         },
       ]}
-    ></md-organization-chart>
+    ></awc-organization-chart>
   `,
   /** The per-node `selectable: false` guard blocks selection without blocking focus. */
   play: async ({ canvasElement, step }) => {

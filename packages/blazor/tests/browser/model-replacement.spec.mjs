@@ -47,7 +47,7 @@ for (const { path, runtime, warm } of modes) {
 
       const north = page.getByRole('textbox', { name: 'north' });
       const south = page.getByRole('textbox', { name: 'south' });
-      const rowOrder = page.locator('awc-shell:has(> md-text-field:is(#north, #south))');
+      const rowOrder = page.locator('awc-shell:has(> awc-text-field:is(#north, #south))');
       const identities = () => rowOrder.evaluateAll(elements => elements.map(element => element.getAttribute('data-awc-id')));
       await north.fill('Edited north');
       await expect(north).toHaveValue('Edited north');

@@ -74,7 +74,7 @@
 
       <!--
         The wrapper is what makes `data`, `labels` and `valueFormatter` land as
-        JS properties; an `md-sparkline` written out here would stringify all
+        JS properties; an `awc-sparkline` written out here would stringify all
         three.
       -->
       <div class="estimate__spark">

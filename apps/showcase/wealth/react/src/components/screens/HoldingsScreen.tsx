@@ -7,7 +7,7 @@
  * resulting rows down. The filter bar reports intent, the tables page and render
  * — neither of them decides which rows exist.
  *
- * TWO VIEWS OF ONE BOOK, so `md-tabs` is legitimate here and only here: holdings
+ * TWO VIEWS OF ONE BOOK, so `awc-tabs` is legitimate here and only here: holdings
  * and the instrument universe are sibling views of the same data, not
  * destinations (§7.3). The rail and the bar own destinations, and the shell owns
  * those.
@@ -78,7 +78,7 @@ export function HoldingsScreen() {
   const [positionSort, setPositionSort] = useState(POSITION_SORT);
   const [instrumentSort, setInstrumentSort] = useState(INSTRUMENT_SORT);
   const [tab, setTab] = useState(0);
-  // md-tab-panels does not lazily render, so the second table would mount with
+  // awc-tab-panels does not lazily render, so the second table would mount with
   // the screen. It is built on first activation instead, which is what the
   // manual asks for and what keeps forty sparklines off the first paint.
   const [universeSeen, setUniverseSeen] = useState(false);
@@ -317,8 +317,8 @@ export function HoldingsScreen() {
       </section>
 
       {/*
-        The filter bar is NOT wrapped in a card. `md-search`'s docked panel and
-        both `md-menu`s are popups, and a card is the surface most likely to clip
+        The filter bar is NOT wrapped in a card. `awc-search`'s docked panel and
+        both `awc-menu`s are popups, and a card is the surface most likely to clip
         one — the same `overflow: hidden` that slices a badge in half.
       */}
       <HoldingsFilters
@@ -364,25 +364,25 @@ export function HoldingsScreen() {
       />
 
       {/*
-        Two views of one book. `md-tabs` renders no content of its own;
-        `md-tab-panels` finds the strip, follows `mdTabChange` and wires the
+        Two views of one book. `awc-tabs` renders no content of its own;
+        `awc-tab-panels` finds the strip, follows `mdTabChange` and wires the
         tab↔panel ARIA both ways, so the listener above is for the side effect
         only. `sizing="active"` because the two tables differ in height by
         hundreds of pixels and a region sized to the taller one would leave the
         shorter view sitting in a hole.
       */}
-      <md-tabs
+      <awc-tabs
         ref={tabsRef}
         aria-label={t('wealth.screen.holdings.title')}
         active-tab-index={tab}
         tab-width="auto"
       >
-        <md-tab label={t('wealth.panel.holdings')} />
-        <md-tab label={t('wealth.panel.universe')} />
-      </md-tabs>
+        <awc-tab label={t('wealth.panel.holdings')} />
+        <awc-tab label={t('wealth.panel.universe')} />
+      </awc-tabs>
 
-      <md-tab-panels sizing="active">
-        <md-tab-panel>
+      <awc-tab-panels sizing="active">
+        <awc-tab-panel>
           <PositionsTable
             rows={positions}
             // The query itself, so the rows can mark what it matched. The
@@ -392,13 +392,13 @@ export function HoldingsScreen() {
             defaultSort={POSITION_SORT}
             onSort={setPositionSort}
           />
-        </md-tab-panel>
-        <md-tab-panel>
+        </awc-tab-panel>
+        <awc-tab-panel>
           {/*
             A SKELETON, NOT `null`, WHILE THE TABLE IS STILL UNMOUNTED.
 
-            `md-tab-panels sizing="active"` takes its height from whichever panel
-            is active. `md-tabs` flips that on click, from its own state, in the
+            `awc-tab-panels sizing="active"` takes its height from whichever panel
+            is active. `awc-tabs` flips that on click, from its own state, in the
             same frame — but React only mounts this table on the NEXT commit,
             because `universeSeen` is set by the event handler. For exactly one
             frame the active panel was empty, so the container measured 0 and the
@@ -421,8 +421,8 @@ export function HoldingsScreen() {
           ) : (
             <TableSkeleton rows={19} />
           )}
-        </md-tab-panel>
-      </md-tab-panels>
+        </awc-tab-panel>
+      </awc-tab-panels>
 
       {/* Everything below reads the FILTERED rows, so the breakdowns answer
           questions about what is on screen rather than about the whole book. */}
@@ -491,7 +491,7 @@ export function HoldingsScreen() {
       <Panel title={t('wealth.panel.concentration')} subtitle={t('wealth.table.bookWeight')}>
         <div className="grid-2">
           {concentrated.map((holding) => (
-            <md-card variant="outlined" full-width class="alloc-row" key={holding.instrumentId}>
+            <awc-card variant="outlined" full-width class="alloc-row" key={holding.instrumentId}>
               <div className="alloc-row__head">
                 <p className="alloc-row__name">
                   {holding.ticker} · {holding.instrumentName}
@@ -523,7 +523,7 @@ export function HoldingsScreen() {
                 max={concentrated[0]?.weight || 1}
                 thickness={6}
               />
-            </md-card>
+            </awc-card>
           ))}
         </div>
       </Panel>
@@ -550,12 +550,12 @@ export function HoldingsScreen() {
  *
  *   .kpi-grid      four tiles          152px
  *   .stack         the filter bar      108px  (field row + filter-chip row)
- *   md-tabs        two tabs             48px
+ *   awc-tabs        two tabs             48px
  *   the table                          840px
  *   .grid-3        three panels        268px
  *   the panel      concentration       498px
  *
- * ONE ANNOUNCEMENT. `md-skeleton` is a polite live region by default, so a
+ * ONE ANNOUNCEMENT. `awc-skeleton` is a polite live region by default, so a
  * screenful of them is a dozen announcements for one event. Every shape here
  * takes `announce` off; the first KPI tile carries the screen's name and is the
  * only one that speaks.
@@ -580,7 +580,7 @@ function HoldingsSkeleton({ label }: { label: string }) {
 
         The height is unchanged and has to be, so the `.stack` is still 56 + 12 +
         40 = 108. Those are the real bar's own two rows, measured on it: the
-        field row is 56 because `md-search` is 56 (the two outlined fields beside
+        field row is 56 because `awc-search` is 56 (the two outlined fields beside
         it are 48 and the two buttons 40, and a `.row` is as tall as its tallest
         child), and the chip row is the 40px `min-block-size` `HoldingsFilters`
         reserves so that picking a filter never pushes the table down.
@@ -618,7 +618,7 @@ function HoldingsSkeleton({ label }: { label: string }) {
 
         {/*
           THE CHIP ROW IS A RESERVATION, and the pills say what it reserves.
-          Three of them rather than a bar: the row holds `md-chip variant="input"`
+          Three of them rather than a bar: the row holds `awc-chip variant="input"`
           tokens at 32px with an 8px corner, so three short pills read as "your
           filters will appear here" where a 662px slab read as content about to
           land.
@@ -640,7 +640,7 @@ function HoldingsSkeleton({ label }: { label: string }) {
         buttons.
 
         A 28px bar and nothing around it. It used to be that bar centred inside a
-        48px band, because `md-tabs` occupies 48 and every block here had to
+        48px band, because `awc-tabs` occupies 48 and every block here had to
         match the real layout to the pixel or the table moved. The placeholder is
         painted over content that keeps its own box now, so the band was 20px of
         empty space buying nothing.

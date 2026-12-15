@@ -2,11 +2,11 @@
 #nullable enable
 namespace Awc.Blazor.Prerendering;
 
-/// <summary>The prerender request of <c>MdCheckbox</c> (<c>md-checkbox</c>): its values when its prerender pass calls the port.</summary>
+/// <summary>The prerender request of <c>MdCheckbox</c> (<c>awc-checkbox</c>): its values when its prerender pass calls the port.</summary>
 public sealed record MdCheckboxPrerenderRequest : global::Awc.Blazor.Prerendering.AwcPrerenderRequest
 {
-    /// <summary>The Core tag, <c>md-checkbox</c>.</summary>
-    public override string Tag => "md-checkbox";
+    /// <summary>The Core tag, <c>awc-checkbox</c>.</summary>
+    public override string Tag => "awc-checkbox";
 
     /// <summary>The bound <c>Value</c> as <c>MdCheckbox</c> shows it.</summary>
     public bool Value { get; init; }

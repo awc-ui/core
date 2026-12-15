@@ -2,7 +2,7 @@ import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 import { gateBlazor } from './startup-gates.mjs';
 
-const selector = '[data-testid="checkbox-form"] md-checkbox';
+const selector = '[data-testid="checkbox-form"] awc-checkbox';
 
 function watchCheckbox(selector) {
   const frames = [];
@@ -93,14 +93,14 @@ for (const [mode, runtime, warm] of [
         let releaseCore;
         try {
           if (warm) {
-            await page.goto('/md-checkbox/wasm/prerender-on');
+            await page.goto('/awc-checkbox/wasm/prerender-on');
             await expect(page.getByTestId('runtime')).toHaveText('WebAssembly', { timeout: 20_000 });
             await expect(page.locator(selector).locator('..')).toHaveAttribute('data-awc-ready', /\battached\b/);
           }
           await page.addInitScript(watchCheckbox, selector);
           await gateBlazor(page);
           const coreDelay = new Promise(resolve => { releaseCore = resolve; });
-          const coreAsset = /\/core\/components\/md-checkbox(?:\.[^/.]+)?\.js$/;
+          const coreAsset = /\/core\/components\/awc-checkbox(?:\.[^/.]+)?\.js$/;
           let observeRequest;
           const request = new Promise(resolve => { observeRequest = resolve; });
           await page.route(url => coreAsset.test(url.pathname), async route => {
@@ -109,7 +109,7 @@ for (const [mode, runtime, warm] of [
             await route.continue();
           });
 
-          await page.goto(`/md-checkbox/${mode}/prerender-on?ChangeAtActivation=true`, { waitUntil: 'commit' });
+          await page.goto(`/awc-checkbox/${mode}/prerender-on?ChangeAtActivation=true`, { waitUntil: 'commit' });
           const host = page.locator(selector);
           const shell = host.locator('..');
           await expect(host.getByRole('img', { name: 'Unchecked' })).toBeVisible();
@@ -117,7 +117,7 @@ for (const [mode, runtime, warm] of [
           if (coreFirst) {
             await page.evaluate(() => {
               const { library } = JSON.parse(document.querySelector('meta[name="awc-compat"]').content);
-              const url = new URL(`_content/Awc.Blazor/v/${library}/core/components/md-checkbox.js`, document.baseURI);
+              const url = new URL(`_content/Awc.Blazor/v/${library}/core/components/awc-checkbox.js`, document.baseURI);
               void import(url.href).then(module => module.defineCustomElement());
             });
           } else {

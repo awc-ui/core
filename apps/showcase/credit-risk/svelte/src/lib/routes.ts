@@ -14,7 +14,7 @@
  * both prefix `BASE_PATH` themselves, exactly as SvelteKit's `base` did in the
  * build these screens were copied from. Passing an already-prefixed path there
  * would double the segment. Use `withBase()` for raw `href` attributes on
- * custom elements (`md-button`, `md-breadcrumb-item`), where nothing prefixes
+ * custom elements (`awc-button`, `awc-breadcrumb-item`), where nothing prefixes
  * anything for us.
  */
 

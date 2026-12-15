@@ -5,7 +5,7 @@ import { createPageTransform } from '@awc-ui/core/ssr/sveltekit';
 export const handle: Handle = ({ event, resolve }) => resolve(event, {
   // One buffer per request: chunks are not necessarily well-formed HTML.
   transformPageChunk: createPageTransform(async (html) => {
-    if (!html.includes('<md-')) return html;
+    if (!html.includes('<awc-')) return html;
     const result = await renderToString(html, {
       fullDocument: true,
       serializeShadowRoot: 'declarative-shadow-dom',

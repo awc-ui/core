@@ -1,30 +1,30 @@
 <template>
   <div>
-    <md-app-bar headline="Acme Analytics" subtitle="Overview">
-      <md-switch ref="themeSwitch" slot="trailing" aria-label="Dark mode"></md-switch>
-    </md-app-bar>
+    <awc-app-bar headline="Acme Analytics" subtitle="Overview">
+      <awc-switch ref="themeSwitch" slot="trailing" aria-label="Dark mode"></awc-switch>
+    </awc-app-bar>
 
     <main style="padding:24px;font-family:system-ui,sans-serif;display:grid;gap:20px;max-width:840px;margin:0 auto">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
-        <md-card variant="elevated">
+        <awc-card variant="elevated">
           <div style="padding:16px;display:grid;gap:4px">
             <span style="font:var(--md-sys-typescale-label-large);color:var(--md-sys-color-on-surface-variant)">Revenue</span>
             <span style="font:var(--md-sys-typescale-headline-medium)">$48.2k</span>
             <span style="font:var(--md-sys-typescale-body-small);color:var(--md-sys-color-primary)">+12% vs last month</span>
           </div>
-        </md-card>
-        <md-card variant="filled">
+        </awc-card>
+        <awc-card variant="filled">
           <div style="padding:16px;display:grid;gap:4px">
             <span style="font:var(--md-sys-typescale-label-large);color:var(--md-sys-color-on-surface-variant)">Active users</span>
             <span style="font:var(--md-sys-typescale-headline-medium)">1,284</span>
             <span style="font:var(--md-sys-typescale-body-small);color:var(--md-sys-color-primary)">+4.6% vs last month</span>
           </div>
-        </md-card>
+        </awc-card>
       </div>
 
-      <md-card variant="outlined">
+      <awc-card variant="outlined">
         <div style="padding:16px">
-          <md-line-chart
+          <awc-line-chart
             ref="chart"
             label="Sessions"
             subtitle="Last 8 weeks"
@@ -32,38 +32,38 @@
             area
             legend="none"
             style="block-size:260px"
-          ></md-line-chart>
+          ></awc-line-chart>
         </div>
-      </md-card>
+      </awc-card>
 
-      <md-table-container>
-        <md-table column-template="2fr 1fr 1fr" label="Recent invoices" striped>
-          <md-table-head>
-            <md-table-row rowgroup="head">
-              <md-table-cell head scope="col">Client</md-table-cell>
-              <md-table-cell head scope="col" numeric>Amount</md-table-cell>
-              <md-table-cell head scope="col">Status</md-table-cell>
-            </md-table-row>
-          </md-table-head>
-          <md-table-body>
-            <md-table-row value="inv-1">
-              <md-table-cell>Acme Corp</md-table-cell>
-              <md-table-cell numeric>$1,200</md-table-cell>
-              <md-table-cell>Paid</md-table-cell>
-            </md-table-row>
-            <md-table-row value="inv-2">
-              <md-table-cell>Globex</md-table-cell>
-              <md-table-cell numeric>$860</md-table-cell>
-              <md-table-cell>Pending</md-table-cell>
-            </md-table-row>
-            <md-table-row value="inv-3">
-              <md-table-cell>Initech</md-table-cell>
-              <md-table-cell numeric>$2,400</md-table-cell>
-              <md-table-cell>Paid</md-table-cell>
-            </md-table-row>
-          </md-table-body>
-        </md-table>
-      </md-table-container>
+      <awc-table-container>
+        <awc-table column-template="2fr 1fr 1fr" label="Recent invoices" striped>
+          <awc-table-head>
+            <awc-table-row rowgroup="head">
+              <awc-table-cell head scope="col">Client</awc-table-cell>
+              <awc-table-cell head scope="col" numeric>Amount</awc-table-cell>
+              <awc-table-cell head scope="col">Status</awc-table-cell>
+            </awc-table-row>
+          </awc-table-head>
+          <awc-table-body>
+            <awc-table-row value="inv-1">
+              <awc-table-cell>Acme Corp</awc-table-cell>
+              <awc-table-cell numeric>$1,200</awc-table-cell>
+              <awc-table-cell>Paid</awc-table-cell>
+            </awc-table-row>
+            <awc-table-row value="inv-2">
+              <awc-table-cell>Globex</awc-table-cell>
+              <awc-table-cell numeric>$860</awc-table-cell>
+              <awc-table-cell>Pending</awc-table-cell>
+            </awc-table-row>
+            <awc-table-row value="inv-3">
+              <awc-table-cell>Initech</awc-table-cell>
+              <awc-table-cell numeric>$2,400</awc-table-cell>
+              <awc-table-cell>Paid</awc-table-cell>
+            </awc-table-row>
+          </awc-table-body>
+        </awc-table>
+      </awc-table-container>
     </main>
   </div>
 </template>

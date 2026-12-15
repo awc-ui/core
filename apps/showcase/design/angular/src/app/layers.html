@@ -4,7 +4,7 @@
       <h3>{{ studio.t('Layers') }} <span>{{doc.layers.length}}</span></h3>
       <p>{{ studio.t('Your composition, piece by piece.') }}</p>
     </div>
-    <md-icon-button
+    <awc-icon-button
       icon="add"
       [attr.aria-label]="studio.t('Insert a layer')"
       (click)="studio.emit('pictor:insert')"
@@ -57,14 +57,14 @@
         >{{layerIcon(row.layer.kind)}}</span
       ><span class="tree__name" [title]="row.layer.name"
         >{{row.layer.name}}</span
-      ><md-icon-button
+      ><awc-icon-button
         class="tree__toggle"
         size="x-small"
         [icon]="row.layer.visible?'visibility':'visibility_off'"
         [attr.aria-label]="studio.t(row.layer.visible?'Hide {name}':'Show {name}',{name:row.layer.name})"
         [attr.data-visibility]="row.layer.id"
         (click)="visibility(row.layer.id,$event)"
-      /><md-icon-button
+      /><awc-icon-button
         class="tree__toggle"
         size="x-small"
         [icon]="row.layer.locked?'lock':'lock_open'"

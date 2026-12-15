@@ -103,7 +103,7 @@ function isChartSlotNode(node, root = false) {
   if (node.text !== undefined) return true;
   const { tag, attrs, children } = node;
   const keys = Object.keys(attrs).filter(name => !(root && name === 'slot'));
-  if (tag === 'md-progress-indicator') {
+  if (tag === 'awc-progress-indicator') {
     return keys.every(name => [...chartSlotAttrs, 'variant', 'indeterminate', 'size', 'label'].includes(name)) &&
       (attrs.variant === 'linear' && attrs.size === undefined || attrs.variant === 'circular' && attrs.size === '40') &&
       Object.hasOwn(attrs, 'indeterminate') && typeof attrs.label === 'string' && !children.length;
@@ -135,7 +135,7 @@ function chartSlotNode(node) {
   const { tag, attrs, children } = node;
   const present = Object.entries(attrs).filter(([name]) => chartSlotAttrs.includes(name))
     .map(([name, value]) => ` ${name}="${attribute(value)}"`).join('');
-  if (tag === 'md-progress-indicator') {
+  if (tag === 'awc-progress-indicator') {
     const circular = attrs.variant === 'circular';
     const size = circular ? ' Size="40"' : '';
     return `<MdProgressIndicator Variant="MdProgressIndicatorVariant.${circular ? 'Circular' : 'Linear'}" Indeterminate="true" Label="${attribute(attrs.label)}"${size}${present} />`;

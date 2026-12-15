@@ -68,7 +68,7 @@ import { ShowcaseService } from '../lib/showcase.service';
   template: `
     <header class="post-card__head">
       <a class="post-card__author" [routerLink]="personPath">
-        <awc-avatar [person]="item.author" [size]="compact ? 'small' : 'medium'"></awc-avatar>
+        <awc-showcase-avatar [person]="item.author" [size]="compact ? 'small' : 'medium'"></awc-showcase-avatar>
       </a>
       <div class="post-card__names">
         <span class="post-card__in">
@@ -185,7 +185,7 @@ export class PostBodyComponent {
         }
       </div>
     } @else if (item.post.link) {
-      <md-tooltip [attr.text]="notReal">
+      <awc-tooltip [attr.text]="notReal">
         <div class="link-card">
           <awc-media [media]="item.post.link.image" className="link-card__image"></awc-media>
           <div class="link-card__text">
@@ -194,7 +194,7 @@ export class PostBodyComponent {
             <p class="link-card__about">{{ alt(item.post.link.descriptionKey) }}</p>
           </div>
         </div>
-      </md-tooltip>
+      </awc-tooltip>
     } @else if (inner) {
       <div class="shared-post">
         <awc-byline [item]="inner" [compact]="true"></awc-byline>
@@ -248,7 +248,7 @@ export class PostAttachmentComponent {
         [attr.data-depth]="node.comment.depth"
       >
         <a class="comment__avatar" [routerLink]="selfPath">
-          <awc-avatar [person]="node.author" size="small"></awc-avatar>
+          <awc-showcase-avatar [person]="node.author" size="small"></awc-showcase-avatar>
         </a>
 
         <div>
@@ -393,7 +393,7 @@ export class ThreadBranchComponent {
       }
 
       <div class="comment-compose">
-        <md-text-field
+        <awc-text-field
           variant="outlined"
           [attr.label]="commentLabel"
           [attr.value]="draft"
@@ -401,13 +401,13 @@ export class ThreadBranchComponent {
           rows="1"
           full-width
           (mdInput)="onInput($event)"
-        ></md-text-field>
-        <md-button
+        ></awc-text-field>
+        <awc-button
           variant="filled"
           icon="send"
           [attr.soft-disabled]="draft.trim() === '' ? '' : null"
           (mdClick)="post()"
-          >{{ postLabel }}</md-button
+          >{{ postLabel }}</awc-button
         >
       </div>
     </div>
@@ -494,14 +494,14 @@ export class CommentThreadComponent {
 
         <div class="post-actions">
           <awc-react-button [mine]="mine" (pick)="react($event)"></awc-react-button>
-          <md-button
+          <awc-button
             variant="text"
             icon="mode_comment"
             [attr.aria-expanded]="open"
             (mdClick)="open = !open"
-            >{{ commentLabel }}</md-button
+            >{{ commentLabel }}</awc-button
           >
-          <md-button variant="text" icon="share" (mdClick)="share()">{{ shareLabel }}</md-button>
+          <awc-button variant="text" icon="share" (mdClick)="share()">{{ shareLabel }}</awc-button>
         </div>
 
         @if (open) {
@@ -663,7 +663,7 @@ export class EventRailRowComponent {
       <div class="rail-block">
         @for (person of rail.contacts; track person.id) {
           <a class="rail-row" [routerLink]="personPath(person)">
-            <awc-avatar [person]="person" size="small"></awc-avatar>
+            <awc-showcase-avatar [person]="person" size="small"></awc-showcase-avatar>
             <span class="rail-row__text">
               <span class="rail-row__name">{{ person.displayName }}</span>
             </span>
@@ -705,7 +705,7 @@ export class RightRailComponent {
   template: `
     @if (!open) {
       <div class="composer">
-        <awc-avatar [person]="viewer" size="medium"></awc-avatar>
+        <awc-showcase-avatar [person]="viewer" size="medium"></awc-showcase-avatar>
         <button type="button" class="composer__trigger" (click)="open = true">
           {{ triggerLabel }}
         </button>
@@ -713,7 +713,7 @@ export class RightRailComponent {
     } @else {
       <div class="composer__open">
         <div class="composer">
-          <awc-avatar [person]="viewer" size="medium"></awc-avatar>
+          <awc-showcase-avatar [person]="viewer" size="medium"></awc-showcase-avatar>
           <span class="post-card__names">
             <span class="post-card__name">{{ viewer.displayName }}</span>
             <span class="post-card__meta">
@@ -723,7 +723,7 @@ export class RightRailComponent {
           </span>
         </div>
 
-        <md-text-field
+        <awc-text-field
           variant="outlined"
           [attr.label]="composeLabel"
           [attr.value]="body"
@@ -731,27 +731,27 @@ export class RightRailComponent {
           rows="3"
           full-width
           (mdInput)="onInput($event)"
-        ></md-text-field>
+        ></awc-text-field>
 
         <div class="composer__foot">
           @for (option of audiences; track option.value) {
-            <md-chip
+            <awc-chip
               variant="filter"
               appearance="outlined"
               [attr.icon]="iconFor(option.value)"
               [attr.label]="label(option.labelKey)"
               [attr.selected]="audience === option.value ? '' : null"
               (click)="audience = option.value"
-            ></md-chip>
+            ></awc-chip>
           }
           <span class="composer__spacer"></span>
-          <md-button variant="text" (mdClick)="cancel()">{{ cancelLabel }}</md-button>
-          <md-button
+          <awc-button variant="text" (mdClick)="cancel()">{{ cancelLabel }}</awc-button>
+          <awc-button
             variant="filled"
             icon="send"
             [attr.soft-disabled]="body.trim() === '' ? '' : null"
             (mdClick)="post()"
-            >{{ postLabel }}</md-button
+            >{{ postLabel }}</awc-button
           >
         </div>
       </div>
@@ -833,7 +833,7 @@ export class ComposerComponent {
         ></awc-media>
         <div class="profile-head__row">
           <span class="profile-head__avatar">
-            <awc-avatar [person]="summary.person" size="large"></awc-avatar>
+            <awc-showcase-avatar [person]="summary.person" size="large"></awc-showcase-avatar>
           </span>
           <div class="profile-head__text">
             <h2 class="profile-head__name">
@@ -1022,7 +1022,7 @@ export class EventDateComponent {
 
       <span class="event-row__action row">
         @for (choice of choices; track choice) {
-          <md-icon-button
+          <awc-icon-button
             [attr.icon]="rsvpGlyph(choice)"
             [attr.data-rsvp]="choice"
             [attr.data-on]="rsvp === choice ? '' : null"
@@ -1030,7 +1030,7 @@ export class EventDateComponent {
             [attr.aria-label]="label('community.rsvp.' + choice)"
             [attr.aria-pressed]="rsvp === choice"
             (mdClick)="answer(choice)"
-          ></md-icon-button>
+          ></awc-icon-button>
         }
       </span>
     </div>

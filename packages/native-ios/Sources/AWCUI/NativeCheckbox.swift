@@ -4,7 +4,7 @@ import CoreText
 
 // MARK: Source model
 
-/// md-checkbox's render/class logic (md-checkbox.tsx) as a pure model.
+/// awc-checkbox's render/class logic (awc-checkbox.tsx) as a pure model.
 struct AWCCheckboxModel: Equatable {
     var checked = false, indeterminate = false, disabled = false, softDisabled = false, error = false, required = false, hidden = false, decorative = false
     var errorText = "", supportingText = "", validationMessage = ""
@@ -27,7 +27,7 @@ struct AWCCheckboxModel: Equatable {
 
 struct AWCCheckboxStates: Equatable, Hashable { var hover = false, focusVisible = false, active = false, pressed = false }
 
-/// Every value md-checkbox.css derives, rule by rule in specificity and source order.
+/// Every value awc-checkbox.css derives, rule by rule in specificity and source order.
 struct AWCCheckboxStyle {
     let model: AWCCheckboxModel, appearance: AWCCheckboxAppearance, parts: AWCCheckboxPartAppearance, tokens: [String: String], density: Double
     func token(_ name: String, _ fallback: String) -> String { tokens["--md-sys-color-" + name] ?? fallback }
@@ -73,7 +73,7 @@ struct AWCCheckboxStyle {
     func scale(_ s: AWCCheckboxStates) -> Double { s.pressed && !model.disabledClass ? 0.82 : 1 }
 }
 
-/// The check / remove glyph: Material Symbols with FILL 1, wght 600, GRAD 0, opsz 24 (md-checkbox.css).
+/// The check / remove glyph: Material Symbols with FILL 1, wght 600, GRAD 0, opsz 24 (awc-checkbox.css).
 enum AWCCheckboxGlyph {
     static func font(size: Double) -> CTFont {
         _ = AWCNativeFonts.symbolFamily()
@@ -90,7 +90,7 @@ enum AWCCheckboxGlyph {
     }
 }
 
-/// One md-ripple wave in the ripple layer (a state-layer-sized circle): grows 450 ms, fades 150 ms from
+/// One awc-ripple wave in the ripple layer (a state-layer-sized circle): grows 450 ms, fades 150 ms from
 /// max(grow end, release), peak opacity 0.12, radius to the farthest corner of the layer box.
 struct AWCCheckboxWave: Equatable {
     var origin: CGPoint, radius: Double, began: Double, released: Double?
@@ -263,7 +263,7 @@ struct AWCNativeCheckbox: View {
         }
         // The Web error line is role="alert": announce it assertively when it appears or changes.
         .onChange(of: m.hasError ? m.supportMessage : "") { _, message in if !message.isEmpty { var text = AttributedString(message); text.accessibilitySpeechAnnouncementPriority = .high; AccessibilityNotification.Announcement(text).post() } }
-        .awcInspect(nodeID: node.id, name: "md-checkbox") { _ in
+        .awcInspect(nodeID: node.id, name: "awc-checkbox") { _ in
             func rgba(_ c: Color) -> AWCValue { let r = c.resolve(in: EnvironmentValues()); return .array([.number(Double(r.red)), .number(Double(r.green)), .number(Double(r.blue)), .number(Double(r.opacity))]) }
             return ["renderTime": .number(t), "touch": .number(touch), "containerSize": .number(c), "containerX": .number(inset), "iconSize": .number(st.icon), "stateLayerSize": .number(sl),
                     "outlineWidth": .number(st.outlineWidth), "containerColor": rgba(fill), "outlineColor": rgba(outline), "scale": .number(scale),
@@ -286,7 +286,7 @@ struct AWCNativeCheckbox: View {
                 if !began {
                     began = true; held = true
                     if !model.disabledClass { pressed = true }   // pointerdown
-                    // md-ripple: a press on the (circular) ripple layer starts a wave at the press point.
+                    // awc-ripple: a press on the (circular) ripple layer starts a wave at the press point.
                     let st = style, sl = st.stateLayer, local = CGPoint(x: value.startLocation.x - globalFrame.minX - (st.touch - sl) / 2, y: value.startLocation.y - globalFrame.minY - (st.touch - sl) / 2)
                     if !model.disabledClass && hypot(local.x - sl / 2, local.y - sl / 2) <= sl / 2 {
                         let dx = max(local.x, sl - local.x), dy = max(local.y, sl - local.y)
@@ -314,7 +314,7 @@ struct AWCNativeCheckbox: View {
 }
 
 extension AWCNativeView {
-    /// md-checkbox: the dedicated renderer. The source has no slots: authored children are not rendered.
+    /// awc-checkbox: the dedicated renderer. The source has no slots: authored children are not rendered.
     var nativeCheckbox: some View {
         AWCNativeCheckbox(node: node, theme: theme, checked: b("checked"), indeterminate: b("indeterminate"), label: [node.properties["aria-label"]?.string, node.properties["ariaLabel"]?.string].compactMap { $0 }.first { !$0.isEmpty } ?? "",
                           validationMessage: registeredForm?.validationMessages[formRegistrationID] ?? "", toggle: { checkboxToggle() }, validityChanged: { emit("mdValidityChange", $0) }, formResets: registeredForm?.resetCount ?? 0)

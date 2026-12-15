@@ -6,7 +6,7 @@ import type { LibraryOptions } from "./library";
 import type { ChildEntry } from "./protocol/messages";
 import type { ReconcileKind } from "./reconcile";
 
-const tag = "md-navigation-rail-tab";
+const tag = "awc-navigation-rail-tab";
 const tabText = { label: "label", icon: "icon", href: "href", target: "target", badgeValue: "badge-value" } as const;
 const attributes = [childKeyAttribute, "value", ...Object.values(tabText), "density", "disabled", "badge"];
 type Rail = HTMLElement & { activeIndex: number };

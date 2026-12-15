@@ -20,12 +20,12 @@
  * a lazy-mount concern: it builds panel 0 with the screen and warms the other
  * three in idle time, because mounting ~120 elements in the frame a panel
  * becomes visible is a measurable flicker. This build has no such frame — all
- * four panels are in the file the server sent, already parsed — so `md-tabs`
+ * four panels are in the file the server sent, already parsed — so `awc-tabs`
  * switching between them is the component's own behaviour and needs nothing.
  *
  * DETACH, NEVER HIDE. Where React renders a node conditionally, this removes it
  * from the document and keeps the reference, rather than setting `hidden` on
- * it. `verify-showcase-parity.mjs` counts the live `md-*` census, and a hidden
+ * it. `verify-showcase-parity.mjs` counts the live `awc-*` census, and a hidden
  * element is still in it; more to the point, `visibility`/`display` leave a
  * control in the accessibility tree that React never rendered at all.
  */
@@ -45,7 +45,7 @@ const DEFAULT_VIEW = { benchmark: true, trend: true, cash: true, inBand: true };
  * the message there is what keeps a second notification able to reopen it.
  */
 function bindSnackbar(root) {
-  const bar = root.querySelector('md-snackbar[data-snackbar]');
+  const bar = root.querySelector('awc-snackbar[data-snackbar]');
   if (!bar) return () => {};
 
   bar.addEventListener('mdClose', () => {
@@ -88,8 +88,8 @@ function bindNotifyButtons(root, notify) {
  * into a state the reset cannot get it out of.
  */
 function bindSettings(root) {
-  const sheet = root.querySelector('md-side-sheet[data-settings]');
-  const list = root.querySelector('md-list[data-settings-list]');
+  const sheet = root.querySelector('awc-side-sheet[data-settings]');
+  const list = root.querySelector('awc-list[data-settings-list]');
   if (!sheet || !list) return;
 
   const view = { ...DEFAULT_VIEW };
@@ -107,7 +107,7 @@ function bindSettings(root) {
     sheet.open = true;
   });
 
-  // `md-switch` emits `mdChange` AFTER it has flipped itself, so the element's
+  // `awc-switch` emits `mdChange` AFTER it has flipped itself, so the element's
   // own state is already right and only the screen has to follow.
   list.addEventListener('mdChange', (event) => {
     const key = event.target?.dataset?.key;
@@ -120,7 +120,7 @@ function bindSettings(root) {
     Object.assign(view, DEFAULT_VIEW);
     // Push the defaults back onto the switches: they own their own selected
     // state, and nothing else would move them.
-    for (const control of list.querySelectorAll('md-switch[data-key]')) {
+    for (const control of list.querySelectorAll('awc-switch[data-key]')) {
       control.selected = DEFAULT_VIEW[control.dataset.key] ?? true;
     }
     apply();
@@ -288,7 +288,7 @@ function bindAllocation(root) {
  * keeps the tree's own highlight on the node the pane is describing.
  */
 function bindOrgChart(root) {
-  const chart = root.querySelector('md-organization-chart[data-selected-id]');
+  const chart = root.querySelector('awc-organization-chart[data-selected-id]');
   const detail = root.querySelector('[data-node-detail]');
   if (!chart) return;
 
@@ -320,11 +320,11 @@ function bindOrgChart(root) {
  * is no inline style for a strict `style-src` to refuse.
  */
 function bindMembers(root, notify) {
-  const list = root.querySelector('md-list[data-members]');
+  const list = root.querySelector('awc-list[data-members]');
   if (!list) return;
 
   const cluster = root.querySelector('[data-cluster]');
-  const counter = cluster?.querySelector('md-chip');
+  const counter = cluster?.querySelector('awc-chip');
   const selected = new Set();
 
   list.addEventListener('mdChange', (event) => {
@@ -338,11 +338,11 @@ function bindMembers(root, notify) {
     else cluster?.setAttribute('aria-hidden', 'true');
   });
 
-  // The row's own trailing contact button. Scoped to `md-icon-button` so the
+  // The row's own trailing contact button. Scoped to `awc-icon-button` so the
   // checkbox beside it — which carries the same `data-id` — cannot raise a
   // message by being ticked.
   list.addEventListener('mdClick', (event) => {
-    if (!event.target?.closest?.('md-icon-button[data-id]')) return;
+    if (!event.target?.closest?.('awc-icon-button[data-id]')) return;
     notify(list.dataset.notifyMessage);
   });
 }
@@ -350,12 +350,12 @@ function bindMembers(root, notify) {
 /* ----------------------------------------------------------------- documents */
 
 /**
- * The advice documents list. The drill is the trailing `md-icon-button` rather
+ * The advice documents list. The drill is the trailing `awc-icon-button` rather
  * than a row-level `href`, matching React — and the destination is the one the
  * build resolved for this page's locale, because routing here is a page load.
  */
 function bindDocuments(root) {
-  const list = root.querySelector('md-list[data-documents]');
+  const list = root.querySelector('awc-list[data-documents]');
   const href = list?.dataset.href;
   if (!list || !href) return;
 
@@ -381,13 +381,13 @@ function bindDocuments(root) {
  * computed a second way, and the second way is the one that drifts.
  */
 function bindHoldingsTab(root) {
-  const table = root.querySelector('md-table[data-sortable]');
-  const body = table?.querySelector('md-table-body');
+  const table = root.querySelector('awc-table[data-sortable]');
+  const body = table?.querySelector('awc-table-body');
   if (!table || !body) return;
 
   const facetRow = root.querySelector('[data-facets]');
   const counter = facetRow?.querySelector('[data-count]');
-  const foot = table.querySelector('md-table-foot');
+  const foot = table.querySelector('awc-table-foot');
   const feet = new Map(
     [...root.querySelectorAll('template[data-foot]')].map((node) => [node.dataset.class, node]),
   );
@@ -425,12 +425,12 @@ function bindHoldingsTab(root) {
   }
 
   facetRow?.addEventListener('mdSelect', (event) => {
-    const chip = event.target?.closest?.('md-chip[data-class]');
+    const chip = event.target?.closest?.('awc-chip[data-class]');
     if (!chip) return;
     state.assetClass = event.detail.selected ? chip.dataset.class : null;
     // Single-select: the component flips the chip that was clicked, and the
     // others have to be told.
-    for (const other of facetRow.querySelectorAll('md-chip[data-class]')) {
+    for (const other of facetRow.querySelectorAll('awc-chip[data-class]')) {
       if (other !== chip) other.selected = false;
     }
     render();
@@ -466,17 +466,17 @@ function bindHoldingsTab(root) {
  * has no `Date.now()` anywhere in it.
  */
 function bindReview(root, notify) {
-  const rating = root.querySelector('md-rating[data-rating]');
-  const button = root.querySelector('md-button[data-review]');
+  const rating = root.querySelector('awc-rating[data-rating]');
+  const button = root.querySelector('awc-button[data-review]');
   if (!rating || !button) return;
 
-  const tooltip = root.querySelector('md-tooltip[data-review-tooltip]');
+  const tooltip = root.querySelector('awc-tooltip[data-review-tooltip]');
   const noteTemplate = root.querySelector('template[data-review-note]');
   const factTemplate = root.querySelector('template[data-review-fact-done]');
 
   let reviewed = false;
 
-  // `md-rating`'s `mdChange` carries the value itself, not an object.
+  // `awc-rating`'s `mdChange` carries the value itself, not an object.
   rating.addEventListener('mdChange', (event) => {
     const score = event.detail;
     if (reviewed) return;
@@ -507,7 +507,7 @@ function bindReview(root, notify) {
 /* --------------------------------------------------------------------------- */
 
 export function enhanceHousehold(root = document) {
-  const screen = root.querySelector('md-snackbar[data-snackbar]');
+  const screen = root.querySelector('awc-snackbar[data-snackbar]');
   if (!screen || screen.hasAttribute('data-bound')) return;
   screen.setAttribute('data-bound', '');
 

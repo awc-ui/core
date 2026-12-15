@@ -16,14 +16,14 @@ function fixture(t, tag, { raw, normalize = value => value, composing = false, c
   const host = window.document.querySelector(tag), root = host.attachShadow({ mode: "open" });
   Object.assign(host, { length: 4, mask: false, disabled: false, inputValue: "", value: "" });
   let field = host;
-  if (tag !== "md-otp-field") {
-    field = window.document.createElement("md-text-field");
+  if (tag !== "awc-otp-field") {
+    field = window.document.createElement("awc-text-field");
     field.setAttribute("part", "field"); root.append(field); field.attachShadow({ mode: "open" });
   }
-  field.shadowRoot.innerHTML = tag === "md-otp-field" ? '<input part="cell"><input part="cell"><input part="cell"><input part="cell">'
+  field.shadowRoot.innerHTML = tag === "awc-otp-field" ? '<input part="cell"><input part="cell"><input part="cell"><input part="cell">'
     : '<input part="input" role="combobox">';
   const inputs = [...field.shadowRoot.children], input = inputs[0];
-  if (tag === "md-otp-field") {
+  if (tag === "awc-otp-field") {
     let value = "";
     Object.defineProperty(host, "value", { get: () => value, set(rawValue) {
       value = normalize(rawValue);
@@ -32,7 +32,7 @@ function fixture(t, tag, { raw, normalize = value => value, composing = false, c
   } else {
     let value = "";
     Object.defineProperty(field, "value", { get: () => value, set(next) { value = next; input.value = next; } });
-    if (tag === "md-autocomplete") {
+    if (tag === "awc-autocomplete") {
       let query = "";
       Object.defineProperty(host, "inputValue", { get: () => query, set(next) { query = next; field.value = next; } });
     } else {
@@ -75,7 +75,7 @@ function fixture(t, tag, { raw, normalize = value => value, composing = false, c
   flush.register = (element, participant) => { participants.push(participant); return register(element, participant); };
   const sent = [];
   let attached = 0, gate = Promise.resolve(), currentChannel = channel;
-  const factory = { "md-otp-field": createOtpFieldLibrary, "md-autocomplete": createAutocompleteLibrary, "md-date-picker": createDatePickerLibrary }[tag];
+  const factory = { "awc-otp-field": createOtpFieldLibrary, "awc-autocomplete": createAutocompleteLibrary, "awc-date-picker": createDatePickerLibrary }[tag];
   const library = factory({ scope: window,
     ownership: { claim() { return { host, markAttached() { attached++; if (collapseAtAttach) input.setSelectionRange(0, 0); completeCatalogStartup(window, host); }, release() {} }; } },
     core: { async applyFirstSnapshot(_host, signal, apply) { await gate; signal.throwIfAborted(); host.setAttribute("data-awc-motion-ready", ""); apply(); } },
@@ -102,7 +102,7 @@ async function attached(f, count = 1) {
   assert.equal(f.attached, count); await setImmediate();
 }
 
-for (const tag of ["md-otp-field", "md-autocomplete"]) {
+for (const tag of ["awc-otp-field", "awc-autocomplete"]) {
   test(`${tag}: active composition survives attachment and an authoritative value until compositionend`, async t => {
     const f = fixture(t, tag, { raw: "a", composing: true });
     f.connect(); await attached(f);
@@ -136,7 +136,7 @@ const canonicalCases = [
   ["whitespace/autofill burst", " 1 2 3 4 ", "1234", raw => raw.replace(/\s+/g, "").slice(0, 4)],
 ];
 for (const [label, raw, expected, normalize] of canonicalCases) test(`OTP ${label}: only Core's settled canonical value is admitted`, async t => {
-  const f = fixture(t, "md-otp-field", { raw, normalize });
+  const f = fixture(t, "awc-otp-field", { raw, normalize });
   assert.equal(readCatalogDraft(f.window, f.host).text, raw);
   f.connect(); await attached(f);
   assert.equal(f.host.value, expected);
@@ -146,7 +146,7 @@ for (const [label, raw, expected, normalize] of canonicalCases) test(`OTP ${labe
 });
 
 test("OTP IME draft is not normalized or admitted while composing; the final Core input supplies the canonical edit", async t => {
-  const f = fixture(t, "md-otp-field", { raw: "a", composing: true, normalize: raw => raw.toUpperCase() });
+  const f = fixture(t, "awc-otp-field", { raw: "a", composing: true, normalize: raw => raw.toUpperCase() });
   f.connect(); await attached(f);
   assert.equal(f.input.value, "a");
   assert.equal(f.sent.some(message => message.type === "edit"), false);
@@ -159,25 +159,25 @@ test("OTP IME draft is not normalized or admitted while composing; the final Cor
   assert.equal(f.participants.at(-1).prepare(), "ready");
 });
 
-for (const tag of ["md-date-picker", "md-otp-field", "md-autocomplete"]) test(`${tag}: Blazor-first connection keeps a clean SSR editor available for a later draft`, async t => {
+for (const tag of ["awc-date-picker", "awc-otp-field", "awc-autocomplete"]) test(`${tag}: Blazor-first connection keeps a clean SSR editor available for a later draft`, async t => {
   const f = fixture(t, tag);
   const release = f.hold();
   f.connect(); await setImmediate();
   assert.equal(f.host.hasAttribute("inert"), false, "attachment must not re-inert an editor with capture installed");
   assert.equal(f.host.inert, false);
-  const text = tag === "md-date-picker" ? "29.02.2024" : "7";
+  const text = tag === "awc-date-picker" ? "29.02.2024" : "7";
   f.input.value = text; f.native("input");
   assert.equal(readCatalogDraft(f.window, f.host).text, text);
   release(); await attached(f);
   assert.equal(f.input.value, text);
-  if (tag === "md-date-picker") {
+  if (tag === "awc-date-picker") {
     assert.equal(f.host.hasAttribute("data-awc-date-draft"), true);
     assert.equal(f.sent.some(message => message.type === "edit"), false, "a raw date waits for normal commit");
   }
 });
 
 test("Autocomplete publishes one retained query notification without selecting or replaying a command", async t => {
-  const f = fixture(t, "md-autocomplete", { raw: "Lon" });
+  const f = fixture(t, "awc-autocomplete", { raw: "Lon" });
   f.connect(channel, "bos"); await attached(f);
   assert.equal(f.input.value, "Lon");
   assert.equal(f.host.value, "bos");
@@ -189,7 +189,7 @@ test("Autocomplete publishes one retained query notification without selecting o
 
 
 test("attachment restores the captured range after ownership restores focus", async t => {
-  const f = fixture(t, "md-autocomplete", { raw: "query", collapseAtAttach: true });
+  const f = fixture(t, "awc-autocomplete", { raw: "query", collapseAtAttach: true });
   f.input.setSelectionRange(1, 3, "backward"); f.native("input");
   f.connect(); await attached(f);
   assert.deepEqual([f.input.selectionStart, f.input.selectionEnd, f.input.selectionDirection], [1, 3, "backward"]);

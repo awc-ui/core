@@ -40,8 +40,8 @@
               <span class="person-row__meta">{clock(albumDuration(album))}</span>
             </div>
             <div class="row">
-              <md-button class="release-head__play" variant="filled" icon="play_arrow"
-                on:click={() => tracks[0] && play(tracks[0])}>{$t('music.action.playAll')}</md-button>
+              <awc-button class="release-head__play" variant="filled" icon="play_arrow"
+                on:click={() => tracks[0] && play(tracks[0])}>{$t('music.action.playAll')}</awc-button>
             </div>
           </div>
         </div>

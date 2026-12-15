@@ -178,7 +178,7 @@ struct AWCNativeProgressIndicator:View {
                     .accessibilityHidden(true)
                     .background{AWCNativeDeterminateProgressBridge(id:nodeID,label:m.label,maximum:m.maximum,value:m.value).accessibilityHidden(false)}
                     .accessibilityElement(children:.contain)
-                    .awcInspect(nodeID:nodeID,name:"md-progress-indicator"){_ in ["padding":[0,0,0,0],"border":[0,0,0,0],"display":"SwiftUI progress indicator","direction":.string(direction == .rightToLeft ? "rtl":"ltr")]}
+                    .awcInspect(nodeID:nodeID,name:"awc-progress-indicator"){_ in ["padding":[0,0,0,0],"border":[0,0,0,0],"display":"SwiftUI progress indicator","direction":.string(direction == .rightToLeft ? "rtl":"ltr")]}
             }
         }.task(id:request){
             guard fixedClock==nil else{return}
@@ -213,7 +213,7 @@ private struct AWCProgressExactOverlay:Layout {
 private struct AWCProgressPart:ViewModifier {
     let nodeID:String,part:String?
     @ViewBuilder func body(content:Content)->some View {
-        if let part{content.awcInspect(nodeID:nodeID,part:part,name:"md-progress-indicator ::part(\(part))")}
+        if let part{content.awcInspect(nodeID:nodeID,part:part,name:"awc-progress-indicator ::part(\(part))")}
         else{content}
     }
 }

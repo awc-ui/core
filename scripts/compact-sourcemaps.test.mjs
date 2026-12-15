@@ -5,6 +5,23 @@ import { tmpdir } from 'node:os';
 import { dirname,join,resolve } from 'node:path';
 import { compactSourceMaps } from './compact-sourcemaps.mjs';
 
+test('collection type references use portable paths without changing imported or unrelated values', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'awc-types-'));
+  try {
+    const file = join(dir, 'dist/collection/component.js');
+    const name = 'src/components/awc-button/awc-button.tsx';
+    const local = { location: 'local', path: join(dir, name), id: name + '::MdButtonClickDetail' };
+    const imported = { ...local, location: 'import' };
+    const data = { local, imported, label: local.path };
+    await mkdir(dirname(file), { recursive: true });
+    await writeFile(file, JSON.stringify(data, null, 2));
+    for (let pass = 0; pass < 2; pass++) {
+      await compactSourceMaps(dir);
+      assert.deepEqual(JSON.parse(await readFile(file, 'utf8')), { ...data, local: { ...local, path: name } });
+    }
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
 test('shared sources stay readable, mappings stay intact, and reruns preserve maps', async()=>{
   const dir=await mkdtemp(join(tmpdir(),'awc-maps-'));
   try {

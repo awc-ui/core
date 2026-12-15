@@ -22,7 +22,7 @@ internal fun NativeFabMenu(p: Props,emit: EventSink,slot: Slot?) {
     // Without an AWCFabMenuScope there is no anchor to attach to: like the SwiftUI renderer, the menu stays an inert,
     // zero-size placeholder instead of failing composition (a generic AWCComponent tree may contain it).
     val registry=LocalNativeAnchorRegistry.current ?: run {
-        LaunchedEffect(Unit) { android.util.Log.w("AWCFabMenu","md-fab-menu needs AWCFabMenuScope around it and its anchor; rendering nothing.") }
+        LaunchedEffect(Unit) { android.util.Log.w("AWCFabMenu","awc-fab-menu needs AWCFabMenuScope around it and its anchor; rendering nothing.") }
         return
     }
     val scope=rememberCoroutineScope()
@@ -51,7 +51,7 @@ internal fun NativeFabMenu(p: Props,emit: EventSink,slot: Slot?) {
         state.onOpenCommit={ open ->
             if(open) resolvePlacement()
             val name=if(open) "mdOpen" else "mdClose"
-            val event=AWCActionEvent(name,"md-fab-menu",emptyMap(),targetID=actionTarget?.id ?: targetID)
+            val event=AWCActionEvent(name,"awc-fab-menu",emptyMap(),targetID=actionTarget?.id ?: targetID)
             dispatchNativeAction(event,actions,actionTarget?.listeners?.invoke().orEmpty())
             latestEmit.value(name,null)
         }
@@ -147,12 +147,12 @@ private fun NativeFabMenuLayer(state: NativeFabMenuState,registry: NativeAnchorR
     val direction=if(rtl) "rtl" else "ltr"
     // Measure the scope separately from the item stack: source host is fixed,
     // inset 0; only the stack takes pointer input and an accessible menu name.
-    Layout(modifier=Modifier.fillMaxSize().then(if(visible) Modifier.inspectAWCNode(inspection,"overlay","md-fab-menu overlay",
+    Layout(modifier=Modifier.fillMaxSize().then(if(visible) Modifier.inspectAWCNode(inspection,"overlay","awc-fab-menu overlay",
         AWCInspectionMetrics(display="Overlay",direction=direction)) else Modifier.clearAndSetSemantics { }),
         content={
             Layout(modifier=Modifier
-                // The menu's own box is the item stack, as the Web md-fab-menu box; the overlay is the `overlay` part.
-                .then(if(visible) Modifier.inspectAWCNode(inspection,"","md-fab-menu",AWCInspectionMetrics(display="Item stack",gap=AWCInspectionGap(gap.toDouble(),0.0),direction=direction)) else Modifier)
+                // The menu's own box is the item stack, as the Web awc-fab-menu box; the overlay is the `overlay` part.
+                .then(if(visible) Modifier.inspectAWCNode(inspection,"","awc-fab-menu",AWCInspectionMetrics(display="Item stack",gap=AWCInspectionGap(gap.toDouble(),0.0),direction=direction)) else Modifier)
                 .fabMenuTree(menu=state)
                 .onGloballyPositioned { state.coordinates=it }
                 .graphicsLayer {

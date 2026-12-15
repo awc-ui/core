@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// md-switch focus surface for the generic switch adapter: Chrome focuses md-switch on pointerdown and it is a
+/// awc-switch focus surface for the generic switch adapter: Chrome focuses awc-switch on pointerdown and it is a
 /// tab stop; the AppKit/UIKit switch takes no focus on click, so a focus bridge carries focus, the keyboard
 /// toggle and the accessibility element (a checkbox with the switch's state, as NSSwitch reports itself).
 extension AWCNativeView {

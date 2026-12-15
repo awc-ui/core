@@ -10,19 +10,19 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdStepCustomEvent } from "@awc-ui/core";
+import type { AwcStepCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdStep as MdStepElement, defineCustomElement as defineMdStep } from "@awc-ui/core/dist/components/md-step.js";
+import { AwcStep as AwcStepElement, defineCustomElement as defineAwcStep } from "@awc-ui/core/dist/components/awc-step.js";
 
 export type MdStepEvents = {
-    onMdStepClick: EventName<MdStepCustomEvent<{ index: number }>>,
-    onMdStepNext: EventName<MdStepCustomEvent<{ index: number }>>,
-    onMdStepBack: EventName<MdStepCustomEvent<{ index: number }>>
+    onMdStepClick: EventName<AwcStepCustomEvent<{ index: number }>>,
+    onMdStepNext: EventName<AwcStepCustomEvent<{ index: number }>>,
+    onMdStepBack: EventName<AwcStepCustomEvent<{ index: number }>>
 };
 
-export const MdStep: StencilReactComponent<MdStepElement, MdStepEvents, Components.MdStep> = /*@__PURE__*/ createComponent<MdStepElement, MdStepEvents, Components.MdStep>({
-    tagName: 'md-step',
-    elementClass: MdStepElement,
+export const MdStep: StencilReactComponent<AwcStepElement, MdStepEvents, Components.AwcStep> = /*@__PURE__*/ createComponent<AwcStepElement, MdStepEvents, Components.AwcStep>({
+    tagName: 'awc-step',
+    elementClass: AwcStepElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -30,5 +30,5 @@ export const MdStep: StencilReactComponent<MdStepElement, MdStepEvents, Componen
         onMdStepNext: 'mdStepNext',
         onMdStepBack: 'mdStepBack'
     } as MdStepEvents,
-    defineCustomElement: defineMdStep
+    defineCustomElement: defineAwcStep
 });

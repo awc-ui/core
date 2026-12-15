@@ -10,9 +10,9 @@ const t = useT();
 </script>
 
 <template>
-  <md-tooltip :text="t(props.labelKey)">
+  <awc-tooltip :text="t(props.labelKey)">
     <span class="material-symbols-outlined" role="img" :aria-label="t(props.labelKey)">{{
       audienceIcon[props.audience]
     }}</span>
-  </md-tooltip>
+  </awc-tooltip>
 </template>

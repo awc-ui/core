@@ -3,7 +3,7 @@
 namespace Awc.Blazor.Components;
 
 /// <summary>
-/// <c>md-avatar</c> — a presentational identity tile that resolves the first
+/// <c>awc-avatar</c> — a presentational identity tile that resolves the first
 /// available source from a clear fallback chain:
 /// </summary>
 /// <remarks>
@@ -182,7 +182,7 @@ public sealed partial class MdAvatar : global::Awc.Blazor.Components.MdComponent
     };
 }
 
-/// <summary>The values Core accepts for the property <c>crossorigin</c> of <c>md-avatar</c>.</summary>
+/// <summary>The values Core accepts for the property <c>crossorigin</c> of <c>awc-avatar</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -195,7 +195,7 @@ public enum MdAvatarCrossorigin
     UseCredentials,
 }
 
-/// <summary>The values Core accepts for the property <c>loading</c> of <c>md-avatar</c>.</summary>
+/// <summary>The values Core accepts for the property <c>loading</c> of <c>awc-avatar</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -208,7 +208,7 @@ public enum MdAvatarLoading
     Lazy,
 }
 
-/// <summary>The values Core accepts for the property <c>shape</c> of <c>md-avatar</c>.</summary>
+/// <summary>The values Core accepts for the property <c>shape</c> of <c>awc-avatar</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -224,7 +224,7 @@ public enum MdAvatarShape
     Square,
 }
 
-/// <summary>The detail of the Core event <c>mdError</c> of <c>md-avatar</c>.</summary>
+/// <summary>The detail of the Core event <c>mdError</c> of <c>awc-avatar</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -234,7 +234,7 @@ public sealed class MdAvatarErrorEventArgs : global::System.EventArgs
     public required string Src { get; init; }
 }
 
-/// <summary>The detail of the Core event <c>mdLoad</c> of <c>md-avatar</c>.</summary>
+/// <summary>The detail of the Core event <c>mdLoad</c> of <c>awc-avatar</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

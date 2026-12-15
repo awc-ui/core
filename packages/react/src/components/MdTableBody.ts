@@ -11,15 +11,15 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdTableBody as MdTableBodyElement, defineCustomElement as defineMdTableBody } from "@awc-ui/core/dist/components/md-table-body.js";
+import { AwcTableBody as AwcTableBodyElement, defineCustomElement as defineAwcTableBody } from "@awc-ui/core/dist/components/awc-table-body.js";
 
 export type MdTableBodyEvents = NonNullable<unknown>;
 
-export const MdTableBody: StencilReactComponent<MdTableBodyElement, MdTableBodyEvents, Components.MdTableBody> = /*@__PURE__*/ createComponent<MdTableBodyElement, MdTableBodyEvents, Components.MdTableBody>({
-    tagName: 'md-table-body',
-    elementClass: MdTableBodyElement,
+export const MdTableBody: StencilReactComponent<AwcTableBodyElement, MdTableBodyEvents, Components.AwcTableBody> = /*@__PURE__*/ createComponent<AwcTableBodyElement, MdTableBodyEvents, Components.AwcTableBody>({
+    tagName: 'awc-table-body',
+    elementClass: AwcTableBodyElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as MdTableBodyEvents,
-    defineCustomElement: defineMdTableBody
+    defineCustomElement: defineAwcTableBody
 });

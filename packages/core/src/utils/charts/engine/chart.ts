@@ -7,7 +7,7 @@ import { ChartPrerender, type PrerenderSize } from './prerender';
  * and runs the render pipeline: spec + theme + size →
  * computeLayout → draw geometry + sync the text/legend overlay. Exposes
  * setSpec / resize / dispose and a legend-toggle + hover callback,
- * mirroring the surface md-line-chart needs.
+ * mirroring the surface awc-line-chart needs.
  * ===========================================================
  */
 
@@ -45,7 +45,7 @@ export interface EngineCallbacks {
  * How far (px) the pointer may travel between press and release for the release
  * to still count as a click on the plot. Anything further is a gesture (the
  * drag-to-zoom band, a slider pan), and the background / line / area clicks stay
- * quiet. Matches the same threshold md-line-chart uses to tell a stray drag from
+ * quiet. Matches the same threshold awc-line-chart uses to tell a stray drag from
  * a click. A MARK click is exempt — that behaviour predates this and is public.
  */
 const DRAG_SLOP = 8;

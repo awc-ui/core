@@ -17,8 +17,8 @@
  * horizon — handed to `goalProjection()`, the same function that produced the
  * fixture's own `projectedAmount`. Nothing is added, subtracted, divided or
  * compared against a threshold: where a ratio is wanted the component is given
- * `value` and `max` and works it out itself (`md-meter`,
- * `md-progress-indicator`), which is what those two props are for.
+ * `value` and `max` and works it out itself (`awc-meter`,
+ * `awc-progress-indicator`), which is what those two props are for.
  *
  * The other four builds hold that rule by calling `goalProjection` from a
  * render. THIS build holds it the same way, and that is the one decision on
@@ -71,34 +71,34 @@
  * ────────────────────────────────────────────────────────────────────────────
  * COMPONENT DECISIONS, carried over from the React screen with their reasons
  *
- * `md-meter` vs `md-progress-indicator` is the load-bearing one: a meter is a
+ * `awc-meter` vs `awc-progress-indicator` is the load-bearing one: a meter is a
  * STATE ("how full"), a progress indicator is an ACTIVITY ("how far along"). So
  * funding — the goal's funded percentage, and the scenario's projection against
  * its target — is a meter, every time. The determinate progress bar is the
  * review of the household's open proposals, `completedStepCount` of
  * `stepCount`: a multi-step job with a measurable position.
  *
- * `md-color-picker` is `variant="inline"` inside an accordion panel rather than
- * a popover: the panel surface is an `md-card`, which clips, and a popover
+ * `awc-color-picker` is `variant="inline"` inside an accordion panel rather than
+ * a popover: the panel surface is an `awc-card`, which clips, and a popover
  * anchored inside one is asking to be sliced in half. It earns its place
  * because the kit has no goal-type palette — `status.ts` gives asset classes
  * one and objectives none — so the category's colour in the chart legend is
  * genuinely the reader's to assign.
  *
  * THE GOAL CARDS ARE NOT `interactive`, and their selected state is a DATA
- * ATTRIBUTE. `md-card`'s manual is explicit: a card whose content holds a
+ * ATTRIBUTE. `awc-card`'s manual is explicit: a card whose content holds a
  * focusable control (these hold chips) drops `role="button"` and its tabindex,
  * leaving mouse-only activation and no keyboard path. So selection is an
- * `md-select` naming the objective — one labelled control instead of twelve
+ * `awc-select` naming the objective — one labelled control instead of twelve
  * identically-named ones — and it is carried on `data-selected`, never on a
- * toggled `class`: the class list on an `md-*` element belongs to Stencil (its
+ * toggled `class`: the class list on an `awc-*` element belongs to Stencil (its
  * host classes AND the runtime's `hydrated` flag live there), and rewriting it
  * paints the card `visibility: hidden` for good.
  *
  * NO BOOLEAN ATTRIBUTE IS EVER WRITTEN AS THE STRING "false". `attrs()` omits
  * `false` / `null` / `undefined` outright and writes a bare attribute for
  * `true`, which is `flag()` from the React build enforced by the helper rather
- * than remembered at each call site: `md-button`, `md-select` and `md-slider`
+ * than remembered at each call site: `awc-button`, `awc-select` and `awc-slider`
  * are form-associated, and HTML says such an element carrying the `disabled`
  * ATTRIBUTE is "actually disabled" whatever the value says.
  */
@@ -137,7 +137,7 @@ import { emptyState, panel, screen } from '../components/shell.mjs';
 
 /* --------------------------------------------------------------- constants */
 
-/** `md-select`'s empty value means "nothing chosen", so the "all" row needs one of its own. */
+/** `awc-select`'s empty value means "nothing chosen", so the "all" row needs one of its own. */
 const ALL = 'all';
 
 /**
@@ -160,7 +160,7 @@ const SORT_OPTIONS = [
 ];
 
 /**
- * The theme roles offered as colour presets, in the order `md-color-picker`
+ * The theme roles offered as colour presets, in the order `awc-color-picker`
  * shows them. Role NAMES, not colours — the client resolves them from the live
  * token sheet, so the swatches follow the dock's accent preset and dark mode
  * instead of freezing a hex into this file. There is nothing to render here:
@@ -182,32 +182,32 @@ const contributionMax = (goal) =>
 /* ------------------------------------------------------------------ pieces */
 
 /**
- * An `md-button` that reports its activation.
+ * An `awc-button` that reports its activation.
  *
- * Bare, never wrapped: `md-toolbar` and the action rows wire roving focus over
+ * Bare, never wrapped: `awc-toolbar` and the action rows wire roving focus over
  * their DIRECT children. The client listens to the component's own `mdClick`,
  * never the native `click`.
  */
 function actionButton(t, { icon, label, variant = 'text', disabled = false, attributes = {} }) {
-  return html`<md-button${attrs({
+  return html`<awc-button${attrs({
     variant,
     size: 'sm',
     icon,
     // `true` writes the bare attribute, `false` omits it — never `="false"`.
     disabled: disabled || undefined,
     ...attributes,
-  })}>${label}</md-button>`;
+  })}>${label}</awc-button>`;
 }
 
-/** An `md-select` carrying its options. `mdChange`'s detail is the new value. */
+/** An `awc-select` carrying its options. `mdChange`'s detail is the new value. */
 function selectField({ label, value, children, fullWidth = true, attributes = {} }) {
-  return html`<md-select${attrs({
+  return html`<awc-select${attrs({
     variant: 'outlined',
     label,
     value,
     'full-width': fullWidth || undefined,
     ...attributes,
-  })}>${children}</md-select>`;
+  })}>${children}</awc-select>`;
 }
 
 /**
@@ -230,7 +230,7 @@ function sliderControl({ label, display, valueText, value, min, max, step, stops
       <span class="plan-control__value">${display}</span>
     </div>
     <div class="plan-control__rail">
-      <md-slider${attrs({
+      <awc-slider${attrs({
         controlled: true,
         size: 'sm',
         'aria-label': label,
@@ -241,21 +241,21 @@ function sliderControl({ label, display, valueText, value, min, max, step, stops
         stops: stops || undefined,
         'value-text': valueText,
         ...attributes,
-      })}></md-slider>
+      })}></awc-slider>
     </div>
   </div>`;
 }
 
 /**
  * One objective, as a card. Read-only: selection is the projection panel's
- * `md-select`, and it lands here as `data-selected` — a separate attribute the
+ * `awc-select`, and it lands here as `data-selected` — a separate attribute the
  * client can toggle without ever touching the class list Stencil owns.
  *
  * The facets ride as `data-*` too, so the client filters on the fixture's own
  * values rather than on localised cell text.
  */
 function goalCard(t, locale, goal, { selected = false } = {}) {
-  return html`<md-card${attrs({
+  return html`<awc-card${attrs({
     variant: selected ? 'filled' : 'outlined',
     'data-selected': selected || undefined,
     'full-width': true,
@@ -265,7 +265,7 @@ function goalCard(t, locale, goal, { selected = false } = {}) {
     'data-type': goal.type,
     'data-status': goal.status,
   })}>
-    <!-- goal-row--in-card: the md-card around this already draws the surface,
+    <!-- goal-row--in-card: the awc-card around this already draws the surface,
          so the body must not draw a second one — see the note in app.css. -->
     <div class="goal-row goal-row--in-card">
       <div class="row row--between">
@@ -324,7 +324,7 @@ function goalCard(t, locale, goal, { selected = false } = {}) {
         count: t.formatNumber(goal.monthsRemaining, { maximumFractionDigits: 0 }),
       })}</bdi></p>
     </div>
-  </md-card>`;
+  </awc-card>`;
 }
 
 /**
@@ -354,12 +354,12 @@ function adviceInFlight(t, householdId) {
           <span class="strong">${t(proposal.typeKey)}</span>
           <bdi class="muted">${position}</bdi>
         </div>
-        <md-progress-indicator${attrs({
+        <awc-progress-indicator${attrs({
           variant: 'linear',
           value: proposal.completedStepCount,
           max: proposal.stepCount,
           label: position,
-        })}></md-progress-indicator>
+        })}></awc-progress-indicator>
         <div class="row row--between">
           <span class="muted">${step ? t(step.nameKey) : t(proposal.statusKey)}</span>
           <span class="muted">${money(t, proposal.estimatedValue, { compact: true })}</span>
@@ -375,7 +375,7 @@ function mandateAssumptions(t, householdId) {
   const portfolio = getPortfolioFor(householdId);
   if (!household) return null;
 
-  return html`<md-accordion-item${attrs({
+  return html`<awc-accordion-item${attrs({
     headline: t('wealth.panel.mandate'),
     icon: 'account_balance',
   })}>
@@ -390,7 +390,7 @@ function mandateAssumptions(t, householdId) {
       ${fact(t('wealth.table.ytd'), percent(t, household.ytdReturn, { digits: 1, sign: true }))}
       ${fact(t('wealth.table.nextReview'), dateText(t, household.nextReviewDate))}
     </dl>
-  </md-accordion-item>`;
+  </awc-accordion-item>`;
 }
 
 /* ------------------------------------------------------------- the columns */
@@ -405,8 +405,8 @@ function sideColumn(t, locale, goal) {
   });
 
   return html`${panel({
-      children: html`<md-accordion variant="outlined" heading-level="3" default-expanded="0">
-        <md-accordion-item${attrs({ headline: growth, icon: 'functions' })}>
+      children: html`<awc-accordion variant="outlined" heading-level="3" default-expanded="0">
+        <awc-accordion-item${attrs({ headline: growth, icon: 'functions' })}>
           <dl class="dl">
             ${fact(t('wealth.table.current'), money(t, goal.currentAmount))}
             ${fact(t('wealth.table.contribution'), money(t, goal.monthlyContribution))}
@@ -424,11 +424,11 @@ function sideColumn(t, locale, goal) {
           <p class="muted">${t('wealth.common.since', {
             date: t.formatDate(goal.createdDate, 'medium'),
           })}</p>
-        </md-accordion-item>
+        </awc-accordion-item>
 
         ${mandateAssumptions(t, goal.householdId)}
 
-        <md-accordion-item${attrs({ headline: t(goal.typeKey), icon: 'palette' })}>
+        <awc-accordion-item${attrs({ headline: t(goal.typeKey), icon: 'palette' })}>
           <!--
             The category's colour in the chart legend.
 
@@ -443,16 +443,16 @@ function sideColumn(t, locale, goal) {
             sliders and drops the numeric entry; the hex field stays on,
             because a swatch alone is not an accessible carrier of the value.
           -->
-          <md-color-picker${attrs({
+          <awc-color-picker${attrs({
             'data-plan-picker': true,
             class: 'plan-picker',
             variant: 'inline',
             format: 'hex',
             'show-inputs': 'false',
             'aria-label': t(goal.typeKey),
-          })}></md-color-picker>
-        </md-accordion-item>
-      </md-accordion>`,
+          })}></awc-color-picker>
+        </awc-accordion-item>
+      </awc-accordion>`,
     })}
 
     ${panel({
@@ -494,7 +494,7 @@ function figures(t, goal) {
       own projection, not this scenario's, and borrowing the baseline's colour
       would claim a verdict nothing computed.
     -->
-    <md-meter${attrs({
+    <awc-meter${attrs({
       'data-plan-meter': true,
       value: last.projected,
       min: '0',
@@ -509,7 +509,7 @@ function figures(t, goal) {
         notation: 'compact',
         maximumFractionDigits: 1,
       }),
-    })}></md-meter>`;
+    })}></awc-meter>`;
 }
 
 /**
@@ -520,7 +520,7 @@ function figures(t, goal) {
  * very node into the bottom sheet cloned from `<template data-plan-sheet>` and
  * moves it back on the way up — moved, never duplicated, because two
  * identically-labelled sliders in one document is exactly what the React build
- * refuses to render (and `md-bottom-sheet` never unmounts its content, so a
+ * refuses to render (and `awc-bottom-sheet` never unmounts its content, so a
  * copy parked in there would be permanent).
  */
 function controls(t, goal) {
@@ -630,12 +630,12 @@ export function planningScreen(t, locale) {
     presetRoles: PRESET_ROLES,
   };
 
-  const aside = html`<md-chip${attrs({
+  const aside = html`<awc-chip${attrs({
     variant: 'assist',
     appearance: 'outlined',
     icon: 'event',
     label: t('wealth.app.reportingDate', { date: t.formatDate(REPORTING_DATE, 'medium') }),
-  })}></md-chip>`;
+  })}></awc-chip>`;
 
   const actions = actionButton(t, {
     icon: 'filter_list_off',
@@ -682,7 +682,7 @@ export function planningScreen(t, locale) {
  *
  * No sparklines: there is no history behind an objective's funding in the
  * fixture, and drawing a flat line would invent one. `trailing` is a `count()`
- * chip rather than an `md-badge`, which would anchor to the card's corner and
+ * chip rather than an `awc-badge`, which would anchor to the card's corner and
  * be clipped in half.
  */
 function kpiRow(t, summary) {
@@ -727,7 +727,7 @@ function objectivesPanel(
   locale,
   { filtered, summary, total, households, statusOptions, typeOptions, payload },
 ) {
-  const allOption = html`<md-select-option${attrs({ value: ALL })}>${t('wealth.common.all')}</md-select-option>`;
+  const allOption = html`<awc-select-option${attrs({ value: ALL })}>${t('wealth.common.all')}</awc-select-option>`;
 
   return panel({
     title: t('wealth.panel.objectives'),
@@ -747,7 +747,7 @@ function objectivesPanel(
         attributes: { 'data-filter-household': true },
         children: html`${allOption}
           ${households.map(
-            (household) => html`<md-select-option${attrs({ value: household.id })}>${household.name}</md-select-option>`,
+            (household) => html`<awc-select-option${attrs({ value: household.id })}>${household.name}</awc-select-option>`,
           )}`,
       })}
 
@@ -757,7 +757,7 @@ function objectivesPanel(
         attributes: { 'data-filter-type': true },
         children: html`${allOption}
           ${typeOptions.map(
-            (value) => html`<md-select-option${attrs({ value })}>${t(`wealth.goalType.${value}`)}</md-select-option>`,
+            (value) => html`<awc-select-option${attrs({ value })}>${t(`wealth.goalType.${value}`)}</awc-select-option>`,
           )}`,
       })}
 
@@ -767,7 +767,7 @@ function objectivesPanel(
         attributes: { 'data-filter-status': true },
         children: html`${allOption}
           ${statusOptions.map(
-            (value) => html`<md-select-option${attrs({ value })}>${t(`wealth.goalStatus.${value}`)}</md-select-option>`,
+            (value) => html`<awc-select-option${attrs({ value })}>${t(`wealth.goalStatus.${value}`)}</awc-select-option>`,
           )}`,
       })}
 
@@ -776,7 +776,7 @@ function objectivesPanel(
         value: SORT_OPTIONS[0].value,
         attributes: { 'data-filter-sort': true },
         children: SORT_OPTIONS.map(
-          (option) => html`<md-select-option${attrs({ value: option.value })}>${t(option.labelKey)}</md-select-option>`,
+          (option) => html`<awc-select-option${attrs({ value: option.value })}>${t(option.labelKey)}</awc-select-option>`,
         ),
       })}
     </div>
@@ -861,7 +861,7 @@ function projection(t, locale, { filtered, selected }) {
           fullWidth: false,
           attributes: { 'data-plan-goal-select': true },
           children: filtered.map(
-            (goal) => html`<md-select-option${attrs({ value: goal.id })}>${t(goal.typeKey)} · ${goal.householdName}</md-select-option>`,
+            (goal) => html`<awc-select-option${attrs({ value: goal.id })}>${t(goal.typeKey)} · ${goal.householdName}</awc-select-option>`,
           ),
         })}
       </div>`,
@@ -930,7 +930,7 @@ function compactTemplates(t) {
   const title = t('wealth.panel.projection');
 
   return html`<template data-plan-sheet>
-      <md-bottom-sheet${attrs({
+      <awc-bottom-sheet${attrs({
         variant: 'standard',
         closeable: true,
         headline: title,
@@ -940,15 +940,15 @@ function compactTemplates(t) {
         <!-- Empty: the client MOVES the one control stack in here, so the
              document never holds two of them. -->
         <div class="plan-sheet-body"></div>
-      </md-bottom-sheet>
+      </awc-bottom-sheet>
     </template>
 
     <template data-plan-tune>
-      <md-button${attrs({
+      <awc-button${attrs({
         variant: 'tonal',
         size: 'sm',
         icon: 'tune',
         'data-plan-tune': true,
-      })}>${title}</md-button>
+      })}>${title}</awc-button>
     </template>`;
 }

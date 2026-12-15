@@ -7,7 +7,7 @@ import { loadModules } from "./support/bundle.mjs";
 const { createColorPickerLibrary, metadata } = await loadModules([
   "./client/src/color-picker-library.ts", "./client/src/generated/metadata.ts",
 ]);
-const tag = "md-color-picker";
+const tag = "awc-color-picker";
 const id = "a".repeat(32);
 const connectionId = "b".repeat(32);
 const initial = "#12345680";

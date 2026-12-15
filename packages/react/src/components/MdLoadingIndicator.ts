@@ -11,15 +11,15 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdLoadingIndicator as MdLoadingIndicatorElement, defineCustomElement as defineMdLoadingIndicator } from "@awc-ui/core/dist/components/md-loading-indicator.js";
+import { AwcLoadingIndicator as AwcLoadingIndicatorElement, defineCustomElement as defineAwcLoadingIndicator } from "@awc-ui/core/dist/components/awc-loading-indicator.js";
 
 export type MdLoadingIndicatorEvents = NonNullable<unknown>;
 
-export const MdLoadingIndicator: StencilReactComponent<MdLoadingIndicatorElement, MdLoadingIndicatorEvents, Components.MdLoadingIndicator> = /*@__PURE__*/ createComponent<MdLoadingIndicatorElement, MdLoadingIndicatorEvents, Components.MdLoadingIndicator>({
-    tagName: 'md-loading-indicator',
-    elementClass: MdLoadingIndicatorElement,
+export const MdLoadingIndicator: StencilReactComponent<AwcLoadingIndicatorElement, MdLoadingIndicatorEvents, Components.AwcLoadingIndicator> = /*@__PURE__*/ createComponent<AwcLoadingIndicatorElement, MdLoadingIndicatorEvents, Components.AwcLoadingIndicator>({
+    tagName: 'awc-loading-indicator',
+    elementClass: AwcLoadingIndicatorElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as MdLoadingIndicatorEvents,
-    defineCustomElement: defineMdLoadingIndicator
+    defineCustomElement: defineAwcLoadingIndicator
 });

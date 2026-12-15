@@ -1,5 +1,5 @@
 {
-  "md-accordion": {
+  "awc-accordion": {
     "mode": "shell",
     "binding": {
       "property": "value",
@@ -210,7 +210,7 @@
         "hydrated",
         "md-accordion",
         "md-accordion--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "bring-to-front",
@@ -238,9 +238,9 @@
       "declarations": []
     }
   },
-  "md-accordion-item": {
+  "awc-accordion-item": {
     "mode": "registration-only",
-    "parent": "md-accordion",
+    "parent": "awc-accordion",
     "binding": null,
     "properties": {
       "collapsible": {
@@ -427,7 +427,7 @@
         "hydrated",
         "md-accordion-item",
         "md-accordion-item--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "collapsible",
@@ -450,7 +450,7 @@
       "declarations": []
     }
   },
-  "md-app-bar": {
+  "awc-app-bar": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -586,7 +586,7 @@
         "hydrated",
         "md-app-bar",
         "md-app-bar--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "density",
@@ -611,7 +611,7 @@
       "declarations": []
     }
   },
-  "md-area-chart": {
+  "awc-area-chart": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -1039,7 +1039,7 @@
         "hydrated",
         "md-area-chart",
         "md-area-chart--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "animation",
@@ -1090,7 +1090,7 @@
       ]
     }
   },
-  "md-autocomplete": {
+  "awc-autocomplete": {
     "mode": "shell",
     "binding": {
       "property": "value",
@@ -1509,7 +1509,7 @@
         "hydrated",
         "md-autocomplete",
         "md-autocomplete--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "chip-position",
@@ -1559,7 +1559,7 @@
       "declarations": []
     }
   },
-  "md-avatar": {
+  "awc-avatar": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -1753,7 +1753,7 @@
         "hydrated",
         "md-avatar",
         "md-avatar--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "alt",
@@ -1781,7 +1781,7 @@
       ]
     }
   },
-  "md-badge": {
+  "awc-badge": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -1889,7 +1889,7 @@
         "hydrated",
         "md-badge",
         "md-badge--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "density",
@@ -1909,7 +1909,7 @@
       "declarations": []
     }
   },
-  "md-bar-chart": {
+  "awc-bar-chart": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -2261,7 +2261,7 @@
         "hydrated",
         "md-bar-chart",
         "md-bar-chart--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "animation",
@@ -2311,7 +2311,7 @@
       ]
     }
   },
-  "md-bottom-sheet": {
+  "awc-bottom-sheet": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -2503,7 +2503,7 @@
         "hydrated",
         "md-bottom-sheet",
         "md-bottom-sheet--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "bottom-divider",
@@ -2528,9 +2528,9 @@
       "declarations": []
     }
   },
-  "md-breadcrumb-item": {
+  "awc-breadcrumb-item": {
     "mode": "registration-only",
-    "parent": "md-breadcrumbs",
+    "parent": "awc-breadcrumbs",
     "binding": null,
     "properties": {
       "collapsed": {
@@ -2679,7 +2679,7 @@
         "hydrated",
         "md-breadcrumb-item",
         "md-breadcrumb-item--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "collapsed",
@@ -2701,7 +2701,7 @@
       "declarations": []
     }
   },
-  "md-breadcrumbs": {
+  "awc-breadcrumbs": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -2813,7 +2813,7 @@
         "hydrated",
         "md-breadcrumbs",
         "md-breadcrumbs--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "density",
@@ -2834,7 +2834,7 @@
       "declarations": []
     }
   },
-  "md-button": {
+  "awc-button": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -3148,7 +3148,7 @@
         "hydrated",
         "md-button",
         "md-button--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "density",
@@ -3180,7 +3180,7 @@
       "declarations": []
     }
   },
-  "md-button-group": {
+  "awc-button-group": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -3320,7 +3320,7 @@
         "hydrated",
         "md-button-group",
         "md-button-group--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "density",
@@ -3342,7 +3342,7 @@
       "declarations": []
     }
   },
-  "md-card": {
+  "awc-card": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -3476,7 +3476,7 @@
         "hydrated",
         "md-card",
         "md-card--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "density",
@@ -3504,7 +3504,7 @@
       ]
     }
   },
-  "md-checkbox": {
+  "awc-checkbox": {
     "mode": "shell",
     "binding": {
       "property": "checked",
@@ -3679,7 +3679,7 @@
         "hydrated",
         "md-checkbox",
         "md-checkbox--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "checked",
@@ -3703,7 +3703,7 @@
       "declarations": []
     }
   },
-  "md-chip": {
+  "awc-chip": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -3967,7 +3967,7 @@
         "hydrated",
         "md-chip",
         "md-chip--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "appearance",
@@ -3999,7 +3999,7 @@
       "declarations": []
     }
   },
-  "md-color-picker": {
+  "awc-color-picker": {
     "mode": "shell",
     "binding": {
       "property": "value",
@@ -4142,7 +4142,7 @@
         "hydrated",
         "md-color-picker",
         "md-color-picker--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "alpha",
@@ -4167,7 +4167,7 @@
       "declarations": []
     }
   },
-  "md-date-picker": {
+  "awc-date-picker": {
     "mode": "shell",
     "binding": {
       "property": "value",
@@ -4718,7 +4718,7 @@
         "hydrated",
         "md-date-picker",
         "md-date-picker--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "calendar-icon",
@@ -4775,7 +4775,7 @@
       "declarations": []
     }
   },
-  "md-dialog": {
+  "awc-dialog": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -4947,7 +4947,7 @@
         "hydrated",
         "md-dialog",
         "md-dialog--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "cancel-label",
@@ -4971,7 +4971,7 @@
       "declarations": []
     }
   },
-  "md-divider": {
+  "awc-divider": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -5031,7 +5031,7 @@
         "hydrated",
         "md-divider",
         "md-divider--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "inset",
@@ -5049,7 +5049,7 @@
       "declarations": []
     }
   },
-  "md-fab": {
+  "awc-fab": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -5233,7 +5233,7 @@
         "hydrated",
         "md-fab",
         "md-fab--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "density",
@@ -5262,7 +5262,7 @@
       ]
     }
   },
-  "md-fab-menu": {
+  "awc-fab-menu": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -5378,7 +5378,7 @@
         "hydrated",
         "md-fab-menu",
         "md-fab-menu--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "anchor",
@@ -5401,9 +5401,9 @@
       "declarations": []
     }
   },
-  "md-fab-menu-item": {
+  "awc-fab-menu-item": {
     "mode": "registration-only",
-    "parent": "md-fab-menu",
+    "parent": "awc-fab-menu",
     "binding": null,
     "properties": {
       "density": {
@@ -5502,7 +5502,7 @@
         "hydrated",
         "md-fab-menu-item",
         "md-fab-menu-item--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "density",
@@ -5520,7 +5520,7 @@
       "declarations": []
     }
   },
-  "md-icon-button": {
+  "awc-icon-button": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -5768,7 +5768,7 @@
         "hydrated",
         "md-icon-button",
         "md-icon-button--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "button-width",
@@ -5799,7 +5799,7 @@
       "declarations": []
     }
   },
-  "md-line-chart": {
+  "awc-line-chart": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -6227,7 +6227,7 @@
         "hydrated",
         "md-line-chart",
         "md-line-chart--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "animation",
@@ -6278,7 +6278,7 @@
       ]
     }
   },
-  "md-list": {
+  "awc-list": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -6378,7 +6378,7 @@
         "hydrated",
         "md-list",
         "md-list--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "density",
@@ -6402,9 +6402,9 @@
       "declarations": []
     }
   },
-  "md-list-item": {
+  "awc-list-item": {
     "mode": "registration-only",
-    "parent": "md-list",
+    "parent": "awc-list",
     "binding": null,
     "properties": {
       "containerRole": {
@@ -6699,7 +6699,7 @@
         "hydrated",
         "md-list-item",
         "md-list-item--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "container-role",
@@ -6739,7 +6739,7 @@
       "declarations": []
     }
   },
-  "md-loading-indicator": {
+  "awc-loading-indicator": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -6807,7 +6807,7 @@
         "hydrated",
         "md-loading-indicator",
         "md-loading-indicator--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "density",
@@ -6827,7 +6827,7 @@
       "declarations": []
     }
   },
-  "md-menu": {
+  "awc-menu": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -7043,7 +7043,7 @@
         "hydrated",
         "md-menu",
         "md-menu--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "anchor",
@@ -7073,9 +7073,9 @@
       ]
     }
   },
-  "md-menu-item": {
+  "awc-menu-item": {
     "mode": "registration-only",
-    "parent": "md-menu",
+    "parent": "awc-menu",
     "binding": null,
     "properties": {
       "badge": {
@@ -7270,7 +7270,7 @@
         "hydrated",
         "md-menu-item",
         "md-menu-item--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "badge",
@@ -7297,9 +7297,9 @@
       "declarations": []
     }
   },
-  "md-menu-item-group": {
+  "awc-menu-item-group": {
     "mode": "registration-only",
-    "parent": "md-menu",
+    "parent": "awc-menu",
     "binding": null,
     "properties": {
       "density": {
@@ -7350,7 +7350,7 @@
         "hydrated",
         "md-menu-item-group",
         "md-menu-item-group--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "density",
@@ -7364,7 +7364,7 @@
       "declarations": []
     }
   },
-  "md-meter": {
+  "awc-meter": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -7596,7 +7596,7 @@
         "hydrated",
         "md-meter",
         "md-meter--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "color",
@@ -7633,7 +7633,7 @@
       ]
     }
   },
-  "md-multi-select": {
+  "awc-multi-select": {
     "mode": "shell",
     "binding": {
       "property": "value",
@@ -7808,7 +7808,7 @@
         "hydrated",
         "md-multi-select",
         "md-multi-select--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "chip-overflow",
@@ -7862,7 +7862,7 @@
       "declarations": []
     }
   },
-  "md-navigation-bar": {
+  "awc-navigation-bar": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -7946,7 +7946,7 @@
         "hydrated",
         "md-navigation-bar",
         "md-navigation-bar--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "active-index",
@@ -7964,7 +7964,7 @@
       "declarations": []
     }
   },
-  "md-navigation-rail": {
+  "awc-navigation-rail": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -8096,7 +8096,7 @@
         "hydrated",
         "md-navigation-rail",
         "md-navigation-rail--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "active-index",
@@ -8125,9 +8125,9 @@
       "declarations": []
     }
   },
-  "md-navigation-rail-tab": {
+  "awc-navigation-rail-tab": {
     "mode": "registration-only",
-    "parent": "md-navigation-rail",
+    "parent": "awc-navigation-rail",
     "binding": null,
     "properties": {
       "active": {
@@ -8306,7 +8306,7 @@
         "hydrated",
         "md-navigation-rail-tab",
         "md-navigation-rail-tab--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "active",
@@ -8330,9 +8330,9 @@
       "declarations": []
     }
   },
-  "md-navigation-tab": {
+  "awc-navigation-tab": {
     "mode": "registration-only",
-    "parent": "md-navigation-bar",
+    "parent": "awc-navigation-bar",
     "binding": null,
     "properties": {
       "active": {
@@ -8523,7 +8523,7 @@
         "hydrated",
         "md-navigation-tab",
         "md-navigation-tab--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "active",
@@ -8548,7 +8548,7 @@
       "declarations": []
     }
   },
-  "md-number-field": {
+  "awc-number-field": {
     "mode": "shell",
     "binding": {
       "property": "value",
@@ -8935,7 +8935,7 @@
         "hydrated",
         "md-number-field",
         "md-number-field--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "allow-out-of-range",
@@ -8974,7 +8974,7 @@
       "declarations": []
     }
   },
-  "md-organization-chart": {
+  "awc-organization-chart": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -9108,9 +9108,9 @@
     "reserved": {
       "classes": [
         "hydrated",
-        "md-organization-chart",
-        "md-organization-chart--*",
-        "sc-md-*"
+        "md-org-chart",
+        "md-org-chart--*",
+        "sc-awc-*"
       ],
       "attributes": [
         "collapse-label",
@@ -9130,7 +9130,7 @@
       "declarations": []
     }
   },
-  "md-otp-field": {
+  "awc-otp-field": {
     "mode": "shell",
     "binding": {
       "property": "value",
@@ -9341,7 +9341,7 @@
         "hydrated",
         "md-otp-field",
         "md-otp-field--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "auto-submit",
@@ -9374,7 +9374,7 @@
       "declarations": []
     }
   },
-  "md-pie-chart": {
+  "awc-pie-chart": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -9726,7 +9726,7 @@
         "hydrated",
         "md-pie-chart",
         "md-pie-chart--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "animation",
@@ -9776,7 +9776,7 @@
       ]
     }
   },
-  "md-progress-indicator": {
+  "awc-progress-indicator": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -9976,7 +9976,7 @@
         "hydrated",
         "md-progress-indicator",
         "md-progress-indicator--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "complete",
@@ -10008,7 +10008,7 @@
       "declarations": []
     }
   },
-  "md-radio": {
+  "awc-radio": {
     "mode": "shell",
     "binding": {
       "property": "checked",
@@ -10135,7 +10135,7 @@
         "hydrated",
         "md-radio",
         "md-radio--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "checked",
@@ -10155,7 +10155,7 @@
       "declarations": []
     }
   },
-  "md-rating": {
+  "awc-rating": {
     "mode": "shell",
     "binding": {
       "property": "value",
@@ -10402,7 +10402,7 @@
         "hydrated",
         "md-rating",
         "md-rating--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "default-value",
@@ -10430,7 +10430,7 @@
       "declarations": []
     }
   },
-  "md-search": {
+  "awc-search": {
     "mode": "shell",
     "binding": {
       "property": "value",
@@ -10517,7 +10517,7 @@
         "hydrated",
         "md-search",
         "md-search--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "announce-results",
@@ -10558,9 +10558,9 @@
       "declarations": []
     }
   },
-  "md-segmented-button": {
+  "awc-segmented-button": {
     "mode": "registration-only",
-    "parent": "md-segmented-button-set",
+    "parent": "awc-segmented-button-set",
     "binding": null,
     "properties": {
       "density": {
@@ -10743,7 +10743,7 @@
         "hydrated",
         "md-segmented-button",
         "md-segmented-button--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "density",
@@ -10768,7 +10768,7 @@
       "declarations": []
     }
   },
-  "md-segmented-button-set": {
+  "awc-segmented-button-set": {
     "mode": "shell",
     "binding": {
       "property": "value",
@@ -10839,7 +10839,7 @@
         "hydrated",
         "md-segmented-button-set",
         "md-segmented-button-set--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "density",
@@ -10854,7 +10854,7 @@
       "declarations": []
     }
   },
-  "md-select": {
+  "awc-select": {
     "mode": "shell",
     "binding": {
       "property": "value",
@@ -11341,7 +11341,7 @@
         "hydrated",
         "md-select",
         "md-select--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "clear-icon",
@@ -11387,9 +11387,9 @@
       "declarations": []
     }
   },
-  "md-select-option": {
+  "awc-select-option": {
     "mode": "registration-only",
-    "parent": "md-select",
+    "parent": "awc-select",
     "binding": null,
     "properties": {
       "disabled": {
@@ -11472,7 +11472,7 @@
         "hydrated",
         "md-select-option",
         "md-select-option--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "disabled",
@@ -11491,7 +11491,7 @@
       "declarations": []
     }
   },
-  "md-side-sheet": {
+  "awc-side-sheet": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -11659,7 +11659,7 @@
         "hydrated",
         "md-side-sheet",
         "md-side-sheet--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "bottom-divider",
@@ -11683,7 +11683,7 @@
       "declarations": []
     }
   },
-  "md-skeleton": {
+  "awc-skeleton": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -11851,7 +11851,7 @@
         "hydrated",
         "md-skeleton",
         "md-skeleton--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "animation",
@@ -11881,7 +11881,7 @@
       ]
     }
   },
-  "md-slider": {
+  "awc-slider": {
     "mode": "shell",
     "binding": {
       "property": "value",
@@ -12140,7 +12140,7 @@
         "hydrated",
         "md-slider",
         "md-slider--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "label-end",
@@ -12190,7 +12190,7 @@
       ]
     }
   },
-  "md-snackbar": {
+  "awc-snackbar": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -12374,7 +12374,7 @@
         "hydrated",
         "md-snackbar",
         "md-snackbar--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "action",
@@ -12399,7 +12399,7 @@
       ]
     }
   },
-  "md-sparkline": {
+  "awc-sparkline": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -12535,7 +12535,7 @@
         "hydrated",
         "md-sparkline",
         "md-sparkline--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "bar-width",
@@ -12564,7 +12564,7 @@
       ]
     }
   },
-  "md-split-button": {
+  "awc-split-button": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -12812,7 +12812,7 @@
         "hydrated",
         "md-split-button",
         "md-split-button--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "controls",
@@ -12845,7 +12845,7 @@
       "declarations": []
     }
   },
-  "md-status-dot": {
+  "awc-status-dot": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -12989,7 +12989,7 @@
         "hydrated",
         "md-status-dot",
         "md-status-dot--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "density",
@@ -13013,9 +13013,9 @@
       "declarations": []
     }
   },
-  "md-step": {
+  "awc-step": {
     "mode": "registration-only",
-    "parent": "md-stepper",
+    "parent": "awc-stepper",
     "binding": null,
     "properties": {
       "accessibleName": {
@@ -13238,7 +13238,7 @@
         "hydrated",
         "md-step",
         "md-step--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "accessible-name",
@@ -13266,7 +13266,7 @@
       "declarations": []
     }
   },
-  "md-stepper": {
+  "awc-stepper": {
     "mode": "shell",
     "binding": {
       "property": "activeKey",
@@ -13577,7 +13577,7 @@
         "hydrated",
         "md-stepper",
         "md-stepper--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "active",
@@ -13617,9 +13617,9 @@
       ]
     }
   },
-  "md-sub-menu-item": {
+  "awc-sub-menu-item": {
     "mode": "registration-only",
-    "parent": "md-menu",
+    "parent": "awc-menu",
     "binding": null,
     "properties": {
       "badge": {
@@ -13754,7 +13754,7 @@
         "hydrated",
         "md-sub-menu-item",
         "md-sub-menu-item--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "badge",
@@ -13775,7 +13775,7 @@
       "declarations": []
     }
   },
-  "md-switch": {
+  "awc-switch": {
     "mode": "shell",
     "binding": {
       "property": "selected",
@@ -13950,7 +13950,7 @@
         "hydrated",
         "md-switch",
         "md-switch--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "density",
@@ -13981,9 +13981,9 @@
       "declarations": []
     }
   },
-  "md-tab": {
+  "awc-tab": {
     "mode": "registration-only",
-    "parent": "md-tabs",
+    "parent": "awc-tabs",
     "binding": null,
     "properties": {
       "active": {
@@ -14110,7 +14110,7 @@
         "hydrated",
         "md-tab",
         "md-tab--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "active",
@@ -14131,9 +14131,9 @@
       "declarations": []
     }
   },
-  "md-tab-panel": {
+  "awc-tab-panel": {
     "mode": "registration-only",
-    "parent": "md-tab-panels",
+    "parent": "awc-tab-panels",
     "binding": null,
     "properties": {
       "active": {
@@ -14156,7 +14156,7 @@
         "hydrated",
         "md-tab-panel",
         "md-tab-panel--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "active",
@@ -14169,9 +14169,9 @@
       "declarations": []
     }
   },
-  "md-tab-panels": {
+  "awc-tab-panels": {
     "mode": "registration-only",
-    "parent": "md-tabs",
+    "parent": "awc-tabs",
     "binding": null,
     "properties": {
       "for": {
@@ -14210,7 +14210,7 @@
         "hydrated",
         "md-tab-panels",
         "md-tab-panels--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "for",
@@ -14224,7 +14224,7 @@
       "declarations": []
     }
   },
-  "md-table": {
+  "awc-table": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -14332,7 +14332,7 @@
         "hydrated",
         "md-table",
         "md-table--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "caption",
@@ -14379,9 +14379,9 @@
       ]
     }
   },
-  "md-table-body": {
+  "awc-table-body": {
     "mode": "registration-only",
-    "parent": "md-table",
+    "parent": "awc-table",
     "binding": null,
     "properties": {},
     "falsy": {},
@@ -14391,7 +14391,7 @@
         "hydrated",
         "md-table-body",
         "md-table-body--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "s-id",
@@ -14403,9 +14403,9 @@
       "declarations": []
     }
   },
-  "md-table-cell": {
+  "awc-table-cell": {
     "mode": "registration-only",
-    "parent": "md-table",
+    "parent": "awc-table",
     "binding": null,
     "properties": {
       "align": {
@@ -14506,7 +14506,7 @@
         "hydrated",
         "md-table-cell",
         "md-table-cell--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "align",
@@ -14531,7 +14531,7 @@
       "declarations": []
     }
   },
-  "md-table-container": {
+  "awc-table-container": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -14619,7 +14619,7 @@
         "hydrated",
         "md-table-container",
         "md-table-container--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "elevation",
@@ -14641,9 +14641,9 @@
       ]
     }
   },
-  "md-table-expand-toggle": {
+  "awc-table-expand-toggle": {
     "mode": "registration-only",
-    "parent": "md-table",
+    "parent": "awc-table",
     "binding": null,
     "properties": {
       "buttonLabel": {
@@ -14678,7 +14678,7 @@
         "hydrated",
         "md-table-expand-toggle",
         "md-table-expand-toggle--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "button-label",
@@ -14692,9 +14692,9 @@
       "declarations": []
     }
   },
-  "md-table-foot": {
+  "awc-table-foot": {
     "mode": "registration-only",
-    "parent": "md-table",
+    "parent": "awc-table",
     "binding": null,
     "properties": {},
     "falsy": {},
@@ -14704,7 +14704,7 @@
         "hydrated",
         "md-table-foot",
         "md-table-foot--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "s-id",
@@ -14716,9 +14716,9 @@
       "declarations": []
     }
   },
-  "md-table-head": {
+  "awc-table-head": {
     "mode": "registration-only",
-    "parent": "md-table",
+    "parent": "awc-table",
     "binding": null,
     "properties": {},
     "falsy": {},
@@ -14728,7 +14728,7 @@
         "hydrated",
         "md-table-head",
         "md-table-head--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "s-id",
@@ -14740,9 +14740,9 @@
       "declarations": []
     }
   },
-  "md-table-pagination": {
+  "awc-table-pagination": {
     "mode": "registration-only",
-    "parent": "md-table",
+    "parent": "awc-table",
     "binding": null,
     "properties": {
       "compact": {
@@ -14913,7 +14913,7 @@
         "hydrated",
         "md-table-pagination",
         "md-table-pagination--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "compact",
@@ -14940,9 +14940,9 @@
       "declarations": []
     }
   },
-  "md-table-row": {
+  "awc-table-row": {
     "mode": "registration-only",
-    "parent": "md-table",
+    "parent": "awc-table",
     "binding": null,
     "properties": {
       "highlight": {
@@ -14985,7 +14985,7 @@
         "hydrated",
         "md-table-row",
         "md-table-row--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "clickable",
@@ -15006,9 +15006,9 @@
       "declarations": []
     }
   },
-  "md-table-sort-label": {
+  "awc-table-sort-label": {
     "mode": "registration-only",
-    "parent": "md-table",
+    "parent": "awc-table",
     "binding": null,
     "properties": {
       "active": {
@@ -15187,7 +15187,7 @@
         "hydrated",
         "md-table-sort-label",
         "md-table-sort-label--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "active",
@@ -15210,9 +15210,9 @@
       "declarations": []
     }
   },
-  "md-table-toolbar": {
+  "awc-table-toolbar": {
     "mode": "registration-only",
-    "parent": "md-table",
+    "parent": "awc-table",
     "binding": null,
     "properties": {
       "compact": {
@@ -15299,7 +15299,7 @@
         "hydrated",
         "md-table-toolbar",
         "md-table-toolbar--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "auto-bind",
@@ -15318,7 +15318,7 @@
       "declarations": []
     }
   },
-  "md-tabs": {
+  "awc-tabs": {
     "mode": "shell",
     "binding": {
       "property": "activeTabIndex",
@@ -15413,7 +15413,7 @@
         "hydrated",
         "md-tabs",
         "md-tabs--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "active-tab-index",
@@ -15436,7 +15436,7 @@
       ]
     }
   },
-  "md-text-field": {
+  "awc-text-field": {
     "mode": "shell",
     "binding": {
       "property": "value",
@@ -16117,7 +16117,7 @@
         "hydrated",
         "md-text-field",
         "md-text-field--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "appear-focused",
@@ -16177,7 +16177,7 @@
       ]
     }
   },
-  "md-time-picker": {
+  "awc-time-picker": {
     "mode": "shell",
     "binding": {
       "property": "value",
@@ -16632,7 +16632,7 @@
         "hydrated",
         "md-time-picker",
         "md-time-picker--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "am-label",
@@ -16680,7 +16680,7 @@
       "declarations": []
     }
   },
-  "md-toolbar": {
+  "awc-toolbar": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -16832,7 +16832,7 @@
         "hydrated",
         "md-toolbar",
         "md-toolbar--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "alignment",
@@ -16854,7 +16854,7 @@
       "declarations": []
     }
   },
-  "md-tooltip": {
+  "awc-tooltip": {
     "mode": "shell",
     "binding": null,
     "properties": {
@@ -17084,9 +17084,9 @@
     "reserved": {
       "classes": [
         "hydrated",
-        "md-tooltip",
-        "md-tooltip--*",
-        "sc-md-*"
+        "md-tooltip-wrapper",
+        "md-tooltip-wrapper--*",
+        "sc-awc-*"
       ],
       "attributes": [
         "anchor",
@@ -17111,7 +17111,7 @@
       "declarations": []
     }
   },
-  "md-transfer-list": {
+  "awc-transfer-list": {
     "mode": "shell",
     "binding": {
       "property": "value",
@@ -17422,7 +17422,7 @@
         "hydrated",
         "md-transfer-list",
         "md-transfer-list--*",
-        "sc-md-*"
+        "sc-awc-*"
       ],
       "attributes": [
         "count-template",

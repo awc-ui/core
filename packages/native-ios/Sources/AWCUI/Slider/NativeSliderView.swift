@@ -1,6 +1,6 @@
 import SwiftUI
 
-// Dedicated SwiftUI renderer for md-slider: AWCSliderInteraction (the component + its native range inputs) drives
+// Dedicated SwiftUI renderer for awc-slider: AWCSliderInteraction (the component + its native range inputs) drives
 // the values, events and focus; AWCSliderLayout gives every painted box exactly as Chrome lays it out; AWCSliderMotion
 // runs the stylesheet's transitions (knob press morph, the stops spring, stop fades). Properties are the node's
 // local state: uncontrolled interaction writes `value` / `valueStart` / `valueEnd` back through `set`.
@@ -136,7 +136,7 @@ struct AWCNativeSliderView: View {
         .frame(height: settledHeight(th, hk))
         .frame(maxWidth: model.s.vertical && !fillsWidth ? settledWidth(th, hk) : .infinity, alignment: .leading)
         .environment(\.layoutDirection, .leftToRight)   // the layout model already mirrors RTL
-        .awcInspect(nodeID: nodeID, name: "md-slider") { size in
+        .awcInspect(nodeID: nodeID, name: "awc-slider") { size in
             let p = AWCSliderParts.applied(AWCSliderLayout.layout(model.s, theme: th, hooks: hk, containerWidth: Double(size.width), fullHeight: fullHeight, densityProp: densityProp),
                                            parts, vertical: model.s.vertical)
             var m: [String: AWCValue] = ["width": .number(Double(size.width)), "height": .number(Double(size.height)), "disabled": .bool(model.s.disabled),

@@ -6,7 +6,7 @@
  * files (`GoalCard`, `SliderControl`, `SelectField`, `Controls`,
  * `AdviceInFlight`, `MandateAssumptions`); React's `ActionButton` and `flag()`
  * have no Svelte counterpart at all — `on:mdClick` is a real listener on a raw
- * `md-button`, and a toggled boolean rides as `{cond || undefined}` (the same
+ * `awc-button`, and a toggled boolean rides as `{cond || undefined}` (the same
  * `|| undefined` idiom the React build uses) so the off state is an ABSENT
  * attribute/undefined property, never the string `"false"` (an attribute's
  * presence disables a form-associated element regardless of its value).
@@ -22,9 +22,9 @@ import { readable, type Readable } from 'svelte/store';
  * The 900px breakpoint the shell already swaps the rail and the bar at.
  *
  * The adjust controls are rendered in exactly ONE place — inline in the panel
- * above it, inside an `md-bottom-sheet` below it. Rendering both and hiding one
+ * above it, inside an `awc-bottom-sheet` below it. Rendering both and hiding one
  * with CSS would put two identically-labelled sliders in the document, and
- * `md-bottom-sheet` never unmounts its content, so the copy in the sheet would
+ * `awc-bottom-sheet` never unmounts its content, so the copy in the sheet would
  * be permanent.
  */
 const QUERY = '(max-width: 899px)';
@@ -44,7 +44,7 @@ export const compact: Readable<boolean> = readable(
 /**
  * Resolve MD3 colour roles to the hex strings the current theme defines.
  *
- * `md-color-picker` needs concrete colours for `value` and `presets` — a
+ * `awc-color-picker` needs concrete colours for `value` and `presets` — a
  * `var(--md-sys-color-primary)` reference is not something it can parse. Rather
  * than inline a palette (which §9 forbids and which would ignore the accent
  * preset entirely), the values are read back off the token sheet, which is the

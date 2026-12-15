@@ -14,7 +14,7 @@ for (const removal of ['Shell', 'ancestor']) {
 
         await page.goto('/md-text-field-retry/server?behavior=pending');
         const shell = page.locator('awc-shell[data-awc-ready~="attached"]');
-        const editor = shell.locator('md-text-field input');
+        const editor = shell.locator('awc-text-field input');
         const attempts = page.getByTestId('acceptance-attempts');
         const model = page.getByTestId('value');
         await expect(shell).toHaveCount(1);
@@ -25,7 +25,7 @@ for (const removal of ['Shell', 'ancestor']) {
 
         // Remove DOM directly. The Server component stays in the circuit and does
         // not initiate interop disconnect for this removal.
-        const field = await shell.locator('md-text-field').elementHandle();
+        const field = await shell.locator('awc-text-field').elementHandle();
         try {
           await shell.evaluate((element, kind) => {
             (kind === 'Shell' ? element : element.closest('main')).remove();

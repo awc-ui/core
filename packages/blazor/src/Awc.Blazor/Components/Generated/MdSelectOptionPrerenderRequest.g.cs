@@ -2,11 +2,11 @@
 #nullable enable
 namespace Awc.Blazor.Prerendering;
 
-/// <summary>The prerender request of <c>MdSelectOption</c> (<c>md-select-option</c>): its values when its prerender pass calls the port.</summary>
+/// <summary>The prerender request of <c>MdSelectOption</c> (<c>awc-select-option</c>): its values when its prerender pass calls the port.</summary>
 public sealed record MdSelectOptionPrerenderRequest : global::Awc.Blazor.Prerendering.AwcPrerenderRequest
 {
-    /// <summary>The Core tag, <c>md-select-option</c>.</summary>
-    public override string Tag => "md-select-option";
+    /// <summary>The Core tag, <c>awc-select-option</c>.</summary>
+    public override string Tag => "awc-select-option";
 
     /// <summary>The <see cref="global::Awc.Blazor.Components.MdSelectOption.Disabled"/> parameter.</summary>
     public bool Disabled { get; init; }

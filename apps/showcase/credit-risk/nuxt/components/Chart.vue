@@ -1,8 +1,8 @@
 <!--
   One wrapper for all three plot types.
 
-  `<component :is>` picks the tag, so `md-bar-chart`, `md-line-chart` and
-  `md-area-chart` share one implementation rather than three files that would
+  `<component :is>` picks the tag, so `awc-bar-chart`, `awc-line-chart` and
+  `awc-area-chart` share one implementation rather than three files that would
   drift. Everything structured — series, axes, the value formatter — goes
   through `v-awc`; everything else falls through as an attribute.
 
@@ -19,7 +19,7 @@ import { useT } from '~/composables/useShowcase';
 import type { ChartSeries } from '~/lib/types';
 
 const props = defineProps<{
-  tag?: 'md-bar-chart' | 'md-line-chart' | 'md-area-chart';
+  tag?: 'awc-bar-chart' | 'awc-line-chart' | 'awc-area-chart';
   series: ChartSeries[];
   xAxis?: Record<string, unknown>;
   yAxis?: Record<string, unknown>;
@@ -45,7 +45,7 @@ const listeners = computed(() => (props.onBarClick ? { mdBarClick: props.onBarCl
 
 <template>
   <component
-    :is="tag ?? 'md-bar-chart'"
+    :is="tag ?? 'awc-bar-chart'"
     v-awc="{ props: objectProps, on: listeners }"
     :label-plot="t('chart.plotHint')"
   ></component>

@@ -32,12 +32,12 @@
           <span class="strong">{$t(proposal.typeKey)}</span>
           <bdi class="muted">{position}</bdi>
         </div>
-        <md-progress-indicator
+        <awc-progress-indicator
           variant="linear"
           value={proposal.completedStepCount}
           max={proposal.stepCount}
           label={position}
-        ></md-progress-indicator>
+        ></awc-progress-indicator>
         <div class="row row--between">
           <span class="muted">{step ? $t(step.nameKey) : $t(proposal.statusKey)}</span>
           <span class="muted">

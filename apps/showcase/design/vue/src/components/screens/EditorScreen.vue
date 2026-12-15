@@ -157,7 +157,7 @@ const keyboard = (event: KeyboardEvent) => {
         (target) =>
           target instanceof HTMLElement &&
           (target.matches(
-            'input,textarea,select,[contenteditable="true"],md-text-field,md-number-field,md-select,md-color-picker,md-slider',
+            'input,textarea,select,[contenteditable="true"],awc-text-field,awc-number-field,awc-select,awc-color-picker,awc-slider',
           ) ||
             target.isContentEditable),
       )
@@ -216,7 +216,7 @@ const keyboard = (event: KeyboardEvent) => {
     key.startsWith("arrow") &&
     doc.selection.length &&
     !(event.target as HTMLElement).closest(
-      'button,md-icon-button,md-toolbar,[role="treeitem"]',
+      'button,awc-icon-button,awc-toolbar,[role="treeitem"]',
     )
   ) {
     event.preventDefault();
@@ -373,12 +373,12 @@ const file = computed(() => fileById(doc.fileId));
           <Canvas :presentation="true"></Canvas>
         </div>
         <template #actions
-          ><md-button
+          ><awc-button
             variant="filled"
             icon="close"
             @click="() => setPresentOpen(false)"
             v-awc="{ props: { 'data-close-present': true }, on: {} }"
-            >{{ t("Back to studio") }}</md-button
+            >{{ t("Back to studio") }}</awc-button
           ></template
         ></StudioDialog
       >

@@ -15,9 +15,9 @@
  * static build in that vertical is compared against it on every screen, for:
  *
  *   - the visible text of the screen, normalised for whitespace;
- *   - an ordered fingerprint of the `md-*` elements: tag plus the attributes
+ *   - an ordered fingerprint of the `awc-*` elements: tag plus the attributes
  *     that decide what each one shows or does, in document order;
- *   - the census of `md-*` elements, by tag;
+ *   - the census of `awc-*` elements, by tag;
  *   - the number of live table rows, and whether a pagination control exists;
  *   - the LAYOUT: the height of the document, and the vertical gap between each
  *     pair of adjacent rendered blocks.
@@ -303,7 +303,7 @@ async function describe(vertical, framework, route) {
        * `<awc-showcase-dock>` is the showcase's CHROME, not the application
        * being compared, and it used to be invisible here for a reason that no
        * longer holds: built from plain `<select>` and `<button>`, it
-       * contributed no `md-*` element to either the census or the fingerprint.
+       * contributed no `awc-*` element to either the census or the fingerprint.
        * Rebuilt out of the library, its shadow root now contributes twenty-odd
        * — and one of them is a permanent, deliberate difference, because the
        * framework picker reads `value="react"` in the React build and
@@ -328,14 +328,21 @@ async function describe(vertical, framework, route) {
       };
       const all = walkAll(document);
 
+      // Core elements only. Angular builds also render local awc-* hosts
+      // (awc-root, awc-panel, …); Core constructors carry the definition marker.
+      const coreMarker = Symbol.for('@awc-ui/core:definition-version:v1');
+      const isCore = (el) => {
+        const tag = el.tagName.toLowerCase();
+        return tag.startsWith('awc-') && Boolean(customElements.get(tag)?.[coreMarker]);
+      };
       const census = {};
       for (const el of all) {
         const tag = el.tagName.toLowerCase();
-        if (tag.startsWith('md-')) census[tag] = (census[tag] || 0) + 1;
+        if (isCore(el)) census[tag] = (census[tag] || 0) + 1;
       }
 
       /*
-       * What each md-* element shows or does, in document order.
+       * What each awc-* element shows or does, in document order.
        *
        * Deliberately a short, hand-picked list. Generated ids, ARIA wiring and
        * per-framework bookkeeping differ by design and would drown the signal —
@@ -358,7 +365,7 @@ async function describe(vertical, framework, route) {
       const PRESENCE = ['clickable', 'numeric', 'head', 'striped', 'frozen-header'];
 
       const fingerprint = all
-        .filter((el) => el.tagName.toLowerCase().startsWith('md-'))
+        .filter(isCore)
         .map((el) => {
           const tag = el.tagName.toLowerCase();
           /*
@@ -448,12 +455,12 @@ async function describe(vertical, framework, route) {
         census,
         text,
         fingerprint,
-        rows: document.querySelectorAll('md-table-body md-table-row').length,
-        pagination: document.querySelectorAll('md-table-pagination').length,
+        rows: document.querySelectorAll('awc-table-body awc-table-row').length,
+        pagination: document.querySelectorAll('awc-table-pagination').length,
         docHeight: Math.round(document.body.scrollHeight),
         // The screen's own column, and every panel card wherever it sits.
         blockGaps: gapsBetween(boxes(shell?.children ?? [])),
-        cardGaps: gapsBetween(boxes(document.querySelectorAll('md-card.panel'))),
+        cardGaps: gapsBetween(boxes(document.querySelectorAll('awc-card.panel'))),
       };
     });
   } catch (error) {
@@ -497,7 +504,7 @@ for (const vertical of verticals) {
     }
 
     /*
-     * A reference render with no `md-*` element in it is not a screen, it is a
+     * A reference render with no `awc-*` element in it is not a screen, it is a
      * 404 body — and the file server answers one with the same short text for
      * every build, so reference and build would agree and the screen would
      * report `identical` having compared two error pages. That is the exact
@@ -505,9 +512,9 @@ for (const vertical of verticals) {
      * would hit it is a SCREENS entry that does not match its routes.
      */
     if (expected.fingerprint.length === 0) {
-      console.log(`  ${reference.padEnd(8)} ERROR no md-* elements — is this route real?`);
+      console.log(`  ${reference.padEnd(8)} ERROR no awc-* elements — is this route real?`);
       failures.push(
-        `${vertical.id} ${reference} ${route}: rendered no md-* elements — ` +
+        `${vertical.id} ${reference} ${route}: rendered no awc-* elements — ` +
           `either the screen is broken or SCREENS['${vertical.id}'] names a route this vertical does not have`,
       );
       continue;

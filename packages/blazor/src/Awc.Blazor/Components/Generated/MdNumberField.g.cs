@@ -3,7 +3,7 @@
 namespace Awc.Blazor.Components;
 
 /// <summary>
-/// <c>md-number-field</c> — Material Design 3 number input: an <c>md-text-field</c>
+/// <c>awc-number-field</c> — Material Design 3 number input: an <c>awc-text-field</c>
 /// with locale-aware <c>Intl.NumberFormat</c> display, arrow-key / stepper-button /
 /// wheel stepping, and native form participation.
 /// </summary>
@@ -92,7 +92,7 @@ public sealed partial class MdNumberField<TValue> : global::Awc.Blazor.Component
     /// <summary>
     /// Always occupy the supporting-text line, even when there is no message, so
     /// a validation error does not push the content below it down. Forwarded to
-    /// the embedded md-text-field.
+    /// the embedded awc-text-field.
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool ReserveSupportingSpace { get; set; }
 
@@ -142,7 +142,7 @@ public sealed partial class MdNumberField<TValue> : global::Awc.Blazor.Component
     public global::System.Threading.Tasks.Task FocusAsync(global::System.Threading.CancellationToken cancellationToken = default) =>
         CallVoidMethodAsync("setFocus", NoMethodArgs, cancellationToken);
 
-    internal override string InteractiveOnlyTag => "md-number-field";
+    internal override string InteractiveOnlyTag => "awc-number-field";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json, bool error, string errorText)
     {
@@ -195,7 +195,7 @@ public sealed partial class MdNumberField<TValue> : global::Awc.Blazor.Component
     };
 }
 
-/// <summary>The values Core accepts for the property <c>steppers</c> of <c>md-number-field</c>.</summary>
+/// <summary>The values Core accepts for the property <c>steppers</c> of <c>awc-number-field</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -211,7 +211,7 @@ public enum MdNumberFieldSteppers
     Split,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-number-field</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-number-field</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

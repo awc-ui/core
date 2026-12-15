@@ -2,14 +2,14 @@
 #nullable enable
 namespace Awc.Blazor.Prerendering;
 
-/// <summary>The prerender request of <c>MdLoadingIndicator</c> (<c>md-loading-indicator</c>): its values when its prerender pass calls the port.</summary>
+/// <summary>The prerender request of <c>MdLoadingIndicator</c> (<c>awc-loading-indicator</c>): its values when its prerender pass calls the port.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
 public sealed record MdLoadingIndicatorPrerenderRequest : global::Awc.Blazor.Prerendering.AwcPrerenderRequest
 {
-    /// <summary>The Core tag, <c>md-loading-indicator</c>.</summary>
-    public override string Tag => "md-loading-indicator";
+    /// <summary>The Core tag, <c>awc-loading-indicator</c>.</summary>
+    public override string Tag => "awc-loading-indicator";
 
     /// <summary>The <see cref="global::Awc.Blazor.Components.MdLoadingIndicator.Density"/> parameter.</summary>
     public int Density { get; init; }

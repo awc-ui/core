@@ -222,7 +222,7 @@ async function finishRender(region, route, initial, version) {
   } catch (error) {
     if (version !== renderVersion || !region.isConnected) return;
     region.removeAttribute("aria-busy");
-    region.innerHTML = `<section class="page-load-error"><h2>${esc(t("The workspace could not finish loading. Please try again."))}</h2><md-button variant="filled" icon="refresh" data-action="retry-page">${esc(t("Retry loading"))}</md-button></section>`;
+    region.innerHTML = `<section class="page-load-error"><h2>${esc(t("The workspace could not finish loading. Please try again."))}</h2><awc-button variant="filled" icon="refresh" data-action="retry-page">${esc(t("Retry loading"))}</awc-button></section>`;
   }
 }
 function wireShell() {
@@ -256,7 +256,7 @@ function syncShell() {
   document.querySelector("#navigation").activeIndex = index;
   document.querySelector("#mobile-navigation").activeIndex = index;
   document
-    .querySelector('#navigation md-navigation-rail-tab[value="assignments"]')
+    .querySelector('#navigation awc-navigation-rail-tab[value="assignments"]')
     .setAttribute("badge-value", String(metrics.unassignedCases));
   document.querySelector("#rail-availability").textContent = t(
     "{count} clinicians available",
@@ -302,7 +302,7 @@ function renderTable() {
   table.addEventListener("mdRowClick", (e) => openDetails(e.detail.value));
   table.addEventListener("mdSelectionChange", (e) => {
     state.selected = new Set(e.detail.values);
-    table.querySelectorAll("md-table-row[value]").forEach((row) => {
+    table.querySelectorAll("awc-table-row[value]").forEach((row) => {
       if (
         state.data.cases.find((c) => c.id === row.value)?.status ===
         "Discharged"
@@ -318,14 +318,14 @@ function renderTable() {
     renderTable();
   });
   region
-    .querySelector("md-table-pagination")
+    .querySelector("awc-table-pagination")
     .addEventListener("mdPageChange", (e) => {
       state.page = e.detail.page;
       state.selected.clear();
       renderTable();
     });
   region
-    .querySelector("md-table-pagination")
+    .querySelector("awc-table-pagination")
     .addEventListener("mdRowsPerPageChange", (e) => {
       state.pageSize = e.detail.rowsPerPage;
       state.page = 0;
@@ -392,7 +392,7 @@ function wireCharts() {
   }
 }
 async function closeOverlay() {
-  const current = overlays.querySelector("md-side-sheet,md-dialog");
+  const current = overlays.querySelector("awc-side-sheet,awc-dialog");
   if (current) {
     await ready(current);
     await current.close();
@@ -481,7 +481,7 @@ async function openAssign(ids) {
         c.capacity,
   }));
   const dialog = await showOverlay(
-    `<md-dialog locale="${locale()}" id="assign-dialog" headline="${esc(ids.length === 1 ? t("Assign a care owner") : t("Assign {count} patient cases", { count: ids.length }))}" icon="assignment_ind"><div class="assignment-patients">${chosen.map((c) => `<div class="row">${avatar(c.initials)}<div><strong>${esc(c.patient)}</strong><p class="small muted">${esc(t(c.department))} · ${esc(t("{priority} priority", { priority: t(c.priority) }))}</p></div></div>`).join("")}</div><form id="assignment-form">${select("clinician", "Care owner", options, chosen.length === 1 && chosen[0].assigneeId ? chosen[0].assigneeId : "", "required filterable")}<p class="form-help">${t("Availability and total caseload are checked before assignment. Choose a clinician suited to the case.")}</p><p class="form-error" id="assignment-error" role="alert"></p><md-button variant="filled" type="submit" full-width icon="check">${t("Confirm assignment")}</md-button></form><md-button slot="actions" variant="text" data-action="close-overlay">${t("Cancel")}</md-button></md-dialog>`,
+    `<awc-dialog locale="${locale()}" id="assign-dialog" headline="${esc(ids.length === 1 ? t("Assign a care owner") : t("Assign {count} patient cases", { count: ids.length }))}" icon="assignment_ind"><div class="assignment-patients">${chosen.map((c) => `<div class="row">${avatar(c.initials)}<div><strong>${esc(c.patient)}</strong><p class="small muted">${esc(t(c.department))} · ${esc(t("{priority} priority", { priority: t(c.priority) }))}</p></div></div>`).join("")}</div><form id="assignment-form">${select("clinician", "Care owner", options, chosen.length === 1 && chosen[0].assigneeId ? chosen[0].assigneeId : "", "required filterable")}<p class="form-help">${t("Availability and total caseload are checked before assignment. Choose a clinician suited to the case.")}</p><p class="form-error" id="assignment-error" role="alert"></p><awc-button variant="filled" type="submit" full-width icon="check">${t("Confirm assignment")}</awc-button></form><awc-button slot="actions" variant="text" data-action="close-overlay">${t("Cancel")}</awc-button></awc-dialog>`,
   );
   dialog.querySelector("form").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -513,7 +513,7 @@ async function openAssign(ids) {
 }
 async function newCase() {
   const dialog = await showOverlay(
-    `<md-dialog locale="${locale()}" id="new-case-dialog" headline="${esc(t("New patient case"))}" icon="folder_shared"><p class="form-help">${t("Create a fictional case for this demo session.")}</p><form id="new-case-form"><div class="form-grid"><md-text-field variant="outlined" label="${esc(t("Patient full name"))}" name="patient" required max-length="100" autocomplete="off"></md-text-field><md-number-field locale="${locale()}" increment-label="${esc(t("Increase"))}" decrement-label="${esc(t("Decrease"))}" value-missing-label="${esc(t("Enter a number."))}" variant="outlined" label="${esc(t("Age in years"))}" name="age" min="0" max="120" step="1" required></md-number-field>${select("sex", "Sex", ["Female", "Male", "Other", "Not specified"], "Not specified")}${select("department", "Department", departments, "", "required")}${select("priority", "Case priority", priorities, "Routine", "required")}<md-text-field variant="outlined" label="${esc(t("Room / bed"))}" name="room" max-length="30" placeholder="${esc(t("e.g. C-204"))}"></md-text-field></div><md-text-field variant="outlined" label="${esc(t("Case summary"))}" name="summary" multiline="auto-grow" rows="3" required max-length="500" supporting-text="${esc(t("Fictional information only. Do not enter real patient data."))}"></md-text-field><p id="new-case-error" class="form-error" role="alert"></p><md-button type="submit" variant="filled" full-width icon="add">${t("Create patient case")}</md-button></form><md-button slot="actions" variant="text" data-action="close-overlay">${t("Cancel")}</md-button></md-dialog>`,
+    `<awc-dialog locale="${locale()}" id="new-case-dialog" headline="${esc(t("New patient case"))}" icon="folder_shared"><p class="form-help">${t("Create a fictional case for this demo session.")}</p><form id="new-case-form"><div class="form-grid"><awc-text-field variant="outlined" label="${esc(t("Patient full name"))}" name="patient" required max-length="100" autocomplete="off"></awc-text-field><awc-number-field locale="${locale()}" increment-label="${esc(t("Increase"))}" decrement-label="${esc(t("Decrease"))}" value-missing-label="${esc(t("Enter a number."))}" variant="outlined" label="${esc(t("Age in years"))}" name="age" min="0" max="120" step="1" required></awc-number-field>${select("sex", "Sex", ["Female", "Male", "Other", "Not specified"], "Not specified")}${select("department", "Department", departments, "", "required")}${select("priority", "Case priority", priorities, "Routine", "required")}<awc-text-field variant="outlined" label="${esc(t("Room / bed"))}" name="room" max-length="30" placeholder="${esc(t("e.g. C-204"))}"></awc-text-field></div><awc-text-field variant="outlined" label="${esc(t("Case summary"))}" name="summary" multiline="auto-grow" rows="3" required max-length="500" supporting-text="${esc(t("Fictional information only. Do not enter real patient data."))}"></awc-text-field><p id="new-case-error" class="form-error" role="alert"></p><awc-button type="submit" variant="filled" full-width icon="add">${t("Create patient case")}</awc-button></form><awc-button slot="actions" variant="text" data-action="close-overlay">${t("Cancel")}</awc-button></awc-dialog>`,
   );
   dialog.querySelector("form").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -557,8 +557,8 @@ function toggleTheme() {
 async function preferences() {
   const root = document.documentElement;
   const sheet = await showOverlay(
-    `<md-side-sheet id="appearance" class="appearance-sheet" variant="modal" headline="${esc(t("Make it yours"))}" data-i18n-headline="Make it yours" top-divider bottom-divider>
-      <md-icon-button slot="close" icon="close" aria-label="${esc(t("Close"))}" data-i18n-aria-label="Close" data-action="close-overlay"></md-icon-button>
+    `<awc-side-sheet id="appearance" class="appearance-sheet" variant="modal" headline="${esc(t("Make it yours"))}" data-i18n-headline="Make it yours" top-divider bottom-divider>
+      <awc-icon-button slot="close" icon="close" aria-label="${esc(t("Close"))}" data-i18n-aria-label="Close" data-action="close-overlay"></awc-icon-button>
       <p class="settings-intro" data-i18n="Your workspace, your way. Changes apply instantly and are saved on this device.">${t("Your workspace, your way. Changes apply instantly and are saved on this device.")}</p>
       <section class="setting-section">${select(
         "language",
@@ -571,7 +571,7 @@ async function preferences() {
         'id="language-setting"',
       )}</section>
       <section class="setting-section"><h3 data-i18n="Primary color">${t("Primary color")}</h3><p class="muted small" data-i18n="Choose a color for your workspace.">${t("Choose a color for your workspace.")}</p>
-        <md-color-picker locale="${locale()}" id="primary-setting" variant="inline" format="hex" value="${primaryColor}" show-inputs="false" presets="#006B5E,#6750A4,#1565C0,#9C4146,#825500,#52634A" aria-label="${esc(t("Primary color"))}" data-i18n-aria-label="Primary color"></md-color-picker>
+        <awc-color-picker locale="${locale()}" id="primary-setting" variant="inline" format="hex" value="${primaryColor}" show-inputs="false" presets="#006B5E,#6750A4,#1565C0,#9C4146,#825500,#52634A" aria-label="${esc(t("Primary color"))}" data-i18n-aria-label="Primary color"></awc-color-picker>
       </section>
       <section class="setting-section">${select(
         "density",
@@ -586,11 +586,11 @@ async function preferences() {
         root.dataset.density || "0",
         'id="density-setting"',
       )}</section>
-      <div class="preference-row"><div><h3 data-i18n="Dark appearance">${t("Dark appearance")}</h3><p class="muted small" data-i18n="Use darker surfaces.">${t("Use darker surfaces.")}</p></div><md-switch id="dark-setting" name="dark" aria-label="${esc(t("Use dark appearance"))}" data-i18n-aria-label="Use dark appearance" ${root.dataset.theme === "dark" ? "selected" : ""}></md-switch></div>
-      <div class="preference-row"><div><h3 data-i18n="Right-to-left layout">${t("Right-to-left layout")}</h3><p class="muted small" data-i18n="Mirror navigation and page layout.">${t("Mirror navigation and page layout.")}</p></div><md-switch id="rtl-setting" name="rtl" aria-label="${esc(t("Right-to-left layout"))}" data-i18n-aria-label="Right-to-left layout" ${root.dir === "rtl" ? "selected" : ""}></md-switch></div>
-      <md-button slot="actions" variant="text" id="reset-appearance" icon="restart_alt" data-i18n="Reset defaults">${t("Reset defaults")}</md-button>
-      <md-button slot="actions" variant="filled" data-action="close-overlay" data-i18n="Done">${t("Done")}</md-button>
-    </md-side-sheet>`,
+      <div class="preference-row"><div><h3 data-i18n="Dark appearance">${t("Dark appearance")}</h3><p class="muted small" data-i18n="Use darker surfaces.">${t("Use darker surfaces.")}</p></div><awc-switch id="dark-setting" name="dark" aria-label="${esc(t("Use dark appearance"))}" data-i18n-aria-label="Use dark appearance" ${root.dataset.theme === "dark" ? "selected" : ""}></awc-switch></div>
+      <div class="preference-row"><div><h3 data-i18n="Right-to-left layout">${t("Right-to-left layout")}</h3><p class="muted small" data-i18n="Mirror navigation and page layout.">${t("Mirror navigation and page layout.")}</p></div><awc-switch id="rtl-setting" name="rtl" aria-label="${esc(t("Right-to-left layout"))}" data-i18n-aria-label="Right-to-left layout" ${root.dir === "rtl" ? "selected" : ""}></awc-switch></div>
+      <awc-button slot="actions" variant="text" id="reset-appearance" icon="restart_alt" data-i18n="Reset defaults">${t("Reset defaults")}</awc-button>
+      <awc-button slot="actions" variant="filled" data-action="close-overlay" data-i18n="Done">${t("Done")}</awc-button>
+    </awc-side-sheet>`,
   );
   const trigger = document.querySelector("#appearance-trigger");
   trigger?.setAttribute("aria-expanded", "true");
@@ -652,7 +652,7 @@ async function preferences() {
 }
 function syncDirectionalIcons() {
   document
-    .querySelectorAll("md-icon-button[data-directional]")
+    .querySelectorAll("awc-icon-button[data-directional]")
     .forEach((el) => {
       el.icon =
         document.documentElement.dir === "rtl" ? "arrow_back" : "arrow_forward";
@@ -733,7 +733,7 @@ function syncPreferencesLanguage() {
     "Ultra compact · −4",
   ];
   density
-    .querySelectorAll("md-select-option")
+    .querySelectorAll("awc-select-option")
     .forEach((option, index) => (option.label = t(labels[index])));
   sheet.querySelector("#rtl-setting").selected =
     document.documentElement.dir === "rtl";
@@ -893,7 +893,7 @@ document.querySelector(".skip-link").addEventListener("click", (event) => {
 let registrationTimeout;
 try {
   await Promise.race([
-    customElements.whenDefined("md-button"),
+    customElements.whenDefined("awc-button"),
     new Promise((_, reject) => {
       registrationTimeout = setTimeout(
         () =>

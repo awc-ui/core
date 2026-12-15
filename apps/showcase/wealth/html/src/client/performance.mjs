@@ -20,7 +20,7 @@
  * are identical at all four periods by construction (the floor is fixed and
  * every window ends at the same last point).
  *
- * `md-segmented-button-set` manages its own selection, so nothing here writes
+ * `awc-segmented-button-set` manages its own selection, so nothing here writes
  * `selected` back — the picker is the one control on the panel that owns its
  * own state.
  */
@@ -28,7 +28,7 @@
 export function enhancePerformancePeriods(root = document) {
   const panel = root.querySelector('[data-performance]');
   const picker = panel?.querySelector('[data-period-picker]');
-  const chart = panel?.querySelector('md-line-chart[data-periods]');
+  const chart = panel?.querySelector('awc-line-chart[data-periods]');
   if (!panel || !picker || picker.hasAttribute('data-bound')) return;
   picker.setAttribute('data-bound', '');
 

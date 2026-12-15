@@ -48,11 +48,11 @@ export function exploreScreen(t, locale) {
           <!-- trigger="bar" and full-width: the default trigger is an icon that
                opens the field, which in a filter panel renders as a lone
                magnifying glass and reads as broken. The wrapper is what makes
-               it fill the panel — md-search carries a 360px minimum and centres
+               it fill the panel — awc-search carries a 360px minimum and centres
                itself in a wider parent, so full-width alone left it marooned in
                the middle of the card. -->
           <div class="explore-search">
-            <md-search${attrs({
+            <awc-search${attrs({
               layout: 'docked',
               trigger: 'bar',
               variant: 'contained',
@@ -60,7 +60,7 @@ export function exploreScreen(t, locale) {
               debounce: '250',
               label: t('social.action.search'),
               placeholder: t('social.count.people'),
-            })}></md-search>
+            })}></awc-search>
           </div>
 
           <div class="facet-row">${facets.map((facet) => topicChip(t, facet.id))}</div>
@@ -83,16 +83,16 @@ export function exploreScreen(t, locale) {
                  in when the first chip or the first keystroke lands.
 
                  A template and not a hidden button, because the parity census
-                 counts elements rather than visible ones: a hidden md-button is
+                 counts elements rather than visible ones: a hidden awc-button is
                  a button the four SPA builds do not render, and it brought an
-                 md-ripple with it. -->
+                 awc-ripple with it. -->
             <template class="explore-reset-template">
-              <md-button${attrs({
+              <awc-button${attrs({
                 class: 'explore-reset',
                 variant: 'text',
                 size: 'sm',
                 icon: 'restart_alt',
-              })}>${t('social.action.clearFilters')}</md-button>
+              })}>${t('social.action.clearFilters')}</awc-button>
             </template>
           </div>
         </div>`,

@@ -20,18 +20,18 @@ Components automatically apply the correct ARIA role:
 
 | Component | Role | Key ARIA Attributes |
 |-----------|------|-------------------|
-| `md-button` | `button` | `aria-disabled`, `aria-pressed` (toggle), `tabindex` |
-| `md-checkbox` | `checkbox` | `aria-checked`, `aria-disabled`, `aria-required` |
-| `md-radio` | `radio` | `aria-checked`, `aria-disabled` |
-| `md-switch` | `switch` | `aria-checked`, `aria-disabled` |
-| `md-dialog` | `dialog` | `aria-modal`, `aria-labelledby` |
-| `md-menu` | `menu` | `aria-expanded`, `aria-haspopup` |
-| `md-menu-item` | `menuitem` | `aria-disabled` |
-| `md-tab` | `tab` | `aria-selected`, `aria-controls` |
-| `md-tabs` | `tablist` | `aria-orientation` |
-| `md-slider` | `slider` | `aria-valuenow`, `aria-valuemin`, `aria-valuemax` |
-| `md-tooltip` | `tooltip` | trigger: `aria-describedby` |
-| `md-snackbar` | `alert` | `aria-live="polite"` |
+| `awc-button` | `button` | `aria-disabled`, `aria-pressed` (toggle), `tabindex` |
+| `awc-checkbox` | `checkbox` | `aria-checked`, `aria-disabled`, `aria-required` |
+| `awc-radio` | `radio` | `aria-checked`, `aria-disabled` |
+| `awc-switch` | `switch` | `aria-checked`, `aria-disabled` |
+| `awc-dialog` | `dialog` | `aria-modal`, `aria-labelledby` |
+| `awc-menu` | `menu` | `aria-expanded`, `aria-haspopup` |
+| `awc-menu-item` | `menuitem` | `aria-disabled` |
+| `awc-tab` | `tab` | `aria-selected`, `aria-controls` |
+| `awc-tabs` | `tablist` | `aria-orientation` |
+| `awc-slider` | `slider` | `aria-valuenow`, `aria-valuemin`, `aria-valuemax` |
+| `awc-tooltip` | `tooltip` | trigger: `aria-describedby` |
+| `awc-snackbar` | `alert` | `aria-live="polite"` |
 
 ## Keyboard Navigation
 
@@ -84,15 +84,15 @@ AWC UI supports two disabled modes:
 
 ```html
 <!-- Removed from tab order entirely -->
-<md-button disabled>Can't reach me</md-button>
+<awc-button disabled>Can't reach me</awc-button>
 
 <!-- Still in tab order, screen reader announces disabled -->
-<md-button soft-disabled>Fill the form first</md-button>
+<awc-button soft-disabled>Fill the form first</awc-button>
 ```
 
 ### Focus Trapping
 
-Modal components (`md-dialog`, `md-bottom-sheet`) automatically trap focus within their boundaries when open, preventing users from tabbing to elements behind the modal.
+Modal components (`awc-dialog`, `awc-bottom-sheet`) automatically trap focus within their boundaries when open, preventing users from tabbing to elements behind the modal.
 
 ## Screen Readers
 
@@ -101,10 +101,10 @@ Modal components (`md-dialog`, `md-bottom-sheet`) automatically trap focus withi
 - Icon-only buttons should have `aria-label`:
 
 ```html
-<md-icon-button
+<awc-icon-button
   icon="close"
   aria-label="Close dialog"
-></md-icon-button>
+></awc-icon-button>
 ```
 
 ## Color Contrast
@@ -118,17 +118,17 @@ All components are tested for accessibility in unit tests:
 ```ts
 describe('accessibility', () => {
   it('has correct ARIA role', async () => {
-    const page = await create('<md-button>Click</md-button>');
+    const page = await create('<awc-button>Click</awc-button>');
     expect(page.root?.getAttribute('role')).toBe('button');
   });
 
   it('sets aria-disabled when disabled', async () => {
-    const page = await create('<md-button disabled>Click</md-button>');
+    const page = await create('<awc-button disabled>Click</awc-button>');
     expect(page.root?.getAttribute('aria-disabled')).toBe('true');
   });
 
   it('is focusable via tabindex', async () => {
-    const page = await create('<md-button>Click</md-button>');
+    const page = await create('<awc-button>Click</awc-button>');
     expect(page.root?.getAttribute('tabindex')).toBe('0');
   });
 });

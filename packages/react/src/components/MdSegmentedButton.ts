@@ -10,17 +10,17 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdSegmentedButtonCustomEvent } from "@awc-ui/core";
+import type { AwcSegmentedButtonCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdSegmentedButton as MdSegmentedButtonElement, defineCustomElement as defineMdSegmentedButton } from "@awc-ui/core/dist/components/md-segmented-button.js";
+import { AwcSegmentedButton as AwcSegmentedButtonElement, defineCustomElement as defineAwcSegmentedButton } from "@awc-ui/core/dist/components/awc-segmented-button.js";
 
-export type MdSegmentedButtonEvents = { onMdSegmentClick: EventName<MdSegmentedButtonCustomEvent<{ value: string; selected: boolean }>> };
+export type MdSegmentedButtonEvents = { onMdSegmentClick: EventName<AwcSegmentedButtonCustomEvent<{ value: string; selected: boolean }>> };
 
-export const MdSegmentedButton: StencilReactComponent<MdSegmentedButtonElement, MdSegmentedButtonEvents, Components.MdSegmentedButton> = /*@__PURE__*/ createComponent<MdSegmentedButtonElement, MdSegmentedButtonEvents, Components.MdSegmentedButton>({
-    tagName: 'md-segmented-button',
-    elementClass: MdSegmentedButtonElement,
+export const MdSegmentedButton: StencilReactComponent<AwcSegmentedButtonElement, MdSegmentedButtonEvents, Components.AwcSegmentedButton> = /*@__PURE__*/ createComponent<AwcSegmentedButtonElement, MdSegmentedButtonEvents, Components.AwcSegmentedButton>({
+    tagName: 'awc-segmented-button',
+    elementClass: AwcSegmentedButtonElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: { onMdSegmentClick: 'mdSegmentClick' } as MdSegmentedButtonEvents,
-    defineCustomElement: defineMdSegmentedButton
+    defineCustomElement: defineAwcSegmentedButton
 });

@@ -311,8 +311,8 @@ export function enhanceTransport(root = document) {
   shuffle?.addEventListener('click', () => set({ ...state, shuffle: !state.shuffle }));
   mute?.addEventListener('click', () => set(toggleMute(state)));
 
-  /* `md-slider`'s `mdInput` detail is `{ value }`, AN OBJECT — while
-     `md-text-field`'s detail IS the bare string. */
+  /* `awc-slider`'s `mdInput` detail is `{ value }`, AN OBJECT — while
+     `awc-text-field`'s detail IS the bare string. */
   const sliderValue = (event) => {
     const raw = event.detail?.value;
     return Number.isFinite(raw) ? Number(raw) : 0;

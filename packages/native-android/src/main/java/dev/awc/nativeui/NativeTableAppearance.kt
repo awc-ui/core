@@ -14,8 +14,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.dp
 
-// md-table family appearance: the source's 52 public custom properties (md-table 18, md-table-cell 10, md-table-container 5,
-// md-table-expand-toggle 1, md-table-pagination 5, md-table-row 1, md-table-sort-label 5, md-table-toolbar 7).
+// awc-table family appearance: the source's 52 public custom properties (awc-table 18, awc-table-cell 10, awc-table-container 5,
+// awc-table-expand-toggle 1, awc-table-pagination 5, awc-table-row 1, awc-table-sort-label 5, awc-table-toolbar 7).
 //
 // Like CSS custom properties they inherit down the family: authored `style` declarations on any family node,
 // AWCTableHooksScope("--md-table-…: …") and the typed appearance scopes all feed one variable map, and each part reads the
@@ -104,7 +104,7 @@ internal object AWCTableHookCSS {
 private fun Map<*, *>.txt(k: String): String? = (this[k] as? String)?.takeIf { it.isNotEmpty() }
 private fun Map<*, *>.num(k: String): Double? = (this[k] as? Number)?.toDouble()
 
-/** md-table's eighteen hooks. */
+/** awc-table's eighteen hooks. */
 @Immutable data class AWCTableAppearance(
     val rowHeightCompact: Double? = null, val rowHeightStandard: Double? = null, val rowHeightComfortable: Double? = null, val headerHeight: Double? = null,
     val cellPaddingInline: Double? = null, val cellPaddingBlock: Double? = null, val dividerColor: String? = null, val stripeColor: String? = null,
@@ -131,7 +131,7 @@ private fun Map<*, *>.num(k: String): Double? = (this[k] as? Number)?.toDouble()
             v.num("bodyMaxHeight"), v.num("emptyMinHeight"))
     }
 }
-/** md-table-cell's ten hooks. */
+/** awc-table-cell's ten hooks. */
 @Immutable data class AWCTableCellAppearance(
     val color: String? = null, val background: String? = null, val paddingInline: Double? = null, val paddingBlock: Double? = null, val minHeight: Double? = null,
     val stickyBackground: String? = null, val stickyTransition: Double? = null, val pinDisplay: String? = null, val pinColor: String? = null, val pinSize: Double? = null,
@@ -148,7 +148,7 @@ private fun Map<*, *>.num(k: String): Double? = (this[k] as? Number)?.toDouble()
             v.txt("stickyBackground"), v.num("stickyTransition"), v.txt("pinDisplay"), v.txt("pinColor"), v.num("pinSize"))
     }
 }
-/** md-table-container's five hooks. */
+/** awc-table-container's five hooks. */
 @Immutable data class AWCTableContainerAppearance(
     val color: String? = null, val shape: AWCCornerShape? = null, val elevation: List<AWCBoxShadow>? = null, val outlineColor: String? = null, val outlineWidth: Double? = null,
 ) {
@@ -159,13 +159,13 @@ private fun Map<*, *>.num(k: String): Double? = (this[k] as? Number)?.toDouble()
         fun fromValues(v: Map<*, *>) = AWCTableContainerAppearance(v.txt("color"), AWCCornerShape.fromValues(v["shape"]), AWCBoxShadow.list(v["elevation"]), v.txt("outlineColor"), v.num("outlineWidth"))
     }
 }
-/** md-table-expand-toggle's hook: the caret's rotation while its row is expanded, in degrees. */
+/** awc-table-expand-toggle's hook: the caret's rotation while its row is expanded, in degrees. */
 @Immutable data class AWCTableExpandToggleAppearance(val rotation: Double? = null) {
     internal val declarations: Map<String, String> get() = AWCTableHookCSS.declarations("table-expand-toggle", listOf("rotation" to AWCTableHookCSS.angle(rotation)))
     fun merging(o: AWCTableExpandToggleAppearance) = AWCTableExpandToggleAppearance(o.rotation ?: rotation)
     companion object { fun fromValues(v: Map<*, *>) = AWCTableExpandToggleAppearance(v.num("rotation")) }
 }
-/** md-table-pagination's five hooks. */
+/** awc-table-pagination's five hooks. */
 @Immutable data class AWCTablePaginationAppearance(
     val color: String? = null, val background: String? = null, val paddingBlock: Double? = null, val paddingInline: Double? = null, val selectWidth: Double? = null,
 ) {
@@ -174,13 +174,13 @@ private fun Map<*, *>.num(k: String): Double? = (this[k] as? Number)?.toDouble()
     fun merging(o: AWCTablePaginationAppearance) = AWCTablePaginationAppearance(o.color ?: color, o.background ?: background, o.paddingBlock ?: paddingBlock, o.paddingInline ?: paddingInline, o.selectWidth ?: selectWidth)
     companion object { fun fromValues(v: Map<*, *>) = AWCTablePaginationAppearance(v.txt("color"), v.txt("background"), v.num("paddingBlock"), v.num("paddingInline"), v.num("selectWidth")) }
 }
-/** md-table-row's hook. */
+/** awc-table-row's hook. */
 @Immutable data class AWCTableRowAppearance(val hoverColor: String? = null) {
     internal val declarations: Map<String, String> get() = AWCTableHookCSS.declarations("table-row", listOf("hover-color" to AWCTableHookCSS.color(hoverColor)))
     fun merging(o: AWCTableRowAppearance) = AWCTableRowAppearance(o.hoverColor ?: hoverColor)
     companion object { fun fromValues(v: Map<*, *>) = AWCTableRowAppearance(v.txt("hoverColor")) }
 }
-/** md-table-sort-label's five hooks. */
+/** awc-table-sort-label's five hooks. */
 @Immutable data class AWCTableSortLabelAppearance(
     val color: String? = null, val activeColor: String? = null, val iconSize: Double? = null, val gap: Double? = null, val restOpacity: Double? = null,
 ) {
@@ -189,7 +189,7 @@ private fun Map<*, *>.num(k: String): Double? = (this[k] as? Number)?.toDouble()
     fun merging(o: AWCTableSortLabelAppearance) = AWCTableSortLabelAppearance(o.color ?: color, o.activeColor ?: activeColor, o.iconSize ?: iconSize, o.gap ?: gap, o.restOpacity ?: restOpacity)
     companion object { fun fromValues(v: Map<*, *>) = AWCTableSortLabelAppearance(v.txt("color"), v.txt("activeColor"), v.num("iconSize"), v.num("gap"), v.num("restOpacity")) }
 }
-/** md-table-toolbar's seven hooks. */
+/** awc-table-toolbar's seven hooks. */
 @Immutable data class AWCTableToolbarAppearance(
     val color: String? = null, val background: String? = null, val selectionBackground: String? = null, val selectionColor: String? = null,
     val paddingBlock: Double? = null, val paddingInline: Double? = null, val minHeight: Double? = null,
@@ -207,19 +207,19 @@ private fun Map<*, *>.num(k: String): Double? = (this[k] as? Number)?.toDouble()
 
 
 // ---- ::part() styling (r5 R5-07) ------------------------------------------------------------------------------------------
-/** The md-table family's exported `::part()` targets (33 on 7 tags). */
+/** The awc-table family's exported `::part()` targets (33 on 7 tags). */
 enum class AWCTablePart(val tag: String, val part: String) {
-    Caption("md-table", "caption"), Grid("md-table", "grid"), HeaderGrid("md-table", "header-grid"),
-    Hscrollbar("md-table", "hscrollbar"), HscrollbarThumb("md-table", "hscrollbar-thumb"), Vscrollbar("md-table", "vscrollbar"), VscrollbarThumb("md-table", "vscrollbar-thumb"),
-    SkeletonRow("md-table", "skeleton-row"), Loading("md-table", "loading"), Progress("md-table", "progress"), Empty("md-table", "empty"),
-    CellContent("md-table-cell", "content"), CellPin("md-table-cell", "pin"),
-    ContainerTop("md-table-container", "top"), ContainerScroll("md-table-container", "scroll"), ContainerBottom("md-table-container", "bottom"),
-    RowExpanded("md-table-row", "expanded"), SortLabelIcon("md-table-sort-label", "icon"), SortLabelLabel("md-table-sort-label", "label"),
-    ToolbarMain("md-table-toolbar", "main"), ToolbarLeading("md-table-toolbar", "leading"), ToolbarHeadline("md-table-toolbar", "headline"),
-    ToolbarSupportingText("md-table-toolbar", "supporting-text"), ToolbarSelectionCaption("md-table-toolbar", "selection-caption"), ToolbarActions("md-table-toolbar", "actions"),
-    PaginationDisplay("md-table-pagination", "display"), PaginationRpp("md-table-pagination", "rpp"), PaginationRppSelect("md-table-pagination", "rpp-select"),
-    PaginationNav("md-table-pagination", "nav"), PaginationFirstButton("md-table-pagination", "first-button"), PaginationPrevButton("md-table-pagination", "prev-button"),
-    PaginationNextButton("md-table-pagination", "next-button"), PaginationLastButton("md-table-pagination", "last-button");
+    Caption("awc-table", "caption"), Grid("awc-table", "grid"), HeaderGrid("awc-table", "header-grid"),
+    Hscrollbar("awc-table", "hscrollbar"), HscrollbarThumb("awc-table", "hscrollbar-thumb"), Vscrollbar("awc-table", "vscrollbar"), VscrollbarThumb("awc-table", "vscrollbar-thumb"),
+    SkeletonRow("awc-table", "skeleton-row"), Loading("awc-table", "loading"), Progress("awc-table", "progress"), Empty("awc-table", "empty"),
+    CellContent("awc-table-cell", "content"), CellPin("awc-table-cell", "pin"),
+    ContainerTop("awc-table-container", "top"), ContainerScroll("awc-table-container", "scroll"), ContainerBottom("awc-table-container", "bottom"),
+    RowExpanded("awc-table-row", "expanded"), SortLabelIcon("awc-table-sort-label", "icon"), SortLabelLabel("awc-table-sort-label", "label"),
+    ToolbarMain("awc-table-toolbar", "main"), ToolbarLeading("awc-table-toolbar", "leading"), ToolbarHeadline("awc-table-toolbar", "headline"),
+    ToolbarSupportingText("awc-table-toolbar", "supporting-text"), ToolbarSelectionCaption("awc-table-toolbar", "selection-caption"), ToolbarActions("awc-table-toolbar", "actions"),
+    PaginationDisplay("awc-table-pagination", "display"), PaginationRpp("awc-table-pagination", "rpp"), PaginationRppSelect("awc-table-pagination", "rpp-select"),
+    PaginationNav("awc-table-pagination", "nav"), PaginationFirstButton("awc-table-pagination", "first-button"), PaginationPrevButton("awc-table-pagination", "prev-button"),
+    PaginationNextButton("awc-table-pagination", "next-button"), PaginationLastButton("awc-table-pagination", "last-button");
     companion object { fun of(tag: String, part: String): AWCTablePart? = entries.firstOrNull { it.tag == tag && it.part == part } }
 }
 
@@ -264,7 +264,7 @@ enum class AWCTablePart(val tag: String, val part: String) {
 }
 internal val LocalAWCTableParts = staticCompositionLocalOf { emptyMap<AWCTablePart, AWCTablePartStyle>() }
 internal val LocalAWCTablePartTargets = staticCompositionLocalOf { emptyMap<String, Map<AWCTablePart, AWCTablePartStyle>>() }
-/** `::part()` styling for the md-table family parts inside [content] (`id`: only the component with that node id). */
+/** `::part()` styling for the awc-table family parts inside [content] (`id`: only the component with that node id). */
 @Composable fun AWCTablePartAppearanceScope(styles: Map<AWCTablePart, AWCTablePartStyle>, id: String? = null, content: @Composable () -> Unit) {
     if (id != null) {
         val t = LocalAWCTablePartTargets.current; val own = (t[id] ?: emptyMap()).toMutableMap()

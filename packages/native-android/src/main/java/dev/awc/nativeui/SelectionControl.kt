@@ -11,7 +11,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 
 /**
- * Constraint validity of md-switch / md-checkbox / md-radio in the source's `getValidity()` shape: a custom message
+ * Constraint validity of awc-switch / awc-checkbox / awc-radio in the source's `getValidity()` shape: a custom message
  * (`setCustomValidity`) wins as `customError`; otherwise an empty required control is `valueMissing` with its
  * `valueMissingLabel`.
  */
@@ -43,7 +43,7 @@ internal class AWCSelectionControlHandle {
 }
 
 /**
- * Native counterparts of the md-switch / md-checkbox / md-radio methods: `setFocus`, `setBlur`, `select` (radio),
+ * Native counterparts of the awc-switch / awc-checkbox / awc-radio methods: `setFocus`, `setBlur`, `select` (radio),
  * `getValidity`, `checkValidity`, `reportValidity`, `setCustomValidity` and `syncValidityFromGroup`. Attach with
  * [AWCSelectionControlControllerScope] to the control with that `id` property, or to every descendant selection
  * control when no id is given.
@@ -55,7 +55,7 @@ internal class AWCSelectionControlHandle {
     fun setFocus():Boolean=handle?.setFocus?.invoke() ?: false
     /** Removes focus from the control. */
     fun setBlur() { handle?.setBlur?.invoke() }
-    /** md-radio `select()`: checks an enabled, unchecked radio (siblings uncheck silently) and emits `mdChange`. */
+    /** awc-radio `select()`: checks an enabled, unchecked radio (siblings uncheck silently) and emits `mdChange`. */
     fun select() { handle?.select?.invoke() }
     /** The current validity (`valid`, `validationMessage`, `flags`). */
     fun getValidity():AWCSelectionValidity=handle?.validity?.invoke() ?: AWCSelectionValidity.of(false,"","")
@@ -65,7 +65,7 @@ internal class AWCSelectionControlHandle {
     fun reportValidity():Boolean { val h=handle ?: return true;if(h.barred() || h.validity().valid) return true;h.reveal();return false }
     /** A non-empty message marks the control invalid (`customError`) until it is cleared with an empty string. */
     fun setCustomValidity(message:String) { handle?.setCustom?.invoke(message) }
-    /** md-radio group coordination: validity and the roving tab stop are derived natively, so this is a refresh. */
+    /** awc-radio group coordination: validity and the roving tab stop are derived natively, so this is a refresh. */
     fun syncValidityFromGroup() {}
 }
 internal val LocalAWCSelectionControllers=staticCompositionLocalOf { emptyMap<String,AWCSelectionControlController>() }
@@ -115,5 +115,5 @@ internal class SelectionValidationState {
     return st
 }
 
-/** md-chip hook appearance under the `<type>Scope` name the Laboratory's copied snippets use. */
+/** awc-chip hook appearance under the `<type>Scope` name the Laboratory's copied snippets use. */
 @Composable fun AWCChipHookAppearanceScope(appearance:AWCChipHookAppearance,content:@Composable ()->Unit)=AWCChipAppearanceScope(appearance,content)

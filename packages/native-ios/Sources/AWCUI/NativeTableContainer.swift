@@ -1,7 +1,7 @@
 import SwiftUI
 import Observation
 
-/// Live link between an md-table-container's table and its auto-bound toolbar / pagination.
+/// Live link between an awc-table-container's table and its auto-bound toolbar / pagination.
 @Observable final class AWCTableContainerLink {
     var selectionCount: Int? = nil
 }
@@ -12,7 +12,7 @@ extension EnvironmentValues {
 
 // MARK: Container
 
-/// md-table-container: surface variants, shape, elevation, vibrant palette, top / bottom slots and the
+/// awc-table-container: surface variants, shape, elevation, vibrant palette, top / bottom slots and the
 /// horizontal (and, with max-height, vertical) scrollport the table pins and sticks within.
 struct AWCNativeTableContainer: View {
     let node: AWCNode, theme: AWCTheme
@@ -57,7 +57,7 @@ struct AWCNativeTableContainer: View {
     var body: some View {
         let top = node.children.filter { $0.slot == "top" }, bottom = node.children.filter { $0.slot == "bottom" }
         let main = node.children.filter { ($0.slot ?? "").isEmpty }
-        let frozen = main.contains { $0.tag == "md-table" && ($0.properties["frozenHeader"]?.bool ?? false) }
+        let frozen = main.contains { $0.tag == "awc-table" && ($0.properties["frozenHeader"]?.bool ?? false) }
         let context = AWCTableContainerContext(surface: surface, bodyMaxHeight: frozen ? maxHeight : nil, vibrant: b("vibrant"), hasBottomBar: !bottom.isEmpty, inContainer: true)
         let corners = AWCCornerShape.points(radius)
         // ::part(top) / ::part(scroll) / ::part(bottom): the three regions' boxes (a region without content renders nothing).
@@ -83,7 +83,7 @@ struct AWCNativeTableContainer: View {
         .environment(\.awcTableContainerLink, link)
         .environment(\.awcTableVars, vars)
         .onPreferenceChange(AWCTableSelectionCountKey.self) { count in if let count { link.selectionCount = count } }
-        .awcInspect(nodeID: node.id, name: "md-table-container") { _ in ["variant": .string(variant), "radius": .number(radius), "scrollX": .number(Double(offset.x)), "scrollY": .number(Double(offset.y))] }
+        .awcInspect(nodeID: node.id, name: "awc-table-container") { _ in ["variant": .string(variant), "radius": .number(radius), "scrollX": .number(Double(offset.x)), "scrollY": .number(Double(offset.y))] }
     }
     /// Authored top / bottom region content: elements of the family render natively; plain authored HTML (div / span …
     /// with the inline style subset) goes through the family's slot renderer instead of the unsupported-tag view.
@@ -145,7 +145,7 @@ struct AWCTableSelectionCountKey: PreferenceKey {
 
 // MARK: Toolbar
 
-/// md-table-toolbar: headline / supporting text, leading / actions slots, and the selection band
+/// awc-table-toolbar: headline / supporting text, leading / actions slots, and the selection band
 /// (`num-selected > 0`, or the container table's selection with `auto-bind`).
 struct AWCNativeTableToolbar: View {
     let node: AWCNode, theme: AWCTheme
@@ -234,13 +234,13 @@ struct AWCNativeTableToolbar: View {
         // role="toolbar" named by the headline (macOS AXToolbar); the selection caption is aria-live="polite".
         .modifier(AWCTableAXRoot(kind: .toolbar, label: s("headline").isEmpty ? "Table toolbar" : s("headline"), identifier: node.id))
         .onChange(of: selection ? awcTableSelectedLabel(s("labelSelected", "%count% selected"), count: count) : "") { _, caption in AWCTableAX.announce(caption) }
-        .awcInspect(nodeID: node.id, name: "md-table-toolbar") { _ in ["selectionMode": .bool(selection), "numSelected": .number(Double(count))] }
+        .awcInspect(nodeID: node.id, name: "awc-table-toolbar") { _ in ["selectionMode": .bool(selection), "numSelected": .number(Double(count))] }
     }
 }
 
 // MARK: Pagination
 
-/// md-table-pagination: range text, rows-per-page select, previous / next (and first / last) buttons.
+/// awc-table-pagination: range text, rows-per-page select, previous / next (and first / last) buttons.
 struct AWCNativeTablePagination: View {
     let node: AWCNode, theme: AWCTheme
     let onEvent: (AWCEvent) -> Void
@@ -269,7 +269,7 @@ struct AWCNativeTablePagination: View {
         AWCTablePaginationModel(count: Int(node.properties["count"]?.number ?? 0), page: page ?? Int(node.properties["page"]?.number ?? 0),
                                 rowsPerPage: rowsPerPage ?? Int(node.properties["rowsPerPage"]?.number ?? 10))
     }
-    func emit(_ name: String, _ detail: AWCValue) { onEvent(AWCEvent(name: name, tag: "md-table-pagination", nodeID: node.id, detail: detail)) }
+    func emit(_ name: String, _ detail: AWCValue) { onEvent(AWCEvent(name: name, tag: "awc-table-pagination", nodeID: node.id, detail: detail)) }
     func go(_ target: Int) {
         let m = model, t = Swift.max(0, Swift.min(target, m.lastPage))
         guard t != m.clampedPage else { return }
@@ -290,9 +290,9 @@ struct AWCNativeTablePagination: View {
         let size = Swift.max(10, 12 + scale * 0.5), line = Swift.max(14, 16 + scale * 0.5)
         let options = AWCTablePaginationModel.options(s("rowsPerPageOptions", "5,10,25,50"), count: m.count, labelAll: s("labelAll", "All"))
         let selectDensity = scale <= -2 ? Swift.max(-4, scale) : -2
-        // The select's width calc resolves against its own density (md-table-pagination.css): max(56, 80 + density × 4).
+        // The select's width calc resolves against its own density (awc-table-pagination.css): max(56, 80 + density × 4).
         let selectWidth = v.length("--md-table-pagination-select-width") ?? Swift.max(56, 80 + selectDensity * 4)
-        let select = AWCNode(id: node.id + "-rpp", tag: "md-select", properties: [
+        let select = AWCNode(id: node.id + "-rpp", tag: "awc-select", properties: [
             "options": .array(options.map { ["value": .string(String($0.value)), "label": .string($0.label)] }), "value": .string(String(m.rowsPerPage)),
             "density": .number(selectDensity), "disabled": .bool(disabled), "placement": "top-start", "ariaLabel": .string(s("labelRowsPerPage", "Rows per page:"))])
         let part = { (p: AWCTablePart) in AWCTablePartStyle.resolve(p, node.id, partRules, partTargets, forced: forcedColors) }
@@ -343,12 +343,12 @@ struct AWCNativeTablePagination: View {
         // role="navigation" (aria-label); the range text is aria-live="polite".
         .modifier(AWCTableAXRoot(kind: .landmark, label: s("label", "Pagination"), identifier: node.id))
         .onChange(of: m.display(s("labelDisplayedRows", "%from%–%to% of %count%"))) { _, text in AWCTableAX.announce(text) }
-        .awcInspect(nodeID: node.id, name: "md-table-pagination") { _ in ["page": .number(Double(m.clampedPage)), "rowsPerPage": .number(Double(m.rowsPerPage)), "lastPage": .number(Double(m.lastPage)), "display": .string(m.display(s("labelDisplayedRows", "%from%–%to% of %count%"))),
+        .awcInspect(nodeID: node.id, name: "awc-table-pagination") { _ in ["page": .number(Double(m.clampedPage)), "rowsPerPage": .number(Double(m.rowsPerPage)), "lastPage": .number(Double(m.lastPage)), "display": .string(m.display(s("labelDisplayedRows", "%from%–%to% of %count%"))),
              "firstDisabled": .bool(disabled || m.clampedPage == 0), "prevDisabled": .bool(disabled || m.clampedPage == 0),
              "nextDisabled": .bool(disabled || m.clampedPage >= m.lastPage), "lastDisabled": .bool(disabled || m.clampedPage >= m.lastPage)] }
     }
     @ViewBuilder func navButton(_ icon: String, _ label: String, _ disabled: Bool, _ action: @escaping () -> Void) -> some View {
-        let button = AWCNode(id: node.id + "-" + icon, tag: "md-icon-button", properties: ["size": "sm", "icon": .string(icon), "ariaLabel": .string(label), "disabled": .bool(disabled)])
+        let button = AWCNode(id: node.id + "-" + icon, tag: "awc-icon-button", properties: ["size": "sm", "icon": .string(icon), "ariaLabel": .string(label), "disabled": .bool(disabled)])
         AWCNativeView(node: button) { event in
             if !["mdChange", "mdClick", "mdOpen", "mdClose"].contains(event.name) { onEvent(event) }
             if event.name == "mdClick" { action() }

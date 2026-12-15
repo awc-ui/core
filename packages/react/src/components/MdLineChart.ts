@@ -10,24 +10,24 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdChartAxisClickDetail, MdChartClickDetail, MdChartHoverDetail, MdChartXYSeries, MdLineChartCustomEvent } from "@awc-ui/core";
+import type { AwcLineChartCustomEvent, MdChartAxisClickDetail, MdChartClickDetail, MdChartHoverDetail, MdChartXYSeries } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdLineChart as MdLineChartElement, defineCustomElement as defineMdLineChart } from "@awc-ui/core/dist/components/md-line-chart.js";
+import { AwcLineChart as AwcLineChartElement, defineCustomElement as defineAwcLineChart } from "@awc-ui/core/dist/components/awc-line-chart.js";
 
 export type MdLineChartEvents = {
-    onMdMarkerClick: EventName<MdLineChartCustomEvent<MdChartClickDetail<MdChartXYSeries>>>,
-    onMdLineClick: EventName<MdLineChartCustomEvent<MdChartClickDetail<MdChartXYSeries>>>,
-    onMdAreaClick: EventName<MdLineChartCustomEvent<MdChartClickDetail<MdChartXYSeries>>>,
-    onMdAxisClick: EventName<MdLineChartCustomEvent<MdChartAxisClickDetail>>,
-    onMdLegendClick: EventName<MdLineChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>>,
-    onMdHover: EventName<MdLineChartCustomEvent<MdChartHoverDetail>>,
-    onMdReady: EventName<MdLineChartCustomEvent<void>>,
-    onMdZoom: EventName<MdLineChartCustomEvent<{ startIndex: number; endIndex: number; reset: boolean }>>
+    onMdMarkerClick: EventName<AwcLineChartCustomEvent<MdChartClickDetail<MdChartXYSeries>>>,
+    onMdLineClick: EventName<AwcLineChartCustomEvent<MdChartClickDetail<MdChartXYSeries>>>,
+    onMdAreaClick: EventName<AwcLineChartCustomEvent<MdChartClickDetail<MdChartXYSeries>>>,
+    onMdAxisClick: EventName<AwcLineChartCustomEvent<MdChartAxisClickDetail>>,
+    onMdLegendClick: EventName<AwcLineChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>>,
+    onMdHover: EventName<AwcLineChartCustomEvent<MdChartHoverDetail>>,
+    onMdReady: EventName<AwcLineChartCustomEvent<void>>,
+    onMdZoom: EventName<AwcLineChartCustomEvent<{ startIndex: number; endIndex: number; reset: boolean }>>
 };
 
-export const MdLineChart: StencilReactComponent<MdLineChartElement, MdLineChartEvents, Components.MdLineChart> = /*@__PURE__*/ createComponent<MdLineChartElement, MdLineChartEvents, Components.MdLineChart>({
-    tagName: 'md-line-chart',
-    elementClass: MdLineChartElement,
+export const MdLineChart: StencilReactComponent<AwcLineChartElement, MdLineChartEvents, Components.AwcLineChart> = /*@__PURE__*/ createComponent<AwcLineChartElement, MdLineChartEvents, Components.AwcLineChart>({
+    tagName: 'awc-line-chart',
+    elementClass: AwcLineChartElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -40,5 +40,5 @@ export const MdLineChart: StencilReactComponent<MdLineChartElement, MdLineChartE
         onMdReady: 'mdReady',
         onMdZoom: 'mdZoom'
     } as MdLineChartEvents,
-    defineCustomElement: defineMdLineChart
+    defineCustomElement: defineAwcLineChart
 });

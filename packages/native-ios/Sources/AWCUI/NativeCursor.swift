@@ -165,16 +165,16 @@ func awcHostCursor(tag: String, properties p: [String: AWCValue]) -> AWCCursorSt
     // `[soft-disabled]` restores `pointer-events: auto` with `cursor: default`.
     let disabled = b("disabled"), soft = b("softDisabled") && !disabled
     switch tag {
-    case "md-button", "md-icon-button", "md-fab", "md-fab-menu-item", "md-checkbox", "md-switch", "md-radio", "md-chip",
-         "md-segmented-button", "md-split-button":
+    case "awc-button", "awc-icon-button", "awc-fab", "awc-fab-menu-item", "awc-checkbox", "awc-switch", "awc-radio", "awc-chip",
+         "awc-segmented-button", "awc-split-button":
         return disabled ? nil : soft ? .default : .pointer
-    case "md-menu-item", "md-sub-menu-item", "md-tab", "md-navigation-rail-tab", "md-table-sort-label":
+    case "awc-menu-item", "awc-sub-menu-item", "awc-tab", "awc-navigation-rail-tab", "awc-table-sort-label":
         return disabled ? nil : .pointer
-    case "md-navigation-tab": return disabled ? nil : soft ? .notAllowed : .pointer
+    case "awc-navigation-tab": return disabled ? nil : soft ? .notAllowed : .pointer
     // `.md-slider__input { cursor: pointer }` covers the control even when the host is disabled (`not-allowed`).
-    case "md-slider": return .pointer
-    case "md-table-row": return b("clickable") ? .pointer : nil
-    case "md-time-picker": return disabled ? .notAllowed : nil
+    case "awc-slider": return .pointer
+    case "awc-table-row": return b("clickable") ? .pointer : nil
+    case "awc-time-picker": return disabled ? .notAllowed : nil
     default: return nil
     }
 }

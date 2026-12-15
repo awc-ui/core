@@ -5,7 +5,7 @@ namespace Awc.Blazor.Prototype.Client.TabsLab;
 /// <summary>
 /// **Switch between sibling views within one screen.** The tab strip owns the
 /// active index, roving focus, the child tabs' <c>variant</c>, and the sliding
-/// indicator. It renders no content of its own — pair it with <c>md-tab-panels</c>.
+/// indicator. It renders no content of its own — pair it with <c>awc-tab-panels</c>.
 /// </summary>
 public sealed partial class MdTabs : global::Awc.Blazor.Components.MdComponentBase
 {
@@ -13,9 +13,6 @@ public sealed partial class MdTabs : global::Awc.Blazor.Components.MdComponentBa
     public global::System.Collections.Generic.IReadOnlyList<MdTabData>? Tabs { get; set; }
     /// <summary>Attributes that match no parameter, forwarded to the Core element.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter(CaptureUnmatchedValues = true)] public global::System.Collections.Generic.IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
-
-    /// <summary>Index of the currently active tab</summary>
-    [global::Microsoft.AspNetCore.Components.Parameter] public int ActiveTabIndex { get; set; }
 
     /// <summary>Emits when the active tab changes</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Microsoft.AspNetCore.Components.EventCallback<global::Awc.Blazor.Prototype.Client.TabsLab.MdTabsTabChangeEventArgs> OnMdTabChange { get; set; }
@@ -26,14 +23,24 @@ public sealed partial class MdTabs : global::Awc.Blazor.Components.MdComponentBa
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
+    private partial global::System.Collections.Generic.IReadOnlyList<global::Awc.Blazor.Prerendering.AwcPrerenderChild> PrerenderTabs();
+
     internal override global::Awc.Blazor.Prerendering.AwcPrerenderRequest CreatePrerenderRequest() => new global::Awc.Blazor.Prototype.Client.TabsLab.MdTabsPrerenderRequest
     {
         ActiveTabIndex = ActiveTabIndex,
         Children = PrerenderTabs(),
     };
+
+    private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
+    {
+    }
+
+    private void WritePresentationSlots(global::System.Text.Json.Utf8JsonWriter json)
+    {
+    }
 }
 
-/// <summary>The detail of the Core event <c>mdTabChange</c> of <c>md-tabs</c>.</summary>
+/// <summary>The detail of the Core event <c>mdTabChange</c> of <c>awc-tabs</c>.</summary>
 public sealed class MdTabsTabChangeEventArgs : global::System.EventArgs
 {
     /// <summary>The <c>index</c> member of the <c>mdTabChange</c> event detail.</summary>

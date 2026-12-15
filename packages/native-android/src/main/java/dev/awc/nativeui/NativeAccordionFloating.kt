@@ -29,7 +29,7 @@ internal class AccordionViewportHolder {
 internal val LocalAWCAccordionViewport=staticCompositionLocalOf<AccordionViewportHolder?> { null }
 
 /**
- * The viewport of `position: fixed` floating md-accordion panels composed in [content]:
+ * The viewport of `position: fixed` floating awc-accordion panels composed in [content]:
  * `initial-x`/`initial-y` and the drag position are physical coordinates from its top-left
  * corner, and the panel width is limited to its width − 16 dp. Without one, floating panels use
  * the window's root.

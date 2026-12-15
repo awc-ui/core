@@ -1,9 +1,9 @@
 {
-  "tag": "md-step",
+  "tag": "awc-step",
   "title": "Step",
   "slug": "step",
   "category": "Navigation",
-  "subComponentOf": "md-stepper",
+  "subComponentOf": "awc-stepper",
   "storyId": null,
   "props": [
     {
@@ -305,9 +305,9 @@
     }
   ],
   "dependencies": [
-    "md-stepper",
-    "md-ripple",
-    "md-button"
+    "awc-stepper",
+    "awc-ripple",
+    "awc-button"
   ],
   "dataTypes": [],
   "callableProps": [],

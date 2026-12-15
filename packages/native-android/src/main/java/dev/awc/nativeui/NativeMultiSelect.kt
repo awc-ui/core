@@ -74,7 +74,7 @@ import kotlin.math.roundToInt
             return if(found) f else null }
     }
 }
-/** The md-multi-select hooks (`--md-multi-select-*`); lengths are dp (= CSS px), colours `#RRGGBB[AA]`; paddings are CSS
+/** The awc-multi-select hooks (`--md-multi-select-*`); lengths are dp (= CSS px), colours `#RRGGBB[AA]`; paddings are CSS
  *  shorthands resolved to (top, end, bottom, start). */
 @Immutable data class AWCMultiSelectAppearance(val css:Map<String,String> = emptyMap()) {
     private fun raw(k:String)=(css["--md-multi-select-$k"] ?: css[k])?.trim()?.takeIf { it.isNotEmpty() }
@@ -112,7 +112,7 @@ internal val LocalAWCMultiSelectAppearance=staticCompositionLocalOf { AWCMultiSe
 @Composable fun AWCMultiSelectAppearanceScope(appearance:AWCMultiSelectAppearance,content:@Composable ()->Unit)=
     CompositionLocalProvider(LocalAWCMultiSelectAppearance provides LocalAWCMultiSelectAppearance.current.merge(appearance),content=content)
 
-/** md-multi-select methods. Attach with [AWCMultiSelectControllerScope]. */
+/** awc-multi-select methods. Attach with [AWCMultiSelectControllerScope]. */
 class AWCMultiSelectController {
     internal var runtime:AWCMultiSelectRuntime?=null
     val isConnected get()=runtime!=null
@@ -154,7 +154,7 @@ internal class AWCMultiSelectRuntime {
     var show:()->Unit={};var close:()->Unit={};var reset:()->Unit={}
 }
 
-/** Value of md-multi-select: a list, else a JSON array string, else one value. */
+/** Value of awc-multi-select: a list, else a JSON array string, else one value. */
 internal fun awcMultiValue(v:AWCValue):List<String> = when(v) {
     null->emptyList()
     is String->if(v.isEmpty()) emptyList() else runCatching { awcList(org.json.JSONArray(v)).map { it.toString() } }.getOrDefault(listOf(v))
@@ -162,8 +162,8 @@ internal fun awcMultiValue(v:AWCValue):List<String> = when(v) {
 }
 
 /**
- * md-multi-select: a read-only md-text-field (or a compact md-button) trigger, the selection as md-chip tokens beside it (or
- * inside the field), and an md-menu listbox of checkbox option rows with the search field and "Select all" row pinned in its
+ * awc-multi-select: a read-only awc-text-field (or a compact awc-button) trigger, the selection as awc-chip tokens beside it (or
+ * inside the field), and an awc-menu listbox of checkbox option rows with the search field and "Select all" row pinned in its
  * header — composed from the library's own renderers as the source composes its primitives. The menu presents in the
  * nearest [AWCMenuScope].
  */
@@ -269,7 +269,7 @@ internal fun awcMultiValue(v:AWCValue):List<String> = when(v) {
     @Composable fun Chip(o:AWCSelectOptionData,k:Int,prefix:String,modifier:Modifier=Modifier) {
         val focusable=prefix=="chip"
         Box(modifier.then(if(focusable) Modifier.focusRequester(chipRequesters.getOrPut(k) { FocusRequester() }).onFocusChanged { chipFocus[k]=it.hasFocus } else Modifier)) { val chipCtx=remember(inspection?.collector,prefix,k) { inspection?.let { AWCInspectionContext(it.collector,"$id::$prefix$k",false,it.id) } }
-            CompositionLocalProvider(LocalAWCInspection provides chipCtx) { AWCComponent("md-chip",mapOf("id" to "$id::$prefix$k","variant" to "input","selectable" to false,"label" to o.label,"disabled" to isDisabled,"removable" to !isDisabled),
+            CompositionLocalProvider(LocalAWCInspection provides chipCtx) { AWCComponent("awc-chip",mapOf("id" to "$id::$prefix$k","variant" to "input","selectable" to false,"label" to o.label,"disabled" to isDisabled,"removable" to !isDisabled),
             onEvent={ n,_-> if(n=="mdRemove") removeValue(o.value) }) } }
     }
     @Composable fun OverflowChip(n:Int,modifier:Modifier=Modifier,interactive:Boolean=true) {
@@ -337,7 +337,7 @@ internal fun awcMultiValue(v:AWCValue):List<String> = when(v) {
             if(p.bool("loading")) Box(Modifier.size((a.loaderSize ?: 24.0).dp).inspectAWCNode(inspection,"loading-spinner","loading-spinner"),contentAlignment=Alignment.Center) {
                 val size=a.spinnerSize ?: 22.0
                 AWCLoadingIndicatorAppearanceScope(AWCLoadingIndicatorAppearance(size=size,shapeSize=size)) {
-                    SelectSlotOr(slot,"loader") { AWCComponent("md-loading-indicator",mapOf("label" to p.str("loadingText","Loading…"))) } }
+                    SelectSlotOr(slot,"loader") { AWCComponent("awc-loading-indicator",mapOf("label" to p.str("loadingText","Loading…"))) } }
             } else Row(verticalAlignment=Alignment.CenterVertically) {
                 if(showClear) MultiClearButton(a,tint,tokens,p.str("clearIcon","close"),p.str("clearLabel","Clear selection"),
                     Modifier.onGloballyPositioned { clearBounds[0]=it.boundsInRoot() }.inspectAWCNode(inspection,"clear","clear")) { clear() }
@@ -360,7 +360,7 @@ internal fun awcMultiValue(v:AWCValue):List<String> = when(v) {
             if(sideways) put("density",-3.0) else if(density!=null) put("density",density)
             put("appearFocused",open);put("value",displayValue);put("chipsWrap",inline && chipOverflow=="wrap")
         }
-        // Chrome's max-content width of a density −3 md-text-field (a size-20 input), for the left / right chip positions.
+        // Chrome's max-content width of a density −3 awc-text-field (a size-20 input), for the left / right chip positions.
         val width=if(sideways) (a.triggerWidth ?: (213.0+(if(showClear) a.clearSize ?: 28.0 else 0.0)+((a.caretBoxSize ?: 24.0)-24.0))) else null
         AWCTextFieldAppearanceScope(AWCTextFieldAppearance(paddingInlineEnd=insetLG)) {
             Box(Modifier.then(if(width!=null) Modifier.width(width.dp) else Modifier.fillMaxWidth()).awcMenuAnchor(anchorID,null).inspectAWCNode(inspection,"field","field")
@@ -387,7 +387,7 @@ internal fun awcMultiValue(v:AWCValue):List<String> = when(v) {
         val message=if(err) p.str("errorText").ifEmpty { validationMessage } else p.str("supportingText")
         Column(Modifier.fillMaxWidth()) {
             Box(Modifier.fillMaxWidth().awcMenuAnchor(anchorID,null).inspectAWCNode(inspection,"field","field")) {
-                AWCComponent("md-button",mapOf("variant" to "outlined","size" to "xs","icon" to p.str("triggerIcon","add"),"loading" to p.bool("loading"),"disabled" to isDisabled,
+                AWCComponent("awc-button",mapOf("variant" to "outlined","size" to "xs","icon" to p.str("triggerIcon","add"),"loading" to p.bool("loading"),"disabled" to isDisabled,
                     "fullWidth" to true,"label" to p.str("triggerLabel").ifEmpty { p.str("label") }),onEvent={ n,_-> if(n=="mdClick" && !isDisabled) open=!open })
             }
             if(message.isNotEmpty()) { val bd=parts.buttonDesc
@@ -429,14 +429,14 @@ internal fun awcMultiValue(v:AWCValue):List<String> = when(v) {
         val showNoOptions=!p.bool("loading") && q.isEmpty() && options.isEmpty()
         val showNoResults=!p.bool("loading") && q.isNotEmpty() && listOptions.isEmpty()
         CompositionLocalProvider(LocalNativeMenuCollector provides inspection?.collector) {
-        AWCComponent("md-menu",buildMap { put("id",menuID);put("anchor",anchorID);put("placement",p.str("placement","bottom-start"));put("matchAnchorWidth",p.bool("matchTriggerWidth",true))
+        AWCComponent("awc-menu",buildMap { put("id",menuID);put("anchor",anchorID);put("placement",p.str("placement","bottom-start"));put("matchAnchorWidth",p.bool("matchTriggerWidth",true))
                 put("emptyText","");if(registry==null) put("open",open);put("autoFocus",!p.bool("filterable"));put("listbox",true);put("listLabel",accessibleName.ifEmpty { "Options" });p["maxHeight"]?.let { put("maxHeight",it) }
                 if(density!=null) put("density",density) },
             onEvent={ n,_-> when(n) { "mdOpen"->{ if(!open) open=true;if(rt.lastEmit!="open") { rt.lastEmit="open";emit("mdOpen",null) };if(p.bool("filterable")) rt.searchFocus++ }
                 "mdClose"->{ if(open) open=false;if(rt.query.isNotEmpty()) rt.query="";if(rt.lastEmit!="close") { rt.lastEmit="close";emit("mdClose",null) } } } }) { s->
             when(s) {
                 ""-> if(!p.bool("loading")) listOptions.forEachIndexed { i,o-> key(o.value) {
-                    AWCComponent("md-menu-item",mapOf("id" to "$id::opt$i","presentation" to "option","type" to "checkbox","checkPosition" to "start","keepOpen" to true,"disabled" to o.disabled,
+                    AWCComponent("awc-menu-item",mapOf("id" to "$id::opt$i","presentation" to "option","type" to "checkbox","checkPosition" to "start","keepOpen" to true,"disabled" to o.disabled,
                         "selected" to (o.value in value),"headline" to o.label,"supportingText" to o.supportingText),
                         onEvent={ n,_-> if(n=="mdClick") toggleValue(o.value) }) { rs->
                         if(rs=="leading-icon" && o.icon.isNotEmpty()) CompositionLocalProvider(androidx.compose.material3.LocalContentColor provides
@@ -452,7 +452,7 @@ internal fun awcMultiValue(v:AWCValue):List<String> = when(v) {
                         val all=eligible.isNotEmpty() && eligible.all { it in value };val some=!all && eligible.any { it in value }
                         Column(Modifier.fillMaxWidth().inspectAWCNode(inspection,"select-all","select-all")) {
                             Box(Modifier.fillMaxWidth().inspectAWCNode(inspection,"select-all-item","select-all-item")) {
-                                AWCComponent("md-menu-item",mapOf("id" to "$id::selectAll","type" to "checkbox","checkPosition" to "start","roleOverride" to "checkbox","keepOpen" to true,
+                                AWCComponent("awc-menu-item",mapOf("id" to "$id::selectAll","type" to "checkbox","checkPosition" to "start","roleOverride" to "checkbox","keepOpen" to true,
                                     "headline" to p.str("selectAllLabel","Select all"),"selected" to all,"indeterminate" to some,"disabled" to isDisabled),onEvent={ n,_-> if(n=="mdClick") toggleSelectAll() }) }
                             Box(Modifier.fillMaxWidth().height((a.selectAllDividerWidth ?: 1.0).dp).background(awcColor(a.selectAllDividerColor ?: outlineVariant,Color.Gray)))
                         }
@@ -460,7 +460,7 @@ internal fun awcMultiValue(v:AWCValue):List<String> = when(v) {
                     if(p.bool("loading")) { val pad=a.loadingPadding ?: insetLG
                         Box(Modifier.fillMaxWidth().inspectAWCNode(inspection,"loading-bar","loading-bar").padding(pad.dp)) {
                             Box(Modifier.fillMaxWidth().inspectAWCNode(inspection,"loading-progress","loading-progress")) { MultiNoIntrinsics(Modifier.fillMaxWidth()) {
-                                MultiSlotOrFallback(slot,"menu-loader") { AWCComponent("md-progress-indicator",mapOf("variant" to "linear","indeterminate" to true,"wave" to true,"label" to p.str("loadingText","Loading…"))) } } } } }
+                                MultiSlotOrFallback(slot,"menu-loader") { AWCComponent("awc-progress-indicator",mapOf("variant" to "linear","indeterminate" to true,"wave" to true,"label" to p.str("loadingText","Loading…"))) } } } } }
                     else if(showNoOptions || showNoResults) MultiEmpty(if(showNoOptions) p.str("noOptionsText","No options") else p.str("noResultsText","No results"),a,tint,inspection)
                 }
             }
@@ -535,7 +535,7 @@ private val MultiRoboto=androidx.compose.ui.text.font.FontFamily(androidx.compos
 }
 
 /**
- * The menu sizes itself from its header's intrinsic width (max-content); md-progress-indicator is built on a
+ * The menu sizes itself from its header's intrinsic width (max-content); awc-progress-indicator is built on a
  * SubcomposeLayout, which cannot answer intrinsics. The loading bar fills the menu (Chrome: block, width 100%), so it
  * reports no intrinsic width and its last measured height.
  */

@@ -28,7 +28,7 @@ import { notFoundScreen } from './not-found.mjs';
  * IN A TEMPLATE, because they do not exist until a clip is chosen — the four
  * SPA builds render them conditionally, and the parity census counts ELEMENTS
  * rather than visible ones, so five hidden buttons would read as five extra
- * `md-icon-button`s this build has and the others do not. The client clones
+ * `awc-icon-button`s this build has and the others do not. The client clones
  * them on the first selection.
  *
  * THE NAMES ARE FILLED IN BY THE CLIENT from the clip's own `data-name`, so the
@@ -36,13 +36,13 @@ import { notFoundScreen } from './not-found.mjs';
  */
 function clipTools(t) {
   const button = (cls, icon, labelKey, extra = {}) =>
-    html`<md-icon-button${attrs({
+    html`<awc-icon-button${attrs({
       class: cls,
       icon,
       size: 'sm',
       'data-verb': t(labelKey),
       ...extra,
-    })}></md-icon-button>`;
+    })}></awc-icon-button>`;
 
   return html`${button('studio__nudge-back', 'chevron_left', 'music.edit.clipMove')}${button(
     'studio__nudge-forward',
@@ -84,13 +84,13 @@ export function studioScreen(t, locale, slug) {
             <div class="project-card__text">
               <h2 class="release-head__title">${project.title}</h2>
               <div class="row">
-                <md-chip${attrs({
+                <awc-chip${attrs({
                   variant: 'assist',
                   appearance: 'outlined',
                   color: projectStateTone[project.state],
                   icon: projectStateIcon[project.state],
                   label: t(project.stateKey),
-                })}></md-chip>
+                })}></awc-chip>
                 <span class="person-row__meta">${project.bpm} ${t('music.label.bpm')}</span>
                 <span class="person-row__meta">${project.bars} ${t('music.label.bars')}</span>
                 <span class="person-row__meta">${t('music.hint.updated', { date: '' })}${dateText(t, project.updatedAt)}</span>
@@ -99,7 +99,7 @@ export function studioScreen(t, locale, slug) {
           </div>
 
           <div class="studio-head__tools">
-            <md-button${attrs({
+            <awc-button${attrs({
               class: 'studio__undo',
               variant: 'text',
               icon: 'undo',
@@ -108,8 +108,8 @@ export function studioScreen(t, locale, slug) {
               'aria-label': t('music.action.undo'),
               'data-label-undo': t('music.action.undo'),
               'data-msg-nothing': t('music.msg.nothingToUndo'),
-            })}>${t('music.action.undo')}</md-button>
-            <md-button${attrs({
+            })}>${t('music.action.undo')}</awc-button>
+            <awc-button${attrs({
               class: 'studio__redo',
               variant: 'text',
               icon: 'redo',
@@ -118,20 +118,20 @@ export function studioScreen(t, locale, slug) {
               'aria-label': t('music.action.redo'),
               'data-label-redo': t('music.action.redo'),
               'data-msg-nothing': t('music.msg.nothingToRedo'),
-            })}>${t('music.action.redo')}</md-button>
-            <md-icon-button${attrs({
+            })}>${t('music.action.redo')}</awc-button>
+            <awc-icon-button${attrs({
               class: 'studio__zoom-out',
               icon: 'zoom_out',
               size: 'sm',
               'soft-disabled': '',
               'aria-label': t('music.action.zoomOut'),
-            })}></md-icon-button>
-            <md-icon-button${attrs({
+            })}></awc-icon-button>
+            <awc-icon-button${attrs({
               class: 'studio__zoom-in',
               icon: 'zoom_in',
               size: 'sm',
               'aria-label': t('music.action.zoomIn'),
-            })}></md-icon-button>
+            })}></awc-icon-button>
           </div>
         </div>`,
       })}

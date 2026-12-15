@@ -15,7 +15,7 @@
 </script>
 
 {#if household}
-  <md-accordion-item headline={$t('wealth.panel.mandate')} icon="account_balance">
+  <awc-accordion-item headline={$t('wealth.panel.mandate')} icon="account_balance">
     <div class="row">
       <Chips kind="riskProfile" value={household.riskProfile} />
       <Chips kind="strategy" value={household.strategy} />
@@ -35,5 +35,5 @@
         <DateText value={household.nextReviewDate} />
       </Fact>
     </dl>
-  </md-accordion-item>
+  </awc-accordion-item>
 {/if}

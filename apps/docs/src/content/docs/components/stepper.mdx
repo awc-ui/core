@@ -14,7 +14,7 @@ import apiData from "../../../data/components/stepper.json";
 import stepApi from "../../../data/components/step.json";
 
 **A linear, ordered process broken into steps.** It orchestrates slotted
-[`md-step`](/components/stepper/#md-step) children: it owns the active index, the
+[`awc-step`](/components/stepper/#awc-step) children: it owns the active index, the
 navigation buttons, and whether the user may jump ahead.
 
 :::note[Not a Material Design 3 component]
@@ -23,11 +23,11 @@ progress-indicator and tab rules rather than taken from `m3.material.io`.
 :::
 
 <ComponentDemo
-  html={`<md-stepper id="st-checkout" label="Checkout progress" style="inline-size: 100%;">
-  <md-step label="Cart"></md-step>
-  <md-step label="Shipping" description="Address and method"></md-step>
-  <md-step label="Payment"></md-step>
-  <md-step label="Review"></md-step>
+  html={`<awc-stepper id="st-checkout" label="Checkout progress" style="inline-size: 100%;">
+  <awc-step label="Cart"></awc-step>
+  <awc-step label="Shipping" description="Address and method"></awc-step>
+  <awc-step label="Payment"></awc-step>
+  <awc-step label="Review"></awc-step>
   <div slot="content">
     <div data-panel="0" style="padding: 4px 0 8px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);">
       <div style="font: var(--md-sys-typescale-title-small); color: var(--md-sys-color-on-surface);">Your cart</div>
@@ -46,12 +46,12 @@ progress-indicator and tab rules rather than taken from `m3.material.io`.
       <div>Everything looks right? Finishing places the order.</div>
     </div>
   </div>
-</md-stepper>`}
+</awc-stepper>`}
   script={`
   var stepper = root.querySelector('#st-checkout');
   var panels = Array.prototype.slice.call(root.querySelectorAll('#st-checkout [data-panel]'));
   // A horizontal stepper has ONE content slot — the consumer swaps what is in it.
-  // (Vertical steppers are different: content lives inside each md-step.)
+  // (Vertical steppers are different: content lives inside each awc-step.)
   var show = function (i) {
     panels.forEach(function (p) { p.hidden = Number(p.dataset.panel) !== i; });
   };
@@ -63,7 +63,7 @@ progress-indicator and tab rules rather than taken from `m3.material.io`.
 
 ## Install
 
-<ComponentSetup tag="md-stepper" example="" />
+<ComponentSetup tag="awc-stepper" example="" />
 
 ## When to use
 
@@ -76,10 +76,10 @@ progress-indicator and tab rules rather than taken from `m3.material.io`.
 
 | Situation | Use instead |
 |---|---|
-| Peer views the user switches between freely | [`md-tabs`](/components/tabs/) |
-| Independent collapsible sections | `md-accordion` |
-| Top-level destinations | [`md-navigation-bar`](/components/navigation-bar/) / [`md-navigation-rail`](/components/navigation-rail/) |
-| Simple progress reporting | [`md-progress-indicator`](/components/progress-indicator/) |
+| Peer views the user switches between freely | [`awc-tabs`](/components/tabs/) |
+| Independent collapsible sections | `awc-accordion` |
+| Top-level destinations | [`awc-navigation-bar`](/components/navigation-bar/) / [`awc-navigation-rail`](/components/navigation-rail/) |
+| Simple progress reporting | [`awc-progress-indicator`](/components/progress-indicator/) |
 | A two-field form | Just show the form |
 | Hierarchy rather than sequence | Breadcrumbs |
 
@@ -125,19 +125,19 @@ normally from Cart and Shipping; on Payment the gate cancels the move and paints
 the reason on the step. Back is never gated:
 
 <ComponentDemo
-  html={`<md-stepper id="val-wiz" label="Checkout" style="inline-size: 100%;">
-  <md-step label="Cart"></md-step>
-  <md-step label="Shipping"></md-step>
-  <md-step label="Payment"></md-step>
-  <md-step label="Review"></md-step>
+  html={`<awc-stepper id="val-wiz" label="Checkout" style="inline-size: 100%;">
+  <awc-step label="Cart"></awc-step>
+  <awc-step label="Shipping"></awc-step>
+  <awc-step label="Payment"></awc-step>
+  <awc-step label="Review"></awc-step>
   <div slot="content" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
     <span data-val-msg>Press Continue. Cart and Shipping advance normally — Payment is the one that fails.</span>
-    <md-button data-val-fix variant="tonal" size="sm" hidden>Use a valid card</md-button>
+    <awc-button data-val-fix variant="tonal" size="sm" hidden>Use a valid card</awc-button>
   </div>
-</md-stepper>`}
+</awc-stepper>`}
   script={`
   var wiz = root.querySelector('#val-wiz');
-  var steps = Array.prototype.slice.call(wiz.querySelectorAll('md-step'));
+  var steps = Array.prototype.slice.call(wiz.querySelectorAll('awc-step'));
   var msg = root.querySelector('[data-val-msg]');
   var fix = root.querySelector('[data-val-fix]');
 
@@ -186,20 +186,20 @@ the reason on the step. Back is never gated:
   syncNav();`}
   label="A real mdBeforeChange gate — Continue disables itself while the step is in error"
   storyId="navigation-stepper--validation-and-async"
-  htmlForCode={`<md-stepper id="wiz" label="Checkout">
-  <md-step label="Cart"></md-step>
-  <md-step label="Shipping"></md-step>
-  <md-step label="Payment"></md-step>
-  <md-step label="Review"></md-step>
+  htmlForCode={`<awc-stepper id="wiz" label="Checkout">
+  <awc-step label="Cart"></awc-step>
+  <awc-step label="Shipping"></awc-step>
+  <awc-step label="Payment"></awc-step>
+  <awc-step label="Review"></awc-step>
   <div slot="content">
     <span id="msg">Press Continue. Cart and Shipping advance normally — Payment is the one that fails.</span>
-    <md-button id="fix" variant="tonal" size="sm" hidden>Use a valid card</md-button>
+    <awc-button id="fix" variant="tonal" size="sm" hidden>Use a valid card</awc-button>
   </div>
-</md-stepper>
+</awc-stepper>
 
 <script type="module">
   const wiz = document.getElementById('wiz');
-  const steps = wiz.querySelectorAll('md-step');
+  const steps = wiz.querySelectorAll('awc-step');
   const msg = document.getElementById('msg');
   const fix = document.getElementById('fix');
 
@@ -321,28 +321,28 @@ export function Checkout() {
 @Component({
   selector: 'app-checkout',
   template: \`
-    <md-stepper
+    <awc-stepper
       #wiz
       label="Checkout"
       (mdBeforeChange)="onBeforeChange($event)"
       (mdStepChange)="onStepChange($event)"
     >
-      <md-step #step label="Cart"></md-step>
-      <md-step #step label="Shipping"></md-step>
-      <md-step #step label="Payment"></md-step>
-      <md-step #step label="Review"></md-step>
+      <awc-step #step label="Cart"></awc-step>
+      <awc-step #step label="Shipping"></awc-step>
+      <awc-step #step label="Payment"></awc-step>
+      <awc-step #step label="Review"></awc-step>
       <div slot="content">
         <span>{{ msg }}</span>
-        <md-button *ngIf="showFix" variant="tonal" size="sm" (mdClick)="onFix()">
+        <awc-button *ngIf="showFix" variant="tonal" size="sm" (mdClick)="onFix()">
           Use a valid card
-        </md-button>
+        </awc-button>
       </div>
-    </md-stepper>
+    </awc-stepper>
   \`,
 })
 export class CheckoutComponent {
-  @ViewChild('wiz') wiz!: ElementRef<HTMLMdStepperElement>;
-  @ViewChildren('step') steps!: QueryList<ElementRef<HTMLMdStepElement>>;
+  @ViewChild('wiz') wiz!: ElementRef<HTMLAwcStepperElement>;
+  @ViewChildren('step') steps!: QueryList<ElementRef<HTMLAwcStepElement>>;
 
   cardValid = false;
   showFix = false;
@@ -393,8 +393,8 @@ export class CheckoutComponent {
   vue={`<script setup lang="ts">
 import { ref } from 'vue';
 
-const wiz = ref<HTMLMdStepperElement>();
-const steps = ref<HTMLMdStepElement[]>([]);
+const wiz = ref<HTMLAwcStepperElement>();
+const steps = ref<HTMLAwcStepElement[]>([]);
 const cardValid = ref(false);
 const showFix = ref(false);
 const msg = ref('Press Continue. Cart and Shipping advance normally — Payment is the one that fails.');
@@ -441,27 +441,27 @@ function onFix() {
 </script>
 
 <template>
-  <md-stepper
+  <awc-stepper
     ref="wiz"
     label="Checkout"
     @mdBeforeChange="onBeforeChange"
     @mdStepChange="onStepChange"
   >
-    <md-step :ref="(el) => (steps[0] = el)" label="Cart" />
-    <md-step :ref="(el) => (steps[1] = el)" label="Shipping" />
-    <md-step :ref="(el) => (steps[2] = el)" label="Payment" />
-    <md-step :ref="(el) => (steps[3] = el)" label="Review" />
+    <awc-step :ref="(el) => (steps[0] = el)" label="Cart" />
+    <awc-step :ref="(el) => (steps[1] = el)" label="Shipping" />
+    <awc-step :ref="(el) => (steps[2] = el)" label="Payment" />
+    <awc-step :ref="(el) => (steps[3] = el)" label="Review" />
     <div slot="content">
       <span>{{ msg }}</span>
-      <md-button v-if="showFix" variant="tonal" size="sm" @mdClick="onFix">
+      <awc-button v-if="showFix" variant="tonal" size="sm" @mdClick="onFix">
         Use a valid card
-      </md-button>
+      </awc-button>
     </div>
-  </md-stepper>
+  </awc-stepper>
 </template>`}
   svelte={`<script lang="ts">
-  let wiz: HTMLMdStepperElement;
-  let steps: HTMLMdStepElement[] = [];
+  let wiz: HTMLAwcStepperElement;
+  let steps: HTMLAwcStepElement[] = [];
   let cardValid = false;
   let showFix = false;
   let msg = 'Press Continue. Cart and Shipping advance normally — Payment is the one that fails.';
@@ -506,40 +506,40 @@ function onFix() {
   }
 </script>
 
-<md-stepper
+<awc-stepper
   bind:this={wiz}
   label="Checkout"
   on:mdBeforeChange={onBeforeChange}
   on:mdStepChange={onStepChange}
 >
-  <md-step bind:this={steps[0]} label="Cart" />
-  <md-step bind:this={steps[1]} label="Shipping" />
-  <md-step bind:this={steps[2]} label="Payment" />
-  <md-step bind:this={steps[3]} label="Review" />
+  <awc-step bind:this={steps[0]} label="Cart" />
+  <awc-step bind:this={steps[1]} label="Shipping" />
+  <awc-step bind:this={steps[2]} label="Payment" />
+  <awc-step bind:this={steps[3]} label="Review" />
   <div slot="content">
     <span>{msg}</span>
     {#if showFix}
-      <md-button variant="tonal" size="sm" on:mdClick={onFix}>Use a valid card</md-button>
+      <awc-button variant="tonal" size="sm" on:mdClick={onFix}>Use a valid card</awc-button>
     {/if}
   </div>
-</md-stepper>`}
+</awc-stepper>`}
 />
 
 Pair a cancellation with a visible, announced reason — the in-step surface is
-[`md-step`](/components/stepper/#md-step)'s `error` + `error-text`. A silent block is
+[`awc-step`](/components/stepper/#awc-step)'s `error` + `error-text`. A silent block is
 invisible to screen-reader users.
 
 `mdBeforeChange` does **not** fire for a direct `active` assignment, which makes
 `active` the authoritative commit path after async work:
 
 <ComponentDemo
-  html={`<md-stepper id="async-wiz" label="Checkout" style="inline-size: 100%;">
-  <md-step label="Cart"></md-step>
-  <md-step label="Shipping"></md-step>
-  <md-step label="Payment"></md-step>
-  <md-step label="Review"></md-step>
+  html={`<awc-stepper id="async-wiz" label="Checkout" style="inline-size: 100%;">
+  <awc-step label="Cart"></awc-step>
+  <awc-step label="Shipping"></awc-step>
+  <awc-step label="Payment"></awc-step>
+  <awc-step label="Review"></awc-step>
   <div slot="content" data-async-msg>Press Continue — each move is saved first, then committed.</div>
-</md-stepper>`}
+</awc-stepper>`}
   script={`
   var wiz = root.querySelector('#async-wiz');
   var msg = root.querySelector('[data-async-msg]');
@@ -566,13 +566,13 @@ invisible to screen-reader users.
   });`}
   label="Async commit — Continue spins for 1.2s, then the move lands"
   storyId="navigation-stepper--validation-and-async"
-  htmlForCode={`<md-stepper id="wiz" label="Checkout">
-  <md-step label="Cart"></md-step>
-  <md-step label="Shipping"></md-step>
-  <md-step label="Payment"></md-step>
-  <md-step label="Review"></md-step>
+  htmlForCode={`<awc-stepper id="wiz" label="Checkout">
+  <awc-step label="Cart"></awc-step>
+  <awc-step label="Shipping"></awc-step>
+  <awc-step label="Payment"></awc-step>
+  <awc-step label="Review"></awc-step>
   <div slot="content">…</div>
-</md-stepper>
+</awc-stepper>
 
 <script type="module">
   const wiz = document.getElementById('wiz');
@@ -618,17 +618,17 @@ export function Checkout({ save }) {
 @Component({
   selector: 'app-checkout',
   template: \`
-    <md-stepper #wiz label="Checkout" (mdBeforeChange)="onBeforeChange($event)">
-      <md-step label="Cart"></md-step>
-      <md-step label="Shipping"></md-step>
-      <md-step label="Payment"></md-step>
-      <md-step label="Review"></md-step>
+    <awc-stepper #wiz label="Checkout" (mdBeforeChange)="onBeforeChange($event)">
+      <awc-step label="Cart"></awc-step>
+      <awc-step label="Shipping"></awc-step>
+      <awc-step label="Payment"></awc-step>
+      <awc-step label="Review"></awc-step>
       <div slot="content">…</div>
-    </md-stepper>
+    </awc-stepper>
   \`,
 })
 export class CheckoutComponent {
-  @ViewChild('wiz') wizRef!: ElementRef<HTMLMdStepperElement>;
+  @ViewChild('wiz') wizRef!: ElementRef<HTMLAwcStepperElement>;
 
   async onBeforeChange(e: CustomEvent<{ index: number; previous: number }>) {
     const wiz = this.wizRef.nativeElement;
@@ -646,7 +646,7 @@ export class CheckoutComponent {
   vue={`<script setup lang="ts">
 import { ref } from 'vue';
 
-const wiz = ref<HTMLMdStepperElement>();
+const wiz = ref<HTMLAwcStepperElement>();
 
 async function onBeforeChange(e: CustomEvent) {
   const target = e.detail.index;
@@ -660,16 +660,16 @@ async function onBeforeChange(e: CustomEvent) {
 </script>
 
 <template>
-  <md-stepper ref="wiz" label="Checkout" @mdBeforeChange="onBeforeChange">
-    <md-step label="Cart" />
-    <md-step label="Shipping" />
-    <md-step label="Payment" />
-    <md-step label="Review" />
+  <awc-stepper ref="wiz" label="Checkout" @mdBeforeChange="onBeforeChange">
+    <awc-step label="Cart" />
+    <awc-step label="Shipping" />
+    <awc-step label="Payment" />
+    <awc-step label="Review" />
     <div slot="content">…</div>
-  </md-stepper>
+  </awc-stepper>
 </template>`}
   svelte={`<script lang="ts">
-  let wiz: HTMLMdStepperElement;
+  let wiz: HTMLAwcStepperElement;
 
   async function onBeforeChange(e: CustomEvent) {
     const target = e.detail.index;
@@ -682,13 +682,13 @@ async function onBeforeChange(e: CustomEvent) {
   }
 </script>
 
-<md-stepper bind:this={wiz} label="Checkout" on:mdBeforeChange={onBeforeChange}>
-  <md-step label="Cart" />
-  <md-step label="Shipping" />
-  <md-step label="Payment" />
-  <md-step label="Review" />
+<awc-stepper bind:this={wiz} label="Checkout" on:mdBeforeChange={onBeforeChange}>
+  <awc-step label="Cart" />
+  <awc-step label="Shipping" />
+  <awc-step label="Payment" />
+  <awc-step label="Review" />
   <div slot="content">…</div>
-</md-stepper>`}
+</awc-stepper>`}
 />
 
 Use `next-disabled` for the simpler, declarative case — it disables the built-in
@@ -703,7 +703,7 @@ current step's form validity.
 :::caution[Turn `auto-complete` off when completion needs confirmation]
 With it on, a step looks finished the moment the user leaves it — even if the
 server later rejects the submission. Set `auto-complete="false"` and set
-`completed` on the [`md-step`](/components/stepper/#md-step) yourself once the server
+`completed` on the [`awc-step`](/components/stepper/#awc-step) yourself once the server
 confirms.
 :::
 
@@ -720,33 +720,33 @@ is yours to confirm:
 
 <ComponentDemo
   html={`<div style="display:grid;gap:28px;inline-size:100%;">
-  <md-stepper label="auto-complete on (default)" style="inline-size: 100%;">
-    <md-step label="Cart"></md-step>
-    <md-step label="Shipping"></md-step>
-    <md-step label="Payment"></md-step>
-    <md-step label="Review"></md-step>
+  <awc-stepper label="auto-complete on (default)" style="inline-size: 100%;">
+    <awc-step label="Cart"></awc-step>
+    <awc-step label="Shipping"></awc-step>
+    <awc-step label="Payment"></awc-step>
+    <awc-step label="Review"></awc-step>
     <div slot="content">Default — advancing marks the step you leave as completed.</div>
-  </md-stepper>
+  </awc-stepper>
 
-  <md-stepper auto-complete="false" label="auto-complete off" style="inline-size: 100%;">
-    <md-step label="Cart"></md-step>
-    <md-step label="Shipping"></md-step>
-    <md-step label="Payment"></md-step>
-    <md-step label="Review"></md-step>
+  <awc-stepper auto-complete="false" label="auto-complete off" style="inline-size: 100%;">
+    <awc-step label="Cart"></awc-step>
+    <awc-step label="Shipping"></awc-step>
+    <awc-step label="Payment"></awc-step>
+    <awc-step label="Review"></awc-step>
     <div slot="content">auto-complete="false" — no check marks until your code sets completed.</div>
-  </md-stepper>
+  </awc-stepper>
 </div>`}
   label="Press Continue in each — only the first leaves check marks"
   storyId="navigation-stepper--states-showcase"
-  htmlForCode={`<md-stepper id="w" auto-complete="false" label="Checkout">
-  <md-step label="Cart"></md-step>
-  <md-step label="Payment"></md-step>
-  <md-step label="Review"></md-step>
-</md-stepper>
+  htmlForCode={`<awc-stepper id="w" auto-complete="false" label="Checkout">
+  <awc-step label="Cart"></awc-step>
+  <awc-step label="Payment"></awc-step>
+  <awc-step label="Review"></awc-step>
+</awc-stepper>
 
 <script type="module">
   const w = document.getElementById('w');
-  const steps = w.querySelectorAll('md-step');
+  const steps = w.querySelectorAll('awc-step');
 
   // Mark the step completed only once the server has actually accepted it.
   w.addEventListener('mdStepChange', async (e) => {
@@ -778,15 +778,15 @@ export function Checkout({ saveToServer }) {
 @Component({
   selector: 'app-checkout',
   template: \`
-    <md-stepper label="Checkout" auto-complete="false" (mdStepChange)="onStepChange($event)">
-      <md-step #step label="Cart"></md-step>
-      <md-step #step label="Payment"></md-step>
-      <md-step #step label="Review"></md-step>
-    </md-stepper>
+    <awc-stepper label="Checkout" auto-complete="false" (mdStepChange)="onStepChange($event)">
+      <awc-step #step label="Cart"></awc-step>
+      <awc-step #step label="Payment"></awc-step>
+      <awc-step #step label="Review"></awc-step>
+    </awc-stepper>
   \`,
 })
 export class CheckoutComponent {
-  @ViewChildren('step') steps!: QueryList<ElementRef<HTMLMdStepElement>>;
+  @ViewChildren('step') steps!: QueryList<ElementRef<HTMLAwcStepElement>>;
 
   async onStepChange(e: CustomEvent<{ previous: number }>) {
     const { previous } = e.detail;
@@ -800,7 +800,7 @@ export class CheckoutComponent {
   vue={`<script setup lang="ts">
 import { ref } from 'vue';
 
-const steps = ref<HTMLMdStepElement[]>([]);
+const steps = ref<HTMLAwcStepElement[]>([]);
 
 async function onStepChange(e: CustomEvent) {
   const { previous } = e.detail;
@@ -809,14 +809,14 @@ async function onStepChange(e: CustomEvent) {
 </script>
 
 <template>
-  <md-stepper label="Checkout" auto-complete="false" @mdStepChange="onStepChange">
-    <md-step :ref="(el) => (steps[0] = el)" label="Cart" />
-    <md-step :ref="(el) => (steps[1] = el)" label="Payment" />
-    <md-step :ref="(el) => (steps[2] = el)" label="Review" />
-  </md-stepper>
+  <awc-stepper label="Checkout" auto-complete="false" @mdStepChange="onStepChange">
+    <awc-step :ref="(el) => (steps[0] = el)" label="Cart" />
+    <awc-step :ref="(el) => (steps[1] = el)" label="Payment" />
+    <awc-step :ref="(el) => (steps[2] = el)" label="Review" />
+  </awc-stepper>
 </template>`}
   svelte={`<script lang="ts">
-  let steps: HTMLMdStepElement[] = [];
+  let steps: HTMLAwcStepElement[] = [];
 
   async function onStepChange(e: CustomEvent) {
     const { previous } = e.detail;
@@ -824,11 +824,11 @@ async function onStepChange(e: CustomEvent) {
   }
 </script>
 
-<md-stepper label="Checkout" auto-complete="false" on:mdStepChange={onStepChange}>
-  <md-step bind:this={steps[0]} label="Cart" />
-  <md-step bind:this={steps[1]} label="Payment" />
-  <md-step bind:this={steps[2]} label="Review" />
-</md-stepper>`}
+<awc-stepper label="Checkout" auto-complete="false" on:mdStepChange={onStepChange}>
+  <awc-step bind:this={steps[0]} label="Cart" />
+  <awc-step bind:this={steps[1]} label="Payment" />
+  <awc-step bind:this={steps[2]} label="Review" />
+</awc-stepper>`}
 />
 
 ## Linear vs non-linear
@@ -840,16 +840,16 @@ async function onStepChange(e: CustomEvent) {
 
 :::caution[Revisiting a finished step also needs `editable`]
 `mode="non-linear"` alone is not enough. A completed step is only revisitable if
-that `md-step` carries `editable` — otherwise clicking it does nothing (and with
+that `awc-step` carries `editable` — otherwise clicking it does nothing (and with
 `auto-complete` on, `editable` is also what preserves downstream completion when
 the user edits in place).
 :::
 
 <ComponentDemo
-  html={`<md-stepper id="st-nonlinear" mode="non-linear" active="2" label="Non-linear" style="inline-size: 100%;">
-  <md-step label="Account" completed editable></md-step>
-  <md-step label="Shipping" completed editable></md-step>
-  <md-step label="Payment"></md-step>
+  html={`<awc-stepper id="st-nonlinear" mode="non-linear" active="2" label="Non-linear" style="inline-size: 100%;">
+  <awc-step label="Account" completed editable></awc-step>
+  <awc-step label="Shipping" completed editable></awc-step>
+  <awc-step label="Payment"></awc-step>
   <div slot="content">
     <div data-panel="0" hidden style="padding: 4px 0 8px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);">
       <div style="font: var(--md-sys-typescale-title-small); color: var(--md-sys-color-on-surface);">Account</div>
@@ -864,12 +864,12 @@ the user edits in place).
       <div>The step you are on. Click a completed header to go back.</div>
     </div>
   </div>
-</md-stepper>`}
+</awc-stepper>`}
   script={`
   var stepper = root.querySelector('#st-nonlinear');
   var panels = Array.prototype.slice.call(root.querySelectorAll('#st-nonlinear [data-panel]'));
   // A horizontal stepper has ONE content slot — the consumer swaps what is in it.
-  // (Vertical steppers are different: content lives inside each md-step.)
+  // (Vertical steppers are different: content lives inside each awc-step.)
   var show = function (i) {
     panels.forEach(function (p) { p.hidden = Number(p.dataset.panel) !== i; });
   };
@@ -901,12 +901,12 @@ longer dims the stages ahead of the current one. A step you explicitly mark
 `disabled` stays disabled.
 
 <ComponentDemo
-  html={`<md-stepper readonly nav="false" auto-complete="false" active="1" label="Review trail" style="inline-size: 100%;">
-  <md-step label="Drafting" description="Complete" completed></md-step>
-  <md-step label="Suitability" description="In progress"></md-step>
-  <md-step label="Compliance" description="Not started"></md-step>
-  <md-step label="Execution" description="Not started"></md-step>
-</md-stepper>`}
+  html={`<awc-stepper readonly nav="false" auto-complete="false" active="1" label="Review trail" style="inline-size: 100%;">
+  <awc-step label="Drafting" description="Complete" completed></awc-step>
+  <awc-step label="Suitability" description="In progress"></awc-step>
+  <awc-step label="Compliance" description="Not started"></awc-step>
+  <awc-step label="Execution" description="Not started"></awc-step>
+</awc-stepper>`}
   label="Nothing here is clickable — hover a step and see"
   storyId="navigation-stepper--readonly-trail"
 />
@@ -923,34 +923,34 @@ Panels can live in **either** place, and the stepper picks the layout for you:
 | Where you put the panel | What happens |
 |---|---|
 | One `<div slot="content">` on the **stepper** | The shared region under the row — you swap it on `mdStepChange` |
-| Inside each `<md-step>` | Vertical: expands in place. Horizontal: spans the full width under the row |
+| Inside each `<awc-step>` | Vertical: expands in place. Horizontal: spans the full width under the row |
 
 :::note[Per-step panels are detected, not configured]
-There is no prop. The moment any `md-step` has light-DOM content of its own, a
+There is no prop. The moment any `awc-step` has light-DOM content of its own, a
 horizontal stepper switches its row from a flex line to a grid so each step's
 panel can span every column underneath. A horizontal stepper whose steps are all
 empty renders exactly as it always did.
 
 Under the hood this is why the two placements exist at all: a slot cannot reach
-a *grandchild*, so `md-stepper` can never project a step's children into its own
-`content` region — only `md-step` can render them, and the grid is what lets its
+a *grandchild*, so `awc-stepper` can never project a step's children into its own
+`content` region — only `awc-step` can render them, and the grid is what lets its
 panel escape a `flex: 1 1 0` column that would otherwise be 1/N of the row.
 :::
 
 <ComponentDemo
-  html={`<md-stepper active="1" label="Checkout" style="inline-size: 100%;">
-  <md-step label="Cart"><div style="padding-block: 8px;">3 items · $128.40</div></md-step>
-  <md-step label="Shipping" description="Address and method"><div style="padding-block: 8px;">Pick a delivery method.</div></md-step>
-  <md-step label="Payment"><div style="padding-block: 8px;">Card details.</div></md-step>
-  <md-step label="Review"><div style="padding-block: 8px;">Confirm and pay.</div></md-step>
-</md-stepper>`}
+  html={`<awc-stepper active="1" label="Checkout" style="inline-size: 100%;">
+  <awc-step label="Cart"><div style="padding-block: 8px;">3 items · $128.40</div></awc-step>
+  <awc-step label="Shipping" description="Address and method"><div style="padding-block: 8px;">Pick a delivery method.</div></awc-step>
+  <awc-step label="Payment"><div style="padding-block: 8px;">Card details.</div></awc-step>
+  <awc-step label="Review"><div style="padding-block: 8px;">Confirm and pay.</div></awc-step>
+</awc-stepper>`}
   htmlForCode={`<!-- horizontal, but each step carries its own panel -->
-<md-stepper active="1" label="Checkout">
-  <md-step label="Cart">3 items · $128.40</md-step>
-  <md-step label="Shipping" description="Address and method">Pick a delivery method.</md-step>
-  <md-step label="Payment">Card details.</md-step>
-  <md-step label="Review">Confirm and pay.</md-step>
-</md-stepper>`}
+<awc-stepper active="1" label="Checkout">
+  <awc-step label="Cart">3 items · $128.40</awc-step>
+  <awc-step label="Shipping" description="Address and method">Pick a delivery method.</awc-step>
+  <awc-step label="Payment">Card details.</awc-step>
+  <awc-step label="Review">Confirm and pay.</awc-step>
+</awc-stepper>`}
   label="Horizontal with per-step panels — no content slot, no swapping code"
   storyId="navigation-stepper--horizontal"
 />
@@ -966,11 +966,11 @@ shared region below them — but it is almost always a mistake.
 :::
 
 <ComponentDemo
-  html={`<md-stepper orientation="vertical" label="Deploy" style="inline-size: 100%;">
-  <md-step label="Connect repo" icon="cable">Pick the repository to deploy.</md-step>
-  <md-step label="Configure build" icon="tune">Set the build command.</md-step>
-  <md-step label="Deploy" icon="rocket_launch">Ship it.</md-step>
-</md-stepper>`}
+  html={`<awc-stepper orientation="vertical" label="Deploy" style="inline-size: 100%;">
+  <awc-step label="Connect repo" icon="cable">Pick the repository to deploy.</awc-step>
+  <awc-step label="Configure build" icon="tune">Set the build command.</awc-step>
+  <awc-step label="Deploy" icon="rocket_launch">Ship it.</awc-step>
+</awc-stepper>`}
   label="Vertical — content renders inside each step"
   storyId="navigation-stepper--vertical-wizard"
 />
@@ -979,11 +979,11 @@ shared region below them — but it is almost always a mistake.
 minimal dots. `icon` on a step overrides the glyph.
 
 <ComponentDemo
-  html={`<md-stepper id="st-dot" indicator="dot" label="Dot stepper" style="inline-size: 100%;">
-  <md-step label="Welcome"></md-step>
-  <md-step label="Profile"></md-step>
-  <md-step label="Preferences"></md-step>
-  <md-step label="Done"></md-step>
+  html={`<awc-stepper id="st-dot" indicator="dot" label="Dot stepper" style="inline-size: 100%;">
+  <awc-step label="Welcome"></awc-step>
+  <awc-step label="Profile"></awc-step>
+  <awc-step label="Preferences"></awc-step>
+  <awc-step label="Done"></awc-step>
   <div slot="content">
     <div data-panel="0" style="padding: 4px 0 8px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);">
       <div style="font: var(--md-sys-typescale-title-small); color: var(--md-sys-color-on-surface);">Welcome</div>
@@ -1002,12 +1002,12 @@ minimal dots. `icon` on a step overrides the glyph.
       <div>Panel for “Done”. The dot indicator drops the numbers; the content still swaps.</div>
     </div>
   </div>
-</md-stepper>`}
+</awc-stepper>`}
   script={`
   var stepper = root.querySelector('#st-dot');
   var panels = Array.prototype.slice.call(root.querySelectorAll('#st-dot [data-panel]'));
   // A horizontal stepper has ONE content slot — the consumer swaps what is in it.
-  // (Vertical steppers are different: content lives inside each md-step.)
+  // (Vertical steppers are different: content lives inside each awc-step.)
   var show = function (i) {
     panels.forEach(function (p) { p.hidden = Number(p.dataset.panel) !== i; });
   };
@@ -1028,14 +1028,14 @@ A step is `completed`, `error`, `optional`, `disabled` or plain — and the stat
 shows in the indicator glyph **and** the announced text, never colour alone.
 
 <ComponentDemo
-  html={`<md-stepper mode="non-linear" active="3" label="States" style="inline-size: 100%;">
-  <md-step label="Account" completed editable></md-step>
-  <md-step label="Shipping" error error-text="Postcode not recognised"></md-step>
-  <md-step label="Gift wrap" optional></md-step>
-  <md-step label="Payment"></md-step>
-  <md-step label="Review" disabled></md-step>
+  html={`<awc-stepper mode="non-linear" active="3" label="States" style="inline-size: 100%;">
+  <awc-step label="Account" completed editable></awc-step>
+  <awc-step label="Shipping" error error-text="Postcode not recognised"></awc-step>
+  <awc-step label="Gift wrap" optional></awc-step>
+  <awc-step label="Payment"></awc-step>
+  <awc-step label="Review" disabled></awc-step>
   <div slot="content">Completed, error, optional, current and disabled.</div>
-</md-stepper>`}
+</awc-stepper>`}
   label="Completed, error, optional, current, disabled"
   storyId="navigation-stepper--states-showcase"
 />
@@ -1044,10 +1044,10 @@ shows in the indicator glyph **and** the announced text, never colour alone.
 
 <ComponentDemo
   html={`<div style="inline-size:100%;max-inline-size:420px;">
-  <md-stepper id="st-mobile" variant="mobile" active="1" label="Checkout" style="inline-size: 100%;">
-    <md-step label="Account" completed></md-step>
-    <md-step label="Shipping"></md-step>
-    <md-step label="Payment"></md-step>
+  <awc-stepper id="st-mobile" variant="mobile" active="1" label="Checkout" style="inline-size: 100%;">
+    <awc-step label="Account" completed></awc-step>
+    <awc-step label="Shipping"></awc-step>
+    <awc-step label="Payment"></awc-step>
     <div slot="content">
     <div data-panel="0" hidden style="padding: 4px 0 8px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);">
       <div style="font: var(--md-sys-typescale-title-small); color: var(--md-sys-color-on-surface);">Account</div>
@@ -1062,13 +1062,13 @@ shows in the indicator glyph **and** the announced text, never colour alone.
       <div>Card ending 4242. Continue becomes Finish on the last step.</div>
     </div>
     </div>
-  </md-stepper>
+  </awc-stepper>
 </div>`}
   script={`
   var stepper = root.querySelector('#st-mobile');
   var panels = Array.prototype.slice.call(root.querySelectorAll('#st-mobile [data-panel]'));
   // A horizontal stepper has ONE content slot — the consumer swaps what is in it.
-  // (Vertical steppers are different: content lives inside each md-step.)
+  // (Vertical steppers are different: content lives inside each awc-step.)
   var show = function (i) {
     panels.forEach(function (p) { p.hidden = Number(p.dataset.panel) !== i; });
   };
@@ -1086,35 +1086,35 @@ step when vertical, as a single bar below the stepper when horizontal. Set
 (all of which still emit the cancelable `mdBeforeChange`); `reset()` returns to
 the first step and clears completed / error state.
 
-The demo below is live — the buttons are ordinary `md-button`s calling the
+The demo below is live — the buttons are ordinary `awc-button`s calling the
 stepper's methods:
 
 <ComponentDemo
   html={`<div style="inline-size:100%;">
-  <md-stepper id="own-nav" nav="false" label="Checkout" style="inline-size: 100%;">
-    <md-step label="Cart"></md-step>
-    <md-step label="Shipping"></md-step>
-    <md-step label="Payment"></md-step>
-    <md-step label="Review"></md-step>
+  <awc-stepper id="own-nav" nav="false" label="Checkout" style="inline-size: 100%;">
+    <awc-step label="Cart"></awc-step>
+    <awc-step label="Shipping"></awc-step>
+    <awc-step label="Payment"></awc-step>
+    <awc-step label="Review"></awc-step>
     <div slot="content">Drive it with the buttons below — they call prev(), next() and reset().</div>
-  </md-stepper>
+  </awc-stepper>
   <div style="display:flex;gap:8px;justify-content:flex-end;margin-block-start:12px;">
-    <md-button variant="text" onclick="document.getElementById('own-nav').reset()">Reset</md-button>
-    <md-button variant="text" onclick="document.getElementById('own-nav').prev()">Back</md-button>
-    <md-button variant="filled" onclick="document.getElementById('own-nav').next()">Continue</md-button>
+    <awc-button variant="text" onclick="document.getElementById('own-nav').reset()">Reset</awc-button>
+    <awc-button variant="text" onclick="document.getElementById('own-nav').prev()">Back</awc-button>
+    <awc-button variant="filled" onclick="document.getElementById('own-nav').next()">Continue</awc-button>
   </div>
 </div>`}
   label="nav=false — your buttons, the stepper's methods"
   storyId="navigation-stepper--imperative-controls"
-  htmlForCode={`<md-stepper id="w" nav="false" label="Checkout">
-  <md-step label="Cart"></md-step>
-  <md-step label="Payment"></md-step>
-  <md-step label="Review"></md-step>
+  htmlForCode={`<awc-stepper id="w" nav="false" label="Checkout">
+  <awc-step label="Cart"></awc-step>
+  <awc-step label="Payment"></awc-step>
+  <awc-step label="Review"></awc-step>
   <div slot="content">…</div>
-</md-stepper>
+</awc-stepper>
 
-<md-button id="back">Back</md-button>
-<md-button id="next" variant="filled">Continue</md-button>
+<awc-button id="back">Back</awc-button>
+<awc-button id="next" variant="filled">Continue</awc-button>
 
 <script type="module">
   const w = document.getElementById('w');
@@ -1149,49 +1149,49 @@ export function Checkout() {
 @Component({
   selector: 'app-checkout',
   template: \`
-    <md-stepper #wiz nav="false" label="Checkout">
-      <md-step label="Cart"></md-step>
-      <md-step label="Payment"></md-step>
-      <md-step label="Review"></md-step>
+    <awc-stepper #wiz nav="false" label="Checkout">
+      <awc-step label="Cart"></awc-step>
+      <awc-step label="Payment"></awc-step>
+      <awc-step label="Review"></awc-step>
       <div slot="content">…</div>
-    </md-stepper>
+    </awc-stepper>
 
-    <md-button (mdClick)="wiz.prev()">Back</md-button>
-    <md-button variant="filled" (mdClick)="wiz.next()">Continue</md-button>
+    <awc-button (mdClick)="wiz.prev()">Back</awc-button>
+    <awc-button variant="filled" (mdClick)="wiz.next()">Continue</awc-button>
   \`,
 })
 export class CheckoutComponent {
-  @ViewChild('wiz') wiz!: ElementRef<HTMLMdStepperElement>;
+  @ViewChild('wiz') wiz!: ElementRef<HTMLAwcStepperElement>;
 }`}
   vue={`<script setup lang="ts">
 import { ref } from 'vue';
-const wiz = ref<HTMLMdStepperElement>();
+const wiz = ref<HTMLAwcStepperElement>();
 </script>
 
 <template>
-  <md-stepper ref="wiz" nav="false" label="Checkout">
-    <md-step label="Cart" />
-    <md-step label="Payment" />
-    <md-step label="Review" />
+  <awc-stepper ref="wiz" nav="false" label="Checkout">
+    <awc-step label="Cart" />
+    <awc-step label="Payment" />
+    <awc-step label="Review" />
     <div slot="content">…</div>
-  </md-stepper>
+  </awc-stepper>
 
-  <md-button @mdClick="wiz?.prev()">Back</md-button>
-  <md-button variant="filled" @mdClick="wiz?.next()">Continue</md-button>
+  <awc-button @mdClick="wiz?.prev()">Back</awc-button>
+  <awc-button variant="filled" @mdClick="wiz?.next()">Continue</awc-button>
 </template>`}
   svelte={`<script lang="ts">
-  let wiz: HTMLMdStepperElement;
+  let wiz: HTMLAwcStepperElement;
 </script>
 
-<md-stepper bind:this={wiz} nav="false" label="Checkout">
-  <md-step label="Cart" />
-  <md-step label="Payment" />
-  <md-step label="Review" />
+<awc-stepper bind:this={wiz} nav="false" label="Checkout">
+  <awc-step label="Cart" />
+  <awc-step label="Payment" />
+  <awc-step label="Review" />
   <div slot="content">…</div>
-</md-stepper>
+</awc-stepper>
 
-<md-button on:mdClick={() => wiz.prev()}>Back</md-button>
-<md-button variant="filled" on:mdClick={() => wiz.next()}>Continue</md-button>`}
+<awc-button on:mdClick={() => wiz.prev()}>Back</awc-button>
+<awc-button variant="filled" on:mdClick={() => wiz.next()}>Continue</awc-button>`}
 />
 
 With `nav="false"` the button labels are yours too — `next-label`, `back-label`
@@ -1204,25 +1204,25 @@ leave layout and the accessibility tree (no collapse animation). Worth it for
 wizards with heavy per-step forms.
 
 <ComponentDemo
-  html={`<md-stepper orientation="vertical" lazy label="Deploy" style="inline-size: 100%;">
-  <md-step label="Connect repo" icon="cable">Only this panel is mounted right now.</md-step>
-  <md-step label="Configure build" icon="tune">This one mounts when you reach it.</md-step>
-  <md-step label="Deploy" icon="rocket_launch">And so does this one.</md-step>
-</md-stepper>`}
+  html={`<awc-stepper orientation="vertical" lazy label="Deploy" style="inline-size: 100%;">
+  <awc-step label="Connect repo" icon="cable">Only this panel is mounted right now.</awc-step>
+  <awc-step label="Configure build" icon="tune">This one mounts when you reach it.</awc-step>
+  <awc-step label="Deploy" icon="rocket_launch">And so does this one.</awc-step>
+</awc-stepper>`}
   label="lazy — step through it and watch each panel mount on arrival"
   storyId="navigation-stepper--lazy-content"
   htmlForCode={`<!-- Plain HTML has no conditional rendering, so lazy is as far as it goes.
      Remove the child yourself if it must truly tear down. -->
-<md-stepper id="w" orientation="vertical" lazy label="Deploy">
-  <md-step label="Connect repo">…</md-step>
-  <md-step label="Configure build">…</md-step>
-</md-stepper>
+<awc-stepper id="w" orientation="vertical" lazy label="Deploy">
+  <awc-step label="Connect repo">…</awc-step>
+  <awc-step label="Configure build">…</awc-step>
+</awc-stepper>
 
 <script type="module">
   const w = document.getElementById('w');
   w.addEventListener('mdStepChange', (e) => {
     // Full teardown: drop the previous step's children entirely.
-    w.querySelectorAll('md-step')[e.detail.previous].replaceChildren();
+    w.querySelectorAll('awc-step')[e.detail.previous].replaceChildren();
   });
 </script>`}
   react={`import { useState } from 'react';
@@ -1251,15 +1251,15 @@ export function Deploy() {
 @Component({
   selector: 'app-deploy',
   template: \`
-    <md-stepper orientation="vertical" label="Deploy" [active]="active"
+    <awc-stepper orientation="vertical" label="Deploy" [active]="active"
                 (mdStepChange)="active = $event.detail.index">
-      <md-step label="Connect repo">
+      <awc-step label="Connect repo">
         <app-repo-picker *ngIf="active === 0"></app-repo-picker>
-      </md-step>
-      <md-step label="Configure build">
+      </awc-step>
+      <awc-step label="Configure build">
         <app-build-form *ngIf="active === 1"></app-build-form>
-      </md-step>
-    </md-stepper>
+      </awc-step>
+    </awc-stepper>
   \`,
 })
 export class DeployComponent {
@@ -1271,34 +1271,34 @@ const active = ref(0);
 </script>
 
 <template>
-  <md-stepper
+  <awc-stepper
     orientation="vertical"
     label="Deploy"
     :active="active"
     @mdStepChange="active = $event.detail.index"
   >
-    <md-step label="Connect repo"><RepoPicker v-if="active === 0" /></md-step>
-    <md-step label="Configure build"><BuildForm v-if="active === 1" /></md-step>
-  </md-stepper>
+    <awc-step label="Connect repo"><RepoPicker v-if="active === 0" /></awc-step>
+    <awc-step label="Configure build"><BuildForm v-if="active === 1" /></awc-step>
+  </awc-stepper>
 </template>`}
   svelte={`<script lang="ts">
   let active = 0;
 </script>
 
-<md-stepper
+<awc-stepper
   orientation="vertical"
   label="Deploy"
   {active}
   on:mdStepChange={(e) => (active = e.detail.index)}
 >
-  <md-step label="Connect repo">{#if active === 0}<RepoPicker />{/if}</md-step>
-  <md-step label="Configure build">{#if active === 1}<BuildForm />{/if}</md-step>
-</md-stepper>`}
+  <awc-step label="Connect repo">{#if active === 0}<RepoPicker />{/if}</awc-step>
+  <awc-step label="Configure build">{#if active === 1}<BuildForm />{/if}</awc-step>
+</awc-stepper>`}
 />
 
 :::caution[`lazy` un-mounts the panel, not your component]
 Slotted custom elements stay **connected** in the light DOM — `lazy` only
-controls whether `md-step` renders the panel that projects them. A heavy child
+controls whether `awc-step` renders the panel that projects them. A heavy child
 keeps its state, its timers and its subscriptions. For a genuine teardown,
 conditionally render the step's content in your framework, as the tabs below do.
 :::
@@ -1315,20 +1315,20 @@ localized.
 :::
 
 <ComponentDemo
-  html={`<md-stepper label="Progression" step-word="Étape" of-word="sur"
+  html={`<awc-stepper label="Progression" step-word="Étape" of-word="sur"
             completed-word="terminée" current-word="actuelle" error-word="erreur"
             optional-word="Facultatif" next-label="Continuer" back-label="Retour"
             finish-label="Terminer" style="inline-size: 100%;">
-  <md-step label="Panier"></md-step>
-  <md-step label="Livraison" optional></md-step>
-  <md-step label="Paiement"></md-step>
+  <awc-step label="Panier"></awc-step>
+  <awc-step label="Livraison" optional></awc-step>
+  <awc-step label="Paiement"></awc-step>
   <div slot="content">Votre panier contient 3 articles.</div>
-</md-stepper>`}
+</awc-stepper>`}
   label="Fully localized — including the announced words"
   storyId="navigation-stepper--localization"
 />
 
-The `optional-word` is rendered by each `md-step` marked `optional`, so that
+The `optional-word` is rendered by each `awc-step` marked `optional`, so that
 string is translated **here on the parent**, not on the step. Per-step strings
 (`label`, `description`, `error-text`, `accessible-name`) are translated on the
 step. The assembled order ("Step 2 of 4") is fixed — locales needing a different
@@ -1343,14 +1343,14 @@ order may need the wording adjusted to fit.
 | `mdComplete` | no | `void` | Continue pressed on the last step |
 
 <ComponentDemo
-  html={`<md-stepper id="ev-wiz" label="Checkout progress" style="inline-size: 100%;">
-  <md-step label="Account"></md-step>
-  <md-step label="Payment"></md-step>
-  <md-step label="Review"></md-step>
+  html={`<awc-stepper id="ev-wiz" label="Checkout progress" style="inline-size: 100%;">
+  <awc-step label="Account"></awc-step>
+  <awc-step label="Payment"></awc-step>
+  <awc-step label="Review"></awc-step>
   <div slot="content">
     <div data-ev-log style="font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;opacity:.85;min-block-size:5.5em;"></div>
   </div>
-</md-stepper>`}
+</awc-stepper>`}
   script={`
   var wiz = root.querySelector('#ev-wiz');
   var log = root.querySelector('[data-ev-log]');
@@ -1379,12 +1379,12 @@ order may need the wording adjusted to fit.
   push('Press Continue — every event lands here, newest first.');`}
   label="All three events, live — press Continue to the end"
   storyId="navigation-stepper--imperative-controls"
-  htmlForCode={`<md-stepper id="wiz" label="Checkout progress">
-  <md-step label="Account"></md-step>
-  <md-step label="Payment"></md-step>
-  <md-step label="Review"></md-step>
+  htmlForCode={`<awc-stepper id="wiz" label="Checkout progress">
+  <awc-step label="Account"></awc-step>
+  <awc-step label="Payment"></awc-step>
+  <awc-step label="Review"></awc-step>
   <div slot="content" id="panel">Account details…</div>
-</md-stepper>
+</awc-stepper>
 
 <script type="module">
   const wiz = document.getElementById('wiz');
@@ -1429,17 +1429,17 @@ export function Checkout({ panels, validateStep, submitOrder }) {
 @Component({
   selector: 'app-checkout',
   template: \`
-    <md-stepper
+    <awc-stepper
       label="Checkout progress"
       (mdBeforeChange)="onBeforeChange($event)"
       (mdStepChange)="step = $event.detail.index"
       (mdComplete)="submitOrder()"
     >
-      <md-step label="Account"></md-step>
-      <md-step label="Payment"></md-step>
-      <md-step label="Review"></md-step>
+      <awc-step label="Account"></awc-step>
+      <awc-step label="Payment"></awc-step>
+      <awc-step label="Review"></awc-step>
       <div slot="content">{{ panels[step] }}</div>
-    </md-stepper>
+    </awc-stepper>
   \`,
 })
 export class CheckoutComponent {
@@ -1467,17 +1467,17 @@ function onBeforeChange(e: CustomEvent) {
 </script>
 
 <template>
-  <md-stepper
+  <awc-stepper
     label="Checkout progress"
     @mdBeforeChange="onBeforeChange"
     @mdStepChange="step = $event.detail.index"
     @mdComplete="submitOrder"
   >
-    <md-step label="Account" />
-    <md-step label="Payment" />
-    <md-step label="Review" />
+    <awc-step label="Account" />
+    <awc-step label="Payment" />
+    <awc-step label="Review" />
     <div slot="content">{{ panels[step] }}</div>
-  </md-stepper>
+  </awc-stepper>
 </template>`}
   svelte={`<script lang="ts">
   let step = 0;
@@ -1489,17 +1489,17 @@ function onBeforeChange(e: CustomEvent) {
   }
 </script>
 
-<md-stepper
+<awc-stepper
   label="Checkout progress"
   on:mdBeforeChange={onBeforeChange}
   on:mdStepChange={(e) => (step = e.detail.index)}
   on:mdComplete={submitOrder}
 >
-  <md-step label="Account" />
-  <md-step label="Payment" />
-  <md-step label="Review" />
+  <awc-step label="Account" />
+  <awc-step label="Payment" />
+  <awc-step label="Review" />
   <div slot="content">{panels[step]}</div>
-</md-stepper>`}
+</awc-stepper>`}
 />
 
 ## API Reference
@@ -1509,10 +1509,10 @@ function onBeforeChange(e: CustomEvent) {
 ## The sub-components
 
 A stepper is composed from one sub-component, documented here rather than on its
-own page: it means nothing outside `md-stepper`, which owns the active index,
+own page: it means nothing outside `awc-stepper`, which owns the active index,
 completion and the navigation events.
 
-### `md-step`
+### `awc-step`
 
 **One step in the stepper** — an indicator (number, dot, check or error glyph),
 a label, an optional description, and the step's content.
@@ -1561,13 +1561,13 @@ a label, an optional description, and the step's content.
 | `Enter` / `Space` | Select the focused step — still subject to `mdBeforeChange` |
 
 <ComponentDemo
-  html={`<md-stepper mode="non-linear" active="1" label="Checkout progress" style="inline-size: 100%;">
-  <md-step label="Account" description="Signed in as ada@example.com" completed editable></md-step>
-  <md-step label="Shipping" description="Where it goes"></md-step>
-  <md-step label="Gift wrap" description="Skippable" optional></md-step>
-  <md-step label="Payment" description="Card details"></md-step>
+  html={`<awc-stepper mode="non-linear" active="1" label="Checkout progress" style="inline-size: 100%;">
+  <awc-step label="Account" description="Signed in as ada@example.com" completed editable></awc-step>
+  <awc-step label="Shipping" description="Where it goes"></awc-step>
+  <awc-step label="Gift wrap" description="Skippable" optional></awc-step>
+  <awc-step label="Payment" description="Card details"></awc-step>
   <div slot="content">Tab to the step headers, then arrow between them.</div>
-</md-stepper>`}
+</awc-stepper>`}
   label="Roving focus across reachable steps"
   storyId="navigation-stepper--imperative-controls"
 />
@@ -1581,20 +1581,20 @@ a label, an optional description, and the step's content.
 <ComponentDemo
   html={`<div style="display:grid;gap:24px;inline-size:100%;">
   <div dir="ltr">
-    <md-stepper active="1" label="Checkout" style="inline-size: 100%;">
-      <md-step label="Account" completed></md-step>
-      <md-step label="Shipping"></md-step>
-      <md-step label="Payment"></md-step>
+    <awc-stepper active="1" label="Checkout" style="inline-size: 100%;">
+      <awc-step label="Account" completed></awc-step>
+      <awc-step label="Shipping"></awc-step>
+      <awc-step label="Payment"></awc-step>
       <div slot="content">Content</div>
-    </md-stepper>
+    </awc-stepper>
   </div>
   <div dir="rtl">
-    <md-stepper active="1" label="الدفع" step-word="خطوة" of-word="من" style="inline-size: 100%;">
-      <md-step label="الحساب" completed></md-step>
-      <md-step label="الشحن"></md-step>
-      <md-step label="الدفع"></md-step>
+    <awc-stepper active="1" label="الدفع" step-word="خطوة" of-word="من" style="inline-size: 100%;">
+      <awc-step label="الحساب" completed></awc-step>
+      <awc-step label="الشحن"></awc-step>
+      <awc-step label="الدفع"></awc-step>
       <div slot="content">المحتوى</div>
-    </md-stepper>
+    </awc-stepper>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl"
@@ -1607,15 +1607,15 @@ overrides an inherited `data-density` ancestor. See
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:18px 16px;align-items:center;inline-size:100%;">
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
-  <md-stepper density="0" active="1" label="d0" nav="false" style="inline-size:100%;"><md-step label="Account" completed></md-step><md-step label="Shipping"></md-step><md-step label="Payment"></md-step></md-stepper>
+  <awc-stepper density="0" active="1" label="d0" nav="false" style="inline-size:100%;"><awc-step label="Account" completed></awc-step><awc-step label="Shipping"></awc-step><awc-step label="Payment"></awc-step></awc-stepper>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
-  <md-stepper density="-1" active="1" label="d-1" nav="false" style="inline-size:100%;"><md-step label="Account" completed></md-step><md-step label="Shipping"></md-step><md-step label="Payment"></md-step></md-stepper>
+  <awc-stepper density="-1" active="1" label="d-1" nav="false" style="inline-size:100%;"><awc-step label="Account" completed></awc-step><awc-step label="Shipping"></awc-step><awc-step label="Payment"></awc-step></awc-stepper>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-  <md-stepper density="-2" active="1" label="d-2" nav="false" style="inline-size:100%;"><md-step label="Account" completed></md-step><md-step label="Shipping"></md-step><md-step label="Payment"></md-step></md-stepper>
+  <awc-stepper density="-2" active="1" label="d-2" nav="false" style="inline-size:100%;"><awc-step label="Account" completed></awc-step><awc-step label="Shipping"></awc-step><awc-step label="Payment"></awc-step></awc-stepper>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
-  <md-stepper density="-3" active="1" label="d-3" nav="false" style="inline-size:100%;"><md-step label="Account" completed></md-step><md-step label="Shipping"></md-step><md-step label="Payment"></md-step></md-stepper>
+  <awc-stepper density="-3" active="1" label="d-3" nav="false" style="inline-size:100%;"><awc-step label="Account" completed></awc-step><awc-step label="Shipping"></awc-step><awc-step label="Payment"></awc-step></awc-stepper>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <md-stepper density="-4" active="1" label="d-4" nav="false" style="inline-size:100%;"><md-step label="Account" completed></md-step><md-step label="Shipping"></md-step><md-step label="Payment"></md-step></md-stepper>
+  <awc-stepper density="-4" active="1" label="d-4" nav="false" style="inline-size:100%;"><awc-step label="Account" completed></awc-step><awc-step label="Shipping"></awc-step><awc-step label="Payment"></awc-step></awc-stepper>
 </div>`}
   label="Density 0 through -4"
   storyId="navigation-stepper--compact-responsive"
@@ -1628,44 +1628,44 @@ step's `label`, `description` and `error-text`. See the
 ## Theming
 
 The stepper owns one property — the gap between steps. Everything visible
-belongs to `md-step`, and those properties cascade from the stepper.
+belongs to `awc-step`, and those properties cascade from the stepper.
 
 | Custom property | On | Purpose |
 |---|---|---|
-| `--md-stepper-gap` | `md-stepper` | Space between steps |
-| `--md-step-indicator-size` | `md-step` | Indicator diameter |
-| `--md-step-indicator-color` / `-indicator-text` / `-indicator-ring` | `md-step` | Resting indicator fill, number, ring |
-| `--md-step-active-color` / `-active-text` / `-active-halo-color` | `md-step` | Current step indicator |
-| `--md-step-completed-color` / `-completed-text` | `md-step` | Completed indicator |
-| `--md-step-error-color` / `-error-text` | `md-step` | Error indicator |
-| `--md-step-connector-color` / `-connector-filled-color` / `-connector-thickness` | `md-step` | The rule between steps |
-| `--md-step-label-color` / `-label-active-color` | `md-step` | Label text |
-| `--md-step-description-color` | `md-step` | Description text |
-| `--md-step-state-layer-color` | `md-step` | Hover / focus / press overlay |
-| `--md-step-expand-duration` / `-collapse-duration` / `-connector-duration` | `md-step` | Motion |
+| `--md-stepper-gap` | `awc-stepper` | Space between steps |
+| `--md-step-indicator-size` | `awc-step` | Indicator diameter |
+| `--md-step-indicator-color` / `-indicator-text` / `-indicator-ring` | `awc-step` | Resting indicator fill, number, ring |
+| `--md-step-active-color` / `-active-text` / `-active-halo-color` | `awc-step` | Current step indicator |
+| `--md-step-completed-color` / `-completed-text` | `awc-step` | Completed indicator |
+| `--md-step-error-color` / `-error-text` | `awc-step` | Error indicator |
+| `--md-step-connector-color` / `-connector-filled-color` / `-connector-thickness` | `awc-step` | The rule between steps |
+| `--md-step-label-color` / `-label-active-color` | `awc-step` | Label text |
+| `--md-step-description-color` | `awc-step` | Description text |
+| `--md-step-state-layer-color` | `awc-step` | Hover / focus / press overlay |
+| `--md-step-expand-duration` / `-collapse-duration` / `-connector-duration` | `awc-step` | Motion |
 
 <ComponentDemo
   html={`<div style="display:grid;gap:24px;inline-size:100%;">
-  <md-stepper active="1" label="Tonal" style="inline-size:100%; --md-step-active-color: var(--md-sys-color-tertiary); --md-step-active-text: var(--md-sys-color-on-tertiary); --md-step-completed-color: var(--md-sys-color-tertiary-container); --md-step-completed-text: var(--md-sys-color-on-tertiary-container); --md-step-connector-filled-color: var(--md-sys-color-tertiary);">
-    <md-step label="Account" completed></md-step>
-    <md-step label="Shipping"></md-step>
-    <md-step label="Payment"></md-step>
+  <awc-stepper active="1" label="Tonal" style="inline-size:100%; --md-step-active-color: var(--md-sys-color-tertiary); --md-step-active-text: var(--md-sys-color-on-tertiary); --md-step-completed-color: var(--md-sys-color-tertiary-container); --md-step-completed-text: var(--md-sys-color-on-tertiary-container); --md-step-connector-filled-color: var(--md-sys-color-tertiary);">
+    <awc-step label="Account" completed></awc-step>
+    <awc-step label="Shipping"></awc-step>
+    <awc-step label="Payment"></awc-step>
     <div slot="content">Tonal palette</div>
-  </md-stepper>
+  </awc-stepper>
 
-  <md-stepper active="1" label="Big indicators" style="inline-size:100%; --md-stepper-gap: 32px; --md-step-indicator-size: 44px; --md-step-connector-thickness: 3px;">
-    <md-step label="Account" completed></md-step>
-    <md-step label="Shipping"></md-step>
-    <md-step label="Payment"></md-step>
+  <awc-stepper active="1" label="Big indicators" style="inline-size:100%; --md-stepper-gap: 32px; --md-step-indicator-size: 44px; --md-step-connector-thickness: 3px;">
+    <awc-step label="Account" completed></awc-step>
+    <awc-step label="Shipping"></awc-step>
+    <awc-step label="Payment"></awc-step>
     <div slot="content">Larger indicators and a thicker connector</div>
-  </md-stepper>
+  </awc-stepper>
 
-  <md-stepper active="1" label="Branded" style="inline-size:100%; --md-step-active-color: #7c4dff; --md-step-active-text: #ffffff; --md-step-completed-color: #7c4dff; --md-step-completed-text: #ffffff; --md-step-connector-filled-color: #7c4dff; --md-step-label-active-color: #311b92;">
-    <md-step label="Account" completed></md-step>
-    <md-step label="Shipping"></md-step>
-    <md-step label="Payment"></md-step>
+  <awc-stepper active="1" label="Branded" style="inline-size:100%; --md-step-active-color: #7c4dff; --md-step-active-text: #ffffff; --md-step-completed-color: #7c4dff; --md-step-completed-text: #ffffff; --md-step-connector-filled-color: #7c4dff; --md-step-label-active-color: #311b92;">
+    <awc-step label="Account" completed></awc-step>
+    <awc-step label="Shipping"></awc-step>
+    <awc-step label="Payment"></awc-step>
     <div slot="content">Branded</div>
-  </md-stepper>
+  </awc-stepper>
 </div>`}
   label="Tonal palette, larger indicators, and a branded stepper"
   storyId="navigation-stepper--custom-css"
@@ -1675,12 +1675,12 @@ Every default resolves through an `md-sys-color` role, so a stepper that sets no
 custom properties follows the theme on its own:
 
 <ComponentDemo
-  html={`<md-stepper active="1" label="Untouched defaults" style="inline-size: 100%;">
-  <md-step label="Account" description="Signed in" completed></md-step>
-  <md-step label="Shipping" description="Where it goes"></md-step>
-  <md-step label="Payment" description="Card details"></md-step>
+  html={`<awc-stepper active="1" label="Untouched defaults" style="inline-size: 100%;">
+  <awc-step label="Account" description="Signed in" completed></awc-step>
+  <awc-step label="Shipping" description="Where it goes"></awc-step>
+  <awc-step label="Payment" description="Card details"></awc-step>
   <div slot="content">Switch this page between light and dark.</div>
-</md-stepper>`}
+</awc-stepper>`}
   label="Untouched defaults — follows the page theme"
   storyId="navigation-stepper--dark-theme"
 />
@@ -1689,29 +1689,29 @@ custom properties follows the theme on its own:
 
 | Part | On | Element |
 |---|---|---|
-| `list` | `md-stepper` | The step header row / column |
-| `content` | `md-stepper` | The shared `content` slot wrapper |
-| `nav` | `md-stepper` | The built-in Back / Continue row |
-| `mobile-nav` / `mobile-progress` | `md-stepper` | `variant="mobile"` bar and its readout |
-| `indicator` / `bubble` / `dot` / `inner` | `md-step` | The indicator, by shape |
-| `connector connector-leading` / `connector connector-trailing` | `md-step` | The rules either side |
-| `text` / `label` / `description` / `optional` | `md-step` | The text block |
-| `state-layer` | `md-step` | Hover / focus / press overlay |
-| `content` / `actions` | `md-step` | Vertical-mode panel and its buttons |
+| `list` | `awc-stepper` | The step header row / column |
+| `content` | `awc-stepper` | The shared `content` slot wrapper |
+| `nav` | `awc-stepper` | The built-in Back / Continue row |
+| `mobile-nav` / `mobile-progress` | `awc-stepper` | `variant="mobile"` bar and its readout |
+| `indicator` / `bubble` / `dot` / `inner` | `awc-step` | The indicator, by shape |
+| `connector connector-leading` / `connector connector-trailing` | `awc-step` | The rules either side |
+| `text` / `label` / `description` / `optional` | `awc-step` | The text block |
+| `state-layer` | `awc-step` | Hover / focus / press overlay |
+| `content` / `actions` | `awc-step` | Vertical-mode panel and its buttons |
 
 <ComponentDemo
   html={`<style>
   .parts-stepper::part(nav) { justify-content: flex-end; }
   .parts-stepper::part(list) { padding-block-end: 8px; border-block-end: 1px solid var(--md-sys-color-outline-variant); }
-  .parts-stepper md-step::part(label) { text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
-  .parts-stepper md-step::part(description) { font-style: italic; }
+  .parts-stepper awc-step::part(label) { text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
+  .parts-stepper awc-step::part(description) { font-style: italic; }
 </style>
-<md-stepper class="parts-stepper" active="1" label="Styled parts" style="inline-size: 100%;">
-  <md-step label="Account" description="Signed in" completed></md-step>
-  <md-step label="Shipping" description="Where it goes"></md-step>
-  <md-step label="Payment" description="Card details"></md-step>
+<awc-stepper class="parts-stepper" active="1" label="Styled parts" style="inline-size: 100%;">
+  <awc-step label="Account" description="Signed in" completed></awc-step>
+  <awc-step label="Shipping" description="Where it goes"></awc-step>
+  <awc-step label="Payment" description="Card details"></awc-step>
   <div slot="content">The nav row is right-aligned via ::part(nav).</div>
-</md-stepper>`}
+</awc-stepper>`}
   label="nav, list, label and description"
 />
 
@@ -1723,7 +1723,7 @@ generic name for a uniform rule, the specific one for an end cap.
 :::
 
 ```css
-md-stepper::part(nav) {
+awc-stepper::part(nav) {
   justify-content: flex-end;
 }
 ```
@@ -1731,11 +1731,11 @@ md-stepper::part(nav) {
 
 ## Related
 
-[`md-step`](/components/stepper/#md-step) ·
-[`md-tabs`](/components/tabs/) ·
-[`md-progress-indicator`](/components/progress-indicator/) ·
-[`md-button`](/components/button/)
+[`awc-step`](/components/stepper/#awc-step) ·
+[`awc-tabs`](/components/tabs/) ·
+[`awc-progress-indicator`](/components/progress-indicator/) ·
+[`awc-button`](/components/button/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-stepper" />
+<LLMContext tag="awc-stepper" />

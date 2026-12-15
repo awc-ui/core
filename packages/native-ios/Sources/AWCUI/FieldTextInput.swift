@@ -9,7 +9,7 @@ typealias AWCPlatformFont = UIFont
 typealias AWCPlatformColor = UIColor
 #endif
 
-/// The pasteboard an input with a paste handler reads (md-otp-field's whole-value paste): the general one; the states suites
+/// The pasteboard an input with a paste handler reads (awc-otp-field's whole-value paste): the general one; the states suites
 /// point it at a named pasteboard of their own, so a test never touches (or waits on) the system clipboard.
 @MainActor enum AWCFieldPasteboard {
     #if canImport(AppKit)
@@ -32,17 +32,17 @@ struct AWCFieldInputConfig: Equatable {
     var type = "text", inputMode = "", autocapitalize = "", autocomplete = "", enterKeyHint = "", spellcheck = true
     var accessibilityLabel = "", accessibilityHint = "", accessibilityValue: String? = nil, role = "textbox"
     var invalid = false, required = false, expanded: Bool? = nil
-    /// System monospaced face (CSS `ui-monospace`), e.g. md-color-picker's hex field.
+    /// System monospaced face (CSS `ui-monospace`), e.g. awc-color-picker's hex field.
     var monospaced = false
     /// Report ArrowUp/ArrowDown/Home/End (with Shift/Alt) through `command` before the text system moves the caret.
     var navigationKeys = false
     /// Report Backspace / Delete / ArrowLeft / ArrowRight / Home / End through `command` before the text system edits or
-    /// moves (md-otp-field's cells handle them as a group).
+    /// moves (awc-otp-field's cells handle them as a group).
     var editingKeys = false
-    /// macOS: the accessibility frame grown by this much on each side (md-otp-field reports the bordered cell, as Chrome does).
+    /// macOS: the accessibility frame grown by this much on each side (awc-otp-field reports the bordered cell, as Chrome does).
     var axOutset = CGSize.zero
     /// A read-only input reports Space and printable characters through `command` (the character itself), as Chrome still
-    /// dispatches keydown in a readonly input (md-select / md-multi-select open on Space).
+    /// dispatches keydown in a readonly input (awc-select / awc-multi-select open on Space).
     var readOnlyKeys = false
 }
 
@@ -79,10 +79,10 @@ struct AWCFieldInputEvents {
 
 private struct AWCFieldActivationKey: EnvironmentKey { static var defaultValue: ((String) -> Bool)? { nil } }
 extension EnvironmentValues {
-    /// Enter / Space on a read-only md-text-field below this view report here first (md-time-picker's trigger).
+    /// Enter / Space on a read-only awc-text-field below this view report here first (awc-time-picker's trigger).
     var awcFieldActivation: ((String) -> Bool)? { get { self[AWCFieldActivationKey.self] } set { self[AWCFieldActivationKey.self] = newValue } }
 }
-/// Focus of an md-text-field rendered by another component (md-time-picker's trigger): the field binds it when it renders.
+/// Focus of an awc-text-field rendered by another component (awc-time-picker's trigger): the field binds it when it renders.
 @MainActor final class AWCFieldFocusTarget {
     var focus: () -> Bool = { false }
     var isFocused: () -> Bool = { false }
@@ -306,7 +306,7 @@ final class AWCFieldActivationEditor: NSTextView {
 /// Accessibility state AppKit has no typed accessor for (WebKit/Chrome expose the same attribute names), and the role the
 /// input keeps whatever its editable / enabled state (a read-only or disabled input is still a text field, as on the Web).
 protocol AWCFieldAXState: AnyObject { var awcInvalid: Bool { get set }; var awcRole: NSAccessibility.Role { get set }; var awcAXOutset: CGSize { get set } }
-/// AXPosition / AXSize grown by `outset` on every side (md-otp-field: the cell box, which is Chrome's input box), or nil.
+/// AXPosition / AXSize grown by `outset` on every side (awc-otp-field: the cell box, which is Chrome's input box), or nil.
 func awcFieldAXFrame(_ attribute: NSAccessibility.Attribute, _ outset: CGSize, _ base: (NSAccessibility.Attribute) -> Any?) -> Any? {
     guard outset != .zero else { return nil }
     if attribute == .position, let p = (base(.position) as? NSValue)?.pointValue { return NSValue(point: NSPoint(x: p.x - outset.width, y: p.y - outset.height)) }
@@ -494,7 +494,7 @@ struct AWCFieldTextInput: NSViewRepresentable {
             case #selector(NSResponder.insertBacktab(_:)):
                 return parent.events.command("Shift+Tab", composing) || (!composing && MainActor.assumeIsolated { AWCDocumentTabOrder.move(from: control, backward: true) || AWCDocumentTabOrder.movePrevious(from: control) })
             // Chrome moves the caret of an input to its start / end on Home / End; the AppKit text system only scrolls.
-            // (A composite that takes navigation keys, md-number-field, sees Home / End first: the composite sees Home / End first, the caret moves only when it does not take the key.)
+            // (A composite that takes navigation keys, awc-number-field, sees Home / End first: the composite sees Home / End first, the caret moves only when it does not take the key.)
             case #selector(NSResponder.scrollToBeginningOfDocument(_:)):
                 if parent.config.navigationKeys, parent.events.command("Home", composing) { return true }
                 textView.moveToBeginningOfDocument(nil); return true
@@ -670,7 +670,7 @@ final class AWCFieldUITextField: UITextField, AWCKeyView {
     var awcAcceptsFirstResponder: Bool { isEnabled }
     var awcCanBecomeKeyView: Bool { isEnabled && !isHidden && alpha > 0 }
     func awcBecomeKeyView() -> Bool { becomeFirstResponder() }
-    /// Report arrows / Home / End to the composite (md-number-field) before the text system moves the caret.
+    /// Report arrows / Home / End to the composite (awc-number-field) before the text system moves the caret.
     var navigationKeys = false
     private static let navigation: [(String, String)] = [(UIKeyCommand.inputUpArrow, "ArrowUp"), (UIKeyCommand.inputDownArrow, "ArrowDown")]
     override var keyCommands: [UIKeyCommand]? {
@@ -696,7 +696,7 @@ final class AWCFieldUITextField: UITextField, AWCKeyView {
         if onCommand(back ? "Shift+Tab" : "Tab") { return }
         if let window { AWCKeyViewLoop.select(from: self, in: window, backward: back) }
     }
-    /// md-otp-field: Backspace / Delete / ←→ / Home / End go to the group (the hardware key or the software keyboard's delete).
+    /// awc-otp-field: Backspace / Delete / ←→ / Home / End go to the group (the hardware key or the software keyboard's delete).
     var editingKeys = false
     /// Backspace ("\u{8}") is a key command too: a hardware Backspace in an empty cell reaches no deleteBackward.
     private static let editing: [(String, String)] = [("\u{8}", "Backspace"), (UIKeyCommand.inputDelete, "Delete"), (UIKeyCommand.inputLeftArrow, "ArrowLeft"), (UIKeyCommand.inputRightArrow, "ArrowRight")]
@@ -726,7 +726,7 @@ final class AWCFieldUITextField: UITextField, AWCKeyView {
     /// A read-only input reports Space / printable characters (`readOnlyKeys`).
     var readOnlyKeys = false, editable = true
     override func deleteBackward() { if editingKeys, onCommand("Backspace") { return }; super.deleteBackward() }
-    /// Home / End reach the text input before key commands: they are taken here (md-number-field, md-otp-field).
+    /// Home / End reach the text input before key commands: they are taken here (awc-number-field, awc-otp-field).
     private var takenPresses: Set<UIKeyboardHIDUsage> = []
     override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
         if let key = presses.first?.key, navigationKeys || editingKeys, [.keyboardHome, .keyboardEnd].contains(key.keyCode),

@@ -145,7 +145,7 @@ kycColor / kycDot            riskProfileColor      riskToleranceColor
 strategyColor                mandateColor          segmentColor
 allocationColor / allocationDot                    driftColor(drift): MdColor
 goalColor / goalDot          priorityColor         proposalColor
-stepState                    // ProposalStep.state → md-step's own four values
+stepState                    // ProposalStep.state → awc-step's own four values
 orderColor / orderDot        orderSideColor        // deliberately NOT green/red
 plColor(value, deadBand?)    plIcon(value, deadBand?)
 assetClassColor              ASSET_CLASS_ORDER     ASSET_CLASS_PALETTE
@@ -165,7 +165,7 @@ TABLES.activity
 ```
 
 Each is `{ columns, minWidth }` — the `column-template` and `min-width` props of
-`md-table`. **`md-table-container` WRAPS `md-table`**; the toolbar goes in the
+`awc-table`. **`awc-table-container` WRAPS `awc-table`**; the toolbar goes in the
 container's `top` slot and the pagination in its `bottom` slot, never inside the
 table (§7.1).
 
@@ -175,7 +175,7 @@ table (§7.1).
 route.overview()  route.holdings()  route.household(id)
 route.proposals() route.trade()     route.planning()
 
-withBase(path)          // for a raw href on an md-* element
+withBase(path)          // for a raw href on an awc-* element
 DESTINATIONS            // the five top-level destinations — the shell owns these
 destinationFor(path)    destinationIndex(path)    crumbsFor(path, household?)
 ```
@@ -194,7 +194,7 @@ A trail of one is dropped by the shell, so `/holdings/` and `/` both behave.
   subtitle={string}          // optional
   crumbs={CrumbSpec[]}       // optional; from crumbsFor()
   aside={ReactNode}          // chips beside the heading
-  actions={ReactNode}        // md-button / md-icon-button, inside an md-toolbar
+  actions={ReactNode}        // awc-button / awc-icon-button, inside an awc-toolbar
 >
   …the screen…
 </Screen>
@@ -208,9 +208,9 @@ toolbar and the dock. **Do not render navigation yourself.** The five
 destinations, the FAB and the active indicator all live in `Shell.tsx`, and a
 second navigation surface would give the page two current destinations.
 
-`actions` lands inside an `md-toolbar`, which is ONE tab stop with arrow-key
-movement between the controls. `md-button` and `md-icon-button` join that roving
-group; `md-text-field` and `md-select` keep their own tab stop. Emphasise at most
+`actions` lands inside an `awc-toolbar`, which is ONE tab stop with arrow-key
+movement between the controls. `awc-button` and `awc-icon-button` join that roving
+group; `awc-text-field` and `awc-select` keep their own tab stop. Emphasise at most
 one — the rail's FAB is already the screen's loudest control.
 
 ## Formatting and display — `components/bits.tsx`
@@ -241,20 +241,20 @@ because colour alone is not an accessible carrier of state.
 Meters: `RatioMeter` `FundedMeter` `DriftMeter`.
 
 **Never** call `Intl`, `toFixed`, or `toLocaleString` in a screen. **Never**
-hardcode a chip `color`. **Never** put a bare `md-badge` anywhere but on a host
+hardcode a chip `color`. **Never** put a bare `awc-badge` anywhere but on a host
 inside a `.badge-anchor` wrapper — it anchors absolutely and gets clipped.
 
 ## Custom elements — `components/elements.tsx`
 
 Charts must go through the wrappers: `<BarChart>` `<LineChart>` `<AreaChart>`
 `<PieChart>` `<Sparkline>`. Their `series` / `data` / `valueFormatter` props have
-no attribute form, so emitting `md-line-chart` yourself renders an empty plot.
+no attribute form, so emitting `awc-line-chart` yourself renders an empty plot.
 
 `useElementProps(props, deps)` assigns object props to any other element.
 `useCustomEvent(ref, 'mdSortChange', fn)` attaches an `md*` listener.
 `useDomEvent(ref, 'click', fn, capture?)` is for the native event.
 
-Every `md-*` tag a screen uses must appear in `src/types/custom-elements.d.ts`,
+Every `awc-*` tag a screen uses must appear in `src/types/custom-elements.d.ts`,
 and must appear in §6 of `main-llm.md` — if it is not in §6 it does not exist.
 **Read the component's `readme.md` before writing its markup.**
 
@@ -263,9 +263,9 @@ and must appear in §6 of `main-llm.md` — if it is not in §6 it does not exis
 - **No component inside a native `<button>` or `<a>`.** Use the component's own
   `href` / `type` props. `<Drill>` is a real `<a>` and is the only anchor a
   screen should write.
-- **No dialog opened from inside a dialog.** A multi-step flow is `md-stepper`
-  inside ONE `md-dialog` — that is exactly what the proposals screen needs.
-- **`md-tabs` is not app navigation.** It switches sibling views of the same
+- **No dialog opened from inside a dialog.** A multi-step flow is `awc-stepper`
+  inside ONE `awc-dialog` — that is exactly what the proposals screen needs.
+- **`awc-tabs` is not app navigation.** It switches sibling views of the same
   data inside one screen (holdings ↔ instruments is legitimate). Destinations
   are the rail and the bar, and the shell already owns them.
 
@@ -275,7 +275,7 @@ and must appear in §6 of `main-llm.md` — if it is not in §6 it does not exis
 
 **Five destinations, six routes.** `/households/<id>/` is a drill, not a
 destination: there is no `/households/` index to link to, and
-`md-navigation-bar` is specified for 3–5 items. The rail (3–7) and the bar
+`awc-navigation-bar` is specified for 3–5 items. The rail (3–7) and the bar
 render the same array from the kit, so the two navigation surfaces cannot
 disagree about what the app contains. On a household screen the rail marks
 **Overview**, because the book of households is the overview.
@@ -292,7 +292,7 @@ are links. Routing is driven from the native `click` rather than `mdTabChange`,
 because the anchor is what navigates and because `mdTabChange` does not fire when
 you re-activate the destination you are already on.
 
-**The navigation bar's click is vetoed in the CAPTURE phase.** `md-navigation-tab`
+**The navigation bar's click is vetoed in the CAPTURE phase.** `awc-navigation-tab`
 reads `event.defaultPrevented` *before* it acts, and with `href` set it navigates
 by `window.location.assign()` — a full page load of an SPA. A bubbling listener
 would run after that was already decided.

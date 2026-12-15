@@ -1,7 +1,7 @@
 {
   "name": "@awc-ui/angular",
-  "version": "1.3.2",
-  "description": "Angular 20.3.31+ components for accessible Material Design 3 Web Components, with typed directives, forms, and Angular SSR support",
+  "version": "2.0.0",
+  "description": "Typed Angular 20.3.31+ directives for awc-* Web Components with Angular forms and SSR",
   "keywords": [
     "angular",
     "angular-component",

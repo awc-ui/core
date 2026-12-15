@@ -65,7 +65,7 @@ public sealed partial class MdTooltip : global::Awc.Blazor.Components.MdComponen
     /// <summary>
     /// Emits when the tooltip becomes visible. <c>bubbles:false</c> + <c>composed:false</c> keep it
     /// from crossing the shadow boundary and retargeting onto an embedding host (the repo's
-    /// documented composed-event-leak class — see md-date-picker's swallow guards).
+    /// documented composed-event-leak class — see awc-date-picker's swallow guards).
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Microsoft.AspNetCore.Components.EventCallback OnMdOpen { get; set; }
 
@@ -85,7 +85,7 @@ public sealed partial class MdTooltip : global::Awc.Blazor.Components.MdComponen
     public global::System.Threading.Tasks.Task ShowAsync(global::System.Threading.CancellationToken cancellationToken = default) =>
         CallVoidMethodAsync("show", NoMethodArgs, cancellationToken);
 
-    internal override string InteractiveOnlyTag => "md-tooltip";
+    internal override string InteractiveOnlyTag => "awc-tooltip";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {
@@ -134,7 +134,7 @@ public sealed partial class MdTooltip : global::Awc.Blazor.Components.MdComponen
     };
 }
 
-/// <summary>The values Core accepts for the property <c>position</c> of <c>md-tooltip</c>.</summary>
+/// <summary>The values Core accepts for the property <c>position</c> of <c>awc-tooltip</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -177,7 +177,7 @@ public enum MdTooltipPosition
     TopStart,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-tooltip</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-tooltip</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

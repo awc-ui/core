@@ -16,32 +16,32 @@ const puppeteer = createRequire(new URL('../apps/test-html/package.json', import
 const components = ['switch', 'checkbox', 'radio', 'button', 'icon-button', 'card', 'text-field', 'multi-select', 'skeleton',
   'date-picker', 'select', 'select-option', 'autocomplete'];
 const direct = (await build({ stdin: {
-  contents: components.map(name => `import '@awc-ui/core/components/md-${name}';`).join('\n'),
+  contents: components.map(name => `import '@awc-ui/core/components/awc-${name}';`).join('\n'),
   resolveDir: resolve(root, 'apps/example-sveltekit'),
 }, bundle:true, write:false, format:'iife', platform:'browser' })).outputFiles[0].text;
 
 function fixture(selected) {
   const checked = selected ? 'true' : 'false';
-  return `<md-switch id="sw" selected="${checked}" icons></md-switch>
-    <md-checkbox id="cb" checked="${checked}">Check</md-checkbox>
-    <md-radio id="radio" checked="${checked}">Radio</md-radio>
-    <md-button id="button" toggle selected="${checked}">Button</md-button>
-    <md-icon-button id="icon" toggle selected="${checked}" icon="star"></md-icon-button>
-    <md-card id="card" variant="${selected ? 'elevated' : 'outlined'}" class="consumer md-card--consumer" style="font-family:&quot;A&amp;B&quot;; --text:&quot;&lt;quoted&gt;&quot;;">Card</md-card>
-    <md-card id="same-variant" variant="elevated" class="old">Card</md-card>
-    <md-text-field id="field" label="Name" value="server" disabled="false" focus-border-width="1" style="color:blue"></md-text-field>
-    <md-skeleton id="skeleton" width="23px" animation="none" style="color:purple"></md-skeleton>
-    <md-skeleton id="style-override" width="23px" animation="none"></md-skeleton>
-    <md-skeleton id="consumer-style" animation="none" style="--_w:61px;color:red"></md-skeleton>
-    <md-switch id="face" selected name="choice" disabled="false"></md-switch>
-    <md-switch id="override" selected="${checked}" class="consumer md-switch--consumer" role="button" aria-checked="mixed"></md-switch>
-    <md-switch id="client-override" selected="${checked}"></md-switch>
-    <md-switch id="optional" required="${checked}" disabled="${checked}"></md-switch>
-    <md-switch id="missing" selected="${checked}"></md-switch>
-    <md-switch id="malformed" selected="${checked}"></md-switch>
-    <md-date-picker id="picker" label="Date" value="2026-06-08"></md-date-picker>
-    <md-select id="select" label="Color"><md-select-option value="red">Red</md-select-option></md-select>
-    <md-autocomplete id="autocomplete" label="Search" clearable></md-autocomplete>`;
+  return `<awc-switch id="sw" selected="${checked}" icons></awc-switch>
+    <awc-checkbox id="cb" checked="${checked}">Check</awc-checkbox>
+    <awc-radio id="radio" checked="${checked}">Radio</awc-radio>
+    <awc-button id="button" toggle selected="${checked}">Button</awc-button>
+    <awc-icon-button id="icon" toggle selected="${checked}" icon="star"></awc-icon-button>
+    <awc-card id="card" variant="${selected ? 'elevated' : 'outlined'}" class="consumer md-card--consumer" style="font-family:&quot;A&amp;B&quot;; --text:&quot;&lt;quoted&gt;&quot;;">Card</awc-card>
+    <awc-card id="same-variant" variant="elevated" class="old">Card</awc-card>
+    <awc-text-field id="field" label="Name" value="server" disabled="false" focus-border-width="1" style="color:blue"></awc-text-field>
+    <awc-skeleton id="skeleton" width="23px" animation="none" style="color:purple"></awc-skeleton>
+    <awc-skeleton id="style-override" width="23px" animation="none"></awc-skeleton>
+    <awc-skeleton id="consumer-style" animation="none" style="--_w:61px;color:red"></awc-skeleton>
+    <awc-switch id="face" selected name="choice" disabled="false"></awc-switch>
+    <awc-switch id="override" selected="${checked}" class="consumer md-switch--consumer" role="button" aria-checked="mixed"></awc-switch>
+    <awc-switch id="client-override" selected="${checked}"></awc-switch>
+    <awc-switch id="optional" required="${checked}" disabled="${checked}"></awc-switch>
+    <awc-switch id="missing" selected="${checked}"></awc-switch>
+    <awc-switch id="malformed" selected="${checked}"></awc-switch>
+    <awc-date-picker id="picker" label="Date" value="2026-06-08"></awc-date-picker>
+    <awc-select id="select" label="Color"><awc-select-option value="red">Red</awc-select-option></awc-select>
+    <awc-autocomplete id="autocomplete" label="Search" clearable></awc-autocomplete>`;
 }
 
 // Keep references from the server response. A successful on-client re-creation
@@ -75,7 +75,7 @@ async function assertNestedState(page, runtime, phase) {
   for (const {tag, classes, parentClass, parentScope, adopted} of Object.values(observed)) {
     const context = `${runtime} ${phase} ${parentClass ?? tag}: ${classes.join(' ')}`;
     assert(adopted, context);
-    const stable = [tag, 'hydrated', `sc-${tag}`, parentScope, parentClass].filter(Boolean);
+    const stable = [tag.replace(/^awc-/, 'md-'), 'hydrated', `sc-${tag}`, parentScope, parentClass].filter(Boolean);
     for (const token of stable) assert(classes.includes(token), `${context} missing ${token}`);
   }
   for (const [field, floating] of [[observed.date, !changed], [observed.color, changed]]) {
@@ -220,7 +220,7 @@ try {
     assert.match(state.hosts.find(host => host.id === 'override').classes, /md-switch--consumer/);
     for (const id of ['card','same-variant']) {
       const classes=state.hosts.find(host => host.id === id).classes.split(' ');
-      assert.ok(classes.includes('new-theme') && classes.includes('md-card') && classes.includes('sc-md-card'));
+      assert.ok(classes.includes('new-theme') && classes.includes('md-card') && classes.includes('sc-awc-card'));
       assert.equal(classes.includes('old'),false);
     }
     assert.match(state.hosts.find(host => host.id === 'same-variant').classes,/md-card--elevated/);
@@ -272,11 +272,11 @@ try {
     const page = await browser.newPage();
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
     await page.evaluate(() => {
-      const connected = document.createElement('md-multi-select');
+      const connected = document.createElement('awc-multi-select');
       connected.id = 'connected'; connected.value = []; document.body.append(connected);
-      window.detached = document.createElement('md-multi-select');
+      window.detached = document.createElement('awc-multi-select');
       detached.id = 'detached'; detached.value = ['before-upgrade'];
-      window.detachedField = document.createElement('md-text-field');
+      window.detachedField = document.createElement('awc-text-field');
       detachedField.id = 'detached-field'; detachedField.setAttribute('value','attribute');
       Object.defineProperty(detachedField, 'value', { value: 'own-before', configurable: true, writable: true });
     });

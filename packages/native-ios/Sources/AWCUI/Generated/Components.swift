@@ -70,7 +70,7 @@ public struct AWCAccordion: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-accordion", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-accordion", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCAccordionItemRegionRole: String, CaseIterable, Sendable {
@@ -119,7 +119,7 @@ public struct AWCAccordionItem: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-accordion-item", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-accordion-item", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCAppBarVariant: String, CaseIterable, Sendable {
@@ -176,7 +176,7 @@ public struct AWCAppBar: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-app-bar", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-app-bar", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCAreaChartCurve: String, CaseIterable, Sendable {
@@ -298,7 +298,7 @@ public struct AWCAreaChart: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-area-chart", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-area-chart", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCAutocompleteVariant: String, CaseIterable, Sendable {
@@ -423,7 +423,7 @@ public struct AWCAutocomplete: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-autocomplete", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-autocomplete", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCAvatarLoading: String, CaseIterable, Sendable {
@@ -477,7 +477,7 @@ public struct AWCAvatar: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-avatar", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-avatar", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCBadgeVariant: String, CaseIterable, Sendable {
@@ -520,7 +520,7 @@ public struct AWCBadge: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-badge", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-badge", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCBarChartZoom: String, CaseIterable, Sendable {
@@ -624,7 +624,7 @@ public struct AWCBarChart: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-bar-chart", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-bar-chart", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCBottomSheetVariant: String, CaseIterable, Sendable {
@@ -688,7 +688,7 @@ public struct AWCBottomSheet: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-bottom-sheet", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-bottom-sheet", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCBreadcrumbItemProperties {
@@ -729,7 +729,7 @@ public struct AWCBreadcrumbItem: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-breadcrumb-item", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-breadcrumb-item", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCBreadcrumbsProperties {
@@ -764,7 +764,7 @@ public struct AWCBreadcrumbs: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-breadcrumbs", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-breadcrumbs", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCButtonType: String, CaseIterable, Sendable {
@@ -860,7 +860,7 @@ public struct AWCButton: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-button", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-button", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCButtonGroupVariant: String, CaseIterable, Sendable {
@@ -918,7 +918,7 @@ public struct AWCButtonGroup: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-button-group", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-button-group", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCCardVariant: String, CaseIterable, Sendable {
@@ -963,7 +963,7 @@ public struct AWCCard: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-card", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-card", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCChartSeriesProperties {
@@ -1032,7 +1032,7 @@ public struct AWCChartSeries: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-chart-series", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-chart-series", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCCheckboxProperties {
@@ -1077,7 +1077,7 @@ public struct AWCCheckbox: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-checkbox", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-checkbox", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCChipVariant: String, CaseIterable, Sendable {
@@ -1145,7 +1145,7 @@ public struct AWCChip: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-chip", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-chip", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCColorPickerProperties {
@@ -1194,7 +1194,7 @@ public struct AWCColorPicker: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-color-picker", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-color-picker", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCDatePickerVariant: String, CaseIterable, Sendable {
@@ -1318,7 +1318,7 @@ public struct AWCDatePicker: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-date-picker", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-date-picker", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCDialogProperties {
@@ -1363,7 +1363,7 @@ public struct AWCDialog: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-dialog", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-dialog", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCDividerProperties {
@@ -1392,7 +1392,7 @@ public struct AWCDivider: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-divider", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-divider", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCFabVariant: String, CaseIterable, Sendable {
@@ -1449,7 +1449,7 @@ public struct AWCFab: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-fab", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-fab", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCFabMenuVariant: String, CaseIterable, Sendable {
@@ -1496,7 +1496,7 @@ public struct AWCFabMenu: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-fab-menu", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-fab-menu", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCFabMenuItemProperties {
@@ -1529,7 +1529,7 @@ public struct AWCFabMenuItem: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-fab-menu-item", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-fab-menu-item", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCIconButtonVariant: String, CaseIterable, Sendable {
@@ -1614,7 +1614,7 @@ public struct AWCIconButton: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-icon-button", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-icon-button", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCLineChartCurve: String, CaseIterable, Sendable {
@@ -1740,7 +1740,7 @@ public struct AWCLineChart: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-line-chart", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-line-chart", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCListProperties {
@@ -1777,7 +1777,7 @@ public struct AWCList: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-list", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-list", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCListItemSelectionMode: String, CaseIterable, Sendable {
@@ -1865,7 +1865,7 @@ public struct AWCListItem: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-list-item", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-list-item", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCLoadingIndicatorVariant: String, CaseIterable, Sendable {
@@ -1897,7 +1897,7 @@ public struct AWCLoadingIndicator: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-loading-indicator", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-loading-indicator", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCMenuPlacement: String, CaseIterable, Sendable {
@@ -1968,7 +1968,7 @@ public struct AWCMenu: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-menu", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-menu", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCMenuItemType: String, CaseIterable, Sendable {
@@ -2035,7 +2035,7 @@ public struct AWCMenuItem: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-menu-item", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-menu-item", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCMenuItemGroupProperties {
@@ -2060,7 +2060,7 @@ public struct AWCMenuItemGroup: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-menu-item-group", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-menu-item-group", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCMeterVariant: String, CaseIterable, Sendable {
@@ -2114,7 +2114,7 @@ public struct AWCMeter: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-meter", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-meter", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCMultiSelectVariant: String, CaseIterable, Sendable {
@@ -2265,7 +2265,7 @@ public struct AWCMultiSelect: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-multi-select", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-multi-select", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCNavigationBarProperties {
@@ -2294,7 +2294,7 @@ public struct AWCNavigationBar: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-navigation-bar", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-navigation-bar", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCNavigationRailVariant: String, CaseIterable, Sendable {
@@ -2367,7 +2367,7 @@ public struct AWCNavigationRail: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-navigation-rail", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-navigation-rail", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCNavigationRailTabLabelVisibility: String, CaseIterable, Sendable {
@@ -2418,7 +2418,7 @@ public struct AWCNavigationRailTab: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-navigation-rail-tab", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-navigation-rail-tab", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCNavigationTabProperties {
@@ -2465,7 +2465,7 @@ public struct AWCNavigationTab: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-navigation-tab", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-navigation-tab", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCNumberFieldVariant: String, CaseIterable, Sendable {
@@ -2551,7 +2551,7 @@ public struct AWCNumberField: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-number-field", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-number-field", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCOrganizationChartSelectionMode: String, CaseIterable, Sendable {
@@ -2601,7 +2601,7 @@ public struct AWCOrganizationChart: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-organization-chart", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-organization-chart", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCOtpFieldValidationType: String, CaseIterable, Sendable {
@@ -2676,7 +2676,7 @@ public struct AWCOtpField: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-otp-field", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-otp-field", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCPieChartLabelMode: String, CaseIterable, Sendable {
@@ -2775,7 +2775,7 @@ public struct AWCPieChart: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-pie-chart", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-pie-chart", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCPieSliceProperties {
@@ -2812,7 +2812,7 @@ public struct AWCPieSlice: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-pie-slice", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-pie-slice", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCProgressIndicatorVariant: String, CaseIterable, Sendable {
@@ -2866,7 +2866,7 @@ public struct AWCProgressIndicator: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-progress-indicator", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-progress-indicator", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCRadioProperties {
@@ -2903,7 +2903,7 @@ public struct AWCRadio: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-radio", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-radio", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCRatingSize: String, CaseIterable, Sendable {
@@ -2971,7 +2971,7 @@ public struct AWCRating: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-rating", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-rating", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCRippleProperties {
@@ -2994,7 +2994,7 @@ public struct AWCRipple: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-ripple", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-ripple", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCSearchVariant: String, CaseIterable, Sendable {
@@ -3096,7 +3096,7 @@ public struct AWCSearch: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-search", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-search", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCSegmentedButtonProperties {
@@ -3145,7 +3145,7 @@ public struct AWCSegmentedButton: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-segmented-button", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-segmented-button", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCSegmentedButtonSetProperties {
@@ -3172,7 +3172,7 @@ public struct AWCSegmentedButtonSet: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-segmented-button-set", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-segmented-button-set", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCSelectVariant: String, CaseIterable, Sendable {
@@ -3279,7 +3279,7 @@ public struct AWCSelect: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-select", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-select", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCSelectOptionProperties {
@@ -3314,7 +3314,7 @@ public struct AWCSelectOption: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-select-option", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-select-option", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCSideSheetVariant: String, CaseIterable, Sendable {
@@ -3369,7 +3369,7 @@ public struct AWCSideSheet: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-side-sheet", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-side-sheet", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCSkeletonVariant: String, CaseIterable, Sendable {
@@ -3423,7 +3423,7 @@ public struct AWCSkeleton: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-skeleton", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-skeleton", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCSliderVariant: String, CaseIterable, Sendable {
@@ -3520,7 +3520,7 @@ public struct AWCSlider: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-slider", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-slider", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCSnackbarPosition: String, CaseIterable, Sendable {
@@ -3580,7 +3580,7 @@ public struct AWCSnackbar: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-snackbar", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-snackbar", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCSparklineVariant: String, CaseIterable, Sendable {
@@ -3648,7 +3648,7 @@ public struct AWCSparkline: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-sparkline", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-sparkline", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCSparklinePointProperties {
@@ -3673,7 +3673,7 @@ public struct AWCSparklinePoint: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-sparkline-point", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-sparkline-point", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCSplitButtonVariant: String, CaseIterable, Sendable {
@@ -3747,7 +3747,7 @@ public struct AWCSplitButton: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-split-button", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-split-button", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCStatusDotShape: String, CaseIterable, Sendable {
@@ -3787,7 +3787,7 @@ public struct AWCStatusDot: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-status-dot", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-status-dot", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCStepProperties {
@@ -3840,7 +3840,7 @@ public struct AWCStep: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-step", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-step", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCStepperOrientation: String, CaseIterable, Sendable {
@@ -3927,7 +3927,7 @@ public struct AWCStepper: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-stepper", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-stepper", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCSubMenuItemProperties {
@@ -3966,7 +3966,7 @@ public struct AWCSubMenuItem: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-sub-menu-item", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-sub-menu-item", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCSwitchProperties {
@@ -4011,7 +4011,7 @@ public struct AWCSwitch: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-switch", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-switch", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCTabVariant: String, CaseIterable, Sendable {
@@ -4055,7 +4055,7 @@ public struct AWCTab: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-tab", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-tab", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCTabPanelProperties {
@@ -4078,7 +4078,7 @@ public struct AWCTabPanel: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-tab-panel", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-tab-panel", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCTabPanelsSizing: String, CaseIterable, Sendable {
@@ -4108,7 +4108,7 @@ public struct AWCTabPanels: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-tab-panels", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-tab-panels", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCTableScrollbar: String, CaseIterable, Sendable {
@@ -4209,7 +4209,7 @@ public struct AWCTable: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCTableBodyProperties {
@@ -4232,7 +4232,7 @@ public struct AWCTableBody: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table-body", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table-body", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCTableCellAlign: String, CaseIterable, Sendable {
@@ -4311,7 +4311,7 @@ public struct AWCTableCell: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table-cell", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table-cell", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCTableContainerVariant: String, CaseIterable, Sendable {
@@ -4359,7 +4359,7 @@ public struct AWCTableContainer: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table-container", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table-container", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCTableExpandToggleProperties {
@@ -4384,7 +4384,7 @@ public struct AWCTableExpandToggle: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table-expand-toggle", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table-expand-toggle", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCTableFootProperties {
@@ -4407,7 +4407,7 @@ public struct AWCTableFoot: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table-foot", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table-foot", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCTableHeadProperties {
@@ -4430,7 +4430,7 @@ public struct AWCTableHead: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table-head", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table-head", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCTablePaginationProperties {
@@ -4481,7 +4481,7 @@ public struct AWCTablePagination: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table-pagination", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table-pagination", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCTableRowRowgroup: String, CaseIterable, Sendable {
@@ -4526,7 +4526,7 @@ public struct AWCTableRow: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table-row", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table-row", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCTableSortLabelDefaultOrder: String, CaseIterable, Sendable {
@@ -4590,7 +4590,7 @@ public struct AWCTableSortLabel: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table-sort-label", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table-sort-label", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCTableToolbarProperties {
@@ -4625,7 +4625,7 @@ public struct AWCTableToolbar: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-table-toolbar", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-table-toolbar", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCTabsVariant: String, CaseIterable, Sendable {
@@ -4668,7 +4668,7 @@ public struct AWCTabs: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-tabs", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-tabs", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCTextFieldVariant: String, CaseIterable, Sendable {
@@ -4806,7 +4806,7 @@ public struct AWCTextField: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-text-field", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-text-field", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCTimePickerProperties {
@@ -4901,7 +4901,7 @@ public struct AWCTimePicker: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-time-picker", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-time-picker", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCToolbarVariant: String, CaseIterable, Sendable {
@@ -4965,7 +4965,7 @@ public struct AWCToolbar: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-toolbar", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-toolbar", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public enum AWCTooltipVariant: String, CaseIterable, Sendable {
@@ -5017,7 +5017,7 @@ public struct AWCTooltip: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-tooltip", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-tooltip", properties: properties.values, children: children, onEvent: onEvent) }
 }
 
 public struct AWCTransferListProperties {
@@ -5084,5 +5084,5 @@ public struct AWCTransferList: View {
         self.children = children
         self.onEvent = onEvent
     }
-    public var body: some View { AWCNativeView(tag: "md-transfer-list", properties: properties.values, children: children, onEvent: onEvent) }
+    public var body: some View { AWCNativeView(tag: "awc-transfer-list", properties: properties.values, children: children, onEvent: onEvent) }
 }

@@ -3,7 +3,7 @@ import { engines, scenario } from './scenario.mjs';
 
 const path = '/md-dialog-preview';
 const root = (page, id = 'first-dialog') => page.getByTestId(id);
-const dialog = (page, id) => root(page, id).locator('awc-shell > md-dialog');
+const dialog = (page, id) => root(page, id).locator('awc-shell > awc-dialog');
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 const model = (page, id, value) => expect(page.getByTestId(id)).toHaveText(JSON.stringify(value));
 const attached = (page, id) => expect(root(page, id).locator('awc-shell')).toHaveAttribute('data-awc-ready', /\battached\b/);
@@ -183,7 +183,7 @@ scenario('Experimental MdDialog keeps the host through exit and can be reopened 
   } finally { await page.close(); }
 });
 
-for (const missing of ['md-dialog', 'md-button']) {
+for (const missing of ['awc-dialog', 'awc-button']) {
   scenario(`Experimental MdDialog recovers after a failed ${missing} module`, engines,
     async ({ browser }, testInfo) => {
       testInfo.setTimeout(60_000);

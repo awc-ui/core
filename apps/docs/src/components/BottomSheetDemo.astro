@@ -1,7 +1,7 @@
 ---
 // BottomSheetDemo.astro
 //
-// Multi-section live demo for `md-bottom-sheet`. Mirrors the
+// Multi-section live demo for `awc-bottom-sheet`. Mirrors the
 // architecture of `DialogDemo.astro`:
 //
 //   1. Each section's markup goes through `<ComponentDemo set:html>`,
@@ -18,7 +18,7 @@
 //      `will-change` via page-in animations, which would trap the
 //      `position: fixed` container inside that box and let the side-nav
 //      paint over it. We portal every
-//      `md-bottom-sheet[data-bottom-sheet-instance]` to <body> on first
+//      `awc-bottom-sheet[data-bottom-sheet-instance]` to <body> on first
 //      run, exactly like DialogDemo does for dialogs.
 
 import ComponentDemo from "./ComponentDemo.astro";
@@ -46,112 +46,112 @@ interface Section {
 //   4. Persistent          — `scrim-dismissible="false"` forces an explicit choice
 //   5. Custom headline     — rich `slot="headline"` with avatar + multi-line title
 
-const standardCodeHtml = `<md-button id="open-share" variant="filled" icon="share">Share</md-button>
-<md-bottom-sheet id="share-sheet" headline="Share">
-  <md-list>
-    <md-list-item>
+const standardCodeHtml = `<awc-button id="open-share" variant="filled" icon="share">Share</awc-button>
+<awc-bottom-sheet id="share-sheet" headline="Share">
+  <awc-list>
+    <awc-list-item>
       <span slot="leading-icon" class="material-symbols-outlined">link</span>
       Copy link
-    </md-list-item>
-    <md-list-item>
+    </awc-list-item>
+    <awc-list-item>
       <span slot="leading-icon" class="material-symbols-outlined">mail</span>
       Email
-    </md-list-item>
-    <md-list-item>
+    </awc-list-item>
+    <awc-list-item>
       <span slot="leading-icon" class="material-symbols-outlined">chat</span>
       Message
-    </md-list-item>
-  </md-list>
-</md-bottom-sheet>
+    </awc-list-item>
+  </awc-list>
+</awc-bottom-sheet>
 
-<md-button id="open-edit" variant="filled" icon="edit">Edit profile</md-button>
-<md-bottom-sheet id="edit-sheet" headline="Edit profile">
-  <md-text-field variant="outlined" label="Display name" value="AWC Dev"></md-text-field>
-  <md-text-field variant="outlined" label="Bio" multiline="auto-grow" value="Building MD3 components in the open."></md-text-field>
-  <md-button slot="actions" variant="text">Cancel</md-button>
-  <md-button slot="actions" variant="filled">Save</md-button>
-</md-bottom-sheet>
+<awc-button id="open-edit" variant="filled" icon="edit">Edit profile</awc-button>
+<awc-bottom-sheet id="edit-sheet" headline="Edit profile">
+  <awc-text-field variant="outlined" label="Display name" value="AWC Dev"></awc-text-field>
+  <awc-text-field variant="outlined" label="Bio" multiline="auto-grow" value="Building MD3 components in the open."></awc-text-field>
+  <awc-button slot="actions" variant="text">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled">Save</awc-button>
+</awc-bottom-sheet>
 
-<md-button id="open-form" variant="filled" icon="add">New task</md-button>
-<md-bottom-sheet id="form-sheet" headline="New task" show-drag-handle="false">
-  <md-text-field variant="outlined" label="Title" required></md-text-field>
-  <md-text-field variant="outlined" label="Notes" multiline="auto-grow"></md-text-field>
-  <md-button slot="actions" variant="text">Cancel</md-button>
-  <md-button slot="actions" variant="filled">Add task</md-button>
-</md-bottom-sheet>
+<awc-button id="open-form" variant="filled" icon="add">New task</awc-button>
+<awc-bottom-sheet id="form-sheet" headline="New task" show-drag-handle="false">
+  <awc-text-field variant="outlined" label="Title" required></awc-text-field>
+  <awc-text-field variant="outlined" label="Notes" multiline="auto-grow"></awc-text-field>
+  <awc-button slot="actions" variant="text">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled">Add task</awc-button>
+</awc-bottom-sheet>
 
-<md-button id="open-confirm" variant="filled" icon="warning">Persistent</md-button>
-<md-bottom-sheet id="confirm-sheet" headline="Apply changes?" scrim-dismissible="false">
+<awc-button id="open-confirm" variant="filled" icon="warning">Persistent</awc-button>
+<awc-bottom-sheet id="confirm-sheet" headline="Apply changes?" scrim-dismissible="false">
   <p>Saving will overwrite the existing draft. The scrim is non-dismissible — pick an explicit action.</p>
-  <md-button slot="actions" variant="text">Discard</md-button>
-  <md-button slot="actions" variant="filled">Save</md-button>
-</md-bottom-sheet>
+  <awc-button slot="actions" variant="text">Discard</awc-button>
+  <awc-button slot="actions" variant="filled">Save</awc-button>
+</awc-bottom-sheet>
 
-<md-button id="open-rich" variant="filled" icon="account_circle">Custom headline</md-button>
-<md-bottom-sheet id="rich-sheet">
+<awc-button id="open-rich" variant="filled" icon="account_circle">Custom headline</awc-button>
+<awc-bottom-sheet id="rich-sheet">
   <div slot="headline">
     <span>AWC Dev shared a file</span>
     <span>design-tokens-v2.fig · 2 MB</span>
   </div>
-  <md-list>
-    <md-list-item><span slot="leading-icon" class="material-symbols-outlined">visibility</span>Preview</md-list-item>
-    <md-list-item><span slot="leading-icon" class="material-symbols-outlined">download</span>Download</md-list-item>
-  </md-list>
-  <md-button slot="actions" variant="filled">Open file</md-button>
-</md-bottom-sheet>`;
+  <awc-list>
+    <awc-list-item><span slot="leading-icon" class="material-symbols-outlined">visibility</span>Preview</awc-list-item>
+    <awc-list-item><span slot="leading-icon" class="material-symbols-outlined">download</span>Download</awc-list-item>
+  </awc-list>
+  <awc-button slot="actions" variant="filled">Open file</awc-button>
+</awc-bottom-sheet>`;
 
-const standardHtml = `<md-button data-bottom-sheet-open="demo-share-sheet" variant="filled" icon="share">Share</md-button>
-<md-button data-bottom-sheet-open="demo-edit-sheet" variant="filled" icon="edit">Edit profile</md-button>
-<md-button data-bottom-sheet-open="demo-form-sheet" variant="filled" icon="add">New task</md-button>
-<md-button data-bottom-sheet-open="demo-confirm-sheet" variant="filled" icon="warning">Persistent</md-button>
-<md-button data-bottom-sheet-open="demo-rich-sheet" variant="filled" icon="account_circle">Custom headline</md-button>
+const standardHtml = `<awc-button data-bottom-sheet-open="demo-share-sheet" variant="filled" icon="share">Share</awc-button>
+<awc-button data-bottom-sheet-open="demo-edit-sheet" variant="filled" icon="edit">Edit profile</awc-button>
+<awc-button data-bottom-sheet-open="demo-form-sheet" variant="filled" icon="add">New task</awc-button>
+<awc-button data-bottom-sheet-open="demo-confirm-sheet" variant="filled" icon="warning">Persistent</awc-button>
+<awc-button data-bottom-sheet-open="demo-rich-sheet" variant="filled" icon="account_circle">Custom headline</awc-button>
 
-<md-bottom-sheet id="demo-share-sheet" headline="Share" data-bottom-sheet-instance>
-  <md-list>
-    <md-list-item data-bottom-sheet-close="demo-share-sheet">
+<awc-bottom-sheet id="demo-share-sheet" headline="Share" data-bottom-sheet-instance>
+  <awc-list>
+    <awc-list-item data-bottom-sheet-close="demo-share-sheet">
       <span slot="leading-icon" class="material-symbols-outlined">link</span>
       Copy link
-    </md-list-item>
-    <md-list-item data-bottom-sheet-close="demo-share-sheet">
+    </awc-list-item>
+    <awc-list-item data-bottom-sheet-close="demo-share-sheet">
       <span slot="leading-icon" class="material-symbols-outlined">mail</span>
       Email
-    </md-list-item>
-    <md-list-item data-bottom-sheet-close="demo-share-sheet">
+    </awc-list-item>
+    <awc-list-item data-bottom-sheet-close="demo-share-sheet">
       <span slot="leading-icon" class="material-symbols-outlined">chat</span>
       Message
-    </md-list-item>
-    <md-list-item data-bottom-sheet-close="demo-share-sheet">
+    </awc-list-item>
+    <awc-list-item data-bottom-sheet-close="demo-share-sheet">
       <span slot="leading-icon" class="material-symbols-outlined">qr_code</span>
       QR code
-    </md-list-item>
-  </md-list>
-</md-bottom-sheet>
+    </awc-list-item>
+  </awc-list>
+</awc-bottom-sheet>
 
-<md-bottom-sheet id="demo-edit-sheet" headline="Edit profile" data-bottom-sheet-instance>
+<awc-bottom-sheet id="demo-edit-sheet" headline="Edit profile" data-bottom-sheet-instance>
   <div class="bottom-sheet-demo__form">
-    <md-text-field variant="outlined" label="Display name" value="AWC Dev"></md-text-field>
-    <md-text-field variant="outlined" label="Bio" multiline="auto-grow" value="Building MD3 components in the open."></md-text-field>
+    <awc-text-field variant="outlined" label="Display name" value="AWC Dev"></awc-text-field>
+    <awc-text-field variant="outlined" label="Bio" multiline="auto-grow" value="Building MD3 components in the open."></awc-text-field>
   </div>
-  <md-button slot="actions" variant="text" data-bottom-sheet-close="demo-edit-sheet">Cancel</md-button>
-  <md-button slot="actions" variant="filled" data-bottom-sheet-close="demo-edit-sheet">Save</md-button>
-</md-bottom-sheet>
+  <awc-button slot="actions" variant="text" data-bottom-sheet-close="demo-edit-sheet">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" data-bottom-sheet-close="demo-edit-sheet">Save</awc-button>
+</awc-bottom-sheet>
 
-<md-bottom-sheet id="demo-form-sheet" headline="New task" show-drag-handle="false" data-bottom-sheet-instance>
+<awc-bottom-sheet id="demo-form-sheet" headline="New task" show-drag-handle="false" data-bottom-sheet-instance>
   <div class="bottom-sheet-demo__form">
-    <md-text-field variant="outlined" label="Title" required></md-text-field>
-    <md-text-field variant="outlined" label="Notes" multiline="auto-grow" supporting-text="Optional"></md-text-field>
+    <awc-text-field variant="outlined" label="Title" required></awc-text-field>
+    <awc-text-field variant="outlined" label="Notes" multiline="auto-grow" supporting-text="Optional"></awc-text-field>
   </div>
-  <md-button slot="actions" variant="text" data-bottom-sheet-close="demo-form-sheet">Cancel</md-button>
-  <md-button slot="actions" variant="filled" data-bottom-sheet-close="demo-form-sheet">Add task</md-button>
-</md-bottom-sheet>
+  <awc-button slot="actions" variant="text" data-bottom-sheet-close="demo-form-sheet">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" data-bottom-sheet-close="demo-form-sheet">Add task</awc-button>
+</awc-bottom-sheet>
 
-<md-bottom-sheet id="demo-confirm-sheet" headline="Apply changes?" scrim-dismissible="false" data-bottom-sheet-instance>
+<awc-bottom-sheet id="demo-confirm-sheet" headline="Apply changes?" scrim-dismissible="false" data-bottom-sheet-instance>
   <p style="margin: 0;">Saving will overwrite the existing draft. The scrim is non-dismissible — pick one of the explicit actions below.</p>
-  <md-button slot="actions" variant="text" data-bottom-sheet-close="demo-confirm-sheet">Discard</md-button>
-  <md-button slot="actions" variant="filled" data-bottom-sheet-close="demo-confirm-sheet">Save</md-button>
-</md-bottom-sheet>
+  <awc-button slot="actions" variant="text" data-bottom-sheet-close="demo-confirm-sheet">Discard</awc-button>
+  <awc-button slot="actions" variant="filled" data-bottom-sheet-close="demo-confirm-sheet">Save</awc-button>
+</awc-bottom-sheet>
 
-<md-bottom-sheet id="demo-rich-sheet" data-bottom-sheet-instance>
+<awc-bottom-sheet id="demo-rich-sheet" data-bottom-sheet-instance>
   <div slot="headline" class="bottom-sheet-demo__rich-headline">
     <span class="bottom-sheet-demo__avatar" aria-hidden="true">AD</span>
     <span class="bottom-sheet-demo__rich-headline-stack">
@@ -159,13 +159,13 @@ const standardHtml = `<md-button data-bottom-sheet-open="demo-share-sheet" varia
       <span class="bottom-sheet-demo__rich-headline-sub">design-tokens-v2.fig · 2 MB · Just now</span>
     </span>
   </div>
-  <md-list>
-    <md-list-item data-bottom-sheet-close="demo-rich-sheet"><span slot="leading-icon" class="material-symbols-outlined">visibility</span>Preview</md-list-item>
-    <md-list-item data-bottom-sheet-close="demo-rich-sheet"><span slot="leading-icon" class="material-symbols-outlined">download</span>Download</md-list-item>
-    <md-list-item data-bottom-sheet-close="demo-rich-sheet"><span slot="leading-icon" class="material-symbols-outlined">forum</span>Comment</md-list-item>
-  </md-list>
-  <md-button slot="actions" variant="filled" data-bottom-sheet-close="demo-rich-sheet">Open file</md-button>
-</md-bottom-sheet>`;
+  <awc-list>
+    <awc-list-item data-bottom-sheet-close="demo-rich-sheet"><span slot="leading-icon" class="material-symbols-outlined">visibility</span>Preview</awc-list-item>
+    <awc-list-item data-bottom-sheet-close="demo-rich-sheet"><span slot="leading-icon" class="material-symbols-outlined">download</span>Download</awc-list-item>
+    <awc-list-item data-bottom-sheet-close="demo-rich-sheet"><span slot="leading-icon" class="material-symbols-outlined">forum</span>Comment</awc-list-item>
+  </awc-list>
+  <awc-button slot="actions" variant="filled" data-bottom-sheet-close="demo-rich-sheet">Open file</awc-button>
+</awc-bottom-sheet>`;
 
 // ── Section 2: Detached variant ────────────────────────────────────
 //
@@ -175,63 +175,63 @@ const standardHtml = `<md-button data-bottom-sheet-open="demo-share-sheet" varia
 // Best for compact dialog-like sheets on tablet / desktop where the
 // floating presentation reads more like a prompt than a drawer.
 
-const detachedCodeHtml = `<md-button id="open-detached-share" variant="tonal" icon="share">Share (detached)</md-button>
-<md-bottom-sheet id="detached-share-sheet" variant="detached" headline="Share" closeable>
-  <md-list>
-    <md-list-item>
+const detachedCodeHtml = `<awc-button id="open-detached-share" variant="tonal" icon="share">Share (detached)</awc-button>
+<awc-bottom-sheet id="detached-share-sheet" variant="detached" headline="Share" closeable>
+  <awc-list>
+    <awc-list-item>
       <span slot="leading-icon" class="material-symbols-outlined">link</span>
       Copy link
-    </md-list-item>
-    <md-list-item>
+    </awc-list-item>
+    <awc-list-item>
       <span slot="leading-icon" class="material-symbols-outlined">mail</span>
       Email
-    </md-list-item>
-  </md-list>
-</md-bottom-sheet>
+    </awc-list-item>
+  </awc-list>
+</awc-bottom-sheet>
 
-<md-button id="open-detached-confirm" variant="tonal" icon="task_alt">Confirm (detached)</md-button>
-<md-bottom-sheet id="detached-confirm-sheet" variant="detached" headline="Delete this draft?">
+<awc-button id="open-detached-confirm" variant="tonal" icon="task_alt">Confirm (detached)</awc-button>
+<awc-bottom-sheet id="detached-confirm-sheet" variant="detached" headline="Delete this draft?">
   <p>Drafts are removed permanently after 30 days. This action can't be undone.</p>
-  <md-button slot="actions" variant="text">Cancel</md-button>
-  <md-button slot="actions" variant="filled">Delete</md-button>
-</md-bottom-sheet>`;
+  <awc-button slot="actions" variant="text">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled">Delete</awc-button>
+</awc-bottom-sheet>`;
 
-const detachedHtml = `<md-button data-bottom-sheet-open="demo-detached-share-sheet" variant="tonal" icon="share">Share (detached)</md-button>
-<md-button data-bottom-sheet-open="demo-detached-confirm-sheet" variant="tonal" icon="task_alt">Confirm (detached)</md-button>
+const detachedHtml = `<awc-button data-bottom-sheet-open="demo-detached-share-sheet" variant="tonal" icon="share">Share (detached)</awc-button>
+<awc-button data-bottom-sheet-open="demo-detached-confirm-sheet" variant="tonal" icon="task_alt">Confirm (detached)</awc-button>
 
-<md-bottom-sheet
+<awc-bottom-sheet
   id="demo-detached-share-sheet"
   variant="detached"
   headline="Share"
   closeable
   data-bottom-sheet-instance
 >
-  <md-list>
-    <md-list-item data-bottom-sheet-close="demo-detached-share-sheet">
+  <awc-list>
+    <awc-list-item data-bottom-sheet-close="demo-detached-share-sheet">
       <span slot="leading-icon" class="material-symbols-outlined">link</span>
       Copy link
-    </md-list-item>
-    <md-list-item data-bottom-sheet-close="demo-detached-share-sheet">
+    </awc-list-item>
+    <awc-list-item data-bottom-sheet-close="demo-detached-share-sheet">
       <span slot="leading-icon" class="material-symbols-outlined">mail</span>
       Email
-    </md-list-item>
-    <md-list-item data-bottom-sheet-close="demo-detached-share-sheet">
+    </awc-list-item>
+    <awc-list-item data-bottom-sheet-close="demo-detached-share-sheet">
       <span slot="leading-icon" class="material-symbols-outlined">chat</span>
       Message
-    </md-list-item>
-  </md-list>
-</md-bottom-sheet>
+    </awc-list-item>
+  </awc-list>
+</awc-bottom-sheet>
 
-<md-bottom-sheet
+<awc-bottom-sheet
   id="demo-detached-confirm-sheet"
   variant="detached"
   headline="Delete this draft?"
   data-bottom-sheet-instance
 >
   <p style="margin: 0;">Drafts are removed permanently after 30 days. This action can't be undone, and any unsaved changes will be lost.</p>
-  <md-button slot="actions" variant="text" data-bottom-sheet-close="demo-detached-confirm-sheet">Cancel</md-button>
-  <md-button slot="actions" variant="filled" data-bottom-sheet-close="demo-detached-confirm-sheet">Delete</md-button>
-</md-bottom-sheet>`;
+  <awc-button slot="actions" variant="text" data-bottom-sheet-close="demo-detached-confirm-sheet">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" data-bottom-sheet-close="demo-detached-confirm-sheet">Delete</awc-button>
+</awc-bottom-sheet>`;
 
 const sections: Section[] = [
   {
@@ -282,7 +282,7 @@ const sections: Section[] = [
   function portalSheets(): void {
     document
       .querySelectorAll<HTMLElement>(
-        "md-bottom-sheet[data-bottom-sheet-instance]",
+        "awc-bottom-sheet[data-bottom-sheet-instance]",
       )
       .forEach((sheet) => {
         if (sheet.dataset.bottomSheetPortaled === "true") return;
@@ -298,7 +298,7 @@ const sections: Section[] = [
   function teardownPortaledSheets(): void {
     document
       .querySelectorAll<HTMLElement>(
-        "md-bottom-sheet[data-bottom-sheet-portaled]",
+        "awc-bottom-sheet[data-bottom-sheet-portaled]",
       )
       .forEach((sheet) => {
         sheet.remove();
@@ -309,7 +309,7 @@ const sections: Section[] = [
   // never collide with sheet ids of the same name.
   function findSheet(id: string): SheetEl | null {
     return document.querySelector<HTMLElement>(
-      `md-bottom-sheet#${CSS.escape(id)}`,
+      `awc-bottom-sheet#${CSS.escape(id)}`,
     ) as SheetEl | null;
   }
 

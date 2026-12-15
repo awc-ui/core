@@ -2,7 +2,7 @@ package dev.awc.nativeui
 import org.junit.Assert.*
 import org.junit.Test
 
-/** Story 9-64 (S7-2-01, S7-2-02): filterMode, searchingLabel, countFormatter (rules: wasm-option-store FilterMode, wasm/engine.ts setQuery, md-multi-select countText). */
+/** Story 9-64 (S7-2-01, S7-2-02): filterMode, searchingLabel, countFormatter (rules: wasm-option-store FilterMode, wasm/engine.ts setQuery, awc-multi-select countText). */
 class NativeSelectFamilyFilterTest {
     private val options=listOf(AWCSelectOptionData(value="ap",label="Apple",supportingText="red fruit"),AWCSelectOptionData(value="apr",label="Apricot"),
         AWCSelectOptionData(value="ban",label="Banana",supportingText="yellow"),AWCSelectOptionData(value="pine",label="Pineapple"),AWCSelectOptionData(value="grape",label="Grape"))

@@ -80,7 +80,7 @@ public sealed partial class MdRadio : IAsyncDisposable
     internal override Awc.Blazor.Prerendering.AwcCatalogPrerenderRequest CreateCatalogPrerenderRequest()
     {
         ValidateConfiguration();
-        return CatalogPrerender.Create("md-radio", RadioPreviewSession.Presentation(Name, Value ? StandaloneKey : null),
+        return CatalogPrerender.Create("awc-radio", RadioPreviewSession.Presentation(Name, Value ? StandaloneKey : null),
             children: RadioPreviewSession.ProjectChildren([Registration(StandaloneKey)]));
     }
 

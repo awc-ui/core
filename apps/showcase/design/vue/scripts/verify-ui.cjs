@@ -86,7 +86,7 @@ const req = createRequire(repo + "/apps/showcase/design/vue/package.json"),
                 filename: a.path,
                 templateParseOptions: {
                   isCustomElement: (t) =>
-                    t.startsWith("md-") || t.startsWith("awc-"),
+                    t.startsWith("awc-"),
                 },
               },
             );
@@ -98,7 +98,7 @@ const req = createRequire(repo + "/apps/showcase/design/vue/package.json"),
                 templateOptions: {
                   compilerOptions: {
                     isCustomElement: (t) =>
-                      t.startsWith("md-") || t.startsWith("awc-"),
+                      t.startsWith("awc-"),
                   },
                 },
               }).content,
@@ -371,7 +371,7 @@ const req = createRequire(repo + "/apps/showcase/design/vue/package.json"),
   assert.equal(doc.layers[0].rect.w, 10);
   assert.equal(document.querySelector('[data-geometry="w"]').value, 200);
   console.log("PASS number control updates geometry");
-  const slider = document.querySelector("[data-inspector] md-slider");
+  const slider = document.querySelector("[data-inspector] awc-slider");
   await md(slider, "mdInput", 50);
   assert.equal(doc.layers[0].opacity, 100);
   await md(slider, "mdChange", 50);
@@ -388,13 +388,13 @@ const req = createRequire(repo + "/apps/showcase/design/vue/package.json"),
   assert.equal(doc.layers[0].blend, "multiply");
   console.log("PASS select custom event");
   await md(
-    document.querySelector("[data-inspector] md-color-picker"),
+    document.querySelector("[data-inspector] awc-color-picker"),
     "mdChange",
     { value: "#123456" },
   );
   assert.equal(doc.layers[0].fill, "#123456");
   console.log("PASS color picker custom event");
-  const inspectorTabs = document.querySelector("[data-inspector] md-tabs");
+  const inspectorTabs = document.querySelector("[data-inspector] awc-tabs");
   await md(inspectorTabs, "mdTabChange", { index: 1 });
   assert(document.querySelector(".studio-code"));
   await md(inspectorTabs, "mdTabChange", { index: 0 });
@@ -409,10 +409,10 @@ const req = createRequire(repo + "/apps/showcase/design/vue/package.json"),
   await settle();
   const present = document.querySelector(".studio-presentation");
   assert(present);
-  const live = [...present.querySelectorAll("md-button")].find(
+  const live = [...present.querySelectorAll("awc-button")].find(
     (e) => e.textContent === "Continue",
   );
-  const liveButton = live ?? present.querySelector(".layer__live md-button");
+  const liveButton = live ?? present.querySelector(".layer__live awc-button");
   await click(liveButton);
   assert.equal(liveButton.textContent, "You made it happen!");
   await md(document.querySelector(".studio-dialog"), "mdClose", undefined);
@@ -427,8 +427,8 @@ const req = createRequire(repo + "/apps/showcase/design/vue/package.json"),
   console.log("PASS persisted edited document");
   router.push("/");
   await settle();
-  const fileGroup = document.querySelector(".pictor-filterbar md-button-group");
-  assert(fileGroup, "File filters use md-button-group");
+  const fileGroup = document.querySelector(".pictor-filterbar awc-button-group");
+  assert(fileGroup, "File filters use awc-button-group");
   assert.equal(fileGroup.selectionMode, "single-select");
   assert.equal(fileGroup.required, true);
   await md(fileGroup, "mdSelectionChange", { values: ["favorites"] });
@@ -547,41 +547,41 @@ const req = createRequire(repo + "/apps/showcase/design/vue/package.json"),
   ]);
   await settle();
   assert.equal(
-    document.querySelector("md-number-field").getAttribute("locale"),
+    document.querySelector("awc-number-field").getAttribute("locale"),
     "ar-u-nu-arab",
   );
   assert.equal(
     document
-      .querySelector("md-number-field")
+      .querySelector("awc-number-field")
       .getAttribute("value-missing-label"),
     module.exports.pictorText("ar", "Please enter a number."),
   );
   window.dispatchEvent(new CustomEvent("pictor:insert"));
   await settle();
   await md(
-    document.querySelector("[data-insert-panel] md-text-field"),
+    document.querySelector("[data-insert-panel] awc-text-field"),
     "mdInput",
     "button",
   );
   assert(document.querySelector('[data-insert-component="awc:button"]'));
   await md(
-    document.querySelector("[data-insert-panel] md-text-field"),
+    document.querySelector("[data-insert-panel] awc-text-field"),
     "mdInput",
     "زر",
   );
   assert(document.querySelector('[data-insert-component="awc:button"]'));
-  if (!customElements.get("md-button"))
-    customElements.define("md-button", class extends HTMLElement {});
+  if (!customElements.get("awc-button"))
+    customElements.define("awc-button", class extends HTMLElement {});
   window.dispatchEvent(new CustomEvent("pictor:components"));
   await settle();
   await md(
-    document.querySelector("[data-component-lens] md-text-field"),
+    document.querySelector("[data-component-lens] awc-text-field"),
     "mdInput",
     "زر",
   );
   assert(
     [...document.querySelectorAll(".component-lens__list code")].some(
-      (node) => node.textContent === "md-button",
+      (node) => node.textContent === "awc-button",
     ),
   );
   console.log(

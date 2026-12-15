@@ -4,7 +4,7 @@
  * Belongs to the overview screen and to nothing else: a household screen shows
  * ONE household, so there is no second caller to generalise for.
  *
- * THE TABLE SORTS NOTHING. `md-table`'s `sort-by` / `sort-order` are display
+ * THE TABLE SORTS NOTHING. `awc-table`'s `sort-by` / `sort-order` are display
  * state and `mdSortChange` is a REQUEST — the handler pushes it into React
  * state and the rows are re-read through `getHouseholds()`, whose filter takes
  * the same six sort keys the header offers. The comparator therefore lives in
@@ -13,7 +13,7 @@
  * filters: `search` and `segment` go into the selector, never into a `.filter()`
  * over its result.
  *
- * COMPOSITION. `md-table-container` WRAPS `md-table` (§7.1) and carries the
+ * COMPOSITION. `awc-table-container` WRAPS `awc-table` (§7.1) and carries the
  * toolbar in its `top` slot, outside the scroll region, so the filters stay put
  * while the rows scroll. There is no pagination: eight households fit, and a
  * pagination bar reading "1–8 of 8" tells the reader nothing.
@@ -148,8 +148,8 @@ export function OverviewBookTable() {
 
   return (
     <div className="table-host">
-      <md-table-container variant="outlined">
-        <md-table-toolbar
+      <awc-table-container variant="outlined">
+        <awc-table-toolbar
           slot="top"
           headline={t('wealth.panel.book')}
           supporting-text={t('wealth.common.showing', { shown: rows.length, total })}
@@ -159,7 +159,7 @@ export function OverviewBookTable() {
           THE FILTERS ARE A SECOND `top` CHILD, not the toolbar's `actions` slot,
           and that was measured rather than guessed.
 
-          `md-table-toolbar` lays its band out as one non-wrapping row whose
+          `awc-table-toolbar` lays its band out as one non-wrapping row whose
           actions container is `flex: 0 0 auto` — sized for the icon buttons its
           manual shows. Two form fields are ~440px of intrinsic width, so at
           420px the band overflowed and the fields were drawn straight over the
@@ -178,7 +178,7 @@ export function OverviewBookTable() {
             paddingBlockEnd: 'var(--md-sys-spacing-inset-md, 12px)',
           }}
         >
-          <md-text-field
+          <awc-text-field
             ref={searchRef}
             variant="outlined"
             type="search"
@@ -190,7 +190,7 @@ export function OverviewBookTable() {
             density="-2"
             style={{ flex: '1 1 200px', maxInlineSize: '300px' }}
           />
-          <md-select
+          <awc-select
             ref={segmentRef}
             variant="outlined"
             clearable
@@ -202,14 +202,14 @@ export function OverviewBookTable() {
             style={{ flex: '0 1 200px', maxInlineSize: '240px' }}
           >
             {segments.map((value) => (
-              <md-select-option key={value} value={value}>
+              <awc-select-option key={value} value={value}>
                 {t(`wealth.segment.${value}`)}
-              </md-select-option>
+              </awc-select-option>
             ))}
-          </md-select>
+          </awc-select>
         </div>
 
-        <md-table
+        <awc-table
           ref={tableRef}
           label={t('wealth.panel.book')}
           column-template={layout.columns}
@@ -223,38 +223,38 @@ export function OverviewBookTable() {
           empty={rows.length === 0 || undefined}
           row-count={rows.length}
         >
-          <md-table-head>
-            {/* No `active` / `order` on the labels: `md-table` declares the sort
+          <awc-table-head>
+            {/* No `active` / `order` on the labels: `awc-table` declares the sort
                 above and pushes both down into every label itself, so anything
                 written here could only ever disagree with it. */}
-            <md-table-row rowgroup="head">
+            <awc-table-row rowgroup="head">
               {columns.map((column) => (
-                <md-table-cell
+                <awc-table-cell
                   key={column.label}
                   head
                   scope="col"
                   numeric={column.numeric || undefined}
                 >
                   {column.key ? (
-                    <md-table-sort-label
+                    <awc-table-sort-label
                       column={column.key}
                       default-order={NUMERIC_KEYS.includes(column.key) ? 'desc' : 'asc'}
                       icon-position={column.numeric ? 'start' : 'end'}
                     >
                       {column.label}
-                    </md-table-sort-label>
+                    </awc-table-sort-label>
                   ) : (
                     column.label
                   )}
-                </md-table-cell>
+                </awc-table-cell>
               ))}
-            </md-table-row>
-          </md-table-head>
+            </awc-table-row>
+          </awc-table-head>
 
-          <md-table-body>
+          <awc-table-body>
             {rows.map((household) => (
-              <md-table-row key={household.id} value={household.id}>
-                <md-table-cell>
+              <awc-table-row key={household.id} value={household.id}>
+                <awc-table-cell>
                   <NameCell dot={<KycDot status={household.kycStatus} />}>
                     {/* The name is the only searched field this table shows —
                         `getHouseholds` also matches on `id`, which no column
@@ -264,34 +264,34 @@ export function OverviewBookTable() {
                       <Highlight text={household.name} query={search} />
                     </Drill>
                   </NameCell>
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <SegmentChip segment={household.segment} />
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <MandateChip mandate={household.mandate} />
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <StrategyChip strategy={household.strategy} />
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <Money value={household.totalAum} compact />
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <Signed value={household.ytdReturn} kind="percent" />
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <Signed value={household.unrealisedPl} compact />
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <Num value={household.memberCount} />
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <DateText value={household.nextReviewDate} />
-                </md-table-cell>
-              </md-table-row>
+                </awc-table-cell>
+              </awc-table-row>
             ))}
-          </md-table-body>
+          </awc-table-body>
 
           {/*
             The empty state stays INSIDE the container rather than replacing it.
@@ -311,8 +311,8 @@ export function OverviewBookTable() {
               />
             </div>
           ) : null}
-        </md-table>
-      </md-table-container>
+        </awc-table>
+      </awc-table-container>
     </div>
   );
 }

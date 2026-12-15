@@ -53,13 +53,13 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.max
 
-// md-organization-chart Compose renderer: the source's centred connector tree (vertical/horizontal, RTL) in its scrolling
-// viewport, avatar cards, hung togglers (md-icon-button in md-tooltip), the selection trail, density, the fifteen hooks,
-// state layers, hover elevation, md-ripple, focus ring, the 300 ms emphasized transitions (explicit tracks on the frame
+// awc-organization-chart Compose renderer: the source's centred connector tree (vertical/horizontal, RTL) in its scrolling
+// viewport, avatar cards, hung togglers (awc-icon-button in awc-tooltip), the selection trail, density, the fifteen hooks,
+// state layers, hover elevation, awc-ripple, focus ring, the 300 ms emphasized transitions (explicit tracks on the frame
 // clock), the unfold motion, the roving tree-item focus and the WAI-ARIA tree keyboard model. Geometry: OrgChartModel.
 
 internal val LocalAWCOrgChartAppearance = staticCompositionLocalOf { AWCOrgChartAppearance() }
-/** md-organization-chart hooks for this subtree; nested scopes merge field by field (inner wins). */
+/** awc-organization-chart hooks for this subtree; nested scopes merge field by field (inner wins). */
 @Composable fun AWCOrgChartAppearanceScope(appearance: AWCOrgChartAppearance, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCOrgChartAppearance provides LocalAWCOrgChartAppearance.current.merging(appearance.validated()), content = content)
 internal val LocalAWCOrgChartReducedMotion = staticCompositionLocalOf<Boolean?> { null }
@@ -542,7 +542,7 @@ private fun DrawScope.drawBorderBox(b: OrgChartBorderBox, dx: Double, m: DoubleA
             // Reading order: the tree's DOM (pre-)order (`layout.items`), not geometry (later siblings after descendants).
             traversalIndex = index.toFloat()
         }) {
-        // In-flow text, the positioned state layer + md-ripple, then md-avatar (its host is `position: relative`) above them.
+        // In-flow text, the positioned state layer + awc-ripple, then awc-avatar (its host is `position: relative`) above them.
         OrgChartCardText(n, m, rtl, tokens, hexColor, pad, bw, parts)
         // ::part(state-layer): its colour, and an opacity that replaces the hover / pressed / selected ones.
         Box(Modifier.fillMaxSize().padding(v.borderWidth.dp)
@@ -552,14 +552,14 @@ private fun DrawScope.drawBorderBox(b: OrgChartBorderBox, dx: Double, m: DoubleA
             .clearAndSetSemantics { })
         Box(Modifier.fillMaxSize().padding(start = (pad.left + bw).dp, top = (pad.top + bw).dp, end = (pad.right + bw).dp, bottom = (pad.bottom + bw).dp),
             contentAlignment = if(rtl) Alignment.CenterEnd else Alignment.CenterStart) {
-            // ::part(avatar) fades the avatar with its accent ring; ::part(avatar-image) is md-avatar's image part.
+            // ::part(avatar) fades the avatar with its accent ring; ::part(avatar-image) is awc-avatar's image part.
             Box(Modifier.size(m.avatar.dp).graphicsLayer { alpha = (parts[AWCOrgChartPart.AVATAR].opacity ?: 1.0).toFloat() }.drawWithContent { drawContent()
                 if(accent != null) { val w = (2 * density); drawCircle(hexColor(accent.uppercase()), radius = size.minDimension / 2 + w / 2, style = Stroke(w)) } }
                 .clearAndSetSemantics { }) {
                 AWCAvatarAppearanceScope(AWCAvatarAppearance(containerColor = tokens["--md-sys-color-primary-container"] ?: "#EADDFF", labelColor = tokens["--md-sys-color-on-primary-container"] ?: "#21005D")) {
                     CompositionLocalProvider(LocalLayoutDirection provides if(rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {
                         AWCAvatarPartAppearanceScope(AWCAvatarPartAppearance(imageOpacity = parts[AWCOrgChartPart.AVATAR_IMAGE].opacity)) {
-                            AWCComponent("md-avatar", mapOf("src" to n.avatar, "initials" to n.avatarInitials, "name" to n.name, "size" to "medium", "shape" to "circle", "colorFromName" to false, "density" to m.density)) }
+                            AWCComponent("awc-avatar", mapOf("src" to n.avatar, "initials" to n.avatarInitials, "name" to n.name, "size" to "medium", "shape" to "circle", "colorFromName" to false, "density" to m.density)) }
                     }
                 }
             }
@@ -592,7 +592,7 @@ private fun DrawScope.drawBorderBox(b: OrgChartBorderBox, dx: Double, m: DoubleA
     }
 }
 
-/** md-tooltip (bottom, the expand/collapse label) around an md-icon-button (xs, tonal, round, aria-hidden, out of the tab order). */
+/** awc-tooltip (bottom, the expand/collapse label) around an awc-icon-button (xs, tonal, round, aria-hidden, out of the tab order). */
 @Composable private fun OrgChartToggle(item: OrgChartLayout.Item, n: OrgChartNode, model: OrgChartModel, m: OrgChartMetrics, dx: Double, p: Props, density: Double,
                                        motion: () -> DoubleArray, tokens: Map<String, String>, parts: OrgChartParts, fade: Double, onToggle: () -> Unit) {
     val tg = parts[AWCOrgChartPart.TOGGLE]
@@ -602,11 +602,11 @@ private fun DrawScope.drawBorderBox(b: OrgChartBorderBox, dx: Double, m: DoubleA
     Box(Modifier.absoluteOffset((t.x + dx).dp, t.y.dp).size(t.w.dp, t.h.dp).zIndex(3f)
         .graphicsLayer { val mo = motion(); alpha = (mo[0] * (tg.opacity ?: 1.0) * fade).toFloat(); transformOrigin = TransformOrigin(0f, 0f); scaleX = mo[1].toFloat(); scaleY = mo[1].toFloat()
             translationX = ((mo[2] - (1 - mo[1]) * (t.x + dx)) * this.density).toFloat(); translationY = ((mo[3] - (1 - mo[1]) * t.y) * this.density).toFloat() }
-        // ::part(toggle) is the md-icon-button host: its background (clipped to its radius) behind the button.
+        // ::part(toggle) is the awc-icon-button host: its background (clipped to its radius) behind the button.
         .drawBehind { tg.backgroundColor?.let { drawRoundRect(tableColor(it), cornerRadius = CornerRadius(((tg.cornerRadius ?: 0.0) * density).toFloat())) } }
         .clearAndSetSemantics { }) {
         AWCIconButtonAppearanceScope(AWCIconButtonAppearance(containerColor = tokens["--md-sys-color-surface-container-high"] ?: "#ECE6F0", iconSize = m.toggle * 0.66, width = m.toggle, height = m.toggle)) {
-            AWCComponent("md-tooltip", mapOf("text" to tip, "position" to "bottom"), content = { slot -> if(slot == "") AWCComponent("md-icon-button",
+            AWCComponent("awc-tooltip", mapOf("text" to tip, "position" to "bottom"), content = { slot -> if(slot == "") AWCComponent("awc-icon-button",
                 mapOf("icon" to if(expanded) "expand_less" else "expand_more", "size" to "xs", "variant" to "tonal", "shape" to "round", "aria-hidden" to "true", "groupTabindex" to -1, "density" to density),
                 onEvent = { name, _ -> if(name == "mdClick") toggleNow() }) })
         }
