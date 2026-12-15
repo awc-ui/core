@@ -1,6 +1,6 @@
 # Angular Web Components and Angular SSR — @awc-ui/angular
 
-Use `awc-*` tags such as `<awc-button>` in Angular templates. The 2.0 directives use the same selectors. See the [migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/).
+Import the `AwcButton` directive and use `<awc-button>` in your Angular template. See the [migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/).
 
 Angular 20.3.31+ integration for AWC UI.
 
@@ -27,12 +27,12 @@ scope, alongside Angular's forms module:
 ```ts
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MdButton, MdTextField, TextValueAccessor } from '@awc-ui/angular';
+import { AwcButton, AwcTextField, TextValueAccessor } from '@awc-ui/angular';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [FormsModule, MdButton, MdTextField, TextValueAccessor],
+  imports: [FormsModule, AwcButton, AwcTextField, TextValueAccessor],
   template: `
     <awc-text-field label="Email" type="email" [(ngModel)]="email"></awc-text-field>
     <awc-button variant="filled">Continue</awc-button>
@@ -82,7 +82,7 @@ prerendering. Existing imports from `@awc-ui/angular` and `AwcUiModule` keep the
 behavior; the smaller forms entry is an optional registration strategy.
 
 Radio controls bind the selected option's `value`, preserving each radio's
-identity. Import both `MdRadio` and `RadioValueAccessor` for individual imports:
+identity. Import both `AwcRadio` and `RadioValueAccessor` for individual imports:
 
 ```html
 <awc-radio name="plan" value="basic" [(ngModel)]="plan">Basic</awc-radio>

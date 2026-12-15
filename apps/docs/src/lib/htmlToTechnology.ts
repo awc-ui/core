@@ -12,7 +12,7 @@
  *   • Svelte  – HTML inside a Svelte component, same `define` import.
  *   • Angular – HTML inside a component template, plus the AppModule
  *               registration block (one-time, but kept for clarity).
- *   • React   – tags rewritten to PascalCase (awc-button → MdButton) and
+ *   • React   – tags rewritten to PascalCase (awc-button → AwcButton) and
  *               selected kebab attributes camel-cased to match the
  *               @awc-ui/react wrapper props (selection-mode →
  *               selectionMode). Names React reserves are remapped
@@ -46,10 +46,9 @@ import { parseFragment, type DefaultTreeAdapterTypes } from 'parse5';
 
 const AWC_TAG_PATTERN = /<\/?awc-[a-z0-9-]+/g;
 
-/** awc-button -> MdButton: the framework wrappers keep their Md* names. */
+/** Convert awc-button to its wrapper name, AwcButton. */
 function tagToPascal(tag: string): string {
   return tag
-    .replace(/^awc-/, 'md-')
     .split('-')
     .map((segment) =>
       segment.length === 0 ? '' : segment.charAt(0).toUpperCase() + segment.slice(1),
@@ -187,10 +186,10 @@ function rewriteForReact(html: string): string {
   );
 
   // 2. Attributes — only inside *opening* tags. We isolate the tag head
-  // (everything between `<MdFoo` and the first `>` or `/>`) and rewrite
+  // (everything between `<AwcFoo` and the first `>` or `/>`) and rewrite
   // attribute names there. Custom elements additionally camel-case their
   // kebab props to match the @awc-ui/react wrapper.
-  out = out.replace(/<(Md[A-Z][a-zA-Z0-9]*)([^>]*)>/g, (_, tag: string, attrs: string) => {
+  out = out.replace(/<(Awc[A-Z][a-zA-Z0-9]*)([^>]*)>/g, (_, tag: string, attrs: string) => {
     const camelised = attrs.replace(
       /(\s)([a-z][a-z0-9-]*)(=|(?=[\s/>]))/g,
       (_full, ws: string, attrName: string, equals: string) =>
@@ -651,7 +650,7 @@ function addAttrsToTag(html: string, marker: string, attrs: string[]): string {
   if (idx < 0) return html;
   const tagStart = html.lastIndexOf('<', idx);
   // Indent from the tag's LINE, not its column: a tag that shares a line with a
-  // wrapper (`<div><MdFoo …`) would otherwise push the lifted props halfway
+  // wrapper (`<div><AwcFoo …`) would otherwise push the lifted props halfway
   // across the snippet.
   const lineStart = html.lastIndexOf('\n', tagStart) + 1;
   const lineIndent = (html.slice(lineStart, tagStart).match(/^\s*/) as RegExpMatchArray)[0].length;
@@ -757,7 +756,7 @@ export function deriveTechnologySnippets(html: string, wiringScript = ''): Techn
           .join('\n\n') + '\n\n'
       : '';
     const tags = collectAwcComponents(markupWithoutScript);
-    const importList = tags.length ? tags.join(', ') : 'MdButton';
+    const importList = tags.length ? tags.join(', ') : 'AwcButton';
 
     const refDecls = [
       ...wiring.map((w) => `  const ${w.ref}Ref = useRef(null);`),

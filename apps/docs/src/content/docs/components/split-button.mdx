@@ -133,7 +133,7 @@ it maps directly onto show/close.
   menu.addEventListener('mdClose', () => { split.trailingChecked = false; });
 </script>`}
   react={`import { useState } from 'react';
-import { MdSplitButton, MdMenu, MdMenuItem } from '@awc-ui/react';
+import { AwcSplitButton, AwcMenu, AwcMenuItem } from '@awc-ui/react';
 
 export function SaveSplitButton() {
   // One piece of state drives both the chevron (trailingChecked) and the menu
@@ -142,7 +142,7 @@ export function SaveSplitButton() {
 
   return (
     <>
-      <MdSplitButton
+      <AwcSplitButton
         id="sb-save"
         icon="save"
         label="Save"
@@ -155,17 +155,17 @@ export function SaveSplitButton() {
         onMdTrailingClick={(e) => setOpen(e.detail.checked)}
       />
 
-      <MdMenu
+      <AwcMenu
         id="sb-save-menu"
         anchor="sb-save"
         placement="bottom-end"
         open={open}
         onMdClose={() => setOpen(false)}
       >
-        <MdMenuItem headline="Save as…" />
-        <MdMenuItem headline="Save a copy" />
-        <MdMenuItem headline="Save and close" />
-      </MdMenu>
+        <AwcMenuItem headline="Save as…" />
+        <AwcMenuItem headline="Save a copy" />
+        <AwcMenuItem headline="Save and close" />
+      </AwcMenu>
     </>
   );
 }`}
@@ -323,7 +323,7 @@ version-control merge menu, each with its own `awc-menu`:
   }
 </script>`}
   react={`import { useState } from 'react';
-import { MdSplitButton, MdMenu, MdMenuItem } from '@awc-ui/react';
+import { AwcSplitButton, AwcMenu, AwcMenuItem } from '@awc-ui/react';
 
 export function Toolbar() {
   // One boolean per pair — the chevron and the menu read the same state.
@@ -332,7 +332,7 @@ export function Toolbar() {
 
   return (
     <>
-      <MdSplitButton
+      <AwcSplitButton
         id="sb-send"
         icon="send"
         label="Send"
@@ -343,19 +343,19 @@ export function Toolbar() {
         trailingChecked={sendOpen}
         onMdTrailingClick={(e) => setSendOpen(e.detail.checked)}
       />
-      <MdMenu
+      <AwcMenu
         id="sb-send-menu"
         anchor="sb-send"
         placement="bottom-end"
         open={sendOpen}
         onMdClose={() => setSendOpen(false)}
       >
-        <MdMenuItem headline="Schedule send" />
-        <MdMenuItem headline="Send without attachments" />
-        <MdMenuItem headline="Send and archive" />
-      </MdMenu>
+        <AwcMenuItem headline="Schedule send" />
+        <AwcMenuItem headline="Send without attachments" />
+        <AwcMenuItem headline="Send and archive" />
+      </AwcMenu>
 
-      <MdSplitButton
+      <AwcSplitButton
         id="sb-merge"
         icon="merge"
         label="Merge pull request"
@@ -366,18 +366,18 @@ export function Toolbar() {
         trailingChecked={mergeOpen}
         onMdTrailingClick={(e) => setMergeOpen(e.detail.checked)}
       />
-      <MdMenu
+      <AwcMenu
         id="sb-merge-menu"
         anchor="sb-merge"
         placement="bottom-end"
         open={mergeOpen}
         onMdClose={() => setMergeOpen(false)}
       >
-        <MdMenuItem headline="Squash and merge" />
-        <MdMenuItem headline="Rebase and merge" />
-        <MdMenuItem headline="Create a merge commit" divider />
-        <MdMenuItem headline="Merge without waiting for checks" />
-      </MdMenu>
+        <AwcMenuItem headline="Squash and merge" />
+        <AwcMenuItem headline="Rebase and merge" />
+        <AwcMenuItem headline="Create a merge commit" divider />
+        <AwcMenuItem headline="Merge without waiting for checks" />
+      </AwcMenu>
     </>
   );
 }`}
@@ -679,11 +679,11 @@ open has to write `trailingChecked` back.
     console.log('toggle is now', e.detail.checked);
   });
 </script>`}
-  react={`import { MdSplitButton } from '@awc-ui/react';
+  react={`import { AwcSplitButton } from '@awc-ui/react';
 
 export function SaveSplitButton() {
   return (
-    <MdSplitButton
+    <AwcSplitButton
       icon="save"
       label="Save"
       menuLabel="More save options"

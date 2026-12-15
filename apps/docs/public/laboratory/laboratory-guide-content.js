@@ -80,7 +80,7 @@ export const installationTechnologies = [
     "sources": [
       "apps/docs/src/content/docs/frameworks/react.mdx",
       "apps/docs/src/content/docs/getting-started/quick-start.mdx",
-      "packages/react/src/components/MdButton.ts"
+      "packages/react/src/components/AwcButton.ts"
     ],
     "steps": [
       {
@@ -117,7 +117,7 @@ export const installationTechnologies = [
           {
             "filename": "src/App.tsx",
             "language": "tsx",
-            "code": "import { useState } from 'react';\nimport { MdButton } from '@awc-ui/react';\n\nexport default function App() {\n  const [message, setMessage] = useState('Ready');\n  return (\n    <>\n      <MdButton variant=\"filled\" onMdClick={() => setMessage('Created!')}>\n        Create\n      </MdButton>\n      <output aria-live=\"polite\">{message}</output>\n    </>\n  );\n}"
+            "code": "import { useState } from 'react';\nimport { AwcButton } from '@awc-ui/react';\n\nexport default function App() {\n  const [message, setMessage] = useState('Ready');\n  return (\n    <>\n      <AwcButton variant=\"filled\" onMdClick={() => setMessage('Created!')}>\n        Create\n      </AwcButton>\n      <output aria-live=\"polite\">{message}</output>\n    </>\n  );\n}"
           }
         ]
       },
@@ -192,7 +192,7 @@ export const installationTechnologies = [
           {
             "filename": "src/app/app.ts",
             "language": "ts",
-            "code": "import { Component } from '@angular/core';\nimport { MdButton } from '@awc-ui/angular';\n\n@Component({\n  selector: 'app-root',\n  standalone: true,\n  imports: [MdButton],\n  template: `\n    <awc-button variant=\"filled\" (mdClick)=\"created = 'Created!'\">Create</awc-button>\n    <output aria-live=\"polite\">{{ created }}</output>\n  `,\n})\nexport class App { created = 'Ready'; }"
+            "code": "import { Component } from '@angular/core';\nimport { AwcButton } from '@awc-ui/angular';\n\n@Component({\n  selector: 'app-root',\n  standalone: true,\n  imports: [AwcButton],\n  template: `\n    <awc-button variant=\"filled\" (mdClick)=\"created = 'Created!'\">Create</awc-button>\n    <output aria-live=\"polite\">{{ created }}</output>\n  `,\n})\nexport class App { created = 'Ready'; }"
           }
         ]
       },
@@ -271,7 +271,7 @@ export const installationTechnologies = [
           {
             "filename": "src/App.vue",
             "language": "vue",
-            "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue';\nimport { MdButton } from '@awc-ui/vue';\nconst message = ref('Ready');\n</script>\n\n<template>\n  <MdButton variant=\"filled\" @mdClick=\"message = 'Created!'\">Create</MdButton>\n  <output aria-live=\"polite\">{{ message }}</output>\n</template>"
+            "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue';\nimport { AwcButton } from '@awc-ui/vue';\nconst message = ref('Ready');\n</script>\n\n<template>\n  <AwcButton variant=\"filled\" @mdClick=\"message = 'Created!'\">Create</AwcButton>\n  <output aria-live=\"polite\">{{ message }}</output>\n</template>"
           }
         ]
       },
@@ -781,14 +781,14 @@ export const aiPromptExamples = [
     "id": "angular-ssr",
     "title": "Add a form to Angular SSR",
     "summary": "A standalone reactive form that works in the server response and after hydration.",
-    "prompt": "Add an email preferences form to the existing Angular SSR route. Use ReactiveFormsModule, MdTextField, TextValueAccessor, and MdButton in the standalone component's imports. Use a labeled email field, formControlName, and Angular's required and email validators. Keep the existing theme and route structure.\n\nRead the Angular and shared SSR guides for the installed Core version. Inspect src/main.server.ts and the server rendering entry. Keep the request-scoped BootstrapContext and the existing @awc-ui/core/hydrate transform so the server returns Declarative Shadow DOM and the client adopts it.\n\nVerify the raw HTML contains the field markup and a declarative shadow template. On a hard reload, verify there are no hydration errors, the reactive form receives edits, reset restores the starting email, and an invalid address cannot be saved.",
+    "prompt": "Add an email preferences form to the existing Angular SSR route. Use ReactiveFormsModule, AwcTextField, TextValueAccessor, and AwcButton in the standalone component's imports. Use a labeled email field, formControlName, and Angular's required and email validators. Keep the existing theme and route structure.\n\nRead the Angular and shared SSR guides for the installed Core version. Inspect src/main.server.ts and the server rendering entry. Keep the request-scoped BootstrapContext and the existing @awc-ui/core/hydrate transform so the server returns Declarative Shadow DOM and the client adopts it.\n\nVerify the raw HTML contains the field markup and a declarative shadow template. On a hard reload, verify there are no hydration errors, the reactive form receives edits, reset restores the starting email, and an invalid address cannot be saved.",
     "check": "The HTML response includes a declarative shadow template, and editing, reset, and validation work after hydration."
   },
   {
     "id": "vue-select",
     "title": "Fix a Vue select binding",
     "summary": "A focused bug fix for a selected value that never reaches app state.",
-    "prompt": "Fix the priority field on the existing Vue edit form. Reproduce the issue where choosing High changes the select visibly but leaves the saved priority unchanged. Read the installed awc-select manual and Vue integration guide before changing code.\n\nKeep the current integration. For the typed MdSelect wrapper, use v-model. For raw awc-select, use a value property binding and handle mdChange using the string in event.detail. Keep the existing option values and save handler.\n\nVerify that the initial Low value renders, choosing High updates both the field and the saved value, and reopening the form shows the saved value. If the field is clearable, verify that clearing produces an empty string. Report the cause and the files changed.",
+    "prompt": "Fix the priority field on the existing Vue edit form. Reproduce the issue where choosing High changes the select visibly but leaves the saved priority unchanged. Read the installed awc-select manual and Vue integration guide before changing code.\n\nKeep the current integration. For the typed AwcSelect wrapper, use v-model. For raw awc-select, use a value property binding and handle mdChange using the string in event.detail. Keep the existing option values and save handler.\n\nVerify that the initial Low value renders, choosing High updates both the field and the saved value, and reopening the form shows the saved value. If the field is clearable, verify that clearing produces an empty string. Report the cause and the files changed.",
     "check": "Choosing High updates the saved priority and a reopened form displays High."
   },
   {
@@ -1220,7 +1220,7 @@ export const guides = [
           {
             "filename": "src/app/app.component.ts",
             "language": "ts",
-            "code": "import { Component } from '@angular/core';\nimport { FormsModule } from '@angular/forms';\nimport { MdButton, MdTextField, TextValueAccessor } from '@awc-ui/angular';\n\n@Component({\n  selector: 'app-root',\n  standalone: true,\n  imports: [FormsModule, MdButton, MdTextField, TextValueAccessor],\n  template: `\n    <awc-text-field label=\"Email\" type=\"email\" [(ngModel)]=\"email\"></awc-text-field>\n    <awc-button variant=\"filled\">Continue</awc-button>\n  `,\n})\nexport class AppComponent { email = ''; }"
+            "code": "import { Component } from '@angular/core';\nimport { FormsModule } from '@angular/forms';\nimport { AwcButton, AwcTextField, TextValueAccessor } from '@awc-ui/angular';\n\n@Component({\n  selector: 'app-root',\n  standalone: true,\n  imports: [FormsModule, AwcButton, AwcTextField, TextValueAccessor],\n  template: `\n    <awc-text-field label=\"Email\" type=\"email\" [(ngModel)]=\"email\"></awc-text-field>\n    <awc-button variant=\"filled\">Continue</awc-button>\n  `,\n})\nexport class AppComponent { email = ''; }"
           }
         ]
       },
@@ -1289,7 +1289,7 @@ export const guides = [
           {
             "filename": "app/page.tsx",
             "language": "tsx",
-            "code": "import { MdButton, MdCard, MdTextField } from '@awc-ui/react/server';\n\nexport default function Page() {\n  return (\n    <MdCard variant=\"elevated\">\n      <form action=\"/projects\">\n        <MdTextField label=\"Project name\" name=\"name\" required />\n        <MdButton variant=\"filled\" type=\"submit\">Create project</MdButton>\n      </form>\n    </MdCard>\n  );\n}"
+            "code": "import { AwcButton, AwcCard, AwcTextField } from '@awc-ui/react/server';\n\nexport default function Page() {\n  return (\n    <AwcCard variant=\"elevated\">\n      <form action=\"/projects\">\n        <AwcTextField label=\"Project name\" name=\"name\" required />\n        <AwcButton variant=\"filled\" type=\"submit\">Create project</AwcButton>\n      </form>\n    </AwcCard>\n  );\n}"
           }
         ]
       },
@@ -1490,7 +1490,7 @@ export const guides = [
           {
             "filename": "src/App.vue",
             "language": "vue",
-            "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue';\nimport { MdButton, MdTextField } from '@awc-ui/vue';\nconst name = ref('');\n</script>\n\n<template>\n  <MdTextField label=\"Project name\" v-model=\"name\" />\n  <MdButton variant=\"filled\">Create project</MdButton>\n  <output>{{ name }}</output>\n</template>"
+            "code": "<script setup lang=\"ts\">\nimport { ref } from 'vue';\nimport { AwcButton, AwcTextField } from '@awc-ui/vue';\nconst name = ref('');\n</script>\n\n<template>\n  <AwcTextField label=\"Project name\" v-model=\"name\" />\n  <AwcButton variant=\"filled\">Create project</AwcButton>\n  <output>{{ name }}</output>\n</template>"
           }
         ]
       },

@@ -174,7 +174,7 @@ root.addEventListener('mdClick', function (e) {
   document.getElementById('load-ok').addEventListener('mdClick', () => load(false));
   document.getElementById('load-fail').addEventListener('mdClick', () => load(true));
 </script>`}
-  react={`import { MdButton, MdLoadingIndicator } from '@awc-ui/react';
+  react={`import { AwcButton, AwcLoadingIndicator } from '@awc-ui/react';
 import { useState } from 'react';
 
 export function Results() {
@@ -194,11 +194,11 @@ export function Results() {
 
   return (
     <>
-      <MdButton variant="filled" onMdClick={() => load(false)}>Load (succeeds)</MdButton>
-      <MdButton variant="outlined" onMdClick={() => load(true)}>Load (fails)</MdButton>
+      <AwcButton variant="filled" onMdClick={() => load(false)}>Load (succeeds)</AwcButton>
+      <AwcButton variant="outlined" onMdClick={() => load(true)}>Load (fails)</AwcButton>
 
       {loading
-        ? <MdLoadingIndicator variant="contained" label="Loading results" />
+        ? <AwcLoadingIndicator variant="contained" label="Loading results" />
         : <p>{text}</p>}
     </>
   );
@@ -300,7 +300,7 @@ The same promise for a fetch that starts on mount — note the `finally` /
     slot.querySelector('awc-loading-indicator')?.remove();   // success or failure
   }
 </script>`}
-  react={`import { MdLoadingIndicator } from '@awc-ui/react';
+  react={`import { AwcLoadingIndicator } from '@awc-ui/react';
 import { useEffect, useState } from 'react';
 
 export function Results() {
@@ -313,7 +313,7 @@ export function Results() {
       .catch(() => setState('error'));       // never leave it spinning
   }, []);
 
-  if (state === 'loading') return <MdLoadingIndicator label="Loading results" />;
+  if (state === 'loading') return <AwcLoadingIndicator label="Loading results" />;
   if (state === 'error') return <ErrorState />;
   return <RowList rows={rows} />;
 }`}

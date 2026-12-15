@@ -177,9 +177,9 @@ and [`awc-slider`](/components/slider/) pair, clamped to what the cash balance
 </awc-bottom-sheet>`}
   react={`import { useState } from 'react';
 import {
-  MdBottomSheet, MdButton, MdChip, MdLineChart, MdNumberField, MdSegmentedButton,
-  MdSegmentedButtonSet, MdSlider, MdSparkline, MdStatusDot, MdTable, MdTableBody,
-  MdTableCell, MdTableContainer, MdTableHead, MdTableRow
+  AwcBottomSheet, AwcButton, AwcChip, AwcLineChart, AwcNumberField, AwcSegmentedButton,
+  AwcSegmentedButtonSet, AwcSlider, AwcSparkline, AwcStatusDot, AwcTable, AwcTableBody,
+  AwcTableCell, AwcTableContainer, AwcTableHead, AwcTableRow
 } from '@awc-ui/react';
 
 const CASH = 12400;
@@ -227,72 +227,72 @@ export default function PortfolioMarkets() {
           <span>Portfolio value</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <strong>$108,136.40</strong>
-            <MdChip variant="assist" appearance="filled" color="success" density={-1} label="+$1,142.18 today" />
+            <AwcChip variant="assist" appearance="filled" color="success" density={-1} label="+$1,142.18 today" />
           </div>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
             {/* the dot stays decorative — the adjacent words carry the session state */}
-            <MdStatusDot state="online" size="small" /> NYSE — Market open, closes 4:00 PM ET
+            <AwcStatusDot state="online" size="small" /> NYSE — Market open, closes 4:00 PM ET
           </span>
         </div>
-        <MdSegmentedButtonSet aria-label="Chart range" density={-1} onMdChange={(e) => setRange(e.detail[0])}>
-          <MdSegmentedButton value="1w" label="1W" selected={range === '1w'} />
-          <MdSegmentedButton value="1m" label="1M" selected={range === '1m'} />
-          <MdSegmentedButton value="1y" label="1Y" selected={range === '1y'} />
-        </MdSegmentedButtonSet>
+        <AwcSegmentedButtonSet aria-label="Chart range" density={-1} onMdChange={(e) => setRange(e.detail[0])}>
+          <AwcSegmentedButton value="1w" label="1W" selected={range === '1w'} />
+          <AwcSegmentedButton value="1m" label="1M" selected={range === '1m'} />
+          <AwcSegmentedButton value="1y" label="1Y" selected={range === '1y'} />
+        </AwcSegmentedButtonSet>
       </div>
 
       {/* series and xAxis are arrays/objects, so they ride JSX props, not attributes */}
-      <MdLineChart area curve="monotone" legend="none" grid="horizontal" heightProp="240px"
+      <AwcLineChart area curve="monotone" legend="none" grid="horizontal" heightProp="240px"
         summary="Portfolio value over the selected range."
         xAxis={{ data: r.labels, scale: 'category' }}
         series={[{ label: 'Portfolio value', data: r.values, color: 'primary' }]}
         valueFormatter={(v) => v == null ? '' : '$' + Math.round(v / 100) / 10 + 'k'} />
 
-      <MdTableContainer>
-        <MdTable label="Holdings" columnTemplate="1.1fr 0.8fr 1fr 0.9fr 0.9fr 0.7fr" minWidth="640px">
-          <MdTableHead>
-            <MdTableRow rowgroup="head">
-              <MdTableCell head scope="col">Symbol</MdTableCell>
-              <MdTableCell head scope="col" numeric>Last</MdTableCell>
-              <MdTableCell head scope="col">7 days</MdTableCell>
-              <MdTableCell head scope="col" numeric>Value</MdTableCell>
-              <MdTableCell head scope="col">Gain/loss</MdTableCell>
-              <MdTableCell head scope="col" />
-            </MdTableRow>
-          </MdTableHead>
-          <MdTableBody>
+      <AwcTableContainer>
+        <AwcTable label="Holdings" columnTemplate="1.1fr 0.8fr 1fr 0.9fr 0.9fr 0.7fr" minWidth="640px">
+          <AwcTableHead>
+            <AwcTableRow rowgroup="head">
+              <AwcTableCell head scope="col">Symbol</AwcTableCell>
+              <AwcTableCell head scope="col" numeric>Last</AwcTableCell>
+              <AwcTableCell head scope="col">7 days</AwcTableCell>
+              <AwcTableCell head scope="col" numeric>Value</AwcTableCell>
+              <AwcTableCell head scope="col">Gain/loss</AwcTableCell>
+              <AwcTableCell head scope="col" />
+            </AwcTableRow>
+          </AwcTableHead>
+          <AwcTableBody>
             {HOLDINGS.map((row) => (
-              <MdTableRow key={row.symbol} value={row.symbol}>
-                <MdTableCell><strong>{row.symbol}</strong> {row.name}</MdTableCell>
-                <MdTableCell numeric>{money(row.price)}</MdTableCell>
-                <MdTableCell>
-                  <MdSparkline data={row.spark} labels={DAYS} color={row.color} showTooltip={false} heightProp="24px" />
-                </MdTableCell>
-                <MdTableCell numeric>{row.value}</MdTableCell>
-                <MdTableCell><MdChip variant="assist" appearance="filled" color={row.color} density={-2} label={row.gain} /></MdTableCell>
-                <MdTableCell><MdButton variant="text" onMdClick={() => openTicket(row.symbol)}>Trade</MdButton></MdTableCell>
-              </MdTableRow>
+              <AwcTableRow key={row.symbol} value={row.symbol}>
+                <AwcTableCell><strong>{row.symbol}</strong> {row.name}</AwcTableCell>
+                <AwcTableCell numeric>{money(row.price)}</AwcTableCell>
+                <AwcTableCell>
+                  <AwcSparkline data={row.spark} labels={DAYS} color={row.color} showTooltip={false} heightProp="24px" />
+                </AwcTableCell>
+                <AwcTableCell numeric>{row.value}</AwcTableCell>
+                <AwcTableCell><AwcChip variant="assist" appearance="filled" color={row.color} density={-2} label={row.gain} /></AwcTableCell>
+                <AwcTableCell><AwcButton variant="text" onMdClick={() => openTicket(row.symbol)}>Trade</AwcButton></AwcTableCell>
+              </AwcTableRow>
             ))}
-          </MdTableBody>
-        </MdTable>
-      </MdTableContainer>
+          </AwcTableBody>
+        </AwcTable>
+      </AwcTableContainer>
 
-      <MdBottomSheet open={open} closeable bottomDivider headline={'Trade ' + symbol + ' — ' + h.name}
+      <AwcBottomSheet open={open} closeable bottomDivider headline={'Trade ' + symbol + ' — ' + h.name}
         onMdClose={() => setOpen(false)}>
         <div style={{ display: 'grid', gap: '16px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
-            <MdSegmentedButtonSet aria-label="Order side" density={-1}
+            <AwcSegmentedButtonSet aria-label="Order side" density={-1}
               onMdChange={(e) => e.detail.length && setSide(e.detail[0])}>
-              <MdSegmentedButton value="buy" label="Buy" selected={side === 'buy'} />
-              <MdSegmentedButton value="sell" label="Sell" selected={side === 'sell'} />
-            </MdSegmentedButtonSet>
+              <AwcSegmentedButton value="buy" label="Buy" selected={side === 'buy'} />
+              <AwcSegmentedButton value="sell" label="Sell" selected={side === 'sell'} />
+            </AwcSegmentedButtonSet>
             <span>Last {money(h.price)}</span>
           </div>
           {/* both inputs render the same clamped state — programmatic writes are silent, so no loop */}
-          <MdNumberField label="Shares" min={1} max={max} step={1} value={shares}
+          <AwcNumberField label="Shares" min={1} max={max} step={1} value={shares}
             supportingText="Market order — executes at the next available price"
             onMdInput={(e) => e.detail.value != null && setQty(e.detail.value)} />
-          <MdSlider aria-label="Shares" min={1} max={max} step={1} value={shares} valueIndicator
+          <AwcSlider aria-label="Shares" min={1} max={max} step={1} value={shares} valueIndicator
             onMdInput={(e) => setQty(e.detail.value)} />
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
             <span>{side === 'buy' ? 'Estimated cost' : 'Estimated proceeds'}</span>
@@ -300,20 +300,20 @@ export default function PortfolioMarkets() {
           </div>
           <span>{side === 'buy' ? 'Cash available ' + money(CASH) : 'You hold ' + h.shares + ' shares'}</span>
         </div>
-        <MdButton slot="actions" variant="text" onMdClick={() => setOpen(false)}>Cancel</MdButton>
-        <MdButton slot="actions" variant="filled" onMdClick={() => setOpen(false)}>
+        <AwcButton slot="actions" variant="text" onMdClick={() => setOpen(false)}>Cancel</AwcButton>
+        <AwcButton slot="actions" variant="filled" onMdClick={() => setOpen(false)}>
           {(side === 'buy' ? 'Buy ' : 'Sell ') + shares + ' ' + symbol}
-        </MdButton>
-      </MdBottomSheet>
+        </AwcButton>
+      </AwcBottomSheet>
     </div>
   );
 }`}
   angular={`import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
-  MdBottomSheet, MdButton, MdChip, MdLineChart, MdNumberField, MdSegmentedButton,
-  MdSegmentedButtonSet, MdSlider, MdSparkline, MdStatusDot, MdTable, MdTableBody,
-  MdTableCell, MdTableContainer, MdTableHead, MdTableRow, NumericValueAccessor
+  AwcBottomSheet, AwcButton, AwcChip, AwcLineChart, AwcNumberField, AwcSegmentedButton,
+  AwcSegmentedButtonSet, AwcSlider, AwcSparkline, AwcStatusDot, AwcTable, AwcTableBody,
+  AwcTableCell, AwcTableContainer, AwcTableHead, AwcTableRow, NumericValueAccessor
 } from '@awc-ui/angular';
 
 const CASH = 12400;
@@ -337,9 +337,9 @@ const money = (n: number) => n.toLocaleString('en-US', { style: 'currency', curr
   selector: 'app-portfolio-markets',
   standalone: true,
   imports: [
-    FormsModule, NumericValueAccessor, MdBottomSheet, MdButton, MdChip, MdLineChart,
-    MdNumberField, MdSegmentedButton, MdSegmentedButtonSet, MdSlider, MdSparkline,
-    MdStatusDot, MdTable, MdTableBody, MdTableCell, MdTableContainer, MdTableHead, MdTableRow
+    FormsModule, NumericValueAccessor, AwcBottomSheet, AwcButton, AwcChip, AwcLineChart,
+    AwcNumberField, AwcSegmentedButton, AwcSegmentedButtonSet, AwcSlider, AwcSparkline,
+    AwcStatusDot, AwcTable, AwcTableBody, AwcTableCell, AwcTableContainer, AwcTableHead, AwcTableRow
   ],
   template:
     '<div class="portfolio">' +
@@ -471,9 +471,9 @@ export class PortfolioMarketsComponent implements OnInit {
   vue={`<script setup lang="ts">
 import { computed, ref } from 'vue';
 import {
-  MdBottomSheet, MdButton, MdChip, MdLineChart, MdNumberField, MdSegmentedButton,
-  MdSegmentedButtonSet, MdSlider, MdSparkline, MdStatusDot, MdTable, MdTableBody,
-  MdTableCell, MdTableContainer, MdTableHead, MdTableRow
+  AwcBottomSheet, AwcButton, AwcChip, AwcLineChart, AwcNumberField, AwcSegmentedButton,
+  AwcSegmentedButtonSet, AwcSlider, AwcSparkline, AwcStatusDot, AwcTable, AwcTableBody,
+  AwcTableCell, AwcTableContainer, AwcTableHead, AwcTableRow
 } from '@awc-ui/vue';
 
 const CASH = 12400;
@@ -533,60 +533,60 @@ function openTicket(sym: string) {
     <header>
       <div>
         <span>Portfolio value</span> <strong>$108,136.40</strong>
-        <MdChip variant="assist" appearance="filled" color="success" :density="-1" label="+$1,142.18 today" />
+        <AwcChip variant="assist" appearance="filled" color="success" :density="-1" label="+$1,142.18 today" />
         <!-- the dot stays decorative — the adjacent words carry the session state -->
-        <span class="session"><MdStatusDot state="online" size="small" /> NYSE — Market open, closes 4:00 PM ET</span>
+        <span class="session"><AwcStatusDot state="online" size="small" /> NYSE — Market open, closes 4:00 PM ET</span>
       </div>
-      <MdSegmentedButtonSet aria-label="Chart range" :density="-1" @md-change="onRange">
-        <MdSegmentedButton value="1w" label="1W" :selected="range === '1w'" />
-        <MdSegmentedButton value="1m" label="1M" :selected="range === '1m'" />
-        <MdSegmentedButton value="1y" label="1Y" :selected="range === '1y'" />
-      </MdSegmentedButtonSet>
+      <AwcSegmentedButtonSet aria-label="Chart range" :density="-1" @md-change="onRange">
+        <AwcSegmentedButton value="1w" label="1W" :selected="range === '1w'" />
+        <AwcSegmentedButton value="1m" label="1M" :selected="range === '1m'" />
+        <AwcSegmentedButton value="1y" label="1Y" :selected="range === '1y'" />
+      </AwcSegmentedButtonSet>
     </header>
 
-    <MdLineChart area curve="monotone" legend="none" grid="horizontal" height-prop="240px"
+    <AwcLineChart area curve="monotone" legend="none" grid="horizontal" height-prop="240px"
       summary="Portfolio value over the selected range."
       :x-axis="axis" :series="series" :value-formatter="fmtK" />
 
-    <MdTableContainer>
-      <MdTable label="Holdings" column-template="1.1fr 0.8fr 1fr 0.9fr 0.9fr 0.7fr" min-width="640px">
-        <MdTableHead>
-          <MdTableRow rowgroup="head">
-            <MdTableCell head scope="col">Symbol</MdTableCell>
-            <MdTableCell head scope="col" numeric>Last</MdTableCell>
-            <MdTableCell head scope="col">7 days</MdTableCell>
-            <MdTableCell head scope="col" numeric>Value</MdTableCell>
-            <MdTableCell head scope="col">Gain/loss</MdTableCell>
-            <MdTableCell head scope="col" />
-          </MdTableRow>
-        </MdTableHead>
-        <MdTableBody>
-          <MdTableRow v-for="h in HOLDINGS" :key="h.symbol" :value="h.symbol">
-            <MdTableCell><strong>{{ h.symbol }}</strong> {{ h.name }}</MdTableCell>
-            <MdTableCell numeric>{{ money(h.price) }}</MdTableCell>
-            <MdTableCell>
-              <MdSparkline :data="h.spark" :labels="DAYS" :color="h.color" :show-tooltip="false" height-prop="24px" />
-            </MdTableCell>
-            <MdTableCell numeric>{{ h.value }}</MdTableCell>
-            <MdTableCell><MdChip variant="assist" appearance="filled" :color="h.color" :density="-2" :label="h.gain" /></MdTableCell>
-            <MdTableCell><MdButton variant="text" @md-click="openTicket(h.symbol)">Trade</MdButton></MdTableCell>
-          </MdTableRow>
-        </MdTableBody>
-      </MdTable>
-    </MdTableContainer>
+    <AwcTableContainer>
+      <AwcTable label="Holdings" column-template="1.1fr 0.8fr 1fr 0.9fr 0.9fr 0.7fr" min-width="640px">
+        <AwcTableHead>
+          <AwcTableRow rowgroup="head">
+            <AwcTableCell head scope="col">Symbol</AwcTableCell>
+            <AwcTableCell head scope="col" numeric>Last</AwcTableCell>
+            <AwcTableCell head scope="col">7 days</AwcTableCell>
+            <AwcTableCell head scope="col" numeric>Value</AwcTableCell>
+            <AwcTableCell head scope="col">Gain/loss</AwcTableCell>
+            <AwcTableCell head scope="col" />
+          </AwcTableRow>
+        </AwcTableHead>
+        <AwcTableBody>
+          <AwcTableRow v-for="h in HOLDINGS" :key="h.symbol" :value="h.symbol">
+            <AwcTableCell><strong>{{ h.symbol }}</strong> {{ h.name }}</AwcTableCell>
+            <AwcTableCell numeric>{{ money(h.price) }}</AwcTableCell>
+            <AwcTableCell>
+              <AwcSparkline :data="h.spark" :labels="DAYS" :color="h.color" :show-tooltip="false" height-prop="24px" />
+            </AwcTableCell>
+            <AwcTableCell numeric>{{ h.value }}</AwcTableCell>
+            <AwcTableCell><AwcChip variant="assist" appearance="filled" :color="h.color" :density="-2" :label="h.gain" /></AwcTableCell>
+            <AwcTableCell><AwcButton variant="text" @md-click="openTicket(h.symbol)">Trade</AwcButton></AwcTableCell>
+          </AwcTableRow>
+        </AwcTableBody>
+      </AwcTable>
+    </AwcTableContainer>
 
-    <MdBottomSheet :open="open" closeable bottom-divider :headline="'Trade ' + symbol + ' — ' + holding.name"
+    <AwcBottomSheet :open="open" closeable bottom-divider :headline="'Trade ' + symbol + ' — ' + holding.name"
       @md-close="open = false">
       <div class="ticket">
-        <MdSegmentedButtonSet aria-label="Order side" :density="-1" @md-change="onSide">
-          <MdSegmentedButton value="buy" label="Buy" :selected="side === 'buy'" />
-          <MdSegmentedButton value="sell" label="Sell" :selected="side === 'sell'" />
-        </MdSegmentedButtonSet>
+        <AwcSegmentedButtonSet aria-label="Order side" :density="-1" @md-change="onSide">
+          <AwcSegmentedButton value="buy" label="Buy" :selected="side === 'buy'" />
+          <AwcSegmentedButton value="sell" label="Sell" :selected="side === 'sell'" />
+        </AwcSegmentedButtonSet>
         <span>Last {{ money(holding.price) }}</span>
         <!-- both inputs render the same clamped state — programmatic writes are silent, so no loop -->
-        <MdNumberField label="Shares" :min="1" :max="max" :step="1" :value="shares"
+        <AwcNumberField label="Shares" :min="1" :max="max" :step="1" :value="shares"
           supporting-text="Market order — executes at the next available price" @md-input="onQty" />
-        <MdSlider aria-label="Shares" :min="1" :max="max" :step="1" :value="shares" value-indicator
+        <AwcSlider aria-label="Shares" :min="1" :max="max" :step="1" :value="shares" value-indicator
           @md-input="onSlide" />
         <div class="estimate">
           <span>{{ side === 'buy' ? 'Estimated cost' : 'Estimated proceeds' }}</span>
@@ -594,9 +594,9 @@ function openTicket(sym: string) {
         </div>
         <span class="limit">{{ limitNote }}</span>
       </div>
-      <MdButton slot="actions" variant="text" @md-click="open = false">Cancel</MdButton>
-      <MdButton slot="actions" variant="filled" @md-click="open = false">{{ submitLabel }}</MdButton>
-    </MdBottomSheet>
+      <AwcButton slot="actions" variant="text" @md-click="open = false">Cancel</AwcButton>
+      <AwcButton slot="actions" variant="filled" @md-click="open = false">{{ submitLabel }}</AwcButton>
+    </AwcBottomSheet>
   </div>
 </template>`}
   svelte={`<script>

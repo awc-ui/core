@@ -322,7 +322,7 @@ precedence.
 </awc-search>`}
   label="An app-bar icon button drives a search that renders nothing at rest"
   react={`import { useState } from 'react';
-import { MdSearch, MdIconButton, MdList, MdListItem } from '@awc-ui/react';
+import { AwcSearch, AwcIconButton, AwcList, AwcListItem } from '@awc-ui/react';
 
 export function FileSearch() {
   // A ref is the natural handle in React, so pass the element itself.
@@ -330,14 +330,14 @@ export function FileSearch() {
 
   return (
     <>
-      <MdIconButton ref={setTrigger} icon="search" aria-label="Search files" />
+      <AwcIconButton ref={setTrigger} icon="search" aria-label="Search files" />
 
-      <MdSearch triggerElement={trigger} layout="docked" placeholder="Search files">
-        <MdList slot="results">
-          <MdListItem headline="Quarterly report.pdf" />
-          <MdListItem headline="Roadmap.key" />
-        </MdList>
-      </MdSearch>
+      <AwcSearch triggerElement={trigger} layout="docked" placeholder="Search files">
+        <AwcList slot="results">
+          <AwcListItem headline="Quarterly report.pdf" />
+          <AwcListItem headline="Roadmap.key" />
+        </AwcList>
+      </AwcSearch>
     </>
   );
 }`}
@@ -473,11 +473,11 @@ const trigger = ref<HTMLElement | null>(null);
     console.log('cleared');
   });
 </script>`}
-  react={`import { MdSearch } from '@awc-ui/react';
+  react={`import { AwcSearch } from '@awc-ui/react';
 
 export function DocsSearch() {
   return (
-    <MdSearch
+    <AwcSearch
       layout="docked"
       debounce={300}
       placeholder="Search the docs…"
@@ -649,7 +649,7 @@ box, so the trailing cluster never jumps.
   });
 </script>`}
   react={`import { useRef, useState } from 'react';
-import { MdSearch, MdList, MdListItem } from '@awc-ui/react';
+import { AwcSearch, AwcList, AwcListItem } from '@awc-ui/react';
 
 export function ProductSearch() {
   const [rows, setRows] = useState<string[]>([]);
@@ -657,7 +657,7 @@ export function ProductSearch() {
   const token = useRef(0);
 
   return (
-    <MdSearch
+    <AwcSearch
       layout="docked"
       debounce={300}
       throttle={1000}
@@ -674,10 +674,10 @@ export function ProductSearch() {
         setLoading(false);
       }}
     >
-      <MdList slot="results">
-        {rows.map((row) => <MdListItem key={row} headline={row} />)}
-      </MdList>
-    </MdSearch>
+      <AwcList slot="results">
+        {rows.map((row) => <AwcListItem key={row} headline={row} />)}
+      </AwcList>
+    </AwcSearch>
   );
 }`}
   angular={`import { CommonModule } from '@angular/common';

@@ -26,7 +26,7 @@ try {
       }));
     } }],
   });
-  const { MdAutocomplete, MdCheckbox, MdMultiSelect, MdSideSheet, MdSlider, MdTab, MdTabs, MdTextField } =
+  const { AwcAutocomplete, AwcCheckbox, AwcMultiSelect, AwcSideSheet, AwcSlider, AwcTab, AwcTabs, AwcTextField } =
     await import(pathToFileURL(join(out, 'components.mjs')));
   const firstValues = ['not-listed', 'disabled', 'available'];
   const secondValues = ['available', 'disabled'];
@@ -35,13 +35,13 @@ try {
     { value: 'disabled', label: 'Disabled choice', disabled: true },
   ];
   const app = createSSRApp({ render: () => h('main', [
-    h(MdTabs, { activeTabIndex: 1 }, () => [h(MdTab, { label: 'Overview' }), h(MdTab, { label: 'Activity' })]),
-    h(MdSlider, { range: true, valueStart: 10, valueEnd: 65 }),
-    h(MdSideSheet, { sheetAriaLabel: 'Filters & sorting' }),
-    h(MdTextField, { spellcheck: false, label: 'Details' }),
-    h(MdCheckbox, { modelValue: true, error: true, errorText: 'Needs attention', 'onUpdate:modelValue': () => {} }),
-    h(MdMultiSelect, { options, modelValue: firstValues, countFormatter: () => 'private function' }),
-    h(MdAutocomplete, { multiple: true, options, modelValue: secondValues }),
+    h(AwcTabs, { activeTabIndex: 1 }, () => [h(AwcTab, { label: 'Overview' }), h(AwcTab, { label: 'Activity' })]),
+    h(AwcSlider, { range: true, valueStart: 10, valueEnd: 65 }),
+    h(AwcSideSheet, { sheetAriaLabel: 'Filters & sorting' }),
+    h(AwcTextField, { spellcheck: false, label: 'Details' }),
+    h(AwcCheckbox, { modelValue: true, error: true, errorText: 'Needs attention', 'onUpdate:modelValue': () => {} }),
+    h(AwcMultiSelect, { options, modelValue: firstValues, countFormatter: () => 'private function' }),
+    h(AwcAutocomplete, { multiple: true, options, modelValue: secondValues }),
   ]) });
   const html = await renderVue(app);
   assert.match(html, /active-tab-index="1"/);

@@ -251,7 +251,7 @@ const bootAt = (indent: string) =>
     .map((l) => (l.trim() ? indent + l : ""))
     .join("\n");
 
-const pascal = tag.replace(/^awc-/, 'md-').replace(/(^|-)([a-z])/g, (_m, _d, c) => c.toUpperCase());
+const pascal = tag.replace(/(^|-)([a-z])/g, (_m, _d, c) => c.toUpperCase());
 
 // Data hoisted to consts so the markup stays readable, and passed as DIRECT
 // PROPS rather than assigned through a ref. Every wrapper here sets a complex

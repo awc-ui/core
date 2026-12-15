@@ -316,9 +316,9 @@ your own store or API.
   `}
   react={`import { useMemo, useRef, useState } from 'react';
 import {
-  MdButton, MdCheckbox, MdChip, MdMenu, MdMenuItem, MdSearch, MdSnackbar,
-  MdSplitButton, MdStatusDot, MdTable, MdTableBody, MdTableCell, MdTableContainer,
-  MdTableHead, MdTablePagination, MdTableRow, MdTableSortLabel, MdTableToolbar,
+  AwcButton, AwcCheckbox, AwcChip, AwcMenu, AwcMenuItem, AwcSearch, AwcSnackbar,
+  AwcSplitButton, AwcStatusDot, AwcTable, AwcTableBody, AwcTableCell, AwcTableContainer,
+  AwcTableHead, AwcTablePagination, AwcTableRow, AwcTableSortLabel, AwcTableToolbar,
 } from '@awc-ui/react';
 
 const DOT = { Active: 'online', Invited: 'away', Suspended: 'offline' };
@@ -392,84 +392,84 @@ export function MemberConsole() {
 
   return (
     <div style={{ display: 'grid', gap: '16px' }}>
-      <MdSearch layout="docked" trigger="bar" fullWidth debounce={200}
+      <AwcSearch layout="docked" trigger="bar" fullWidth debounce={200}
         placeholder="Search name or role" inputAriaLabel="Search members"
         onMdSearch={(e) => filter(() => setQuery(e.detail.value))}>
         <div slot="results" style={{ padding: '12px 16px' }}>
           {rows.length + ' of ' + members.length + ' members match'}
         </div>
-      </MdSearch>
+      </AwcSearch>
 
       <div role="group" aria-label="Filter by status" style={{ display: 'flex', gap: '8px' }}>
         {['Active', 'Invited', 'Suspended'].map((s) => (
-          <MdChip key={s} variant="filter" label={s}
+          <AwcChip key={s} variant="filter" label={s}
             onMdSelect={(e) => filter(() => setStatuses((prev) =>
               e.detail.selected ? [...prev, s] : prev.filter((x) => x !== s)))} />
         ))}
       </div>
 
-      <MdTableContainer variant="outlined">
-        <MdTableToolbar slot="top" headline="Workspace members"
+      <AwcTableContainer variant="outlined">
+        <AwcTableToolbar slot="top" headline="Workspace members"
           supportingText={'Fabrikam GmbH · ' + members.length + ' seats'} autoBind>
-          <MdSplitButton slot="actions" id="export-split" variant="tonal" icon="download"
+          <AwcSplitButton slot="actions" id="export-split" variant="tonal" icon="download"
             label="Export CSV" menuLabel="More export options" controls="export-menu"
             trailingChecked={menuOpen}
             onMdLeadingClick={() => exportToast(rows.length, 'filtered rows')}
             onMdTrailingClick={(e) => setMenuOpen(e.detail.checked)} />
-          <MdButton slot="selection-actions" variant="filled" icon="person_off"
-            onMdClick={deactivate}>Deactivate</MdButton>
-        </MdTableToolbar>
-        <MdTable ref={grid} selection="multiple" striped label="Workspace members"
+          <AwcButton slot="selection-actions" variant="filled" icon="person_off"
+            onMdClick={deactivate}>Deactivate</AwcButton>
+        </AwcTableToolbar>
+        <AwcTable ref={grid} selection="multiple" striped label="Workspace members"
           columnTemplate="auto 1.6fr 1fr 1.2fr 110px" minWidth="620px"
           sortBy={sort.column} sortOrder={sort.order}
           rowOffset={shownPage * perPage} rowCount={rows.length} empty={rows.length === 0}
           onMdSortChange={(e) => setSort(e.detail)}
           onMdSelectionChange={(e) => setSelected(e.detail.values)}>
-          <MdTableHead>
-            <MdTableRow rowgroup="head">
-              <MdTableCell head padding="checkbox"><MdCheckbox aria-label="Select all members" /></MdTableCell>
-              <MdTableCell head scope="col"><MdTableSortLabel column="name">Member</MdTableSortLabel></MdTableCell>
-              <MdTableCell head scope="col">Role</MdTableCell>
-              <MdTableCell head scope="col">Status</MdTableCell>
-              <MdTableCell head scope="col" numeric>
-                <MdTableSortLabel column="last-active" defaultOrder="desc">Last active</MdTableSortLabel>
-              </MdTableCell>
-            </MdTableRow>
-          </MdTableHead>
-          <MdTableBody>
+          <AwcTableHead>
+            <AwcTableRow rowgroup="head">
+              <AwcTableCell head padding="checkbox"><AwcCheckbox aria-label="Select all members" /></AwcTableCell>
+              <AwcTableCell head scope="col"><AwcTableSortLabel column="name">Member</AwcTableSortLabel></AwcTableCell>
+              <AwcTableCell head scope="col">Role</AwcTableCell>
+              <AwcTableCell head scope="col">Status</AwcTableCell>
+              <AwcTableCell head scope="col" numeric>
+                <AwcTableSortLabel column="last-active" defaultOrder="desc">Last active</AwcTableSortLabel>
+              </AwcTableCell>
+            </AwcTableRow>
+          </AwcTableHead>
+          <AwcTableBody>
             {pageRows.map((m) => (
-              <MdTableRow key={m.id} value={m.id}>
-                <MdTableCell padding="checkbox"><MdCheckbox aria-label={'Select ' + m.name} /></MdTableCell>
-                <MdTableCell>{m.name}</MdTableCell>
-                <MdTableCell>{m.role}</MdTableCell>
-                <MdTableCell>
+              <AwcTableRow key={m.id} value={m.id}>
+                <AwcTableCell padding="checkbox"><AwcCheckbox aria-label={'Select ' + m.name} /></AwcTableCell>
+                <AwcTableCell>{m.name}</AwcTableCell>
+                <AwcTableCell>{m.role}</AwcTableCell>
+                <AwcTableCell>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                    <MdStatusDot inline size="small" state={DOT[m.status]} />
+                    <AwcStatusDot inline size="small" state={DOT[m.status]} />
                     {m.status}
                   </span>
-                </MdTableCell>
-                <MdTableCell numeric>{ago(m.hoursAgo)}</MdTableCell>
-              </MdTableRow>
+                </AwcTableCell>
+                <AwcTableCell numeric>{ago(m.hoursAgo)}</AwcTableCell>
+              </AwcTableRow>
             ))}
-          </MdTableBody>
+          </AwcTableBody>
           <div slot="empty">No members match the current filters.</div>
-        </MdTable>
-        <MdTablePagination slot="bottom" count={rows.length} page={shownPage}
+        </AwcTable>
+        <AwcTablePagination slot="bottom" count={rows.length} page={shownPage}
           rowsPerPage={perPage} rowsPerPageOptions="5,10,all"
           onMdPageChange={(e) => setPage(e.detail.page)}
           onMdRowsPerPageChange={(e) => { setPerPage(e.detail.rowsPerPage); setPage(0); }} />
-      </MdTableContainer>
+      </AwcTableContainer>
 
-      <MdMenu id="export-menu" anchor="export-split" placement="bottom-end"
+      <AwcMenu id="export-menu" anchor="export-split" placement="bottom-end"
         open={menuOpen} onMdClose={() => setMenuOpen(false)}>
-        <MdMenuItem headline="Export filtered rows" onMdClick={() => exportToast(rows.length, 'filtered rows')} />
-        <MdMenuItem headline="Export selected rows" onMdClick={() => exportToast(selected.length, 'selected rows')} />
-        <MdMenuItem headline="Export all members" onMdClick={() => exportToast(members.length, 'members')} />
-      </MdMenu>
+        <AwcMenuItem headline="Export filtered rows" onMdClick={() => exportToast(rows.length, 'filtered rows')} />
+        <AwcMenuItem headline="Export selected rows" onMdClick={() => exportToast(selected.length, 'selected rows')} />
+        <AwcMenuItem headline="Export all members" onMdClick={() => exportToast(members.length, 'members')} />
+      </AwcMenu>
 
       {/* The action button never closes the snackbar itself: hide with a reason,
           then branch on that reason in mdClose. */}
-      <MdSnackbar ref={snack} message={toast.message} action={toast.action}
+      <AwcSnackbar ref={snack} message={toast.message} action={toast.action}
         onMdAction={() => snack.current.hide('action')} onMdClose={onSnackClose} />
     </div>
   );
@@ -658,9 +658,9 @@ export class MembersConsoleComponent {
   vue={`<script setup lang="ts">
 import { computed, ref } from 'vue';
 import {
-  MdButton, MdCheckbox, MdChip, MdMenu, MdMenuItem, MdSearch, MdSnackbar,
-  MdSplitButton, MdStatusDot, MdTable, MdTableBody, MdTableCell, MdTableContainer,
-  MdTableHead, MdTablePagination, MdTableRow, MdTableSortLabel, MdTableToolbar
+  AwcButton, AwcCheckbox, AwcChip, AwcMenu, AwcMenuItem, AwcSearch, AwcSnackbar,
+  AwcSplitButton, AwcStatusDot, AwcTable, AwcTableBody, AwcTableCell, AwcTableContainer,
+  AwcTableHead, AwcTablePagination, AwcTableRow, AwcTableSortLabel, AwcTableToolbar
 } from '@awc-ui/vue';
 
 interface Member { id: string; name: string; role: string; status: string; hoursAgo: number; }
@@ -757,78 +757,78 @@ function exportToast(n: number, scope: string) {
 </script>
 
 <template>
-  <MdSearch layout="docked" trigger="bar" full-width :debounce="200"
+  <AwcSearch layout="docked" trigger="bar" full-width :debounce="200"
     placeholder="Search name or role" input-aria-label="Search members"
     @md-search="onSearch($event.detail.value)">
     <div slot="results">{{ rows.length }} of {{ members.length }} members match</div>
-  </MdSearch>
+  </AwcSearch>
 
   <div role="group" aria-label="Filter by status">
-    <MdChip v-for="s in ['Active', 'Invited', 'Suspended']" :key="s" variant="filter" :label="s"
+    <AwcChip v-for="s in ['Active', 'Invited', 'Suspended']" :key="s" variant="filter" :label="s"
       @md-select="toggleStatus(s, $event.detail.selected)" />
   </div>
 
-  <MdTableContainer variant="outlined">
-    <MdTableToolbar slot="top" headline="Workspace members"
+  <AwcTableContainer variant="outlined">
+    <AwcTableToolbar slot="top" headline="Workspace members"
       :supporting-text="'Fabrikam GmbH · ' + members.length + ' seats'" auto-bind>
-      <MdSplitButton slot="actions" id="export-split" variant="tonal" icon="download"
+      <AwcSplitButton slot="actions" id="export-split" variant="tonal" icon="download"
         label="Export CSV" menu-label="More export options" controls="export-menu"
         :trailing-checked="menuOpen"
         @md-leading-click="exportToast(rows.length, 'filtered rows')"
         @md-trailing-click="menuOpen = $event.detail.checked" />
-      <MdButton slot="selection-actions" variant="filled" icon="person_off"
-        @md-click="deactivate">Deactivate</MdButton>
-    </MdTableToolbar>
+      <AwcButton slot="selection-actions" variant="filled" icon="person_off"
+        @md-click="deactivate">Deactivate</AwcButton>
+    </AwcTableToolbar>
 
-    <MdTable ref="grid" selection="multiple" striped label="Workspace members"
+    <AwcTable ref="grid" selection="multiple" striped label="Workspace members"
       column-template="auto 1.6fr 1fr 1.2fr 110px" min-width="620px"
       :sort-by="sort.column" :sort-order="sort.order"
       :row-offset="shownPage * perPage" :row-count="rows.length" :empty="rows.length === 0"
       @md-sort-change="sort = $event.detail"
       @md-selection-change="selected = $event.detail.values">
-      <MdTableHead>
-        <MdTableRow rowgroup="head">
-          <MdTableCell head padding="checkbox"><MdCheckbox aria-label="Select all members" /></MdTableCell>
-          <MdTableCell head scope="col"><MdTableSortLabel column="name">Member</MdTableSortLabel></MdTableCell>
-          <MdTableCell head scope="col">Role</MdTableCell>
-          <MdTableCell head scope="col">Status</MdTableCell>
-          <MdTableCell head scope="col" numeric>
-            <MdTableSortLabel column="last-active" default-order="desc">Last active</MdTableSortLabel>
-          </MdTableCell>
-        </MdTableRow>
-      </MdTableHead>
-      <MdTableBody>
-        <MdTableRow v-for="m in pageRows" :key="m.id" :value="m.id">
-          <MdTableCell padding="checkbox"><MdCheckbox :aria-label="'Select ' + m.name" /></MdTableCell>
-          <MdTableCell>{{ m.name }}</MdTableCell>
-          <MdTableCell>{{ m.role }}</MdTableCell>
-          <MdTableCell>
+      <AwcTableHead>
+        <AwcTableRow rowgroup="head">
+          <AwcTableCell head padding="checkbox"><AwcCheckbox aria-label="Select all members" /></AwcTableCell>
+          <AwcTableCell head scope="col"><AwcTableSortLabel column="name">Member</AwcTableSortLabel></AwcTableCell>
+          <AwcTableCell head scope="col">Role</AwcTableCell>
+          <AwcTableCell head scope="col">Status</AwcTableCell>
+          <AwcTableCell head scope="col" numeric>
+            <AwcTableSortLabel column="last-active" default-order="desc">Last active</AwcTableSortLabel>
+          </AwcTableCell>
+        </AwcTableRow>
+      </AwcTableHead>
+      <AwcTableBody>
+        <AwcTableRow v-for="m in pageRows" :key="m.id" :value="m.id">
+          <AwcTableCell padding="checkbox"><AwcCheckbox :aria-label="'Select ' + m.name" /></AwcTableCell>
+          <AwcTableCell>{{ m.name }}</AwcTableCell>
+          <AwcTableCell>{{ m.role }}</AwcTableCell>
+          <AwcTableCell>
             <span style="display: inline-flex; align-items: center; gap: 8px;">
-              <MdStatusDot inline size="small" :state="DOT[m.status]" />{{ m.status }}
+              <AwcStatusDot inline size="small" :state="DOT[m.status]" />{{ m.status }}
             </span>
-          </MdTableCell>
-          <MdTableCell numeric>{{ ago(m.hoursAgo) }}</MdTableCell>
-        </MdTableRow>
-      </MdTableBody>
+          </AwcTableCell>
+          <AwcTableCell numeric>{{ ago(m.hoursAgo) }}</AwcTableCell>
+        </AwcTableRow>
+      </AwcTableBody>
       <div slot="empty">No members match the current filters.</div>
-    </MdTable>
+    </AwcTable>
 
-    <MdTablePagination slot="bottom" :count="rows.length" :page="shownPage"
+    <AwcTablePagination slot="bottom" :count="rows.length" :page="shownPage"
       :rows-per-page="perPage" rows-per-page-options="5,10,all"
       @md-page-change="page = $event.detail.page"
       @md-rows-per-page-change="perPage = $event.detail.rowsPerPage; page = 0" />
-  </MdTableContainer>
+  </AwcTableContainer>
 
-  <MdMenu id="export-menu" anchor="export-split" placement="bottom-end"
+  <AwcMenu id="export-menu" anchor="export-split" placement="bottom-end"
     :open="menuOpen" @md-close="menuOpen = false">
-    <MdMenuItem headline="Export filtered rows" @md-click="exportToast(rows.length, 'filtered rows')" />
-    <MdMenuItem headline="Export selected rows" @md-click="exportToast(selected.length, 'selected rows')" />
-    <MdMenuItem headline="Export all members" @md-click="exportToast(members.length, 'members')" />
-  </MdMenu>
+    <AwcMenuItem headline="Export filtered rows" @md-click="exportToast(rows.length, 'filtered rows')" />
+    <AwcMenuItem headline="Export selected rows" @md-click="exportToast(selected.length, 'selected rows')" />
+    <AwcMenuItem headline="Export all members" @md-click="exportToast(members.length, 'members')" />
+  </AwcMenu>
 
   <!-- The action button never closes the snackbar itself: hide with a reason,
        then branch on that reason in mdClose. -->
-  <MdSnackbar ref="snack" :message="snackMessage" :action="snackAction"
+  <AwcSnackbar ref="snack" :message="snackMessage" :action="snackAction"
     @md-action="snack.$el.hide('action')" @md-close="onSnackClose($event.detail.reason)" />
 </template>`}
   svelte={`<script>

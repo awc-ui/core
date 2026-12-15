@@ -830,7 +830,7 @@ Click a continent to descend, then use **Back** to come up again:
   label="Click a bar to descend"
   storyId="charts-bar-chart--drill-down"
   react={`import { useRef, useState } from 'react';
-  import { MdBarChart, MdBreadcrumbs, MdBreadcrumbItem, MdButton } from '@awc-ui/react';
+  import { AwcBarChart, AwcBreadcrumbs, AwcBreadcrumbItem, AwcButton } from '@awc-ui/react';
 
   // Trimmed for the snippet — the hierarchy is YOURS, and drill() only animates
   // the swap between two levels you hand it.
@@ -862,14 +862,14 @@ Click a continent to descend, then use **Back** to come up again:
 
     return (
       <>
-        <MdButton variant="outlined" disabled={parent < 0} onMdClick={up}>Back</MdButton>
-        <MdBreadcrumbs separator="›" aria-label="Drill-down trail">
+        <AwcButton variant="outlined" disabled={parent < 0} onMdClick={up}>Back</AwcButton>
+        <AwcBreadcrumbs separator="›" aria-label="Drill-down trail">
           {path.map((label, i) => (
-            <MdBreadcrumbItem key={label} href="#" current={i === path.length - 1}>{label}</MdBreadcrumbItem>
+            <AwcBreadcrumbItem key={label} href="#" current={i === path.length - 1}>{label}</AwcBreadcrumbItem>
           ))}
-        </MdBreadcrumbs>
+        </AwcBreadcrumbs>
 
-        <MdBarChart
+        <AwcBarChart
           ref={chart}
           legend="none"
           showLabels
@@ -1143,7 +1143,7 @@ const timer = setInterval(() => {
   label="Press play — city populations, 1950 → 2020"
   storyId="charts-bar-chart--bar-race"
   react={`import { useRef, useState } from 'react';
-  import { MdBarChart, MdIconButton, MdSlider } from '@awc-ui/react';
+  import { AwcBarChart, AwcIconButton, AwcSlider } from '@awc-ui/react';
 
   const CITIES = ['New York', 'Tokyo', 'Delhi', 'Shanghai', 'Mexico City', 'São Paulo'];
   const FRAMES = [
@@ -1204,13 +1204,13 @@ const timer = setInterval(() => {
 
     return (
       <>
-        <MdIconButton variant="filled" icon={playing ? 'pause' : 'play_arrow'}
+        <AwcIconButton variant="filled" icon={playing ? 'pause' : 'play_arrow'}
                       aria-label="Play or pause" onMdClick={toggle} />
-        <MdSlider min={FIRST} max={LAST} step={0.1} value={year} aria-label="Year"
+        <AwcSlider min={FIRST} max={LAST} step={0.1} value={year} aria-label="Year"
                   onMdInput={(e) => { stop(); setYear(e.detail.value); }} />
         <span>{Math.round(year)}</span>
 
-        <MdBarChart
+        <AwcBarChart
           layout="horizontal" legend="none" showLabels noAnimation
           xAxis={{ data: CITIES }}
           yAxis={{ min: 0, max: 40 }}
@@ -1611,7 +1611,7 @@ exist once you have every series at the hovered category, which is exactly what
   label="tooltipRenderer — column total and per-series share"
   storyId="charts-bar-chart--stacked"
   react={`import { useCallback } from 'react';
-  import { MdBarChart } from '@awc-ui/react';
+  import { AwcBarChart } from '@awc-ui/react';
   // The renderer builds plain DOM — nothing React-specific — so it lives in its
   // own module rather than being redefined per framework. See the HTML tab for
   // the full body.
@@ -1632,7 +1632,7 @@ exist once you have every series at the hovered category, which is exactly what
     const tooltipRenderer = useCallback(sessionsCard, []);
 
     return (
-      <MdBarChart
+      <AwcBarChart
         series={series}
         xAxis={xAxis}
         tooltipRenderer={tooltipRenderer}
@@ -1928,7 +1928,7 @@ chart.addEventListener('mdHover', (e) => {
   chart.addEventListener('mdHover',       (e) => console.log('hover', e.detail.dataIndex));
   chart.addEventListener('mdZoom',        (e) => console.log('zoom', e.detail.startIndex, e.detail.endIndex));
 \x3C/script>`}
-  react={`import { MdBarChart } from '@awc-ui/react';
+  react={`import { AwcBarChart } from '@awc-ui/react';
 
 const series = [
   { label: '2025', color: 'primary', data: [12, 19, 7, 14] },
@@ -1944,7 +1944,7 @@ const usd = (v?: number | null) =>
 
 export function RevenueChart() {
   return (
-    <MdBarChart
+    <AwcBarChart
       label="Revenue by region"
       legend="top-end"
       zoom="slider"
@@ -2361,7 +2361,7 @@ if (chart) Object.assign(chart, {
     ],
   });
 \x3C/script>`}
-  react={`import { MdBarChart } from '@awc-ui/react';
+  react={`import { AwcBarChart } from '@awc-ui/react';
 import './framed.css';   // holds the ::part(canvas) rule above
 
 const series = [
@@ -2372,7 +2372,7 @@ const xAxis = { data: ['Q1', 'Q2', 'Q3', 'Q4'] };
 
 export function FramedChart() {
   return (
-    <MdBarChart
+    <AwcBarChart
       className="framed"
       label="Sessions by device"
       legend="bottom"

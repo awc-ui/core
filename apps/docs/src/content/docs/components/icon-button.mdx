@@ -184,14 +184,14 @@ checking whether `toggle` is set.
     if (!(await persist(wanted))) btn.selected = !wanted;   // revert on failure
   });
 </script>`}
-  react={`import { MdIconButton } from '@awc-ui/react';
+  react={`import { AwcIconButton } from '@awc-ui/react';
 import { useRef } from 'react';
 
 export function FavoriteButton() {
   const ref = useRef<HTMLElement & { selected: boolean }>(null);
 
   return (
-    <MdIconButton
+    <AwcIconButton
       ref={ref}
       toggle
       icon="favorite_border"

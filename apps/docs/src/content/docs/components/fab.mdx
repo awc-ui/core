@@ -244,10 +244,10 @@ soft-disabled FAB swallows the activation and emits nothing.
   document.getElementById('create')
     .addEventListener('mdClick', () => openComposer());
 </script>`}
-  react={`import { MdFab } from '@awc-ui/react';
+  react={`import { AwcFab } from '@awc-ui/react';
 
 export function CreateFab() {
-  return <MdFab icon="add" label="Create" onMdClick={() => openComposer()} />;
+  return <AwcFab icon="add" label="Create" onMdClick={() => openComposer()} />;
 }`}
   angular={`import { Component } from '@angular/core';
 

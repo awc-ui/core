@@ -687,14 +687,14 @@ const chart = document.getElementById('trend');
 chart.series = [{ label: 'Users', color: 'primary', data: [40, 62, 55, 78, 70, 96, 88, 110, 102, 128] }];
 chart.xAxis = { data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'] };
 \x3C/script>`}
-  react={`import { MdLineChart } from '@awc-ui/react';
+  react={`import { AwcLineChart } from '@awc-ui/react';
 
 const SERIES = [{ label: 'Users', color: 'primary', data: [40, 62, 55, 78, 70, 96, 88, 110, 102, 128] }];
 const X_AXIS = { data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'] };
 
 export function Trend() {
   return (
-    <MdLineChart
+    <AwcLineChart
       animation="draw"
       animationDuration={900}
       curve="smooth"
@@ -824,7 +824,7 @@ chart.series = [
 document.getElementById('replay').addEventListener('click', () => chart.replay());
 \x3C/script>`}
   react={`import { useRef } from 'react';
-import { MdLineChart, MdButton } from '@awc-ui/react';
+import { AwcLineChart, AwcButton } from '@awc-ui/react';
 
 const X_AXIS = { data: [0, 1, 2, 3, 4, 5, 6, 7], scale: 'value', label: 'Quarter' };
 const Y_AXIS = { label: 'Units (k)', min: 0 };
@@ -842,7 +842,7 @@ export function StaggeredChart() {
 
   return (
     <>
-      <MdLineChart
+      <AwcLineChart
         ref={chart}
         animation="stagger"
         animationDuration={700}
@@ -854,9 +854,9 @@ export function StaggeredChart() {
         xAxis={X_AXIS}
         yAxis={Y_AXIS}
       />
-      <MdButton variant="filled" trailingIcon="replay" onClick={() => chart.current?.replay()}>
+      <AwcButton variant="filled" trailingIcon="replay" onClick={() => chart.current?.replay()}>
         Replay
-      </MdButton>
+      </AwcButton>
     </>
   );
 }`}
@@ -1207,7 +1207,7 @@ document.getElementById('race-play').addEventListener('click', () => {
 apply();
 \x3C/script>`}
   react={`import { useEffect, useRef, useState } from 'react';
-import { MdLineChart, MdButton } from '@awc-ui/react';
+import { AwcLineChart, AwcButton } from '@awc-ui/react';
 
 const ROUNDS = 10;
 const DRIVERS = [
@@ -1248,7 +1248,7 @@ export function Race() {
 
   return (
     <>
-      <MdLineChart
+      <AwcLineChart
         label="Championship"
         curve="linear"
         seriesLabels
@@ -1258,7 +1258,7 @@ export function Race() {
         xAxis={X_AXIS}
         series={series}
       />
-      <MdButton variant="filled" onClick={play}>Play</MdButton>
+      <AwcButton variant="filled" onClick={play}>Play</AwcButton>
     </>
   );
 }`}
@@ -1595,7 +1595,7 @@ chart.addEventListener('mdZoom', (e) =>
   console.log(e.detail.reset ? 'reset' : [e.detail.startIndex, e.detail.endIndex]));
 \x3C/script>`}
   react={`import { useMemo } from 'react';
-import { MdLineChart } from '@awc-ui/react';
+import { AwcLineChart } from '@awc-ui/react';
 
 // Hoisted: these never change, so they keep one identity for the life of the
 // module. An object literal written inline in JSX is a NEW value every render,
@@ -1619,7 +1619,7 @@ export function SessionsChart({ sessions, signups }) {
   // createComponent(), which assigns non-primitive values as element
   // PROPERTIES, so arrays, objects and functions arrive intact.
   return (
-    <MdLineChart
+    <AwcLineChart
       label="Sessions"
       zoom="slider"
       grid="horizontal"
@@ -1861,14 +1861,14 @@ const chart = document.getElementById('sessions');
 chart.xAxis = { data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] };
 chart.series = [{ label: 'Sessions', color: 'primary', data: [400, 460, 520, 610, 580, 700] }];
 \x3C/script>`}
-  react={`import { MdLineChart } from '@awc-ui/react';
+  react={`import { AwcLineChart } from '@awc-ui/react';
 
 const X_AXIS = { data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] };
 const SERIES = [{ label: 'Sessions', color: 'primary', data: [400, 460, 520, 610, 580, 700] }];
 
 export function Sessions() {
   return (
-    <MdLineChart
+    <AwcLineChart
       dir="rtl"
       density={-2}
       locale="ar-EG"
@@ -2232,7 +2232,7 @@ const chart = document.getElementById('framed');
 chart.series = [{ label: 'Sessions', color: 'primary', data: [400, 460, 520, 610, 580, 700] }];
 chart.xAxis = { data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] };
 \x3C/script>`}
-  react={`import { MdLineChart } from '@awc-ui/react';
+  react={`import { AwcLineChart } from '@awc-ui/react';
 import './framed.css';   // holds the ::part() rules — they cannot be inline styles
 
 const X_AXIS = { data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] };
@@ -2240,7 +2240,7 @@ const SERIES = [{ label: 'Sessions', color: 'primary', data: [400, 460, 520, 610
 
 export function FramedChart() {
   return (
-    <MdLineChart
+    <AwcLineChart
       className="framed"
       label="Sessions"
       legend="top-end"
@@ -2250,7 +2250,7 @@ export function FramedChart() {
       series={SERIES}
     >
       <span slot="footer">Source: internal analytics, sampled hourly</span>
-    </MdLineChart>
+    </AwcLineChart>
   );
 }`}
   angular={`import { Component, CUSTOM_ELEMENTS_SCHEMA, ViewEncapsulation } from '@angular/core';

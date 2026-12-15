@@ -6,13 +6,13 @@ import {
 } from "./i18n.mjs";
 import { useEffect, useRef, useState } from "react";
 import {
-  MdButton,
-  MdCard,
-  MdCheckbox,
-  MdIconButton,
-  MdOtpField,
-  MdTextField,
-  MdTooltip,
+  AwcButton,
+  AwcCard,
+  AwcCheckbox,
+  AwcIconButton,
+  AwcOtpField,
+  AwcTextField,
+  AwcTooltip,
 } from "@awc-ui/react";
 import { Brand, Icon, NetworkMap } from "./App";
 import { stations } from "./model.mjs";
@@ -169,7 +169,7 @@ export function Auth({
               "One place to monitor every station, understand passenger flow, and keep your network moving.",
             )}
           </p>
-          <MdCard variant="outlined" className="auth-network">
+          <AwcCard variant="outlined" className="auth-network">
             <div className="card-heading">
               <span className="auth-map-title">
                 <Icon name="hub" />
@@ -186,7 +186,7 @@ export function Auth({
                 {t("Network online")}
               </span>
             </div>
-          </MdCard>
+          </AwcCard>
           <div className="auth-feature-row">
             <span>
               <Icon name="monitoring" />
@@ -211,13 +211,13 @@ export function Auth({
         <div className="auth-top">
           <LanguageChoice compact />
           <span className="environment-badge">{t("Interactive showcase")}</span>
-          <MdTooltip text={t("Toggle appearance")}>
-            <MdIconButton
+          <AwcTooltip text={t("Toggle appearance")}>
+            <AwcIconButton
               icon={theme === "dark" ? "light_mode" : "dark_mode"}
               aria-label={t("Toggle appearance")}
               onMdClick={toggleTheme}
             />
-          </MdTooltip>
+          </AwcTooltip>
         </div>
         <div className={`auth-form-wrap auth-form-wrap--${screen}`}>
           <div className="auth-mobile-brand">
@@ -288,7 +288,7 @@ export function Auth({
                 className={`auth-fields${screen === "signup" ? " auth-fields--signup" : ""}`}
               >
                 {screen === "signup" && (
-                  <MdTextField
+                  <AwcTextField
                     variant="outlined"
                     name="name"
                     label={t("Full name")}
@@ -301,7 +301,7 @@ export function Auth({
                     }}
                   />
                 )}
-                <MdTextField
+                <AwcTextField
                   variant="outlined"
                   name="email"
                   label={t("Work email")}
@@ -315,7 +315,7 @@ export function Auth({
                     setError("");
                   }}
                 />
-                <MdTextField
+                <AwcTextField
                   variant="outlined"
                   name="password"
                   label={t("Password")}
@@ -339,7 +339,7 @@ export function Auth({
                     setError("");
                   }}
                 >
-                  <MdIconButton
+                  <AwcIconButton
                     slot="trailing-icon"
                     icon={passwordVisible ? "visibility_off" : "visibility"}
                     aria-label={
@@ -347,10 +347,10 @@ export function Auth({
                     }
                     onMdClick={() => setPasswordVisible((v) => !v)}
                   />
-                </MdTextField>
+                </AwcTextField>
                 {screen === "signup" && (
                   <>
-                    <MdTextField
+                    <AwcTextField
                       variant="outlined"
                       name="confirm"
                       label={t("Confirm password")}
@@ -366,7 +366,7 @@ export function Auth({
                         setError("");
                       }}
                     >
-                      <MdIconButton
+                      <AwcIconButton
                         slot="trailing-icon"
                         icon={confirmVisible ? "visibility_off" : "visibility"}
                         aria-label={
@@ -376,9 +376,9 @@ export function Auth({
                         }
                         onMdClick={() => setConfirmVisible((v) => !v)}
                       />
-                    </MdTextField>
+                    </AwcTextField>
                     <label className="auth-consent">
-                      <MdCheckbox
+                      <AwcCheckbox
                         name="demoConsent"
                         value="accepted"
                         required
@@ -399,14 +399,14 @@ export function Auth({
             {screen === "mfa" && (
               <>
                 <div className="verify-account">
-                  <MdIconButton
+                  <AwcIconButton
                     icon="mail"
                     aria-label={t("Account email")}
                     disabled
                   />
                   <span>{email}</span>
                 </div>
-                <MdOtpField
+                <AwcOtpField
                   className={`auth-otp${recovery ? " auth-otp--recovery" : ""}`}
                   label={recovery ? t("Recovery code") : t("Verification code")}
                   name="code"
@@ -468,7 +468,7 @@ export function Auth({
                 {localizedMessage(notice)}
               </p>
             )}
-            <MdButton
+            <AwcButton
               variant="filled"
               type="submit"
               fullWidth
@@ -480,9 +480,9 @@ export function Auth({
                 : screen === "signup"
                   ? t("Create account")
                   : t("Sign in")}
-            </MdButton>
+            </AwcButton>
             {screen === "login" && (
-              <MdButton
+              <AwcButton
                 variant="outlined"
                 fullWidth
                 size="md"
@@ -490,13 +490,13 @@ export function Auth({
                 onMdClick={demo}
               >
                 {t("Use demo credentials")}
-              </MdButton>
+              </AwcButton>
             )}
             {screen === "mfa" && (
               <>
                 <div className="mfa-secondary">
                   {!recovery && (
-                    <MdButton
+                    <AwcButton
                       variant="text"
                       disabled={countdown > 0}
                       onMdClick={() => {
@@ -518,9 +518,9 @@ export function Auth({
                             seconds: fmt(countdown),
                           })
                         : t("Refresh demo code")}
-                    </MdButton>
+                    </AwcButton>
                   )}
-                  <MdButton
+                  <AwcButton
                     variant="text"
                     onMdClick={() => {
                       setRecovery((v) => !v);
@@ -532,16 +532,16 @@ export function Auth({
                     {recovery
                       ? t("Use verification code")
                       : t("Use a recovery code")}
-                  </MdButton>
+                  </AwcButton>
                 </div>
-                <MdButton
+                <AwcButton
                   variant="text"
                   icon="arrow_back"
                   mirrorIcon
                   onMdClick={() => change("login")}
                 >
                   {t("Back to sign in")}
-                </MdButton>
+                </AwcButton>
               </>
             )}
           </form>

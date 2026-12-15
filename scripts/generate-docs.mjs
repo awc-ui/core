@@ -661,8 +661,8 @@ function escapeRegex(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-/** awc-button -> MdButton: wrapper and story names keep the Md* spelling. */
-function tagToReactName(tag) {
+/** awc-button maps to the existing MdButton.stories.ts filename. */
+function tagToStoryFileBase(tag) {
   return tag
     .replace(/^awc-/, 'md-')
     .split('-')
@@ -706,8 +706,7 @@ function tagToStoryId(tag) {
 
 /** Build a Storybook story ID from story filenames */
 async function findStoryId(tag) {
-  const pascalName = tagToReactName(tag);
-  const storyFile = `${pascalName}.stories.ts`;
+  const storyFile = `${tagToStoryFileBase(tag)}.stories.ts`;
   const fullPath = join(STORIES_DIR, storyFile);
 
   if (!existsSync(fullPath)) return null;

@@ -362,21 +362,21 @@ phase, where `activeIndex` still holds the pre-tap value.
   );
 </script>`}
   react={`import { useState } from 'react';
-import { MdNavigationBar, MdNavigationTab } from '@awc-ui/react';
+import { AwcNavigationBar, AwcNavigationTab } from '@awc-ui/react';
 
 export function BottomNav() {
   const [index, setIndex] = useState(0);
 
   return (
-    <MdNavigationBar
+    <AwcNavigationBar
       activeIndex={index}
       aria-label="Main"
       onMdChange={(e) => setIndex(e.detail.index)}
     >
-      <MdNavigationTab label="Home" icon="home" activeIcon="home" />
-      <MdNavigationTab label="Search" icon="search" />
-      <MdNavigationTab label="Messages" icon="chat" badgeValue="3" />
-    </MdNavigationBar>
+      <AwcNavigationTab label="Home" icon="home" activeIcon="home" />
+      <AwcNavigationTab label="Search" icon="search" />
+      <AwcNavigationTab label="Messages" icon="chat" badgeValue="3" />
+    </AwcNavigationBar>
   );
 }`}
   angular={`import { Component } from '@angular/core';
@@ -456,7 +456,7 @@ your router does the navigating. Keep the bar in sync the other way with
   // keep the bar in sync when the router moves on its own
   router.afterEach((to) => nav.select(routes.indexOf(to.path)));
 </script>`}
-  react={`import { MdNavigationBar, MdNavigationTab } from '@awc-ui/react';
+  react={`import { AwcNavigationBar, AwcNavigationTab } from '@awc-ui/react';
 import { useNavigate } from 'react-router-dom';
 
 const ROUTES = ['/', '/search', '/profile'];
@@ -465,15 +465,15 @@ export function BottomNav({ index }: { index: number }) {
   const navigate = useNavigate();
 
   return (
-    <MdNavigationBar
+    <AwcNavigationBar
       activeIndex={index}
       aria-label="Main"
       onMdChange={(e) => navigate(ROUTES[e.detail.index])}
     >
-      <MdNavigationTab label="Home" icon="home" activeIcon="home" />
-      <MdNavigationTab label="Search" icon="search" />
-      <MdNavigationTab label="Profile" icon="person" />
-    </MdNavigationBar>
+      <AwcNavigationTab label="Home" icon="home" activeIcon="home" />
+      <AwcNavigationTab label="Search" icon="search" />
+      <AwcNavigationTab label="Profile" icon="person" />
+    </AwcNavigationBar>
   );
 }`}
   angular={`import { Component } from '@angular/core';

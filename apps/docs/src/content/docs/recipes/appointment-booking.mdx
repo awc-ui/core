@@ -239,8 +239,8 @@ step's data exists, and `mode="linear"` keeps step headers honest.
   `}
   react={`import { useState } from 'react';
 import {
-  MdButton, MdCard, MdDatePicker, MdDialog, MdMenu, MdMenuItem,
-  MdSplitButton, MdStep, MdStepper, MdTimePicker
+  AwcButton, AwcCard, AwcDatePicker, AwcDialog, AwcMenu, AwcMenuItem,
+  AwcSplitButton, AwcStep, AwcStepper, AwcTimePicker
 } from '@awc-ui/react';
 
 const SERVICES = [
@@ -298,61 +298,61 @@ export default function AppointmentBooking() {
 
   return (
     <div style={{ maxWidth: 680, marginInline: 'auto' }}>
-      <MdStepper label="Booking progress" finishLabel="Book appointment"
+      <AwcStepper label="Booking progress" finishLabel="Book appointment"
         nextDisabled={nextDisabled}
         onMdStepChange={(e) => setStep(e.detail.index)}
         onMdComplete={() => setConfirmOpen(true)}>
-        <MdStep label="Service" description="What do you need?">
+        <AwcStep label="Service" description="What do you need?">
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
             {SERVICES.map((s) => (
-              <MdCard key={s.name} interactive
+              <AwcCard key={s.name} interactive
                 variant={service && service.name === s.name ? 'filled' : 'outlined'}
                 onMdClick={() => setService(s)}>
                 <span>{s.name}</span>
                 <span>{s.detail}</span>
                 <span>{s.duration + ' min · ' + s.price}</span>
-              </MdCard>
+              </AwcCard>
             ))}
           </div>
-        </MdStep>
-        <MdStep label="Date & time" description="Pick a free slot">
-          <MdDatePicker label="Date" required clearable
+        </AwcStep>
+        <AwcStep label="Date & time" description="Pick a free slot">
+          <AwcDatePicker label="Date" required clearable
             min="2026-09-01" max="2026-10-30" locale="en-GB" firstDayOfWeek={1}
             supportingText="Monday to Friday" reserveSupportingSpace
             isDateDisabled={isWeekend}
             onMdChange={(e) => setDate(e.detail.value)} />
-          <MdTimePicker label="Time" required format="24h"
+          <AwcTimePicker label="Time" required format="24h"
             min="09:00" max="16:30" minuteStep={30}
             onMdChange={(e) => setTime(e.detail.value)} />
-        </MdStep>
-        <MdStep label="Confirm" description="Review your booking">
+        </AwcStep>
+        <AwcStep label="Confirm" description="Review your booking">
           <div style={{ display: 'grid', gridTemplateColumns: 'max-content 1fr', gap: '8px 24px' }}>
             <span>Service</span><span>{service ? service.name : '—'}</span>
             <span>When</span><span>{date && time ? formatDate(date) + ', ' + time : '—'}</span>
             <span>Duration</span><span>{service ? service.duration + ' minutes' : '—'}</span>
             <span>Price</span><span>{service ? service.price : '—'}</span>
           </div>
-        </MdStep>
-      </MdStepper>
+        </AwcStep>
+      </AwcStepper>
 
-      <MdDialog open={confirmOpen} headline="Appointment booked" icon="event_available"
+      <AwcDialog open={confirmOpen} headline="Appointment booked" icon="event_available"
         scrimDismissible={false} onMdClose={() => setConfirmOpen(false)}>
         {service && date && (
           <p>{service.name + ' with Dr. Elena Rusu on ' + formatDate(date) + ' at ' + time + '.'}</p>
         )}
-        <MdSplitButton id="cal-split" variant="tonal" icon="event" label="Add to calendar"
+        <AwcSplitButton id="cal-split" variant="tonal" icon="event" label="Add to calendar"
           menuLabel="More calendar options" controls="cal-menu" trailingChecked={menuOpen}
           onMdLeadingClick={downloadIcs}
           onMdTrailingClick={(e) => setMenuOpen(e.detail.checked)} />
         {status && <p>{status}</p>}
-        <MdButton slot="actions" variant="text" onMdClick={() => setConfirmOpen(false)}>Done</MdButton>
-      </MdDialog>
+        <AwcButton slot="actions" variant="text" onMdClick={() => setConfirmOpen(false)}>Done</AwcButton>
+      </AwcDialog>
 
-      <MdMenu id="cal-menu" anchor="cal-split" placement="bottom-start"
+      <AwcMenu id="cal-menu" anchor="cal-split" placement="bottom-start"
         open={menuOpen} onMdClose={() => setMenuOpen(false)}>
-        <MdMenuItem headline="Download .ics file" onMdClick={downloadIcs} />
-        <MdMenuItem headline="Copy details" onMdClick={copyDetails} />
-      </MdMenu>
+        <AwcMenuItem headline="Download .ics file" onMdClick={downloadIcs} />
+        <AwcMenuItem headline="Copy details" onMdClick={copyDetails} />
+      </AwcMenu>
     </div>
   );
 }`}
@@ -408,8 +408,8 @@ export default function AppointmentBooking() {
 // booking.component.ts
 import { Component } from '@angular/core';
 import {
-  MdButton, MdCard, MdDatePicker, MdDialog, MdMenu, MdMenuItem,
-  MdSplitButton, MdStep, MdStepper, MdTimePicker
+  AwcButton, AwcCard, AwcDatePicker, AwcDialog, AwcMenu, AwcMenuItem,
+  AwcSplitButton, AwcStep, AwcStepper, AwcTimePicker
 } from '@awc-ui/angular';
 
 interface Service { name: string; detail: string; duration: number; price: string; }
@@ -417,8 +417,8 @@ interface Service { name: string; detail: string; duration: number; price: strin
 @Component({
   selector: 'app-booking',
   standalone: true,
-  imports: [MdStepper, MdStep, MdCard, MdDatePicker, MdTimePicker,
-    MdDialog, MdSplitButton, MdMenu, MdMenuItem, MdButton],
+  imports: [AwcStepper, AwcStep, AwcCard, AwcDatePicker, AwcTimePicker,
+    AwcDialog, AwcSplitButton, AwcMenu, AwcMenuItem, AwcButton],
   templateUrl: './booking.component.html',
 })
 export class BookingComponent {
@@ -477,8 +477,8 @@ export class BookingComponent {
   vue={`<script setup lang="ts">
 import { computed, ref } from 'vue';
 import {
-  MdButton, MdCard, MdDatePicker, MdDialog, MdMenu, MdMenuItem,
-  MdSplitButton, MdStep, MdStepper, MdTimePicker
+  AwcButton, AwcCard, AwcDatePicker, AwcDialog, AwcMenu, AwcMenuItem,
+  AwcSplitButton, AwcStep, AwcStepper, AwcTimePicker
 } from '@awc-ui/vue';
 
 interface Service { name: string; detail: string; duration: number; price: string; }
@@ -539,51 +539,51 @@ function copyDetails() {
 </script>
 
 <template>
-  <MdStepper label="Booking progress" finish-label="Book appointment"
+  <AwcStepper label="Booking progress" finish-label="Book appointment"
     :next-disabled="nextDisabled"
     @md-step-change="step = $event.detail.index" @md-complete="confirmOpen = true">
-    <MdStep label="Service" description="What do you need?">
-      <MdCard v-for="s in services" :key="s.name" interactive
+    <AwcStep label="Service" description="What do you need?">
+      <AwcCard v-for="s in services" :key="s.name" interactive
         :variant="service && service.name === s.name ? 'filled' : 'outlined'"
         @md-click="service = s">
         <span>{{ s.name }}</span>
         <span>{{ s.detail }}</span>
         <span>{{ s.duration }} min · {{ s.price }}</span>
-      </MdCard>
-    </MdStep>
-    <MdStep label="Date & time" description="Pick a free slot">
-      <MdDatePicker label="Date" required clearable min="2026-09-01" max="2026-10-30"
+      </AwcCard>
+    </AwcStep>
+    <AwcStep label="Date & time" description="Pick a free slot">
+      <AwcDatePicker label="Date" required clearable min="2026-09-01" max="2026-10-30"
         locale="en-GB" :first-day-of-week="1" supporting-text="Monday to Friday"
         reserve-supporting-space :is-date-disabled="isWeekend"
         @md-change="date = $event.detail.value" />
-      <MdTimePicker label="Time" required format="24h" min="09:00" max="16:30"
+      <AwcTimePicker label="Time" required format="24h" min="09:00" max="16:30"
         :minute-step="30" @md-change="time = $event.detail.value" />
-    </MdStep>
-    <MdStep label="Confirm" description="Review your booking">
+    </AwcStep>
+    <AwcStep label="Confirm" description="Review your booking">
       <span>Service</span><span>{{ service ? service.name : '—' }}</span>
       <span>When</span><span>{{ date && time ? formatDate(date) + ', ' + time : '—' }}</span>
       <span>Duration</span><span>{{ service ? service.duration + ' minutes' : '—' }}</span>
       <span>Price</span><span>{{ service ? service.price : '—' }}</span>
-    </MdStep>
-  </MdStepper>
+    </AwcStep>
+  </AwcStepper>
 
-  <MdDialog :open="confirmOpen" headline="Appointment booked" icon="event_available"
+  <AwcDialog :open="confirmOpen" headline="Appointment booked" icon="event_available"
     :scrim-dismissible="false" @md-close="confirmOpen = false">
     <p v-if="service && date">
       {{ service.name }} with Dr. Elena Rusu on {{ formatDate(date) }} at {{ time }}.
     </p>
-    <MdSplitButton id="cal-split" variant="tonal" icon="event" label="Add to calendar"
+    <AwcSplitButton id="cal-split" variant="tonal" icon="event" label="Add to calendar"
       menu-label="More calendar options" controls="cal-menu" :trailing-checked="menuOpen"
       @md-leading-click="downloadIcs" @md-trailing-click="menuOpen = $event.detail.checked" />
     <p v-if="status">{{ status }}</p>
-    <MdButton slot="actions" variant="text" @md-click="confirmOpen = false">Done</MdButton>
-  </MdDialog>
+    <AwcButton slot="actions" variant="text" @md-click="confirmOpen = false">Done</AwcButton>
+  </AwcDialog>
 
-  <MdMenu id="cal-menu" anchor="cal-split" placement="bottom-start"
+  <AwcMenu id="cal-menu" anchor="cal-split" placement="bottom-start"
     :open="menuOpen" @md-close="menuOpen = false">
-    <MdMenuItem headline="Download .ics file" @md-click="downloadIcs" />
-    <MdMenuItem headline="Copy details" @md-click="copyDetails" />
-  </MdMenu>
+    <AwcMenuItem headline="Download .ics file" @md-click="downloadIcs" />
+    <AwcMenuItem headline="Copy details" @md-click="copyDetails" />
+  </AwcMenu>
 </template>`}
   svelte={`<script>
   import { onMount } from 'svelte';

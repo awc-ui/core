@@ -35,27 +35,27 @@ its npm import. The other tabs assume the corresponding framework guide's setup.
 </body>
 </html>`}
   react={`// src/App.tsx
-import { MdButton } from '@awc-ui/react';
+import { AwcButton } from '@awc-ui/react';
 
 export default function App() {
   return (
-    <MdButton
+    <AwcButton
       variant="filled"
       icon="add"
       onMdClick={() => console.log('clicked!')}
     >
       Add Item
-    </MdButton>
+    </AwcButton>
   );
 }`}
   angular={`// app.component.ts
 import { Component } from '@angular/core';
-import { MdButton } from '@awc-ui/angular';
+import { AwcButton } from '@awc-ui/angular';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [MdButton],
+  imports: [AwcButton],
   template: \`
     <awc-button variant="filled" icon="add"
       (mdClick)="handleClick()">
@@ -69,16 +69,18 @@ export class AppComponent {
   }
 }`}
   vue={`<script setup>
+import { AwcButton } from '@awc-ui/vue';
+
 function handleClick() {
   console.log('clicked!');
 }
 </script>
 
 <template>
-  <awc-button variant="filled" icon="add"
+  <AwcButton variant="filled" icon="add"
     @mdClick="handleClick">
     Add Item
-  </awc-button>
+  </AwcButton>
 </template>`}
   svelte={`<script>
   function handleClick() {

@@ -420,11 +420,11 @@ safe to remove the element or swap in a result.
     showResult();
   });
 </script>`}
-  react={`import { MdProgressIndicator } from '@awc-ui/react';
+  react={`import { AwcProgressIndicator } from '@awc-ui/react';
 
 export function ImportProgress({ done, total }: { done: number; total: number }) {
   return (
-    <MdProgressIndicator
+    <AwcProgressIndicator
       value={done}
       max={total}
       label={\`Importing \${total} files\`}

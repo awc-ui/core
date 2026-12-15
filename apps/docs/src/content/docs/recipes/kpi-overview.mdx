@@ -263,8 +263,8 @@ in their `loading` state until the data lands.
   `}
   react={`import { useEffect, useRef, useState } from 'react';
 import {
-  MdAreaChart, MdBarChart, MdCard, MdSegmentedButton, MdSegmentedButtonSet,
-  MdSkeleton, MdSparkline, MdStatusDot, MdTooltip
+  AwcAreaChart, AwcBarChart, AwcCard, AwcSegmentedButton, AwcSegmentedButtonSet,
+  AwcSkeleton, AwcSparkline, AwcStatusDot, AwcTooltip
 } from '@awc-ui/react';
 
 const TILES = [
@@ -320,28 +320,28 @@ const usd = (v) => '$' + fmtInt.format(v == null ? 0 : v);
 
 function KpiTile({ tile, kpi, labels, loading, announce }) {
   return (
-    <MdTooltip text={tile.tip}>
-      <MdCard variant="outlined" fullWidth>
+    <AwcTooltip text={tile.tip}>
+      <AwcCard variant="outlined" fullWidth>
         <span>{tile.name}</span>
         {loading ? (
           <>
-            <MdSkeleton variant="text" width="90px" height="1.6em" announce={announce} />
-            <MdSkeleton variant="rectangular" height="28px" fullWidth announce={false} />
+            <AwcSkeleton variant="text" width="90px" height="1.6em" announce={announce} />
+            <AwcSkeleton variant="rectangular" height="28px" fullWidth announce={false} />
           </>
         ) : (
           <div style={{ display: 'grid', gap: '6px' }}>
             <span>{kpi.value}</span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
               {/* state + label together: the trend reads as words, not colour alone */}
-              <MdStatusDot state={kpi.state} label={kpi.trend} />
+              <AwcStatusDot state={kpi.state} label={kpi.trend} />
               {kpi.delta}
             </span>
-            <MdSparkline variant={tile.variant} data={kpi.spark} labels={labels}
+            <AwcSparkline variant={tile.variant} data={kpi.spark} labels={labels}
               showTooltip={false} heightProp="28px" color={tile.color} />
           </div>
         )}
-      </MdCard>
-    </MdTooltip>
+      </AwcCard>
+    </AwcTooltip>
   );
 }
 
@@ -368,12 +368,12 @@ export default function KpiOverview() {
           <h2 style={{ margin: 0 }}>Product analytics</h2>
           <span>{d.period}</span>
         </div>
-        <MdSegmentedButtonSet aria-label="Date range" density={-1}
+        <AwcSegmentedButtonSet aria-label="Date range" density={-1}
           onMdChange={(e) => setRange(e.detail[0])}>
-          <MdSegmentedButton value="7d" label="7 days" selected={range === '7d'} />
-          <MdSegmentedButton value="30d" label="30 days" selected={range === '30d'} />
-          <MdSegmentedButton value="90d" label="90 days" selected={range === '90d'} />
-        </MdSegmentedButtonSet>
+          <AwcSegmentedButton value="7d" label="7 days" selected={range === '7d'} />
+          <AwcSegmentedButton value="30d" label="30 days" selected={range === '30d'} />
+          <AwcSegmentedButton value="90d" label="90 days" selected={range === '90d'} />
+        </AwcSegmentedButtonSet>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '12px' }}>
         {TILES.map((tile, i) => (
@@ -382,14 +382,14 @@ export default function KpiOverview() {
         ))}
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '12px' }}>
-        <MdAreaChart ref={areaRef} label="Active users" subtitle={d.subtitle} heightProp="280px"
+        <AwcAreaChart ref={areaRef} label="Active users" subtitle={d.subtitle} heightProp="280px"
           loading={loading} loadingLabel="Loading active users"
           xAxis={{ data: d.labels }} valueFormatter={num}
           series={[
             { label: 'New users', data: d.area[0], color: 'tertiary' },
             { label: 'Returning', data: d.area[1], color: 'primary' }
           ]} />
-        <MdBarChart label="Revenue" subtitle={d.subtitle + ' · USD'} stack="normal" heightProp="280px"
+        <AwcBarChart label="Revenue" subtitle={d.subtitle + ' · USD'} stack="normal" heightProp="280px"
           loading={loading} loadingLabel="Loading revenue"
           xAxis={{ data: d.labels }} valueFormatter={usd}
           series={[
@@ -402,8 +402,8 @@ export default function KpiOverview() {
 }`}
   angular={`import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import {
-  MdAreaChart, MdBarChart, MdCard, MdSegmentedButton, MdSegmentedButtonSet,
-  MdSkeleton, MdSparkline, MdStatusDot, MdTooltip
+  AwcAreaChart, AwcBarChart, AwcCard, AwcSegmentedButton, AwcSegmentedButtonSet,
+  AwcSkeleton, AwcSparkline, AwcStatusDot, AwcTooltip
 } from '@awc-ui/angular';
 
 const TILES = [
@@ -457,8 +457,8 @@ const DATA: any = {
   selector: 'app-kpi-overview',
   standalone: true,
   imports: [
-    MdAreaChart, MdBarChart, MdCard, MdSegmentedButton, MdSegmentedButtonSet,
-    MdSkeleton, MdSparkline, MdStatusDot, MdTooltip
+    AwcAreaChart, AwcBarChart, AwcCard, AwcSegmentedButton, AwcSegmentedButtonSet,
+    AwcSkeleton, AwcSparkline, AwcStatusDot, AwcTooltip
   ],
   template:
     '<div class="kpi-block">' +
@@ -549,8 +549,8 @@ export class KpiOverviewComponent implements OnInit {
   vue={`<script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue';
 import {
-  MdAreaChart, MdBarChart, MdCard, MdSegmentedButton, MdSegmentedButtonSet,
-  MdSkeleton, MdSparkline, MdStatusDot, MdTooltip
+  AwcAreaChart, AwcBarChart, AwcCard, AwcSegmentedButton, AwcSegmentedButtonSet,
+  AwcSkeleton, AwcSparkline, AwcStatusDot, AwcTooltip
 } from '@awc-ui/vue';
 
 const TILES = [
@@ -640,38 +640,38 @@ onMounted(() => {
         <h2>Product analytics</h2>
         <span>{{ d.period }}</span>
       </div>
-      <MdSegmentedButtonSet aria-label="Date range" :density="-1" @md-change="onRange">
-        <MdSegmentedButton value="7d" label="7 days" :selected="range === '7d'" />
-        <MdSegmentedButton value="30d" label="30 days" :selected="range === '30d'" />
-        <MdSegmentedButton value="90d" label="90 days" :selected="range === '90d'" />
-      </MdSegmentedButtonSet>
+      <AwcSegmentedButtonSet aria-label="Date range" :density="-1" @md-change="onRange">
+        <AwcSegmentedButton value="7d" label="7 days" :selected="range === '7d'" />
+        <AwcSegmentedButton value="30d" label="30 days" :selected="range === '30d'" />
+        <AwcSegmentedButton value="90d" label="90 days" :selected="range === '90d'" />
+      </AwcSegmentedButtonSet>
     </header>
     <div class="tiles">
-      <MdTooltip v-for="(t, i) in TILES" :key="t.name" :text="t.tip">
-        <MdCard variant="outlined" :full-width="true">
+      <AwcTooltip v-for="(t, i) in TILES" :key="t.name" :text="t.tip">
+        <AwcCard variant="outlined" :full-width="true">
           <span>{{ t.name }}</span>
           <template v-if="loading">
-            <MdSkeleton variant="text" width="90px" height="1.6em" :announce="i === 0" />
-            <MdSkeleton variant="rectangular" height="28px" :full-width="true" :announce="false" />
+            <AwcSkeleton variant="text" width="90px" height="1.6em" :announce="i === 0" />
+            <AwcSkeleton variant="rectangular" height="28px" :full-width="true" :announce="false" />
           </template>
           <template v-else>
             <span>{{ d.kpis[i].value }}</span>
             <span class="delta">
               <!-- state + label together: the trend reads as words, not colour alone -->
-              <MdStatusDot :state="d.kpis[i].state" :label="d.kpis[i].trend" />
+              <AwcStatusDot :state="d.kpis[i].state" :label="d.kpis[i].trend" />
               {{ d.kpis[i].delta }}
             </span>
-            <MdSparkline :variant="t.variant" :data="d.kpis[i].spark" :labels="d.labels"
+            <AwcSparkline :variant="t.variant" :data="d.kpis[i].spark" :labels="d.labels"
               :show-tooltip="false" height-prop="28px" :color="t.color" />
           </template>
-        </MdCard>
-      </MdTooltip>
+        </AwcCard>
+      </AwcTooltip>
     </div>
     <div class="charts">
-      <MdAreaChart ref="area" label="Active users" :subtitle="d.subtitle" height-prop="280px"
+      <AwcAreaChart ref="area" label="Active users" :subtitle="d.subtitle" height-prop="280px"
         :loading="loading" loading-label="Loading active users"
         :x-axis="{ data: d.labels }" :series="areaSeries" :value-formatter="num" />
-      <MdBarChart label="Revenue" :subtitle="d.subtitle + ' · USD'" stack="normal" height-prop="280px"
+      <AwcBarChart label="Revenue" :subtitle="d.subtitle + ' · USD'" stack="normal" height-prop="280px"
         :loading="loading" loading-label="Loading revenue"
         :x-axis="{ data: d.labels }" :series="barSeries" :value-formatter="usd" />
     </div>

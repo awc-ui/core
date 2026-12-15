@@ -271,9 +271,9 @@ land.
   `}
   react={`import { useRef, useState } from 'react';
 import {
-  MdButton, MdLoadingIndicator, MdMeter, MdSegmentedButton, MdSegmentedButtonSet,
-  MdSparkline, MdStatusDot, MdTable, MdTableBody, MdTableCell, MdTableContainer,
-  MdTableHead, MdTableRow, MdTooltip,
+  AwcButton, AwcLoadingIndicator, AwcMeter, AwcSegmentedButton, AwcSegmentedButtonSet,
+  AwcSparkline, AwcStatusDot, AwcTable, AwcTableBody, AwcTableCell, AwcTableContainer,
+  AwcTableHead, AwcTableRow, AwcTooltip,
 } from '@awc-ui/react';
 
 const TIMES = ['08:05', '08:10', '08:15', '08:20', '08:25', '08:30', '08:35', '08:40'];
@@ -331,56 +331,56 @@ export default function FleetBoard() {
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
         <span>Updated {updated} UTC</span>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <MdLoadingIndicator hidden={!refreshing} label="Refreshing readings" />
-          <MdSegmentedButtonSet aria-label="Region filter" density={-1} onMdChange={onRegion}>
-            <MdSegmentedButton value="all" label="All" selected={region === 'all'} />
-            <MdSegmentedButton value="us-east" label="us-east" selected={region === 'us-east'} />
-            <MdSegmentedButton value="eu-west" label="eu-west" selected={region === 'eu-west'} />
-          </MdSegmentedButtonSet>
-          <MdButton variant="tonal" icon="refresh" disabled={refreshing} onMdClick={onRefresh}>Refresh</MdButton>
+          <AwcLoadingIndicator hidden={!refreshing} label="Refreshing readings" />
+          <AwcSegmentedButtonSet aria-label="Region filter" density={-1} onMdChange={onRegion}>
+            <AwcSegmentedButton value="all" label="All" selected={region === 'all'} />
+            <AwcSegmentedButton value="us-east" label="us-east" selected={region === 'us-east'} />
+            <AwcSegmentedButton value="eu-west" label="eu-west" selected={region === 'eu-west'} />
+          </AwcSegmentedButtonSet>
+          <AwcButton variant="tonal" icon="refresh" disabled={refreshing} onMdClick={onRefresh}>Refresh</AwcButton>
         </div>
       </div>
-      <MdTableContainer variant="outlined">
-        <MdTable ref={tableRef} label="Server fleet status" minWidth="640px"
+      <AwcTableContainer variant="outlined">
+        <AwcTable ref={tableRef} label="Server fleet status" minWidth="640px"
                  columnTemplate="minmax(130px, 1.2fr) 150px minmax(100px, 1fr) minmax(100px, 1fr) 130px">
-          <MdTableHead>
-            <MdTableRow rowgroup="head">
-              <MdTableCell head scope="col">Host</MdTableCell>
-              <MdTableCell head scope="col">Status</MdTableCell>
-              <MdTableCell head scope="col">CPU</MdTableCell>
-              <MdTableCell head scope="col">Memory</MdTableCell>
-              <MdTableCell head scope="col">Latency p95</MdTableCell>
-            </MdTableRow>
-          </MdTableHead>
-          <MdTableBody>
+          <AwcTableHead>
+            <AwcTableRow rowgroup="head">
+              <AwcTableCell head scope="col">Host</AwcTableCell>
+              <AwcTableCell head scope="col">Status</AwcTableCell>
+              <AwcTableCell head scope="col">CPU</AwcTableCell>
+              <AwcTableCell head scope="col">Memory</AwcTableCell>
+              <AwcTableCell head scope="col">Latency p95</AwcTableCell>
+            </AwcTableRow>
+          </AwcTableHead>
+          <AwcTableBody>
             {visible.map((h) => (
-              <MdTableRow key={h.id} value={h.id}>
-                <MdTableCell ellipsis>{h.name}</MdTableCell>
-                <MdTableCell>
-                  <MdTooltip text={h.check} position="bottom">
+              <AwcTableRow key={h.id} value={h.id}>
+                <AwcTableCell ellipsis>{h.name}</AwcTableCell>
+                <AwcTableCell>
+                  <AwcTooltip text={h.check} position="bottom">
                     <span tabIndex={0} style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
-                      <MdStatusDot state={DOT[h.status]} live={h.status === 'down'} />
+                      <AwcStatusDot state={DOT[h.status]} live={h.status === 'down'} />
                       {WORD[h.status]}
                     </span>
-                  </MdTooltip>
-                </MdTableCell>
-                <MdTableCell>
-                  <MdMeter label={'CPU load, ' + h.id} value={h.cpu ?? 0} showValue
+                  </AwcTooltip>
+                </AwcTableCell>
+                <AwcTableCell>
+                  <AwcMeter label={'CPU load, ' + h.id} value={h.cpu ?? 0} showValue
                            valueText={h.cpu == null ? 'no data' : undefined} color={meterColor(h.cpu)} />
-                </MdTableCell>
-                <MdTableCell>
-                  <MdMeter label={'Memory used, ' + h.id} value={h.mem ?? 0} showValue
+                </AwcTableCell>
+                <AwcTableCell>
+                  <AwcMeter label={'Memory used, ' + h.id} value={h.mem ?? 0} showValue
                            valueText={h.mem == null ? 'no data' : undefined} color={meterColor(h.mem)} />
-                </MdTableCell>
-                <MdTableCell>
-                  <MdSparkline min={0} max={250} heightProp="24px" color={SPARK[h.status]}
+                </AwcTableCell>
+                <AwcTableCell>
+                  <AwcSparkline min={0} max={250} heightProp="24px" color={SPARK[h.status]}
                                data={h.latency} labels={TIMES} valueFormatter={fmtMs} />
-                </MdTableCell>
-              </MdTableRow>
+                </AwcTableCell>
+              </AwcTableRow>
             ))}
-          </MdTableBody>
-        </MdTable>
-      </MdTableContainer>
+          </AwcTableBody>
+        </AwcTable>
+      </AwcTableContainer>
     </div>
   );
 }`}
@@ -505,9 +505,9 @@ export class FleetBoardComponent {
   vue={`<script setup lang="ts">
 import { computed, ref } from 'vue';
 import {
-  MdButton, MdLoadingIndicator, MdMeter, MdSegmentedButton, MdSegmentedButtonSet,
-  MdSparkline, MdStatusDot, MdTable, MdTableBody, MdTableCell, MdTableContainer,
-  MdTableHead, MdTableRow, MdTooltip,
+  AwcButton, AwcLoadingIndicator, AwcMeter, AwcSegmentedButton, AwcSegmentedButtonSet,
+  AwcSparkline, AwcStatusDot, AwcTable, AwcTableBody, AwcTableCell, AwcTableContainer,
+  AwcTableHead, AwcTableRow, AwcTooltip,
 } from '@awc-ui/vue';
 
 const TIMES = ['08:05', '08:10', '08:15', '08:20', '08:25', '08:30', '08:35', '08:40'];
@@ -561,54 +561,54 @@ function refresh() {
 <template>
   <div class="fleet-toolbar">
     <span>Updated {{ updated }} UTC</span>
-    <MdLoadingIndicator :hidden="!refreshing" label="Refreshing readings" />
-    <MdSegmentedButtonSet aria-label="Region filter" :density="-1" @md-change="onRegion">
-      <MdSegmentedButton value="all" label="All" :selected="region === 'all'" />
-      <MdSegmentedButton value="us-east" label="us-east" :selected="region === 'us-east'" />
-      <MdSegmentedButton value="eu-west" label="eu-west" :selected="region === 'eu-west'" />
-    </MdSegmentedButtonSet>
-    <MdButton variant="tonal" icon="refresh" :disabled="refreshing" @md-click="refresh">Refresh</MdButton>
+    <AwcLoadingIndicator :hidden="!refreshing" label="Refreshing readings" />
+    <AwcSegmentedButtonSet aria-label="Region filter" :density="-1" @md-change="onRegion">
+      <AwcSegmentedButton value="all" label="All" :selected="region === 'all'" />
+      <AwcSegmentedButton value="us-east" label="us-east" :selected="region === 'us-east'" />
+      <AwcSegmentedButton value="eu-west" label="eu-west" :selected="region === 'eu-west'" />
+    </AwcSegmentedButtonSet>
+    <AwcButton variant="tonal" icon="refresh" :disabled="refreshing" @md-click="refresh">Refresh</AwcButton>
   </div>
 
-  <MdTableContainer variant="outlined">
-    <MdTable ref="table" label="Server fleet status" minWidth="640px"
+  <AwcTableContainer variant="outlined">
+    <AwcTable ref="table" label="Server fleet status" minWidth="640px"
              columnTemplate="minmax(130px, 1.2fr) 150px minmax(100px, 1fr) minmax(100px, 1fr) 130px">
-      <MdTableHead>
-        <MdTableRow rowgroup="head">
-          <MdTableCell :head="true" scope="col">Host</MdTableCell>
-          <MdTableCell :head="true" scope="col">Status</MdTableCell>
-          <MdTableCell :head="true" scope="col">CPU</MdTableCell>
-          <MdTableCell :head="true" scope="col">Memory</MdTableCell>
-          <MdTableCell :head="true" scope="col">Latency p95</MdTableCell>
-        </MdTableRow>
-      </MdTableHead>
-      <MdTableBody>
-        <MdTableRow v-for="h in visible" :key="h.id" :value="h.id">
-          <MdTableCell :ellipsis="true">{{ h.name }}</MdTableCell>
-          <MdTableCell>
-            <MdTooltip :text="h.check" position="bottom">
+      <AwcTableHead>
+        <AwcTableRow rowgroup="head">
+          <AwcTableCell :head="true" scope="col">Host</AwcTableCell>
+          <AwcTableCell :head="true" scope="col">Status</AwcTableCell>
+          <AwcTableCell :head="true" scope="col">CPU</AwcTableCell>
+          <AwcTableCell :head="true" scope="col">Memory</AwcTableCell>
+          <AwcTableCell :head="true" scope="col">Latency p95</AwcTableCell>
+        </AwcTableRow>
+      </AwcTableHead>
+      <AwcTableBody>
+        <AwcTableRow v-for="h in visible" :key="h.id" :value="h.id">
+          <AwcTableCell :ellipsis="true">{{ h.name }}</AwcTableCell>
+          <AwcTableCell>
+            <AwcTooltip :text="h.check" position="bottom">
               <span tabindex="0" class="host-status">
-                <MdStatusDot :state="DOT[h.status]" :live="h.status === 'down'" />
+                <AwcStatusDot :state="DOT[h.status]" :live="h.status === 'down'" />
                 {{ WORD[h.status] }}
               </span>
-            </MdTooltip>
-          </MdTableCell>
-          <MdTableCell>
-            <MdMeter :label="'CPU load, ' + h.id" :value="h.cpu ?? 0" :showValue="true"
+            </AwcTooltip>
+          </AwcTableCell>
+          <AwcTableCell>
+            <AwcMeter :label="'CPU load, ' + h.id" :value="h.cpu ?? 0" :showValue="true"
                      :valueText="h.cpu == null ? 'no data' : ''" :color="meterColor(h.cpu)" />
-          </MdTableCell>
-          <MdTableCell>
-            <MdMeter :label="'Memory used, ' + h.id" :value="h.mem ?? 0" :showValue="true"
+          </AwcTableCell>
+          <AwcTableCell>
+            <AwcMeter :label="'Memory used, ' + h.id" :value="h.mem ?? 0" :showValue="true"
                      :valueText="h.mem == null ? 'no data' : ''" :color="meterColor(h.mem)" />
-          </MdTableCell>
-          <MdTableCell>
-            <MdSparkline :min="0" :max="250" heightProp="24px" :color="SPARK[h.status]"
+          </AwcTableCell>
+          <AwcTableCell>
+            <AwcSparkline :min="0" :max="250" heightProp="24px" :color="SPARK[h.status]"
                          :data="h.latency" :labels="TIMES" :valueFormatter="fmtMs" />
-          </MdTableCell>
-        </MdTableRow>
-      </MdTableBody>
-    </MdTable>
-  </MdTableContainer>
+          </AwcTableCell>
+        </AwcTableRow>
+      </AwcTableBody>
+    </AwcTable>
+  </AwcTableContainer>
 </template>`}
   svelte={`<script>
   // Register the awc-* elements once on the client. In SvelteKit, guard it:

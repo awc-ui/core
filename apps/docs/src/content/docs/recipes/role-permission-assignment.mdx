@@ -173,12 +173,12 @@ visible instead of vanishing.
   `}
   react={`import { useRef, useState } from 'react';
 import {
-  MdButton,
-  MdDialog,
-  MdSelect,
-  MdSelectOption,
-  MdSnackbar,
-  MdTransferList,
+  AwcButton,
+  AwcDialog,
+  AwcSelect,
+  AwcSelectOption,
+  AwcSnackbar,
+  AwcTransferList,
 } from '@awc-ui/react';
 
 const PERMISSIONS = [
@@ -254,13 +254,13 @@ export function RoleAccessEditor() {
 
   return (
     <>
-      <MdSelect label="Role" value={role} style={{ maxWidth: '320px' }} onMdChange={(e) => onRole(e.detail)}>
-        <MdSelectOption value="support" supportingText="14 members">Support agent</MdSelectOption>
-        <MdSelectOption value="billing" supportingText="3 members">Billing admin</MdSelectOption>
-        <MdSelectOption value="engineer" supportingText="27 members">Engineer</MdSelectOption>
-      </MdSelect>
+      <AwcSelect label="Role" value={role} style={{ maxWidth: '320px' }} onMdChange={(e) => onRole(e.detail)}>
+        <AwcSelectOption value="support" supportingText="14 members">Support agent</AwcSelectOption>
+        <AwcSelectOption value="billing" supportingText="3 members">Billing admin</AwcSelectOption>
+        <AwcSelectOption value="engineer" supportingText="27 members">Engineer</AwcSelectOption>
+      </AwcSelect>
 
-      <MdTransferList
+      <AwcTransferList
         items={PERMISSIONS}
         value={granted}
         sourceTitle="Available permissions"
@@ -274,9 +274,9 @@ export function RoleAccessEditor() {
         style={{ '--md-transfer-list-height': '380px' }}
       />
 
-      <MdButton variant="filled" onMdClick={onSave}>Save changes</MdButton>
+      <AwcButton variant="filled" onMdClick={onSave}>Save changes</AwcButton>
 
-      <MdDialog
+      <AwcDialog
         open={confirmOpen}
         headline="Grant elevated access?"
         icon="warning"
@@ -285,19 +285,19 @@ export function RoleAccessEditor() {
         onMdClose={() => setConfirmOpen(false)}
       >
         <p>This grants <strong>{elevatedNames}</strong> to every member of this role.</p>
-        <MdButton slot="actions" variant="text" onMdClick={() => { revert(); setConfirmOpen(false); }}>Cancel</MdButton>
-        <MdButton slot="actions" variant="filled" onMdClick={() => { pendingRevert.current = null; setConfirmOpen(false); }}>Grant access</MdButton>
-      </MdDialog>
+        <AwcButton slot="actions" variant="text" onMdClick={() => { revert(); setConfirmOpen(false); }}>Cancel</AwcButton>
+        <AwcButton slot="actions" variant="filled" onMdClick={() => { pendingRevert.current = null; setConfirmOpen(false); }}>Grant access</AwcButton>
+      </AwcDialog>
 
-      <MdSnackbar ref={bar} action="Undo" position="bottom-start" message={message} onMdAction={onUndo} />
+      <AwcSnackbar ref={bar} action="Undo" position="bottom-start" message={message} onMdAction={onUndo} />
     </>
   );
 }`}
   angular={`import { Component, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
-  MdButton, MdDialog, MdSelect, MdSelectOption,
-  MdSnackbar, MdTransferList, SelectValueAccessor,
+  AwcButton, AwcDialog, AwcSelect, AwcSelectOption,
+  AwcSnackbar, AwcTransferList, SelectValueAccessor,
 } from '@awc-ui/angular';
 
 const PERMISSIONS = [
@@ -321,7 +321,7 @@ const ELEVATED = ['delete-users', 'manage-api-keys'];
 @Component({
   selector: 'app-role-access',
   standalone: true,
-  imports: [FormsModule, SelectValueAccessor, MdButton, MdDialog, MdSelect, MdSelectOption, MdSnackbar, MdTransferList],
+  imports: [FormsModule, SelectValueAccessor, AwcButton, AwcDialog, AwcSelect, AwcSelectOption, AwcSnackbar, AwcTransferList],
   template:
     '<awc-select label="Role" style="max-width: 320px" [(ngModel)]="role" (ngModelChange)="onRole($event)">' +
       '<awc-select-option value="support" supporting-text="14 members">Support agent</awc-select-option>' +
@@ -344,7 +344,7 @@ const ELEVATED = ['delete-users', 'manage-api-keys'];
     '<awc-snackbar #bar action="Undo" position="bottom-start" [message]="message" (mdAction)="undo()"></awc-snackbar>',
 })
 export class RoleAccessComponent {
-  @ViewChild('bar') bar!: MdSnackbar;
+  @ViewChild('bar') bar!: AwcSnackbar;
 
   permissions = PERMISSIONS;
   role = 'support';
@@ -403,7 +403,7 @@ export class RoleAccessComponent {
   vue={`<script setup lang="ts">
 import { ref } from 'vue';
 import {
-  MdButton, MdDialog, MdSelect, MdSelectOption, MdSnackbar, MdTransferList,
+  AwcButton, AwcDialog, AwcSelect, AwcSelectOption, AwcSnackbar, AwcTransferList,
 } from '@awc-ui/vue';
 
 const PERMISSIONS = [
@@ -432,7 +432,7 @@ const elevatedNames = ref('');
 const message = ref('');
 // The snackbar writes open back to false itself, so an :open binding would
 // go stale — call show()/hide() on the element instead.
-const bar = ref<InstanceType<typeof MdSnackbar> | null>(null);
+const bar = ref<InstanceType<typeof AwcSnackbar> | null>(null);
 
 let saved = [...PRESETS.support];
 let lastSaved = [...saved];
@@ -480,13 +480,13 @@ function undo() {
 </script>
 
 <template>
-  <MdSelect label="Role" :value="role" style="max-width: 320px" @md-change="onRole">
-    <MdSelectOption value="support" supporting-text="14 members">Support agent</MdSelectOption>
-    <MdSelectOption value="billing" supporting-text="3 members">Billing admin</MdSelectOption>
-    <MdSelectOption value="engineer" supporting-text="27 members">Engineer</MdSelectOption>
-  </MdSelect>
+  <AwcSelect label="Role" :value="role" style="max-width: 320px" @md-change="onRole">
+    <AwcSelectOption value="support" supporting-text="14 members">Support agent</AwcSelectOption>
+    <AwcSelectOption value="billing" supporting-text="3 members">Billing admin</AwcSelectOption>
+    <AwcSelectOption value="engineer" supporting-text="27 members">Engineer</AwcSelectOption>
+  </AwcSelect>
 
-  <MdTransferList
+  <AwcTransferList
     :items="PERMISSIONS"
     :value="granted"
     source-title="Available permissions"
@@ -500,9 +500,9 @@ function undo() {
     @md-move="onMove"
   />
 
-  <MdButton variant="filled" @md-click="save">Save changes</MdButton>
+  <AwcButton variant="filled" @md-click="save">Save changes</AwcButton>
 
-  <MdDialog
+  <AwcDialog
     :open="confirmOpen"
     headline="Grant elevated access?"
     icon="warning"
@@ -511,11 +511,11 @@ function undo() {
     @md-close="confirmOpen = false"
   >
     <p>This grants <strong>{{ elevatedNames }}</strong> to every member of this role.</p>
-    <MdButton slot="actions" variant="text" @md-click="cancel">Cancel</MdButton>
-    <MdButton slot="actions" variant="filled" @md-click="grant">Grant access</MdButton>
-  </MdDialog>
+    <AwcButton slot="actions" variant="text" @md-click="cancel">Cancel</AwcButton>
+    <AwcButton slot="actions" variant="filled" @md-click="grant">Grant access</AwcButton>
+  </AwcDialog>
 
-  <MdSnackbar ref="bar" action="Undo" position="bottom-start" :message="message" @md-action="undo" />
+  <AwcSnackbar ref="bar" action="Undo" position="bottom-start" :message="message" @md-action="undo" />
 </template>`}
   svelte={`<script lang="ts">
   // Registers every awc-* element; in SvelteKit guard it client-side:

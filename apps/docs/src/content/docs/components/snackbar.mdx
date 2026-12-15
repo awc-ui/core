@@ -243,7 +243,7 @@ appear. Every framework tab below keeps a ref and calls `show()`.
     }
   };
 </script>`}
-  react={`import { MdSnackbar } from '@awc-ui/react';
+  react={`import { AwcSnackbar } from '@awc-ui/react';
 import { useCallback, useRef, useState } from 'react';
 
 export function Toaster() {
@@ -268,7 +268,7 @@ export function Toaster() {
   );
 
   return (
-    <MdSnackbar
+    <AwcSnackbar
       ref={bar}
       message={message}
       closeable
@@ -468,7 +468,7 @@ ancestor catches every snackbar on the page.
     else commitArchive();
   });
 </script>`}
-  react={`import { MdButton, MdSnackbar } from '@awc-ui/react';
+  react={`import { AwcButton, AwcSnackbar } from '@awc-ui/react';
 import { useRef } from 'react';
 
 export function ArchiveToast() {
@@ -476,11 +476,11 @@ export function ArchiveToast() {
 
   return (
     <>
-      <MdButton variant="filled" onClick={() => bar.current?.show()}>
+      <AwcButton variant="filled" onClick={() => bar.current?.show()}>
         Archive message
-      </MdButton>
+      </AwcButton>
 
-      <MdSnackbar
+      <AwcSnackbar
         ref={bar}
         message="Message archived"
         action="Undo"
@@ -600,7 +600,7 @@ close reason is `action`:
     pending = null;
   });
 </script>`}
-  react={`import { MdSnackbar } from '@awc-ui/react';
+  react={`import { AwcSnackbar } from '@awc-ui/react';
 import { useRef, useState } from 'react';
 
 export function ArchiveToast() {
@@ -614,7 +614,7 @@ export function ArchiveToast() {
   }
 
   return (
-    <MdSnackbar
+    <AwcSnackbar
       ref={bar}
       message="Message archived"
       action="Undo"

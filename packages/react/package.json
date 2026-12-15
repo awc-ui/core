@@ -1,7 +1,7 @@
 {
   "name": "@awc-ui/react",
   "version": "2.0.0",
-  "description": "Typed React 18+ wrappers for awc-* Web Components with Next.js SSR and tree-shaking",
+  "description": "Typed React 18+ components such as AwcButton for awc-* elements with Next.js SSR and tree-shaking",
   "keywords": [
     "react",
     "react-component",
@@ -50,6 +50,10 @@
       "types": "./dist/server.d.ts",
       "import": "./dist/server.js"
     },
+    "./components/Md*": {
+      "types": "./dist/components/Awc*.d.ts",
+      "import": "./dist/components/Awc*.js"
+    },
     "./components/*": {
       "types": "./dist/components/*.d.ts",
       "import": "./dist/components/*.js"
@@ -69,9 +73,9 @@
   },
   "size-limit": [
     {
-      "name": "import { MdButton } from '@awc-ui/react' — wrapper share only (react and @awc-ui/core are peers, excluded). Tripwire: if barrel tree-shaking breaks, wrappers for all 56 components and their nested parts land here.",
+      "name": "import { AwcButton } from '@awc-ui/react' — wrapper share only (react and @awc-ui/core are peers, excluded). Tripwire: if barrel tree-shaking breaks, wrappers for all components and their nested parts land here.",
       "path": "dist/index.js",
-      "import": "{ MdButton }",
+      "import": "{ AwcButton }",
       "ignore": [
         "react",
         "react-dom"

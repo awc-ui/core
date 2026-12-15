@@ -34,12 +34,14 @@ Use **React**, **Angular**, **Vue**, **Svelte**, or **plain HTML** with optional
 
 Try the interactive web preview in the [Laboratory](https://awc-ui.dev/laboratory/) and copy code for your platform.
 
-## Web component tags in 2.0
+## Web component tags and framework imports
 
 All 84 custom elements use `awc-*`, including `<awc-button>` and `<awc-text-field>`.
-When upgrading, update HTML, selectors and imports together. The [migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/)
-lists every tag and shows how to update an application. Event names such as
-`mdChange` and CSS tokens such as `--md-sys-color-primary` stay the same.
+Starting in 2.1, React, Angular, and Vue export components as `AwcButton`, `AwcTextField`, and other
+`Awc*` names. When upgrading, update HTML, selectors and imports together. The
+[migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/) lists every tag
+and shows how to update an application. Event names such as `mdChange` and CSS
+tokens such as `--md-sys-color-primary` stay the same.
 
 ## Packages
 

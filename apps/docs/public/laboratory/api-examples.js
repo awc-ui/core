@@ -6,7 +6,7 @@ import { recipeFor } from './recipes.js';
 const languages = { html: 'html', react: 'tsx', angular: 'typescript', vue: 'vue', svelte: 'svelte', swift: 'swift', android: 'kotlin' };
 const collections = { event: 'events', slot: 'slots', method: 'methods', cssPart: 'cssParts' };
 const text = value => typeof value === 'string' ? value : value?.text || '';
-const pascal = value => value.replace(/^awc-/, 'md-').split('-').map(part => part[0].toUpperCase() + part.slice(1)).join('');
+const pascal = value => value.split('-').map(part => part[0].toUpperCase() + part.slice(1)).join('');
 const indent = (value, spaces = 2) => value.split('\n').map(line => ' '.repeat(spaces) + line).join('\n');
 const literal = value => JSON.stringify(value).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 const html = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);

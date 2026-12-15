@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { Writable } from 'node:stream';
 import React from 'react';
 import { renderToStaticMarkup, renderToPipeableStream } from 'react-dom/server';
-import { MdAutocomplete, MdAvatar, MdBottomSheet, MdButton, MdCard, MdCheckbox, MdMultiSelect, MdOrganizationChart, MdSelect, MdTextField, MdTransferList } from '../dist/server.js';
+import { AwcAutocomplete, AwcAvatar, AwcBottomSheet, AwcButton, AwcCard, AwcCheckbox, AwcMultiSelect, AwcOrganizationChart, AwcSelect, AwcTextField, AwcTransferList } from '../dist/server.js';
 
 const requireCore = createRequire(new URL('../../core/package.json', import.meta.url));
 const { JSDOM } = requireCore('jsdom');
@@ -18,7 +18,7 @@ async function render(Component, props) {
 
 test('quoted, ampersand and angle-bracket props survive both SSR serialization passes', async () => {
   const text = 'Say "hello" & <goodbye> \'again\'';
-  const { host, shadow } = await render(MdTextField, { label: text, value: text, title: text, 'data-description': text });
+  const { host, shadow } = await render(AwcTextField, { label: text, value: text, title: text, 'data-description': text });
   assert.equal(host.getAttribute('label'), text);
   assert.equal(host.getAttribute('value'), text);
   assert.equal(host.getAttribute('title'), text);
@@ -29,7 +29,7 @@ test('quoted, ampersand and angle-bracket props survive both SSR serialization p
 
 test('quoted props cannot create markup, event attributes or sibling elements', async () => {
   const text = '"><img src=x onerror="globalThis.injected=true"><span title="';
-  const { host, shadow } = await render(MdTextField, { label: text, value: text, title: text });
+  const { host, shadow } = await render(AwcTextField, { label: text, value: text, title: text });
   assert.equal(host.getAttribute('title'), text);
   assert.equal(host.ownerDocument.querySelector('img'), null);
   assert.equal(shadow.querySelector('img'), null);
@@ -39,7 +39,7 @@ test('quoted props cannot create markup, event attributes or sibling elements', 
 
 test('style values are escaped once without changing the parsed CSS', async () => {
   const style = { fontFamily: '"A&B"', '--description': '"<quoted>"', '--scale': 1.5, '--brandColor': 'red' };
-  const { host } = await render(MdButton, { style, children: 'Press' });
+  const { host } = await render(AwcButton, { style, children: 'Press' });
   assert.equal(host.style.fontFamily, '"A&B"');
   assert.equal(host.style.getPropertyValue('--description'), '"<quoted>"');
   assert.equal(host.style.getPropertyValue('--scale'), '1.5');
@@ -48,18 +48,18 @@ test('style values are escaped once without changing the parsed CSS', async () =
 });
 
 test('explicit false reaches default-true Core properties before SSR rendering', async () => {
-  const avatar = await render(MdAvatar, { name: 'Alice', colorFromName: false });
+  const avatar = await render(AwcAvatar, { name: 'Alice', colorFromName: false });
   assert.equal(avatar.host.getAttribute('color-from-name'), 'false');
   assert.doesNotMatch(avatar.host.className, /md-avatar--palette-/);
-  const button = await render(MdButton, { ripple: false, shapeMorph: false, children: 'Press' });
+  const button = await render(AwcButton, { ripple: false, shapeMorph: false, children: 'Press' });
   assert.equal(button.shadow.querySelector('awc-ripple'), null);
   assert.equal(button.host.classList.contains('md-button--shape-morph'), false);
-  const sheet = await render(MdBottomSheet, { open: true, showDragHandle: false });
+  const sheet = await render(AwcBottomSheet, { open: true, showDragHandle: false });
   assert.equal(sheet.host.classList.contains('md-bottom-sheet--no-drag-handle'), true);
 });
 
 test('native false, ARIA false, null and absent properties keep their own semantics', async () => {
-  const { host } = await render(MdCheckbox, { disabled: false, checked: false, hidden: false,
+  const { host } = await render(AwcCheckbox, { disabled: false, checked: false, hidden: false,
     'aria-hidden': false, 'data-enabled': false, title: null, supportingText: undefined });
   assert.equal(host.hasAttribute('disabled'), false);
   assert.equal(host.classList.contains('md-checkbox--disabled'), false);
@@ -74,22 +74,22 @@ test('native false, ARIA false, null and absent properties keep their own semant
 test('only supported structured props reach the browser as escaped JSON', async () => {
   const options = [{ value: 'a', label: 'Apple "<fruit>" & fresh' }];
   for (const [Component, attribute, array] of [
-    [MdSelect, 'options', options],
-    [MdMultiSelect, 'options', options],
-    [MdAutocomplete, 'options', options],
-    [MdOrganizationChart, 'nodes', [{ id: 'root', name: 'Root' }]],
-    [MdTransferList, 'items', [{ value: 'a', label: 'A' }]],
+    [AwcSelect, 'options', options],
+    [AwcMultiSelect, 'options', options],
+    [AwcAutocomplete, 'options', options],
+    [AwcOrganizationChart, 'nodes', [{ id: 'root', name: 'Root' }]],
+    [AwcTransferList, 'items', [{ value: 'a', label: 'A' }]],
   ]) {
     const { host } = await render(Component, { [attribute]: array });
     assert.deepEqual(JSON.parse(host.getAttribute(attribute)), array);
     assert.equal(host.ownerDocument.querySelector('fruit'), null);
   }
-  const multi = await render(MdMultiSelect, { options, value: ['a'], countFormatter: count => String(count) });
+  const multi = await render(AwcMultiSelect, { options, value: ['a'], countFormatter: count => String(count) });
   assert.deepEqual(JSON.parse(multi.host.getAttribute('data-awc-initial-values')), ['a']);
   assert.equal(multi.host.hasAttribute('value'), false);
   assert.equal(multi.host.hasAttribute('count-formatter'), false);
   assert.equal(multi.shadow.querySelectorAll('awc-chip').length, 1);
-  const autocomplete = await render(MdAutocomplete, { options, value: [], multiple: true });
+  const autocomplete = await render(AwcAutocomplete, { options, value: [], multiple: true });
   assert.deepEqual(JSON.parse(autocomplete.host.getAttribute('data-awc-initial-values')), []);
 });
 
@@ -97,7 +97,7 @@ test('concurrent server wrappers preserve the process console while resolving ch
   const original = console.error;
   let during, after;
   try {
-    const renders = Promise.all([MdTextField({ label: 'A' }), MdButton({ children: 'B' })]);
+    const renders = Promise.all([AwcTextField({ label: 'A' }), AwcButton({ children: 'B' })]);
     during = console.error;
     await renders;
     after = console.error;
@@ -110,7 +110,7 @@ test('concurrent server wrappers preserve the process console while resolving ch
 
 test('raw function and numeric props participate in the initial rendered state', async () => {
   const formatter = value => `[${value}]`;
-  const { host, shadow } = await render(MdTextField, { value: '12', formatter, maxLength: 10 });
+  const { host, shadow } = await render(AwcTextField, { value: '12', formatter, maxLength: 10 });
   assert.equal(shadow.querySelector('input').getAttribute('value'), '[12]');
   assert.equal(host.getAttribute('max-length'), '10');
   assert.equal(host.hasAttribute('formatter'), false);
@@ -155,8 +155,8 @@ test('nested async AWC wrappers and ordinary React children retain their content
     const [label] = React.useState('React child "quoted" & complete');
     return React.createElement('span', null, label);
   }
-  const tree = React.createElement(MdCard, null,
-    React.createElement(MdButton, { title: 'Nested "button"' }, 'Press'),
+  const tree = React.createElement(AwcCard, null,
+    React.createElement(AwcButton, { title: 'Nested "button"' }, 'Press'),
     React.createElement(Child),
     React.createElement('em', null, 'Ordinary child'),
   );

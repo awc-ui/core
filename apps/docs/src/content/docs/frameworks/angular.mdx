@@ -29,12 +29,12 @@ scope, alongside Angular's forms module:
 ```ts
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MdButton, MdTextField, TextValueAccessor } from '@awc-ui/angular';
+import { AwcButton, AwcTextField, TextValueAccessor } from '@awc-ui/angular';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [FormsModule, MdButton, MdTextField, TextValueAccessor],
+  imports: [FormsModule, AwcButton, AwcTextField, TextValueAccessor],
   template: `
     <awc-text-field label="Email" type="email" [(ngModel)]="email"></awc-text-field>
     <awc-button variant="filled">Continue</awc-button>
@@ -85,7 +85,7 @@ attributes. Keep SSR-capable `components/*` imports for SSR and prerendering.
 The main `@awc-ui/angular` entry and `AwcUiModule` remain supported.
 
 Radio controls bind the selected option's `value`, preserving each radio's
-identity. Import both `MdRadio` and `RadioValueAccessor` for individual imports:
+identity. Import both `AwcRadio` and `RadioValueAccessor` for individual imports:
 
 ```html
 <awc-radio name="plan" value="basic" [(ngModel)]="plan">Basic</awc-radio>

@@ -231,8 +231,8 @@ reassignment — to repaint in the new brand.
   `}
   react={`import { useMemo, useState } from 'react';
 import {
-  MdAreaChart, MdBarChart, MdLineChart, MdMeter, MdPieChart,
-  MdProgressIndicator, MdSegmentedButton, MdSegmentedButtonSet, MdSparkline
+  AwcAreaChart, AwcBarChart, AwcLineChart, AwcMeter, AwcPieChart,
+  AwcProgressIndicator, AwcSegmentedButton, AwcSegmentedButtonSet, AwcSparkline
 } from '@awc-ui/react';
 
 const MONTHS = ['May', 'Jun', 'Jul', 'Aug'];
@@ -290,56 +290,56 @@ export default function ChartsGallery() {
           <h2 style={{ margin: 0 }}>Northwind Cloud — August 2026</h2>
           <span>Usage, revenue, and platform health</span>
         </div>
-        <MdSegmentedButtonSet aria-label="Chart palette preset" onMdChange={(e) => setPreset(e.detail[0])}>
-          <MdSegmentedButton value="default" label="Baseline" selected={preset === 'default'} />
-          <MdSegmentedButton value="forest" label="Forest" selected={preset === 'forest'} />
-          <MdSegmentedButton value="ocean" label="Ocean" selected={preset === 'ocean'} />
-          <MdSegmentedButton value="sunset" label="Sunset" selected={preset === 'sunset'} />
-        </MdSegmentedButtonSet>
+        <AwcSegmentedButtonSet aria-label="Chart palette preset" onMdChange={(e) => setPreset(e.detail[0])}>
+          <AwcSegmentedButton value="default" label="Baseline" selected={preset === 'default'} />
+          <AwcSegmentedButton value="forest" label="Forest" selected={preset === 'forest'} />
+          <AwcSegmentedButton value="ocean" label="Ocean" selected={preset === 'ocean'} />
+          <AwcSegmentedButton value="sunset" label="Sunset" selected={preset === 'sunset'} />
+        </AwcSegmentedButtonSet>
       </div>
 
-      <MdLineChart label="Weekly active users" subtitle="May – August" heightProp="240px"
+      <AwcLineChart label="Weekly active users" subtitle="May – August" heightProp="240px"
         showMarks curve="monotone" xAxis={{ data: MONTHS, scale: 'category' }}
         yAxis={{ label: 'Users', min: 0 }} series={charts.line} />
 
       <div style={row}>
-        <MdAreaChart label="Storage by type" subtitle="Stacked, GB" heightProp="230px"
+        <AwcAreaChart label="Storage by type" subtitle="Stacked, GB" heightProp="230px"
           xAxis={{ data: MONTHS, scale: 'category' }} yAxis={{ label: 'GB', min: 0 }}
           series={charts.area} valueFormatter={(v) => (v == null ? '' : v + ' GB')} />
-        <MdBarChart label="Revenue by region" subtitle="USD thousands" heightProp="230px"
+        <AwcBarChart label="Revenue by region" subtitle="USD thousands" heightProp="230px"
           cornerRadius={4} xAxis={{ data: ['North America', 'Europe', 'APAC', 'LATAM'] }}
           yAxis={{ label: 'USD (k)', min: 0 }} series={charts.bars} />
       </div>
 
       <div style={row}>
-        <MdPieChart label="Traffic by source" subtitle="Last 30 days" showLabels={false}
+        <AwcPieChart label="Traffic by source" subtitle="Last 30 days" showLabels={false}
           innerRadius="45%" legend="bottom" heightProp="300px" data={charts.pie}>
           <div slot="center" style={{ textAlign: 'center' }}>
             <strong>11,540</strong><br />visits
           </div>
-        </MdPieChart>
+        </AwcPieChart>
 
         <div style={{ display: 'grid', gap: '12px', alignContent: 'start' }}>
           <div style={tile}>
             <div><div>Deploys per day</div><strong>14</strong></div>
-            <MdSparkline variant="bar" color="primary" heightProp="36px" style={{ width: '120px' }}
+            <AwcSparkline variant="bar" color="primary" heightProp="36px" style={{ width: '120px' }}
               data={charts.deploys} labels={DAYS} />
           </div>
           <div style={tile}>
             <div><div>p95 latency</div><strong>318 ms</strong></div>
-            <MdSparkline color="tertiary" heightProp="36px" style={{ width: '120px' }}
+            <AwcSparkline color="tertiary" heightProp="36px" style={{ width: '120px' }}
               data={charts.latency} labels={DAYS}
               valueFormatter={(v) => (v == null ? 0 : v) + ' ms'} />
           </div>
           <div style={{ ...tile, padding: '16px' }}>
             <div style={{ display: 'grid', gap: '12px', flex: 1 }}>
-              <MdMeter value={62} label="Storage used" showLabel showValue valueText="1.24 TB of 2 TB" />
+              <AwcMeter value={62} label="Storage used" showLabel showValue valueText="1.24 TB of 2 TB" />
               <div>
                 <div>Nightly export — 412 of 605 tables</div>
-                <MdProgressIndicator value={412} max={605} label="Nightly export" />
+                <AwcProgressIndicator value={412} max={605} label="Nightly export" />
               </div>
             </div>
-            <MdMeter variant="circular" value={84} size={88} thickness={8}
+            <AwcMeter variant="circular" value={84} size={88} thickness={8}
               label="API quota" showLabel showValue color="tertiary" />
           </div>
         </div>
@@ -349,8 +349,8 @@ export default function ChartsGallery() {
 }`}
   angular={`import { Component } from '@angular/core';
 import {
-  MdAreaChart, MdBarChart, MdLineChart, MdMeter, MdPieChart,
-  MdProgressIndicator, MdSegmentedButton, MdSegmentedButtonSet, MdSparkline
+  AwcAreaChart, AwcBarChart, AwcLineChart, AwcMeter, AwcPieChart,
+  AwcProgressIndicator, AwcSegmentedButton, AwcSegmentedButtonSet, AwcSparkline
 } from '@awc-ui/angular';
 
 // Palette presets swap the MD3 roles the chart series resolve to. Baseline is
@@ -366,8 +366,8 @@ const PRESETS: any = {
   selector: 'app-charts-gallery',
   standalone: true,
   imports: [
-    MdAreaChart, MdBarChart, MdLineChart, MdMeter, MdPieChart,
-    MdProgressIndicator, MdSegmentedButton, MdSegmentedButtonSet, MdSparkline
+    AwcAreaChart, AwcBarChart, AwcLineChart, AwcMeter, AwcPieChart,
+    AwcProgressIndicator, AwcSegmentedButton, AwcSegmentedButtonSet, AwcSparkline
   ],
   template:
     '<div class="gallery"' +
@@ -469,8 +469,8 @@ export class ChartsGalleryComponent {
   vue={`<script setup lang="ts">
 import { computed, ref } from 'vue';
 import {
-  MdAreaChart, MdBarChart, MdLineChart, MdMeter, MdPieChart,
-  MdProgressIndicator, MdSegmentedButton, MdSegmentedButtonSet, MdSparkline
+  AwcAreaChart, AwcBarChart, AwcLineChart, AwcMeter, AwcPieChart,
+  AwcProgressIndicator, AwcSegmentedButton, AwcSegmentedButtonSet, AwcSparkline
 } from '@awc-ui/vue';
 
 const MONTHS = ['May', 'Jun', 'Jul', 'Aug'];
@@ -531,54 +531,54 @@ function onPreset(e: CustomEvent<string[]>) {
   <div class="gallery" :style="presetStyle">
     <header>
       <div><h2>Northwind Cloud — August 2026</h2><span>Usage, revenue, and platform health</span></div>
-      <MdSegmentedButtonSet aria-label="Chart palette preset" @md-change="onPreset">
-        <MdSegmentedButton value="default" label="Baseline" :selected="preset === 'default'" />
-        <MdSegmentedButton value="forest" label="Forest" :selected="preset === 'forest'" />
-        <MdSegmentedButton value="ocean" label="Ocean" :selected="preset === 'ocean'" />
-        <MdSegmentedButton value="sunset" label="Sunset" :selected="preset === 'sunset'" />
-      </MdSegmentedButtonSet>
+      <AwcSegmentedButtonSet aria-label="Chart palette preset" @md-change="onPreset">
+        <AwcSegmentedButton value="default" label="Baseline" :selected="preset === 'default'" />
+        <AwcSegmentedButton value="forest" label="Forest" :selected="preset === 'forest'" />
+        <AwcSegmentedButton value="ocean" label="Ocean" :selected="preset === 'ocean'" />
+        <AwcSegmentedButton value="sunset" label="Sunset" :selected="preset === 'sunset'" />
+      </AwcSegmentedButtonSet>
     </header>
 
-    <MdLineChart label="Weekly active users" subtitle="May – August" height-prop="240px"
+    <AwcLineChart label="Weekly active users" subtitle="May – August" height-prop="240px"
       :show-marks="true" curve="monotone" :x-axis="{ data: MONTHS, scale: 'category' }"
       :y-axis="{ label: 'Users', min: 0 }" :series="lineSeries" />
 
     <div class="row">
-      <MdAreaChart label="Storage by type" subtitle="Stacked, GB" height-prop="230px"
+      <AwcAreaChart label="Storage by type" subtitle="Stacked, GB" height-prop="230px"
         :x-axis="{ data: MONTHS, scale: 'category' }" :y-axis="{ label: 'GB', min: 0 }"
         :series="areaSeries" :value-formatter="fmtGb" />
-      <MdBarChart label="Revenue by region" subtitle="USD thousands" height-prop="230px"
+      <AwcBarChart label="Revenue by region" subtitle="USD thousands" height-prop="230px"
         :corner-radius="4" :x-axis="{ data: ['North America', 'Europe', 'APAC', 'LATAM'] }"
         :y-axis="{ label: 'USD (k)', min: 0 }" :series="barSeries" />
     </div>
 
     <div class="row">
-      <MdPieChart label="Traffic by source" subtitle="Last 30 days" :show-labels="false"
+      <AwcPieChart label="Traffic by source" subtitle="Last 30 days" :show-labels="false"
         inner-radius="45%" legend="bottom" height-prop="300px" :data="pieData">
         <div slot="center" style="text-align: center;"><strong>11,540</strong><br />visits</div>
-      </MdPieChart>
+      </AwcPieChart>
 
       <div class="tiles">
         <div class="tile">
           <div><div>Deploys per day</div><strong>14</strong></div>
-          <MdSparkline variant="bar" color="primary" height-prop="36px" style="width: 120px"
+          <AwcSparkline variant="bar" color="primary" height-prop="36px" style="width: 120px"
             :data="deploys" :labels="DAYS" />
         </div>
         <div class="tile">
           <div><div>p95 latency</div><strong>318 ms</strong></div>
-          <MdSparkline color="tertiary" height-prop="36px" style="width: 120px"
+          <AwcSparkline color="tertiary" height-prop="36px" style="width: 120px"
             :data="latency" :labels="DAYS" :value-formatter="fmtMs" />
         </div>
         <div class="tile">
           <div class="gauges">
-            <MdMeter :value="62" label="Storage used" :show-label="true" :show-value="true"
+            <AwcMeter :value="62" label="Storage used" :show-label="true" :show-value="true"
               value-text="1.24 TB of 2 TB" />
             <div>
               <div>Nightly export — 412 of 605 tables</div>
-              <MdProgressIndicator :value="412" :max="605" label="Nightly export" />
+              <AwcProgressIndicator :value="412" :max="605" label="Nightly export" />
             </div>
           </div>
-          <MdMeter variant="circular" :value="84" :size="88" :thickness="8"
+          <AwcMeter variant="circular" :value="84" :size="88" :thickness="8"
             label="API quota" :show-label="true" :show-value="true" color="tertiary" />
         </div>
       </div>

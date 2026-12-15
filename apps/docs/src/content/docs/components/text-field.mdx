@@ -249,14 +249,14 @@ field.parser    = (shown) => shown.replace(/,/g, '');
 
   field.addEventListener('mdChange', (e) => save(Number(e.detail)));
 </script>`}
-  react={`import { MdTextField } from '@awc-ui/react';
+  react={`import { AwcTextField } from '@awc-ui/react';
 
 const format = (raw: string) => (raw ? new Intl.NumberFormat('en-US').format(Number(raw)) : '');
 const parse  = (shown: string) => shown.replace(/,/g, '');
 
 export function AmountField() {
   return (
-    <MdTextField
+    <AwcTextField
       variant="outlined"
       label="Amount"
       prefixText="$"
@@ -443,11 +443,11 @@ embeds the field: from outside one of those, bind on the field itself.
     console.log(e.detail.valid, e.detail.validationMessage);
   });
 </script>`}
-  react={`import { MdTextField } from '@awc-ui/react';
+  react={`import { AwcTextField } from '@awc-ui/react';
 
 export function SearchField() {
   return (
-    <MdTextField
+    <AwcTextField
       label="Search"
       type="search"
       clearable="internal"
@@ -585,7 +585,7 @@ server-side errors.
   field.setCustomValidity('That email is already registered');
   // clear it again with: field.setCustomValidity('')
 </script>`}
-  react={`import { MdTextField, MdButton } from '@awc-ui/react';
+  react={`import { AwcTextField, AwcButton } from '@awc-ui/react';
 
 export function ProfileForm() {
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -595,7 +595,7 @@ export function ProfileForm() {
 
   return (
     <form onSubmit={onSubmit}>
-      <MdTextField
+      <AwcTextField
         label="Email"
         type="email"
         name="email"
@@ -606,7 +606,7 @@ export function ProfileForm() {
         reserveSupportingSpace
       />
 
-      <MdTextField
+      <AwcTextField
         label="Display name"
         name="name"
         required
@@ -616,7 +616,7 @@ export function ProfileForm() {
         reserveSupportingSpace
       />
 
-      <MdButton variant="filled" type="submit">Save</MdButton>
+      <AwcButton variant="filled" type="submit">Save</AwcButton>
     </form>
   );
 }`}

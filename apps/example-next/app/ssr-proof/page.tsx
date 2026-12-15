@@ -18,7 +18,7 @@
  */
 export const dynamic = 'force-dynamic';
 
-import { MdButton, MdBadge } from '@awc-ui/react/server';
+import { AwcButton, AwcBadge } from '@awc-ui/react/server';
 
 export default function SsrProof() {
   const renderedAt = new Date().toISOString();
@@ -28,8 +28,8 @@ export default function SsrProof() {
       <p>
         rendered-at: <span id="rendered-at">{renderedAt}</span>
       </p>
-      <MdButton variant="filled">Server rendered</MdButton>
-      <MdBadge value="7" />
+      <AwcButton variant="filled">Server rendered</AwcButton>
+      <AwcBadge value="7" />
     </main>
   );
 }

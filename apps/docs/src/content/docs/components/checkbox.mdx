@@ -180,7 +180,7 @@ recompute it every time a child changes.
   });
   sync();
 </script>`}
-  react={`import { MdCheckbox } from '@awc-ui/react';
+  react={`import { AwcCheckbox } from '@awc-ui/react';
 import { useMemo, useState } from 'react';
 
 export function PermissionTree() {
@@ -195,7 +195,7 @@ export function PermissionTree() {
   return (
     <>
       <label>
-        <MdCheckbox
+        <AwcCheckbox
           checked={allChecked}
           indeterminate={indeterminate}
           onMdChange={(e) => setKids({ a: e.detail.checked, b: e.detail.checked })}
@@ -203,14 +203,14 @@ export function PermissionTree() {
         Select all
       </label>
       <label>
-        <MdCheckbox
+        <AwcCheckbox
           checked={kids.a}
           onMdChange={(e) => setKids((k) => ({ ...k, a: e.detail.checked }))}
         />
         Analytics
       </label>
       <label>
-        <MdCheckbox
+        <AwcCheckbox
           checked={kids.b}
           onMdChange={(e) => setKids((k) => ({ ...k, b: e.detail.checked }))}
         />
@@ -432,7 +432,7 @@ Reading the submitted value back out — the checkbox appears in `FormData` unde
     console.log(data.get('terms'));   // 'accepted', or null when unchecked
   });
 </script>`}
-  react={`import { MdButton, MdCheckbox } from '@awc-ui/react';
+  react={`import { AwcButton, AwcCheckbox } from '@awc-ui/react';
 
 export function SignupForm() {
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -444,12 +444,12 @@ export function SignupForm() {
   return (
     <form onSubmit={onSubmit}>
       <label>
-        <MdCheckbox name="terms" value="accepted" required />
+        <AwcCheckbox name="terms" value="accepted" required />
         I accept the terms
       </label>
 
-      <MdButton variant="filled" type="submit">Continue</MdButton>
-      <MdButton variant="text" type="reset">Reset</MdButton>
+      <AwcButton variant="filled" type="submit">Continue</AwcButton>
+      <AwcButton variant="text" type="reset">Reset</AwcButton>
     </form>
   );
 }`}
@@ -604,11 +604,11 @@ starting state with `getValidity()` instead.
     console.log(e.detail.valid, e.detail.validationMessage);
   });
 </script>`}
-  react={`import { MdCheckbox } from '@awc-ui/react';
+  react={`import { AwcCheckbox } from '@awc-ui/react';
 
 export function TermsCheckbox() {
   return (
-    <MdCheckbox
+    <AwcCheckbox
       name="terms"
       required
       onMdChange={(e) => console.log(e.detail.checked, e.detail.indeterminate)}

@@ -322,7 +322,7 @@ level further via [`awc-sub-menu-item`](/components/menu/#awc-sub-menu-item):
 </script>`}
   react={`// Icons need the Material Symbols stylesheet in index.html — see Installation.
 import { useState } from 'react';
-import { MdMenu, MdMenuItem, MdNavigationRail, MdNavigationRailTab } from '@awc-ui/react';
+import { AwcMenu, AwcMenuItem, AwcNavigationRail, AwcNavigationRailTab } from '@awc-ui/react';
 
 // Destination order drives activeIndex, so keep it in one place.
 const DESTINATIONS = ['home', 'files', 'starred', 'team', 'reports', 'inbox', 'settings'];
@@ -332,33 +332,33 @@ export function TopBarNav() {
   const [report, setReport] = useState(null);
 
   return (
-    <MdNavigationRail
+    <AwcNavigationRail
       orientation="horizontal"
       label="Main navigation"
       activeIndex={DESTINATIONS.indexOf(current)}
       onMdTabChange={(event) => setCurrent(event.detail.value)}
     >
-      <MdNavigationRailTab icon="home" label="Home" value="home"></MdNavigationRailTab>
-      <MdNavigationRailTab icon="folder" label="Files" value="files"></MdNavigationRailTab>
-      <MdNavigationRailTab icon="star" label="Starred" value="starred"></MdNavigationRailTab>
-      <MdNavigationRailTab icon="groups" label="Team" value="team"></MdNavigationRailTab>
+      <AwcNavigationRailTab icon="home" label="Home" value="home"></AwcNavigationRailTab>
+      <AwcNavigationRailTab icon="folder" label="Files" value="files"></AwcNavigationRailTab>
+      <AwcNavigationRailTab icon="star" label="Starred" value="starred"></AwcNavigationRailTab>
+      <AwcNavigationRailTab icon="groups" label="Team" value="team"></AwcNavigationRailTab>
 
       {/* A destination with a submenu is a disclosure: clicking it opens the
           dropdown. Choosing a row is what activates the destination. */}
-      <MdNavigationRailTab icon="bar_chart" label="Reports" value="reports">
-        <MdMenu variant="vibrant" slot="submenu">
-          <MdMenuItem headline="Usage" onMdClick={() => setReport('usage')}>
+      <AwcNavigationRailTab icon="bar_chart" label="Reports" value="reports">
+        <AwcMenu variant="vibrant" slot="submenu">
+          <AwcMenuItem headline="Usage" onMdClick={() => setReport('usage')}>
             <span slot="leading-icon" className="material-symbols-outlined">insights</span>
-          </MdMenuItem>
-          <MdMenuItem headline="Revenue" onMdClick={() => setReport('revenue')}>
+          </AwcMenuItem>
+          <AwcMenuItem headline="Revenue" onMdClick={() => setReport('revenue')}>
             <span slot="leading-icon" className="material-symbols-outlined">payments</span>
-          </MdMenuItem>
-        </MdMenu>
-      </MdNavigationRailTab>
+          </AwcMenuItem>
+        </AwcMenu>
+      </AwcNavigationRailTab>
 
-      <MdNavigationRailTab icon="inbox" label="Inbox" value="inbox"></MdNavigationRailTab>
-      <MdNavigationRailTab icon="settings" label="Settings" value="settings"></MdNavigationRailTab>
-    </MdNavigationRail>
+      <AwcNavigationRailTab icon="inbox" label="Inbox" value="inbox"></AwcNavigationRailTab>
+      <AwcNavigationRailTab icon="settings" label="Settings" value="settings"></AwcNavigationRailTab>
+    </AwcNavigationRail>
   );
 }`}
   angular={`import { Component } from '@angular/core';
@@ -542,11 +542,11 @@ level:
   react={`// Icons need the Material Symbols stylesheet in index.html — see Installation.
 import { useState } from 'react';
 import {
-  MdMenu,
-  MdMenuItem,
-  MdNavigationRail,
-  MdNavigationRailTab,
-  MdSubMenuItem,
+  AwcMenu,
+  AwcMenuItem,
+  AwcNavigationRail,
+  AwcNavigationRailTab,
+  AwcSubMenuItem,
 } from '@awc-ui/react';
 
 const DESTINATIONS = ['home', 'products', 'docs', 'support'];
@@ -556,46 +556,46 @@ export function ProductNav() {
   const [section, setSection] = useState(null);
 
   return (
-    <MdNavigationRail
+    <AwcNavigationRail
       orientation="horizontal"
       label="Product navigation"
       activeIndex={DESTINATIONS.indexOf(current)}
       onMdTabChange={(event) => setCurrent(event.detail.value)}
     >
-      <MdNavigationRailTab icon="home" label="Home" value="home"></MdNavigationRailTab>
+      <AwcNavigationRailTab icon="home" label="Home" value="home"></AwcNavigationRailTab>
 
       {/* Clicking Products opens its dropdown; choosing a row is what
           activates the destination and moves the rail highlight here. */}
-      <MdNavigationRailTab icon="category" label="Products" value="products">
-        <MdMenu variant="vibrant" slot="submenu">
-          <MdMenuItem headline="Overview" onMdClick={() => setSection('overview')}>
+      <AwcNavigationRailTab icon="category" label="Products" value="products">
+        <AwcMenu variant="vibrant" slot="submenu">
+          <AwcMenuItem headline="Overview" onMdClick={() => setSection('overview')}>
             <span slot="leading-icon" className="material-symbols-outlined">dashboard</span>
-          </MdMenuItem>
-          <MdMenuItem headline="Pricing" onMdClick={() => setSection('pricing')}>
+          </AwcMenuItem>
+          <AwcMenuItem headline="Pricing" onMdClick={() => setSection('pricing')}>
             <span slot="leading-icon" className="material-symbols-outlined">sell</span>
-          </MdMenuItem>
+          </AwcMenuItem>
 
           {/* A branch row only discloses its own level — it never selects. */}
-          <MdSubMenuItem headline="Integrations" supportingText="Browse by type">
+          <AwcSubMenuItem headline="Integrations" supportingText="Browse by type">
             <span slot="leading-icon" className="material-symbols-outlined">extension</span>
-            <MdMenu variant="vibrant" slot="submenu">
-              <MdMenuItem headline="Analytics" onMdClick={() => setSection('integrations/analytics')}>
+            <AwcMenu variant="vibrant" slot="submenu">
+              <AwcMenuItem headline="Analytics" onMdClick={() => setSection('integrations/analytics')}>
                 <span slot="leading-icon" className="material-symbols-outlined">analytics</span>
-              </MdMenuItem>
-              <MdMenuItem headline="Payments" onMdClick={() => setSection('integrations/payments')}>
+              </AwcMenuItem>
+              <AwcMenuItem headline="Payments" onMdClick={() => setSection('integrations/payments')}>
                 <span slot="leading-icon" className="material-symbols-outlined">payments</span>
-              </MdMenuItem>
-              <MdMenuItem headline="Messaging" onMdClick={() => setSection('integrations/messaging')}>
+              </AwcMenuItem>
+              <AwcMenuItem headline="Messaging" onMdClick={() => setSection('integrations/messaging')}>
                 <span slot="leading-icon" className="material-symbols-outlined">chat</span>
-              </MdMenuItem>
-            </MdMenu>
-          </MdSubMenuItem>
-        </MdMenu>
-      </MdNavigationRailTab>
+              </AwcMenuItem>
+            </AwcMenu>
+          </AwcSubMenuItem>
+        </AwcMenu>
+      </AwcNavigationRailTab>
 
-      <MdNavigationRailTab icon="description" label="Docs" value="docs"></MdNavigationRailTab>
-      <MdNavigationRailTab icon="support" label="Support" value="support"></MdNavigationRailTab>
-    </MdNavigationRail>
+      <AwcNavigationRailTab icon="description" label="Docs" value="docs"></AwcNavigationRailTab>
+      <AwcNavigationRailTab icon="support" label="Support" value="support"></AwcNavigationRailTab>
+    </AwcNavigationRail>
   );
 }`}
   angular={`import { Component } from '@angular/core';
@@ -933,7 +933,7 @@ re-picking the current destination logs nothing:
   rail.addEventListener('mdCollapse', () => console.log('collapsed'));
 </script>`}
   react={`import { useState } from 'react';
-import { MdNavigationRail, MdNavigationRailTab } from '@awc-ui/react';
+import { AwcNavigationRail, AwcNavigationRailTab } from '@awc-ui/react';
 
 const DESTINATIONS = ['home', 'files', 'settings'];
 
@@ -942,7 +942,7 @@ export function SideNav() {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <MdNavigationRail
+    <AwcNavigationRail
       expandable
       toggleLabel="Toggle navigation"
       label="Main navigation"
@@ -951,10 +951,10 @@ export function SideNav() {
       onMdExpand={() => setExpanded(true)}
       onMdCollapse={() => setExpanded(false)}
     >
-      <MdNavigationRailTab icon="home" label="Home" value="home" />
-      <MdNavigationRailTab icon="folder" label="Files" value="files" />
-      <MdNavigationRailTab icon="settings" label="Settings" value="settings" />
-    </MdNavigationRail>
+      <AwcNavigationRailTab icon="home" label="Home" value="home" />
+      <AwcNavigationRailTab icon="folder" label="Files" value="files" />
+      <AwcNavigationRailTab icon="settings" label="Settings" value="settings" />
+    </AwcNavigationRail>
   );
 }`}
   angular={`import { Component } from '@angular/core';
@@ -1059,24 +1059,24 @@ state, so the rail comes back the way the user left it:
 
   if (localStorage.getItem('railExpanded')) rail.expand();
 </script>`}
-  react={`import { MdNavigationRail, MdNavigationRailTab } from '@awc-ui/react';
+  react={`import { AwcNavigationRail, AwcNavigationRailTab } from '@awc-ui/react';
 import { useNavigate } from 'react-router-dom';
 
 export function SideNav({ index }: { index: number }) {
   const navigate = useNavigate();
 
   return (
-    <MdNavigationRail
+    <AwcNavigationRail
       expandable
       fullHeight
       label="Main navigation"
       activeIndex={index}
       onMdTabChange={(e) => navigate('/' + e.detail.value)}
     >
-      <MdNavigationRailTab icon="home" label="Home" value="home" />
-      <MdNavigationRailTab icon="folder" label="Files" value="files" />
-      <MdNavigationRailTab icon="settings" label="Settings" value="settings" />
-    </MdNavigationRail>
+      <AwcNavigationRailTab icon="home" label="Home" value="home" />
+      <AwcNavigationRailTab icon="folder" label="Files" value="files" />
+      <AwcNavigationRailTab icon="settings" label="Settings" value="settings" />
+    </AwcNavigationRail>
   );
 }`}
   angular={`import { Component } from '@angular/core';

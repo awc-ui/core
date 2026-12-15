@@ -279,7 +279,7 @@ function decodeText(value) {
 
 const voidTags = new Set('area base br col embed hr img input link meta param source track wbr'.split(' '));
 const camel = name => name.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
-const pascal = tag => tag.replace(/^awc-/, 'md-').split('-').map(part => part[0].toUpperCase() + part.slice(1)).join('');
+const pascal = tag => tag.split('-').map(part => part[0].toUpperCase() + part.slice(1)).join('');
 const custom = node => node.tag?.startsWith('awc-');
 const walk = nodes => nodes.flatMap(node => [node, ...walk(node.children ?? [])]);
 const appearanceEntries = (value, profile) => profile.fields.filter(field => Object.hasOwn(value, field.name)).map(field => [field.name, value[field.name]]);

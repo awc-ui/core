@@ -234,9 +234,9 @@ sales has to.
   `}
   react={`import { useState } from 'react';
 import {
-  MdAccordion, MdAccordionItem, MdBadge, MdButton, MdCard, MdChip,
-  MdSegmentedButton, MdSegmentedButtonSet, MdTable, MdTableBody, MdTableCell,
-  MdTableContainer, MdTableHead, MdTableRow, MdTooltip,
+  AwcAccordion, AwcAccordionItem, AwcBadge, AwcButton, AwcCard, AwcChip,
+  AwcSegmentedButton, AwcSegmentedButtonSet, AwcTable, AwcTableBody, AwcTableCell,
+  AwcTableContainer, AwcTableHead, AwcTableRow, AwcTooltip,
 } from '@awc-ui/react';
 
 const PLANS = [
@@ -256,10 +256,10 @@ export default function PricingPage() {
       <div style={{ display: 'grid', justifyItems: 'center', gap: 12, textAlign: 'center' }}>
         <span style={{ font: 'var(--md-sys-typescale-headline-small)' }}>Plans that grow with your team</span>
         {/* Single-select mdChange always reports exactly one value in e.detail[0]. */}
-        <MdSegmentedButtonSet aria-label="Billing period" onMdChange={(e) => setAnnual(e.detail[0] === 'annual')}>
-          <MdSegmentedButton value="monthly" label="Monthly" selected={!annual} />
-          <MdSegmentedButton value="annual" label="Annual" selected={annual} />
-        </MdSegmentedButtonSet>
+        <AwcSegmentedButtonSet aria-label="Billing period" onMdChange={(e) => setAnnual(e.detail[0] === 'annual')}>
+          <AwcSegmentedButton value="monthly" label="Monthly" selected={!annual} />
+          <AwcSegmentedButton value="annual" label="Annual" selected={annual} />
+        </AwcSegmentedButtonSet>
         <span style={{ font: 'var(--md-sys-typescale-body-small)', color: 'var(--md-sys-color-on-surface-variant)' }}>
           {annual ? 'You are saving 20% with annual billing' : 'Save 20% with annual billing'}
         </span>
@@ -267,12 +267,12 @@ export default function PricingPage() {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 16, alignItems: 'stretch' }}>
         {PLANS.map((p) => (
-          <MdCard
+          <AwcCard
             key={p.name}
             variant="outlined"
             style={p.popular ? { position: 'relative', '--md-card-outline-color': 'var(--md-sys-color-primary)', '--md-card-outline-width': '2px' } : undefined}
           >
-            {p.popular && <MdBadge icon="star" style={{ '--md-badge-offset-x': '-14px', '--md-badge-offset-y': '14px' }} />}
+            {p.popular && <AwcBadge icon="star" style={{ '--md-badge-offset-x': '-14px', '--md-badge-offset-y': '14px' }} />}
             <span style={{ font: 'var(--md-sys-typescale-title-medium)' }}>{p.name}</span>
             <div>
               <span style={{ font: 'var(--md-sys-typescale-display-small)' }}>{'$' + (annual ? p.annual : p.monthly)}</span>
@@ -280,78 +280,78 @@ export default function PricingPage() {
             </div>
             {p.popular && (
               <div role="group" aria-label="Pro plan highlights" style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                <MdChip variant="assist" label="SSO" density={-2} />
-                <MdChip variant="assist" label="API access" density={-2} />
-                <MdChip variant="assist" label="Priority support" density={-2} />
+                <AwcChip variant="assist" label="SSO" density={-2} />
+                <AwcChip variant="assist" label="API access" density={-2} />
+                <AwcChip variant="assist" label="Priority support" density={-2} />
               </div>
             )}
             <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 6 }}>
               {p.features.map((f) => <li key={f}>{f}</li>)}
             </ul>
-            <MdButton variant={p.variant} fullWidth style={{ marginTop: 'auto' }}>{p.cta}</MdButton>
-          </MdCard>
+            <AwcButton variant={p.variant} fullWidth style={{ marginTop: 'auto' }}>{p.cta}</AwcButton>
+          </AwcCard>
         ))}
       </div>
 
-      <MdTableContainer variant="outlined">
-        <MdTable columnTemplate="1.5fr 1fr 1fr 1fr" label="Plan comparison" striped>
-          <MdTableHead>
-            <MdTableRow rowgroup="head">
-              <MdTableCell head scope="col">Feature</MdTableCell>
-              <MdTableCell head scope="col" align="center">Starter</MdTableCell>
-              <MdTableCell head scope="col" align="center">Pro</MdTableCell>
-              <MdTableCell head scope="col" align="center">Scale</MdTableCell>
-            </MdTableRow>
-          </MdTableHead>
-          <MdTableBody>
-            <MdTableRow value="projects">
-              <MdTableCell head scope="row">Projects</MdTableCell>
-              <MdTableCell align="center">10</MdTableCell>
-              <MdTableCell align="center">Unlimited</MdTableCell>
-              <MdTableCell align="center">Unlimited</MdTableCell>
-            </MdTableRow>
-            <MdTableRow value="sla">
-              <MdTableCell head scope="row">
-                <MdTooltip text="Measured per calendar month; service credits apply automatically.">
+      <AwcTableContainer variant="outlined">
+        <AwcTable columnTemplate="1.5fr 1fr 1fr 1fr" label="Plan comparison" striped>
+          <AwcTableHead>
+            <AwcTableRow rowgroup="head">
+              <AwcTableCell head scope="col">Feature</AwcTableCell>
+              <AwcTableCell head scope="col" align="center">Starter</AwcTableCell>
+              <AwcTableCell head scope="col" align="center">Pro</AwcTableCell>
+              <AwcTableCell head scope="col" align="center">Scale</AwcTableCell>
+            </AwcTableRow>
+          </AwcTableHead>
+          <AwcTableBody>
+            <AwcTableRow value="projects">
+              <AwcTableCell head scope="row">Projects</AwcTableCell>
+              <AwcTableCell align="center">10</AwcTableCell>
+              <AwcTableCell align="center">Unlimited</AwcTableCell>
+              <AwcTableCell align="center">Unlimited</AwcTableCell>
+            </AwcTableRow>
+            <AwcTableRow value="sla">
+              <AwcTableCell head scope="row">
+                <AwcTooltip text="Measured per calendar month; service credits apply automatically.">
                   <span tabIndex={0} style={finePrint}>Uptime SLA</span>
-                </MdTooltip>
-              </MdTableCell>
-              <MdTableCell align="center">—</MdTableCell>
-              <MdTableCell align="center">99.9%</MdTableCell>
-              <MdTableCell align="center">99.95%</MdTableCell>
-            </MdTableRow>
-          </MdTableBody>
-        </MdTable>
-      </MdTableContainer>
+                </AwcTooltip>
+              </AwcTableCell>
+              <AwcTableCell align="center">—</AwcTableCell>
+              <AwcTableCell align="center">99.9%</AwcTableCell>
+              <AwcTableCell align="center">99.95%</AwcTableCell>
+            </AwcTableRow>
+          </AwcTableBody>
+        </AwcTable>
+      </AwcTableContainer>
 
       <div style={{ display: 'grid', gap: 12 }}>
         <span style={{ font: 'var(--md-sys-typescale-title-medium)' }}>Frequently asked questions</span>
-        <MdAccordion exclusive headingLevel={3} variant="outlined">
-          <MdAccordionItem headline="Can I change plans later?">
+        <AwcAccordion exclusive headingLevel={3} variant="outlined">
+          <AwcAccordionItem headline="Can I change plans later?">
             <p style={{ margin: 0 }}>Yes — upgrades apply immediately and are prorated; downgrades take effect at the next renewal.</p>
-          </MdAccordionItem>
-          <MdAccordionItem headline="What happens when my trial ends?">
+          </AwcAccordionItem>
+          <AwcAccordionItem headline="What happens when my trial ends?">
             <p style={{ margin: 0 }}>Your workspace becomes read-only. Nothing is deleted for 90 days, and picking any plan restores it instantly.</p>
-          </MdAccordionItem>
-        </MdAccordion>
+          </AwcAccordionItem>
+        </AwcAccordion>
       </div>
     </div>
   );
 }`}
   angular={`import { Component } from '@angular/core';
 import {
-  MdAccordion, MdAccordionItem, MdBadge, MdButton, MdCard, MdChip,
-  MdSegmentedButton, MdSegmentedButtonSet, MdTable, MdTableBody, MdTableCell,
-  MdTableContainer, MdTableHead, MdTableRow, MdTooltip,
+  AwcAccordion, AwcAccordionItem, AwcBadge, AwcButton, AwcCard, AwcChip,
+  AwcSegmentedButton, AwcSegmentedButtonSet, AwcTable, AwcTableBody, AwcTableCell,
+  AwcTableContainer, AwcTableHead, AwcTableRow, AwcTooltip,
 } from '@awc-ui/angular';
 
 @Component({
   selector: 'app-pricing-page',
   standalone: true,
   imports: [
-    MdSegmentedButtonSet, MdSegmentedButton, MdCard, MdBadge, MdChip, MdButton,
-    MdTableContainer, MdTable, MdTableHead, MdTableBody, MdTableRow, MdTableCell,
-    MdTooltip, MdAccordion, MdAccordionItem,
+    AwcSegmentedButtonSet, AwcSegmentedButton, AwcCard, AwcBadge, AwcChip, AwcButton,
+    AwcTableContainer, AwcTable, AwcTableHead, AwcTableBody, AwcTableRow, AwcTableCell,
+    AwcTooltip, AwcAccordion, AwcAccordionItem,
   ],
   template:
     '<div class="pricing">' +
@@ -461,9 +461,9 @@ export class PricingPageComponent {
   vue={`<script setup lang="ts">
 import { computed, ref } from 'vue';
 import {
-  MdAccordion, MdAccordionItem, MdBadge, MdButton, MdCard, MdChip,
-  MdSegmentedButton, MdSegmentedButtonSet, MdTable, MdTableBody, MdTableCell,
-  MdTableContainer, MdTableHead, MdTableRow, MdTooltip,
+  AwcAccordion, AwcAccordionItem, AwcBadge, AwcButton, AwcCard, AwcChip,
+  AwcSegmentedButton, AwcSegmentedButtonSet, AwcTable, AwcTableBody, AwcTableCell,
+  AwcTableContainer, AwcTableHead, AwcTableRow, AwcTooltip,
 } from '@awc-ui/vue';
 
 const annual = ref(false);
@@ -487,69 +487,69 @@ function price(p: { monthly: number; annual: number }) {
     <div class="pricing-head">
       <span class="pricing-title">Plans that grow with your team</span>
       <!-- Single-select mdChange always reports exactly one value in detail[0]. -->
-      <MdSegmentedButtonSet aria-label="Billing period" @mdChange="annual = $event.detail[0] === 'annual'">
-        <MdSegmentedButton value="monthly" label="Monthly" :selected="!annual" />
-        <MdSegmentedButton value="annual" label="Annual" :selected="annual" />
-      </MdSegmentedButtonSet>
+      <AwcSegmentedButtonSet aria-label="Billing period" @mdChange="annual = $event.detail[0] === 'annual'">
+        <AwcSegmentedButton value="monthly" label="Monthly" :selected="!annual" />
+        <AwcSegmentedButton value="annual" label="Annual" :selected="annual" />
+      </AwcSegmentedButtonSet>
       <span class="pricing-savings">{{ savings }}</span>
     </div>
 
     <div class="pricing-grid">
-      <MdCard v-for="p in plans" :key="p.name" variant="outlined" :class="{ popular: p.popular }">
-        <MdBadge v-if="p.popular" icon="star" class="pop-badge" />
+      <AwcCard v-for="p in plans" :key="p.name" variant="outlined" :class="{ popular: p.popular }">
+        <AwcBadge v-if="p.popular" icon="star" class="pop-badge" />
         <span class="plan-name">{{ p.name }}</span>
         <div><span class="plan-price">{{ price(p) }}</span><span class="plan-term">{{ term }}</span></div>
         <div v-if="p.popular" role="group" aria-label="Pro plan highlights" class="plan-chips">
-          <MdChip variant="assist" label="SSO" :density="-2" />
-          <MdChip variant="assist" label="API access" :density="-2" />
-          <MdChip variant="assist" label="Priority support" :density="-2" />
+          <AwcChip variant="assist" label="SSO" :density="-2" />
+          <AwcChip variant="assist" label="API access" :density="-2" />
+          <AwcChip variant="assist" label="Priority support" :density="-2" />
         </div>
         <ul class="plan-features"><li v-for="f in p.features" :key="f">{{ f }}</li></ul>
-        <MdButton :variant="p.variant" :fullWidth="true" class="plan-cta">{{ p.cta }}</MdButton>
-      </MdCard>
+        <AwcButton :variant="p.variant" :fullWidth="true" class="plan-cta">{{ p.cta }}</AwcButton>
+      </AwcCard>
     </div>
 
-    <MdTableContainer variant="outlined">
-      <MdTable columnTemplate="1.5fr 1fr 1fr 1fr" label="Plan comparison" :striped="true">
-        <MdTableHead>
-          <MdTableRow rowgroup="head">
-            <MdTableCell :head="true" scope="col">Feature</MdTableCell>
-            <MdTableCell :head="true" scope="col" align="center">Starter</MdTableCell>
-            <MdTableCell :head="true" scope="col" align="center">Pro</MdTableCell>
-            <MdTableCell :head="true" scope="col" align="center">Scale</MdTableCell>
-          </MdTableRow>
-        </MdTableHead>
-        <MdTableBody>
-          <MdTableRow value="projects">
-            <MdTableCell :head="true" scope="row">Projects</MdTableCell>
-            <MdTableCell align="center">10</MdTableCell>
-            <MdTableCell align="center">Unlimited</MdTableCell>
-            <MdTableCell align="center">Unlimited</MdTableCell>
-          </MdTableRow>
-          <MdTableRow value="sla">
-            <MdTableCell :head="true" scope="row">
-              <MdTooltip text="Measured per calendar month; service credits apply automatically.">
+    <AwcTableContainer variant="outlined">
+      <AwcTable columnTemplate="1.5fr 1fr 1fr 1fr" label="Plan comparison" :striped="true">
+        <AwcTableHead>
+          <AwcTableRow rowgroup="head">
+            <AwcTableCell :head="true" scope="col">Feature</AwcTableCell>
+            <AwcTableCell :head="true" scope="col" align="center">Starter</AwcTableCell>
+            <AwcTableCell :head="true" scope="col" align="center">Pro</AwcTableCell>
+            <AwcTableCell :head="true" scope="col" align="center">Scale</AwcTableCell>
+          </AwcTableRow>
+        </AwcTableHead>
+        <AwcTableBody>
+          <AwcTableRow value="projects">
+            <AwcTableCell :head="true" scope="row">Projects</AwcTableCell>
+            <AwcTableCell align="center">10</AwcTableCell>
+            <AwcTableCell align="center">Unlimited</AwcTableCell>
+            <AwcTableCell align="center">Unlimited</AwcTableCell>
+          </AwcTableRow>
+          <AwcTableRow value="sla">
+            <AwcTableCell :head="true" scope="row">
+              <AwcTooltip text="Measured per calendar month; service credits apply automatically.">
                 <span tabindex="0" class="fine-print">Uptime SLA</span>
-              </MdTooltip>
-            </MdTableCell>
-            <MdTableCell align="center">—</MdTableCell>
-            <MdTableCell align="center">99.9%</MdTableCell>
-            <MdTableCell align="center">99.95%</MdTableCell>
-          </MdTableRow>
-        </MdTableBody>
-      </MdTable>
-    </MdTableContainer>
+              </AwcTooltip>
+            </AwcTableCell>
+            <AwcTableCell align="center">—</AwcTableCell>
+            <AwcTableCell align="center">99.9%</AwcTableCell>
+            <AwcTableCell align="center">99.95%</AwcTableCell>
+          </AwcTableRow>
+        </AwcTableBody>
+      </AwcTable>
+    </AwcTableContainer>
 
     <div class="pricing-faq">
       <span class="faq-title">Frequently asked questions</span>
-      <MdAccordion :exclusive="true" :headingLevel="3" variant="outlined">
-        <MdAccordionItem headline="Can I change plans later?">
+      <AwcAccordion :exclusive="true" :headingLevel="3" variant="outlined">
+        <AwcAccordionItem headline="Can I change plans later?">
           <p>Yes — upgrades apply immediately and are prorated; downgrades take effect at the next renewal.</p>
-        </MdAccordionItem>
-        <MdAccordionItem headline="What happens when my trial ends?">
+        </AwcAccordionItem>
+        <AwcAccordionItem headline="What happens when my trial ends?">
           <p>Your workspace becomes read-only. Nothing is deleted for 90 days, and picking any plan restores it instantly.</p>
-        </MdAccordionItem>
-      </MdAccordion>
+        </AwcAccordionItem>
+      </AwcAccordion>
     </div>
   </div>
 </template>

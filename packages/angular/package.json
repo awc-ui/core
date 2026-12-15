@@ -1,7 +1,7 @@
 {
   "name": "@awc-ui/angular",
   "version": "2.0.0",
-  "description": "Typed Angular 20.3.31+ directives for awc-* Web Components with Angular forms and SSR",
+  "description": "Typed Angular 20.3.31+ directives such as AwcButton for awc-* elements with Angular forms and SSR",
   "keywords": [
     "angular",
     "angular-component",

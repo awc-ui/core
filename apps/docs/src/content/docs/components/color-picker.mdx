@@ -290,7 +290,7 @@ to `FormData`. Mirror the value into a hidden input on `mdChange`:
     console.log(Object.fromEntries(new FormData(e.target)));   // { accent: '#6750A4' }
   });
 </script>`}
-  react={`import { MdButton, MdColorPicker } from '@awc-ui/react';
+  react={`import { AwcButton, AwcColorPicker } from '@awc-ui/react';
 import { useState } from 'react';
 
 export function ThemeForm() {
@@ -303,7 +303,7 @@ export function ThemeForm() {
 
   return (
     <form onSubmit={onSubmit}>
-      <MdColorPicker
+      <AwcColorPicker
         value={accent}
         aria-label="Accent colour"
         onMdChange={(e) => setAccent(e.detail.value)}
@@ -311,7 +311,7 @@ export function ThemeForm() {
       {/* the picker is not form-associated — this input carries the value */}
       <input type="hidden" name="accent" value={accent} />
 
-      <MdButton variant="filled" type="submit">Save theme</MdButton>
+      <AwcButton variant="filled" type="submit">Save theme</AwcButton>
     </form>
   );
 }`}

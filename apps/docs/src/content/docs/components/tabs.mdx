@@ -373,7 +373,7 @@ consumer-initiated, so you already know.
   strip.selectTab(9);                      // out of range, ignored
   strip.activeTabIndex = 2.7;              // property path normalizes silently
 </script>`}
-  react={`import { MdTabs, MdTab, MdTabPanels, MdTabPanel } from '@awc-ui/react';
+  react={`import { AwcTabs, AwcTab, AwcTabPanels, AwcTabPanel } from '@awc-ui/react';
 import { useState } from 'react';
 
 export function ProjectTabs() {
@@ -381,22 +381,22 @@ export function ProjectTabs() {
 
   return (
     <>
-      <MdTabs
+      <AwcTabs
         id="strip"
         aria-label="Project sections"
         activeTabIndex={index}
         onMdTabChange={(e) => setIndex(e.detail.index)}
       >
-        <MdTab label="Overview" />
-        <MdTab label="Activity" />
-        <MdTab label="Settings" />
-      </MdTabs>
+        <AwcTab label="Overview" />
+        <AwcTab label="Activity" />
+        <AwcTab label="Settings" />
+      </AwcTabs>
 
-      <MdTabPanels for="strip">
-        <MdTabPanel>Overview…</MdTabPanel>
-        <MdTabPanel>Activity…</MdTabPanel>
-        <MdTabPanel>Settings…</MdTabPanel>
-      </MdTabPanels>
+      <AwcTabPanels for="strip">
+        <AwcTabPanel>Overview…</AwcTabPanel>
+        <AwcTabPanel>Activity…</AwcTabPanel>
+        <AwcTabPanel>Settings…</AwcTabPanel>
+      </AwcTabPanels>
     </>
   );
 }`}

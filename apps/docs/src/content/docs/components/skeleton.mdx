@@ -215,15 +215,15 @@ skeleton inside it.
     <awc-skeleton variant="text" full-width announce="false"></awc-skeleton>
   </div>
 </div>`}
-  react={`import { MdSkeleton } from '@awc-ui/react';
+  react={`import { AwcSkeleton } from '@awc-ui/react';
 
 export function ContactsLoading({ rows = 3 }: { rows?: number }) {
   return (
     <div role="status" aria-label="Loading contacts">
       {Array.from({ length: rows }, (_, i) => (
         <div className="row" key={i}>
-          <MdSkeleton variant="circular" width="40px" height="40px" announce={false} />
-          <MdSkeleton variant="text" fullWidth announce={false} />
+          <AwcSkeleton variant="circular" width="40px" height="40px" announce={false} />
+          <AwcSkeleton variant="text" fullWidth announce={false} />
         </div>
       ))}
     </div>

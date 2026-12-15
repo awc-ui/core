@@ -356,13 +356,13 @@ and `color` change:
 
   setUsage(45, 100);
 \x3C/script>`}
-  react={`import { MdMeter } from '@awc-ui/react';
+  react={`import { AwcMeter } from '@awc-ui/react';
 
 export function QuotaMeter({ usedGb, totalGb }: { usedGb: number; totalGb: number }) {
   const ratio = usedGb / totalGb;
   const color = ratio >= 0.95 ? 'error' : ratio >= 0.8 ? 'warning' : 'success';
   return (
-    <MdMeter
+    <AwcMeter
       value={usedGb}
       max={totalGb}
       color={color}

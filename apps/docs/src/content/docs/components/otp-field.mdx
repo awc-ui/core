@@ -300,11 +300,11 @@ otp.addEventListener('mdValidityChange', (e) => push('mdValidityChange: valid=' 
   // Not composed — bind it on the element itself, never on a shadow ancestor.
   otp.addEventListener('mdValidityChange', (e) => console.log('valid?', e.detail.valid));
 \x3C/script>`}
-  react={`import { MdOtpField } from '@awc-ui/react';
+  react={`import { AwcOtpField } from '@awc-ui/react';
 
 export function OtpEvents() {
   return (
-    <MdOtpField
+    <AwcOtpField
       label="One-time code"
       required
       incompleteLabel="Please enter all six digits."
@@ -406,7 +406,7 @@ validate the code server-side, show the error, then clear and refocus:
     console.log('rejected:', e.detail.attempted, e.detail.reason);
   });
 \x3C/script>`}
-  react={`import { MdOtpField } from '@awc-ui/react';
+  react={`import { AwcOtpField } from '@awc-ui/react';
 import { useRef, useState } from 'react';
 
 export function VerifyCode() {
@@ -414,7 +414,7 @@ export function VerifyCode() {
   const [error, setError] = useState('');
 
   return (
-    <MdOtpField
+    <AwcOtpField
       ref={ref}
       name="code"
       label="One-time code"

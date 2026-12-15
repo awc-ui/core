@@ -1,6 +1,6 @@
 # Vue Web Components and Nuxt SSR — @awc-ui/vue
 
-In 2.0, the `MdButton` wrapper registers `<awc-button>`. Use `awc-*` names in DOM queries and native templates. See the [migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/).
+Use `AwcButton` in Vue templates. The wrapper registers `<awc-button>` for DOM queries and native templates. See the [migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/).
 
 `@awc-ui/vue` provides typed Vue 3 wrappers that register their underlying
 custom elements when imported.
@@ -20,13 +20,13 @@ Use normal Vue component events and `v-model`:
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MdButton, MdTextField } from '@awc-ui/vue';
+import { AwcButton, AwcTextField } from '@awc-ui/vue';
 const name = ref('');
 </script>
 
 <template>
-  <MdTextField label="Project name" v-model="name" />
-  <MdButton variant="filled">Create project</MdButton>
+  <AwcTextField label="Project name" v-model="name" />
+  <AwcButton variant="filled">Create project</AwcButton>
 </template>
 ```
 
@@ -37,11 +37,11 @@ update on `mdChange`. Checkbox and switch models are booleans, multi-select
 models are arrays, and radios sharing a model select an option by its `value`:
 
 ```vue
-<MdRadio v-model="plan" name="plan" value="basic">Basic</MdRadio>
-<MdRadio v-model="plan" name="plan" value="pro">Pro</MdRadio>
+<AwcRadio v-model="plan" name="plan" value="basic">Basic</AwcRadio>
+<AwcRadio v-model="plan" name="plan" value="pro">Pro</AwcRadio>
 ```
 
-Import `MdRadio` from `@awc-ui/vue` and initialize `plan` to the selected option's
+Import `AwcRadio` from `@awc-ui/vue` and initialize `plan` to the selected option's
 value. Individual wrapper imports need neither the plugin nor custom-element
 compiler configuration.
 

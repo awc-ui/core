@@ -248,8 +248,8 @@ line up to the CEO drawn as breadcrumbs.
   `}
   react={`import { useMemo, useRef, useState } from 'react';
 import {
-  MdAvatar, MdBadge, MdBreadcrumbItem, MdBreadcrumbs, MdChip,
-  MdOrganizationChart, MdSearch, MdSideSheet,
+  AwcAvatar, AwcBadge, AwcBreadcrumbItem, AwcBreadcrumbs, AwcChip,
+  AwcOrganizationChart, AwcSearch, AwcSideSheet,
 } from '@awc-ui/react';
 
 // Flat records; the tree and the breadcrumb trail are both derived
@@ -316,7 +316,7 @@ export default function OrgChartExplorer() {
 
   return (
     <div style={{ display: 'grid', gap: 20 }}>
-      <MdSearch ref={searchRef} layout="docked" trigger="bar" fullWidth
+      <AwcSearch ref={searchRef} layout="docked" trigger="bar" fullWidth
         debounce={200} placeholder="Search people and roles"
         resultsLabel="{count} people found"
         noResultsLabel="No one matches that search"
@@ -330,23 +330,23 @@ export default function OrgChartExplorer() {
             </button>
           ))}
         </div>
-      </MdSearch>
+      </AwcSearch>
 
-      <MdOrganizationChart selectionMode="single" nodes={nodes}
+      <AwcOrganizationChart selectionMode="single" nodes={nodes}
         selectedIds={person ? [person.id] : []}
         label="Meridian Robotics reporting structure"
         onMdSelectionChange={(e) => setSelectedId(e.detail.selectedIds[0] ?? null)}>
         <div slot="empty">No people loaded.</div>
-      </MdOrganizationChart>
+      </AwcOrganizationChart>
 
       {/* Clearing the selection on close lets the same card be re-selected. */}
-      <MdSideSheet variant="modal" headline="Profile" open={person !== null}
+      <AwcSideSheet variant="modal" headline="Profile" open={person !== null}
         onMdClose={() => setSelectedId(null)}>
         {person && (
           <div style={{ display: 'grid', gap: 20 }}>
             <span style={{ position: 'relative', display: 'inline-block' }}>
-              <MdAvatar size="large" initials={initialsOf(person.name)} />
-              {reportCount > 0 && <MdBadge value={String(reportCount)} />}
+              <AwcAvatar size="large" initials={initialsOf(person.name)} />
+              {reportCount > 0 && <AwcBadge value={String(reportCount)} />}
             </span>
             <div>
               <div>{person.name}</div>
@@ -355,26 +355,26 @@ export default function OrgChartExplorer() {
                 : reportCount === 1 ? '1 direct report'
                 : reportCount + ' direct reports'}</div>
             </div>
-            <MdBreadcrumbs label="Reporting line" separator="›">
+            <AwcBreadcrumbs label="Reporting line" separator="›">
               {chain.map((p) => (
-                <MdBreadcrumbItem key={p.id}>{p.name}</MdBreadcrumbItem>
+                <AwcBreadcrumbItem key={p.id}>{p.name}</AwcBreadcrumbItem>
               ))}
-            </MdBreadcrumbs>
+            </AwcBreadcrumbs>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              <MdChip variant="assist" icon="mail" label={person.email} />
-              <MdChip variant="assist" icon="call" label={person.phone} />
+              <AwcChip variant="assist" icon="mail" label={person.email} />
+              <AwcChip variant="assist" icon="call" label={person.phone} />
             </div>
           </div>
         )}
-      </MdSideSheet>
+      </AwcSideSheet>
     </div>
   );
 }`}
   angular={`// org-chart-explorer.component.ts
 import { Component, computed, signal } from '@angular/core';
 import {
-  MdAvatar, MdBadge, MdBreadcrumbItem, MdBreadcrumbs, MdChip,
-  MdOrganizationChart, MdSearch, MdSideSheet,
+  AwcAvatar, AwcBadge, AwcBreadcrumbItem, AwcBreadcrumbs, AwcChip,
+  AwcOrganizationChart, AwcSearch, AwcSideSheet,
 } from '@awc-ui/angular';
 
 interface Person {
@@ -400,8 +400,8 @@ const PEOPLE: Person[] = [
   selector: 'app-org-chart-explorer',
   standalone: true,
   imports: [
-    MdAvatar, MdBadge, MdBreadcrumbItem, MdBreadcrumbs, MdChip,
-    MdOrganizationChart, MdSearch, MdSideSheet,
+    AwcAvatar, AwcBadge, AwcBreadcrumbItem, AwcBreadcrumbs, AwcChip,
+    AwcOrganizationChart, AwcSearch, AwcSideSheet,
   ],
   templateUrl: './org-chart-explorer.component.html',
 })
@@ -469,12 +469,12 @@ export class OrgChartExplorerComponent {
 
   // awc-search's close() is proxied onto the Angular wrapper, so the
   // template reference variable can call it directly.
-  pick(id: string, search: MdSearch): void {
+  pick(id: string, search: AwcSearch): void {
     search.close();
     this.selectedId.set(id);
   }
 
-  pickTop(search: MdSearch): void {
+  pickTop(search: AwcSearch): void {
     const m = this.matches();
     if (m.length > 0) this.pick(m[0].id, search);
   }
@@ -527,8 +527,8 @@ export class OrgChartExplorerComponent {
   vue={`<script setup lang="ts">
 import { computed, ref } from 'vue';
 import {
-  MdAvatar, MdBadge, MdBreadcrumbItem, MdBreadcrumbs, MdChip,
-  MdOrganizationChart, MdSearch, MdSideSheet,
+  AwcAvatar, AwcBadge, AwcBreadcrumbItem, AwcBreadcrumbs, AwcChip,
+  AwcOrganizationChart, AwcSearch, AwcSideSheet,
 } from '@awc-ui/vue';
 
 // Flat records; tree and breadcrumbs both derive from the manager field.
@@ -613,7 +613,7 @@ function onSelection(e: CustomEvent<{ selectedIds: string[] }>) {
 </script>
 
 <template>
-  <MdSearch ref="searchRef" layout="docked" trigger="bar" :fullWidth="true"
+  <AwcSearch ref="searchRef" layout="docked" trigger="bar" :fullWidth="true"
     :debounce="200" placeholder="Search people and roles"
     resultsLabel="{count} people found"
     noResultsLabel="No one matches that search"
@@ -624,32 +624,32 @@ function onSelection(e: CustomEvent<{ selectedIds: string[] }>) {
         {{ p.name }} — {{ p.title }}
       </button>
     </div>
-  </MdSearch>
+  </AwcSearch>
 
-  <MdOrganizationChart selectionMode="single" :nodes="nodes"
+  <AwcOrganizationChart selectionMode="single" :nodes="nodes"
     :selectedIds="selectedIds" label="Meridian Robotics reporting structure"
     @mdSelectionChange="onSelection">
     <div slot="empty">No people loaded.</div>
-  </MdOrganizationChart>
+  </AwcOrganizationChart>
 
   <!-- Clearing the selection on close lets the same card be re-selected. -->
-  <MdSideSheet variant="modal" headline="Profile" :open="person !== null"
+  <AwcSideSheet variant="modal" headline="Profile" :open="person !== null"
     @mdClose="selectedId = null">
     <template v-if="person">
       <span style="position: relative; display: inline-block;">
-        <MdAvatar size="large" :initials="initialsOf(person.name)" />
-        <MdBadge v-if="reportCount > 0" :value="'' + reportCount" />
+        <AwcAvatar size="large" :initials="initialsOf(person.name)" />
+        <AwcBadge v-if="reportCount > 0" :value="'' + reportCount" />
       </span>
       <div>{{ person.name }}</div>
       <div>{{ person.title }}</div>
       <div>{{ reportsLabel }}</div>
-      <MdBreadcrumbs label="Reporting line" separator="›">
-        <MdBreadcrumbItem v-for="c in chain" :key="c.id">{{ c.name }}</MdBreadcrumbItem>
-      </MdBreadcrumbs>
-      <MdChip variant="assist" icon="mail" :label="person.email" />
-      <MdChip variant="assist" icon="call" :label="person.phone" />
+      <AwcBreadcrumbs label="Reporting line" separator="›">
+        <AwcBreadcrumbItem v-for="c in chain" :key="c.id">{{ c.name }}</AwcBreadcrumbItem>
+      </AwcBreadcrumbs>
+      <AwcChip variant="assist" icon="mail" :label="person.email" />
+      <AwcChip variant="assist" icon="call" :label="person.phone" />
     </template>
-  </MdSideSheet>
+  </AwcSideSheet>
 </template>`}
   svelte={`<script>
   import { onMount } from 'svelte';

@@ -347,7 +347,7 @@ root.querySelectorAll('awc-button[data-state]').forEach(function (btn) {
     });
   });
 </script>`}
-  react={`import { MdAvatar, MdButton, MdStatusDot } from '@awc-ui/react';
+  react={`import { AwcAvatar, AwcButton, AwcStatusDot } from '@awc-ui/react';
 import { useState } from 'react';
 
 const LABELS = { online: 'Online', away: 'Away', busy: 'Busy' } as const;
@@ -359,15 +359,15 @@ export function PresenceCard({ name }: { name: string }) {
   return (
     <>
       <span style={{ position: 'relative', display: 'inline-flex' }}>
-        <MdAvatar name={name} size="large" />
-        <MdStatusDot state={state} label={LABELS[state]} size="large" />
+        <AwcAvatar name={name} size="large" />
+        <AwcStatusDot state={state} label={LABELS[state]} size="large" />
       </span>
 
       <div style={{ display: 'flex', gap: 8 }}>
         {(Object.keys(LABELS) as Presence[]).map((s) => (
-          <MdButton key={s} variant="outlined" onMdClick={() => setState(s)}>
+          <AwcButton key={s} variant="outlined" onMdClick={() => setState(s)}>
             {LABELS[s]}
-          </MdButton>
+          </AwcButton>
         ))}
       </div>
 

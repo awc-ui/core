@@ -75,7 +75,7 @@ this component's actual behaviour — treat them as house rules, not spec.
   el.addEventListener('mdChange', (e) => saveRoles(e.detail));
 </script>`}
   react={`import { useState } from 'react';
-import { MdTransferList } from '@awc-ui/react';
+import { AwcTransferList } from '@awc-ui/react';
 
 const ROLES = [
   { value: 'analytics', label: 'Analytics', description: 'Read dashboards' },
@@ -87,7 +87,7 @@ export function RoleTransfer() {
   const [value, setValue] = useState(['support']);
 
   return (
-    <MdTransferList
+    <AwcTransferList
       sourceTitle="Available roles"
       targetTitle="Assigned roles"
       items={ROLES}
@@ -234,7 +234,7 @@ derives the source side by subtraction.
   el.value = ['b'];             // 'b' starts in the TARGET column
 </script>`}
   react={`import { useState } from 'react';
-import { MdTransferList } from '@awc-ui/react';
+import { AwcTransferList } from '@awc-ui/react';
 
 const ITEMS = [
   { value: 'a', label: 'Analytics', description: 'Read dashboards' },
@@ -247,7 +247,7 @@ export function Roles() {
   const [value, setValue] = useState(['b']);
 
   return (
-    <MdTransferList
+    <AwcTransferList
       sourceTitle="Source (items minus value)"
       targetTitle="Target (value)"
       items={ITEMS}
@@ -567,7 +567,7 @@ The update lands **with** the event. Persist on `mdChange`.
   });
 </script>`}
   react={`import { useState } from 'react';
-import { MdTransferList } from '@awc-ui/react';
+import { AwcTransferList } from '@awc-ui/react';
 
 const ROLES = [
   { value: 'analytics', label: 'Analytics', description: 'Read dashboards' },
@@ -582,7 +582,7 @@ export function RoleAssignment() {
   // items and value are forwarded as PROPERTIES by the @awc-ui/react wrapper,
   // so they take arrays directly — no ref, no effect.
   return (
-    <MdTransferList
+    <AwcTransferList
       sourceTitle="Available roles"
       targetTitle="Assigned roles"
       density="-1"
@@ -801,7 +801,7 @@ search fields. See [Density](/behaviour/density/).
     tl.value = ['support'];
   }
 </script>`}
-  react={`import { MdTransferList } from '@awc-ui/react';
+  react={`import { AwcTransferList } from '@awc-ui/react';
 
 const ROLES = [
   { value: 'analytics', label: 'Analytics' },
@@ -816,7 +816,7 @@ export function DensityScale() {
   return (
     <>
       {[0, -1, -2, -3, -4].map((density) => (
-        <MdTransferList
+        <AwcTransferList
           key={density}
           density={density}
           sourceTitle={\`Density \${density}\`}

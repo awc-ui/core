@@ -237,11 +237,11 @@ different shadow root** will never see it. `mdInput` / `mdChange` are composed.
   el.addEventListener('mdInput', (e) => preview(e.detail.value));   // live number | null
   el.addEventListener('mdChange', (e) => save(e.detail.value));     // committed number | null
 \x3C/script>`}
-  react={`import { MdNumberField } from '@awc-ui/react';
+  react={`import { AwcNumberField } from '@awc-ui/react';
 
 export function QuantityField() {
   return (
-    <MdNumberField
+    <AwcNumberField
       label="Quantity"
       name="qty"
       min={0}

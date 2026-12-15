@@ -126,8 +126,8 @@ el.value = ['b'];               // 'b' starts in the TARGET column
 
 ```jsx
 // React — no ref, no effect: the wrapper forwards items/value as properties
-<MdTransferList items={items} value={assigned}
-                onMdChange={(e) => setAssigned(e.detail)} />
+<AwcTransferList items={items} value={assigned}
+                 onMdChange={(e) => setAssigned(e.detail)} />
 ```
 
 ```html

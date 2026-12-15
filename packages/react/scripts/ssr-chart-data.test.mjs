@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { Writable } from 'node:stream';
 import React from 'react';
 import { renderToStaticMarkup, renderToPipeableStream } from 'react-dom/server';
-import { MdPieChart, MdPieSlice, MdSparkline, MdSparklinePoint } from '../dist/server.js';
+import { AwcPieChart, AwcPieSlice, AwcSparkline, AwcSparklinePoint } from '../dist/server.js';
 import { renderToString } from '../../core/hydrate/index.mjs';
 
 const requireCore = createRequire(new URL('../../core/package.json', import.meta.url));
@@ -24,7 +24,7 @@ test('all eight pie slice fields survive React SSR, including children, false, z
   const childSlices = [{ label: 'Nested', value: 7, color: null, hidden: false, children: [{ label: 'Leaf', value: 0 }] }];
   const values = { label: 'Slice "quoted" & <safe>', value: 0, color: '', selected: false, radius: 0, sliceId: '', sliceHidden: false, childSlices };
   assert.equal(Object.keys(values).length, 8);
-  const document = new JSDOM(renderToStaticMarkup(await MdPieSlice(values))).window.document;
+  const document = new JSDOM(renderToStaticMarkup(await AwcPieSlice(values))).window.document;
   const slice = document.querySelector('awc-pie-slice');
   const aliases = { sliceId: 'slice-id', sliceHidden: 'slice-hidden', childSlices: 'child-slices' };
   for (const [key, value] of Object.entries(values)) {
@@ -32,17 +32,17 @@ test('all eight pie slice fields survive React SSR, including children, false, z
     else assert.equal(slice.getAttribute(aliases[key] || key), String(value), key);
   }
   assert.equal(document.querySelector('safe'), null);
-  const nullChildren = new JSDOM(renderToStaticMarkup(await MdPieSlice({ childSlices: null }))).window.document;
+  const nullChildren = new JSDOM(renderToStaticMarkup(await AwcPieSlice({ childSlices: null }))).window.document;
   assert.equal(nullChildren.querySelector('awc-pie-slice').getAttribute('child-slices'), 'null');
 });
 
 test('Pie streaming SSR uses direct slices and retains recursive descendants and array fallback', async () => {
-  const tree = React.createElement(MdPieChart, { label: 'Traffic', data: [{ label: 'Legacy root', value: 999 }] },
-    React.createElement(MdPieSlice, { label: 'Parent', value: 60, sliceId: 'parent', childSlices: [{ label: 'Fallback child', value: 12 }] },
-      React.createElement(MdPieSlice, { label: 'Child', value: 20, sliceId: 'child', sliceHidden: false },
-        React.createElement(MdPieSlice, { label: 'Leaf', value: 0, selected: false, radius: 0 }))),
-    React.createElement(MdPieSlice, { label: 'Sibling', value: 40, childSlices: [{ label: 'Array child', value: 3 }] }),
-    React.createElement(MdPieSlice, { slot: 'header', label: 'Ignored header', value: 888 }));
+  const tree = React.createElement(AwcPieChart, { label: 'Traffic', data: [{ label: 'Legacy root', value: 999 }] },
+    React.createElement(AwcPieSlice, { label: 'Parent', value: 60, sliceId: 'parent', childSlices: [{ label: 'Fallback child', value: 12 }] },
+      React.createElement(AwcPieSlice, { label: 'Child', value: 20, sliceId: 'child', sliceHidden: false },
+        React.createElement(AwcPieSlice, { label: 'Leaf', value: 0, selected: false, radius: 0 }))),
+    React.createElement(AwcPieSlice, { label: 'Sibling', value: 40, childSlices: [{ label: 'Array child', value: 3 }] }),
+    React.createElement(AwcPieSlice, { slot: 'header', label: 'Ignored header', value: 888 }));
   const document = await stream(tree);
   const chart = document.querySelector('awc-pie-chart');
   const table = chart.querySelector('template').content.querySelector('table');
@@ -87,9 +87,9 @@ test('Sparkline streaming SSR preserves null gaps, zero values and every label t
   const collision = JSON.stringify({ $awcPointLabel: 'number', value: 42 });
   const labels = [0, '', new Date('2026-11-30T12:34:56.000Z'), collision, null];
   const values = [1, null, 0, 3, null];
-  const document = await stream(React.createElement(MdSparkline, { data: [999], labels: ['Legacy'] },
-    ...values.map((value, index) => React.createElement(MdSparklinePoint, { key: index, value, label: labels[index] })),
-    React.createElement(MdSparklinePoint, { slot: 'header', value: 888 })));
+  const document = await stream(React.createElement(AwcSparkline, { data: [999], labels: ['Legacy'] },
+    ...values.map((value, index) => React.createElement(AwcSparklinePoint, { key: index, value, label: labels[index] })),
+    React.createElement(AwcSparklinePoint, { slot: 'header', value: 888 })));
   const chart = document.querySelector('awc-sparkline');
   assert.match(chart.getAttribute('aria-label'), /latest 3, range 0 to 3/);
   assert.doesNotMatch(chart.getAttribute('aria-label'), /999|888/);

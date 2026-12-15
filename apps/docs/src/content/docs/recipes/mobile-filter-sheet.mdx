@@ -289,8 +289,8 @@ undoing one filter never means reopening the sheet.
   `}
   react={`import { useMemo, useState } from 'react';
 import {
-  MdBottomSheet, MdButton, MdCard, MdChip, MdMultiSelect,
-  MdSegmentedButton, MdSegmentedButtonSet, MdSelectOption, MdSlider,
+  AwcBottomSheet, AwcButton, AwcCard, AwcChip, AwcMultiSelect,
+  AwcSegmentedButton, AwcSegmentedButtonSet, AwcSelectOption, AwcSlider,
 } from '@awc-ui/react';
 
 const PRODUCTS = [
@@ -342,39 +342,39 @@ export default function MobileFilterSheet() {
           <span>Running shoes</span>
           <span>{visible.length} of {PRODUCTS.length} products</span>
         </div>
-        <MdButton variant="tonal" icon="tune" onMdClick={() => { setPending(applied); setOpen(true); }}>
+        <AwcButton variant="tonal" icon="tune" onMdClick={() => { setPending(applied); setOpen(true); }}>
           {chips.length ? 'Filters (' + chips.length + ')' : 'Filters'}
-        </MdButton>
+        </AwcButton>
       </div>
       {chips.length > 0 && (
         <div aria-label="Applied filters" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           {chips.map((c) => (
-            <MdChip key={c.kind + c.value} variant="input" selectable={false} removable label={c.label}
+            <AwcChip key={c.kind + c.value} variant="input" selectable={false} removable label={c.label}
               onMdRemove={(e) => { e.preventDefault(); removeChip(c); }} />
           ))}
         </div>
       )}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 16 }}>
         {visible.map((p) => (
-          <MdCard key={p.name} variant="outlined">
+          <AwcCard key={p.name} variant="outlined">
             <div style={{ display: 'grid', gap: 2, padding: 12 }}>
               <span>{p.brand}</span>
               <span>{p.name}</span>
               <span>{'$' + p.price}</span>
             </div>
-          </MdCard>
+          </AwcCard>
         ))}
       </div>
-      <MdBottomSheet headline="Filter products" closeable topDivider bottomDivider
+      <AwcBottomSheet headline="Filter products" closeable topDivider bottomDivider
         open={open} onMdClose={() => setOpen(false)}>
         <div style={{ display: 'grid', gap: 24, paddingBlock: '8px 16px' }}>
-          <MdMultiSelect label="Brand" placeholder="All brands" clearable value={pending.brands}
+          <AwcMultiSelect label="Brand" placeholder="All brands" clearable value={pending.brands}
             onMdChange={(e) => setPending({ ...pending, brands: e.detail })}>
-            {BRANDS.map((b) => <MdSelectOption key={b} value={b}>{b}</MdSelectOption>)}
-          </MdMultiSelect>
+            {BRANDS.map((b) => <AwcSelectOption key={b} value={b}>{b}</AwcSelectOption>)}
+          </AwcMultiSelect>
           <div style={{ display: 'grid', gap: 4 }}>
             <span>Price</span>
-            <MdSlider range min={100} max={200} step={5}
+            <AwcSlider range min={100} max={200} step={5}
               valueStart={pending.min} valueEnd={pending.max}
               ariaLabelStart="Minimum price" ariaLabelEnd="Maximum price"
               onMdInput={(e) => setPending({ ...pending, min: e.detail.valueStart ?? 100, max: e.detail.valueEnd ?? 200 })} />
@@ -384,7 +384,7 @@ export default function MobileFilterSheet() {
             <span>Size (EU)</span>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
               {SIZES.map((s) => (
-                <MdChip key={s} variant="filter" label={'EU ' + s} selected={pending.sizes.includes(s)}
+                <AwcChip key={s} variant="filter" label={'EU ' + s} selected={pending.sizes.includes(s)}
                   onMdSelect={(e) => setPending({ ...pending,
                     sizes: e.detail.selected ? [...pending.sizes, s] : pending.sizes.filter((x) => x !== s) })} />
               ))}
@@ -392,26 +392,26 @@ export default function MobileFilterSheet() {
           </div>
           <div style={{ display: 'grid', gap: 8 }}>
             <span>Sort by</span>
-            <MdSegmentedButtonSet aria-label="Sort by"
+            <AwcSegmentedButtonSet aria-label="Sort by"
               onMdChange={(e) => setPending({ ...pending, sort: e.detail[0] || 'featured' })}>
-              <MdSegmentedButton value="featured" label="Featured" selected={pending.sort === 'featured'} />
-              <MdSegmentedButton value="price" label="Price" selected={pending.sort === 'price'} />
-              <MdSegmentedButton value="name" label="Name" selected={pending.sort === 'name'} />
-            </MdSegmentedButtonSet>
+              <AwcSegmentedButton value="featured" label="Featured" selected={pending.sort === 'featured'} />
+              <AwcSegmentedButton value="price" label="Price" selected={pending.sort === 'price'} />
+              <AwcSegmentedButton value="name" label="Name" selected={pending.sort === 'name'} />
+            </AwcSegmentedButtonSet>
           </div>
         </div>
-        <MdButton slot="actions" variant="text" onMdClick={() => setPending({ ...DEFAULTS })}>Reset</MdButton>
-        <MdButton slot="actions" variant="filled" onMdClick={() => { setApplied(pending); setOpen(false); }}>
+        <AwcButton slot="actions" variant="text" onMdClick={() => setPending({ ...DEFAULTS })}>Reset</AwcButton>
+        <AwcButton slot="actions" variant="filled" onMdClick={() => { setApplied(pending); setOpen(false); }}>
           {'Show ' + pendingCount + (pendingCount === 1 ? ' result' : ' results')}
-        </MdButton>
-      </MdBottomSheet>
+        </AwcButton>
+      </AwcBottomSheet>
     </div>
   );
 }`}
   angular={`import { Component } from '@angular/core';
 import {
-  MdBottomSheet, MdButton, MdCard, MdChip, MdMultiSelect,
-  MdSegmentedButton, MdSegmentedButtonSet, MdSelectOption, MdSlider,
+  AwcBottomSheet, AwcButton, AwcCard, AwcChip, AwcMultiSelect,
+  AwcSegmentedButton, AwcSegmentedButtonSet, AwcSelectOption, AwcSlider,
 } from '@awc-ui/angular';
 
 interface Product { brand: string; name: string; price: number; sizes: string[]; }
@@ -422,8 +422,8 @@ const fresh = (): Filters => ({ brands: [], min: 100, max: 200, sizes: [], sort:
   selector: 'app-mobile-filter-sheet',
   standalone: true,
   imports: [
-    MdBottomSheet, MdButton, MdCard, MdChip, MdMultiSelect,
-    MdSegmentedButton, MdSegmentedButtonSet, MdSelectOption, MdSlider,
+    AwcBottomSheet, AwcButton, AwcCard, AwcChip, AwcMultiSelect,
+    AwcSegmentedButton, AwcSegmentedButtonSet, AwcSelectOption, AwcSlider,
   ],
   template:
     '<div class="shop">' +
@@ -545,8 +545,8 @@ export class MobileFilterSheetComponent {
   vue={`<script setup lang="ts">
 import { computed, ref } from 'vue';
 import {
-  MdBottomSheet, MdButton, MdCard, MdChip, MdMultiSelect,
-  MdSegmentedButton, MdSegmentedButtonSet, MdSelectOption, MdSlider,
+  AwcBottomSheet, AwcButton, AwcCard, AwcChip, AwcMultiSelect,
+  AwcSegmentedButton, AwcSegmentedButtonSet, AwcSelectOption, AwcSlider,
 } from '@awc-ui/vue';
 
 interface Filters { brands: string[]; min: number; max: number; sizes: string[]; sort: string; }
@@ -623,51 +623,51 @@ function apply() {
         <span>Running shoes</span>
         <span>{{ visible.length }} of {{ products.length }} products</span>
       </div>
-      <MdButton variant="tonal" icon="tune" @md-click="openSheet">{{ filtersLabel }}</MdButton>
+      <AwcButton variant="tonal" icon="tune" @md-click="openSheet">{{ filtersLabel }}</AwcButton>
     </div>
     <div v-if="chips.length" class="applied" aria-label="Applied filters">
-      <MdChip v-for="c in chips" :key="c.kind + c.value" variant="input" :selectable="false" removable
+      <AwcChip v-for="c in chips" :key="c.kind + c.value" variant="input" :selectable="false" removable
         :label="c.label" @md-remove="removeChip(c, $event)" />
     </div>
     <div class="grid">
-      <MdCard v-for="p in visible" :key="p.name" variant="outlined">
+      <AwcCard v-for="p in visible" :key="p.name" variant="outlined">
         <div class="body">
           <span>{{ p.brand }}</span><span>{{ p.name }}</span><span>{{ '$' + p.price }}</span>
         </div>
-      </MdCard>
+      </AwcCard>
     </div>
-    <MdBottomSheet headline="Filter products" closeable top-divider bottom-divider
+    <AwcBottomSheet headline="Filter products" closeable top-divider bottom-divider
       :open="open" @md-close="open = false">
       <div class="controls">
-        <MdMultiSelect label="Brand" placeholder="All brands" clearable :value="pending.brands"
+        <AwcMultiSelect label="Brand" placeholder="All brands" clearable :value="pending.brands"
           @md-change="pending.brands = $event.detail">
-          <MdSelectOption v-for="b in brands" :key="b" :value="b">{{ b }}</MdSelectOption>
-        </MdMultiSelect>
+          <AwcSelectOption v-for="b in brands" :key="b" :value="b">{{ b }}</AwcSelectOption>
+        </AwcMultiSelect>
         <div class="field">
           <span>Price</span>
-          <MdSlider range :min="100" :max="200" :step="5"            aria-label-start="Minimum price" aria-label-end="Maximum price"
+          <AwcSlider range :min="100" :max="200" :step="5"            aria-label-start="Minimum price" aria-label-end="Maximum price"
             :value-start="pending.min" :value-end="pending.max" @md-input="onPrice" />
           <span>{{ priceReadout }}</span>
         </div>
         <div class="field">
           <span>Size (EU)</span>
           <div class="chips">
-            <MdChip v-for="s in sizes" :key="s" variant="filter" :label="'EU ' + s"
+            <AwcChip v-for="s in sizes" :key="s" variant="filter" :label="'EU ' + s"
               :selected="pending.sizes.includes(s)" @md-select="toggleSize(s, $event)" />
           </div>
         </div>
         <div class="field">
           <span>Sort by</span>
-          <MdSegmentedButtonSet aria-label="Sort by" @md-change="pending.sort = $event.detail[0] || 'featured'">
-            <MdSegmentedButton value="featured" label="Featured" :selected="pending.sort === 'featured'" />
-            <MdSegmentedButton value="price" label="Price" :selected="pending.sort === 'price'" />
-            <MdSegmentedButton value="name" label="Name" :selected="pending.sort === 'name'" />
-          </MdSegmentedButtonSet>
+          <AwcSegmentedButtonSet aria-label="Sort by" @md-change="pending.sort = $event.detail[0] || 'featured'">
+            <AwcSegmentedButton value="featured" label="Featured" :selected="pending.sort === 'featured'" />
+            <AwcSegmentedButton value="price" label="Price" :selected="pending.sort === 'price'" />
+            <AwcSegmentedButton value="name" label="Name" :selected="pending.sort === 'name'" />
+          </AwcSegmentedButtonSet>
         </div>
       </div>
-      <MdButton slot="actions" variant="text" @md-click="pending = fresh()">Reset</MdButton>
-      <MdButton slot="actions" variant="filled" @md-click="apply">{{ applyLabel }}</MdButton>
-    </MdBottomSheet>
+      <AwcButton slot="actions" variant="text" @md-click="pending = fresh()">Reset</AwcButton>
+      <AwcButton slot="actions" variant="filled" @md-click="apply">{{ applyLabel }}</AwcButton>
+    </AwcBottomSheet>
   </div>
 </template>
 

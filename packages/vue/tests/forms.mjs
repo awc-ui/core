@@ -29,21 +29,21 @@ try {
   const { createApp, h, nextTick, ref } = Vue;
   const model = ref('Alice'); let calls = 0;
   // Compile actual SFC event/v-model syntax rather than hand-authoring event props.
-  const { code } = compileTemplate({ source: '<MdTextField v-model="model" @mdInput="onInput" />', filename: 'Form.vue', id: 'form' });
+  const { code } = compileTemplate({ source: '<AwcTextField v-model="model" @mdInput="onInput" />', filename: 'Form.vue', id: 'form' });
   const body = code.replace(/^import \{([^}]+)\} from "vue"/m, (_, imports) => 'const {' + imports.replaceAll(' as ', ': ') + '} = Vue;').replace('export function render', 'return function render');
-  let app = createApp({ components: { MdTextField: components.MdTextField }, setup: () => ({ model, onInput(event) { calls++; assert.equal(model.value, 'Bob', 'v-model updates before the user handler'); assert.equal(event.detail, 'Bob'); } }), render: new Function('Vue', body)(Vue) });
+  let app = createApp({ components: { AwcTextField: components.AwcTextField }, setup: () => ({ model, onInput(event) { calls++; assert.equal(model.value, 'Bob', 'v-model updates before the user handler'); assert.equal(event.detail, 'Bob'); } }), render: new Function('Vue', body)(Vue) });
   app.mount('#app'); let el = document.querySelector('awc-text-field');
   assert.equal(el.value, 'Alice'); el.value = 'Bob'; el.dispatchEvent(new CustomEvent('mdInput', { detail: 'Bob', bubbles: true })); await nextTick();
   assert.equal(model.value, 'Bob'); assert.equal(calls, 1, 'camel-case custom event is delivered exactly once');
   model.value = 'Carol'; await nextTick(); assert.equal(el.value, 'Carol');
   app.unmount();
   let buttonCalls = 0;
-  app = createApp({ render: () => h(components.MdButton, { onMdClick: () => buttonCalls++ }) });
+  app = createApp({ render: () => h(components.AwcButton, { onMdClick: () => buttonCalls++ }) });
   app.mount('#app'); document.querySelector('awc-button').dispatchEvent(new CustomEvent('mdClick', { bubbles: true }));
   assert.equal(buttonCalls, 1, 'components without v-model also bridge custom events'); app.unmount();
   for (const [name, tag, prop, initial, changed] of [
-    ['MdCheckbox', 'awc-checkbox', 'checked', false, true], ['MdSwitch', 'awc-switch', 'selected', false, true],
-    ['MdSlider', 'awc-slider', 'value', 0, 7], ['MdMultiSelect', 'awc-multi-select', 'value', ['a'], ['b', 'c']],
+    ['AwcCheckbox', 'awc-checkbox', 'checked', false, true], ['AwcSwitch', 'awc-switch', 'selected', false, true],
+    ['AwcSlider', 'awc-slider', 'value', 0, 7], ['AwcMultiSelect', 'awc-multi-select', 'value', ['a'], ['b', 'c']],
   ]) {
     const value = ref(initial);
     app = createApp({ render: () => h(components[name], { modelValue: value.value, 'onUpdate:modelValue': (next) => value.value = next }) });
@@ -52,7 +52,7 @@ try {
     value.value = initial; await nextTick(); assert.deepEqual(el[prop], initial); app.unmount();
   }
   const plan = ref('pro');
-  app = createApp({ render: () => h('div', ['basic', 'pro'].map(value => h(components.MdRadio, { value, modelValue: plan.value, 'onUpdate:modelValue': value => plan.value = value }))) });
+  app = createApp({ render: () => h('div', ['basic', 'pro'].map(value => h(components.AwcRadio, { value, modelValue: plan.value, 'onUpdate:modelValue': value => plan.value = value }))) });
   app.mount('#app'); const radios = [...document.querySelectorAll('awc-radio')];
   assert.deepEqual(radios.map(r => r.value), ['basic', 'pro']); assert.deepEqual(radios.map(r => r.checked), [false, true]);
   radios[0].checked = true; radios[0].dispatchEvent(new CustomEvent('mdChange', { bubbles: true })); await nextTick();

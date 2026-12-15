@@ -220,8 +220,8 @@ counts down the queue.
   `}
   react={`import { useState } from 'react';
 import {
-  MdAvatar, MdBadge, MdButton, MdCard, MdChip, MdDivider, MdMenu, MdMenuItem,
-  MdMeter, MdSegmentedButton, MdSegmentedButtonSet, MdSnackbar, MdSplitButton,
+  AwcAvatar, AwcBadge, AwcButton, AwcCard, AwcChip, AwcDivider, AwcMenu, AwcMenuItem,
+  AwcMeter, AwcSegmentedButton, AwcSegmentedButtonSet, AwcSnackbar, AwcSplitButton,
 } from '@awc-ui/react';
 
 const REPORTS = [
@@ -269,13 +269,13 @@ export default function ModerationQueue() {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <span>Moderation queue</span>
         <span style={{ position: 'relative', paddingInlineEnd: 10 }}>
-          Pending<MdBadge value={String(REPORTS.length - index)} />
+          Pending<AwcBadge value={String(REPORTS.length - index)} />
         </span>
       </div>
       {!done ? (
-        <MdCard variant="outlined" fullWidth>
+        <AwcCard variant="outlined" fullWidth>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <MdAvatar initials={initialsOf(report.reporter)} />
+            <AwcAvatar initials={initialsOf(report.reporter)} />
             <div style={{ display: 'grid' }}>
               <span>{report.reporter}</span>
               <span>Reported {report.handle} · {report.age} ago · Report #{report.id}</span>
@@ -286,58 +286,58 @@ export default function ModerationQueue() {
           </blockquote>
           <div role="group" aria-label="Report reasons" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {report.reasons.map(([label, color]) => (
-              <MdChip key={label} variant="assist" label={label} color={color} />
+              <AwcChip key={label} variant="assist" label={label} color={color} />
             ))}
           </div>
-          <MdMeter value={report.confidence} color={band} label={'Model confidence — ' + bandWord} showLabel showValue />
-          <MdDivider />
+          <AwcMeter value={report.confidence} color={band} label={'Model confidence — ' + bandWord} showLabel showValue />
+          <AwcDivider />
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', justifyContent: 'space-between' }}>
-            <MdSegmentedButtonSet aria-label="Verdict" onMdChange={(e) => setVerdict(e.detail[0] ?? '')}>
-              <MdSegmentedButton value="approve" label="Approve" selected={verdict === 'approve'} />
-              <MdSegmentedButton value="escalate" label="Escalate" selected={verdict === 'escalate'} />
-              <MdSegmentedButton value="remove" label="Remove" selected={verdict === 'remove'} />
-            </MdSegmentedButtonSet>
+            <AwcSegmentedButtonSet aria-label="Verdict" onMdChange={(e) => setVerdict(e.detail[0] ?? '')}>
+              <AwcSegmentedButton value="approve" label="Approve" selected={verdict === 'approve'} />
+              <AwcSegmentedButton value="escalate" label="Escalate" selected={verdict === 'escalate'} />
+              <AwcSegmentedButton value="remove" label="Remove" selected={verdict === 'remove'} />
+            </AwcSegmentedButtonSet>
             {verdict !== 'remove' ? (
-              <MdButton variant="filled" disabled={!verdict} onMdClick={submit}>Submit verdict</MdButton>
+              <AwcButton variant="filled" disabled={!verdict} onMdClick={submit}>Submit verdict</AwcButton>
             ) : (
-              <MdSplitButton id="remove-split" variant="filled" label="Remove post"
+              <AwcSplitButton id="remove-split" variant="filled" label="Remove post"
                 menuLabel="More removal options" controls="remove-menu"
                 trailingChecked={menuOpen}
                 onMdLeadingClick={() => advance('Post removed — report #' + report.id + ' closed')}
                 onMdTrailingClick={(e) => setMenuOpen(e.detail.checked)} />
             )}
-            <MdMenu id="remove-menu" anchor="remove-split" placement="bottom-end"
+            <AwcMenu id="remove-menu" anchor="remove-split" placement="bottom-end"
               open={menuOpen} onMdClose={() => setMenuOpen(false)}>
-              <MdMenuItem headline="Remove and warn author"
+              <AwcMenuItem headline="Remove and warn author"
                 onMdClick={() => advance('Post removed, warning sent — report #' + report.id + ' closed')} />
-              <MdMenuItem headline="Remove and ban author"
+              <AwcMenuItem headline="Remove and ban author"
                 onMdClick={() => advance('Post removed, author banned — report #' + report.id + ' closed')} />
-            </MdMenu>
+            </AwcMenu>
           </div>
-        </MdCard>
+        </AwcCard>
       ) : (
         <div style={{ padding: '32px 16px', textAlign: 'center' }}>
           <div>Queue clear</div>
           <div>All pending reports have been reviewed.</div>
         </div>
       )}
-      <MdSnackbar open={toast.open} message={toast.message}
+      <AwcSnackbar open={toast.open} message={toast.message}
         onMdClose={() => setToast({ open: false, message: toast.message })} />
     </div>
   );
 }`}
   angular={`import { Component } from '@angular/core';
 import {
-  MdAvatar, MdBadge, MdButton, MdCard, MdChip, MdDivider, MdMenu, MdMenuItem,
-  MdMeter, MdSegmentedButton, MdSegmentedButtonSet, MdSnackbar, MdSplitButton,
+  AwcAvatar, AwcBadge, AwcButton, AwcCard, AwcChip, AwcDivider, AwcMenu, AwcMenuItem,
+  AwcMeter, AwcSegmentedButton, AwcSegmentedButtonSet, AwcSnackbar, AwcSplitButton,
 } from '@awc-ui/angular';
 
 @Component({
   selector: 'app-moderation-queue',
   standalone: true,
   imports: [
-    MdAvatar, MdBadge, MdButton, MdCard, MdChip, MdDivider, MdMenu, MdMenuItem,
-    MdMeter, MdSegmentedButton, MdSegmentedButtonSet, MdSnackbar, MdSplitButton,
+    AwcAvatar, AwcBadge, AwcButton, AwcCard, AwcChip, AwcDivider, AwcMenu, AwcMenuItem,
+    AwcMeter, AwcSegmentedButton, AwcSegmentedButtonSet, AwcSnackbar, AwcSplitButton,
   ],
   template:
     '<div class="queue">' +
@@ -444,8 +444,8 @@ export class ModerationQueueComponent {
   vue={`<script setup lang="ts">
 import { computed, ref } from 'vue';
 import {
-  MdAvatar, MdBadge, MdButton, MdCard, MdChip, MdDivider, MdMenu, MdMenuItem,
-  MdMeter, MdSegmentedButton, MdSegmentedButtonSet, MdSnackbar, MdSplitButton,
+  AwcAvatar, AwcBadge, AwcButton, AwcCard, AwcChip, AwcDivider, AwcMenu, AwcMenuItem,
+  AwcMeter, AwcSegmentedButton, AwcSegmentedButtonSet, AwcSnackbar, AwcSplitButton,
 } from '@awc-ui/vue';
 
 const reports = [
@@ -500,11 +500,11 @@ function submit() {
   <div class="queue">
     <div class="head">
       <span>Moderation queue</span>
-      <span class="pending">Pending<MdBadge :value="remaining" /></span>
+      <span class="pending">Pending<AwcBadge :value="remaining" /></span>
     </div>
-    <MdCard v-if="!done" variant="outlined" full-width>
+    <AwcCard v-if="!done" variant="outlined" full-width>
       <div class="reporter">
-        <MdAvatar :initials="initialsOf(report.reporter)" />
+        <AwcAvatar :initials="initialsOf(report.reporter)" />
         <div>
           <span>{{ report.reporter }}</span>
           <span>Reported {{ report.handle }} · {{ report.age }} ago · Report #{{ report.id }}</span>
@@ -512,37 +512,37 @@ function submit() {
       </div>
       <blockquote>“{{ report.excerpt }}”</blockquote>
       <div role="group" aria-label="Report reasons" class="reasons">
-        <MdChip v-for="pair in report.reasons" :key="pair[0]" variant="assist" :label="pair[0]" :color="pair[1]" />
+        <AwcChip v-for="pair in report.reasons" :key="pair[0]" variant="assist" :label="pair[0]" :color="pair[1]" />
       </div>
-      <MdMeter :value="report.confidence" :color="band" :label="meterLabel" show-label show-value />
-      <MdDivider />
+      <AwcMeter :value="report.confidence" :color="band" :label="meterLabel" show-label show-value />
+      <AwcDivider />
       <div class="actions">
-        <MdSegmentedButtonSet aria-label="Verdict" @md-change="onVerdict">
-          <MdSegmentedButton value="approve" label="Approve" :selected="verdict === 'approve'" />
-          <MdSegmentedButton value="escalate" label="Escalate" :selected="verdict === 'escalate'" />
-          <MdSegmentedButton value="remove" label="Remove" :selected="verdict === 'remove'" />
-        </MdSegmentedButtonSet>
-        <MdButton v-if="verdict !== 'remove'" variant="filled" :disabled="!verdict" @md-click="submit">
+        <AwcSegmentedButtonSet aria-label="Verdict" @md-change="onVerdict">
+          <AwcSegmentedButton value="approve" label="Approve" :selected="verdict === 'approve'" />
+          <AwcSegmentedButton value="escalate" label="Escalate" :selected="verdict === 'escalate'" />
+          <AwcSegmentedButton value="remove" label="Remove" :selected="verdict === 'remove'" />
+        </AwcSegmentedButtonSet>
+        <AwcButton v-if="verdict !== 'remove'" variant="filled" :disabled="!verdict" @md-click="submit">
           Submit verdict
-        </MdButton>
-        <MdSplitButton v-else id="remove-split" variant="filled" label="Remove post"
+        </AwcButton>
+        <AwcSplitButton v-else id="remove-split" variant="filled" label="Remove post"
           menu-label="More removal options" controls="remove-menu" :trailing-checked="menuOpen"
           @md-leading-click="advance('Post removed — report #' + report.id + ' closed')"
           @md-trailing-click="menuOpen = $event.detail.checked" />
-        <MdMenu id="remove-menu" anchor="remove-split" placement="bottom-end"
+        <AwcMenu id="remove-menu" anchor="remove-split" placement="bottom-end"
           :open="menuOpen" @md-close="menuOpen = false">
-          <MdMenuItem headline="Remove and warn author"
+          <AwcMenuItem headline="Remove and warn author"
             @md-click="advance('Post removed, warning sent — report #' + report.id + ' closed')" />
-          <MdMenuItem headline="Remove and ban author"
+          <AwcMenuItem headline="Remove and ban author"
             @md-click="advance('Post removed, author banned — report #' + report.id + ' closed')" />
-        </MdMenu>
+        </AwcMenu>
       </div>
-    </MdCard>
+    </AwcCard>
     <div v-else class="empty">
       <div>Queue clear</div>
       <div>All pending reports have been reviewed.</div>
     </div>
-    <MdSnackbar :open="toastOpen" :message="toastMessage" @md-close="toastOpen = false" />
+    <AwcSnackbar :open="toastOpen" :message="toastMessage" @md-close="toastOpen = false" />
   </div>
 </template>
 

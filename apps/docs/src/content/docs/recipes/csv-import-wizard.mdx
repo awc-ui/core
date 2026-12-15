@@ -253,9 +253,9 @@ advances past an incomplete step, and the whole wizard resets on Finish.
   `}
   react={`import { useRef, useState } from 'react';
 import {
-  MdButton, MdProgressIndicator, MdSelect, MdSelectOption, MdSnackbar,
-  MdStatusDot, MdStep, MdStepper, MdTable, MdTableBody, MdTableCell,
-  MdTableContainer, MdTableHead, MdTableRow,
+  AwcButton, AwcProgressIndicator, AwcSelect, AwcSelectOption, AwcSnackbar,
+  AwcStatusDot, AwcStep, AwcStepper, AwcTable, AwcTableBody, AwcTableCell,
+  AwcTableContainer, AwcTableHead, AwcTableRow,
 } from '@awc-ui/react';
 
 const TOTAL = 2148;   // rows in the file
@@ -328,52 +328,52 @@ export function CsvImportWizard() {
 
   return (
     <>
-      <MdStepper ref={stepper} label="CSV import progress" nextDisabled={nextDisabled}
+      <AwcStepper ref={stepper} label="CSV import progress" nextDisabled={nextDisabled}
         loading={importing} onMdStepChange={onStepChange} onMdComplete={onFinish}>
-        <MdStep label="Upload" description="Choose your file">
+        <AwcStep label="Upload" description="Choose your file">
           <p>{uploadStatus}</p>
-          <MdProgressIndicator value={sent} max={TOTAL} label="Uploading contacts.csv" />
-          <MdButton variant="tonal" disabled={sent > 0} onMdClick={startUpload}>
+          <AwcProgressIndicator value={sent} max={TOTAL} label="Uploading contacts.csv" />
+          <AwcButton variant="tonal" disabled={sent > 0} onMdClick={startUpload}>
             {uploaded ? 'Uploaded' : 'Upload contacts.csv'}
-          </MdButton>
-        </MdStep>
-        <MdStep label="Map columns" description="Match CSV to fields">
+          </AwcButton>
+        </AwcStep>
+        <AwcStep label="Map columns" description="Match CSV to fields">
           {Object.keys(mapping).map((col) => (
-            <MdSelect key={col} label={col} value={mapping[col]} placeholder="Choose a field"
+            <AwcSelect key={col} label={col} value={mapping[col]} placeholder="Choose a field"
               onMdChange={(e) => setMapping({ ...mapping, [col]: e.detail })}>
-              {FIELDS.map(([v, text]) => <MdSelectOption key={v} value={v}>{text}</MdSelectOption>)}
-            </MdSelect>
+              {FIELDS.map(([v, text]) => <AwcSelectOption key={v} value={v}>{text}</AwcSelectOption>)}
+            </AwcSelect>
           ))}
-          <MdTableContainer>
-            <MdTable columnTemplate="1fr 1.4fr 1fr" label="CSV preview" density="compact">
-              <MdTableHead>
-                <MdTableRow rowgroup="head">
-                  <MdTableCell head scope="col">name</MdTableCell>
-                  <MdTableCell head scope="col">email_address</MdTableCell>
-                  <MdTableCell head scope="col">company</MdTableCell>
-                </MdTableRow>
-              </MdTableHead>
-              <MdTableBody>
-                <MdTableRow>
-                  <MdTableCell>Priya Raman</MdTableCell>
-                  <MdTableCell>priya.raman@northwind.io</MdTableCell>
-                  <MdTableCell>Northwind</MdTableCell>
-                </MdTableRow>
-              </MdTableBody>
-            </MdTable>
-          </MdTableContainer>
-        </MdStep>
-        <MdStep label="Validate" description="Review issues">
-          <p><span style={dotWrap}><MdStatusDot state="online" /></span> 2,146 rows passed every check and are ready to import.</p>
-          <p><span style={dotWrap}><MdStatusDot state="busy" /></span> Error — row 214: the email address is invalid. The row will be skipped.</p>
-          <p><span style={dotWrap}><MdStatusDot state="away" /></span> Warning — row 1,027 duplicates row 312 (same email). The duplicate will be skipped.</p>
-        </MdStep>
-        <MdStep label="Import" description="Bring the data in">
-          <MdProgressIndicator value={done} max={VALID} label="Importing contacts" />
+          <AwcTableContainer>
+            <AwcTable columnTemplate="1fr 1.4fr 1fr" label="CSV preview" density="compact">
+              <AwcTableHead>
+                <AwcTableRow rowgroup="head">
+                  <AwcTableCell head scope="col">name</AwcTableCell>
+                  <AwcTableCell head scope="col">email_address</AwcTableCell>
+                  <AwcTableCell head scope="col">company</AwcTableCell>
+                </AwcTableRow>
+              </AwcTableHead>
+              <AwcTableBody>
+                <AwcTableRow>
+                  <AwcTableCell>Priya Raman</AwcTableCell>
+                  <AwcTableCell>priya.raman@northwind.io</AwcTableCell>
+                  <AwcTableCell>Northwind</AwcTableCell>
+                </AwcTableRow>
+              </AwcTableBody>
+            </AwcTable>
+          </AwcTableContainer>
+        </AwcStep>
+        <AwcStep label="Validate" description="Review issues">
+          <p><span style={dotWrap}><AwcStatusDot state="online" /></span> 2,146 rows passed every check and are ready to import.</p>
+          <p><span style={dotWrap}><AwcStatusDot state="busy" /></span> Error — row 214: the email address is invalid. The row will be skipped.</p>
+          <p><span style={dotWrap}><AwcStatusDot state="away" /></span> Warning — row 1,027 duplicates row 312 (same email). The duplicate will be skipped.</p>
+        </AwcStep>
+        <AwcStep label="Import" description="Bring the data in">
+          <AwcProgressIndicator value={done} max={VALID} label="Importing contacts" />
           <p>{importStatus}</p>
-        </MdStep>
-      </MdStepper>
-      <MdSnackbar ref={snackbar} closeable autoHideDuration={6000}
+        </AwcStep>
+      </AwcStepper>
+      <AwcSnackbar ref={snackbar} closeable autoHideDuration={6000}
         message={fmt(VALID) + ' contacts imported · 2 rows skipped'} />
     </>
   );
@@ -381,9 +381,9 @@ export function CsvImportWizard() {
   angular={`import { Component, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
-  MdButton, MdProgressIndicator, MdSelect, MdSelectOption, MdSnackbar,
-  MdStatusDot, MdStep, MdStepper, MdTable, MdTableBody, MdTableCell,
-  MdTableContainer, MdTableHead, MdTableRow, SelectValueAccessor,
+  AwcButton, AwcProgressIndicator, AwcSelect, AwcSelectOption, AwcSnackbar,
+  AwcStatusDot, AwcStep, AwcStepper, AwcTable, AwcTableBody, AwcTableCell,
+  AwcTableContainer, AwcTableHead, AwcTableRow, SelectValueAccessor,
 } from '@awc-ui/angular';
 
 const initialColumns = () => [
@@ -396,9 +396,9 @@ const initialColumns = () => [
   selector: 'app-csv-import-wizard',
   standalone: true,
   imports: [
-    FormsModule, SelectValueAccessor, MdButton, MdProgressIndicator, MdSelect,
-    MdSelectOption, MdSnackbar, MdStatusDot, MdStep, MdStepper, MdTable,
-    MdTableBody, MdTableCell, MdTableContainer, MdTableHead, MdTableRow,
+    FormsModule, SelectValueAccessor, AwcButton, AwcProgressIndicator, AwcSelect,
+    AwcSelectOption, AwcSnackbar, AwcStatusDot, AwcStep, AwcStepper, AwcTable,
+    AwcTableBody, AwcTableCell, AwcTableContainer, AwcTableHead, AwcTableRow,
   ],
   template:
     '<awc-stepper label="CSV import progress" [nextDisabled]="nextDisabled" ' +
@@ -445,8 +445,8 @@ const initialColumns = () => [
   styles: ['.dot { position: relative; display: inline-flex; width: 12px; height: 12px; }'],
 })
 export class CsvImportWizardComponent {
-  @ViewChild(MdStepper) stepper!: MdStepper;
-  @ViewChild(MdSnackbar) snackbar!: MdSnackbar;
+  @ViewChild(AwcStepper) stepper!: AwcStepper;
+  @ViewChild(AwcSnackbar) snackbar!: AwcSnackbar;
 
   total = 2148;   // rows in the file
   valid = 2146;   // rows that survive validation
@@ -514,9 +514,9 @@ export class CsvImportWizardComponent {
   vue={`<script setup lang="ts">
 import { computed, reactive, ref } from 'vue';
 import {
-  MdButton, MdProgressIndicator, MdSelect, MdSelectOption, MdSnackbar,
-  MdStatusDot, MdStep, MdStepper, MdTable, MdTableBody, MdTableCell,
-  MdTableContainer, MdTableHead, MdTableRow,
+  AwcButton, AwcProgressIndicator, AwcSelect, AwcSelectOption, AwcSnackbar,
+  AwcStatusDot, AwcStep, AwcStepper, AwcTable, AwcTableBody, AwcTableCell,
+  AwcTableContainer, AwcTableHead, AwcTableRow,
 } from '@awc-ui/vue';
 
 const TOTAL = 2148;   // rows in the file
@@ -588,50 +588,50 @@ function onFinish() {   // Finish resets the whole flow
 </script>
 
 <template>
-  <MdStepper ref="stepper" label="CSV import progress" :nextDisabled="nextDisabled"
+  <AwcStepper ref="stepper" label="CSV import progress" :nextDisabled="nextDisabled"
     :loading="importing" @md-step-change="onStepChange" @md-complete="onFinish">
-    <MdStep label="Upload" description="Choose your file">
+    <AwcStep label="Upload" description="Choose your file">
       <p>{{ uploadStatus }}</p>
-      <MdProgressIndicator :value="sent" :max="TOTAL" label="Uploading contacts.csv" />
-      <MdButton variant="tonal" :disabled="sent > 0" @md-click="startUpload">
+      <AwcProgressIndicator :value="sent" :max="TOTAL" label="Uploading contacts.csv" />
+      <AwcButton variant="tonal" :disabled="sent > 0" @md-click="startUpload">
         {{ uploaded ? 'Uploaded' : 'Upload contacts.csv' }}
-      </MdButton>
-    </MdStep>
-    <MdStep label="Map columns" description="Match CSV to fields">
-      <MdSelect v-for="col in columns" :key="col.label" :label="col.label" :value="col.value"
+      </AwcButton>
+    </AwcStep>
+    <AwcStep label="Map columns" description="Match CSV to fields">
+      <AwcSelect v-for="col in columns" :key="col.label" :label="col.label" :value="col.value"
         placeholder="Choose a field" @md-change="col.value = $event.detail">
-        <MdSelectOption v-for="f in FIELDS" :key="f.value" :value="f.value">{{ f.label }}</MdSelectOption>
-      </MdSelect>
-      <MdTableContainer>
-        <MdTable columnTemplate="1fr 1.4fr 1fr" label="CSV preview" density="compact">
-          <MdTableHead>
-            <MdTableRow rowgroup="head">
-              <MdTableCell :head="true" scope="col">name</MdTableCell>
-              <MdTableCell :head="true" scope="col">email_address</MdTableCell>
-              <MdTableCell :head="true" scope="col">company</MdTableCell>
-            </MdTableRow>
-          </MdTableHead>
-          <MdTableBody>
-            <MdTableRow>
-              <MdTableCell>Priya Raman</MdTableCell>
-              <MdTableCell>priya.raman@northwind.io</MdTableCell>
-              <MdTableCell>Northwind</MdTableCell>
-            </MdTableRow>
-          </MdTableBody>
-        </MdTable>
-      </MdTableContainer>
-    </MdStep>
-    <MdStep label="Validate" description="Review issues">
-      <p><span class="dot"><MdStatusDot state="online" /></span> 2,146 rows passed every check and are ready to import.</p>
-      <p><span class="dot"><MdStatusDot state="busy" /></span> Error — row 214: the email address is invalid. The row will be skipped.</p>
-      <p><span class="dot"><MdStatusDot state="away" /></span> Warning — row 1,027 duplicates row 312 (same email). The duplicate will be skipped.</p>
-    </MdStep>
-    <MdStep label="Import" description="Bring the data in">
-      <MdProgressIndicator :value="done" :max="VALID" label="Importing contacts" />
+        <AwcSelectOption v-for="f in FIELDS" :key="f.value" :value="f.value">{{ f.label }}</AwcSelectOption>
+      </AwcSelect>
+      <AwcTableContainer>
+        <AwcTable columnTemplate="1fr 1.4fr 1fr" label="CSV preview" density="compact">
+          <AwcTableHead>
+            <AwcTableRow rowgroup="head">
+              <AwcTableCell :head="true" scope="col">name</AwcTableCell>
+              <AwcTableCell :head="true" scope="col">email_address</AwcTableCell>
+              <AwcTableCell :head="true" scope="col">company</AwcTableCell>
+            </AwcTableRow>
+          </AwcTableHead>
+          <AwcTableBody>
+            <AwcTableRow>
+              <AwcTableCell>Priya Raman</AwcTableCell>
+              <AwcTableCell>priya.raman@northwind.io</AwcTableCell>
+              <AwcTableCell>Northwind</AwcTableCell>
+            </AwcTableRow>
+          </AwcTableBody>
+        </AwcTable>
+      </AwcTableContainer>
+    </AwcStep>
+    <AwcStep label="Validate" description="Review issues">
+      <p><span class="dot"><AwcStatusDot state="online" /></span> 2,146 rows passed every check and are ready to import.</p>
+      <p><span class="dot"><AwcStatusDot state="busy" /></span> Error — row 214: the email address is invalid. The row will be skipped.</p>
+      <p><span class="dot"><AwcStatusDot state="away" /></span> Warning — row 1,027 duplicates row 312 (same email). The duplicate will be skipped.</p>
+    </AwcStep>
+    <AwcStep label="Import" description="Bring the data in">
+      <AwcProgressIndicator :value="done" :max="VALID" label="Importing contacts" />
       <p>{{ importStatus }}</p>
-    </MdStep>
-  </MdStepper>
-  <MdSnackbar ref="snackbar" :closeable="true" :autoHideDuration="6000"
+    </AwcStep>
+  </AwcStepper>
+  <AwcSnackbar ref="snackbar" :closeable="true" :autoHideDuration="6000"
     :message="fmt(VALID) + ' contacts imported · 2 rows skipped'" />
 </template>
 

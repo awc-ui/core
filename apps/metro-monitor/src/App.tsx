@@ -15,32 +15,32 @@ import { registerMetroTools } from "./webmcp.mjs";
 import { Auth, type User } from "./AuthScreen";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  MdAppBar,
-  MdAvatar,
-  MdButton,
-  MdCard,
-  MdChip,
-  MdIconButton,
-  MdLineChart,
-  MdMeter,
-  MdNavigationRail,
-  MdNavigationRailTab,
-  MdSelect,
-  MdSelectOption,
-  MdSideSheet,
-  MdSnackbar,
-  MdSparkline,
-  MdSwitch,
-  MdTable,
-  MdTableBody,
-  MdTableCell,
-  MdTableContainer,
-  MdTableHead,
-  MdTablePagination,
-  MdTableRow,
-  MdTableSortLabel,
-  MdTextField,
-  MdTooltip,
+  AwcAppBar,
+  AwcAvatar,
+  AwcButton,
+  AwcCard,
+  AwcChip,
+  AwcIconButton,
+  AwcLineChart,
+  AwcMeter,
+  AwcNavigationRail,
+  AwcNavigationRailTab,
+  AwcSelect,
+  AwcSelectOption,
+  AwcSideSheet,
+  AwcSnackbar,
+  AwcSparkline,
+  AwcSwitch,
+  AwcTable,
+  AwcTableBody,
+  AwcTableCell,
+  AwcTableContainer,
+  AwcTableHead,
+  AwcTablePagination,
+  AwcTableRow,
+  AwcTableSortLabel,
+  AwcTextField,
+  AwcTooltip,
 } from "@awc-ui/react";
 import {
   getFlow,
@@ -91,8 +91,8 @@ function IconAction({
   action: () => void;
 }) {
   return (
-    <MdTooltip text={label}>
-      <MdIconButton
+    <AwcTooltip text={label}>
+      <AwcIconButton
         className={
           ["logout", "menu_open", "arrow_outward", "arrow_forward"].includes(
             icon,
@@ -104,7 +104,7 @@ function IconAction({
         aria-label={label}
         onMdClick={action}
       />
-    </MdTooltip>
+    </AwcTooltip>
   );
 }
 export function App() {
@@ -285,8 +285,8 @@ export function Workspace({
     document.title = `${t(titles[page])} · ${t("Metro pulse")}`;
   }, [page, language]);
   const stationTable = (
-    <MdTableContainer className="station-table" variant="outlined">
-      <MdTable
+    <AwcTableContainer className="station-table" variant="outlined">
+      <AwcTable
         label={t("Metro station telemetry")}
         columnTemplate="2fr .8fr 1.2fr 1.15fr .85fr .45fr"
         minWidth="760px"
@@ -302,8 +302,8 @@ export function Workspace({
           setTablePage(0);
         }}
       >
-        <MdTableHead>
-          <MdTableRow rowgroup="head">
+        <AwcTableHead>
+          <AwcTableRow rowgroup="head">
             {[
               ["name", "Station"],
               ["lines", "Line"],
@@ -311,21 +311,21 @@ export function Workspace({
               ["occupancy", "Occupancy"],
               ["passengers", "Pax / hour"],
             ].map(([id, label]) => (
-              <MdTableCell key={id} head scope="col">
-                <MdTableSortLabel column={id}>{t(label)}</MdTableSortLabel>
-              </MdTableCell>
+              <AwcTableCell key={id} head scope="col">
+                <AwcTableSortLabel column={id}>{t(label)}</AwcTableSortLabel>
+              </AwcTableCell>
             ))}
-            <MdTableCell head scope="col">
+            <AwcTableCell head scope="col">
               {t("Details")}
-            </MdTableCell>
-          </MdTableRow>
-        </MdTableHead>
-        <MdTableBody>
+            </AwcTableCell>
+          </AwcTableRow>
+        </AwcTableHead>
+        <AwcTableBody>
           {visible
             .slice(tablePage * pageSize, (tablePage + 1) * pageSize)
             .map((s: Station) => (
-              <MdTableRow key={s.id} value={s.id}>
-                <MdTableCell>
+              <AwcTableRow key={s.id} value={s.id}>
+                <AwcTableCell>
                   <div className="station-name">
                     <span className="station-icon">
                       <Icon name="train" />
@@ -335,20 +335,20 @@ export function Workspace({
                       <small>{s.id}</small>
                     </span>
                   </div>
-                </MdTableCell>
-                <MdTableCell>
+                </AwcTableCell>
+                <AwcTableCell>
                   <div className="line-badges">
                     {s.lines.map((l: string) => (
                       <RouteChip key={l} line={l} onSelect={setLine} />
                     ))}
                   </div>
-                </MdTableCell>
-                <MdTableCell>
+                </AwcTableCell>
+                <AwcTableCell>
                   <Status status={s.status} />
-                </MdTableCell>
-                <MdTableCell>
+                </AwcTableCell>
+                <AwcTableCell>
                   <div className="occupancy">
-                    <MdMeter
+                    <AwcMeter
                       locale={getLocale()}
                       value={s.occupancy}
                       max={100}
@@ -357,23 +357,23 @@ export function Workspace({
                     />
                     <span>{fmt(s.occupancy / 100, { style: "percent" })}</span>
                   </div>
-                </MdTableCell>
-                <MdTableCell>{fmt(s.passengers)}</MdTableCell>
-                <MdTableCell>
+                </AwcTableCell>
+                <AwcTableCell>{fmt(s.passengers)}</AwcTableCell>
+                <AwcTableCell>
                   <IconAction
                     icon="arrow_outward"
                     label={t("View {station}", { station: t(s.name) })}
                     action={() => setSelected(s)}
                   />
-                </MdTableCell>
-              </MdTableRow>
+                </AwcTableCell>
+              </AwcTableRow>
             ))}
-        </MdTableBody>
+        </AwcTableBody>
         <div slot="empty" className="empty-state">
           <Icon name="search_off" />
           <h3>{t("No stations match")}</h3>
           <p>{t("Try another station name or clear the filters.")}</p>
-          <MdButton
+          <AwcButton
             variant="text"
             onMdClick={() => {
               setQuery("");
@@ -382,10 +382,10 @@ export function Workspace({
             }}
           >
             {t("Clear filters")}
-          </MdButton>
+          </AwcButton>
         </div>
-      </MdTable>
-      <MdTablePagination
+      </AwcTable>
+      <AwcTablePagination
         slot="bottom"
         count={visible.length}
         page={tablePage}
@@ -404,7 +404,7 @@ export function Workspace({
           setTablePage(0);
         }}
       />
-    </MdTableContainer>
+    </AwcTableContainer>
   );
   const incidentCard = (i: Incident) => (
     <article className={`incident-row ${i.severity}`} key={i.id}>
@@ -438,7 +438,7 @@ export function Workspace({
                 ? t("Resolved")
                 : t("Acknowledged")}
           </span>
-          <MdButton
+          <AwcButton
             variant="text"
             size="xs"
             onMdClick={() =>
@@ -446,29 +446,29 @@ export function Workspace({
             }
           >
             {t("View station")}
-          </MdButton>
+          </AwcButton>
         </div>
         {page === "incidents" && (
           <>
             <p className="incident-detail">{t(i.detail)}</p>
             <div className="row-actions">
               {i.state === "open" && (
-                <MdButton
+                <AwcButton
                   variant="tonal"
                   size="sm"
                   onMdClick={() => changeIncident(i.id, "acknowledged")}
                 >
                   {t("Acknowledge")}
-                </MdButton>
+                </AwcButton>
               )}
               {i.state !== "resolved" && (
-                <MdButton
+                <AwcButton
                   variant="outlined"
                   size="sm"
                   onMdClick={() => changeIncident(i.id, "resolved")}
                 >
                   {t("Resolve incident")}
-                </MdButton>
+                </AwcButton>
               )}
             </div>
           </>
@@ -503,8 +503,8 @@ export function Workspace({
         <p className="nav-caption">{t("Workspace")}</p>
         {!smallScreen && (
           <div className="sidebar-toggle">
-            <MdTooltip text={t("Toggle sidebar")}>
-              <MdIconButton
+            <AwcTooltip text={t("Toggle sidebar")}>
+              <AwcIconButton
                 icon={compactNavigation ? "menu" : "menu_open"}
                 aria-label={
                   compactNavigation
@@ -515,10 +515,10 @@ export function Workspace({
                 aria-controls="metro-sidebar-navigation"
                 onMdClick={() => setSidebarCollapsed((value) => !value)}
               />
-            </MdTooltip>
+            </AwcTooltip>
           </div>
         )}
-        <MdNavigationRail
+        <AwcNavigationRail
           id="metro-sidebar-navigation"
           label={t("Main navigation")}
           variant="expanded"
@@ -531,19 +531,19 @@ export function Workspace({
           ].indexOf(page)}
           onMdTabChange={(e) => navigate(e.detail.value)}
         >
-          <MdNavigationRailTab
+          <AwcNavigationRailTab
             icon="space_dashboard"
             label={t("Overview")}
             title={t("Overview")}
             value="overview"
           />
-          <MdNavigationRailTab
+          <AwcNavigationRailTab
             icon="train"
             label={t("Stations")}
             title={t("Stations")}
             value="stations"
           />
-          <MdNavigationRailTab
+          <AwcNavigationRailTab
             icon="warning"
             label={t("Incidents")}
             title={t("Incidents")}
@@ -552,7 +552,7 @@ export function Workspace({
               incidents.filter((i) => i.state === "open").length,
             )}
           />
-          <MdNavigationRailTab
+          <AwcNavigationRailTab
             icon="tune"
             label={t("Settings")}
             title={t("Settings")}
@@ -567,7 +567,7 @@ export function Workspace({
               <p>{t("A safe space to explore metro operations.")}</p>
             </div>
             <div className="profile">
-              <MdAvatar
+              <AwcAvatar
                 initials={displayName
                   .split(" ")
                   .map((n) => n[0])
@@ -591,10 +591,10 @@ export function Workspace({
               <span>v1.0</span>
             </div>
           </div>
-        </MdNavigationRail>
+        </AwcNavigationRail>
       </aside>
       <div className="workspace">
-        <MdAppBar className="topbar" headline={t("Operations / Central metro")}>
+        <AwcAppBar className="topbar" headline={t("Operations / Central metro")}>
           <div slot="leading" className="mobile-menu">
             <IconAction
               icon={mobileNav ? "close" : "menu"}
@@ -616,8 +616,8 @@ export function Workspace({
               label={t("Open incidents")}
               action={() => navigate("incidents")}
             />
-            <MdTooltip text={t("Make it yours")}>
-              <MdIconButton
+            <AwcTooltip text={t("Make it yours")}>
+              <AwcIconButton
                 icon="settings"
                 aria-label={t("Make it yours")}
                 aria-haspopup="dialog"
@@ -625,8 +625,8 @@ export function Workspace({
                 aria-controls="metro-appearance"
                 onMdClick={() => setAppearanceOpen(true)}
               />
-            </MdTooltip>
-            <MdAvatar
+            </AwcTooltip>
+            <AwcAvatar
               initials={displayName
                 .split(" ")
                 .map((n) => n[0])
@@ -636,7 +636,7 @@ export function Workspace({
               size="small"
             />
           </div>
-        </MdAppBar>
+        </AwcAppBar>
         <MakeItYours
           open={appearanceOpen}
           onClose={() => setAppearanceOpen(false)}
@@ -671,13 +671,13 @@ export function Workspace({
                 <span />
                 {live ? t("Updating every 15s") : t("Updates paused")}
               </span>
-              <MdButton
+              <AwcButton
                 variant="outlined"
                 icon="download"
                 onMdClick={exportCSV}
               >
                 {t("Export report")}
-              </MdButton>
+              </AwcButton>
             </div>
           </div>
           {page !== "settings" && (
@@ -686,7 +686,7 @@ export function Workspace({
                 className="line-filters"
                 aria-label={t("Metro line filters")}
               >
-                <MdChip
+                <AwcChip
                   variant="filter"
                   label={t("All lines")}
                   density={-2}
@@ -699,7 +699,7 @@ export function Workspace({
                   }}
                 />
                 {lines.map((l) => (
-                  <MdChip
+                  <AwcChip
                     key={l.id}
                     className={`route-filter-chip ${l.id}`}
                     variant="filter"
@@ -727,7 +727,7 @@ export function Workspace({
                 className="metrics"
                 aria-label={t("Network performance")}
               >
-                <MdCard variant="outlined" className="metric">
+                <AwcCard variant="outlined" className="metric">
                   <div className="metric-label">
                     {t("Stations online")}
                     <Icon name="train" />
@@ -741,15 +741,15 @@ export function Workspace({
                       <Icon name="check_circle" />
                       {t("All connected")}
                     </span>
-                    <MdSparkline
+                    <AwcSparkline
                       aria-hidden="true"
                       data={[40, 40, 40, 40, 40, 40, 40]}
                       color="success"
                       style={{ height: "28px" }}
                     />
                   </div>
-                </MdCard>
-                <MdCard variant="outlined" className="metric">
+                </AwcCard>
+                <AwcCard variant="outlined" className="metric">
                   <div className="metric-label">
                     {t("Passengers / hour")}
                     <Icon name="groups" />
@@ -760,7 +760,7 @@ export function Workspace({
                       <Icon name="trending_up" />
                       {t("Morning peak")}
                     </span>
-                    <MdSparkline
+                    <AwcSparkline
                       aria-hidden="true"
                       data={[30, 40, 32, 48, 42, 60, 72]}
                       color="primary"
@@ -768,8 +768,8 @@ export function Workspace({
                       variant="area"
                     />
                   </div>
-                </MdCard>
-                <MdCard variant="outlined" className="metric">
+                </AwcCard>
+                <AwcCard variant="outlined" className="metric">
                   <div className="metric-label">
                     {t("Average headway")}
                     <Icon name="timer" />
@@ -780,15 +780,15 @@ export function Workspace({
                   </div>
                   <div className="metric-foot">
                     <span className="positive">{t("Within 4 min target")}</span>
-                    <MdSparkline
+                    <AwcSparkline
                       aria-hidden="true"
                       data={[4, 3.8, 4, 3.3, 3.6, 3.1, 3]}
                       color="success"
                       style={{ height: "28px" }}
                     />
                   </div>
-                </MdCard>
-                <MdCard variant="outlined" className="metric">
+                </AwcCard>
+                <AwcCard variant="outlined" className="metric">
                   <div className="metric-label">
                     {t("Active incidents")}
                     <Icon name="warning" />
@@ -807,18 +807,18 @@ export function Workspace({
                       }{" "}
                       {t("awaiting response")}
                     </span>
-                    <MdButton
+                    <AwcButton
                       variant="text"
                       size="xs"
                       onMdClick={() => navigate("incidents")}
                     >
                       {t("Review")}
-                    </MdButton>
+                    </AwcButton>
                   </div>
-                </MdCard>
+                </AwcCard>
               </section>
               <section className="overview-grid">
-                <MdCard variant="outlined" className="map-card">
+                <AwcCard variant="outlined" className="map-card">
                   <div className="card-heading">
                     <div>
                       <h2>{t("Live network")}</h2>
@@ -843,8 +843,8 @@ export function Workspace({
                     </span>
                     <span>{t("Schematic · Demo network")}</span>
                   </div>
-                </MdCard>
-                <MdCard variant="outlined" className="incidents-card">
+                </AwcCard>
+                <AwcCard variant="outlined" className="incidents-card">
                   <div className="card-heading">
                     <h2>
                       {t("Needs attention")}{" "}
@@ -876,9 +876,9 @@ export function Workspace({
                     <Icon name="info" />
                     {t("Incident actions affect this demo session.")}
                   </div>
-                </MdCard>
+                </AwcCard>
               </section>
-              <MdCard variant="outlined" className="flow-card">
+              <AwcCard variant="outlined" className="flow-card">
                 <div className="card-heading">
                   <div>
                     <h2>{t("Passenger flow")}</h2>
@@ -889,7 +889,7 @@ export function Workspace({
                     </p>
                   </div>
                   <div className="period-control">
-                    <MdChip
+                    <AwcChip
                       variant="filter"
                       label={t("Today")}
                       selected={period === "today"}
@@ -900,7 +900,7 @@ export function Workspace({
                         setPeriod("today");
                       }}
                     />
-                    <MdChip
+                    <AwcChip
                       variant="filter"
                       label={t("This week")}
                       selected={period === "week"}
@@ -913,7 +913,7 @@ export function Workspace({
                     />
                   </div>
                 </div>
-                <MdLineChart
+                <AwcLineChart
                   key={`${theme}-${period}-${line}-${language}`}
                   locale={getLocale()}
                   summary={t(
@@ -941,15 +941,15 @@ export function Workspace({
                   area
                   lineWidth={2.5}
                 />
-              </MdCard>
+              </AwcCard>
               <div className="section-heading">
                 <div>
                   <h2>{t("Station watchlist")}</h2>
                   <p>{t("Latest telemetry across your selected lines")}</p>
                 </div>
-                <MdButton variant="text" onMdClick={() => navigate("stations")}>
+                <AwcButton variant="text" onMdClick={() => navigate("stations")}>
                   {t("View all stations")}
-                </MdButton>
+                </AwcButton>
               </div>
               {stationTable}
             </>
@@ -957,7 +957,7 @@ export function Workspace({
           {page === "stations" && (
             <>
               <div className="station-filters">
-                <MdTextField
+                <AwcTextField
                   label={t("Search stations")}
                   name="stationSearch"
                   value={query}
@@ -972,28 +972,28 @@ export function Workspace({
                   >
                     search
                   </span>
-                  <MdIconButton
+                  <AwcIconButton
                     slot="trailing-icon"
                     icon="close"
                     aria-label={t("Clear search")}
                     disabled={!query}
                     onMdClick={() => setQuery("")}
                   />
-                </MdTextField>
-                <MdSelect
+                </AwcTextField>
+                <AwcSelect
                   label={t("Station status")}
                   name="stationStatus"
                   value={status}
                   onMdChange={(e) => setStatus(e.detail)}
                 >
-                  <MdSelectOption value="all" label={t("All statuses")} />
-                  <MdSelectOption value="normal" label={t("Operational")} />
-                  <MdSelectOption
+                  <AwcSelectOption value="all" label={t("All statuses")} />
+                  <AwcSelectOption value="normal" label={t("Operational")} />
+                  <AwcSelectOption
                     value="attention"
                     label={t("Needs attention")}
                   />
-                  <MdSelectOption value="busy" label={t("Busy")} />
-                </MdSelect>
+                  <AwcSelectOption value="busy" label={t("Busy")} />
+                </AwcSelect>
                 <span>{countLabel(visible.length, "stations")}</span>
               </div>
               {stationTable}
@@ -1002,7 +1002,7 @@ export function Workspace({
           {page === "incidents" && (
             <>
               <div className="incident-filters">
-                <MdChip
+                <AwcChip
                   variant="filter"
                   label={t("Active")}
                   selected={incidentFilter === "active"}
@@ -1013,7 +1013,7 @@ export function Workspace({
                     setIncidentFilter("active");
                   }}
                 />
-                <MdChip
+                <AwcChip
                   variant="filter"
                   label={t("Resolved")}
                   selected={incidentFilter === "resolved"}
@@ -1025,7 +1025,7 @@ export function Workspace({
                   }}
                 />
               </div>
-              <MdCard variant="outlined" className="incident-list">
+              <AwcCard variant="outlined" className="incident-list">
                 {incidents
                   .filter(
                     (i) =>
@@ -1056,19 +1056,19 @@ export function Workspace({
                     </p>
                   </div>
                 )}
-              </MdCard>
+              </AwcCard>
             </>
           )}
           {page === "settings" && (
             <div className="settings-grid">
-              <MdCard variant="outlined">
+              <AwcCard variant="outlined">
                 <h2>{t("Display & telemetry")}</h2>
                 <div className="setting-row">
                   <div>
                     <strong>{t("Dark appearance")}</strong>
                     <p>{t("Reduce glare in the control room.")}</p>
                   </div>
-                  <MdSwitch
+                  <AwcSwitch
                     name="darkTheme"
                     aria-label={t("Dark appearance")}
                     selected={theme === "dark"}
@@ -1080,7 +1080,7 @@ export function Workspace({
                     <strong>{t("Simulated live updates")}</strong>
                     <p>{t("Refresh passenger counts every 15 seconds.")}</p>
                   </div>
-                  <MdSwitch
+                  <AwcSwitch
                     name="liveUpdates"
                     aria-label={t("Simulated live updates")}
                     selected={live}
@@ -1094,11 +1094,11 @@ export function Workspace({
                     }}
                   />
                 </div>
-              </MdCard>
-              <MdCard variant="outlined">
+              </AwcCard>
+              <AwcCard variant="outlined">
                 <h2>{t("Account & access")}</h2>
                 <div className="account-detail">
-                  <MdAvatar
+                  <AwcAvatar
                     initials={displayName
                       .split(" ")
                       .map((n) => n[0])
@@ -1122,14 +1122,14 @@ export function Workspace({
                     </p>
                   </div>
                 </div>
-                <MdButton
+                <AwcButton
                   variant="outlined"
                   icon="logout"
                   onMdClick={onSignOut}
                 >
                   {t("Sign out")}
-                </MdButton>
-              </MdCard>
+                </AwcButton>
+              </AwcCard>
             </div>
           )}
           <footer className="content-footer">
@@ -1144,7 +1144,7 @@ export function Workspace({
           </footer>
         </main>
       </div>
-      <MdSideSheet
+      <AwcSideSheet
         className="station-sheet"
         variant="modal"
         side="end"
@@ -1154,7 +1154,7 @@ export function Workspace({
           if (event.target === event.currentTarget) setSelected(null);
         }}
       >
-        <MdIconButton
+        <AwcIconButton
           slot="close"
           icon="close"
           aria-label={t("Close details")}
@@ -1175,7 +1175,7 @@ export function Workspace({
               {t("· Simulated telemetry")}
             </p>
             <div className="sheet-occupancy">
-              <MdMeter
+              <AwcMeter
                 locale={getLocale()}
                 variant="circular"
                 size={120}
@@ -1223,7 +1223,7 @@ export function Workspace({
               </div>
             </div>
             <h3>{t("Occupancy trend")}</h3>
-            <MdSparkline
+            <AwcSparkline
               aria-hidden="true"
               key={`${theme}-${currentStation.id}`}
               data={currentStation.trend}
@@ -1250,20 +1250,20 @@ export function Workspace({
                   </span>
                   <div className="row-actions">
                     {i.state === "open" && (
-                      <MdButton
+                      <AwcButton
                         variant="tonal"
                         onMdClick={() => changeIncident(i.id, "acknowledged")}
                       >
                         {t("Acknowledge")}
-                      </MdButton>
+                      </AwcButton>
                     )}
                     {i.state !== "resolved" && (
-                      <MdButton
+                      <AwcButton
                         variant="outlined"
                         onMdClick={() => changeIncident(i.id, "resolved")}
                       >
                         {t("Resolve")}
-                      </MdButton>
+                      </AwcButton>
                     )}
                   </div>
                 </div>
@@ -1275,15 +1275,15 @@ export function Workspace({
             )}
           </div>
         )}
-        <MdButton
+        <AwcButton
           slot="actions"
           variant="text"
           onMdClick={() => setSelected(null)}
         >
           {t("Close details")}
-        </MdButton>
-      </MdSideSheet>
-      <MdSnackbar
+        </AwcButton>
+      </AwcSideSheet>
+      <AwcSnackbar
         key={toastKey}
         message={localizedMessage(toast)}
         dismissLabel={t("Dismiss")}

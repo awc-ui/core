@@ -4,29 +4,29 @@ import flightBanner from './assets/flight-banner.png';
 import { submitCompositeFieldOnEnter } from '../lib/composite-field-enter.mjs';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  MdAppBar,
-  MdTabs,
-  MdTab,
-  MdButton,
-  MdButtonGroup,
-  MdAutocomplete,
-  MdDatePicker,
-  MdSelect,
-  MdSelectOption,
-  MdIconButton,
-  MdTextField,
-  MdCheckbox,
-  MdCard,
-  MdDivider,
-  MdStepper,
-  MdStep,
-  MdList,
-  MdListItem,
-  MdDialog,
-  MdLoadingIndicator,
-  MdSegmentedButtonSet,
-  MdSegmentedButton,
-  MdTooltip,
+  AwcAppBar,
+  AwcTabs,
+  AwcTab,
+  AwcButton,
+  AwcButtonGroup,
+  AwcAutocomplete,
+  AwcDatePicker,
+  AwcSelect,
+  AwcSelectOption,
+  AwcIconButton,
+  AwcTextField,
+  AwcCheckbox,
+  AwcCard,
+  AwcDivider,
+  AwcStepper,
+  AwcStep,
+  AwcList,
+  AwcListItem,
+  AwcDialog,
+  AwcLoadingIndicator,
+  AwcSegmentedButtonSet,
+  AwcSegmentedButton,
+  AwcTooltip,
 } from '@awc-ui/react';
 
 import {
@@ -121,7 +121,7 @@ function FlightTimes({ flight }: { flight: Flight }) {
 function Progress({ screen }: { screen: Screen }) {
   const active = ['search', 'details', 'seats', 'review'].indexOf(screen);
   return (
-    <MdStepper
+    <AwcStepper
       className="booking-progress"
       active={active}
       readonly
@@ -130,9 +130,9 @@ function Progress({ screen }: { screen: Screen }) {
       label="Booking progress"
     >
       {['Flights', 'Travelers', 'Seats & bags', 'Review'].map((label, i) => (
-        <MdStep key={label} label={label} completed={i < active} />
+        <AwcStep key={label} label={label} completed={i < active} />
       ))}
-    </MdStepper>
+    </AwcStepper>
   );
 }
 function Summary({
@@ -144,7 +144,7 @@ function Summary({
 }) {
   return (
     <aside className="booking-summary" aria-label="Journey and price summary">
-      <MdCard variant="filled" fullWidth>
+      <AwcCard variant="filled" fullWidth>
         <h2>Your journey</h2>
         <div className="summary-route">
           {airport(search.from)?.city}
@@ -155,7 +155,7 @@ function Summary({
           {search.trip === 'roundtrip' ? 'Round trip' : 'One way'} ·{' '}
           {search.travelers} adult{search.travelers === 1 ? '' : 's'}
         </p>
-        <MdDivider />
+        <AwcDivider />
         {quote.legs.map((leg, i) => (
           <div className="summary-leg" key={leg.flight.id}>
             <span>
@@ -170,7 +170,7 @@ function Summary({
             </small>
           </div>
         ))}
-        <MdDivider />
+        <AwcDivider />
         <dl className="price-breakdown">
           <div>
             <dt>Flights, including taxes</dt>
@@ -195,7 +195,7 @@ function Summary({
           <Icon name="verified_user" />
           No hidden booking fees
         </p>
-      </MdCard>
+      </AwcCard>
     </aside>
   );
 }
@@ -488,7 +488,7 @@ export default function FlightApp() {
       <a href="#main" className="skip-link">
         Skip to booking content
       </a>
-      <MdAppBar variant="small" className="app-bar">
+      <AwcAppBar variant="small" className="app-bar">
         <a
           slot="headline"
           className="wordmark"
@@ -508,8 +508,8 @@ export default function FlightApp() {
         <span slot="trailing" className="header-demo">
           Booking demo
         </span>
-      </MdAppBar>
-      <MdTabs
+      </AwcAppBar>
+      <AwcTabs
         className="workspace-tabs"
         aria-label="Booking workspace"
         activeTabIndex={screen === 'trips' ? 1 : 0}
@@ -518,14 +518,14 @@ export default function FlightApp() {
           if ((screen === 'trips') !== (next === 'trips')) navigate(next);
         }}
       >
-        <MdTab
+        <AwcTab
           id="flights-tab"
           label="Book a flight"
           icon="flight_takeoff"
           inlineIcon
           controls="flights-panel"
         />
-        <MdTab
+        <AwcTab
           id="trips-tab"
           label="My trips"
           icon="confirmation_number"
@@ -533,7 +533,7 @@ export default function FlightApp() {
           controls="trips-panel"
           badge={trips.length ? String(trips.length) : undefined}
         />
-      </MdTabs>
+      </AwcTabs>
       <main id="main" className="workspace">
         <div
           id="flights-panel"
@@ -556,7 +556,7 @@ export default function FlightApp() {
                 alt="An aircraft wing above the Mediterranean coast"
               />
             </section>
-            <MdCard variant="outlined" fullWidth className="search-card">
+            <AwcCard variant="outlined" fullWidth className="search-card">
               <form
                 className="search-panel"
                 onSubmit={(e) => {
@@ -569,7 +569,7 @@ export default function FlightApp() {
                 }}
               >
                 <div className="search-options">
-                  <MdButtonGroup
+                  <AwcButtonGroup
                     className="trip-type-group"
                     variant="standard"
                     size="sm"
@@ -582,20 +582,20 @@ export default function FlightApp() {
                       if (trip && trip !== search.trip) update('trip', trip);
                     }}
                   >
-                    <MdButton
+                    <AwcButton
                       value="roundtrip"
                       selected={search.trip === 'roundtrip'}
                     >
                       Round trip
-                    </MdButton>
-                    <MdButton
+                    </AwcButton>
+                    <AwcButton
                       value="oneway"
                       selected={search.trip === 'oneway'}
                     >
                       One way
-                    </MdButton>
-                  </MdButtonGroup>
-                  <MdSelect
+                    </AwcButton>
+                  </AwcButtonGroup>
+                  <AwcSelect
                     name="travelers"
                     label="Travelers"
                     variant="outlined"
@@ -603,13 +603,13 @@ export default function FlightApp() {
                     onMdChange={(e) => update('travelers', Number(e.detail))}
                   >
                     {[1, 2, 3, 4, 5, 6].map((n) => (
-                      <MdSelectOption
+                      <AwcSelectOption
                         key={n}
                         value={String(n)}
                         label={`${n} adult${n === 1 ? '' : 's'}`}
                       />
                     ))}
-                  </MdSelect>
+                  </AwcSelect>
                   <span className="icon-text muted cabin-label">
                     <Icon name="airline_seat_recline_normal" />
                     Economy
@@ -621,7 +621,7 @@ export default function FlightApp() {
                   <div className="route-fields">
                     <div className="route-tools">
                       <h3>Route</h3>
-                      <MdButton
+                      <AwcButton
                         type="button"
                         variant="text"
                         icon="swap_vert"
@@ -631,10 +631,10 @@ export default function FlightApp() {
                         }
                       >
                         Swap
-                      </MdButton>
+                      </AwcButton>
                     </div>
                     <div className="airport-fields">
-                      <MdAutocomplete
+                      <AwcAutocomplete
                         onKeyDown={(e) =>
                           submitCompositeFieldOnEnter(
                             e.nativeEvent,
@@ -650,11 +650,11 @@ export default function FlightApp() {
                         required
                         onMdChange={(e) => update('from', e.detail)}
                       />
-                      <MdTooltip
+                      <AwcTooltip
                         className="airport-swap-desktop"
                         text="Swap airports"
                       >
-                        <MdIconButton
+                        <AwcIconButton
                           icon="swap_horiz"
                           size="md"
                           variant="tonal"
@@ -667,8 +667,8 @@ export default function FlightApp() {
                             }))
                           }
                         />
-                      </MdTooltip>
-                      <MdAutocomplete
+                      </AwcTooltip>
+                      <AwcAutocomplete
                         onKeyDown={(e) =>
                           submitCompositeFieldOnEnter(
                             e.nativeEvent,
@@ -687,7 +687,7 @@ export default function FlightApp() {
                     </div>
                   </div>
                   <div className="date-fields">
-                    <MdDatePicker
+                    <AwcDatePicker
                       name="depart"
                       label="Departure"
                       required
@@ -701,7 +701,7 @@ export default function FlightApp() {
                       onMdChange={(e) => update('depart', e.detail.value)}
                     />
                     {search.trip === 'roundtrip' && (
-                      <MdDatePicker
+                      <AwcDatePicker
                         name="return"
                         label="Return"
                         required
@@ -716,9 +716,9 @@ export default function FlightApp() {
                       />
                     )}
                   </div>
-                  <MdButton type="submit" size="md" icon="search">
+                  <AwcButton type="submit" size="md" icon="search">
                     Find flights
-                  </MdButton>
+                  </AwcButton>
                 </div>
                 {error && (
                   <p className="error" role="alert">
@@ -726,12 +726,12 @@ export default function FlightApp() {
                   </p>
                 )}
               </form>
-            </MdCard>
+            </AwcCard>
             {legIndex === 1 && choices[0] && (
               <div className="selection-notice" role="status">
                 <Icon name="check_circle" />
                 <span>Outbound selected. Choose your flight home.</span>
-                <MdButton
+                <AwcButton
                   variant="text"
                   onMdClick={() => {
                     setLegIndex(0);
@@ -739,7 +739,7 @@ export default function FlightApp() {
                   }}
                 >
                   Change outbound
-                </MdButton>
+                </AwcButton>
               </div>
             )}
             <section aria-labelledby="results-title">
@@ -762,50 +762,50 @@ export default function FlightApp() {
               </div>
               <div className="results-toolbar">
                 <label className="check-label">
-                  <MdCheckbox
+                  <AwcCheckbox
                     checked={direct}
                     onMdChange={(e) => setDirect(e.detail.checked)}
                   />
                   Nonstop only
                 </label>
-                <MdSegmentedButtonSet
+                <AwcSegmentedButtonSet
                   className="desktop-control"
                   aria-label="Sort flights"
                   onMdChange={(e) => {
                     if (e.detail[0]) setSort(e.detail[0]);
                   }}
                 >
-                  <MdSegmentedButton
+                  <AwcSegmentedButton
                     value="best"
                     label="Recommended"
                     selected={sort === 'best'}
                   />
-                  <MdSegmentedButton
+                  <AwcSegmentedButton
                     value="price"
                     label="Lowest price"
                     selected={sort === 'price'}
                   />
-                  <MdSegmentedButton
+                  <AwcSegmentedButton
                     value="duration"
                     label="Shortest"
                     selected={sort === 'duration'}
                   />
-                </MdSegmentedButtonSet>
-                <MdSelect
+                </AwcSegmentedButtonSet>
+                <AwcSelect
                   className="mobile-control"
                   name="sort"
                   label="Sort flights"
                   value={sort}
                   onMdChange={(e) => setSort(e.detail)}
                 >
-                  <MdSelectOption value="best" label="Recommended" />
-                  <MdSelectOption value="price" label="Lowest price" />
-                  <MdSelectOption value="duration" label="Shortest flight" />
-                </MdSelect>
+                  <AwcSelectOption value="best" label="Recommended" />
+                  <AwcSelectOption value="price" label="Lowest price" />
+                  <AwcSelectOption value="duration" label="Shortest flight" />
+                </AwcSelect>
               </div>
               <div className="flight-list">
                 {flights.length === 0 && (
-                  <MdCard variant="outlined" fullWidth>
+                  <AwcCard variant="outlined" fullWidth>
                     <div className="empty-state">
                       <Icon name="flight_takeoff" />
                       <h3>No flights match this search</h3>
@@ -813,17 +813,17 @@ export default function FlightApp() {
                         Try another date or include connecting flights.
                         Departures within the next hour are unavailable.
                       </p>
-                      <MdButton
+                      <AwcButton
                         variant="outlined"
                         onMdClick={() => setDirect(false)}
                       >
                         Show all stops
-                      </MdButton>
+                      </AwcButton>
                     </div>
-                  </MdCard>
+                  </AwcCard>
                 )}
                 {flights.map((flight, i) => (
-                  <MdCard
+                  <AwcCard
                     className="flight-wrap"
                     variant="outlined"
                     fullWidth
@@ -863,7 +863,7 @@ export default function FlightApp() {
                             · one way
                           </small>
                         </div>
-                        <MdButton
+                        <AwcButton
                           variant={
                             candidate === flight.id ? 'tonal' : 'outlined'
                           }
@@ -883,7 +883,7 @@ export default function FlightApp() {
                           {candidate === flight.id
                             ? 'Close fares'
                             : 'Select flight'}
-                        </MdButton>
+                        </AwcButton>
                       </div>
                     </article>
                     {candidate === flight.id && (
@@ -892,7 +892,7 @@ export default function FlightApp() {
                         className="fare-picker"
                         aria-label={`Fares for ${flight.number}`}
                       >
-                        <MdDivider />
+                        <AwcDivider />
                         <div className="panel-title">
                           <h3>Choose your fare</h3>
                           <span className="muted">
@@ -902,7 +902,7 @@ export default function FlightApp() {
                         </div>
                         <div className="fare-grid">
                           {fares.map((fare) => (
-                            <MdCard
+                            <AwcCard
                               variant={
                                 fare.id === 'comfort' ? 'filled' : 'outlined'
                               }
@@ -932,7 +932,7 @@ export default function FlightApp() {
                                   </li>
                                 ))}
                               </ul>
-                              <MdButton
+                              <AwcButton
                                 fullWidth
                                 variant={
                                   fare.id === 'comfort' ? 'filled' : 'outlined'
@@ -940,8 +940,8 @@ export default function FlightApp() {
                                 onMdClick={() => chooseFlight(flight, fare.id)}
                               >
                                 Choose {fare.name}
-                              </MdButton>
-                            </MdCard>
+                              </AwcButton>
+                            </AwcCard>
                           ))}
                         </div>
                         <p className="muted">
@@ -950,7 +950,7 @@ export default function FlightApp() {
                         </p>
                       </section>
                     )}
-                  </MdCard>
+                  </AwcCard>
                 ))}
               </div>
             </section>
@@ -959,7 +959,7 @@ export default function FlightApp() {
             <>
               <Progress screen={screen} />
               <div className="checkout-heading">
-                <MdButton
+                <AwcButton
                   variant="text"
                   icon="arrow_back"
                   onMdClick={() =>
@@ -969,7 +969,7 @@ export default function FlightApp() {
                   }
                 >
                   Back
-                </MdButton>
+                </AwcButton>
                 <h1 ref={heading} tabIndex={-1}>
                   {screen === 'details'
                     ? 'Who’s flying?'
@@ -988,7 +988,7 @@ export default function FlightApp() {
               <div className="checkout-layout">
                 <div className="checkout-main">
                   {screen === 'details' && (
-                    <MdCard variant="outlined" fullWidth>
+                    <AwcCard variant="outlined" fullWidth>
                       <form
                         className="form-panel"
                         onSubmit={(e) => {
@@ -1008,7 +1008,7 @@ export default function FlightApp() {
                       >
                         <div className="panel-title">
                           <h2>Traveler details</h2>
-                          <MdButton
+                          <AwcButton
                             variant="text"
                             icon="science"
                             onMdClick={() => {
@@ -1034,7 +1034,7 @@ export default function FlightApp() {
                             }}
                           >
                             Use demo details
-                          </MdButton>
+                          </AwcButton>
                         </div>
                         {passengers.map((person, i) => (
                           <fieldset className="passenger-form" key={i}>
@@ -1045,7 +1045,7 @@ export default function FlightApp() {
                               )}
                             </legend>
                             <div className="form-grid">
-                              <MdTextField
+                              <AwcTextField
                                 variant="outlined"
                                 reserveSupportingSpace
                                 label="First name"
@@ -1058,7 +1058,7 @@ export default function FlightApp() {
                                   updatePassenger(i, 'firstName', e.detail)
                                 }
                               />
-                              <MdTextField
+                              <AwcTextField
                                 variant="outlined"
                                 reserveSupportingSpace
                                 label="Last name"
@@ -1074,14 +1074,14 @@ export default function FlightApp() {
                             </div>
                           </fieldset>
                         ))}
-                        <MdDivider />
+                        <AwcDivider />
                         <section className="contact-section">
                           <h3>Booking contact</h3>
                           <p className="muted">
                             Saved on your itinerary. The demo does not send
                             email.
                           </p>
-                          <MdTextField
+                          <AwcTextField
                             variant="outlined"
                             reserveSupportingSpace
                             label="Email address"
@@ -1107,20 +1107,20 @@ export default function FlightApp() {
                             <Icon name="verified_user" />
                             Saved with your demo booking
                           </span>
-                          <MdButton
+                          <AwcButton
                             type="submit"
                             size="md"
                             trailingIcon="arrow_forward"
                           >
                             Continue to seats
-                          </MdButton>
+                          </AwcButton>
                         </div>
                       </form>
-                    </MdCard>
+                    </AwcCard>
                   )}
                   {screen === 'seats' && (
                     <>
-                      <MdCard
+                      <AwcCard
                         variant="outlined"
                         fullWidth
                         className="seating-card"
@@ -1135,7 +1135,7 @@ export default function FlightApp() {
                         <div className="seat-controls">
                           {quote.legs.length === 2 ? (
                             <>
-                              <MdSegmentedButtonSet
+                              <AwcSegmentedButtonSet
                                 className="desktop-control"
                                 key={quote.legs
                                   .map((l) => l.flight.id)
@@ -1146,32 +1146,32 @@ export default function FlightApp() {
                                     setSeatLeg(Number(e.detail[0]));
                                 }}
                               >
-                                <MdSegmentedButton
+                                <AwcSegmentedButton
                                   value="0"
                                   label="Outbound"
                                   selected={seatLeg === 0}
                                 />
-                                <MdSegmentedButton
+                                <AwcSegmentedButton
                                   value="1"
                                   label="Return"
                                   selected={seatLeg === 1}
                                 />
-                              </MdSegmentedButtonSet>
-                              <MdSelect
+                              </AwcSegmentedButtonSet>
+                              <AwcSelect
                                 className="mobile-control"
                                 name="seatLeg"
                                 label="Flight"
                                 value={String(seatLeg)}
                                 onMdChange={(e) => setSeatLeg(Number(e.detail))}
                               >
-                                <MdSelectOption value="0" label="Outbound" />
-                                <MdSelectOption value="1" label="Return" />
-                              </MdSelect>
+                                <AwcSelectOption value="0" label="Outbound" />
+                                <AwcSelectOption value="1" label="Return" />
+                              </AwcSelect>
                             </>
                           ) : (
                             <span className="muted">Outbound flight</span>
                           )}
-                          <MdSelect
+                          <AwcSelect
                             name="seatTraveler"
                             label="Traveler"
                             variant="outlined"
@@ -1182,13 +1182,13 @@ export default function FlightApp() {
                             }
                           >
                             {passengers.map((p, i) => (
-                              <MdSelectOption
+                              <AwcSelectOption
                                 key={i}
                                 value={String(i)}
                                 label={`${i + 1}. ${p.firstName} ${p.lastName}`}
                               />
                             ))}
-                          </MdSelect>
+                          </AwcSelect>
                         </div>
                         <div className="seat-layout">
                           <div
@@ -1226,7 +1226,7 @@ export default function FlightApp() {
                                     selected = usedBy === seatTraveler,
                                     other = usedBy !== -1 && !selected;
                                   return (
-                                    <MdButton
+                                    <AwcButton
                                       key={seat}
                                       className="seat"
                                       size="xs"
@@ -1247,7 +1247,7 @@ export default function FlightApp() {
                                       }}
                                     >
                                       {unavailable ? '—' : seat}
-                                    </MdButton>
+                                    </AwcButton>
                                   );
                                 })}
                               </div>
@@ -1266,14 +1266,14 @@ export default function FlightApp() {
                                 ? `${money(seatPrice(quote.legs[seatLeg].fare, choices[seatLeg].seats[seatTraveler]))} for this seat`
                                 : 'We’ll assign a seat at check-in if you skip selection.'}
                             </p>
-                            <MdDivider />
+                            <AwcDivider />
                             <p className="muted">
                               Rows 1–2 have extra legroom. Unavailable seats are
                               disabled.
                             </p>
-                            <MdList label="Seats for this flight">
+                            <AwcList label="Seats for this flight">
                               {passengers.map((p, i) => (
-                                <MdListItem
+                                <AwcListItem
                                   key={i}
                                   headline={p.firstName}
                                   supportingText={`Traveler ${i + 1}`}
@@ -1282,14 +1282,14 @@ export default function FlightApp() {
                                   }
                                 />
                               ))}
-                            </MdList>
+                            </AwcList>
                             <p role="status" className="seat-notice">
                               {notice}
                             </p>
                           </div>
                         </div>
-                      </MdCard>
-                      <MdCard variant="outlined" fullWidth>
+                      </AwcCard>
+                      <AwcCard variant="outlined" fullWidth>
                         <h2 className="icon-text">
                           <Icon name="luggage" />
                           Baggage
@@ -1300,7 +1300,7 @@ export default function FlightApp() {
                         </p>
                         {quote.legs.some((l) => l.fare === 'light') ? (
                           <label className="bag-choice">
-                            <MdCheckbox
+                            <AwcCheckbox
                               name="extraBag"
                               checked={extraBag}
                               onMdChange={(e) => {
@@ -1331,9 +1331,9 @@ export default function FlightApp() {
                             included on every flight.
                           </p>
                         )}
-                      </MdCard>
+                      </AwcCard>
                       <div className="next-row">
-                        <MdButton
+                        <AwcButton
                           variant="text"
                           onMdClick={() => {
                             setChoices((c) =>
@@ -1348,29 +1348,29 @@ export default function FlightApp() {
                           }}
                         >
                           Skip seat selection
-                        </MdButton>
-                        <MdButton
+                        </AwcButton>
+                        <AwcButton
                           size="md"
                           trailingIcon="arrow_forward"
                           onMdClick={() => setScreen('review')}
                         >
                           Review booking
-                        </MdButton>
+                        </AwcButton>
                       </div>
                     </>
                   )}
                   {screen === 'review' && (
                     <>
-                      <MdCard variant="outlined" fullWidth>
+                      <AwcCard variant="outlined" fullWidth>
                         <div className="panel-title">
                           <h2>Your flights</h2>
-                          <MdButton variant="text" onMdClick={goBackToFlights}>
+                          <AwcButton variant="text" onMdClick={goBackToFlights}>
                             Edit flights
-                          </MdButton>
+                          </AwcButton>
                         </div>
                         {quote.legs.map((leg, i) => (
                           <div className="review-flight" key={leg.flight.id}>
-                            {i > 0 && <MdDivider />}
+                            {i > 0 && <AwcDivider />}
                             <div className="panel-title">
                               <span className="eyebrow">
                                 {i ? 'RETURN' : 'OUTBOUND'} ·{' '}
@@ -1392,20 +1392,20 @@ export default function FlightApp() {
                             </p>
                           </div>
                         ))}
-                      </MdCard>
-                      <MdCard variant="outlined" fullWidth>
+                      </AwcCard>
+                      <AwcCard variant="outlined" fullWidth>
                         <div className="panel-title">
                           <h2>Travelers & contact</h2>
-                          <MdButton
+                          <AwcButton
                             variant="text"
                             onMdClick={() => setScreen('details')}
                           >
                             Edit travelers
-                          </MdButton>
+                          </AwcButton>
                         </div>
-                        <MdList label="Travelers">
+                        <AwcList label="Travelers">
                           {passengers.map((p, i) => (
-                            <MdListItem
+                            <AwcListItem
                               key={i}
                               leadingIcon="person"
                               headline={`${p.firstName} ${p.lastName}`}
@@ -1417,14 +1417,14 @@ export default function FlightApp() {
                                 .join(' · ')}
                             />
                           ))}
-                        </MdList>
-                        <MdDivider />
+                        </AwcList>
+                        <AwcDivider />
                         <p className="icon-text contact-email">
                           <Icon name="mail" />
                           {email}
                         </p>
-                      </MdCard>
-                      <MdCard variant="outlined" fullWidth>
+                      </AwcCard>
+                      <AwcCard variant="outlined" fullWidth>
                         <form
                           className="form-panel"
                           onSubmit={(e) => {
@@ -1433,22 +1433,22 @@ export default function FlightApp() {
                           }}
                         >
                           <h2>Payment</h2>
-                          <MdList label="Payment method">
-                            <MdListItem
+                          <AwcList label="Payment method">
+                            <AwcListItem
                               leadingIcon="credit_card"
                               headline="Demo card ···· 4242"
                               supportingText="No payment details needed"
                               trailingIcon="check_circle"
                             />
-                          </MdList>
+                          </AwcList>
                           <p className="icon-text demo-explanation">
                             <Icon name="info" />
                             This saves a simulated booking in this tab. No money is charged
                             and no airline ticket is issued.
                           </p>
-                          <MdDivider />
+                          <AwcDivider />
                           <label className="check-label accept-booking">
-                            <MdCheckbox
+                            <AwcCheckbox
                               name="accepted"
                               required
                               checked={accepted}
@@ -1468,7 +1468,7 @@ export default function FlightApp() {
                             <span>Total · EUR</span>
                             <strong>{money(quote.total)}</strong>
                           </div>
-                          <MdButton
+                          <AwcButton
                             type="submit"
                             fullWidth
                             size="md"
@@ -1476,9 +1476,9 @@ export default function FlightApp() {
                             icon="lock"
                           >
                             Confirm booking
-                          </MdButton>
+                          </AwcButton>
                         </form>
-                      </MdCard>
+                      </AwcCard>
                     </>
                   )}
                 </div>
@@ -1487,16 +1487,16 @@ export default function FlightApp() {
             </>
           )}
           {['details', 'seats', 'review'].includes(screen) && !quote && (
-            <MdCard variant="outlined" fullWidth>
+            <AwcCard variant="outlined" fullWidth>
               <div className="empty-state">
                 <Icon name="update" />
                 <h1>Your flight selection needs updating</h1>
                 <p>Please choose your flights again to continue.</p>
-                <MdButton onMdClick={() => startSearch(initialSearch())}>
+                <AwcButton onMdClick={() => startSearch(initialSearch())}>
                   Search flights
-                </MdButton>
+                </AwcButton>
               </div>
-            </MdCard>
+            </AwcCard>
           )}
           {screen === 'confirmed' && booking && (
             <div className="confirmation">
@@ -1519,7 +1519,7 @@ export default function FlightApp() {
                     : 'Find your demo itinerary in My trips in this tab. It stays in this tab’s browser session.'}
                 </p>
               </div>
-              <MdCard variant="outlined" fullWidth className="ticket-card">
+              <AwcCard variant="outlined" fullWidth className="ticket-card">
                 <div className="ticket-top">
                   <span className="wordmark">
                     <Icon name="flight" />
@@ -1530,7 +1530,7 @@ export default function FlightApp() {
                     <strong>{booking.reference}</strong>
                   </div>
                 </div>
-                <MdDivider />
+                <AwcDivider />
                 <div className="ticket-route">
                   <div>
                     <span>{airport(booking.search.from)?.city}</span>
@@ -1571,7 +1571,7 @@ export default function FlightApp() {
                     <dd>{money(booking.quote.total)}</dd>
                   </div>
                 </dl>
-                <MdDivider />
+                <AwcDivider />
                 <div className="ticket-details">
                   {booking.quote.legs.map((leg, i) => (
                     <div key={leg.flight.id}>
@@ -1590,7 +1590,7 @@ export default function FlightApp() {
                     </div>
                   ))}
                 </div>
-                <MdDivider />
+                <AwcDivider />
                 <div className="ticket-bottom">
                   <span className="icon-text contact-email">
                     <Icon name="mail" />
@@ -1607,21 +1607,21 @@ export default function FlightApp() {
                     {booking.status === 'cancelled' ? 'Cancelled' : 'Confirmed'}
                   </span>
                 </div>
-              </MdCard>
+              </AwcCard>
               <p className="confirmation-note muted">
                 Demo itinerary — not valid for travel. No email has been sent.
               </p>
               <div className="confirmation-actions">
-                <MdButton
+                <AwcButton
                   variant="outlined"
                   icon="print"
                   onMdClick={() => window.print()}
                 >
                   Print itinerary
-                </MdButton>
-                <MdButton onMdClick={() => navigate('trips')}>
+                </AwcButton>
+                <AwcButton onMdClick={() => navigate('trips')}>
                   View my trips
-                </MdButton>
+                </AwcButton>
               </div>
             </div>
           )}
@@ -1641,7 +1641,7 @@ export default function FlightApp() {
                   </h1>
                   <p className="muted">Saved in this tab only. Your demo bookings stay in this tab’s browser session.</p>
                 </div>
-                <MdButton
+                <AwcButton
                   variant="outlined"
                   icon="add"
                   onMdClick={() => {
@@ -1650,7 +1650,7 @@ export default function FlightApp() {
                   }}
                 >
                   Book a flight
-                </MdButton>
+                </AwcButton>
               </div>
               {cancelError && !cancelId && (
                 <p className="error" role="alert">
@@ -1659,39 +1659,39 @@ export default function FlightApp() {
               )}
               {tripsLoading ? (
                 <div className="empty-state">
-                  <MdLoadingIndicator label="Loading your trips" />
+                  <AwcLoadingIndicator label="Loading your trips" />
                   <p>Loading your trips…</p>
                 </div>
               ) : tripsError ? (
-                <MdCard variant="outlined" fullWidth>
+                <AwcCard variant="outlined" fullWidth>
                   <div className="empty-state" role="alert">
                     <Icon name="error" />
                     <h2>{tripsError}</h2>
-                    <MdButton onMdClick={() => void loadTrips()}>
+                    <AwcButton onMdClick={() => void loadTrips()}>
                       Try again
-                    </MdButton>
+                    </AwcButton>
                   </div>
-                </MdCard>
+                </AwcCard>
               ) : trips.length === 0 ? (
-                <MdCard variant="outlined" fullWidth>
+                <AwcCard variant="outlined" fullWidth>
                   <div className="empty-state">
                     <Icon name="confirmation_number" />
                     <h2>No trips yet</h2>
                     <p>Your confirmed demo bookings will appear here.</p>
-                    <MdButton onMdClick={() => navigate('search')}>
+                    <AwcButton onMdClick={() => navigate('search')}>
                       Find a flight
-                    </MdButton>
+                    </AwcButton>
                   </div>
-                </MdCard>
+                </AwcCard>
               ) : (
-                <MdCard
+                <AwcCard
                   variant="outlined"
                   fullWidth
                   className="saved-trips-card"
                 >
-                  <MdList label="Saved bookings" interactionMode="multi-action">
+                  <AwcList label="Saved bookings" interactionMode="multi-action">
                     {trips.map((trip) => (
-                      <MdListItem
+                      <AwcListItem
                         key={trip.id}
                         leadingIcon={
                           trip.status === 'cancelled'
@@ -1703,8 +1703,8 @@ export default function FlightApp() {
                         supportingText={`${dayLabel(trip.search.depart)}${trip.search.trip === 'roundtrip' ? ` — ${dayLabel(trip.search.returnDate)}` : ''} · ${trip.search.travelers} adult${trip.search.travelers === 1 ? '' : 's'} · ${money(trip.quote.total)}`}
                       >
                         <div slot="trailing" className="saved-trip-actions">
-                          <MdTooltip text="View itinerary">
-                            <MdIconButton
+                          <AwcTooltip text="View itinerary">
+                            <AwcIconButton
                               icon="confirmation_number"
                               aria-label={`View itinerary ${trip.reference}`}
                               onMdClick={() => {
@@ -1712,10 +1712,10 @@ export default function FlightApp() {
                                 setScreen('confirmed');
                               }}
                             />
-                          </MdTooltip>
+                          </AwcTooltip>
                           {trip.status === 'confirmed' && (
-                            <MdTooltip text="Cancel booking">
-                              <MdIconButton
+                            <AwcTooltip text="Cancel booking">
+                              <AwcIconButton
                                 icon="cancel"
                                 disabled={busy}
                                 aria-label={`Cancel booking ${trip.reference}`}
@@ -1724,13 +1724,13 @@ export default function FlightApp() {
                                   setCancelId(trip.id);
                                 }}
                               />
-                            </MdTooltip>
+                            </AwcTooltip>
                           )}
                         </div>
-                      </MdListItem>
+                      </AwcListItem>
                     ))}
-                  </MdList>
-                </MdCard>
+                  </AwcList>
+                </AwcCard>
               )}
             </>
           )}
@@ -1744,7 +1744,7 @@ export default function FlightApp() {
           <span>Made with awc-ui</span>
         </footer>
       </main>
-      <MdDialog
+      <AwcDialog
         open={cancelId !== null}
         headline="Cancel this booking?"
         scrimDismissible={false}
@@ -1761,14 +1761,14 @@ export default function FlightApp() {
             {cancelError}
           </p>
         )}
-        <MdButton
+        <AwcButton
           slot="actions"
           variant="text"
           onMdClick={() => setCancelId(null)}
         >
           Keep booking
-        </MdButton>
-        <MdButton
+        </AwcButton>
+        <AwcButton
           slot="actions"
           loading={busy}
           onMdClick={() => {
@@ -1776,8 +1776,8 @@ export default function FlightApp() {
           }}
         >
           Cancel booking
-        </MdButton>
-      </MdDialog>
+        </AwcButton>
+      </AwcDialog>
     </div>
   );
 }

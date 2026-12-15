@@ -352,7 +352,7 @@ logs `dataIndex` and `value` — open your console to watch the payloads arrive.
     console.log(e.detail.dataIndex, e.detail.value);
   });
 </script>`}
-  react={`import { MdSparkline } from '@awc-ui/react';
+  react={`import { AwcSparkline } from '@awc-ui/react';
 
 const data = [3, 5, 4, 8, 6, 9, 7];
 const labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -360,7 +360,7 @@ const valueFormatter = (v: number | null) => new Intl.NumberFormat('en-US').form
 
 export function Trend() {
   return (
-    <MdSparkline
+    <AwcSparkline
       data={data}
       labels={labels}
       valueFormatter={valueFormatter}

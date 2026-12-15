@@ -294,8 +294,8 @@ actions with Undo. The demo below runs a whole job queue through those rules.
   `}
   react={`import { useEffect, useRef, useState } from 'react';
 import {
-  MdButton, MdDialog, MdIconButton, MdList, MdListItem, MdLoadingIndicator,
-  MdProgressIndicator, MdSkeleton, MdSnackbar, MdStatusDot,
+  AwcButton, AwcDialog, AwcIconButton, AwcList, AwcListItem, AwcLoadingIndicator,
+  AwcProgressIndicator, AwcSkeleton, AwcSnackbar, AwcStatusDot,
 } from '@awc-ui/react';
 
 const ROLLUP_DOT = { running: ['online', 'Running'], done: ['online', 'Finished'], cancelled: ['offline', 'Cancelled'] };
@@ -375,53 +375,53 @@ export default function ExportJobs() {
   if (loading) return ( // ONE live region, every skeleton inside it silent
     <div role="status" aria-label="Loading export jobs" style={{ display: 'grid', gap: 18 }}>
       <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
-        <MdSkeleton variant="circular" width="12px" height="12px" announce={false} />
-        <div style={{ flex: 1 }}><MdSkeleton variant="text" lines={2} fullWidth announce={false} /></div>
+        <AwcSkeleton variant="circular" width="12px" height="12px" announce={false} />
+        <div style={{ flex: 1 }}><AwcSkeleton variant="text" lines={2} fullWidth announce={false} /></div>
       </div>
     </div>
   );
 
   return (
     <>
-      <MdList label="Export jobs" interactionMode="multi-action">
-        <MdListItem headline="Usage rollup - July">
-          <span slot="leading"><MdStatusDot state={ROLLUP_DOT[rollup.state][0]} live={rollup.state === 'running'}
+      <AwcList label="Export jobs" interactionMode="multi-action">
+        <AwcListItem headline="Usage rollup - July">
+          <span slot="leading"><AwcStatusDot state={ROLLUP_DOT[rollup.state][0]} live={rollup.state === 'running'}
                                             label={ROLLUP_DOT[rollup.state][1]} /></span>
           <span slot="supporting-text">
             <span>{rollupText}</span>
             {rollup.state !== 'cancelled' &&
-              <MdProgressIndicator value={rollup.value} max={100} complete={rollup.state === 'done'}
+              <AwcProgressIndicator value={rollup.value} max={100} complete={rollup.state === 'done'}
                                    label="Usage rollup progress" />}
           </span>
           {rollup.state === 'running' &&
-            <MdIconButton slot="trailing" icon="close" size="xs" aria-label="Cancel the usage rollup export"
+            <AwcIconButton slot="trailing" icon="close" size="xs" aria-label="Cancel the usage rollup export"
                           onMdClick={() => setConfirming(true)} />}
-        </MdListItem>
-        <MdListItem headline="Invoice PDF batch (412 files)">
-          <span slot="leading"><MdStatusDot state={invoices === 'queued' ? 'neutral' : 'online'}
+        </AwcListItem>
+        <AwcListItem headline="Invoice PDF batch (412 files)">
+          <span slot="leading"><AwcStatusDot state={invoices === 'queued' ? 'neutral' : 'online'}
                                             live={invoices === 'running'} label={invoices === 'queued' ? 'Queued' : 'Running'} /></span>
           <span slot="supporting-text">{invoices === 'queued' ? 'Queued behind 1 job - no worker assigned yet' : 'Rendering invoice 18 of 412...'}</span>
-          {invoices === 'queued' && <MdLoadingIndicator slot="trailing" label="Waiting for a worker" />}
-        </MdListItem>
-        <MdListItem headline="Webhook redelivery - order.created">
-          <span slot="leading"><MdStatusDot state={HOOK_DOT[hook.state][0]} live={hook.state === 'retrying'}
+          {invoices === 'queued' && <AwcLoadingIndicator slot="trailing" label="Waiting for a worker" />}
+        </AwcListItem>
+        <AwcListItem headline="Webhook redelivery - order.created">
+          <span slot="leading"><AwcStatusDot state={HOOK_DOT[hook.state][0]} live={hook.state === 'retrying'}
                                             label={HOOK_DOT[hook.state][1]} /></span>
           <span slot="supporting-text">{hookText}</span>
           {hook.state !== 'delivered' &&
-            <MdIconButton slot="trailing" icon="refresh" variant="tonal" size="xs" disabled={hook.state === 'retrying'}
+            <AwcIconButton slot="trailing" icon="refresh" variant="tonal" size="xs" disabled={hook.state === 'retrying'}
                           aria-label="Retry webhook redelivery" onMdClick={() => runRetry(hook.attempt)} />}
-        </MdListItem>
-      </MdList>
+        </AwcListItem>
+      </AwcList>
 
-      <MdSnackbar ref={bar} onMdAction={() => bar.current.hide('action')}
+      <AwcSnackbar ref={bar} onMdAction={() => bar.current.hide('action')}
                   onMdClose={(e) => { const cb = pendingClose.current; pendingClose.current = null; if (cb) cb(e.detail.reason); }} />
 
-      <MdDialog open={confirming} headline="Cancel this export?" icon="warning" scrimDismissible={false}
+      <AwcDialog open={confirming} headline="Cancel this export?" icon="warning" scrimDismissible={false}
                 onMdCancel={() => setConfirming(false)}>
         <p>"Usage rollup - July" is still running. Cancelling discards the partial file.</p>
-        <MdButton slot="actions" variant="text" onMdClick={() => setConfirming(false)}>Keep running</MdButton>
-        <MdButton slot="actions" variant="filled" onMdClick={confirmCancel}>Cancel export</MdButton>
-      </MdDialog>
+        <AwcButton slot="actions" variant="text" onMdClick={() => setConfirming(false)}>Keep running</AwcButton>
+        <AwcButton slot="actions" variant="filled" onMdClick={confirmCancel}>Cancel export</AwcButton>
+      </AwcDialog>
     </>
   );
 }`}
@@ -580,8 +580,8 @@ export class ExportJobsComponent {
   vue={`<script setup lang="ts">
 import { computed, nextTick, onMounted, reactive, ref } from 'vue';
 import {
-  MdButton, MdDialog, MdIconButton, MdList, MdListItem, MdLoadingIndicator,
-  MdProgressIndicator, MdSkeleton, MdSnackbar, MdStatusDot,
+  AwcButton, AwcDialog, AwcIconButton, AwcList, AwcListItem, AwcLoadingIndicator,
+  AwcProgressIndicator, AwcSkeleton, AwcSnackbar, AwcStatusDot,
 } from '@awc-ui/vue';
 
 const loading = ref(true);
@@ -661,52 +661,52 @@ const hookText = computed(() => hook.state === 'retrying' ? 'Attempt ' + hook.at
 <template>
   <!-- ONE live region, every skeleton inside it silent -->
   <div v-if="loading" role="status" aria-label="Loading export jobs">
-    <MdSkeleton variant="circular" width="12px" height="12px" :announce="false" />
-    <MdSkeleton variant="text" :lines="2" :fullWidth="true" :announce="false" />
+    <AwcSkeleton variant="circular" width="12px" height="12px" :announce="false" />
+    <AwcSkeleton variant="text" :lines="2" :fullWidth="true" :announce="false" />
   </div>
-  <MdList v-else label="Export jobs" interactionMode="multi-action">
-    <MdListItem headline="Usage rollup - July">
+  <AwcList v-else label="Export jobs" interactionMode="multi-action">
+    <AwcListItem headline="Usage rollup - July">
       <span slot="leading">
-        <MdStatusDot :state="rollup.state === 'cancelled' ? 'offline' : 'online'" :live="rollup.state === 'running'"
+        <AwcStatusDot :state="rollup.state === 'cancelled' ? 'offline' : 'online'" :live="rollup.state === 'running'"
                      :label="rollup.state === 'running' ? 'Running' : rollup.state === 'done' ? 'Finished' : 'Cancelled'" />
       </span>
       <span slot="supporting-text">
         <span>{{ rollupText }}</span>
-        <MdProgressIndicator v-if="rollup.state !== 'cancelled'" :value="rollup.value" :max="100"
+        <AwcProgressIndicator v-if="rollup.state !== 'cancelled'" :value="rollup.value" :max="100"
                              :complete="rollup.state === 'done'" label="Usage rollup progress" />
       </span>
-      <MdIconButton v-if="rollup.state === 'running'" slot="trailing" icon="close" size="xs"
+      <AwcIconButton v-if="rollup.state === 'running'" slot="trailing" icon="close" size="xs"
                     aria-label="Cancel the usage rollup export" @md-click="confirming = true" />
-    </MdListItem>
-    <MdListItem headline="Invoice PDF batch (412 files)">
+    </AwcListItem>
+    <AwcListItem headline="Invoice PDF batch (412 files)">
       <span slot="leading">
-        <MdStatusDot :state="invoices === 'queued' ? 'neutral' : 'online'" :live="invoices === 'running'"
+        <AwcStatusDot :state="invoices === 'queued' ? 'neutral' : 'online'" :live="invoices === 'running'"
                      :label="invoices === 'queued' ? 'Queued' : 'Running'" />
       </span>
       <span slot="supporting-text">{{ invoices === 'queued' ? 'Queued behind 1 job - no worker assigned yet' : 'Rendering invoice 18 of 412...' }}</span>
-      <MdLoadingIndicator v-if="invoices === 'queued'" slot="trailing" label="Waiting for a worker" />
-    </MdListItem>
-    <MdListItem headline="Webhook redelivery - order.created">
+      <AwcLoadingIndicator v-if="invoices === 'queued'" slot="trailing" label="Waiting for a worker" />
+    </AwcListItem>
+    <AwcListItem headline="Webhook redelivery - order.created">
       <span slot="leading">
-        <MdStatusDot :state="hook.state === 'failed' ? 'busy' : 'online'" :live="hook.state === 'retrying'"
+        <AwcStatusDot :state="hook.state === 'failed' ? 'busy' : 'online'" :live="hook.state === 'retrying'"
                      :label="hook.state === 'failed' ? 'Failed' : hook.state === 'retrying' ? 'Retrying' : 'Delivered'" />
       </span>
       <span slot="supporting-text">{{ hookText }}</span>
-      <MdIconButton v-if="hook.state !== 'delivered'" slot="trailing" icon="refresh" variant="tonal" size="xs"
+      <AwcIconButton v-if="hook.state !== 'delivered'" slot="trailing" icon="refresh" variant="tonal" size="xs"
                     :disabled="hook.state === 'retrying'" aria-label="Retry webhook redelivery" @md-click="runRetry(hook.attempt)" />
-    </MdListItem>
-  </MdList>
+    </AwcListItem>
+  </AwcList>
 
-  <MdSnackbar ref="bar" :message="snack.message" :action="snack.action" :politeness="snack.politeness"
+  <AwcSnackbar ref="bar" :message="snack.message" :action="snack.action" :politeness="snack.politeness"
               :autoHide="snack.autoHide" :closeable="snack.closeable" :autoHideDuration="snack.duration"
               @md-action="bar.$el.hide('action')" @md-close="onBarClose" />
 
-  <MdDialog :open="confirming" headline="Cancel this export?" icon="warning" :scrimDismissible="false"
+  <AwcDialog :open="confirming" headline="Cancel this export?" icon="warning" :scrimDismissible="false"
             @md-cancel="confirming = false">
     <p>"Usage rollup - July" is still running. Cancelling discards the partial file.</p>
-    <MdButton slot="actions" variant="text" @md-click="confirming = false">Keep running</MdButton>
-    <MdButton slot="actions" variant="filled" @md-click="confirmCancel">Cancel export</MdButton>
-  </MdDialog>
+    <AwcButton slot="actions" variant="text" @md-click="confirming = false">Keep running</AwcButton>
+    <AwcButton slot="actions" variant="filled" @md-click="confirmCancel">Cancel export</AwcButton>
+  </AwcDialog>
 </template>`}
   svelte={`<script>
   // Register the awc-* elements once on the client. In SvelteKit, guard it:
@@ -915,7 +915,7 @@ There are no display timers or simulated delays.
 
 ```tsx
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
-import { MdButton, MdDialog, MdTextField, useOverlay } from '@awc-ui/react';
+import { AwcButton, AwcDialog, AwcTextField, useOverlay } from '@awc-ui/react';
 
 interface ProfileDialogProps {
   saveProfile(data: FormData, options: { signal: AbortSignal }): Promise<unknown>;
@@ -964,10 +964,10 @@ export function ProfileDialog({ saveProfile, onClosed }: ProfileDialogProps) {
   }
 
   return (
-    <MdDialog ref={dialog} headline="Edit profile" divider {...overlay}>
+    <AwcDialog ref={dialog} headline="Edit profile" divider {...overlay}>
       <form id={formId} ref={form} noValidate onSubmit={submit}>
         <div ref={(element) => { if (element) element.inert = busy; }}>
-          <MdTextField ref={name} name="displayName" label="Display name"
+          <AwcTextField ref={name} name="displayName" label="Display name"
             required autocomplete="name" reserveSupportingSpace />
         </div>
         <p role="status" aria-atomic="true"
@@ -975,13 +975,13 @@ export function ProfileDialog({ saveProfile, onClosed }: ProfileDialogProps) {
           {message}
         </p>
       </form>
-      <MdButton slot="actions" type="button" variant="text"
-        onMdClick={() => dialog.current?.close()}>Close</MdButton>
-      <MdButton slot="actions" type="submit" loading={busy}
+      <AwcButton slot="actions" type="button" variant="text"
+        onMdClick={() => dialog.current?.close()}>Close</AwcButton>
+      <AwcButton slot="actions" type="submit" loading={busy}
         ref={(button) => { button?.setAttribute('form', formId); }}>
         {busy ? 'Saving…' : failed ? 'Retry save' : 'Save'}
-      </MdButton>
-    </MdDialog>
+      </AwcButton>
+    </AwcDialog>
   );
 }
 ```

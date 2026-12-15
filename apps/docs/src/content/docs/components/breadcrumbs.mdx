@@ -407,7 +407,7 @@ opens a new tab, because the listener bails out before `preventDefault()`.
     console.log(e.detail.expanded, e.detail.itemCount);
   });
 </script>`}
-  react={`import { MdBreadcrumbs, MdBreadcrumbItem } from '@awc-ui/react';
+  react={`import { AwcBreadcrumbs, AwcBreadcrumbItem } from '@awc-ui/react';
 
 export function Trail() {
   // mdSelect is declared on the ITEM wrapper, mdExpand on the trail wrapper.
@@ -418,17 +418,17 @@ export function Trail() {
 
   return (
     // 5 crumbs against maxItems={4} — the trail folds, so onMdExpand fires.
-    <MdBreadcrumbs
+    <AwcBreadcrumbs
       label="Breadcrumb"
       maxItems={4}
       onMdExpand={(e) => console.log(e.detail.expanded, e.detail.itemCount)}
     >
-      <MdBreadcrumbItem href="/" icon="home" onMdSelect={onSelect}>Home</MdBreadcrumbItem>
-      <MdBreadcrumbItem href="/a" onMdSelect={onSelect}>Projects</MdBreadcrumbItem>
-      <MdBreadcrumbItem href="/a/b" onMdSelect={onSelect}>Q3 Migration</MdBreadcrumbItem>
-      <MdBreadcrumbItem href="/a/b/c" onMdSelect={onSelect}>Services</MdBreadcrumbItem>
-      <MdBreadcrumbItem current>Invoices</MdBreadcrumbItem>
-    </MdBreadcrumbs>
+      <AwcBreadcrumbItem href="/" icon="home" onMdSelect={onSelect}>Home</AwcBreadcrumbItem>
+      <AwcBreadcrumbItem href="/a" onMdSelect={onSelect}>Projects</AwcBreadcrumbItem>
+      <AwcBreadcrumbItem href="/a/b" onMdSelect={onSelect}>Q3 Migration</AwcBreadcrumbItem>
+      <AwcBreadcrumbItem href="/a/b/c" onMdSelect={onSelect}>Services</AwcBreadcrumbItem>
+      <AwcBreadcrumbItem current>Invoices</AwcBreadcrumbItem>
+    </AwcBreadcrumbs>
   );
 }`}
   angular={`import { Component } from '@angular/core';
@@ -533,14 +533,14 @@ URL to your router:
     router.push(href);
   });
 </script>`}
-  react={`import { MdBreadcrumbs, MdBreadcrumbItem } from '@awc-ui/react';
+  react={`import { AwcBreadcrumbs, AwcBreadcrumbItem } from '@awc-ui/react';
 import { useNavigate } from 'react-router-dom';
 
 export function Trail() {
   const navigate = useNavigate();
 
-  // The React wrapper declares onMdSelect on MdBreadcrumbItem (the emitter),
-  // and onMdExpand on MdBreadcrumbs — bind each on its own element.
+  // The React wrapper declares onMdSelect on AwcBreadcrumbItem (the emitter),
+  // and onMdExpand on AwcBreadcrumbs — bind each on its own element.
   const onSelect = (e: CustomEvent) => {
     const { href, originalEvent } = e.detail;
     if (originalEvent.metaKey || originalEvent.ctrlKey) return;
@@ -549,11 +549,11 @@ export function Trail() {
   };
 
   return (
-    <MdBreadcrumbs label="Breadcrumb">
-      <MdBreadcrumbItem href="/" icon="home" onMdSelect={onSelect}>Home</MdBreadcrumbItem>
-      <MdBreadcrumbItem href="/library" onMdSelect={onSelect}>Library</MdBreadcrumbItem>
-      <MdBreadcrumbItem current>Tables</MdBreadcrumbItem>
-    </MdBreadcrumbs>
+    <AwcBreadcrumbs label="Breadcrumb">
+      <AwcBreadcrumbItem href="/" icon="home" onMdSelect={onSelect}>Home</AwcBreadcrumbItem>
+      <AwcBreadcrumbItem href="/library" onMdSelect={onSelect}>Library</AwcBreadcrumbItem>
+      <AwcBreadcrumbItem current>Tables</AwcBreadcrumbItem>
+    </AwcBreadcrumbs>
   );
 }`}
   angular={`import { Component } from '@angular/core';

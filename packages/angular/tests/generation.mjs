@@ -118,6 +118,7 @@ try {
       path.endsWith("/proxies.ts"),
     )?.[1];
     assert.match(proxies, /from '\.\/ssr-inputs'/);
+    assert.match(proxies, /export class AwcTextField\b/);
     assert.match(proxies, /initializeSsrInputs\(this\)/);
     assert.match(proxies, /ssrAttributes: \{"sheetAriaLabel":"aria-label"\}/);
     assert.match(
