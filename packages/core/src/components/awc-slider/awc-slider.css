@@ -65,11 +65,14 @@
   --md-slider-inset-icon-active-color: var(--md-slider-tick-filled-color);
 
   --_value-pct: 50%;
+  --_value-fraction: 0.5;
   --_center-pct: 50%;
   --_active-start-pct: 0%;
   --_active-width-pct: 50%;
   --_start-pct: 0%;
   --_end-pct: 100%;
+  --_start-fraction: 0;
+  --_end-fraction: 1;
 
   --_center-gap: 4px;
 
@@ -547,6 +550,7 @@
 }
 
 :host(.md-slider--horizontal) .md-slider__thumb {
+  --_thumb-fraction: var(--_value-fraction);
   inset-block-start: 50%;
   transform: translateY(-50%);
   margin-inline-start: calc(-0.5 * var(--_thumb-inline));
@@ -554,10 +558,12 @@
 }
 
 :host(.md-slider--horizontal) .md-slider__thumb--start {
+  --_thumb-fraction: var(--_start-fraction);
   inset-inline-start: var(--_start-pct);
 }
 
 :host(.md-slider--horizontal) .md-slider__thumb--end {
+  --_thumb-fraction: var(--_end-fraction);
   inset-inline-start: var(--_end-pct);
 }
 
@@ -646,6 +652,27 @@
      is direction-independent (the thumb is already positioned logically). */
   left: 50%;
   transform: translateX(-50%);
+}
+
+@supports (width: 1cqi) {
+  :host(.md-slider--horizontal:is([value-indicator], [labeled])) .md-slider__rail {
+    container-type: inline-size;
+  }
+
+  :host(.md-slider--horizontal) .md-slider__value-indicator {
+    --_indicator-left-distance: calc(100cqi * var(--_thumb-fraction));
+    /* Percentages in translateX resolve against the bubble's own width.
+       Keep it centered above the thumb until it reaches either rail edge. */
+    transform: translateX(clamp(
+      calc(-1 * var(--_indicator-left-distance)),
+      -50%,
+      calc(100cqi - var(--_indicator-left-distance) - 100%)
+    ));
+  }
+
+  :host(.md-slider--horizontal:dir(rtl)) .md-slider__value-indicator {
+    --_indicator-left-distance: calc(100cqi * (1 - var(--_thumb-fraction)));
+  }
 }
 
 :host(.md-slider--vertical) .md-slider__value-indicator {
