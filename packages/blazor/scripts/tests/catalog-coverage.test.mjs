@@ -27,10 +27,12 @@ test('the inventory accounts for public metadata and Core-internal manifest memb
   assert.deepEqual(totals, { property: 1251, event: 199, method: 195, slot: 185 });
 });
 
-test('the inventory uses the public React component name for every Core tag', () => {
+test('every Core tag has a canonical React component and a public alias matching the Blazor name', () => {
   const react = new URL('../../../react/src/', import.meta.url);
+  const entryPoint = readFileSync(new URL('index.ts', react), 'utf8');
+  assert.match(entryPoint, /^export \* from '\.\/components\.js';$/m);
   const barrel = readFileSync(new URL('components.ts', react), 'utf8');
-  const publicNames = [...barrel.matchAll(/^export \* from '\.\/components\/(Md\w+)\.js';$/gm)];
+  const publicNames = [...barrel.matchAll(/^export \* from '\.\/components\/(\w+)\.js';$/gm)];
   const catalog = buildCatalog();
   assert.equal(publicNames.length, catalog.length);
   const reactNames = new Map();
@@ -39,10 +41,13 @@ test('the inventory uses the public React component name for every Core tag', ()
     const tag = declaration.match(/\btagName:\s*'(awc-[a-z0-9-]+)'/)?.[1];
     assert.ok(tag, 'Missing Core tag in React wrapper ' + name);
     assert.ok(!reactNames.has(tag), 'Multiple React names for ' + tag);
-    reactNames.set(tag, name);
+    assert.equal(declaration.match(/^export const (Awc\w+)\b/m)?.[1], name, tag);
+    const alias = declaration.match(/^export \{ (Awc\w+) as (Md\w+)\s*[,}]/m);
+    assert.equal(alias?.[1], name, 'Missing React compatibility export for ' + name);
+    reactNames.set(tag, { name, alias: alias[2] });
   }
   for (const { tag, component } of catalog) {
-    assert.equal(component, reactNames.get(tag), tag);
+    assert.deepEqual(reactNames.get(tag), { name: 'Awc' + component.slice(2), alias: component }, tag);
   }
 });
 

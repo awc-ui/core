@@ -7,7 +7,7 @@ using Xunit;
 
 namespace Awc.Blazor.Tests.Generated;
 
-// FR-7: exported component names match the React wrappers, and callbacks match
+// FR-7: exported component names match the React compatibility aliases, and callbacks match
 // the React events map after applying the generator's event overrides.
 public sealed partial class ComponentNamingTests
 {
@@ -17,8 +17,8 @@ public sealed partial class ComponentNamingTests
         var exported = NamingCheck.ExportedComponents(typeof(MdTextField).Assembly);
         Assert.Contains(typeof(MdTextField), exported);
 
-        var react = NamingCheck.LoadReact(Path.Combine(NamingCheck.RepositoryRoot(), "packages", "react", "src", "components"));
-        Assert.True(react.Count >= 81, $"found {react.Count} React components");
+        var react = NamingCheck.LoadReact();
+        Assert.Equal(84, react.Count);
 
         var (deferred, callbackNames) = NamingCheck.LoadEventOverrides();
         Assert.Empty(NamingCheck.Problems(exported, react, NamingCheck.LoadHelpers(), deferred, callbackNames));
@@ -75,8 +75,8 @@ public sealed partial class ComponentNamingTests
     {
         Assert.Equal(
             ["OnMdChange", "OnMdClear", "OnMdInput", "OnMdPasswordToggle", "OnMdSearch", "OnMdSpeechResult", "OnMdValidityChange"],
-            NamingCheck.ParseEvents("events: {\n onMdInput: 'mdInput',\n onMdChange: 'mdChange', onMdSearch: 'mdSearch', onMdClear: 'mdClear',\n onMdPasswordToggle: 'mdPasswordToggle', onMdSpeechResult: 'mdSpeechResult', onMdValidityChange: 'mdValidityChange'\n } as MdTextFieldEvents,").Order(StringComparer.Ordinal));
-        Assert.Empty(NamingCheck.ParseEvents("events: {} as MdDividerEvents,"));
+            NamingCheck.ParseEvents("events: {\n onMdInput: 'mdInput',\n onMdChange: 'mdChange', onMdSearch: 'mdSearch', onMdClear: 'mdClear',\n onMdPasswordToggle: 'mdPasswordToggle', onMdSpeechResult: 'mdSpeechResult', onMdValidityChange: 'mdValidityChange'\n } as AwcTextFieldEvents,").Order(StringComparer.Ordinal));
+        Assert.Empty(NamingCheck.ParseEvents("events: {} as AwcDividerEvents,"));
     }
 
     // Fixture components; they live in the test assembly, so the real check never sees them.
@@ -117,13 +117,28 @@ internal static partial class NamingCheck
     internal static Type[] ExportedComponents(Assembly assembly) =>
         [.. assembly.GetExportedTypes().Where(type => type is { IsClass: true, IsAbstract: false } && typeof(IComponent).IsAssignableFrom(type)).OrderBy(type => type.FullName, StringComparer.Ordinal)];
 
-    /// <summary>React component name (file name) to its OnMd* callback names (PascalCase React event props).</summary>
-    internal static IReadOnlyDictionary<string, IReadOnlySet<string>> LoadReact(string directory) =>
-        Directory.EnumerateFiles(directory, "*.ts")
-            .ToDictionary(
-                file => Path.GetFileNameWithoutExtension(file),
-                file => (IReadOnlySet<string>)ParseEvents(File.ReadAllText(file)).ToHashSet(StringComparer.Ordinal),
-                StringComparer.Ordinal);
+    /// <summary>Public React compatibility alias to its OnMd* callback names (PascalCase React event props).</summary>
+    internal static IReadOnlyDictionary<string, IReadOnlySet<string>> LoadReact()
+    {
+        var directory = Path.Combine(RepositoryRoot(), "packages", "react", "src");
+        var barrel = File.ReadAllText(Path.Combine(directory, "components.ts"));
+        var components = new Dictionary<string, IReadOnlySet<string>>(StringComparer.Ordinal);
+        foreach (Match export in ReactWrapperExport().Matches(barrel))
+        {
+            var name = export.Groups[1].Value;
+            var source = File.ReadAllText(Path.Combine(directory, "components", name + ".ts"));
+            var alias = ReactCompatibilityExport().Match(source);
+            var expectedAlias = "Md" + name[3..];
+            if (!alias.Success || alias.Groups[1].Value != name || alias.Groups[2].Value != expectedAlias)
+            {
+                throw new InvalidOperationException($"{name} must export {expectedAlias} as its React compatibility alias");
+            }
+
+            components.Add(expectedAlias, ParseEvents(source).ToHashSet(StringComparer.Ordinal));
+        }
+
+        return components;
+    }
 
     internal static IEnumerable<string> ParseEvents(string source)
     {
@@ -196,13 +211,13 @@ internal static partial class NamingCheck
             var name = type.Name.Split('`')[0];
             if (name.StartsWith("Awc", StringComparison.Ordinal))
             {
-                problems.Add($"{type.FullName}: exported components never use the Awc prefix; use the React name");
+                problems.Add($"{type.FullName}: exported Blazor components use the Md prefix from the React compatibility alias");
                 continue;
             }
 
             if (!react.TryGetValue(name, out var events))
             {
-                if (IsGenerated(type)) problems.Add($"{type.FullName}: generated component has no packages/react/src/components/{name}.ts");
+                if (IsGenerated(type)) problems.Add($"{type.FullName}: generated component has no public React compatibility alias named {name}");
                 else if (!helpers.Contains(name)) problems.Add($"{type.FullName}: neither a React component nor listed in generator/overrides/helper-components.json");
                 continue;
             }
@@ -228,6 +243,12 @@ internal static partial class NamingCheck
 
         return problems;
     }
+
+    [GeneratedRegex(@"^export \* from '\./components/(Awc\w+)\.js';\r?$", RegexOptions.Multiline)]
+    private static partial Regex ReactWrapperExport();
+
+    [GeneratedRegex(@"^export \{ (Awc\w+) as (Md\w+)\s*[,}]", RegexOptions.Multiline)]
+    private static partial Regex ReactCompatibilityExport();
 
     [GeneratedRegex(@"\bevents:\s*\{([^}]*)\}")]
     private static partial Regex EventsMap();

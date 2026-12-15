@@ -378,7 +378,7 @@ export const installationTechnologies = [
   {
     "id": "swiftui",
     "label": "SwiftUI",
-    "summary": "Add AWCUI 2.0.0 with Swift Package Manager and build a native SwiftUI button.",
+    "summary": "Add AWCUI 2.1.0 with Swift Package Manager and build a native SwiftUI button.",
     "prerequisites": "Xcode with Swift 5.9 or later and an iOS 17+ or macOS 14+ app.",
     "sources": [
       "packages/native-ios/Package.swift",
@@ -389,7 +389,7 @@ export const installationTechnologies = [
     "steps": [
       {
         "title": "Install with Swift Package Manager",
-        "body": "In Xcode, choose File → Add Package Dependencies, paste the package URL and select Exact Version `2.0.0`. For a project managed with `Package.swift`, add the second snippet to the package’s `dependencies` array.",
+        "body": "In Xcode, choose File → Add Package Dependencies, paste the package URL and select Exact Version `2.1.0`. For a project managed with `Package.swift`, add the second snippet to the package’s `dependencies` array.",
         "blocks": [
           {
             "filename": "Xcode · package URL",
@@ -399,10 +399,10 @@ export const installationTechnologies = [
           {
             "filename": "Package.swift · package dependencies",
             "language": "swift",
-            "code": ".package(url: \"https://github.com/awc-ui/swiftui.git\", exact: \"2.0.0\")"
+            "code": ".package(url: \"https://github.com/awc-ui/swiftui.git\", exact: \"2.1.0\")"
           }
         ],
-        "check": "Swift Package Manager resolves the swiftui package at version 2.0.0."
+        "check": "Swift Package Manager resolves the swiftui package at version 2.1.0."
       },
       {
         "title": "Link AWCUI to your app",
@@ -444,14 +444,14 @@ export const installationTechnologies = [
       }
     ],
     "packageLink": {
-      "label": "SwiftUI 2.0.0 on GitHub",
-      "href": "https://github.com/awc-ui/swiftui/releases/tag/2.0.0"
+      "label": "SwiftUI 2.1.0 on GitHub",
+      "href": "https://github.com/awc-ui/swiftui/releases/tag/2.1.0"
     }
   },
   {
     "id": "android",
     "label": "Android",
-    "summary": "Install AWC UI Compose 2.0.0 from Maven Central with Gradle and handle a button press.",
+    "summary": "Install AWC UI Compose 2.1.0 from Maven Central with Gradle and handle a button press.",
     "prerequisites": "A Jetpack Compose app with compileSdk 36, minSdk 26 or higher, and Java 17 bytecode support.",
     "sources": [
       "packages/native-android/README.md",
@@ -473,7 +473,7 @@ export const installationTechnologies = [
           {
             "filename": "app/build.gradle.kts · inside dependencies",
             "language": "kotlin",
-            "code": "implementation(\"dev.awc-ui:compose:2.0.0\")"
+            "code": "implementation(\"dev.awc-ui:compose:2.1.0\")"
           }
         ],
         "check": "Gradle downloads AWC UI from Maven Central when you sync the project."
@@ -488,7 +488,7 @@ export const installationTechnologies = [
             "code": "./gradlew :app:dependencyInsight --configuration debugRuntimeClasspath --dependency dev.awc-ui:compose"
           }
         ],
-        "check": "Look for `dev.awc-ui:compose:2.0.0` in the dependency report."
+        "check": "Look for `dev.awc-ui:compose:2.1.0` in the dependency report."
       },
       {
         "title": "Add a Compose screen",
@@ -523,14 +523,14 @@ export const installationTechnologies = [
       }
     ],
     "packageLink": {
-      "label": "Compose 2.0.0 on Maven Central",
-      "href": "https://central.sonatype.com/artifact/dev.awc-ui/compose/2.0.0"
+      "label": "Compose 2.1.0 on Maven Central",
+      "href": "https://central.sonatype.com/artifact/dev.awc-ui/compose/2.1.0"
     }
   },
   {
     "id": "blazor",
     "label": "Blazor",
-    "summary": "Install AWCUI.Blazor 2.0.0 from NuGet and build an interactive Razor button with a typed C# callback.",
+    "summary": "Install AWCUI.Blazor 2.1.0 from NuGet and build an interactive Razor button with a typed C# callback.",
     "prerequisites": ".NET 10 SDK and the nuget.org package source",
     "sources": [
       "packages/blazor/README.md",
@@ -560,14 +560,14 @@ export const installationTechnologies = [
           {
             "filename": "Terminal",
             "language": "sh",
-            "code": "dotnet add package AWCUI.Blazor --version 2.0.0"
+            "code": "dotnet add package AWCUI.Blazor --version 2.1.0"
           }
         ],
-        "check": "The app project references AWCUI.Blazor 2.0.0."
+        "check": "The app project references AWCUI.Blazor 2.1.0."
       },
       {
         "title": "Register the library and add its head assets",
-        "body": "Register AWC before `builder.Build()` and add the Razor namespace. Move `ImportMap` after `base`, place `MdHead` before the app styles and defer the Blazor script. For optional server prerendering, install `AWCUI.Blazor.Ssr` 2.0.0 from NuGet, provide Node.js 24 and use `builder.Services.AddAwcBlazorSsr();` in place of `AddAwcBlazor()`.",
+        "body": "Register AWC before `builder.Build()` and add the Razor namespace. Move `ImportMap` after `base`, place `MdHead` before the app styles and defer the Blazor script. For optional server prerendering, install `AWCUI.Blazor.Ssr` 2.1.0 from NuGet, provide Node.js 24 and use `builder.Services.AddAwcBlazorSsr();` in place of `AddAwcBlazor()`.",
         "blocks": [
           {
             "filename": "Program.cs · add before builder.Build()",
@@ -622,8 +622,8 @@ export const installationTechnologies = [
     ],
     "projectOptions": true,
     "packageLink": {
-      "label": "AWCUI.Blazor 2.0.0 on NuGet",
-      "href": "https://www.nuget.org/packages/AWCUI.Blazor/2.0.0"
+      "label": "AWCUI.Blazor 2.1.0 on NuGet",
+      "href": "https://www.nuget.org/packages/AWCUI.Blazor/2.1.0"
     }
   }
 ];

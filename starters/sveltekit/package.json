@@ -10,8 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@awc-ui/core": "^2.0.0",
-    "@awc-ui/tokens": "^2.0.0"
+    "@awc-ui/core": "^2.1.0",
+    "@awc-ui/tokens": "^2.1.0"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.8",

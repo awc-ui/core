@@ -54,9 +54,9 @@ test('generated declarations keep legacy array types separate from the new compo
   assert.match(source,/"awc-chart-series": HTMLAwcChartSeriesElement/);
   assert.equal((source.match(/"series": MdChartSeriesData\[\]/g)??[]).length,2);
   assert.match(await read('packages/core/src/index.ts'),/\bMdChartSeries,/);
-  assert.match(await read('packages/react/src/components.ts'),/export \* from ['"]\.\/components\/MdChartSeries\.js['"]/);
-  for(const file of ['packages/react/src/components/MdChartSeries.ts','packages/react/src/components.server.ts','packages/vue/lib/components.ts']) {
-    assert.match(await read(file),/export const MdChartSeries\b/,file);
+  assert.match(await read('packages/react/src/components.ts'),/export \* from ['"]\.\/components\/AwcChartSeries\.js['"]/);
+  for(const file of ['packages/react/src/components/AwcChartSeries.ts','packages/react/src/components.server.ts','packages/vue/lib/components.ts']) {
+    assert.match(await read(file),/export const AwcChartSeries\b/,file);
   }
-  assert.match(await read('packages/angular/src/directives/proxies.ts'),/export class MdChartSeries\b/);
+  assert.match(await read('packages/angular/src/directives/proxies.ts'),/export class AwcChartSeries\b/);
 });

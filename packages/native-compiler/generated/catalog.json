@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "compilerVersion": "2.0.0",
+  "compilerVersion": "2.1.0",
   "strategy": "source-contracts-with-native-adapters",
   "summary": {
     "components": 84,

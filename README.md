@@ -69,7 +69,7 @@ In Xcode, choose **File → Add Package Dependencies**, enter `https://github.co
 For a Swift package, add this entry to the dependencies in `Package.swift`.
 
 ```swift
-.package(url: "https://github.com/awc-ui/swiftui.git", exact: "2.0.0")
+.package(url: "https://github.com/awc-ui/swiftui.git", exact: "2.1.0")
 ```
 
 [Link the target and render your first SwiftUI button](packages/native-ios/README.md#add-the-package-in-packageswift)
@@ -83,7 +83,7 @@ Enable Compose and include `google()` and `mavenCentral()` in the repositories i
 
 ```kotlin
 dependencies {
-    implementation("dev.awc-ui:compose:2.0.0")
+    implementation("dev.awc-ui:compose:2.1.0")
 }
 ```
 
@@ -95,7 +95,7 @@ dependencies {
 <summary><strong>Blazor · NuGet</strong></summary>
 
 ```sh
-dotnet add package AWCUI.Blazor --version 2.0.0
+dotnet add package AWCUI.Blazor --version 2.1.0
 ```
 
 1. Register `builder.Services.AddAwcBlazor();` in `Program.cs`.

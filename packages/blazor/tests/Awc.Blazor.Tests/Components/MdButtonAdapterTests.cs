@@ -18,7 +18,7 @@ public sealed class MdButtonAdapterTests : BunitContext
     [Fact]
     public void TypedButtonCallbacksMatchReact()
     {
-        var react = NamingCheck.LoadReact(Path.Combine(NamingCheck.RepositoryRoot(), "packages", "react", "src", "components"));
+        var react = NamingCheck.LoadReact();
         Assert.Empty(NamingCheck.Problems([typeof(MdButton)], react, NamingCheck.LoadHelpers()));
     }
 
