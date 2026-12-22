@@ -346,6 +346,8 @@ export class MdMenu {
       return;
     }
 
+    // show() can interrupt the animation before the open watcher sees a close.
+    this.resetTypeahead();
     this.closing = true;
     this.syncInert();
     this.closeTimer = setTimeout(() => {
@@ -363,6 +365,11 @@ export class MdMenu {
    */
   private syncInert() {
     this.el.inert = !this.open || this.closing;
+  }
+
+  private resetTypeahead() {
+    clearTimeout(this.typeaheadTimer);
+    this.typeaheadBuffer = '';
   }
 
   @Watch('open')
@@ -394,10 +401,7 @@ export class MdMenu {
       this.releaseAncestorIsolation();
       this.mdClose.emit();
       this.focusedIndex = -1;
-      // Typeahead starts over with the next open: a letter typed before the
-      // close would otherwise prefix the first one typed after a quick reopen.
-      clearTimeout(this.typeaheadTimer);
-      this.typeaheadBuffer = '';
+      this.resetTypeahead();
       this.updateAnchorAria(false);
       this.resetRovingTabindex();
       this.collapseSubmenus();

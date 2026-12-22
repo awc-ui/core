@@ -689,7 +689,7 @@ describe('awc-menu', () => {
     expect(items[1].getAttribute('tabindex')).toBe('0');
   });
 
-  it('typeahead starts over when the menu closes', async () => {
+  it.each(['property', 'interrupted'])('typeahead starts over after a %s close', async mode => {
     const page = await createMenu(`
       <awc-menu open>
         <awc-menu-item headline="Daily"></awc-menu-item>
@@ -703,10 +703,17 @@ describe('awc-menu', () => {
 
     // Closed and reopened inside the 500 ms the buffer lives for: `c` is a new
     // search, not the second letter of `dc`.
-    page.rootInstance.open = false;
-    await page.waitForChanges();
-    page.rootInstance.open = true;
-    await page.waitForChanges();
+    if (mode === 'interrupted') {
+      jest.useFakeTimers();
+      await page.rootInstance.close();
+      expect(page.rootInstance.open).toBe(true);
+      await page.rootInstance.show();
+    } else {
+      page.rootInstance.open = false;
+      await page.waitForChanges();
+      page.rootInstance.open = true;
+      await page.waitForChanges();
+    }
     page.rootInstance.focusItem(items, 0);
     page.rootInstance.handleTypeahead('c', items);
     expect(page.rootInstance.focusedIndex).toBe(1);
