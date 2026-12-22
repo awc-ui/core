@@ -76,8 +76,13 @@ test('pinned builds and promotions verify the stable tag from main and retain di
     assert.ok(beforeVerify.includes('actions/checkout@v4'));
     assert.ok(beforeVerify.includes('test "$GITHUB_REF" = refs/heads/main'));
   }
-  const checkout = qualify.indexOf('ref: ${{ inputs.source_sha }}');
-  assert.ok(checkout > qualify.indexOf(verify) && checkout < qualify.indexOf('pnpm install'));
+  assert.doesNotMatch(qualify, /ref: .*inputs\.|cache: pnpm/);
+  assert.equal(qualify.match(/uses: actions\/checkout@/g)?.length, 1);
+  const fetch = qualify.indexOf('git fetch --no-tags --depth=1 origin "refs/tags/v$RELEASE_VERSION"');
+  const compare = qualify.indexOf('test "$(git rev-parse --verify FETCH_HEAD)" = "$SOURCE_SHA"');
+  const checkout = qualify.indexOf('git switch --detach FETCH_HEAD');
+  assert.ok(qualify.indexOf(verify) < fetch && fetch < compare && compare < checkout);
+  assert.ok(checkout < qualify.indexOf('pnpm install'));
   assert.ok(qualify.includes('test "$(git rev-parse HEAD)" = "$SOURCE_SHA"'));
   assert.match(qualify, /AWC_BLAZOR_PACKAGE_COMMIT: .*inputs\.source_sha \|\| github\.sha/);
   assert.ok(qualify.includes('SOURCE_SHA: ${{ inputs.source_sha || github.sha }}'));

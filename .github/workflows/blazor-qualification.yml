@@ -47,24 +47,24 @@ jobs:
           test "$GITHUB_REF" = refs/heads/main
           python3 scripts/blazor-nightly.py verify-source "$RELEASE_VERSION" "$SOURCE_SHA"
 
-      - uses: actions/checkout@v4
-        if: inputs.source_sha != ''
-        with:
-          ref: ${{ inputs.source_sha }}
-          persist-credentials: false
-
-      - name: Confirm the exact source commit
+      # Fetch only the official release tag. The input SHA is an assertion,
+      # never the ref used to fetch or switch source. Abort if the tag moved.
+      - name: Select the verified release tag
         if: inputs.source_sha != ''
         env:
+          RELEASE_VERSION: ${{ inputs.version }}
           SOURCE_SHA: ${{ inputs.source_sha }}
-        run: test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+        run: |
+          git fetch --no-tags --depth=1 origin "refs/tags/v$RELEASE_VERSION"
+          test "$(git rev-parse --verify FETCH_HEAD)" = "$SOURCE_SHA"
+          git switch --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
 
       - uses: pnpm/action-setup@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
 
       - name: Install dependencies
         run: |
