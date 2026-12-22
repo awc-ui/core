@@ -1,0 +1,146 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "dev.awc-ui",
+    "module": "compose",
+    "version": "2.1.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.compose",
+          "module": "compose-bom",
+          "version": {
+            "requires": "2025.10.01"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          },
+          "endorseStrictVersions": true
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3"
+        },
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation"
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui"
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "compose-2.1.1.aar",
+          "url": "compose-2.1.1.aar",
+          "size": 14001212,
+          "sha512": "31a48cd3e4b77721bffc6669860ada41bd746cfafec39e5dd8231e080d405c138a5cb541601bcf323f38c3581c2f4444cab786aea523d4560a09dde0c9421d72",
+          "sha256": "3881a038aa752868afc51f737c48a26a854c44f06ea3366e6b46c7d41b7cffa2",
+          "sha1": "32265295082c446598aa2a938320c1833e7d8562",
+          "md5": "bc6d363588c98cb0ae669fb2410c825d"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.compose.material",
+          "module": "material-icons-extended"
+        },
+        {
+          "group": "androidx.compose",
+          "module": "compose-bom",
+          "version": {
+            "requires": "2025.10.01"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          },
+          "endorseStrictVersions": true
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3"
+        },
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation"
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui"
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "compose-2.1.1.aar",
+          "url": "compose-2.1.1.aar",
+          "size": 14001212,
+          "sha512": "31a48cd3e4b77721bffc6669860ada41bd746cfafec39e5dd8231e080d405c138a5cb541601bcf323f38c3581c2f4444cab786aea523d4560a09dde0c9421d72",
+          "sha256": "3881a038aa752868afc51f737c48a26a854c44f06ea3366e6b46c7d41b7cffa2",
+          "sha1": "32265295082c446598aa2a938320c1833e7d8562",
+          "md5": "bc6d363588c98cb0ae669fb2410c825d"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "compose-2.1.1-sources.jar",
+          "url": "compose-2.1.1-sources.jar",
+          "size": 1073357,
+          "sha512": "ef6c93e03520bcc598950d3808ebfe99b09a6995b3a18e2c116194618aeb0c3c05e6bd58985c6534ee8115ee5d496ee3e597770c89940fe585d348a4531bfe2c",
+          "sha256": "283bdbc13d96b487f0dac36396ac632fb025c5485c707d44b5a95a9795f63fea",
+          "sha1": "6c8d9352f548775ebbcd4b66196531340befb523",
+          "md5": "e58bfa71c4ffcd489e26603f594b35ae"
+        }
+      ]
+    }
+  ]
+}
