@@ -13,7 +13,7 @@ small table, and a dark-mode switch.
 
 - **Components** — the browser-ready `@awc-ui/core` entry loads directly from
   **jsDelivr**:
-  `https://cdn.jsdelivr.net/npm/@awc-ui/core@2.1.1/dist/md3/md3.esm.js`.
+  `https://cdn.jsdelivr.net/npm/@awc-ui/core@2.1.2/dist/md3/md3.esm.js`.
   Its module script registers every `awc-*` element and lazy-loads sibling
   chunks from the same package directory. No import rewriting is required.
 - **Core CSS** — head stylesheets load `@awc-ui/core`'s

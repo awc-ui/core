@@ -1,6 +1,6 @@
 {
   "name": "@awc-ui/tokens",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "Material Design 3 CSS custom properties for awc-* Web Components with light and dark color schemes",
   "main": "src/tokens.css",
   "style": "src/tokens.css",
