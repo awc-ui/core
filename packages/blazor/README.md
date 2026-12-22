@@ -2,10 +2,9 @@
 
 Typed Razor components for AWC UI. The wrappers use AWC Core for the rendered controls and manage browser startup, DOM ownership, and Blazor binding.
 
-## Supported profiles for 2.1.0
+## Supported profiles for 2.1.1
 
-This candidate promotes the currently implemented typed catalog for normal
-application use. Public component names retain their `Md` casing. No
+Public component names retain their `Md` casing. No
 application `NoWarn` entry or `#pragma` suppression is needed for this API.
 AWC Core remains the control implementation.
 
@@ -31,14 +30,15 @@ typed chart `Series`/`Data` parameters.
 Physical devices, desktop Safari and manual screen readers need their own
 dated evidence; an automated WebKit result is not a physical Safari result.
 
-## Try a local package
+## Install from NuGet
 
-The candidate targets .NET 10. Add the directory containing the local package to your NuGet sources, then add `AWCUI.Blazor` to your application. In Blazor Web Apps using Interactive WebAssembly or Auto, reference it from both the server and the client project.
-
-From the consuming project, install the exact version from the configured local feed.
+`AWCUI.Blazor` targets .NET 10. Run this command in the consuming project.
+For Blazor Web Apps using Interactive WebAssembly or Auto, run it in both
+the server and client projects. For local builds, add the directory containing
+the package to your NuGet sources first.
 
 ```sh
-dotnet add package AWCUI.Blazor --version 2.1.0
+dotnet add package AWCUI.Blazor --version 2.1.1
 ```
 
 The NuGet IDs are `AWCUI.Blazor` and `AWCUI.Blazor.Ssr`. Assemblies and C# namespaces remain `Awc.Blazor` and `Awc.Blazor.Ssr`; public component names retain their `Md` casing. Static assets remain under `_content/Awc.Blazor/v/<version>/`. The supported initializer is `AWCUI.Blazor.lib.module.js`, loaded automatically by Blazor.
@@ -213,7 +213,7 @@ Use the packaged Core build for deployment qualification.
 
 ## Use the private SSR provider
 
-Install `AWCUI.Blazor.Ssr` version `2.1.0` in the ASP.NET Core server project and register it there. Its dependency on `AWCUI.Blazor` is exact; keep both packages in version lockstep. Its private renderer serves the baseline and implemented catalog projections.
+Install `AWCUI.Blazor.Ssr` version `2.1.1` in the ASP.NET Core server project and register it there. Its dependency on `AWCUI.Blazor` is exact; keep both packages in version lockstep. Its private renderer serves the baseline and implemented catalog projections.
 
 ```csharp
 builder.Services.AddAwcBlazorSsr(options =>
@@ -792,5 +792,4 @@ The exhaustive qualification workflow can publish the catalog inventory and a ge
 
 The [local delivery procedure](../../docs/blazor-prerelease-validation.md) separates
 candidate execution from retained baseline evidence and from the optional
-exhaustive hosted/manual release verifier. This candidate is prepared locally;
-these instructions do not assert publication or a completed CI/manual run.
+exhaustive hosted/manual release verifier. See the [NuGet release guide](../../docs/blazor-nuget-release.md) for the official package checks.
