@@ -217,17 +217,22 @@ def unpack(args):
 
 
 def validate(args):
+    # GitHub authenticates the workflow's main dispatch SHA. For a pinned release
+    # the nuspecs and staged manifest instead identify the verified tag commit.
     run = run_check(args)
+    source_sha = args.source_sha if args.source_sha is not None else args.sha
+    identity(args.repository, args.repository_id, args.run_id, source_sha)
     with authenticated_zip(args, run) as archive:
-        hashes = check_archives(args.bundle, args.version, args.repository, args.sha, True)
+        hashes = check_archives(args.bundle, args.version, args.repository, source_sha, True)
         expected = {"schema": 1, "version": args.version, "repository": args.repository,
                     "repository_id": args.repository_id, "run_id": args.run_id,
-                    "run_attempt": run["run_attempt"], "head_sha": args.sha, "files": hashes}
+                    "run_attempt": run["run_attempt"], "head_sha": source_sha, "files": hashes}
         require(read_json(args.bundle / MANIFEST) == expected, "release manifest does not match qualified run/version/files")
         for entry in archive.infolist():
             require(hashlib.sha256(archive.read(entry)).hexdigest() == sha256(args.bundle / entry.filename),
                     "bundle differs from authenticated artifact ZIP")
-    return {"status": "validated-only", "version": args.version, "head_sha": args.sha, **run, "files": hashes}
+    return {"status": "validated-only", "version": args.version, "head_sha": args.sha,
+            "source_sha": source_sha, **run, "files": hashes}
 
 
 def main():
@@ -253,6 +258,8 @@ def main():
         if command in ("unpack", "validate"):
             p.add_argument("--bundle", required=True, type=Path)
             p.add_argument("--artifact-zip", required=True, type=Path)
+        if command == "validate":
+            p.add_argument("--source-sha", help="Verified stable release commit for package metadata (defaults to --sha)")
     args = parser.parse_args()
     result = {"version": args.version} if args.command == "version" else {"stage": stage, "check-run": run_check, "unpack": unpack, "validate": validate}[args.command](args)
     print(json.dumps(result, indent=2))

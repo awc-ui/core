@@ -1,5 +1,11 @@
 # AWCUI.Blazor changelog
 
+## 2.1.2
+
+Pressing Tab immediately after a selection now skips the closing menu and
+moves to the next field. Reopening a menu starts a fresh typeahead search.
+Update both NuGet packages together when using server-side rendering.
+
 ## 2.1.1
 
 After you select an option with Enter or Space, `awc-select` now closes and

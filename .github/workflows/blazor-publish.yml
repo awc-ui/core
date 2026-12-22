@@ -15,6 +15,10 @@ on:
         description: Full 40-character main commit SHA of that candidate run
         type: string
         required: true
+      source_sha:
+        description: Optional stable tag commit SHA used as source for the candidate
+        type: string
+        default: ''
       publish:
         description: Publish to nuget.org (false validates only, with no OIDC login)
         type: boolean
@@ -43,6 +47,7 @@ jobs:
       CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id }}
       RELEASE_VERSION: ${{ inputs.version }}
       EXPECTED_SHA: ${{ inputs.candidate_sha }}
+      SOURCE_SHA: ${{ inputs.source_sha }}
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       DOTNET_NOLOGO: '1'
     steps:
@@ -54,6 +59,12 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+
+      - name: Recheck the stable release from trusted main before promotion
+        if: inputs.source_sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/blazor-nightly.py verify-source "$RELEASE_VERSION" "$SOURCE_SHA"
 
       - name: Set promotion workspace paths
         run: |
@@ -103,6 +114,7 @@ jobs:
             --artifact-zip "$ARTIFACT_ZIP" --bundle "$BUNDLE" --version "$RELEASE_VERSION" \
             --repository "$GITHUB_REPOSITORY" --repository-id "$GITHUB_REPOSITORY_ID" \
             --run-id "$CANDIDATE_RUN_ID" --sha "$EXPECTED_SHA" \
+            --source-sha "${SOURCE_SHA:-$EXPECTED_SHA}" \
             --run-json "$PROVENANCE/run.json" --workflow-json "$PROVENANCE/workflow.json" \
             --artifacts-json "$PROVENANCE/artifacts.json" | tee "$PROVENANCE/validated.json"
           echo '### Verified exact Blazor candidate (no rebuild)' >> "$GITHUB_STEP_SUMMARY"
@@ -129,6 +141,10 @@ jobs:
         env:
           NUGET_USER: ${{ secrets.NUGET_USER || vars.NUGET_USER }}
         run: test -n "$NUGET_USER"
+
+      - name: Recheck both NuGet IDs inside the promotion lock
+        if: inputs.source_sha != '' && inputs.publish
+        run: python3 scripts/blazor-nightly.py require-unpublished "$RELEASE_VERSION"
 
       - name: NuGet trusted publishing login
         if: inputs.publish

@@ -68,7 +68,7 @@ The rows below are ordered from general to specific, and the last matching row w
 | `/packages/blazor/tests/overlay-preview/` | c | present (real Core overlay lifecycle fixture) |
 | `/packages/blazor/tests/table-bench/` | c | present (table window performance fixture) |
 | `/apps/test-blazor/` | c | present |
-| `/.github/workflows/blazor*.yml` | c | present (the candidate entry point and reusable qualification job called by the repo-wide `ci.yml`) |
+| `/.github/workflows/blazor*.yml` | c | present (nightly scheduling, candidate qualification and trusted publishing) |
 | `/.github/workflows/publish.yml` | c | present (AD-20 assigns `publish.yml` to c; Story 6.10 adds the Blazor version stamp step) |
 
 ## Frozen interfaces and shared review
@@ -83,6 +83,6 @@ Frozen interfaces (AD-20) change only through one coordinated change reviewed by
 - `/packages/blazor/metadata/` is read-only to everyone: it changes only by regenerating through the production Core build (`pnpm --filter @awc-ui/core build`), never by hand.
 - Blazor depends on two Core-side hooks it does not own: the `blazorMetadataOutputTarget()` entry in `packages/core/stencil.config.ts`, and the `@awc-ui/core#build` inputs (`../blazor/stencil-output-target.ts`, the docs data) and metadata output in `turbo.json`. Changing either is a change to the metadata pipeline.
 
-The repo-wide `/.github/workflows/ci.yml` has no row, since one file cannot have two owners; its `blazor` job is owned by c.
+Workstream c owns the nightly coordinator in `scripts/blazor-nightly.py` and its tests. The main CI workflow runs independently.
 
-`.github/CODEOWNERS` is deferred until the workstreams have GitHub handles or teams. It will be generated from the table above. Until then `pnpm --filter @awc-ui/blazor check:owners` (a CI step) validates this table, resolves every file under both trees against it, and, once `.github/CODEOWNERS` exists, requires its Blazor patterns to equal this table's in order.
+`.github/CODEOWNERS` is deferred until the workstreams have GitHub handles or teams. It will be generated from the table above. Until then `pnpm --filter @awc-ui/blazor check:owners` (a qualification step) validates this table, resolves every file under both trees against it, and, once `.github/CODEOWNERS` exists, requires its Blazor patterns to equal this table's in order.

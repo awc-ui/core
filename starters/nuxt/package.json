@@ -10,8 +10,8 @@
     "preview": "nuxi preview"
   },
   "dependencies": {
-    "@awc-ui/core": "^2.1.1",
-    "@awc-ui/tokens": "^2.1.1"
+    "@awc-ui/core": "^2.1.2",
+    "@awc-ui/tokens": "^2.1.2"
   },
   "devDependencies": {
     "nuxt": "^3.21.11",

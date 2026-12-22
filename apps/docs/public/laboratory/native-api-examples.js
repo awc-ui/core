@@ -60,8 +60,8 @@ function propertiesCode(properties, platform, expressions = {}) {
 
 // Shared by the Usage tab and the per-member API examples.
 export const nativeInstallNotes = Object.freeze({
-  swift: '// SwiftPM .package(url: "https://github.com/awc-ui/swiftui.git", exact: "2.1.1")\n// Target dependency .product(name: "AWCUI", package: "swiftui")',
-  android: '// Gradle repositories: google() and mavenCentral()\n// implementation("dev.awc-ui:compose:2.1.1")',
+  swift: '// SwiftPM .package(url: "https://github.com/awc-ui/swiftui.git", exact: "2.1.2")\n// Target dependency .product(name: "AWCUI", package: "swiftui")',
+  android: '// Gradle repositories: google() and mavenCentral()\n// implementation("dev.awc-ui:compose:2.1.2")',
 });
 
 function swiftExample(body, state = '') {

@@ -10,7 +10,7 @@
 #                     publish-readiness checks (accepted warnings documented inline).
 #   lint            — ESLint + Stylelint + `tsc --noEmit` (no build required).
 #   changeset-check — PRs touching source must carry a changeset (scripts/check-changeset.mjs).
-#   blazor          — Awc.Blazor script, .NET, package-content and browser checks (builds and packs only).
+# Blazor qualification and NuGet publishing run independently in blazor-nightly.yml.
 #
 # Notes
 # - The former standalone "build"/"test-unit" jobs were folded into "core": the old
@@ -512,7 +512,3 @@ jobs:
           reporter: jest-junit
           fail-on-error: true
         continue-on-error: true
-
-  blazor:
-    needs: core
-    uses: ./.github/workflows/blazor-qualification.yml
