@@ -28056,7 +28056,7 @@
           "code": "ANIMATION_FRAME",
           "severity": "warning",
           "message": "Animation timing requires a native lifecycle adapter.",
-          "line": 674
+          "line": 681
         },
         {
           "code": "CANCELABLE_EVENT",
@@ -28070,7 +28070,7 @@
         "styleUrl": null,
         "shadow": true,
         "formAssociated": true,
-        "sha256": "4b5090968842c59f4b00ced55d99db9bc342b9b16dcdb73b3d41900a3715a93f"
+        "sha256": "5a4b759daafbadf5139a41c27eefff146b8f0e257c24c22c69aec42b507b48d8"
       },
       "schemaVersion": 1,
       "lowering": {

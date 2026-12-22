@@ -97,6 +97,52 @@ describe('awc-select — interaction', () => {
       expect(onChange).toHaveBeenCalledTimes(1);
     });
 
+    // The pick closes the select before the option's keydown has finished
+    // bubbling, so the host's own "Enter/Space opens" must not see that keydown
+    // as a request to open: it reopened the menu and took focus off the trigger.
+    it.each(['Enter', ' '])('stays closed after an option is picked with %p', async (k) => {
+      const page = await create(`<awc-select>${OPTIONS}</awc-select>`);
+      el(page).open = true;
+      await page.waitForChanges();
+
+      const option = items(page)[1];
+      const ev = new KeyboardEvent('keydown', { key: k, bubbles: true, composed: true });
+      // What awc-menu-item does with the key, then the same event reaching the host.
+      option.addEventListener('keydown', () => option.click(), { once: true });
+      option.dispatchEvent(ev);
+      await page.waitForChanges();
+
+      expect(el(page).value).toBe('b');
+      expect(el(page).open).toBe(false);
+    });
+
+    it('still opens on a key pressed on the trigger after a pick', async () => {
+      const page = await create(`<awc-select>${OPTIONS}</awc-select>`);
+      el(page).open = true;
+      await page.waitForChanges();
+      items(page)[1].click();
+      await page.waitForChanges();
+      expect(el(page).open).toBe(false);
+
+      key(page, 'Enter');
+      await page.waitForChanges();
+      expect(el(page).open).toBe(true);
+    });
+
+    it('hands focus back to the trigger when the same option is picked again', async () => {
+      const page = await create(`<awc-select value="b">${OPTIONS}</awc-select>`);
+      el(page).open = true;
+      await page.waitForChanges();
+      const field = page.root!.shadowRoot!.querySelector('awc-text-field') as HTMLElement;
+      const focus = jest.spyOn(field, 'focus');
+
+      items(page)[1].click();
+      await page.waitForChanges();
+
+      expect(el(page).open).toBe(false);
+      expect(focus).toHaveBeenCalled();
+    });
+
     it('closes without re-announcing when the same option is picked again', async () => {
       const page = await create(`<awc-select value="b">${OPTIONS}</awc-select>`);
       el(page).open = true;

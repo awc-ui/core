@@ -10,6 +10,21 @@ import { MdButton } from '../awc-button/awc-button';
 import { MdTooltip } from '../awc-tooltip/awc-tooltip';
 import * as ripple from '../../utils/ripple';
 
+/**
+ * Waits for `done()` instead of a fixed time. The docked month/year pick closes
+ * through a chain of real timers (the item's ripple, then the bloom-out), each
+ * started when the one before it fires, so on a loaded runner the chain can
+ * outlast any fixed sleep started at the click.
+ */
+async function settled(page: SpecPage, done: () => boolean, timeoutMs = 5000) {
+  const deadline = Date.now() + timeoutMs;
+  for (;;) {
+    await page.waitForChanges();
+    if (done() || Date.now() >= deadline) return;
+    await new Promise((r) => setTimeout(r, 20));
+  }
+}
+
 // Ordinary spec pages model the browser; explicit SSR tests opt in below.
 beforeEach(() => { Build.isServer = false; });
 
@@ -1633,8 +1648,7 @@ describe('awc-date-picker', () => {
       expect(selected?.selected).toBe(true);
       // pick January (first option) — closes after ripple settles
       (options?.[0] as HTMLElement).click();
-      await new Promise((r) => setTimeout(r, 400));
-      await page.waitForChanges();
+      await settled(page, () => shadow(page)?.querySelector('[part="month-menu"]') === null);
       expect(page.rootInstance.viewMonth).toBe(0);
       expect(shadow(page)?.querySelector('[part="month-menu"]')).toBeNull();
       expect(shadow(page)?.querySelector('[part="grid"]')).toBeTruthy();
@@ -1654,8 +1668,7 @@ describe('awc-date-picker', () => {
       await new Promise((r) => setTimeout(r, 40));
       await page.waitForChanges();
       expect(page.rootInstance.monthMenuOpen).toBe(true);
-      await new Promise((r) => setTimeout(r, 400));
-      await page.waitForChanges();
+      await settled(page, () => page.rootInstance.monthMenuOpen === false);
       expect(page.rootInstance.monthMenuOpen).toBe(false);
       expect(shadow(page)?.querySelector('[part="grid"]')).toBeTruthy();
     });

@@ -609,6 +609,12 @@ export class MdSelect {
   handleKeyDown(e: KeyboardEvent) {
     if (this.browserPending || this.disabled) return;
     if (!this.open && (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ')) {
+      // A key pressed inside the menu (an option, the search field) belongs to
+      // the menu. Enter or Space on an option picks it, and the pick has closed
+      // the select by the time the same keydown bubbles to this host listener:
+      // opening here would reopen the menu the pick just closed and pull focus
+      // back onto its first option.
+      if (this.menuEl && e.composedPath?.().includes(this.menuEl)) return;
       e.preventDefault();
       this.open = true;
     } else if (this.open && e.key === 'Escape') {
@@ -627,13 +633,14 @@ export class MdSelect {
   };
 
   private selectValue = (val: string) => {
-    if (this.value === val) {
-      this.open = false;
-      return;
+    if (this.value !== val) {
+      this.value = val;
+      this.mdChange.emit(val);
     }
-    this.value = val;
-    this.mdChange.emit(val);
     this.open = false;
+    // Hand focus back to the trigger whether or not the value changed: the
+    // option that had it is about to be hidden with the menu, and focus left
+    // there falls to the page.
     this.fieldEl?.focus?.();
   };
 
