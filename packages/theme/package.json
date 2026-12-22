@@ -1,6 +1,6 @@
 {
   "name": "@awc-ui/theme",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Generate Material Design 3 color palettes and light and dark themes for awc-* Web Components",
   "type": "module",
   "main": "./dist/index.mjs",

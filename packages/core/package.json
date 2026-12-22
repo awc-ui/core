@@ -1,6 +1,6 @@
 {
   "name": "@awc-ui/core",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Accessible awc-* Web Components for HTML, React, Angular, Vue and Svelte with Material Design 3, forms, theming and SSR",
   "keywords": [
     "material-design",

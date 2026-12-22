@@ -1,6 +1,6 @@
 {
   "name": "@awc-ui/mcp",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Offline MCP server for awc-* Web Components with API references, examples and framework guides",
   "type": "module",
   "license": "MIT",

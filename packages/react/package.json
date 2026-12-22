@@ -1,6 +1,6 @@
 {
   "name": "@awc-ui/react",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Typed React 18+ components such as AwcButton for awc-* elements with Next.js SSR and tree-shaking",
   "keywords": [
     "react",

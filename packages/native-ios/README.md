@@ -1,12 +1,12 @@
 # AWCUI for SwiftUI
 
-AWCUI 2.1.0 brings 84 AWC components to iOS 17 and later and macOS 14 and later. The package includes SwiftUI views, typed properties, light and dark theme tokens, and fonts. It runs without a JavaScript runtime or WebView.
+AWCUI 2.1.1 brings 84 AWC components to iOS 17 and later and macOS 14 and later. The package includes SwiftUI views, typed properties, light and dark theme tokens, and fonts. It runs without a JavaScript runtime or WebView.
 
 ## Add the package in Xcode
 
 1. Choose **File → Add Package Dependencies**.
 2. Enter `https://github.com/awc-ui/swiftui.git` in the search field.
-3. Choose **Exact Version**, enter `2.1.0`, then click **Add Package**.
+3. Choose **Exact Version**, enter `2.1.1`, then click **Add Package**.
 4. Add the **AWCUI** library to your app target.
 
 ## Add the package in Package.swift
@@ -14,7 +14,7 @@ AWCUI 2.1.0 brings 84 AWC components to iOS 17 and later and macOS 14 and later.
 Add the following entry to the package’s `dependencies` array.
 
 ```swift
-.package(url: "https://github.com/awc-ui/swiftui.git", exact: "2.1.0")
+.package(url: "https://github.com/awc-ui/swiftui.git", exact: "2.1.1")
 ```
 
 Add the library to your target’s `dependencies` array.
@@ -53,7 +53,7 @@ See [NativeSupport.json](NativeSupport.json) for the properties, events, slots, 
 
 ## Use the source archive
 
-Extract `AWCUI-2.1.0.zip` and choose **Add Local** in Xcode’s package dependency dialog. Select the extracted `AWCUI` folder, then add the **AWCUI** library to your app target.
+Extract `AWCUI-2.1.1.zip` and choose **Add Local** in Xcode’s package dependency dialog. Select the extracted `AWCUI` folder, then add the **AWCUI** library to your app target.
 
 For a local SwiftPM dependency, put the `AWCUI` folder beside your own `Package.swift`. Use `.package(path: "AWCUI")` as the dependency and `.product(name: "AWCUI", package: "AWCUI")` in your target.
 

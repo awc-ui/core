@@ -10,8 +10,8 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@awc-ui/core": "^2.1.0",
-    "@awc-ui/tokens": "^2.1.0",
+    "@awc-ui/core": "^2.1.1",
+    "@awc-ui/tokens": "^2.1.1",
     "astro": "^7.3.2"
   },
   "engines": {

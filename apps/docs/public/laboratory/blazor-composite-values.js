@@ -1,6 +1,6 @@
 import { blazorComponents } from './blazor-api-metadata.js';
 
-// Public record schemas from Awc.Blazor 2.1.0 Components/MdSelectOptionData.cs,
+// Public record schemas from Awc.Blazor 2.1.1 Components/MdSelectOptionData.cs,
 // MdTransferList.cs, MdButtonGroupItem.cs, MdTabs.cs, MdBreadcrumbItem.cs,
 // MdListItem.cs, MdMeterFormatOptions.cs, MdOrganizationChart.cs, MdTableData.cs
 // and MdTableControls.cs. Only declared constructor/init properties are emitted.

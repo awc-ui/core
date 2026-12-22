@@ -3,7 +3,7 @@
 Five minimal, standalone starter projects, each rendering the same compact
 mini-dashboard — app bar, two stat cards, a line chart, a small table, and a
 dark-mode switch — against the **published** packages
-(`@awc-ui/core@^2.0.0`, `@awc-ui/tokens@^2.0.0`, plus the framework
+(`@awc-ui/core@^2.1.1`, `@awc-ui/tokens@^2.1.1`, plus the framework
 wrapper where one exists).
 
 These folders are intentionally **outside the pnpm workspace**: each one

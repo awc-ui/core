@@ -1,6 +1,13 @@
 # AWCUI.Blazor changelog
 
-## 2.1.0 — release candidate
+## 2.1.1
+
+After you select an option with Enter or Space, `awc-select` now closes and
+returns focus to its trigger, even if you select the same value again.
+Pressing Tab moves to the next field. Update `AWCUI.Blazor` and
+`AWCUI.Blazor.Ssr` together if you use server-side rendering.
+
+## 2.1.0
 
 The Core elements rendered by Blazor now use the `awc-*` prefix. Upgrade
 `AWCUI.Blazor` and `AWCUI.Blazor.Ssr` together. Update direct HTML, DOM
