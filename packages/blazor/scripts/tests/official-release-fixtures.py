@@ -39,7 +39,7 @@ class OfficialRelease(unittest.TestCase):
                          "digest": "sha256:" + "b" * 64,
                          "workflow_run": {"id": 123, "repository_id": 42, "head_repository_id": 42,
                                           "head_branch": "main", "head_sha": SHA}}
-        self.args = SimpleNamespace(repository=REPO, repository_id=42, run_id=123, sha=SHA,
+        self.args = SimpleNamespace(repository=REPO, repository_id=42, run_id=123, sha=SHA, source_sha=None,
                                     version=self.version, packages=self.packages, output=self.bundle,
                                     bundle=self.bundle, artifact_zip=self.root / "artifact.zip", run_attempt=2, run_json=self.root / "run.json",
                                     workflow_json=self.root / "workflow.json", artifacts_json=self.root / "artifacts.json")
@@ -112,6 +112,32 @@ class OfficialRelease(unittest.TestCase):
             self.assertEqual((self.bundle / name).read_bytes(), contents)
         with self.assertRaises(FileExistsError):
             self.stage_bundle()
+
+    def test_pinned_source_is_independent_of_authenticated_dispatch(self):
+        manifest = self.stage_bundle()
+        self.assertEqual(manifest["head_sha"], SHA)
+        self.args.source_sha = SHA
+        self.assertEqual(release.validate(self.args)["source_sha"], SHA)
+        # A later main dispatch builds the same verified release tag.
+        dispatch = "d" * 40
+        self.args.sha = dispatch
+        self.run["head_sha"] = dispatch
+        self.artifact["workflow_run"]["head_sha"] = dispatch
+        self.write_provenance()
+        self.args.bundle = self.root / "downloaded"
+        release.unpack(self.args)
+        result = release.validate(self.args)
+        self.assertEqual((result["head_sha"], result["source_sha"]), (dispatch, SHA))
+        for invalid in [None, dispatch, "e" * 40, "", "main"]:
+            self.args.source_sha = invalid
+            self.assert_rejected(lambda: release.validate(self.args), "commit")
+        self.args.source_sha = SHA
+        self.args.sha = SHA
+        self.assert_rejected(lambda: release.validate(self.args), "candidate SHA")
+        self.args.sha = dispatch
+        self.artifact["workflow_run"]["head_sha"] = SHA
+        self.write_provenance()
+        self.assert_rejected(lambda: release.validate(self.args), "artifact")
 
     def test_new_package_ids_keep_the_original_assembly_and_symbol_names(self):
         self.assertEqual(release.names("1.3.2"), [

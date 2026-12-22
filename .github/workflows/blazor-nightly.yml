@@ -1,0 +1,43 @@
+name: Nightly Blazor release
+
+on:
+  schedule:
+    - cron: '17 1 * * *'
+      timezone: Europe/Bucharest
+  # The Run workflow button previews the queue without publishing.
+  workflow_dispatch:
+  workflow_run:
+    workflows: [Build Blazor NuGet candidate]
+    branches: [main]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  coordinate:
+    if: >-
+      github.repository == 'awc-ui/core' && github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+        (github.event.workflow_run.actor.login == 'github-actions[bot]' &&
+         github.event.workflow_run.head_repository.full_name == github.repository &&
+         github.event.workflow_run.event == 'workflow_dispatch' &&
+         startsWith(github.event.workflow_run.display_title, 'Blazor v')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: blazor-nightly-${{ github.event.workflow_run.id || github.event_name }}
+      cancel-in-progress: false
+    steps:
+      # Always run the coordinator from trusted main, never from an artifact.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Test release selection
+        run: python3 -B scripts/test-blazor-nightly.py
+      - name: Preview, start qualification or promote a completed candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/blazor-nightly.py

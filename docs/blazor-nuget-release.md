@@ -1,8 +1,36 @@
 # Official AWCUI.Blazor NuGet release
 
-The release is a manual promotion of four already-qualified archives: `AWCUI.Blazor` and `AWCUI.Blazor.Ssr`, each with its `.snupkg`. The publish workflow downloads those exact bytes from a successful same-repository `main` candidate run. It does not rebuild, restore, repack, or publish npm packages.
+## Automatic stable releases
 
-This is executable release preparation, not evidence that hosted qualification, NuGet account ownership, trusted publishing, or publication has already succeeded. Existing local rc.2 archives are retained historical evidence; they are not silently relabeled as stable or uploaded by this workflow. Prepare a distinct stable candidate after the intended source changes reach `main`.
+**Nightly Blazor release** runs daily at 01:17 in Europe/Bucharest. In GitHub
+Actions, **Run workflow** on `main` previews the queue without starting a
+build or uploading packages.
+
+The scheduler checks the 100 most recent GitHub releases for stable tags
+starting at `v2.1.1`. It skips versions already present under both NuGet
+IDs. If only one ID is present, follow the partial release procedure below.
+An empty queue takes no build runners beyond the short scheduling job.
+
+For each missing pair the scheduler checks the published Core version,
+the tag commit and its ancestry on `main`. It can reuse a successful
+candidate built directly on that commit. Otherwise it dispatches
+**Build Blazor NuGet candidate** on `main` with the release commit pinned.
+That workflow runs the .NET, consumer and browser checks independently of
+pull requests, web CI, npm and documentation deployment.
+
+A successful nightly candidate triggers **Publish official Blazor NuGet
+packages** through a completion event. The promotion workflow checks the
+candidate's dispatch SHA against GitHub and checks each package against
+the release tag SHA. It verifies both NuGet IDs again before signing in
+and publishes the two packages with their symbols. No laptop or local
+credential is needed for the scheduled run.
+
+Inspect all three workflows in Actions if a release is missing. For a
+manual check of a pinned candidate, supply its dispatch SHA as
+`candidate_sha` and its tag SHA as `source_sha`. Keep `publish` false for
+a validation run.
+
+## Manual releases and recovery
 
 Local stable testing archives built from a dirty source snapshot may deliberately have a blank `RepositoryCommit`. They are not eligible for this official promotion gate. Do not patch their metadata to manufacture CI provenance; the hosted candidate must build and qualify its own archives from the declared commit.
 

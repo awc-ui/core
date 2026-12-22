@@ -59,6 +59,37 @@ test('official publishing remains explicit, main-only, checked before login and 
   );
 });
 
+test('pinned builds and promotions verify the stable tag from main and retain dispatch provenance', () => {
+  const workflow = name => readFileSync(new URL(
+    `../../../../.github/workflows/blazor-${name}.yml`, import.meta.url,
+  ), 'utf8');
+  const candidate = workflow('package-candidate');
+  const qualify = workflow('qualification');
+  const promote = workflow('publish');
+  assert.ok(candidate.includes("format('Blazor v{0} @ {1}', inputs.version, inputs.source_sha)"));
+  assert.ok(candidate.includes('source_sha: ${{ inputs.source_sha }}'));
+  const verify = 'python3 scripts/blazor-nightly.py verify-source "$RELEASE_VERSION" "$SOURCE_SHA"';
+  for (const job of [qualify, promote]) {
+    assert.ok(job.includes(verify));
+    const beforeVerify = job.slice(0, job.indexOf(verify));
+    assert.match(beforeVerify, /if: inputs\.source_sha != ''\s+env:\s+GH_TOKEN:/);
+    assert.ok(beforeVerify.includes('actions/checkout@v4'));
+    assert.ok(beforeVerify.includes('test "$GITHUB_REF" = refs/heads/main'));
+  }
+  const checkout = qualify.indexOf('ref: ${{ inputs.source_sha }}');
+  assert.ok(checkout > qualify.indexOf(verify) && checkout < qualify.indexOf('pnpm install'));
+  assert.ok(qualify.includes('test "$(git rev-parse HEAD)" = "$SOURCE_SHA"'));
+  assert.match(qualify, /AWC_BLAZOR_PACKAGE_COMMIT: .*inputs\.source_sha \|\| github\.sha/);
+  assert.ok(qualify.includes('SOURCE_SHA: ${{ inputs.source_sha || github.sha }}'));
+  assert.ok(qualify.includes('--run-attempt "$GITHUB_RUN_ATTEMPT" --sha "$SOURCE_SHA"'));
+  assert.ok(promote.indexOf(verify) < promote.indexOf('official-release.py check-run'));
+  assert.doesNotMatch(promote, /ref: .*inputs\.source_sha/);
+  assert.equal(promote.match(/--sha "\$EXPECTED_SHA"/g)?.length, 3);
+  assert.ok(promote.includes('--source-sha "${SOURCE_SHA:-$EXPECTED_SHA}"'));
+  assert.match(promote, /if: inputs\.source_sha != '' && inputs\.publish\s+run: python3 scripts\/blazor-nightly\.py require-unpublished "\$RELEASE_VERSION"/);
+  assert.ok(promote.indexOf('require-unpublished') < promote.indexOf('uses: NuGet/login@v1'));
+});
+
 test('candidate stages promotion bytes only after existing qualification, with shared stable-version validation', () => {
   const qualification = readFileSync(
     new URL(

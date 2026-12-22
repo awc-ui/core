@@ -7,6 +7,10 @@ on:
         description: Optional lockstep stable or prerelease version for the exact NuGet artifact
         type: string
         default: ''
+      source_sha:
+        description: Optional commit of the stable release to qualify from a main dispatch
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -28,7 +32,32 @@ jobs:
       DOTNET_NOLOGO: '1'
       AWC_BLAZOR_QUALIFICATION_PACKAGES: ${{ github.workspace }}/packages/blazor/artifacts/packages
     steps:
+      # Use the verifier from the main dispatch, even if the tag predates it.
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verify the stable release before checking out its source
+        if: inputs.source_sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          python3 scripts/blazor-nightly.py verify-source "$RELEASE_VERSION" "$SOURCE_SHA"
+
+      - uses: actions/checkout@v4
+        if: inputs.source_sha != ''
+        with:
+          ref: ${{ inputs.source_sha }}
+          persist-credentials: false
+
+      - name: Confirm the exact source commit
+        if: inputs.source_sha != ''
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
 
       - uses: pnpm/action-setup@v4
 
@@ -95,7 +124,7 @@ jobs:
 
       - name: Pack and check package content
         env:
-          AWC_BLAZOR_PACKAGE_COMMIT: ${{ inputs.version != '' && github.sha || '' }}
+          AWC_BLAZOR_PACKAGE_COMMIT: ${{ inputs.version != '' && (inputs.source_sha || github.sha) || '' }}
         run: |
           pnpm --filter @awc-ui/blazor pack:dotnet 2>&1 | tee "$BLAZOR_LOGS/pack-dotnet.log"
           (cd packages/blazor/artifacts/packages && sha256sum ./*.nupkg ./*.snupkg > SHA256SUMS)
@@ -277,12 +306,13 @@ jobs:
         if: inputs.version != ''
         env:
           RELEASE_VERSION: ${{ inputs.version }}
+          SOURCE_SHA: ${{ inputs.source_sha || github.sha }}
         run: |
           python3 packages/blazor/scripts/official-release.py stage \
             --packages "$AWC_BLAZOR_QUALIFICATION_PACKAGES" \
             --output "$RUNNER_TEMP/blazor-official-release" --version "$RELEASE_VERSION" \
             --repository "$GITHUB_REPOSITORY" --repository-id "$GITHUB_REPOSITORY_ID" \
-            --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" --sha "$GITHUB_SHA"
+            --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" --sha "$SOURCE_SHA"
 
       - name: Upload exact official promotion bundle
         if: inputs.version != ''
