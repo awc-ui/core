@@ -285,6 +285,36 @@ describe('awc-menu', () => {
     expect(page.rootInstance.open).toBe(false);
   });
 
+  // render() sets the same `inert`, but a frame later: a Tab pressed in that
+  // frame moved focus into the closing menu, which then dropped it on the page.
+  it('is inert from the moment close() starts, and not inert from the moment show() opens it', async () => {
+    const page = await createMenu(`<awc-menu></awc-menu>`);
+    const menu = page.root as HTMLElement;
+    page.rootInstance.open = true;
+    await page.waitForChanges();
+    expect(menu.inert).toBe(false);
+    jest.useFakeTimers();
+
+    page.rootInstance.close();
+    expect(menu.inert).toBe(true);
+
+    // show() interrupts the close: `open` never flipped, so no watcher runs.
+    await page.rootInstance.show();
+    expect(menu.inert).toBe(false);
+
+    page.rootInstance.close();
+    jest.advanceTimersByTime(150);
+    expect(page.rootInstance.open).toBe(false);
+    expect(menu.inert).toBe(true);
+  });
+
+  it('is inert as soon as a quick menu closes', async () => {
+    const page = await createMenu(`<awc-menu open quick></awc-menu>`);
+    const menu = page.root as HTMLElement;
+    page.rootInstance.close();
+    expect(menu.inert).toBe(true);
+  });
+
   it('close() is a no-op when already closing', async () => {
     const page = await createMenu(`<awc-menu></awc-menu>`);
     page.rootInstance.open = true;
@@ -656,6 +686,30 @@ describe('awc-menu', () => {
 
     page.rootInstance.handleTypeahead('c', items);
     page.rootInstance.handleTypeahead('u', items);
+    expect(items[1].getAttribute('tabindex')).toBe('0');
+  });
+
+  it('typeahead starts over when the menu closes', async () => {
+    const page = await createMenu(`
+      <awc-menu open>
+        <awc-menu-item headline="Daily"></awc-menu-item>
+        <awc-menu-item headline="Custom"></awc-menu-item>
+      </awc-menu>
+    `);
+    const items = Array.from(page.root!.querySelectorAll('awc-menu-item')) as HTMLElement[];
+    page.rootInstance.focusItem(items, 1);
+    page.rootInstance.handleTypeahead('d', items);
+    expect(page.rootInstance.focusedIndex).toBe(0);
+
+    // Closed and reopened inside the 500 ms the buffer lives for: `c` is a new
+    // search, not the second letter of `dc`.
+    page.rootInstance.open = false;
+    await page.waitForChanges();
+    page.rootInstance.open = true;
+    await page.waitForChanges();
+    page.rootInstance.focusItem(items, 0);
+    page.rootInstance.handleTypeahead('c', items);
+    expect(page.rootInstance.focusedIndex).toBe(1);
     expect(items[1].getAttribute('tabindex')).toBe('0');
   });
 

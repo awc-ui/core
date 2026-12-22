@@ -306,6 +306,7 @@ export class MdMenu {
       if (this.anchor) this.collapseSubmenus();
       this.skipAutoFocus = opts?.autoFocus === false;
       this.open = true;
+      this.syncInert();
       if (this.open && !this.closing) {
         if (wasOpen) this.scheduleOpenTasks();
         this.applyDepthZIndex();
@@ -341,19 +342,33 @@ export class MdMenu {
 
     if (this.quick) {
       this.open = false;
+      this.syncInert();
       return;
     }
 
     this.closing = true;
+    this.syncInert();
     this.closeTimer = setTimeout(() => {
       this.closing = false;
       this.open = false;
     }, CLOSE_ANIMATION_MS);
   }
 
+  /**
+   * Take the menu out of the tab order the moment it starts closing, and put
+   * it back the moment it opens. render() sets the same `inert`, but only on
+   * the next frame: until then a closing menu still held its roving option,
+   * so a Tab pressed right after a pick moved focus into the menu, and the
+   * render that followed dropped it onto the page.
+   */
+  private syncInert() {
+    this.el.inert = !this.open || this.closing;
+  }
+
   @Watch('open')
   onOpenChange(open: boolean) {
     this.cancelOpenTasks();
+    this.syncInert();
     if (open) this.overlayLifecycle.opened();
     else this.overlayLifecycle.closed();
     if (open) {
@@ -379,6 +394,10 @@ export class MdMenu {
       this.releaseAncestorIsolation();
       this.mdClose.emit();
       this.focusedIndex = -1;
+      // Typeahead starts over with the next open: a letter typed before the
+      // close would otherwise prefix the first one typed after a quick reopen.
+      clearTimeout(this.typeaheadTimer);
+      this.typeaheadBuffer = '';
       this.updateAnchorAria(false);
       this.resetRovingTabindex();
       this.collapseSubmenus();

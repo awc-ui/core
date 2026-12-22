@@ -68,4 +68,52 @@ describe('awc-select keyboard pick', () => {
     await page.keyboard.press('Tab');
     expect(await page.evaluate(focusPath)).toEqual(['input#after']);
   });
+
+  // The pick hands focus to the trigger and starts the menu's close. Until the
+  // menu's next render it used to stay in the tab order with its roving option,
+  // so a Tab pressed right after the pick went into the closing menu and the
+  // render that made it inert dropped focus on the page.
+  it('takes the closing menu out of the tab order before the next frame', async () => {
+    const page = await newE2EPage();
+    await page.setContent(PAGE);
+    await page.waitForChanges();
+    await page.focus('#before');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await page.waitForChanges();
+    await new Promise((done) => setTimeout(done, 250));
+
+    const inert = await page.evaluate(async () => {
+      const select = document.querySelector('#fruit') as HTMLElement;
+      const menu = select.shadowRoot!.querySelector('awc-menu') as HTMLElement;
+      const before = menu.inert;
+      // The focused option, activated as its Enter key does.
+      (select.shadowRoot!.activeElement as HTMLElement).click();
+      // Microtasks only (the lazy build calls the menu's close() through a
+      // promise): no frame, so no render, runs before `inert` is read.
+      for (let turn = 0; turn < 5; turn += 1) await Promise.resolve();
+      return { before, after: menu.inert };
+    });
+    expect(inert).toEqual({ before: false, after: true });
+  });
+
+  it('a Tab pressed straight after the pick reaches the next field', async () => {
+    const page = await newE2EPage();
+    await page.setContent(PAGE);
+    await page.waitForChanges();
+    for (let round = 0; round < 8; round += 1) {
+      await page.focus('#before');
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Enter');
+      await page.waitForChanges();
+      await new Promise((done) => setTimeout(done, 250));
+      // No wait between the two keys: the menu is still closing.
+      await page.keyboard.press('Enter');
+      await page.keyboard.press('Tab');
+      expect(await page.evaluate(focusPath)).toEqual(['input#after']);
+      // Past the close, so the next round opens a closed select.
+      await new Promise((done) => setTimeout(done, 400));
+      expect(await page.evaluate(focusPath)).toEqual(['input#after']);
+    }
+  });
 });

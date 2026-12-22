@@ -470,25 +470,25 @@
       "code": "ANIMATION_FRAME",
       "severity": "warning",
       "message": "Animation timing requires a native lifecycle adapter.",
-      "line": 441
+      "line": 460
     },
     {
       "code": "DOM_LAYOUT",
       "severity": "warning",
       "message": "getBoundingClientRect depends on browser semantics and requires a native adapter.",
-      "line": 454
+      "line": 473
     },
     {
       "code": "SLOT_INTROSPECTION",
       "severity": "warning",
       "message": "assignedElements depends on browser semantics and requires a native adapter.",
-      "line": 1307
+      "line": 1326
     },
     {
       "code": "DOM_MUTATION",
       "severity": "warning",
       "message": "classList depends on browser semantics and requires a native adapter.",
-      "line": 1430
+      "line": 1449
     },
     {
       "code": "CANCELABLE_EVENT",
@@ -502,7 +502,7 @@
     "styleUrl": null,
     "shadow": true,
     "formAssociated": false,
-    "sha256": "848dc81386e270b0fbf00f02ce7244ac73c2688a057fb82e90a592fb7ffd696f"
+    "sha256": "bdb9cafb4f61d35c32e31ae68bb51dd97cc1fc166b75ea2c4fbfaa33195fec7c"
   },
   "styles": [],
   "schemaVersion": 1,
