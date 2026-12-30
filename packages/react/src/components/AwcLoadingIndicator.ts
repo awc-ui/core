@@ -8,7 +8,7 @@
 /* eslint-disable */
 
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
-import { createComponent } from '@stencil/react-output-target/runtime';
+import { createComponent } from '../runtime.js';
 import React from 'react';
 import type { Components } from "@awc-ui/core/dist/components";
 import { AwcLoadingIndicator as AwcLoadingIndicatorElement, defineCustomElement as defineAwcLoadingIndicator } from "@awc-ui/core/dist/components/awc-loading-indicator.js";

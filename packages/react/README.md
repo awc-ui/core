@@ -37,6 +37,19 @@ For styled markup on first paint (Next.js App Router and other SSR setups), impo
 import { AwcButton } from "@awc-ui/react/server";
 ```
 
+The two entries produce different server HTML:
+
+| | `@awc-ui/react` | `@awc-ui/react/server` |
+| --- | --- | --- |
+| `className`, `style`, `id`, `data-*`, `aria-*` | Rendered | Rendered |
+| Component props such as `variant`, `disabled`, `fullWidth` | Set as properties in the browser | Rendered as attributes |
+| Shadow DOM and component styles | Added in the browser | Rendered |
+| React server API | Any, including `renderToString` | Streaming or prerender |
+
+With the default entry, selectors such as `[disabled]` do not match until the component runs in the browser. Use a class, or the server entry, for styles that must apply before that.
+
+The server entry's components are async. Render them with `renderToPipeableStream`, `renderToReadableStream`, `prerender` or a framework that streams, such as the Next.js App Router. Synchronous `renderToString` cannot wait for them and throws.
+
 For a direct client import, use the component name in the path too.
 
 ```tsx
