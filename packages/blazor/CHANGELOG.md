@@ -1,5 +1,11 @@
 # AWCUI.Blazor changelog
 
+## 2.1.3
+
+Disconnecting a component just as a large edit finishes no longer throws
+`ObjectDisposedException`. The packages now match Core 2.1.3. Update both
+NuGet packages together when using server-side rendering.
+
 ## 2.1.2
 
 Pressing Tab immediately after a selection now skips the closing menu and

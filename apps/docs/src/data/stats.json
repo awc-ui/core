@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T17:31:55.766Z",
+  "generatedAt": "2026-12-31T16:53:06.452Z",
   "componentCount": 56,
   "propsCount": 1251,
   "eventsCount": 199,
@@ -13,7 +13,7 @@
   "componentsWithoutUnitTests": [
     "awc-tab-panel"
   ],
-  "unitTestCaseCount": 4111,
+  "unitTestCaseCount": 4113,
   "unitTestCoveragePercent": 93,
   "testCoveragePercent": 99,
   "medianComponentBundleKb": null,
