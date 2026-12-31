@@ -20,7 +20,8 @@
  *
  * Idempotent: if components.ts is already the generated barrel (marker below),
  * the split is skipped. The SSR factory import is redirected to our bounded
- * serializer fix on every run, including an already-split client barrel.
+ * serializer fix on every run, including an already-split client barrel. Client
+ * wrappers use src/runtime.ts, which adds `className` to server-rendered HTML.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -126,7 +127,7 @@ for (const section of sections) {
     : '';
   const content = `${FILE_HEADER}
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
-import { createComponent } from '@stencil/react-output-target/runtime';
+import { createComponent } from '../runtime.js';
 import React from 'react';
 ${coreTypesImport}import type { Components } from "@awc-ui/core/dist/components";
 ${elementImports.get(section.name)}
