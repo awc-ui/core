@@ -217,6 +217,13 @@ class OfficialRelease(unittest.TestCase):
                 run[field] = value
                 self.assert_rejected(lambda: release.check_run(run, self.workflow, [{"artifacts": [self.artifact]}], REPO, 42, 123, SHA), ".+")
 
+    def test_accepts_the_run_name_of_a_pinned_candidate_only(self):
+        check = lambda name: release.check_run({**self.run, "name": name}, self.workflow, [{"artifacts": [self.artifact]}], REPO, 42, 123, SHA)
+        check(f"Blazor v2.1.2 @ {SHA}")
+        for name in (f"Blazor v2.1.2 @ {SHA}x", "Blazor v2.1.2", f"Other v2.1.2 @ {SHA}", None):
+            with self.subTest(name=name):
+                self.assert_rejected(lambda: check(name), "wrong run workflow")
+
     def test_rejects_lookalike_or_disabled_workflow(self):
         for field, value in [("id", 999), ("path", ".github/workflows/publish.yml"), ("name", "Other"), ("state", "disabled_manually")]:
             workflow = {**self.workflow, field: value}
