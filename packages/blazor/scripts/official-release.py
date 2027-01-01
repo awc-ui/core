@@ -63,13 +63,18 @@ def names(release_version):
     return [f"{package}.{release_version}.{extension}" for extension in ("nupkg", "snupkg") for package in PACKAGE_IDS]
 
 
+def run_name_matches(name):
+    """REST puts the run-name in `name`, so a pinned candidate reports its version and source SHA there."""
+    return name == WORKFLOW_NAME or (type(name) is str and re.fullmatch(r"Blazor v\d+\.\d+\.\d+ @ [0-9a-f]{40}", name) is not None)
+
+
 def check_run(run, workflow, artifact_pages, repository, repository_id, run_id, sha):
     """Inputs are REST responses fetched by the trusted promotion workflow, not artifact claims."""
     identity(repository, repository_id, run_id, sha)
     require(workflow.get("path") == WORKFLOW_PATH and workflow.get("name") == WORKFLOW_NAME, "wrong candidate workflow path/name")
     require(type(workflow.get("id")) is int and workflow["id"] > 0, "invalid workflow ID")
     require(workflow.get("state") == "active", "candidate workflow is not active")
-    require(run.get("workflow_id") == workflow["id"] and run.get("path") == WORKFLOW_PATH and run.get("name") == WORKFLOW_NAME, "wrong run workflow ID/path/name")
+    require(run.get("workflow_id") == workflow["id"] and run.get("path") == WORKFLOW_PATH and run_name_matches(run.get("name")), "wrong run workflow ID/path/name")
     require(run.get("id") == run_id, "wrong run ID")
     require(run.get("event") == "workflow_dispatch", "candidate must be manually dispatched")
     require(run.get("head_branch") == "main", "candidate must come from main")

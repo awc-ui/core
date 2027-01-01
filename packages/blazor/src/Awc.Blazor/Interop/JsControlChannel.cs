@@ -472,7 +472,15 @@ internal sealed class JsControlChannel : IControlChannel, IAsyncDisposable
         }
 
         _disposed = true;
-        _editStreamRead?.Cancel();
+        try
+        {
+            _editStreamRead?.Cancel();
+        }
+        catch (ObjectDisposedException)
+        {
+            // The read finished on another thread and released its deadline; nothing is left to cancel.
+        }
+
         if (_suppressedRejections > 0)
         {
             try
